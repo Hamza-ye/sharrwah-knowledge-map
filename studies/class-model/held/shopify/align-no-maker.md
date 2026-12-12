@@ -14,7 +14,7 @@ The candidates were the 46 lines the coordinator listed. The Editions batches' C
 - The concern map: `class_slice.py search` for the same apps, which found no maker statement.
 - The digests' tables.
 
-The entries cited are held at observed-sh e38dc17e3 (`entries.tsv`, `source`), and the quotes from SH-E-136aca69, SH-E-ee2ee993, SH-E-0678ff26 and SH-E-4c0f3472 were checked against those bytes. What `makers` printed and what the entries say are facts. **Each support is a reading, the coordinator's, by the rule cited.**
+The entries cited are held at observed-sh 3cae5171c (`entries.tsv`, `source`), and the quotes from SH-E-136aca69, SH-E-ee2ee993, SH-E-0678ff26 and SH-E-4c0f3472 were checked against those bytes. What `makers` printed and what the entries say are facts. **Each support is a reading, the coordinator's, by the rule cited.**
 
 **Counts:**
 - Candidates: 46 lines.

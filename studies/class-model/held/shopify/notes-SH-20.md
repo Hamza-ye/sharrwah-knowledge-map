@@ -1,6 +1,6 @@
 # SH-20: notes (Shopify, the held pass)
 
-**The batch:** 130 entries of four structures, read at observed-sh `e38dc17e3`:
+**The batch:** 130 entries of four structures, read at observed-sh `3cae5171c`:
 - `admin-router-versions`, entries 1 to 9: the routes only the later router holds (`router-dd413330f40a`);
 - `admin-settings-nav`, entries 10 to 50: the admin's settings navigation on demo-fake-dev-store (22) and fake-demo-sharrwah (19);
 - `app-install-consent`, entries 51 to 79: the install dialogs of Collabs and Search & Discovery and Marketplace Connect's grant page;

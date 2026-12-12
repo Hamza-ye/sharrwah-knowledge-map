@@ -1,6 +1,6 @@
 # SH-18: Shopify's admin router, its last 101 entries (notes)
 
-**The batch:** Shopify's `admin-router` (observed-sh at `e38dc17e3`), entries 1 to 101: ShippingLabels (5), Sidekick (3), Taxes (69), TestIntent (3), Trust (1) and the 20 routes with no section, `settings-modal`, `settings`, `root` and `shopless-root` among them. Effort `high`. 113 lines: 92 entries placed on capabilities, 9 `out`, no new thing.
+**The batch:** Shopify's `admin-router` (observed-sh at `3cae5171c`), entries 1 to 101: ShippingLabels (5), Sidekick (3), Taxes (69), TestIntent (3), Trust (1) and the 20 routes with no section, `settings-modal`, `settings`, `root` and `shopless-root` among them. Effort `high`. 113 lines: 92 entries placed on capabilities, 9 `out`, no new thing.
 
 ## 1. What I read
 

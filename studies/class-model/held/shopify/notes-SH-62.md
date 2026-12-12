@@ -1,6 +1,6 @@
 # SH-62: notes
 
-**Batch:** Shopify, `editions-page-data`, 84 entries: Summer '25 (www.shopify.com/editions/summer2025) from its Shop app section to its developer Growth cards, in observed-sh at `e38dc17e3`. Effort `high`.
+**Batch:** Shopify, `editions-page-data`, 84 entries: Summer '25 (www.shopify.com/editions/summer2025) from its Shop app section to its developer Growth cards, in observed-sh at `3cae5171c`. Effort `high`.
 
 **What I read:** the brief; the evidence map; observed-sh's `README.md`, `docs/READING.md` (runs, structures, indexes, limits), `docs/GAPS.md` (Published), `structures/README.md`, the structure's `REGISTER.tsv` rows and `selection.tsv` row; B-extent's "Cells and evidence" and "Conventions from the dry run"; the digest `held/rules/editions-page-data.md` whole; `review-H-rulings.md`, its last section, with the ruling after SH-43, which the coordinator sent during the run. The digest sent me to four batches' notes for cases, and I read only those lines: `notes-SH-58.md` (E66 to E68, lines 67 to 71), `notes-SH-59.md` (E71 to E74, lines 108 to 111), `notes-SH-60.md` (E79 to E85, lines 50 to 64) and `notes-SH-61.md` (E95, lines 94 to 96). Earlier batches' lines were read by `earlier`, `makers` and a grep of their placements for a twin or a precedent, each cited by its entry id in the reading.
 

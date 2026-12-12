@@ -5,7 +5,7 @@
 **What was read, and at which commits:**
 - The brief and the checker are read at `ffbfe34b`. Neither changed up to `1d213be6`, while this inspection ran.
 - In the same time, `PLAN.md` gained the held pass and an omission review (`9e59d2ef`), and `class_slice.py` the held pass's entries (`9d1369d3`). Both are read where they bear on this brief (Q3M-18, Q3M-19).
-- The evidence is read at observed-sh `19a5f6435`, observed-sa `b0bd0b163`, other-product-class `0d79b794f`, and WooCommerce's release 11.2.1.
+- The evidence is read at observed-sh `f02a9da9f`, observed-sa `b0bd0b163`, other-product-class `0d79b794f`, and WooCommerce's release 11.2.1.
 - The checker's tests ran on a scratch copy of `studies/class-model` (`CLASS_MODEL_DIR`), with fixtures that cite real held files.
 
 Severity: **must fix** means an agent following the brief would write wrong lines. **Should fix** means the output would be less consistent, harder to check or act on, or more expensive than it needs to be. **Note** is for the record.
@@ -52,9 +52,9 @@ Severity: **must fix** means an agent following the brief would write wrong line
     - `held_index.py "https://dashboard.zid.sa/locales/ar/orders.json?2269948e"` printed `not held`. Yet `corpus_search.py zid "إيصال التحويل" …` found that address held at `other-product-class@0d79b794f…:zid/raw/runs/20261028T144617Z-dashboard-locales/fetch.warc.gz@666254`.
     - For `https://www.commerce.com/terms/`, it listed only this repository's capture of 12 October. It missed other-product-class's fetch run `20261029T024622Z-legal-pricing-docs`, whose `fetch.cdx` holds the address with status 200.
   - It counts an archive as in git only where `fetch.warc.gz` is (line 92). An archive over 100 MB is held in parts, `fetch-00000.warc.gz` and on (observed-sh's `README.md`, "Layout").
-    - For the return-rules page, it printed `not readable: observed-sh@19a5f643:raw/runs/20261016T213535Z-help-en-ar-html-md/fetch.warc.gz@22399639 (cdx-only, 200)`.
+    - For the return-rules page, it printed `not readable: observed-sh@f02a9da9:raw/runs/20261016T213535Z-help-en-ar-html-md/fetch.warc.gz@22399639 (cdx-only, 200)`.
     - Yet `git ls-files` shows that run's `fetch-00000.warc.gz` and `fetch-00001.warc.gz`, and its `fetch.cdx` puts the record in `fetch-00000.warc.gz`.
-    - `quote_check.py` found "Return rules apply to fulfilled items" at `…/fetch-00000.warc.gz`, offset 22399639. It refused the location `held_index.py` printed: "git show 19a5f6435:…/fetch.warc.gz failed".
+    - `quote_check.py` found "Return rules apply to fulfilled items" at `…/fetch-00000.warc.gz`, offset 22399639. It refused the location `held_index.py` printed: "git show f02a9da9f:…/fetch.warc.gz failed".
   - The brief says to use it "for an address you expect" (line 31) on all five platforms. On the three platforms that other-product-class holds, its "not held" can be false, as it was for Zid above.
 - *Fix:*
   - In `held_index.py`:
@@ -120,7 +120,7 @@ Severity: **must fix** means an agent following the brief would write wrong line
   - B-extent's rule: "where at least one platform gives it a place of its own: an admin section or route, an API group, a plan line, or an app category. A single feature flag isn't enough." (`B-extent.md` line 131; the dry run's ruling 2, `review-dry-run-rulings.md` line 40.)
   - The brief applies it "by B-extent's rule", then adds: "A single feature flag, or a setting on a page, isn't one" (line 35). Neither source has the second half.
   - The clause decides a case ahead of the evidence:
-    - Shopify's router gives tipping an anchor of the Checkout settings route: `checkout-settings:index`, section Checkout, its anchors including "Tipping -> tipping" (`observed-sh@19a5f6435:structures/shopify/admin-router/items.jsonl` line 358). Its route titles name it: `checkout-settings:index:tipping:title`, "Tipping" (`admin-route-titles-en/items.jsonl` line 130).
+    - Shopify's router gives tipping an anchor of the Checkout settings route: `checkout-settings:index`, section Checkout, its anchors including "Tipping -> tipping" (`observed-sh@f02a9da9f:structures/shopify/admin-router/items.jsonl` line 358). Its route titles name it: `checkout-settings:index:tipping:title`, "Tipping" (`admin-route-titles-en/items.jsonl` line 130).
     - Read as "a setting on a page", tipping is a feature of CM-CHK-001 before anyone reads it. Read as "an admin section", it has a place of its own, and is `new` unless a capability is its thing.
     - Return rules, by contrast, have routes of their own: `setting:legal:cancel_return_policy_update`, path `legal/cancel-return-rules/:id` (held pass entry SH-E-00907).
   - "Admin section" and "API group" are not defined, so two agents will read them differently:
@@ -160,7 +160,7 @@ Severity: **must fix** means an agent following the brief would write wrong line
 - *Found:*
   - Line 3: "Shopify's return rules, for one, are held in its Help Center and its admin API schema, and the concern map has no statement on them."
   - It is true. Both hold them:
-    - `observed-sh@19a5f6435:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/returns/return-rules.md`;
+    - `observed-sh@f02a9da9f:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/returns/return-rules.md`;
     - `schema_type.py … ReturnPoliciesReturnRules`: "Return Rules that apply to returns under a return policy profile."
   - But it is batch A's own line (M-07 on Shopify), stated without a citation. It names the schema, not the routes, and the routes are what step 4 turns on (Q3M-6). A reading: an agent may stop at the two places named.
 - *Fix:* use an example outside the 13 misses. Or keep this one, cited, and add: "M-07 is batch A's to check. This names two of the places that hold it, not its place of its own."
@@ -282,7 +282,7 @@ Severity: **must fix** means an agent following the brief would write wrong line
     | Salla's statement citing Shopify's citation, `Q3-SH-C100` | the checker's own "this platform's citations". `cites` is one dict across the platforms (`q3_misses.py` line 93), so this passes for a platform read after Shopify, and the reverse was refused |
     | a Salla citation whose source is observed-sh | the platform's repository |
     | a citation that no statement names | none stated |
-    | a citation at an older commit of observed-sh, `efb896be8` | line 65: "at the repository's current commit" |
+    | a citation at an older commit of observed-sh, `de4f47fcc` | line 65: "at the repository's current commit" |
     | locator `line 999` | line 68. `quote_check.py` reads a locator only for an archive (its line 10) |
     | `capture` = `none` | line 39: `none: <why>` |
     | a field in double quotes | line 72: no quoting |

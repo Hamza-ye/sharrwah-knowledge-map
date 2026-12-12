@@ -1,6 +1,6 @@
 # Notes on SH-86 (shopify, effort high)
 
-130 entries of four structures, read at observed-sh `e38dc17e3`:
+130 entries of four structures, read at observed-sh `3cae5171c`:
 - `partner-api-client-permissions` (2): the Create API client form's marks, at `settings/partner_api_clients/new` (run `20261007T010009Z-journey-partner-dashboard`, step 135). Its four permission sets are the concern map's (SH-I-1133 to SH-I-1136).
 - `partner-dashboard-nav` (12): the Partner Dashboard's navigation before and after the business email was verified (steps 24 and 25). Home, Stores, Sales, App distribution, Catalogs, Themes, Payouts, Partner settings, Organization and Dev dashboard are the concern map's (SH-I-2085 to SH-I-2094).
 - `partner-focus-options` (5): the sign-up's question “What’s your main focus as a Shopify partner?” (step 9).
@@ -178,7 +178,7 @@ The admin router digest's rules are taken where they fit; where they don't, the 
 - **`earlier` matches bare paths** (`/new`, `/:id`, `/bills`, `/:payoutId`, `/:appId/overview`) to the admin's routes, another app's. The readings say so where they matched.
 - **The checker's container note fires on sibling routes** whose paths begin others' (R86.4). The digest's rule 8 counts these as containers by their path alone, keeping their own lines.
 - **No notes file is held for SH-23**, whose placements this batch follows (R23.4 to R23.8): `held/shopify/notes-SH-23.md` isn't in the tree.
-- **The observed-sh clone moved** to `04de369da` during the batch, as the evidence map now says. `git diff e38dc17e3 04de369da` is empty for the four structures and the four runs read here, so the citations hold at either commit.
+- **The observed-sh clone moved** to `07c5d8131` during the batch, as the evidence map now says. `git diff 3cae5171c 07c5d8131` is empty for the four structures and the four runs read here, so the citations hold at either commit.
 
 ## The coordinator's check
 

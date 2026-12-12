@@ -4,7 +4,7 @@ This digest serves SH-58 to SH-67; where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one feature card of one edition's Editions page, in observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, read with the edition and section in its `within` (E1, SH-50). The card's words are its title (`heading`, `title`, `cardTitle`, `headlineTitle`, `shortTitle`), subheading, description (`body`, `bodyHtml`, `description`, `descriptionHtml`, `cardBody`, `richText`), `highlights`, list items, `bodyLinks`, CTAs and `signUpModal`, tooltips, footnotes, `tags` and the Dev Mode `tray` (E51, SH-57). SH-58 to SH-67 hold the last 874 entries: Summer '24 from its collection 6, "World's best checkout" (line 7), then Winter '25, Summer '25, Winter '26 and Spring '26 (lines 8 to 11).
+Each entry is one feature card of one edition's Editions page, in observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, read with the edition and section in its `within` (E1, SH-50). The card's words are its title (`heading`, `title`, `cardTitle`, `headlineTitle`, `shortTitle`), subheading, description (`body`, `bodyHtml`, `description`, `descriptionHtml`, `cardBody`, `richText`), `highlights`, list items, `bodyLinks`, CTAs and `signUpModal`, tooltips, footnotes, `tags` and the Dev Mode `tray` (E51, SH-57). SH-58 to SH-67 hold the last 874 entries: Summer '24 from its collection 6, "World's best checkout" (line 7), then Winter '25, Summer '25, Winter '26 and Spring '26 (lines 8 to 11).
 
 ## 2. The rules in force
 

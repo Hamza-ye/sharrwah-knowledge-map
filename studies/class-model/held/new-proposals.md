@@ -21,7 +21,7 @@ Written by the agent of `briefs/N-new.md`, 31 October 2026, for the coordinator'
 
 **N01, Search in the admin.** New, domain G, area SRF (admin surfaces and navigation), no parent, G-amend.
 - Members: Shopify's Admin search (25 lines) and Saved views (7), Zid's Search (1) and Salla's quick search (1).
-- Places of its own: Zid's dashboard route `search` (`zid/structures/dashboard-route-manifest/items.jsonl` line 413 at other-product-class@0d79b794f). Shopify's app tab 'Search the app' (`structures/shopify/mobile-app-navigation/tabs-and-more/items.jsonl` line 44 at observed-sh@e38dc17e3).
+- Places of its own: Zid's dashboard route `search` (`zid/structures/dashboard-route-manifest/items.jsonl` line 413 at other-product-class@0d79b794f). Shopify's app tab 'Search the app' (`structures/shopify/mobile-app-navigation/tabs-and-more/items.jsonl` line 44 at observed-sh@3cae5171c).
 - Grounds:
   - The ruling after SH-37 keeps the admin's search and its saved views as new things, to be decided with Zid's and Salla's.
   - Shopify's own post puts 'Filters, search, and saved views ... in one bar' (SH-35:24). So saved views are part of the admin's search here, not a capability apart: they have no place of its own.

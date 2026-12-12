@@ -1,6 +1,6 @@
 # SH-23: notes
 
-**The batch:** Shopify, 130 entries of four structures, in observed-sh at `e38dc17e3`, at effort `high`:
+**The batch:** Shopify, 130 entries of four structures, in observed-sh at `3cae5171c`, at effort `high`:
 - `checkout-editor-pages`, the checkout and accounts editor's page picker (10, all);
 - `collaborator-access-permissions`, the sections of the Dev Dashboard's Request access form (18, all);
 - `dev-dashboard-nav`, the Dev Dashboard's navigation, on its own pages and an app's (17, all);

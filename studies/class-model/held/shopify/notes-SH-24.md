@@ -1,6 +1,6 @@
 # SH-24: notes
 
-**The batch:** Shopify, 53 entries of `dev-dashboard-scopes`, the Dev Dashboard's scope picker for an app (Create an app > Select scopes, run `20261004T174545Z-journey-dev-dashboard-app`, step 4), in observed-sh at `e38dc17e3`, at effort `high`:
+**The batch:** Shopify, 53 entries of `dev-dashboard-scopes`, the Dev Dashboard's scope picker for an app (Create an app > Select scopes, run `20261004T174545Z-journey-dev-dashboard-app`, step 4), in observed-sh at `3cae5171c`, at effort `high`:
 - the resource headings after SH-23's part: 40 under the Admin API, from Marketing Campaigns to Web Pixels; 8 under the Storefront API, from Bulk Operations to Shop Pay Installments Pricing Api; O Auth Access under the Shop API;
 - the Shop API's one scope, `shop_app:oauth`, which the concern map doesn't cite;
 - the picker's last three entries: 'No scopes found', Cancel and Done.

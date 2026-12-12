@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-71: notes
 
-89 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-71`). All 89 are on www.shopify.com/ae's plans page (items.jsonl line 5, https://www.shopify.com/ae/pricing):
+89 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-71`). All 89 are on www.shopify.com/ae's plans page (items.jsonl line 5, https://www.shopify.com/ae/pricing):
 - **1 to 4:** the Agentic card's four features (`thereIsMore.agenticPlanCard.features`);
 - **5, 6:** the testimonial block's two figures (`wordOnTheStreet.statCards`);
 - **7 to 89:** the comparison table (`compareAllFeatures.table.rows`), rows 0 to 83 of its 84, counted from 0. Row 68, the second note '*Requires Shopify Payments', is entry 42 again (same words as row 35), so the table's 84 rows are 83 entries.

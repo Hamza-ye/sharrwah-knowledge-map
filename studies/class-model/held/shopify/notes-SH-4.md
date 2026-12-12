@@ -1,6 +1,6 @@
 # SH-4: notes (Shopify, the last 72 entries of `admin-permission-tree`)
 
-Batch SH-4, effort `high`, read under `briefs/H-held.md`, the coordinator's rulings to the last section of `held/review-H-rulings.md`, and SH-3's P1 to P8 as the coordinator's check after SH-3 keeps them. Evidence: observed-sh at `e38dc17e3`. 72 entries, 81 lines in `placements-SH-4.tsv`:
+Batch SH-4, effort `high`, read under `briefs/H-held.md`, the coordinator's rulings to the last section of `held/review-H-rulings.md`, and SH-3's P1 to P8 as the coordinator's check after SH-3 keeps them. Evidence: observed-sh at `3cae5171c`. 72 entries, 81 lines in `placements-SH-4.tsv`:
 - 72 entries placed on capabilities, none `new`, none `out`;
 - 81 capability lines: 80 `core`, 1 `shows`.
 

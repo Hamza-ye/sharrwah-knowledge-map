@@ -4,7 +4,7 @@ This digest serves SH-42 to SH-46; where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at `e38dc17e3`, `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`. SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run `20261030T234414Z-merchant-changelog-feed-posts`; the 367 from 2018 to 2021 have no type tag, as the register says.
+Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at `3cae5171c`, `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`. SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run `20261030T234414Z-merchant-changelog-feed-posts`; the 367 from 2018 to 2021 have no type tag, as the register says.
 
 ## 2. The rules in force
 

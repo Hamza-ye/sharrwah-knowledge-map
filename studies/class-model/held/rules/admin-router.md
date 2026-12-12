@@ -4,7 +4,7 @@ This digest serves SH-14 to SH-18. Where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one route of the admin's route manifest, `structures/shopify/admin-router/items.jsonl` in observed-sh at `e38dc17e3`, less the routes the concern map cites. A route has an `id`, `parent`, `section` and `path` (relative to its parent's), and may have a `title`, `anchors`, `resource`, `actionType`, `index`, `modal`, `redirect` and `intent`. Its gates are in `eligibility`: `betas`, `features`, `entitlements`, `regions`, `plans` and `organizationFlags` on the store, and `permissions` on the user. SH-14 to SH-18 hold the last 492 entries, from item 732 on: the sections Markets to WatchApp, the largest being OrganizationSettings (85), Taxes (69), Payments (52) and Orders (50), and 20 routes with no section, `root`, `settings` and `settings-modal` among them.
+Each entry is one route of the admin's route manifest, `structures/shopify/admin-router/items.jsonl` in observed-sh at `3cae5171c`, less the routes the concern map cites. A route has an `id`, `parent`, `section` and `path` (relative to its parent's), and may have a `title`, `anchors`, `resource`, `actionType`, `index`, `modal`, `redirect` and `intent`. Its gates are in `eligibility`: `betas`, `features`, `entitlements`, `regions`, `plans` and `organizationFlags` on the store, and `permissions` on the user. SH-14 to SH-18 hold the last 492 entries, from item 732 on: the sections Markets to WatchApp, the largest being OrganizationSettings (85), Taxes (69), Payments (52) and Orders (50), and 20 routes with no section, `root`, `settings` and `settings-modal` among them.
 
 ## 2. The rules in force
 

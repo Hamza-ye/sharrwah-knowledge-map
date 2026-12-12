@@ -1,6 +1,6 @@
 # SH-99: Shopify's `shopify-cli-commands` (last 38), `shopify-com-header-nav` (29, all) and `sidekick-composer` (20, all) (notes)
 
-**The batch:** platform `shopify`, batch `SH-99`, effort `high`, 87 entries in 105 lines, at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure read here).
+**The batch:** platform `shopify`, batch `SH-99`, effort `high`, 87 entries in 105 lines, at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure read here).
 - `shopify-cli-commands` (entries 1 to 38): the rest of the oclif manifests of Shopify CLI 4.8.3 (run `20260930T093750Z-npm-shopify-cli-tarball`) and 5.0.0 (run `20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`), each command and topic once, in its latest version's words (`selection.tsv`, row 54). SH-98 placed the first 122. Mine are:
   - the `store:` commands after `store:auth:list` and `store:auth` (1 to 12);
   - the top-level and CLI-housekeeping commands (`search`, `upgrade`, `version`, `send-analytics`, `help`, `auth:*`, `debug:command-flags`, `kitchen-sink:*`, `doctor-release:*`, `doc:*`, `docs:generate`, `notifications:*`, `cache:clear`, `config:autoupgrade:*`) (13 to 35);

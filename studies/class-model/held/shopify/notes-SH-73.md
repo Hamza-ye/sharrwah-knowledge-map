@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-73: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-73`).
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-73`).
 - **1 to 11:** the rest of www.shopify.com/ae's POS page (items.jsonl line 6): 'How to get started' and its three blocks (1 to 4), the two promo cards (5, 6), the five FAQs (7 to 11). Most are stated in the same words on all 18 English sites; 7 and 9 on ae, ph and www.shopify.com, 8 and 10 on ae alone.
 - **12, 13:** www.shopify.com/au's international pricing page (line 9): its terms entry and its Shopify Payments processing row. The page's other entries are in other sites' words.
 - **14 to 50:** www.shopify.com/au's plans page (line 10): its terms entry, the four cards with the features whose words are au's (or shared with a few sites), the always-included block of the six sites whose fourth card is in-person sales (28), the POS Pro card, the Agentic card's rate, 17 comparison rows (31 to 47) and the disclaimer with two footnotes (48 to 50).

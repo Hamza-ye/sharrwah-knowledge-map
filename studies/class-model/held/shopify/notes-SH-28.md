@@ -1,6 +1,6 @@
 # SH-28: Shopify `flow-connectors`, entries 1 to 130
 
-**The batch:** the first 130 of the structure's 196 entries, the tasks Shopify Flow's API listed as the installed connectors on capture-plus (`structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, observed-sh at `e38dc17e3`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`):
+**The batch:** the first 130 of the structure's 196 entries, the tasks Shopify Flow's API listed as the installed connectors on capture-plus (`structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, observed-sh at `3cae5171c`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`):
 - entry 1: the connector Shop's one trigger;
 - entries 2 to 14: the connector Flow's 2 triggers, 1 condition, 8 actions, 1 for each loop and 1 wait step;
 - entries 15 to 96: the connector Shopify's 82 triggers;

@@ -34,7 +34,7 @@ Both were checked word for word against their sources. **Start here:** read both
 
 | Platform | How you read it | Held | Live (declarations only) |
 | --- | --- | --- | --- |
-| shopify | **In full** (below) | observed-sh at `febbf6c98a1f2a464bb92bd97856b8ba070f3185`: `structures/shopify/`, `derived/`, `index/`, and the committed text under `raw/runs/` | help.shopify.com, shopify.dev, shopify.com/legal |
+| shopify | **In full** (below) | observed-sh at `29a7f3e31769662e5cabd6d0421c7bf1e7f577ed`: `structures/shopify/`, `derived/`, `index/`, and the committed text under `raw/runs/` | help.shopify.com, shopify.dev, shopify.com/legal |
 | salla | **In full** (below) | observed-sa at `4ca2e896a729215f422a137a364e7e9488610ba3`: `structures/salla/`, including `help-articles/{ar,en}/texts.jsonl`, `com-policies/` and `partners-legal/`; `derived/`; `index/`; and the committed text under `raw/runs/` | docs.salla.dev |
 | zid | **From what is recorded** (below) | this repository's capture runs, in `evidence/product-class/runs/` | only as "From what is recorded" allows: docs.zid.sa, zid.sa and Zid's help pages |
 | woocommerce | **From what is recorded** (below), and the release's files on countries | WooCommerce 11.2.1 release files in `/home/user/woocommerce-release/11.2.1/woocommerce`, cited as `woocommerce-11.2.1:<path>` relative to that folder; and this repository's capture runs | only as "From what is recorded" allows: woocommerce.com docs and legal pages |

@@ -1,6 +1,6 @@
 # SH-6: notes (Shopify, 124 entries of `admin-role-permissions`)
 
-Batch SH-6, effort `high`, read under `briefs/H-held.md`, the coordinator's rulings to the last section of `held/review-H-rulings.md`, SH-3's P1 to P8 and SH-4's S1 to S8 as the coordinator's checks keep them, and SH-5's notes. Evidence: observed-sh at `e38dc17e3`. 124 entries, 151 lines in `placements-SH-6.tsv`:
+Batch SH-6, effort `high`, read under `briefs/H-held.md`, the coordinator's rulings to the last section of `held/review-H-rulings.md`, SH-3's P1 to P8 and SH-4's S1 to S8 as the coordinator's checks keep them, and SH-5's notes. Evidence: observed-sh at `3cae5171c`. 124 entries, 151 lines in `placements-SH-6.tsv`:
 - 123 entries placed on capabilities, 1 `new`, none `out`;
 - 150 capability lines and 1 new line, all `core`.
 

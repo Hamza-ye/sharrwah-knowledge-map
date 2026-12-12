@@ -1,6 +1,6 @@
 # SH-100: notes (Shopify, 61 entries, effort high)
 
-Five structures, all their entries, read in observed-sh at `e38dc17e3` (the clone at `04de369da`, which changes none of them): `sidekick-quotas` (1), `sign-in-methods` (8), `signup-onboarding-questions` (5), `signup-router` (19) and `theme-editor-templates` (28). No earlier batch placed any of them, and `held_entries.py earlier` found no line on their own keys but the links' addresses and labels named below.
+Five structures, all their entries, read in observed-sh at `3cae5171c` (the clone at `07c5d8131`, which changes none of them): `sidekick-quotas` (1), `sign-in-methods` (8), `signup-onboarding-questions` (5), `signup-router` (19) and `theme-editor-templates` (28). No earlier batch placed any of them, and `held_entries.py earlier` found no line on their own keys but the links' addresses and labels named below.
 
 **Count by placement:** 61 entries in 68 lines. 57 entries are placed on a capability (64 lines), 4 are `out`, and none is `new`.
 

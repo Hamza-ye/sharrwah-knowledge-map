@@ -1,6 +1,6 @@
 # SH-80: Shopify's `mobile-app-navigation`, each node's first occurrence (notes)
 
-**The batch:** platform `shopify`, batch `SH-80`, effort `high`. Its 133 entries are the first occurrence of each node of `mobile-app-navigation`: the Shopify app's (com.shopify.mobile 10.2638.0) navigation screens on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device` and `packages`), at observed-sh `e38dc17e3`, from two labels:
+**The batch:** platform `shopify`, batch `SH-80`, effort `high`. Its 133 entries are the first occurrence of each node of `mobile-app-navigation`: the Shopify app's (com.shopify.mobile 10.2638.0) navigation screens on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device` and `packages`), at observed-sh `3cae5171c`, from two labels:
 - `tabs-and-more` (932 rows): run `20261005T022544Z-android-shopify-mobile`, step 2 (the Home screen of the paid store My Store, fake-demo-sharrwah, with the tab bar) and steps 8 to 24 (the More navigation, each section's sub navigation expanded in turn);
 - `more-orders` (55 rows): run `20261005T030027Z-android-shopify-mobile-2`, step 3 (the More navigation with Orders' sub navigation expanded).
 

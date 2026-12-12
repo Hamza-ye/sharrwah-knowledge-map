@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-68: notes
 
-130 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl` (one row per page; the entries' locators give its line and pointer). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-68`).
+130 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl` (one row per page; the entries' locators give its line and pointer). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-68`).
 - 1 to 18: the international pricing page of www.shopify.com/ae-ar (items.jsonl line 1): its terms entry, the hero, the fee table and its two FAQs;
 - 19 to 130: the ae-ar plans page (line 2): its terms entry, the hero, the four plan cards and their features, the always-included block, the POS Pro and Agentic cards, two figures, and the comparison table to its row 66 (Assign local domains). SH-69 begins at row 67.
 

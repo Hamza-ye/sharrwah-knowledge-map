@@ -1,6 +1,6 @@
 # SH-55: Winter '24, from Conversion's payments updates to Operations' lending and Balance (high)
 
-**What the batch is.** 81 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 6, `routes/($lang).editions.winter2024`), in the page's order:
+**What the batch is.** 81 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 6, `routes/($lang).editions.winter2024`), in the page's order:
 - Conversion, its last two `sectionGroups`: 'Conversion - S - Payments updates' (6 cards, entries 1 to 6) and 'Conversion - L - Storefront Performance' (1, entry 7). SH-54 held the first ten groups.
 - Channels, all thirteen groups: POS Terminal, POS Hardware, POS Extensibility, POS fulfillment and POS Software updates (entries 8 to 23); B2B Sales Reps and B2B (24 to 30); Collective/Faire (31 to 33); Marketplace Connect (34 to 36); Markets Pro, International and Markets (37 to 43).
 - Marketing, all nine groups: Audiences (44 to 46), Collabs (47 to 53, with 'Tik Tok for all US businesses'), Shop Campaigns (54 to 57), Shop (58 to 60), Marketing Tools (61 to 63), Reviews Platform (64 to 67), Reporting (68 to 70) and Other (71, 72).

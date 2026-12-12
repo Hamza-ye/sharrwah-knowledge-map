@@ -9,7 +9,7 @@
 
 ## Where to start, per repository
 
-**observed-sh, Shopify** (`/home/user/observed-sh`, at `9b047b08c`, which added `shopify/editions`; then at `e38dc17e3`, with the founder's eight new kinds of evidence; now at `04de369da`, with Shopify's vocabularies in Arabic, which the held pass's selection reads through the model's names; `held-vs-read.tsv`):
+**observed-sh, Shopify** (`/home/user/observed-sh`, at `d6418cdc2`, which added `shopify/editions`; then at `3cae5171c`, with the founder's eight new kinds of evidence; now at `07c5d8131`, with Shopify's vocabularies in Arabic, which the held pass's selection reads through the model's names; `held-vs-read.tsv`):
 1. `README.md`, its "Starting points";
 2. `docs/READING.md`, for what each kind of file holds and how it reads;
 3. `docs/GAPS.md`, for what isn't held and why;
@@ -31,7 +31,7 @@ Its denominators, by the ledger's own statuses:
 | `shopify.com` sitemap | 530 captured |
 | Community sitemaps | 340,642 not attempted |
 
-**Shopify's prices by country** are held at observed-sh `e38dc17e3`, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. It has 207 pages from 61 country sites: plans, POS and international.
+**Shopify's prices by country** are held at observed-sh `3cae5171c`, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. It has 207 pages from 61 country sites: plans, POS and international.
 - **What the pages hold:** each page's `loaderData.*.pricing` states its prices and terms: the Basic annual price, the minimum monthly price and its currency, the paid trial, the POS Pro price and the trial length. Each plan page's cards hold the plans' monthly prices.
 - **What the held pass reads:** the 18 English-language sites and the 3 Arabic ones (`held/selection.tsv`). The other 40 sites state the same lines in their own languages, as the coordinator measured on 31 October.
 - **Where the sites differ:** the comparison table has 103 rows on `www.shopify.com` and fewer on the other sites. The rows of the 40 sites in other languages aren't matched to the English ones.

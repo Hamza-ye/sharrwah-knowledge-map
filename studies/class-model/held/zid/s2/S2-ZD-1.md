@@ -1,4 +1,4 @@
-observed-sh@04de369da; observed-sa@b0bd0b163; other-product-class@0d79b794f; sharrwah-knowledge-map@3391c0ec6; woocommerce-11.2.1
+observed-sh@07c5d8131; observed-sa@b0bd0b163; other-product-class@0d79b794f; sharrwah-knowledge-map@3391c0ec6; woocommerce-11.2.1
 
 # S2-ZD-1: Zid, domains A to C, the held pass's second stage
 

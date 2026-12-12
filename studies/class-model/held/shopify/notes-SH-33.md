@@ -1,6 +1,6 @@
 # SH-33: Shopify's Help Center notes, the last 60, and the inventory adjustment reasons (high)
 
-**What the batch is.** 66 entries of two structures (observed-sh at `e38dc17e3`):
+**What the batch is.** 66 entries of two structures (observed-sh at `3cae5171c`):
 - 60 of `help-notes` (`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`, lines 3320 to 3968): the asides of the English `.md` pages whose class is `note note-plan` (37), `note note-staff-permissions` (3) or `note note-beta` (20), as `selection.tsv` reads them, from the POS offline checkout page (`sell-in-person/shopify-pos/selling-offline/offline-checkout`) to the Partners help's page on managing roles (`partners/manage-account/manage-users/roles/manage-roles`). I kept to SH-30's rules H1 to H13, SH-31's H14 to H20 (H18 as narrowed) and SH-32's H21 to H23, with their coordinator's checks, and to `review-H-rulings.md`'s last section.
 - 6 of `inventory-adjustment-reasons` (`structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available/items.jsonl`, lines 2 to 7): the options of the reason picker of the admin's adjust-available form, read with its `source.html` and the run `20261005T124111Z-journey-product-subroutes` (steps 14, 17 and 19, an inventory item's page on capture-plus). No batch had placed this structure.
 

@@ -1069,7 +1069,7 @@ On a copy holding only `b/RD1`, `merge_slices.py` merged 19 points and 301 rows.
 
 ## Second pass, RD1-S6
 
-Part RD1-S6 does, in RD1's work list, the capture round's 71 tasks, whose `why` begins "capture round" (27 and 28 October, after A2-SH-R1 and A2-SH-R2, observed-sh 19a5f6435), all of them Shopify's: one revisit, of S02-V-058 under S02-VP-05, and 70 place tasks, 26 under (a), 21 under (b) and 23 under (c). The revisit first, then the place tasks, by bullet, in the work list's order.
+Part RD1-S6 does, in RD1's work list, the capture round's 71 tasks, whose `why` begins "capture round" (27 and 28 October, after A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f), all of them Shopify's: one revisit, of S02-V-058 under S02-VP-05, and 70 place tasks, 26 under (a), 21 under (b) and 23 under (c). The revisit first, then the place tasks, by bullet, in the work list's order.
 
 ### The slice this part read (part RD1-S6)
 
@@ -2301,7 +2301,7 @@ None. The statements of these tasks that answer one of (e)'s questions do so for
 - S02-BC-358 says the store owner or users with the permission install a third-party sales channel's app. That this creates a channel, S02-VP-28's question, is a reading, marked in S02-V-484 and S02-V-485.
 - `place` tasks have no `done` line: the brief's `done` records revisit, reread and note tasks, and `unplaced.tsv` checks the rest. The message's "Record each task with `done` as usual" was read that way.
 
-## Second pass, RD2-S3: the capture round's tasks of RD2's work list (after A2-SH-R1 and A2-SH-R2, observed-sh 19a5f6435), bullet (e); shopify
+## Second pass, RD2-S3: the capture round's tasks of RD2's work list (after A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f), bullet (e); shopify
 
 Most statements of this round are observations of one store on one day, 27 October 2026. Each row they joined took its `kind` and `scope` again from all its statements (rule 6), and each `basis_evidence` added names the store, its plan, and the run and step: a run says what one store showed, not what every store does.
 
@@ -3729,7 +3729,7 @@ None. Every task named its statements, each was printed by id, and no point was 
 
 ## Second pass, RD3-S11: shopify, bullet f, the capture round's tasks
 
-**The slice.** The capture round's statements (A2-SH-R1 and A2-SH-R2, observed-sh 19a5f6435) were in no slice when this part started: `slices/` was last cut at 19:21 on 27 October, and `kinds.tsv` (23:25) held A2-SH-R1's statements but not A2-SH-R2's. `method/variants_edit.py` refuses a statement outside `slices/RD3/`. So this part ran the full check on a copy of S-02 in its scratch folder, which wrote the copy's `kinds.tsv`, and cut the copy's slices with `method/subject_slice.py`. The copy's `slices/RD3/` differs from the real one only by 58 added statements (this part's 38 `place` tasks and the revisit's 20 new leads) and 2 added terms: no line of the real slice changed or went. This part ran `variants_edit.py` on a scratch folder holding that slice, with `b/RD3` and `b/ranges.tsv` linked to the real ones, so every row was written to `b/RD3/` by the tool, under its lock. The real `slices/` and `kinds.tsv` are as they were: cutting them again is the coordinator's.
+**The slice.** The capture round's statements (A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f) were in no slice when this part started: `slices/` was last cut at 19:21 on 27 October, and `kinds.tsv` (23:25) held A2-SH-R1's statements but not A2-SH-R2's. `method/variants_edit.py` refuses a statement outside `slices/RD3/`. So this part ran the full check on a copy of S-02 in its scratch folder, which wrote the copy's `kinds.tsv`, and cut the copy's slices with `method/subject_slice.py`. The copy's `slices/RD3/` differs from the real one only by 58 added statements (this part's 38 `place` tasks and the revisit's 20 new leads) and 2 added terms: no line of the real slice changed or went. This part ran `variants_edit.py` on a scratch folder holding that slice, with `b/RD3` and `b/ranges.tsv` linked to the real ones, so every row was written to `b/RD3/` by the tool, under its lock. The real `slices/` and `kinds.tsv` are as they were: cutting them again is the coordinator's.
 
 ### Revisit S02-V-662 (shopify, S02-VP-69, the buyer's address form): was `gap` (S02-SH-G11)
 - The checker names S02-SH-1122 as answering S02-SH-G11, and `why` names no gap, so G11 is settled and goes.

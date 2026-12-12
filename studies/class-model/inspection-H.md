@@ -6,7 +6,7 @@
   - of the files above, only `method/held_vs_read.py` changed. It gained a ledger count (`ledgers()`), after the lines cited here, which shift by one;
   - `9d1369d3` added `method/held_amend.py`, the coordinator's converter from placements to evidence. B-4, B-6 and C-2 read it because it shows what will be done with the output;
   - `04aefe93` added "What a place of its own is" to `B-extent.md`'s conventions, which B-3 reads.
-- The evidence was read at observed-sh `19a5f6435`, observed-sa `b0bd0b16` and other-product-class `0d79b79`, through their guides first. The WooCommerce release was read at `/home/user/woocommerce-release/11.2.1/woocommerce`.
+- The evidence was read at observed-sh `f02a9da9f`, observed-sa `b0bd0b16` and other-product-class `0d79b79`, through their guides first. The WooCommerce release was read at `/home/user/woocommerce-release/11.2.1/woocommerce`.
 - Tests that write ran on copies of `studies/class-model/` in the scratchpad, with `CLASS_MODEL_DIR` set.
 
 Severity: **must fix** means an agent following the brief would write wrong placements, or the selection or the build loses evidence. **Should fix** means the output would be less consistent, harder to check, or more expensive than it needs to be. **Note** is for the record.

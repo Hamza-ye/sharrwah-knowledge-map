@@ -1,6 +1,6 @@
 # SH-83: Shopify's `mobile-app-settings-index`, the second half of its nodes' first occurrences (notes)
 
-**The batch:** platform `shopify`, batch `SH-83`, effort `high`. Its 107 entries are the first occurrence of each node of `mobile-app-settings-index` from the title of the result Authentication on: the Shopify app's (com.shopify.mobile 10.2638.0) search, with the query 'settings' and the filter Settings, on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device` and `packages`), at observed-sh `e38dc17e3`. One label, `search-settings`: run `20261005T022544Z-android-shopify-mobile`, steps 51 to 67 (`source/051.uia.xml` to `067.uia.xml`).
+**The batch:** platform `shopify`, batch `SH-83`, effort `high`. Its 107 entries are the first occurrence of each node of `mobile-app-settings-index` from the title of the result Authentication on: the Shopify app's (com.shopify.mobile 10.2638.0) search, with the query 'settings' and the filter Settings, on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device` and `packages`), at observed-sh `3cae5171c`. One label, `search-settings`: run `20261005T022544Z-android-shopify-mobile`, steps 51 to 67 (`source/051.uia.xml` to `067.uia.xml`).
 
 The repeats (SH-84) take these lines by `method/held_mobile_repeats.py`, so each line is written for the node wherever the screens show it. I ran the script's `--help` only.
 

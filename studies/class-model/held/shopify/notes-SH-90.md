@@ -1,6 +1,6 @@
 # Notes on SH-90 (shopify, effort high)
 
-75 entries of `plan-page-admin`, read at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-90`).
+75 entries of `plan-page-admin`, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-90`).
 - **1 to 61:** the rest of the admin's plan page at `settings/subscribe/select-plan` as the trial stores fake-demo-sharrwah and ibx5bt-xy rendered it on 30 September (runs `20260930T002940Z-sweep-trial` and `20260930T045741Z-sweep-trial2`, step 100): the comparison table from the row Create email campaigns (fake-demo-sharrwah's `items.jsonl`, line 193) to its last row, Plus Certified apps (line 393), then the page's five footnotes (lines 401 to 405).
 - **62 to 75:** the first fourteen items of ibx5bt-xy's admin frame (its `items.jsonl`, lines 1 to 14): the skip link, the top bar's logo, search, alerts count and store name, the logo's link, and the main navigation from Home to Content. SH-91 holds the rest of the frame.
 

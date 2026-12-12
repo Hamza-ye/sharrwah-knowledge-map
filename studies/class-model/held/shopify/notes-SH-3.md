@@ -1,6 +1,6 @@
 # SH-3: notes (Shopify, the last 6 entries of `admin-main-nav`, the 42 of `admin-metafield-types` and the first 39 of `admin-permission-tree`)
 
-Batch SH-3, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SH-2. Evidence: observed-sh at `e38dc17e3`. 87 entries, 97 lines in `placements-SH-3.tsv`:
+Batch SH-3, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SH-2. Evidence: observed-sh at `3cae5171c`. 87 entries, 97 lines in `placements-SH-3.tsv`:
 - 86 entries placed on capabilities, 1 `out`, none `new`;
 - 96 capability lines, 1 out line.
 

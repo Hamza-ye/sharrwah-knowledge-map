@@ -12,7 +12,7 @@
 
 Nothing here is built yet. `method/ql_qualities.py` and the changes in section 6 come before the brief's inspection, so the inspector can test them on fixtures, as the second stage's were.
 
-**What was read, at which commits:** this repository at `7b618bbf` (`PLAN.md`, `STATE.md`, `founder-decisions.tsv`, the briefs B-extent, H-held, S2-held and its design, `inspection-S2.md`, `architecture/plan.md` and `plan-review.md`, `merged/`, `held/selection.tsv`, the tools named below, `evidence/`); observed-sh at `04de369da`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`, their guides, registers, ledgers and runs' indexes, and a few structures' files, as named. The counts below are by scratch scripts kept in the drafting agent's scratchpad. Where a count rests on a pattern over labels or addresses, it is marked as a reading. `S2-held.md` and its tools are being revised from their inspection as this is written, so this design follows their form, not their final wording.
+**What was read, at which commits:** this repository at `7b618bbf` (`PLAN.md`, `STATE.md`, `founder-decisions.tsv`, the briefs B-extent, H-held, S2-held and its design, `inspection-S2.md`, `architecture/plan.md` and `plan-review.md`, `merged/`, `held/selection.tsv`, the tools named below, `evidence/`); observed-sh at `07c5d8131`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`, their guides, registers, ledgers and runs' indexes, and a few structures' files, as named. The counts below are by scratch scripts kept in the drafting agent's scratchpad. Where a count rests on a pattern over labels or addresses, it is marked as a reading. `S2-held.md` and its tools are being revised from their inspection as this is written, so this design follows their form, not their final wording.
 
 ## 1. The design in one view
 
@@ -89,7 +89,7 @@ Section 5's scenarios are ranked by the founder's quality order (`founder-decisi
 
 Counted from each repository's guides, registers, ledgers and run indexes, then checked with `held_index.py` for the addresses named. A count by a pattern on addresses is a reading: the pattern finds words in addresses, not things.
 
-**observed-sh, Shopify** (`04de369da`):
+**observed-sh, Shopify** (`07c5d8131`):
 - **Trust, security and compliance:**
   - `structures/shopify/compliance-reports/`: 8 documents, 58 page items: two SOC 3 reports, a PCI DSS attestation of compliance for service providers (v4.0.1), and five ASV scan reports (its `documents.jsonl`; its register row: "the SOC 3 reports A1-2026 and A2-2025 (17 pages each ...)").
   - shopify.com's sitemap (`index/ledger/sitemap--shopify-com-sitemap.tsv`, 555 entries): `security/pci-compliant`, `security-response`, `shopify-security.pub` and `security/transparency-report` with its eight yearly reports, all `captured`. `https://www.shopify.com/security` itself is in no sitemap and not held (`held_index.py`).

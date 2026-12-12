@@ -30,6 +30,7 @@
 | `quote_check.py` | Is a quote found, word for word, in its cited source, and, for a web page, in the page as it renders or only in its source? Shared by the checkers, and run alone to test a statement or a quote before it is written, a batch of them at once, or to print a source's text as the checker sees it. |
 | `source_kinds.py` | The kind of a cited source, assigned by rule (`PLAN.md`, section 6, the test form). |
 | `warc_text.py` | Prints one record of a fetch archive held in git. |
+| `observed_archive.py` | Fetches from observed-sh's release raw-1 the fetch archives its citations name that observed-sh no longer holds in git, into `$OBSERVED_SH_ARCHIVE` (else `/home/user/observed-sh-archive`), each checked against observed-sh's `index/SHA256SUMS`; `quote_check.py` reads them from there. |
 | `corpus_search.py` | Searches a platform's held text in every language it holds, for a claim of absence (`PLAN.md`, section 6). |
 | `runs_corpus.py` | The observed repositories' runs, as documents for `corpus_search.py`. |
 | `count_tokens.py` | Counts the tokens an agent run processed, once per request (`PLAN.md`, Stage 4). |

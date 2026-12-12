@@ -1,6 +1,6 @@
 # SH-1: notes (Shopify, `account-organization` and the first 128 entries of `admin-home-setup`)
 
-Batch SH-1, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SA-56 (nested gates joined with ` and `). Evidence: observed-sh at `e38dc17e3`. 130 entries, 193 lines in `placements-SH-1.tsv`:
+Batch SH-1, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SA-56 (nested gates joined with ` and `). Evidence: observed-sh at `3cae5171c`. 130 entries, 193 lines in `placements-SH-1.tsv`:
 - 114 entries placed on capabilities only, 2 on capabilities and a new thing, 14 `out`;
 - 177 capability lines, 2 new lines, 14 out lines.
 

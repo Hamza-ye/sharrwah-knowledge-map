@@ -5,7 +5,7 @@
 **What was read, and at which commits:**
 - this repository at `95fd2916`: the brief, `studies/class-model/seed/`, `studies/concern-map/` and `questions/Q1-concern-map.md`, with `reports/intent-review.md` for the step's reason;
 - for single checks: `PLAN.md`, `STATE.md` and `founder-decisions.tsv`;
-- the evidence repositories, for their layout and commits only: observed-sh at `19a5f6435`, observed-sa at `b0bd0b16`, and other-product-class at `0d79b794`.
+- the evidence repositories, for their layout and commits only: observed-sh at `f02a9da9f`, observed-sa at `b0bd0b16`, and other-product-class at `0d79b794`.
 
 Counts come from read-only `python3 -I` scripts over those files. Line numbers are the brief's at `95fd2916`. A judgement of mine is marked **Reading**.
 
@@ -263,7 +263,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
     - `bigcommerce/structures/` holds `settings-list`, `plan-comparison`, `channel-catalog` and others.
   - `km-source-types.tsv` line 5: IDX is "A finding aid only, never evidence on its own".
   - Q1's inventory lists: no `admin-navigation` list for Zid or BigCommerce.
-  - Q1's citations are at observed-sh `b46731d0` (2,315) and `e49840729` (1,732), and at observed-sa `145f137` (2,704). The clones' heads are now observed-sh `19a5f6435` and observed-sa `b0bd0b16`.
+  - Q1's citations are at observed-sh `b46731d0` (2,315) and `e49840729` (1,732), and at observed-sa `145f137` (2,704). The clones' heads are now observed-sh `f02a9da9f` and observed-sa `b0bd0b16`.
 - **Verdict: must fix.**
   - Point at `structures/`, reached through each repository's `README.md`.
   - Pin each repository's commit.
@@ -537,7 +537,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
 - **Problem:** `statements.tsv` gives the structure but not the commit, and Shopify's citations use two commits. Without `citations.tsv`, an agent reads whatever commit the clone has checked out, which is a later one.
 - **Evidence:**
   - Shopify's `structure` values never carry a commit (0 of 3,005 rows). For example, `structures/shopify/admin-router` appears without one, while its citation SH-S-5006 is `observed-sh@e49840729:structures/shopify/admin-router/items…`.
-  - Shopify's citations are at `b46731d0` (2,315) and `e49840729` (1,732). The clone's head is `19a5f6435`.
+  - Shopify's citations are at `b46731d0` (2,315) and `e49840729` (1,732). The clone's head is `f02a9da9f`.
   - Only Salla's `structure` values carry the commit (2,244 rows, `observed-sa@145f137:…`).
 - **Verdict: must fix.** Add each platform's `citations.tsv` to both read lists, and say: "read a structure at the commit in its citation's `source`, with `git show <commit>:<path>`".
 

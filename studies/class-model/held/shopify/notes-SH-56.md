@@ -1,6 +1,6 @@
 # SH-56: Winter '24, from Operations' Financial Services to Developer's App Development (high)
 
-**What the batch is.** 83 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 6, `routes/($lang).editions.winter2024`), in the page's order:
+**What the batch is.** 83 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 6, `routes/($lang).editions.winter2024`), in the page's order:
 - Operations (`pageSections/3`), its last twelve `sectionGroups`, 5 to 16: Financial Services (entries 1, 2), Tax and Tax updates (3 to 6), Admin/Mobile App (7 to 9), Admin (10 to 14), Flow (15 to 18), Ship like a pro and the two Shipping/Fulfillment groups (19 to 27), Exchanges (28), App Store and Apps (29 to 32). SH-55 held groups 0 to 4.
 - Developer (`pageSections/4`), its groups 1 to 16 (5 and 15 hold no product): OS 3.0 and Liquid Dev (33 to 40), Hydrogen and Hydrogen/CA API (41 to 51), Customer Accounts (52), the two Checkout Extensions groups (53 to 62), Variants (63), Shipping Functions/Discounts/Reducer (64 to 66), Discount/Fulfillment/Marketing APIs (67 to 72), Store Credit (73), Shopify Flow (74 to 76), UI extensions (77 to 79) and App Development (80 to 83). SH-57 begins with group 17, 'Developer - DevX - M - Webhooks and Functions'.
 

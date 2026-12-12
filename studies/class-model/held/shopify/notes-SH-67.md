@@ -3,7 +3,7 @@
 ## What I read
 
 - The brief (`briefs/H-held.md`), the structure's digest (`held/rules/editions-page-data.md`, section 6 included) and the last section of `held/review-H-rulings.md`.
-- observed-sh at `e38dc17e3`: `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `shopify/editions` and `shopify/editions-page-data`, and the selection rows. The evidence map's Shopify part and its faults; B-extent's "Cells and evidence" and "Conventions from the dry run".
+- observed-sh at `3cae5171c`: `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `shopify/editions` and `shopify/editions-page-data`, and the selection rows. The evidence map's Shopify part and its faults; B-extent's "Cells and evidence" and "Conventions from the dry run".
 - Earlier batches' notes, only where the digest sends a case:
   - SH-66, its rules E135 to E144 and the coordinator's check, since my Developer cards repeat its merchant cards;
   - SH-62's E102 (Shop's own features), SH-61's E94 and SH-64's E117 (Managed Markets lists), SH-58's E67 (an API's field).

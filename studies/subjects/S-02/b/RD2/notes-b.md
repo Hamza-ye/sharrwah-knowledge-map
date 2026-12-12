@@ -590,7 +590,7 @@ None. The statements of these tasks that answer one of (e)'s questions do so for
 - S02-BC-358 says the store owner or users with the permission install a third-party sales channel's app. That this creates a channel, S02-VP-28's question, is a reading, marked in S02-V-484 and S02-V-485.
 - `place` tasks have no `done` line: the brief's `done` records revisit, reread and note tasks, and `unplaced.tsv` checks the rest. The message's "Record each task with `done` as usual" was read that way.
 
-## Second pass, RD2-S3: the capture round's tasks of RD2's work list (after A2-SH-R1 and A2-SH-R2, observed-sh 19a5f6435), bullet (e); shopify
+## Second pass, RD2-S3: the capture round's tasks of RD2's work list (after A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f), bullet (e); shopify
 
 Most statements of this round are observations of one store on one day, 27 October 2026. Each row they joined took its `kind` and `scope` again from all its statements (rule 6), and each `basis_evidence` added names the store, its plan, and the run and step: a run says what one store showed, not what every store does.
 

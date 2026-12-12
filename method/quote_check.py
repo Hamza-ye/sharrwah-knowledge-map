@@ -14,7 +14,7 @@
 #   python3 -I method/quote_check.py --text SOURCE [LOCATOR] [CAPTURE_RUN ...]
 # prints the source's text with its markup removed, as the checker matches quotes against it: a page held only as
 # raw HTML reads as text, so it costs a reader far less than the HTML.
-import csv, html, io, json, os, re, subprocess, sys, unicodedata
+import csv, hashlib, html, io, json, os, re, subprocess, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 csv.field_size_limit(10**9)
@@ -127,6 +127,24 @@ class Sources:
             texts.append(html_text(raw))
         return texts, ""
 
+    def archive_file(self, root, rel):
+        """A fetch archive observed-sh no longer holds in git (its WARCs left its history for its release raw-1 on
+        2026-11-09): read from the folder method/observed_archive.py fills, and only if its sha256 is the one
+        observed-sh's own index/SHA256SUMS states."""
+        if root != self.roots.get("observed-sh"):
+            return None, "not held in git at that commit"
+        path = os.path.join(os.environ.get("OBSERVED_SH_ARCHIVE", "/home/user/observed-sh-archive"), rel)
+        if not os.path.isfile(path):
+            return None, f"not held in git at that commit, nor fetched into {path} (method/observed_archive.py)"
+        if "sums" not in self.cache:
+            p = subprocess.run(["git", "-C", root, "show", "HEAD:index/SHA256SUMS"], capture_output=True)
+            self.cache["sums"] = {l.split(None, 1)[1].lstrip("*").strip(): l.split(None, 1)[0]
+                                  for l in p.stdout.decode("utf-8", "replace").splitlines() if len(l.split(None, 1)) == 2}
+        data = open(path, "rb").read()
+        if hashlib.sha256(data).hexdigest() != self.cache["sums"].get(rel):
+            return None, f"{path}'s sha256 is not the one observed-sh's index/SHA256SUMS states for {rel}"
+        return io.BytesIO(data), ""
+
     def warc_texts(self, root, commit, rel, locator):
         """A record of a fetch archive, at the offset the citation's locator gives."""
         from warc_text import read_record_fp, html_text as warc_html_text
@@ -135,9 +153,12 @@ class Sources:
             return None, "a fetch archive is cited with its record's offset as the locator"
         if commit:
             p = subprocess.run(["git", "-C", root, "show", f"{commit}:{rel}"], capture_output=True)
-            if p.returncode != 0:
-                return None, f"git show {commit}:{rel} failed in {root}"
-            fp = io.BytesIO(p.stdout)
+            if p.returncode == 0:
+                fp = io.BytesIO(p.stdout)
+            else:
+                fp, why = self.archive_file(root, rel)
+                if fp is None:
+                    return None, f"git show {commit}:{rel} failed in {root}; {why}"
         else:
             path = os.path.join(root, rel)
             if not os.path.isfile(path):

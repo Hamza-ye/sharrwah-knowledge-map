@@ -1,6 +1,6 @@
 # SH-35: Shopify's merchant changelog, posts 131 to 260 (notes)
 
-**The batch:** platform `shopify`, batch `SH-35`, effort `high`. Its 130 entries are posts 131 to 260 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 131 to 260 (positions 130 to 259), at observed-sh `e38dc17e3`. They are dated 27 April 2026 back to 20 November 2025, and all come from the run `20261007T071251Z-published-changelog-posts`.
+**The batch:** platform `shopify`, batch `SH-35`, effort `high`. Its 130 entries are posts 131 to 260 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 131 to 260 (positions 130 to 259), at observed-sh `3cae5171c`. They are dated 27 April 2026 back to 20 November 2025, and all come from the run `20261007T071251Z-published-changelog-posts`.
 
 **What I read:** the brief, and what it names:
 - the evidence map;

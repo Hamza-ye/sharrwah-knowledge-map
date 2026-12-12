@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-70: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-70`).
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-70`).
 - **1 to 24:** the rest of www.shopify.com/ae-ar's POS page (items.jsonl line 3):
   - `posLiteVsProPlans`, PosLite and PosPro with their features (1 to 13);
   - 'كيفية البدء' and its three blocks (14 to 17);

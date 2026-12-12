@@ -1,6 +1,6 @@
 # SH-34: Shopify's merchant changelog, posts 1 to 130 (notes)
 
-**The batch:** platform `shopify`, batch `SH-34`, effort `high`. Its 130 entries are the first 130 posts of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 1 to 130 (positions 0 to 129), at observed-sh `e38dc17e3`. They are dated 6 October 2026 back to 28 April 2026, and all come from the run `20261007T071251Z-published-changelog-posts`.
+**The batch:** platform `shopify`, batch `SH-34`, effort `high`. Its 130 entries are the first 130 posts of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 1 to 130 (positions 0 to 129), at observed-sh `3cae5171c`. They are dated 6 October 2026 back to 28 April 2026, and all come from the run `20261007T071251Z-published-changelog-posts`.
 
 **No batch had placed this structure before this one.** No placements of `merchant-changelog` existed. `held_entries.py earlier` printed no line for any key of the batch, at the start and again at the end, when SH-8's placements had appeared. So the rules below were made here. SH-35 to SH-46 hold the rest of the structure (about 1,500 posts, since 2018), and these rules are written for them.
 

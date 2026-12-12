@@ -1,7 +1,7 @@
 # SH-29: Shopify `flow-connectors`, entries 131 to 196, and `flow-workflow-limits`
 
 **The batch:** 67 entries.
-- **`flow-connectors`, 66:** the last 66 of the structure's 196 entries, the connector Shopify's actions `actionTasks/34` (Submit fulfillment request) to `actionTasks/99` (Get market data), in `structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, line 3 (observed-sh at `e38dc17e3`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`). SH-28 placed the first 130.
+- **`flow-connectors`, 66:** the last 66 of the structure's 196 entries, the connector Shopify's actions `actionTasks/34` (Submit fulfillment request) to `actionTasks/99` (Get market data), in `structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, line 3 (observed-sh at `3cae5171c`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`). SH-28 placed the first 130.
   - 39 are prefixed `shopify::admin::`;
   - 26 are prefixed `shopify::flow::`: the 24 Get data actions `shopify::flow::fetch::*`, Look up customer in segment and Get analytics data;
   - 1 is prefixed `shopify::iris::`, Send Shopify alert for errors.

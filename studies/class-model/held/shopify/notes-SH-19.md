@@ -1,6 +1,6 @@
 # SH-19: Shopify's `admin-router-changes`, 81 entries (notes)
 
-The batch is the repository's derived table of what changed between the two held versions of the admin's router: `derived/admin-router-changes/router-577b0ff35365..router-dd413330f40a.jsonl` in observed-sh at `e38dc17e3`, the version of 2026-09-29 (`structures/shopify/admin-router/`) against that of 2026-10-07 (`structures/shopify/admin-router-versions/router-dd413330f40a/`). Each entry is one route: 11 added, 1 removed, 69 changed (`structures/REGISTER.tsv`, row `shopify/admin-router-versions`). The rules are the router's digest (`held/rules/admin-router.md`, its section 6 included) and the rulings' last section.
+The batch is the repository's derived table of what changed between the two held versions of the admin's router: `derived/admin-router-changes/router-577b0ff35365..router-dd413330f40a.jsonl` in observed-sh at `3cae5171c`, the version of 2026-09-29 (`structures/shopify/admin-router/`) against that of 2026-10-07 (`structures/shopify/admin-router-versions/router-dd413330f40a/`). Each entry is one route: 11 added, 1 removed, 69 changed (`structures/REGISTER.tsv`, row `shopify/admin-router-versions`). The rules are the router's digest (`held/rules/admin-router.md`, its section 6 included) and the rulings' last section.
 
 ## 1. Who placed what
 

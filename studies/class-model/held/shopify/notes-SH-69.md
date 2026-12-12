@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-69: notes
 
-83 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-69`).
+83 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-69`).
 - **1 to 28:** the rest of www.shopify.com/ae-ar's plans page (items.jsonl line 2):
   - the comparison table from 'تقدير الرسوم والضرائب وتحصيلها' to its end (rows 68 and 70 to 84 of 84, counted from 1; row 69, the note '*يتطلب Shopify Payments', is SH-68's SH-E-94cbf0aa);
   - the eight FAQs (`accordionItems`);

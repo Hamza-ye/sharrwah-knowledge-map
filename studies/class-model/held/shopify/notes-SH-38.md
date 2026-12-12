@@ -1,6 +1,6 @@
 # SH-38: Shopify's merchant changelog, posts 521 to 650 (notes)
 
-**The batch:** platform `shopify`, batch `SH-38`, effort `high`. Its 130 entries are posts 521 to 650 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 521 to 650 (positions 520 to 649), at observed-sh `e38dc17e3`. They are dated 5 March 2025 back to 28 August 2024, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`, in the order SH-34's notes describe.
+**The batch:** platform `shopify`, batch `SH-38`, effort `high`. Its 130 entries are posts 521 to 650 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 521 to 650 (positions 520 to 649), at observed-sh `3cae5171c`. They are dated 5 March 2025 back to 28 August 2024, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`, in the order SH-34's notes describe.
 
 **What I read:** the brief, and what it names:
 - the evidence map;

@@ -1,6 +1,6 @@
 # SH-26: notes
 
-**The batch:** 81 entries of two Shopify structures (observed-sh, cited at `e38dc17e3` as the entries are; read at `04de369da`). Effort `high`.
+**The batch:** 81 entries of two Shopify structures (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`). Effort `high`.
 - **`dev-docs-nav`, entries 1–33, the last 33 of its 119:** `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, lines 28 to 48: the Payments Apps API (1–3), POS UI extensions (4), Shop (5–8), Shop Minis (9), Shop SDK (10), Shopify App React Router (11), Shopify App Remix (12), Shopify CLI (13), ShopifyQL (14), Storefront events and actions (15), Storefront web components (16), the Storefront API (17–22), the Web Pixels API (23), the Apps docs' headings (24–30, line 47) and the Storefronts docs' headings (31–33, line 48).
 - **`dev-nav`, entries 34–81, the first 48 of its 102:** `structures/shopify/dev-nav/`: the top bar of `https://shopify.dev/docs/agents` (`shopify.dev_docs_agents.top`, 34–46), the Agents sidebar (`shopify.dev_docs_agents`, 47–71) and the first ten items of the Apps sidebar (`shopify.dev_docs_apps_build`, lines 1–10, entries 72–81).
 

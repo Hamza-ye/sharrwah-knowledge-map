@@ -9,7 +9,7 @@
   - `held/batches.tsv`, `held/selection.tsv`, and the entries of the kinds the dry run didn't hold, with their sources.
 - **Pinned:**
   - every line number is at `657cd861`, the head when this ran. `B-extent.md` is unchanged since `04aefe93`;
-  - the evidence was read at observed-sh `19a5f6435`, observed-sa `b0bd0b16` and other-product-class `0d79b79`, through their guides first, and the WooCommerce release at `/home/user/woocommerce-release/11.2.1/woocommerce` (cited `woocommerce-11.2.1:<path>`).
+  - the evidence was read at observed-sh `f02a9da9f`, observed-sa `b0bd0b16` and other-product-class `0d79b79`, through their guides first, and the WooCommerce release at `/home/user/woocommerce-release/11.2.1/woocommerce` (cited `woocommerce-11.2.1:<path>`).
 - **Tests that write** ran on a copy of `studies/class-model/` in the session's scratchpad, with `CLASS_MODEL_DIR` set. BC-1's and ZD-1's placement files were removed from the copy. The inspector didn't read them, nor the calibration's batches (BC-CH, BC-CX, ZD-CH, ZD-CX).
 
 Severity, as in `inspection-H.md`:

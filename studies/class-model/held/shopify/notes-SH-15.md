@@ -1,6 +1,6 @@
 # SH-15: notes
 
-Shopify's `admin-router`, 130 entries: items 832 to 995 of `structures/shopify/admin-router/items.jsonl` (observed-sh at `e38dc17e3`), the sections Orders (entries 1 to 50, from the draft orders) and OrganizationSettings (entries 51 to 130, up to the partner payouts of its second tree). Effort `high`.
+Shopify's `admin-router`, 130 entries: items 832 to 995 of `structures/shopify/admin-router/items.jsonl` (observed-sh at `3cae5171c`), the sections Orders (entries 1 to 50, from the draft orders) and OrganizationSettings (entries 51 to 130, up to the partner payouts of its second tree). Effort `high`.
 
 ## What I read
 

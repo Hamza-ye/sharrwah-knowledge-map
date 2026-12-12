@@ -5,10 +5,10 @@
 **Why there is a gap:**
 - The model's cells cite the concern map, and the landed subjects' statements that the points amended in.
 - The concern map was finished on 12 October 2026 (commit `8df2a239`). It read observed-sh at `b46731d0` and `e49840729` (9 and 11 October), observed-sa at `145f137` (9 October), and the public pages of Zid, BigCommerce and WooCommerce, captured in this repository.
-- Captures after 12 October never reached the model. That includes observed-sh to `19a5f6435` and observed-sa to `b0bd0b16` (both 28 October), and all of other-product-class: Zid's dashboard from 28 October, BigCommerce's and WooCommerce's from 29 October.
+- Captures after 12 October never reached the model. That includes observed-sh to `f02a9da9f` and observed-sa to `b0bd0b16` (both 28 October), and all of other-product-class: Zid's dashboard from 28 October, BigCommerce's and WooCommerce's from 29 October.
 - The extent's plan built the model from the concern map without checking it against what the repositories hold today. That was the coordinator's miss.
 
-## The measure, at observed-sh `19a5f6435`, observed-sa `b0bd0b16` and other-product-class `0d79b79`
+## The measure, at observed-sh `f02a9da9f`, observed-sa `b0bd0b16` and other-product-class `0d79b79`
 
 | | Shopify | Salla | Zid | BigCommerce | WooCommerce |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # SH-63: notes
 
-Batch SH-63: 84 entries of Shopify's `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`). They are Summer 2025's developer collection Extensions (`developerCollections[4]`, line 9, entries 1 to 10), then Winter 2026 (line 10) from its first section, Sidekick, through Marketing's `text-list-4` (entries 11 to 84). Winter 2026's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) opens SH-64.
+Batch SH-63: 84 entries of Shopify's `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`). They are Summer 2025's developer collection Extensions (`developerCollections[4]`, line 9, entries 1 to 10), then Winter 2026 (line 10) from its first section, Sidekick, through Marketing's `text-list-4` (entries 11 to 84). Winter 2026's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) opens SH-64.
 
 What I read:
 - the brief (`briefs/H-held.md`);

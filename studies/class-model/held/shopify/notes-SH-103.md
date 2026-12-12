@@ -4,7 +4,7 @@
 - `translatable-resources` (33): Translate & Adapt's home in the admin, held from run `20261007T131249Z-journey-shopify-apps-2`, step 11's frame (`steps/011.frame-0.aria.yaml`). The page is at `admin.shopify.com/store/capture-plus/apps/translate-and-adapt/?shopLocale=en&market=canada`, its frame `app-iframe` at `store-localization.shopifyapps.com` (`actions.jsonl`, step 11).
 - `ui-extension-targets` (9): the admin and POS targets of `@shopify/ui-extensions`, by the selection's rule `latest:target`.
 
-Evidence cited at observed-sh `e38dc17e3`, as the entries are.
+Evidence cited at observed-sh `3cae5171c`, as the entries are.
 
 **Count by placement:** 42 entries in 48 lines.
 - `capability`: 36 entries, 42 lines. Six entries take two lines each: SH-E-b9fd7154, SH-E-a21f1e24, SH-E-0dbd2476, SH-E-d2531436, SH-E-1e0ccd75 and SH-E-c84a6808.

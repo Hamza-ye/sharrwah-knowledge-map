@@ -1,6 +1,6 @@
 # SH-48: Shopify’s `editions`, Fall 2026, from Payments to Fulfillment (96 entries)
 
-The batch reads `shopify/editions` at observed-sh `e38dc17e3`, `structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`: the rendered page's sections Payments, Operations, Shop, Marketing and Fulfillment, whole (96 entries, from the heading Payments to the last Fulfillment card; SH-49 starts at Developer). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` (`source.html`). It follows SH-47's rules R47.1 to R47.6, as the coordinator's check after SH-47 narrowed R47.1, the Editions digest (`held/rules/editions-page-data.md`, its section 6 included) and the rulings in `review-H-rulings.md`'s last section.
+The batch reads `shopify/editions` at observed-sh `3cae5171c`, `structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`: the rendered page's sections Payments, Operations, Shop, Marketing and Fulfillment, whole (96 entries, from the heading Payments to the last Fulfillment card; SH-49 starts at Developer). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` (`source.html`). It follows SH-47's rules R47.1 to R47.6, as the coordinator's check after SH-47 narrowed R47.1, the Editions digest (`held/rules/editions-page-data.md`, its section 6 included) and the rulings in `review-H-rulings.md`'s last section.
 
 96 entries, 160 lines:
 - 90 entries on capabilities only;

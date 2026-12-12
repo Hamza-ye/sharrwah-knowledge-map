@@ -10,7 +10,7 @@ Nothing here is built yet. `method/s2_held.py` and the changes in section 3 come
 
 **Revised on 31 October 2026, after `inspection-S2.md`:** the brief, this design and the tools take each of its findings, with the coordinator's decisions on S2I-5, S2I-11, S2I-19, S2I-21 and S2I-30. The last section, "The inspection's findings and how each was taken", gives one line per finding. The sections below are corrected where a finding changes them.
 
-**What was read, at which commits:** this repository at `ae0e8343` (`PLAN.md`, `STATE.md`, `founder-decisions.tsv`, the briefs, the tools, `merged/`, `held/`); observed-sh at `04de369da`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`, their guides only. The counts below come from `merged/cells.tsv` and `merged/kinds.tsv` at `ae0e8343`, and from a scratch parse of the held pass's notes (section 4).
+**What was read, at which commits:** this repository at `ae0e8343` (`PLAN.md`, `STATE.md`, `founder-decisions.tsv`, the briefs, the tools, `merged/`, `held/`); observed-sh at `07c5d8131`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`, their guides only. The counts below come from `merged/cells.tsv` and `merged/kinds.tsv` at `ae0e8343`, and from a scratch parse of the held pass's notes (section 4).
 
 ## 1. The design in one view
 

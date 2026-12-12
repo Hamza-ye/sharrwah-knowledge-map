@@ -1,6 +1,6 @@
 # SH-47: Shopify's `editions`, Fall 2026, entries 1 to 80
 
-The batch reads `shopify/editions` at observed-sh `e38dc17e3`, `structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`: the rendered page's text blocks in document order, from the page's opening through the sections Agentic, Sidekick, Online and Merchandising into Retail (its first 20 cards; SH-48 goes on from there). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` (`source.html`). No earlier batch placed this structure. Its rules are the Editions page data's (`held/rules/editions-page-data.md`, with its section 6, E59 to E124) and the rulings in `review-H-rulings.md`'s last section.
+The batch reads `shopify/editions` at observed-sh `3cae5171c`, `structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`: the rendered page's text blocks in document order, from the page's opening through the sections Agentic, Sidekick, Online and Merchandising into Retail (its first 20 cards; SH-48 goes on from there). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` (`source.html`). No earlier batch placed this structure. Its rules are the Editions page data's (`held/rules/editions-page-data.md`, with its section 6, E59 to E124) and the rulings in `review-H-rulings.md`'s last section.
 
 80 entries, 129 lines: 76 entries on capabilities only, 3 with a `new` line beside their capabilities, 1 `out`.
 

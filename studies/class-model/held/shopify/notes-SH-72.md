@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-72: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-72`).
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-72`).
 - **1 to 12:** the rest of www.shopify.com/ae's plans page (items.jsonl line 5, https://www.shopify.com/ae/pricing):
   - the eight FAQs (`content.faqs.accordion.accordionItems`, 1 to 8);
   - the disclaimer `apyDisclaimer` (9) and its list of three footnotes (10 Balance, 11 Credit, 12 Capital).

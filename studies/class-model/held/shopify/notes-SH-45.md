@@ -1,6 +1,6 @@
 # SH-45: notes
 
-Shopify's `merchant-changelog`, 130 posts from 15 June 2020 ("The Google Shopping app is now the Google channel") back to 4 April 2019, at observed-sh `e38dc17e3`. Effort `high`.
+Shopify's `merchant-changelog`, 130 posts from 15 June 2020 ("The Google Shopping app is now the Google channel") back to 4 April 2019, at observed-sh `3cae5171c`. Effort `high`.
 
 **What I read.** The brief; the structure's digest, `held/rules/merchant-changelog.md`, whole, and again after it changed on disk during the batch (section 6 gained SH-44's C44.1 to C44.7 and "Makers found since the table"); the last section of `review-H-rulings.md`; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the structure's `REGISTER.tsv` row (no `ledger-summary.tsv` row names the changelog); the structure's `selection.tsv` row and `show --meta`; B-extent's "Cells and evidence" and "Conventions from the dry run"; the evidence map. I read no batch's notes file: the digest covered the cases, and for precedents I used `earlier`, `makers`, `cells` and greps of earlier batches' placements (SH-34 to SH-44, SH-50s, SH-69, SH-72), each cited in the line that follows it. No post's page or run step was read beyond its entry: each post's own text settled its lines, so no source disagreed with an item and no run step adds a lead for the second stage.
 

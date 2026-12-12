@@ -1,6 +1,6 @@
 # SH-41: Shopify's merchant changelog, posts 911 to 1040 (notes)
 
-**The batch:** platform `shopify`, batch `SH-41`, effort `high`. Its 130 entries are posts 911 to 1040 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 911 to 1040 (positions 910 to 1039), at observed-sh `e38dc17e3`. They are dated 28 August 2023 back to 23 March 2023, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`.
+**The batch:** platform `shopify`, batch `SH-41`, effort `high`. Its 130 entries are posts 911 to 1040 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 911 to 1040 (positions 910 to 1039), at observed-sh `3cae5171c`. They are dated 28 August 2023 back to 23 March 2023, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`.
 
 **What I read:** the brief, and what it names:
 - the evidence map;

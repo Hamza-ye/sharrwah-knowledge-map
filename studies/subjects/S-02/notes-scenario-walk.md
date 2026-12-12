@@ -188,23 +188,23 @@ The source shown is each statement's first citation, as the slice prints it. A U
 
 | Statement | Kind | Source |
 | --- | --- | --- |
-| S02-SH-280 | shipped | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:raw/runs/20260930T002617Z-graphql-introspection/fetch.warc.gz |
-| S02-SH-142, S02-SH-143, S02-SH-147 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/customizations/business-entities.md |
-| S02-SH-318 | observed | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:raw/runs/20261005T090923Z-journey-settings-general/steps/001.text.txt |
-| S02-SH-1146, S02-SH-1149 | stated | observed-sh@19a5f6435a6dd49b6f4f62d37a5fe8d7c47f950c:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/onboarding/selling-with-multiple-entities.md |
+| S02-SH-280 | shipped | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:raw/runs/20260930T002617Z-graphql-introspection/fetch.warc.gz |
+| S02-SH-142, S02-SH-143, S02-SH-147 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/customizations/business-entities.md |
+| S02-SH-318 | observed | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:raw/runs/20261005T090923Z-journey-settings-general/steps/001.text.txt |
+| S02-SH-1146, S02-SH-1149 | stated | observed-sh@f02a9da9fdc2848518024a5b3398c2eb86f795da:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/onboarding/selling-with-multiple-entities.md |
 | S02-ZD-367; S02-ZD-371 | official page | https://zid.eg/ar/legal/terms-conditions/ |
 | S02-ZD-383; S02-ZD-384 | official page | https://zid.eg/ar/legal/privacy-policy/ |
 | S02-ZD-120 | stated | https://help.zid.sa/jahez/ |
 | S02-SA-134 | stated | observed-sa@4ca2e896a729215f422a137a364e7e9488610ba3:structures/salla/help-articles/en/texts.jsonl |
 | S02-BC-128; S02-BC-081 | stated | through S02-V-230 and S02-V-228 (`variants.tsv`) |
-| S02-SH-109 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/getting-started/market-types.md |
-| S02-SH-198 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/rollouts/managing-rollouts.md |
-| S02-SH-183 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/customizations/local-currencies.md |
+| S02-SH-109 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/getting-started/market-types.md |
+| S02-SH-198 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/rollouts/managing-rollouts.md |
+| S02-SH-183 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/customizations/local-currencies.md |
 | S02-SH-035 | stated | sharrwah-knowledge-map@0189968256432898fd8ec48937109901f18a6412:evidence/product-class/runs/20261011T061248Z-q1-shopify-sources/items/073-help.shopify.com/text.txt |
-| S02-SH-189 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/discounts-and-gift-cards.md |
+| S02-SH-189 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/discounts-and-gift-cards.md |
 | S02-BC-224 | stated | https://support.bigcommerce.com/s/article/Connecting-with-Stripe-OCS?language=en_US |
 | S02-SA-145; S02-SA-150 | stated | help.salla.sa, the UAE's and Kuwait's payout articles (first citations as the slice prints them) |
-| S02-SH-625 | stated | observed-sh@febbf6c98a1f2a464bb92bd97856b8ba070f3185:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/privacy-and-security/privacy/international-data-transfers/onward-transfers.md |
+| S02-SH-625 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/privacy-and-security/privacy/international-data-transfers/onward-transfers.md |
 | S02-SH-621 | official page | https://www.shopify.com/legal/dpa |
 | S02-ZD-468; S02-ZD-471 | observed | other-product-class@f44be3f3c97f5863cd58e56d1bf40f41ea3bf45f:zid/raw/runs/20261028T170107Z-devstore-markets-en/: the business address saved as Kuwait (S02-ZD-468); the Main Market, primary, SAR, `"countries": ["SA"]` (S02-ZD-471) |
 

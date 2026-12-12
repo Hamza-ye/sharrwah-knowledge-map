@@ -1,6 +1,6 @@
 # SH-98: Shopify's `shop-request-details` (last 8) and `shopify-cli-commands` (first 122) (notes)
 
-**The batch:** platform `shopify`, batch `SH-98`, effort `high`, 130 entries in 220 lines, at observed-sh `e38dc17e3`.
+**The batch:** platform `shopify`, batch `SH-98`, effort `high`, 130 entries in 220 lines, at observed-sh `3cae5171c`.
 - `shop-request-details` (entries 1 to 8): the last fields of the admin's `RequestDetails` answer about the shop, each standing for every store whose answers state the same value. SH-97 placed the first 41.
 - `shopify-cli-commands` (entries 9 to 130): the oclif manifests of Shopify CLI 4.8.3 (run `20260930T093750Z-npm-shopify-cli-tarball`) and 5.0.0 (run `20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`), each command and topic once, in its latest version's words (`selection.tsv`, row 54). My 122 are:
   - 3 commands that only 4.8.3 holds (entries 9 to 11);

@@ -1,6 +1,6 @@
 # SH-46: notes
 
-Shopify's `merchant-changelog`, its oldest 86 posts, from 4 April 2019 back to 3 August 2018 (`changelog.shopify.com@posts`, observed-sh at `e38dc17e3`). Effort `high`.
+Shopify's `merchant-changelog`, its oldest 86 posts, from 4 April 2019 back to 3 August 2018 (`changelog.shopify.com@posts`, observed-sh at `3cae5171c`). Effort `high`.
 
 ## What I read
 

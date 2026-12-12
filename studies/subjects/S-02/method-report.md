@@ -639,7 +639,7 @@ The letters' rules moved to a row per point. Expense is judged per key, so a pay
 
 ## 12. The capture round: the local agent's runs for H-006 to H-008 (27 October)
 
-**What arrived.** The founder's local agent pushed observed-sh to `19a5f6435`. It holds eleven runs from the Yemen line, each with its `trace.zip`, and the founder relayed the agent's notes:
+**What arrived.** The founder's local agent pushed observed-sh to `f02a9da9f`. It holds eleven runs from the Yemen line, each with its `trace.zip`, and the founder relayed the agent's notes:
 - what the runs found, per capture request;
 - pointers to held evidence, a Help Center passage or the schema, for five keys phase C had kept open.
 

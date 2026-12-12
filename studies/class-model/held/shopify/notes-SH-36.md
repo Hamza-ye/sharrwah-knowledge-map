@@ -1,6 +1,6 @@
 # SH-36: Shopify's merchant changelog, posts 261 to 390 (notes)
 
-**The batch:** platform `shopify`, batch `SH-36`, effort `high`. Its 130 entries are posts 261 to 390 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 261 to 390 (positions 260 to 389), at observed-sh `e38dc17e3`. They come from two runs:
+**The batch:** platform `shopify`, batch `SH-36`, effort `high`. Its 130 entries are posts 261 to 390 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 261 to 390 (positions 260 to 389), at observed-sh `3cae5171c`. They come from two runs:
 - entries 1 to 45 (positions 260 to 304): 13 November 2025 back to 7 October 2025, the last posts of the run `20261007T071251Z-published-changelog-posts`;
 - entries 46 to 130 (positions 305 to 389): the run `20261030T234414Z-merchant-changelog-feed-posts`. Entries 46 to 83 are its 38 posts of 29 October 2026 back to 8 October 2026; entries 84 to 130 are 47 posts of 3 October 2025 back to 20 August 2025. This is the order SH-34's notes describe.
 

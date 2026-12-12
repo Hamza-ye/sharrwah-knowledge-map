@@ -1,6 +1,6 @@
 # The fitness test: can architecture's first decisions be made from the class's model?
 
-**Status:** a test by an agent that made none of the model or the architecture plan, 31 October 2026. It changes nothing: it reads, measures and proposes. It read this repository at `d0fb7f82` (the model's files at `f6e80c4a`; S2-ZD-1 checked but not landed), observed-sh at `04de369da`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`.
+**Status:** a test by an agent that made none of the model or the architecture plan, 31 October 2026. It changes nothing: it reads, measures and proposes. It read this repository at `d0fb7f82` (the model's files at `f6e80c4a`; S2-ZD-1 checked but not landed), observed-sh at `07c5d8131`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`.
 
 **How to read the claims.** Counts are facts, by script over the model's files at `f6e80c4a`, unless marked otherwise. Quotes and file paths are facts at the commit named. Anything marked *a reading* is my interpretation; *an assumption* is a stand-in until something better exists. Every "what it needs" list is a reading of established practice (attribute-driven design: the requirements, quality scenarios and constraints a decision serves), not evidence. Every law named is a reading, to be confirmed by its subject from the instrument and its date.
 
@@ -299,7 +299,7 @@ Whole model, for comparison: 574 of 1,215 cells holding statements have no data 
   - Zid's 30-day refund limit;
   - Salla allows one edit per order.
 - **Not in the model: the shapes.**
-  - Shopify gives every money field two amounts (`MoneyBag`: `shopMoney` and `presentmentMoney`; `MoneyV2`: `amount` and `currencyCode`). Its order has 8 payment states, and its transactions 8 kinds and 6 statuses. All of this is in observed-sh@`04de369da`, `structures/shopify/admin-graphql-schema/2026-10/items.jsonl`, unread: the held pass leaves "the admin API's types" out as "detail" (`held/selection.tsv`).
+  - Shopify gives every money field two amounts (`MoneyBag`: `shopMoney` and `presentmentMoney`; `MoneyV2`: `amount` and `currencyCode`). Its order has 8 payment states, and its transactions 8 kinds and 6 statuses. All of this is in observed-sh@`07c5d8131`, `structures/shopify/admin-graphql-schema/2026-10/items.jsonl`, unread: the held pass leaves "the admin API's types" out as "detail" (`held/selection.tsv`).
   - Salla's amounts are `{amount, currency}` pairs. The amount is an integer in the order's `amounts.sub_total` (schema `1698878`) and a number in `total` (schema `3632422`), in observed-sa@`b0bd0b163`, `structures/salla/docs-dataschemas/definitions/items.jsonl`, unread ("the API's data schemas: detail").
 - **Rounding and decimals:** a few Shopify changelog rows (rounding per line; cash rounding) and WooCommerce's tax-rounding setting. Nothing on three-decimal currencies.
 - **The registers:**

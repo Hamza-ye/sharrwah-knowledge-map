@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-75: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-75`).
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-75`).
 - **1 to 20:** the rest of www.shopify.com/hk-en's plans page (items.jsonl line 67):
   - the Advanced and Plus cards with their card rates and credits (1 to 5);
   - the POS Pro card (6), the Agentic card and its rate (7, 8);

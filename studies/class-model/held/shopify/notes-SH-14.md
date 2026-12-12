@@ -1,6 +1,6 @@
 # SH-14: notes (Shopify, `admin-router`, entries 1 to 81: Markets, MerchantCheckout, MetafieldDefinitions, Notifications, OnlineStore)
 
-Effort `high`. Evidence: observed-sh at `e38dc17e3`; the router's items are `structures/shopify/admin-router/items.jsonl`, lines 734 to 830.
+Effort `high`. Evidence: observed-sh at `3cae5171c`; the router's items are `structures/shopify/admin-router/items.jsonl`, lines 734 to 830.
 
 ## 1. What I read
 

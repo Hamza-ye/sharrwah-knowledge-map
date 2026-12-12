@@ -16,7 +16,7 @@ An inspection in Fagan's sense (1976): it looks for what would make an agent tha
   - `founder-decisions.tsv`, the rows of 26 to 29 October, for one check (the founder's intent of 29 October);
   - `evidence/product-class/README.md`, and the `manifest.tsv` of every run under `evidence/product-class/runs/`, by script;
   - `method/README.md`.
-- **observed-sh** at `/home/user/observed-sh`, HEAD `19a5f643`: only to check that the commits Q1 cites (`b46731d0`, `e49840729`) exist and that the cited paths resolve at them.
+- **observed-sh** at `/home/user/observed-sh`, HEAD `f02a9da9`: only to check that the commits Q1 cites (`b46731d0`, `e49840729`) exist and that the cited paths resolve at them.
 - **observed-sa** at `/home/user/observed-sa`, HEAD `b0bd0b16`: the same check for `145f137`.
 - **other-product-class** at `/home/user/other-product-class`, HEAD `0d79b794`: its `README.md` only. Q1 cites nothing in it (all Zid and BigCommerce citations are URLs; script below), so no citation the brief relies on resolves there.
 - **The WooCommerce 11.2.1 release** at `/home/user/woocommerce-release/11.2.1`: the 41 release files that domain B's statements cite, each checked against `evidence/product-class/woocommerce-11.2.1/files.tsv` by sha256 (41 of 41 match).

@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-92: notes
 
-74 entries of `plan-page-public` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/plan-page-public/www.shopify.com_pricing/items.jsonl`, lines 1 to 93. The structure is read from its `source.html`: the WARC record `<urn:uuid:f99eeb48-c5ed-41b2-896a-c48a8f20db04>` of https://www.shopify.com/pricing, run `20260930T001507Z-published-indexes`, as served on 30 September 2026. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-92`).
+74 entries of `plan-page-public` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/plan-page-public/www.shopify.com_pricing/items.jsonl`, lines 1 to 93. The structure is read from its `source.html`: the WARC record `<urn:uuid:f99eeb48-c5ed-41b2-896a-c48a8f20db04>` of https://www.shopify.com/pricing, run `20260930T001507Z-published-indexes`, as served on 30 September 2026. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-92`).
 - **1 to 4:** the hero: its heading, the trial, the switch Pay yearly and the link Compare all features.
 - **5 to 41:** the four plan cards, each as its name, price, description, button and features: Basic 5 to 13, Grow 14 to 21, Advanced 22 to 30, Plus 31 to 41.
 - **42 to 58:** the block Always included: its heading, and five cards, each an image, a heading and a text, with the assistant's greeting (49, 50).

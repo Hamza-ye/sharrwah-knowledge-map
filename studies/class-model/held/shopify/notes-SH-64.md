@@ -1,6 +1,6 @@
 # SH-64: notes
 
-Batch SH-64: 82 entries of Shopify's `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 10, Winter 2026). They run from Marketing's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) through Checkout, Operations, Shop app, B2B, Finance and Shipping, to the Developer collection's Agentic Commerce, Sidekick and Apps + Themes (SH-E-28c61fba). SH-65 to SH-67 hold the rest.
+Batch SH-64: 82 entries of Shopify's `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 10, Winter 2026). They run from Marketing's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) through Checkout, Operations, Shop app, B2B, Finance and Shipping, to the Developer collection's Agentic Commerce, Sidekick and Apps + Themes (SH-E-28c61fba). SH-65 to SH-67 hold the rest.
 
 What I read:
 - the brief (`briefs/H-held.md`);

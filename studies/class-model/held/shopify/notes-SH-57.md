@@ -1,6 +1,6 @@
 # SH-57: Winter '24's last Developer groups, and Summer '24 from its Top 10 to Sell globally (high)
 
-**What the batch is.** 86 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`), in the pages' order:
+**What the batch is.** 86 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`), in the pages' order:
 - **Winter '24** (line 6, `routes/($lang).editions.winter2024`), Developer (`pageSections/4`), its `sectionGroups` 17 to 22: Webhooks and Functions (entries 1 to 3), GraphQL (4 to 7), Keyboard swag drop (8), App Review/Discovery (9 to 11) and Insights/Audience (12, 13). Group 20, 'App Growth', holds no product, so no entry. SH-56 ended with group 16.
 - **Summer '24** (line 7, `routes/($locale).editions.summer2024._index`, `formattedCollections/N/cards|list/K`), its first six collections: Top 10 (14 to 23), Expand across markets (24 to 26), Sell online (27 to 38), Sell in person (39 to 53), Sell wholesale (54 to 67) and Sell globally (68 to 86). The next collection, "World's best checkout", is SH-58's.
 

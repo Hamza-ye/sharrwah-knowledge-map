@@ -1,6 +1,6 @@
 # SH-22: notes (Shopify, the held pass)
 
-**The batch:** 110 entries of five structures, read at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure the pass reads):
+**The batch:** 110 entries of five structures, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads):
 - `app-store-built-in-features`, entries 1 to 20, the last 20 of its 201: the end of Shopify Tax for the United States (its card 'Set up automated filing'), and the pages Shopify Theme Store, Sidekick and Store credit;
 - `app-store-registration`, entries 21 to 34: the form 'Register for the Shopify App Store' at partners.shopify.com/5236935/apps/register, in its two states (run `20261007T010009Z-journey-partner-dashboard`, steps 079 and 080);
 - `billing-charge-categories`, entries 35 to 69: the 35 options of the expense report's picker 'Charge categories' that nothing cites, at settings/organization-billing/expense-report on fake-demo-sharrwah (run `20261005T102756Z-journey-organization-billing`, step 12);

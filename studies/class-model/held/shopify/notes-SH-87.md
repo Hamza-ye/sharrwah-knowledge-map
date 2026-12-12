@@ -1,6 +1,6 @@
 # Notes on SH-87 (shopify, effort high)
 
-130 entries of one structure, `partners-dashboard-routes`, read at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure the pass reads):
+130 entries of one structure, `partners-dashboard-routes`, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads):
 - entries 1 to 12: the bundle label's last twelve path literals (`partners.shopify.com@20261007T065956Z-published-partners-dashboard-js`, literals 111 to 122), all links to shopify.dev's Built for Shopify requirements by app category;
 - entries 13 to 130: the label `@source-maps`, its items at positions 0 to 122 (`items.jsonl`, lines 1 to 123), with their files' text in `source.jsonl`. Positions 123 to 127 are SH-88's, except 126 (below).
 
@@ -113,7 +113,7 @@ All three are SH-86's new things. This batch adds entries to them and proposes n
 - **`show` prints no items under an entry for this structure,** as it does for Salla's `dashboard-app-routes`. So an entry that stands for several items is found only by matching its text against `items.jsonl`, as this batch did.
 - **`earlier` matches the Ads route configs' ids** (index, create, report, details, edit) as `name` keys to hundreds of other batches' lines, besides the bare paths ('/new', '/:id', '/bills') the coordinator named. Twins were taken from SH-86's lines.
 - **`warc_text.py` read the AppDistribution bundle's record** (`@1721194`) without fault. Its output starts with the record's headers, so offsets into it are shifted, as SH-86 found.
-- **The clone's commit:** citations are at `e38dc17e3`, as the entries are. `git diff --stat e38dc17e3 04de369da` is empty for the structure and the six runs this batch read.
+- **The clone's commit:** citations are at `3cae5171c`, as the entries are. `git diff --stat 3cae5171c 07c5d8131` is empty for the structure and the six runs this batch read.
 
 ## The `CHANGES` lines, read again
 

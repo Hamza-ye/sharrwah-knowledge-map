@@ -1,6 +1,6 @@
 # SH-53: Winter '23's last Product list heading, and Summer '23's first 81 features (high)
 
-**What the batch is.** 82 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
+**What the batch is.** 82 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
 - entry 1: Winter '23's last Product list heading, 'Commerce Components by Shopify' (line 4, `productList/solutions/8/collections/0/products/0`), left to this batch by SH-51's check;
 - entries 2 to 82: the Summer '23 Edition (line 5, `routes/($lang).editions.summer2023._index`; its hero title 'Shopify Editions Summer ’23'):
   - Featured (`featuredCollection`, 14 cards, entries 2 to 15);

@@ -1,6 +1,6 @@
 # SH-50: Shopify's `editions-page-data`, its first batch (high)
 
-**What the batch is.** 130 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
+**What the batch is.** 130 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
 - entries 1 to 10: the Editions index's `albumsData`, one album per edition, fall 2026 back to summer 2022 (line 1 of `items.jsonl`);
 - entries 11 to 46: the Summer '22 Edition's merchant page, its six chapters (Find Customers to Scale and Build) (line 2);
 - entries 47 to 63: the Summer '22 developer page, `/editions/summer2022/dev` (line 3);

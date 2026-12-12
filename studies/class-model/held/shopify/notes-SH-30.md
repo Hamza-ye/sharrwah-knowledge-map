@@ -1,6 +1,6 @@
 # SH-30: Shopify's Help Center notes, the first 80 (high)
 
-**What the batch is.** 80 entries of `help-notes` (observed-sh at `e38dc17e3`, `structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`, lines 5 to 716): the asides of the English `.md` pages whose class is `note note-plan` (plan requirement), `note note-staff-permissions` or `note note-beta` (early access), as `selection.tsv` reads them. Pages from `ai-powered-tools` to `fulfillment/…/dhl-eu`, in the structure's order. No batch had placed this structure: the rules below are the ones SH-31 to SH-33 should keep, for the coordinator to check.
+**What the batch is.** 80 entries of `help-notes` (observed-sh at `3cae5171c`, `structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`, lines 5 to 716): the asides of the English `.md` pages whose class is `note note-plan` (plan requirement), `note note-staff-permissions` or `note note-beta` (early access), as `selection.tsv` reads them. Pages from `ai-powered-tools` to `fulfillment/…/dhl-eu`, in the structure's order. No batch had placed this structure: the rules below are the ones SH-31 to SH-33 should keep, for the coordinator to check.
 
 Each item holds the aside's heading, text and `html`. Its source is the page's record in the run `20260930T003703Z-help-en-md` (`held_index.py <page>` gives the offset; `warc_text.py` prints it). I read a page where the note's own words left its feature, its scope or its maker open: nine pages, each cited in the line that rests on it.
 

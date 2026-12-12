@@ -8,7 +8,7 @@
 - **15 can be captured by your local agent:** 5 on Shopify and 10 on Salla. They are in the capture requests ([`handoffs/`](../handoffs/README.md)).
 - **34 need you:** 21 on Zid, 7 on BigCommerce, 5 on WooCommerce and 1 on Salla. Your local agent's repositories hold only Shopify and Salla, so these need a store on the platform, or a question to it.
 
-*Changed on 28 October 2026,* after your local agent's runs for H-006 to H-008 (observed-sh `19a5f6435`). They settled Shopify's five capturable gaps: two are answered, and three are narrowed into questions no run can answer. One needs a valid SSN or ITIN; the others need the platform's own word. Those three are now in section 5, "To Shopify". Salla's ten capturable gaps wait on H-001 to H-005.
+*Changed on 28 October 2026,* after your local agent's runs for H-006 to H-008 (observed-sh `f02a9da9f`). They settled Shopify's five capturable gaps: two are answered, and three are narrowed into questions no run can answer. One needs a valid SSN or ITIN; the others need the platform's own word. Those three are now in section 5, "To Shopify". Salla's ten capturable gaps wait on H-001 to H-005.
 
 *Changed on the evening of 28 October 2026,* after your local agent's captures of Salla (H-001 to H-005, observed-sa `b0bd0b16`) and Zid (`other-product-class`, `zid/`):
 - **Sections 1 and 2 need no answer now.** H-001 to H-008 have run, as far as Salla's review and gate allowed, and Zid has been looked at.
@@ -25,7 +25,7 @@ H-005 may still need a store on Salla's Special plan, a spending decision that c
 
 **Answer:** handed over, or not now.
 
-*Done on 28 October 2026:* H-006 to H-008 ran at observed-sh `19a5f6435`, and H-001 to H-003 at observed-sa `b0bd0b16`. H-004 stopped at Salla's review, and H-005 at Salla's gate ([`handoffs/README.md`](../handoffs/README.md)).
+*Done on 28 October 2026:* H-006 to H-008 ran at observed-sh `f02a9da9f`, and H-001 to H-003 at observed-sa `b0bd0b16`. H-004 stopped at Salla's review, and H-005 at Salla's gate ([`handoffs/README.md`](../handoffs/README.md)).
 
 ## 2. Zid: a store to look at (up to 17 of its 21 gaps)
 

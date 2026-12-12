@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-78: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-78`). Every entry is labelled with one site.
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-78`). Every entry is labelled with one site.
 - **1 to 11:** the rest of www.shopify.com/nz's plans page (items.jsonl line 146): the Plus card's card rate (1), the Agentic card's rate (2), seven comparison rows under Accepting payments (3 to 9: Online standard, Online Amex and Online international rates, Bancontact, iDEAL, MB WAY and In-person card rates), the disclaimer (10) and the Credit footnote (11).
 - **12 to 20:** nz's POS page (line 147): its terms entry, the six plan summaries, two FAQs.
 - **21 to 33:** www.shopify.com/ph: its international page (line 149: terms, processing row), its plans page (line 150: terms, the Basic and Grow cards, the disclaimer, the Credit footnote) and its POS page (line 151: terms, the Basic, Grow and Advanced summaries, two FAQs).

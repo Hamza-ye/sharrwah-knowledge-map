@@ -1,6 +1,6 @@
 # SH-27: notes
 
-**The batch:** 90 entries of three Shopify structures (observed-sh, cited at `e38dc17e3` as the entries are; read at `04de369da`). Effort `high`.
+**The batch:** 90 entries of three Shopify structures (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`). Effort `high`.
 - **`dev-nav`, entries 1–54, the last 54 of its 102:** the Apps sidebar's items 11 to 44 (`structures/shopify/dev-nav/shopify.dev_docs_apps_build/`, Building blocks to Marketing and growth) and the Storefronts sidebar's first 20 (`shopify.dev_docs_storefronts/`). Both sidebars' Full index are SH-26's SH-E-69ebb72b, which stands for all three.
 - **`dev-store-feature-previews`, entries 55–60, all:** the list 'Select feature preview' on the organization's store-create page (run `20261007T010009Z-journey-partner-dashboard`, step 65).
 - **`document-template-config`, entries 61–90, all:** the Pick list template's editor on capture-plus, by order (step 1) and by product (step 4) of run `20261007T225846Z-journey-document-template`.

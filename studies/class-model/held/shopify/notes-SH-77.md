@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-77: notes
 
-81 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-77`). Every entry is labelled with one site.
+81 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-77`). Every entry is labelled with one site.
 - **1, 2:** www.shopify.com's international page (items.jsonl line 114): its terms entry and its Shopify Payments processing row.
 - **3 to 10:** www.shopify.com/my: its international page (line 132: terms, processing row), its plans page (line 133: terms, the disclaimer `apyDisclaimer`, the Credit footnote) and its POS page (line 134: terms, two FAQs). Its cards, rows and summaries are other batches' entries, in id's words (SH-75).
 - **11 to 24:** www.shopify.com/ng: its international page (line 135: 11, 12); its plans page (line 136: terms, the Basic and Grow cards, the Pay monthly and Pay yearly rows, the disclaimer, the Credit footnote: 13 to 19); its POS page (line 137: terms, the Basic and Grow summaries, two FAQs: 20 to 24).

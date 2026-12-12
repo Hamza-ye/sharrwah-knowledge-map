@@ -21,7 +21,7 @@ Written by the agent of `briefs/M-amend.md`, 31 October 2026, from the coordinat
 - **The other cells:** Zid, WooCommerce and BigCommerce are `none-held`; Zid's held lines are added later. Not this capability: CM-ORD-010's daily order limit, CM-CHK-005's app-written validation, and the payment methods' ceilings (Salla's 1000 SAR for cash on delivery, Zid's COD Limit, MIS pay's minimum for instalments).
 
 **CM-CHK-012, Tipping** (N10; parent CM-CHK-001).
-- **Places of its own:** the checkout settings' anchor Tipping (observed-sh@e38dc17e3:structures/shopify/admin-router/items.jsonl line 358, SH-10:78), and the POS app's settings item Tips and its page (pos-settings lines 52 and 191, SH-96:31, SH-96:59).
+- **Places of its own:** the checkout settings' anchor Tipping (observed-sh@3cae5171c:structures/shopify/admin-router/items.jsonl line 358, SH-10:78), and the POS app's settings item Tips and its page (pos-settings lines 52 and 191, SH-96:31, SH-96:59).
 - **Shopify's cell** (`statements`, shows only): the uncited help-center section SH-I-2109, 'Setting up tipping options for online orders', placed in SH-C-047, the proposals' lead. Its derived placement is `not-stated` until `held_amend.py` adds the held lines, thirteen of them core.
 - **The other four cells:** `none-held`. The only hits are WooCommerce's `desc_tip` attribute and Shopify's '10 Tips' post.
 

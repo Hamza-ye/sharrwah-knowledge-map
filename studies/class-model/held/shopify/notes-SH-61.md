@@ -1,6 +1,6 @@
 # SH-61: notes
 
-Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at `e38dc17e3`. They come from `structures/shopify/editions-page-data/loaderData/items.jsonl`:
+Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at `3cae5171c`. They come from `structures/shopify/editions-page-data/loaderData/items.jsonl`:
 - line 8, Winter 2025's developer collections: Growth <developer> (12 cards, entries 1 to 12) and Tools <developer> (10, entries 13 to 22);
 - line 9, Summer 2025's collections: Sidekick (5, entries 23 to 27), Retail (11, 28 to 38), Checkout (11, 39 to 49), Global (19, 50 to 68) and Marketing (14, 69 to 82).
 

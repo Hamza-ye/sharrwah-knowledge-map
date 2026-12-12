@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-79: notes
 
-111 entries of `pricing-page-data` (effort high), the structure's last. The evidence is at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-79`). Every entry is labelled with one site.
+111 entries of `pricing-page-data` (effort high), the structure's last. The evidence is at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-79`). Every entry is labelled with one site.
 - **1, 2:** the last two FAQs of www.shopify.com's POS page (items.jsonl line 162).
 - **3 to 8:** www.shopify.com/sa:
   - its international page (line 170): its terms entry and its Shopify Payments processing row (3, 4);

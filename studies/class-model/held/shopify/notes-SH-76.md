@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-76: notes
 
-82 entries of `pricing-page-data` (effort high), evidence at observed-sh@e38dc17e3, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-76`).
+82 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-76`).
 - **1 to 19:** the rest of www.shopify.com/ie's plans page (items.jsonl line 85):
   - 15 comparison rows whose words are ie's alone (1 to 15, of the table's 97): Pay monthly, Pay yearly, Earn 1% back, POS Pro, the three online card rates, Klarna, Bancontact, iDEAL, TWINT, MB WAY, Bizum, In-person card and USDC rates;
   - one FAQ (16), the disclaimer (17) and the Credit and Capital footnotes (18, 19).

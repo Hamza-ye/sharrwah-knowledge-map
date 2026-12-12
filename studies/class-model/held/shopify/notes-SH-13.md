@@ -6,7 +6,7 @@
 - **Placements:** 84 `capability`, no `new`, no `out`. 90 lines, since six entries take two lines.
 - **By support, counting each entry of a line:** 66 `core`, 21 `shows` (redirects, and two routes behind a beta), 18 `extension-point` (documented intents, apps' extensions, app-controlled metafields, an ad platform's account), 1 `own-service` (Shopify Flow).
 - **The checker's last run:** no problem; two `CHANGES` lines (section 4).
-- **What I read:** the brief and what it names; observed-sh at `e38dc17e3` (its `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, `REGISTER.tsv`'s router rows, `index/ledger-summary.tsv` and `index/ledger/admin-route.tsv`); the structure's `meta.json`, `items.jsonl` and `source.jsonl`; `derived/intents.tsv`; `structures/shopify/admin-betas/` (both held stores); and the step texts the ledger names, listed in the lines' readings.
+- **What I read:** the brief and what it names; observed-sh at `3cae5171c` (its `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, `REGISTER.tsv`'s router rows, `index/ledger-summary.tsv` and `index/ledger/admin-route.tsv`); the structure's `meta.json`, `items.jsonl` and `source.jsonl`; `derived/intents.tsv`; `structures/shopify/admin-betas/` (both held stores); and the step texts the ledger names, listed in the lines' readings.
 
 ## 1. Lines by capability
 

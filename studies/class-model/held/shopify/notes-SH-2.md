@@ -1,6 +1,6 @@
 # SH-2: notes (Shopify, the last 14 entries of `admin-home-setup` and the first 66 of `admin-main-nav`)
 
-Batch SH-2, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SA-56. Evidence: observed-sh at `e38dc17e3`. 80 entries, 97 lines in `placements-SH-2.tsv`:
+Batch SH-2, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SA-56. Evidence: observed-sh at `3cae5171c`. 80 entries, 97 lines in `placements-SH-2.tsv`:
 - 77 entries placed on capabilities, 3 `out`, none `new`;
 - 94 capability lines, 3 out lines.
 

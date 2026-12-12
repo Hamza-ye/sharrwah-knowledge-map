@@ -1,6 +1,6 @@
 # SH-97: Shopify's `pos-settings` (last 7), `return-reasons` (9), `settings-panel` (23) and `shop-request-details` (first 41) (notes)
 
-**The batch:** platform `shopify`, batch `SH-97`, effort `high`, 80 entries in 77 lines, at observed-sh `e38dc17e3`.
+**The batch:** platform `shopify`, batch `SH-97`, effort `high`, 80 entries in 77 lines, at observed-sh `3cae5171c`.
 - `pos-settings`: the Screen lock page's last items (`structures/shopify/pos-settings/fake-demo-sharrwah/items.jsonl`, lines 646 to 652; run `20261005T021253Z-android-pos-walk`, step 34).
 - `return-reasons`: the Return reason select of the admin's Return and exchange form, for order #1001's item The Complete Snowboard on capture-plus (`structures/shopify/return-reasons/capture-plus@the-complete-snowboard/`, lines 2 to 10; run `20261005T130823Z-journey-order-return-label`, step 7).
 - `settings-panel`: the Settings panel of demo-fake-dev-store, its organization menu (nav1) and its store menu (nav2) (run `20260930T103225Z-sweep-dev`, step 363).

@@ -6,7 +6,7 @@
 - **Placements:** 117 `capability`, no `new`, no `out`. There are 126 lines, since eight entries take two lines or more. By support, counting each entry of a grouped line: 114 `core`, 13 `shows` (the redirects, 2.4) and 1 `extension-point`.
 - **The checker's last run:** no problem, no `CHANGES` line and no `NEW` line. Every cell the lines touch already holds `core` (CM-PAY-011 holds `core;extension-point`), so no single line changes a cell.
 - **What I read:**
-  - observed-sh at `e38dc17e3`: its `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and `REGISTER.tsv`'s rows `shopify/admin-router` and `shopify/admin-router-versions`;
+  - observed-sh at `3cae5171c`: its `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and `REGISTER.tsv`'s rows `shopify/admin-router` and `shopify/admin-router-versions`;
   - `index/ledger-summary.tsv` and `index/ledger/admin-route.tsv`: each route's joined path, its status by store, and the step that visited it;
   - the structure's `meta.json`. Its `source` is `router-577b0ff35365.js`, run `20260929T234254Z-admin-bundles`, of 29 September 2026;
   - its `items.jsonl` and `source.jsonl`, and the selection row (`drop:intent,action,model,form`, placement `where`);

@@ -1,6 +1,6 @@
 # Notes on SH-89 (shopify, effort high)
 
-130 entries of two structures, read at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-89`).
+130 entries of two structures, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-89`).
 - **1 to 29, `plan-feature-set`:** the last 29 of its 109 entries, from the selection's latest answer, `raw/runs/20261027T175456Z-journey-signup-located-us/answers/admin.shopify.com/PlanFeatureSetQuery/7bd0c74d….json`, the US store tuu1u4-v0's (SH-88's R88.4):
   - 1 to 21: the sections Finance (1 to 5), Tax (6 to 10) and Just for Plus (11 to 21) of `planFeatureSet`;
   - 22 to 29: the add-on set In-person selling (`planAddOnFeatureSet`), its values by `pos_lite` and `pos_pro`, not by plan.

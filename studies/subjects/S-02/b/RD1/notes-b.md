@@ -1067,7 +1067,7 @@ On a copy holding only `b/RD1`, `merge_slices.py` merged 19 points and 301 rows.
 
 ## Second pass, RD1-S6
 
-Part RD1-S6 does, in RD1's work list, the capture round's 71 tasks, whose `why` begins "capture round" (27 and 28 October, after A2-SH-R1 and A2-SH-R2, observed-sh 19a5f6435), all of them Shopify's: one revisit, of S02-V-058 under S02-VP-05, and 70 place tasks, 26 under (a), 21 under (b) and 23 under (c). The revisit first, then the place tasks, by bullet, in the work list's order.
+Part RD1-S6 does, in RD1's work list, the capture round's 71 tasks, whose `why` begins "capture round" (27 and 28 October, after A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f), all of them Shopify's: one revisit, of S02-V-058 under S02-VP-05, and 70 place tasks, 26 under (a), 21 under (b) and 23 under (c). The revisit first, then the place tasks, by bullet, in the work list's order.
 
 ### The slice this part read (part RD1-S6)
 

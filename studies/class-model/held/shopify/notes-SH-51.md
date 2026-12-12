@@ -1,6 +1,6 @@
 # SH-51: Shopify's `editions-page-data`, Winter '23's last solution items and the first of its Product list (high)
 
-**What the batch is.** 92 entries of `editions-page-data` (observed-sh at `e38dc17e3`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 4, the Winter '23 Edition):
+**What the batch is.** 92 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 4, the Winter '23 Edition):
 - entries 1 to 69: Winter '23's solution items from SH-50's last, 'Let shoppers manage orders and returns with new customer accounts', to the end:
   - Find & engage customers, from 'Create tokengated experiences' (1 to 4);
   - Fulfill & deliver (5 to 19);

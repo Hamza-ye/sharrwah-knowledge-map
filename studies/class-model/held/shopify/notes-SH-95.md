@@ -1,6 +1,6 @@
 # SH-95: Shopify's `play-publisher-apps` and `pos-app-navigation` (notes)
 
-**The batch:** platform `shopify`, batch `SH-95`, effort `high`. Its 117 entries are two structures, both read from Android accessibility trees (uiautomator) on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device`), at observed-sh `e38dc17e3`:
+**The batch:** platform `shopify`, batch `SH-95`, effort `high`. Its 117 entries are two structures, both read from Android accessibility trees (uiautomator) on the founder's phone (Xiaomi 21121119SC, Android 11, locale en-AU; `meta.json`, `device`), at observed-sh `3cae5171c`:
 - entries 1 to 21, `play-publisher-apps` (`structures/shopify/play-publisher-apps/google-play@pub-shopify-inc/items.jsonl`, 60 rows): Google Play's page of the apps its publisher Shopify Inc lists, run `20261005T013953Z-android-play-shopify-apps`, steps 1 and 2 (one dump: `meta.json`, `dumps_sha256`);
 - entries 22 to 117, `pos-app-navigation` (`structures/shopify/pos-app-navigation/fake-demo-sharrwah/items.jsonl`, 149 rows): the POS app's Home, Orders, Products and More screens, run `20261005T021253Z-android-pos-walk`, steps 1 to 4, on the store fake-demo-sharrwah (Advanced, the run's note), POS 11.15.0 (`meta.json`, `packages`).
 

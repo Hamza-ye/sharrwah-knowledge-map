@@ -1,6 +1,6 @@
 # SH-58: notes
 
-**The batch:** Shopify, `editions-page-data`, 96 entries of the Summer 2024 Edition (`www.shopify.com/editions/summer2024`). They run from the collection World's best checkout (collection 6, `formattedCollections[6]`) through AI for commerce, Connect with customers, Ship & fulfill, Centralize operations and Developer: Storefronts, to Developer: Extensions & APIs up to its Shopify Planet API card (`SH-E-2b35bff7`). SH-59 takes the rest of that collection. The evidence is observed-sh at `e38dc17e3`. Effort: high.
+**The batch:** Shopify, `editions-page-data`, 96 entries of the Summer 2024 Edition (`www.shopify.com/editions/summer2024`). They run from the collection World's best checkout (collection 6, `formattedCollections[6]`) through AI for commerce, Connect with customers, Ship & fulfill, Centralize operations and Developer: Storefronts, to Developer: Extensions & APIs up to its Shopify Planet API card (`SH-E-2b35bff7`). SH-59 takes the rest of that collection. The evidence is observed-sh at `3cae5171c`. Effort: high.
 
 **What I read:** the brief and the structure's rules digest (`held/rules/editions-page-data.md`). I read the last section of `review-H-rulings.md` twice, since it changed during the run. The new ruling after SH-30 ('A help page's plan requirement is its feature's condition, not a plan line') bears on entry 2 and agrees with its line. I also read:
 - the guides named in the brief;

@@ -1,6 +1,6 @@
 # SH-21: notes (Shopify, the held pass)
 
-**The batch:** 130 entries of `app-store-built-in-features`, its entries 52 to 181 of 201, read at observed-sh `e38dc17e3` (the clone is at `04de369da`, which changes no structure the pass reads). They are the App Store's pages on features 'Included with Shopify':
+**The batch:** 130 entries of `app-store-built-in-features`, its entries 52 to 181 of 201, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). They are the App Store's pages on features 'Included with Shopify':
 - Draft orders, Gift cards, Inventory management;
 - Shopify Magic for blog posts and for product descriptions;
 - Managed Markets, Shopify Markets, Metafields and metaobjects, Order tracking;

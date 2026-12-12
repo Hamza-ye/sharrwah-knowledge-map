@@ -1,6 +1,6 @@
 # SH-25: notes
 
-**The batch:** the first 86 of the 119 entries of Shopify's `dev-docs-nav` (observed-sh, cited at `e38dc17e3` as the entries are; read at `04de369da`): `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, the top-level items of each docs page's sidebar, as its loader data states them (`loaderData.*.navData.navItems`). The selection drops each item's `children` (`selection.tsv`: `nested:navItems;drop:children`), so a heading's children are read from the same item, to see what it groups. Effort `high`.
+**The batch:** the first 86 of the 119 entries of Shopify's `dev-docs-nav` (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`): `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, the top-level items of each docs page's sidebar, as its loader data states them (`loaderData.*.navData.navItems`). The selection drops each item's `children` (`selection.tsv`: `nested:navItems;drop:children`), so a heading's children are read from the same item, to see what it groups. Effort `high`.
 
 The entries come from 25 of the structure's 48 pages: the Agents docs (1–5), the Admin Extensions reference (6), the GraphQL Admin API (7–34), the REST Admin API (35–55), the API references' sidebar (56–62), and the references of App Events, App home ui extension, App home, Checkout UI extensions, Shop Pay Wallet, Customer account UI extensions, the Customer Account API, Events, Function APIs, Hydrogen React, Hydrogen, Liquid and the Partner API (63–86).
 

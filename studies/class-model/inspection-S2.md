@@ -4,7 +4,7 @@
 
 **What was read, and at which commits:**
 - The brief, the design and the tools at `3d0f032f`. None of them changed up to `0c1b3ad6`, while this inspection ran (ten commits, to `STATE.md`, the veto list, the architecture plan, `held/shopify/amendment-notes.md` and a draft of this file).
-- The evidence at observed-sh `04de369da`, observed-sa `b0bd0b163`, other-product-class `0d79b794f`, and WooCommerce's release 11.2.1.
+- The evidence at observed-sh `07c5d8131`, observed-sa `b0bd0b163`, other-product-class `0d79b794f`, and WooCommerce's release 11.2.1.
 - Every test that writes ran on scratch copies of `studies/class-model` (`CLASS_MODEL_DIR`), with fixtures that cite real held files at those commits ("What I ran").
 
 The findings are numbered S2I-n, so they don't read as parts (`S2-ZD-1`) or rulings (`S2-R1`).
