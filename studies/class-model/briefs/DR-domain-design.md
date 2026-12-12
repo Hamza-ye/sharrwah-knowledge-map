@@ -131,7 +131,7 @@ Only the first three can make a row established. Every join on a field of kind m
    This is the omission control the plan moved here (Stage 4A).
 7. **The check, by script** (`method/check_domain.py`):
    - **Keys resolve by structure,** not by searching the whole source:
-     - Shopify: folder, type, and field or value, against `items.jsonl` at the cited commit;
+     - Shopify: in observed-sh's own citation form (`PLAN.md`, section 6, Evidence: the row's `at`, `--in` the field or value, and its sha256), checked by observed-sh's `capture/check.py --cite`;
      - Salla's and Zid's OpenAPI: path, method, component and property;
      - answers: file and JSON pointer.
    - **Descriptions** are then quote-checked by `method/quote_check.py` in `--batch`.

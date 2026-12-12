@@ -379,6 +379,15 @@ A partial overlap is split into variation points and recorded. It doesn't go to 
 ### Evidence
 
 - **Statements** stay verbatim, cited at a pinned commit, under Q1's rules.
+- **How observed-sh is cited, from 12 December.** A new citation of observed-sh names:
+  - the path;
+  - its locator in observed-sh's own form: a view row's `at`, with `--in` for a place inside the row; a JSON pointer; or `L<n>`;
+  - the sha256 of the cited value;
+  - the commit.
+
+  It is checked by observed-sh's own `capture/check.py --cite`, which can find the value by its content if the commit is ever lost (observed-sh's `docs/READING.md`, "How to cite").
+  - **The other repositories:** observed-sa and other-product-class offer no such form, so their citations keep the commit-pinned form their guides give.
+  - **Earlier citations** keep their pins, all of which resolve today. A citation is re-made in the new form when a decision that rests on it is read again. If observed-sh rewrites its history again, they are re-pinned to the commits that replace theirs, as on 12 December.
 - **The evidence map** (30 October; `studies/class-model/evidence-map.md`) is every reader's entry point to what is held. It points to each repository's own guides and ledgers, in the order to read them, rather than restating them. It adds three things:
   - the repositories' own coverage counts, by denominator and status (`held-vs-read.tsv`, by `method/held_vs_read.py`);
   - what the model has read;
@@ -718,3 +727,11 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
     - **The independent review of the whole extent before GM.** It controlled wrong rulings spreading (risk F6). Reassigned: before GM the review covers the domain's records and their areas' cells; the rest is reviewed after GM. The probe sampled the 14 high-weight rulings, and none failed.
 - **12 December 2026,** the founder's standing decisions of 30 October on agents' effort and on how many run at once are stated in section 3, where the agents are. Until now they were in `founder-decisions.tsv` and this log only. Nothing is removed or weakened.
 - **12 December 2026,** the founder's decision (`founder-decisions.tsv`): the references witness by role, classified on the founder's four axes, with what Shopify and Salla share always kept (Stage 4A, "The kind and the count"). It replaces the architecture plan's ruling that counted the five alike, which leaves its veto list. **What this removes or weakens:** the five counted alike in designs. A thinly held platform could have weighed as much as a deeply held one, and a platform of another operating model as much as one of Sharrwah's. That risk is removed, not reassigned. The plain count stays, as a count.
+- **12 December 2026,** method, the coordinator's (section 9), measured first (T7): how observed-sh is cited (section 6, Evidence).
+  - **The measure:**
+    - every pinned citation resolves today;
+    - none of the 14,663 view rows cited carried observed-sh's `at` at its commit, and the views have been rebuilt since, so finding them by content would save about 1% if the October commits were lost;
+    - help-center lines and JSON pointers would survive;
+    - the cited text is still in raw bytes observed-sh holds at its head.
+  - **So** new citations take observed-sh's own durable form, and earlier ones are re-made as the decisions resting on them are read again.
+  - **What this removes or weakens:** nothing. Re-making all earlier citations now is not done: it would change no claim, and it is left to the decisions that need it.
