@@ -11,6 +11,7 @@
 - **G2 is answered:** "evidence" for all ten subjects, so each runs on the evidence, in the order of [`studies/subjects/subjects.tsv`](studies/subjects/subjects.tsv).
 - **PR #7** (the reset, G1's close and S-01's review) is merged into `main` on the founder's word of 26 October.
 - **The accuracy probe of the class's model** (`studies/class-model/probe/`, on the founder's go of 1 November): usable as an index by the rule fixed before results. 1 of 100 sampled cells is wrong in its strongest placement and no ruling fails; 12 of the 100 have a condition missing or wrong, 4 claim "not held" wrongly, and 8 of 70 ruling lines follow the model's conventions against a plain reading (`probe/RESULT.md`).
+- **The founder's decision of 12 December** (`founder-decisions.tsv`; `PLAN.md`, Stage 4A, and section 11): before GM, the domain's records, states, rules and actors are read for the hub records and mechanisms, as rows of the class's model; the rest of the model work waits until after GM. A cheaper route that gives a weaker result comes to the founder (`PLAN.md`, section 8). The assessment behind it: `reports/domain-foundation.md`.
 - **observed-sh rewrote its history on 9 November 2026** and moved its fetch archives to its release `raw-1`. Every citation of a rewritten commit now names the commit that replaced it, whose files are the same but for the archives; the checkers read a cited archive from the folder `method/observed_archive.py` fills, checked against observed-sh's `index/SHA256SUMS`. Every checker gives the same result as before.
 
 **The founder's intent (29 October 2026).** Sharrwah is a merchant platform of the class that Shopify represents worldwide and Salla and Zid in the region. Its extent comes from the class, not from the launch, and what fills a slot in a market never defines the platform (`founder-decisions.tsv`; the handoff and the go, verbatim, in `founder-messages/`; the review, [`reports/intent-review.md`](reports/intent-review.md)).
@@ -34,39 +35,46 @@
 
 | # | What could make the whole work fail | Status | What shows it now | What is done, now |
 | --- | --- | --- | --- | --- |
-| F1 | **The model names what the class does, but not how.** Architecture decides on records' shapes, states, rules and qualities. | Red, now measured | The fitness test (`architecture/fitness-test.md`, 31 October): of architecture's six first decisions, five can be decided now with named gaps kept open, and money records can't be decided yet. The model names the records, events and permissions, but holds almost none of their shapes or states. Those are held unread: Shopify's admin schema, Salla's 409 data schemas, both platforms' webhook samples. 574 of the 1,215 cells holding statements have no data or events of their own platform. | Proposed, for the founder: short readings of the held shapes for decisions 2, 3 and 5 ("decision packs"), before GM, in place of the omission review there. The test 'enough to start architecture' (E1 to E8, below) governs what more is read. |
+| F1 | **The model names what the class does, but not how.** Architecture decides on records' shapes, states, rules and qualities. | Red, now measured | The fitness test (`architecture/fitness-test.md`, 31 October): of architecture's six first decisions, five can be decided now with named gaps kept open, and money records can't be decided yet. The model names the records, events and permissions, but holds almost none of their shapes or states. Those are held unread: Shopify's admin schema, Salla's 409 data schemas, both platforms' webhook samples. 574 of the 1,215 cells holding statements have no data or events of their own platform. | Decided by the founder, 12 December: the hub records and mechanisms are read before GM, from two or more platforms' held schemas, as rows of the model (`PLAN.md`, Stage 4A). |
 | F2 | **Shopify's shape becomes Sharrwah's,** against the founder's advantage, regional fit. | Red, now measured | On the six decisions' capabilities, Zid's evidence is 15% of Shopify's and Salla's 44%. Of the 29 of these capabilities that count for the global platforms but for neither Salla nor Zid, 24 hold nothing for either. Regional practices are held but unread: identity checks through the state (Absher, Nafath) with a Hijri birth date for Saudi citizens; cash on delivery set per courier; buyer sign-in by phone or WhatsApp. Nothing is scoped to Morocco, Algeria, Tunisia, Jordan or Lebanon. | The second stage is re-pointed to the six decisions' 89 Salla and Zid cells first. The decision packs read the regional shapes. |
 | F3 | **Architecture locks in before the market and legal questions are answered.** | Red | The subjects that bind the first decisions haven't run. Where data must live (S-08) runs sixth and delivery with cash on delivery (S-10) eighth. Money records wait on e-invoicing (S-05). | The fitness test's proposed order goes to the founder, whose order it is: S-03, S-08, S-04, S-05, S-10, S-07, S-09, S-11, S-06. |
 | F7 | **The costliest decision rests on almost nothing: how stores are kept apart, and where data lives.** | Red | The only evidence on isolation is two Shopify statements and one from BigCommerce, and the model has no capability for it. Salla's data-location cell is empty, though Salla's own answers place store files in AWS Frankfurt (observed-sa, `docs/LOG.md`). No market's law has been read. | It is decided from practice and Shopify's engineering writing, with each store's home region kept open, set when the store is created, until S-08 has run. The qualities pass reads it first. |
 | F8 | **The invoice record takes Shopify's shape and must be redone.** | Amber | Sending invoices to the tax authority (ZATCA) is held only through Salla and Zid, and S-05 hasn't run. Shopify prints an invoice from an order rather than issuing one as a record of its own (a reading). | Money records (decision 3) aren't accepted before S-05 has run and the decision pack has read the held shapes. |
-| F4 | **The work never reaches building.** | Amber, controlled by a test | 26 days in, architecture hasn't started. | 'Enough to start architecture' is now a test of eight checks per decision, E1 to E8 (`architecture/fitness-test.md`, last section). Proposed, for the founder, since it changes Stage 4A and the condition of the founder's row of 30 October: architecture can start when E1, E2, E7 and E8 hold for all six decisions, and E3 to E5 for the decision designed first; and completeness work that doesn't serve the test stops, so 471 of the 705 empty cells, which sit under no first decision, wait until after GM. |
+| F4 | **The work never reaches building.** | Amber, controlled by a test | 26 days in, architecture hasn't started. | 'Enough to start architecture' is now a test of eight checks per decision, E1 to E8 (`architecture/fitness-test.md`, last section). What waits until after GM is the founder's decision of 12 December (`PLAN.md`, Stage 4A). Proposed, for the founder, since it would change the condition of the founder's row of 30 October: architecture can start when E1, E2, E7 and E8 hold for all six decisions, and E3 to E5 for the decision designed first. |
 | F5 | **Nobody can steer, and the work drifts.** | Amber, being fixed | The founder's messages tonight. | The orientation page carries only these risks and what needs the founder. Each risk's sign is a measure. |
 | F6 | **One wrong ruling spreads to hundreds of placements.** | Amber | Fourteen rulings each place 100 or more held lines (the accuracy probe's count, `probe/rulings.tsv`); in the probe's sample of their lines, none fails. | The final review samples each such ruling's lines, weighted to the six decisions' 146 capabilities. Its inspection's 25 findings (`inspection-R2.md`) are taken with that re-pointing. |
 
-**The path to GM** (each figure the step's own estimate, an assumption until its first part is measured; times are hours of running, a reading):
+**The path to GM** (the founder's decision of 12 December). Each step's brief states its cost factors and the routes it weighed, and is measured on its first part (`PLAN.md`, section 8):
 
-| Step | State | Million tokens | Hours |
-| --- | --- | --- | --- |
-| The second stage: the 705 empty or unplaced cells, with Q3's misses | Zid's first part measured at 59.3 million tokens, about two and a half times its estimate's top (`method-report.md`), checked but not landed; the other 8 parts wait on the founder (below) | 115 to 285 estimated; about 520 for the 633 cells left at the measured rate (`architecture/fitness-test.md`) | 6 to 10 |
-| The qualities pass | Tools built; held until the fitness test reports (F1) | 75 to 180 | 4 to 6, beside the second stage |
-| The omission review | Designed; held until the fitness test reports (F1) | 160 to 330 | 6 to 8, after the second stage |
-| The final review by risk, and its corrections | Revised; its inspection's 25 findings taken (`inspection-R2.md`); 55 batches | 220 to 500 | 12 to 18, after the omission review |
-| GM: the report, the Knowledge Map's page, the veto list, the architecture plan's counts, the orientation page | | 30 to 60 | 3 to 4 |
-| The coordinator's own checks, landings and reports, beyond the steps' own checks | Throughout | 300 to 600 | Throughout |
+| Step | State |
+| --- | --- |
+| The domain's records: the hub records and mechanisms, from two or more platforms' held schemas | Next: its brief |
+| Capture requests for Zid's and BigCommerce's schemas, where one could change a row | With the brief |
+| The file linking each decision to the domain items it rests on, its impact check, and the Knowledge Map page's views per area, per decision and of what is open | After the first records |
+| The independent review of the domain's records and their areas' cells | After the records |
+| The architecture plan finished, and reviewed by an agent that made none of it | Before GM |
+| GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list; the orientation page | |
 
-In all, about 0.9 to 2.0 billion more by the steps' estimates: the extent at about 6.5 to 7.6 billion, and about 1.5 days of running to GM if nothing is added (a reading). The second stage's measured rate puts that total too low.
-- The coordinator's share is a reading. Since 21:00 it ran about 43 million tokens an hour, about half a million a request, because its context is large. It is spent only while it acts, and it falls once its context is compacted.
-- The 21:00 projection put that share at 140 to 250 million, which is too low.
+**After GM:**
+- the held pass's second stage, with 633 cells left (Zid's first part was measured at 59.3 million tokens, about two and a half times its estimate's top);
+- the rest of the qualities pass;
+- the omission review;
+- the independent review of the rest of the extent.
 
-**Open gate:** GM, after the class's model's extent: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
+**Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder** (the founder may veto any ruling at any time):
-- **The decision packs** (F1): short readings of the held shapes for decisions 2, 3 and 5, before GM, in place of the omission review there.
-- **The subjects' order** (F3): the fitness test's proposed order, against the list's order of the founder's G2 answer.
-- **The second stage:** its first part ran past its estimate's top, so the rest waits on the founder (the control in `method-report.md`).
-- **The narrowing and the start test** (F4): proposed, not in the plan.
-- **The cost threshold:** the method report and the second stage's design call "a new projection only if its top passes 6.04 billion" the founder's standing rule; no row of `founder-decisions.tsv` holds it.
-- **Domain understanding** (the founder, 12 December): whether the model gives a domain baseline from which Sharrwah's decisions derive, assessed in `reports/domain-foundation.md`.
+**Waiting on the founder** (the founder may veto any ruling at any time). The founder raised these changes on 12 December. They are not decisions yet, and each is framed with its evidence and a recommendation:
+- **T6a. Decision 1** (who holds sellers' money: C, in every market at launch; with Decisions 2 to 12, building ahead for A and B, and default 2; `founder-decisions.tsv`, 25 and 26 October).
+  - **The change raised:** defer it. Interfaces A and B stay open per market, and either is enabled where Sharrwah or a partner holds the licence, or where a processor holds funds in accounts opened through Sharrwah. Integrations through the extension API and local payment providers stay strong, as far as the class shows, framed by Shopify's extension and integration model.
+  - **It waits on** the money records and the event and extension contract of Stage 4A, which hold the evidence it needs: the platforms' own payment services, merchant of record, and the payments apps' schema. The brief runs them first.
+- **T6b. S-02 and the remaining subjects,** reassessed against T6a's outcome, with each constraint's binding time stated and the subjects' order settled (F3: the fitness test's proposed order, against the list's order of the founder's G2 answer). It waits on T6a.
+- **T6c. The founder's other decisions:** what each changes; those that add nothing are collapsed or reset. It includes:
+  - **the cost threshold:** the method report and the second stage's design call "a new projection only if its top passes 6.04 billion" the founder's standing rule, and no row holds it;
+  - **the start test** (F4): proposed, not in the plan;
+  - **the rows a later row changed without saying so:** effort, 13 October and 30 October; when architecture starts, 29 October and 30 October.
+
+  It can be framed now.
+- **T7. Durable citations.** The work's citations pin a commit; observed-sh's own form names the run, the file, the pointer and the sha256 (its `check.py --cite`). How many of the work's citations convert is measured first, then it comes to the founder. It can be measured now.
 
 *Settled on 28 October:*
 - **The founder's evidence is in.** The founder's local agent took Salla and Zid as far as they can be taken:
@@ -447,9 +455,15 @@ At phase A's end, the checker found every quote, 3,193 of them, and no error. Wi
 - **Cost so far:** 213.9 million agent tokens of the extent's 250 million: the brief's inspection 19.8 and re-inspection 21.7, the scope part 3.8, the review brief's inspection 9.1, `B-anchor` 33.9, `B-woocommerce` 12.8, `B-backfill-woocommerce` 2.0, the reviews 88.8, the corrections 22.0. The coordinating session's own: about 107 million by 01:00 UTC.
 
 **Next:**
-1. **The founder's answers** on what waits (above). Until then nothing more runs on the extent.
-2. **Then, in the order those answers set:** the second stage; the qualities pass; the omission review or the decision packs; the final review and its corrections; the architecture plan finished and reviewed by an agent that made none of it; and at GM, the extent's report, with the Knowledge Map's page rebuilt from the model and the orientation page updated.
-3. **On the founder's go on the architecture plan:** architecture and the model's detail, in the order the plan sets, beside the subjects.
+1. **The brief for the domain's records** (`PLAN.md`, Stage 4A), inspected by an agent that made none of it before it runs. It states:
+   - what a row holds;
+   - the status of each item, and its evidence keys;
+   - which held schemas each platform gives, and what scripts extract;
+   - which record runs first;
+   - its cost factors, and the routes it weighed (`PLAN.md`, section 8).
+2. **The first record,** read and measured; then the rest of the hub records and mechanisms, with capture requests where Zid's or BigCommerce's shape could change a row.
+3. **The links and views:** the file linking decisions to domain items, its impact check, and the Knowledge Map page's views. Then the independent review, the architecture plan finished and reviewed, and GM.
+4. **On the founder's go on the architecture plan:** architecture and the rest of the model's detail, in the order the plan sets, beside the subjects.
 
 **For later:** "depth over speed" isn't decided. It was the coordinator's reading, not the founder's decision, and it comes back when a second market is near (`founder-messages/2026-10-29-intent-handoff.md`).
 

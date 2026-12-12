@@ -197,6 +197,8 @@ Each measure is countable from the files, or from a short test with the founder:
 
 ## 10. What waits on the founder
 
+*Decided on 12 December 2026, as recommended below, with depth scoped as section 9 proposes (`founder-decisions.tsv`; `PLAN.md`, Stage 4A).*
+
 One decision covers the direction. It also settles three items already waiting in `STATE.md`: the decision packs (F1), the narrowing (F4), and what the second stage does next.
 
 **Recommended:** amend Stage 4A so that, before GM:
