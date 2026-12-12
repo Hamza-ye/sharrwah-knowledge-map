@@ -116,10 +116,10 @@ The launch question (why a minimal option is enough, what it constrains, and wha
 Everything above can be done inside Stage 4A's existing files and tools (a reading):
 - **The domain's *how*** (entities, states, rules, actors) becomes rows of the class's model keyed to its capabilities, read from the held schemas and samples, with the same checkers.
 - **The subjects** land their domain findings on those rows, as Stage 4A already lands their variation points, and keep only Sharrwah's rulings in their registers.
-- **One dependency file** links each decision to the domain items it rests on. The fitness test's appendix is its first version, for the six first decisions. A check over it reports what a change affects.
+- **One dependency file** links each decision to the domain items it rests on. The fitness test's appendix, for architecture's six first decisions, is a first instance. A check over it reports what a change affects.
 - **The generated page** gains the views in section 6.
 
-This changes `PLAN.md` Stage 4A: the model's detail for the first decisions moves before GM, in place of the omission review and the 471 cells that sit under no first decision. That is the fitness test's own proposal (`STATE.md`, F1 and F4), written as rows of the model instead of prose "decision packs". It needs the founder's go (`PLAN.md`, section 9).
+This changes `PLAN.md` Stage 4A: the model's detail for the domain's hub records and the platform's own mechanisms (section 9) moves before GM, in place of the omission review and the cells nothing yet needs. The fitness test proposed the same move for its six decisions (`STATE.md`, F1 and F4), as prose "decision packs"; section 9 says why the six are the wrong scope for it. It needs the founder's go (`PLAN.md`, section 9).
 
 **What should not be done** (held, as not genuine or not yet justified):
 - a separate documentation system beside the model;
@@ -157,7 +157,37 @@ Each measure is countable from the files, or from a short test with the founder:
 
 **Convergence:** this helps only if it replaces breadth rather than adding depth everywhere.
 - **Measured:** the second stage ran at about two and a half times its estimate's top, and the 633 cells left would cost about 520 million tokens at that rate (`method-report.md`; `fitness-test.md`).
-- **The six first decisions rest on 146 capabilities, not 367.** Depth there, written once as model rows and reused by architecture and the subjects, converges on decisions. Depth everywhere would not (*an assumption until the first decision's rows are measured*).
+- **Depth is scoped by records and flows, not by capabilities.** An entity model is counted in records and their states, not in the 367 capabilities. That makes depth on the core a bounded set (*an assumption until the first area's rows are measured*).
+
+**What depth is scoped by.** The first version of this report scoped depth by architecture's six first decisions. That would carry forward the framing this work is trying to leave (facts, from the files):
+- **Where the six come from.** They are architecture's first iteration, "The decisions that cut across every area" (`architecture/plan.md`, section 3, after attribute-driven design), not a domain analysis.
+- **They skew away from the commerce core.** Their 146 capabilities hold none of the catalogue's 16, none of selling models' 8 and none of inventory's 10. They hold 6 of orders' 15, 4 of checkout's 12 and 5 of shipping's 24: 23 of the 103 capabilities in the commerce core's eight areas. Against that, they hold 17 of payments' 33, 16 of trust's 22, 12 of the APIs' 13 and all 9 of markets'.
+- **The subjects share that origin.** Stage 3 admitted candidates only from Q1's seven concerns (holding money, licences, legal entities, sanctions, where data lives, partners, currency and tax) and from concerns scoped by country or region (`PLAN.md`, Stage 3). Its ranking counts the data model as a cost of change, but its filter let in no concern that doesn't vary by market. So the catalogue, the order's lifecycle and inventory could not become subjects. Every subject but S-06 meets one of the six (`architecture/plan.md`, section 3).
+- **The commerce core is central to the class.** Capabilities in other areas name the core's records in their names or notes, by word match (a reading of a rough measure):
+
+  | Records | Named by capabilities | In other areas |
+  | --- | --- | --- |
+  | Orders | 70 | 24 |
+  | Products and variants | 69 | 24 |
+  | Customers | 117 | 28 |
+  | Inventory | 16 | 11 |
+  | Payments | 35 | 17 |
+- **The core has proved costly to change even for Shopify.** In October 2025 Shopify raised "our long-standing limit of 100 variants per product" to 2,048 (held-pass evidence on CM-CAT-002 and SH-36, in `merged/evidence.tsv`).
+
+**Proposed instead** (a reading, for the founder's decision), by the domain's own criterion: the records most of the class refers to, and the mechanisms every area runs through.
+- **The hub records and their flows:**
+  - the store, its owner and its staff (tenancy and identity);
+  - products and variants;
+  - customers;
+  - the order, from checkout through fulfilment to return and refund;
+  - inventory and locations;
+  - money: payments, payouts and every amount's currency.
+- **The platform's own mechanisms:**
+  - the event and extension contract;
+  - the market-parameter mechanism (S-02 has done most of it);
+  - configuration and plan limits.
+- **How each is read.** Each from the held schemas of two or more platforms, one of them Salla or Zid where held (the E3 and E4 rule), before architecture designs anything on it.
+- **What the subjects add.** They stay as the market and legal layer, the variation of these records by market and law, landing on them.
 
 **Keeping it from getting lost.** The path already has one home for each kind of file (`CLAUDE.md`), generated views, checkers, and the fact, reading or assumption rule. What this adds:
 - every domain item has an id, a status and its evidence keys;
@@ -170,7 +200,7 @@ Each measure is countable from the files, or from a short test with the founder:
 One decision covers the direction. It also settles three items already waiting in `STATE.md`: the decision packs (F1), the narrowing (F4), and what the second stage does next.
 
 **Recommended:** amend Stage 4A so that, before GM:
-1. the domain's *how* (entities, states, rules, actors) is read for the six first decisions' capabilities and written as rows of the model, in place of the omission review and the 471 cells under no first decision;
+1. the domain's *how* (entities, states, rules, actors) is read for the hub records and mechanisms of section 9, and written as rows of the model, in place of the omission review and the cells nothing yet needs;
 2. a dependency file links each decision to the domain items it rests on, with its impact check;
 3. the Knowledge Map page gains the per-area, per-decision and open views.
 
