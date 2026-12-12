@@ -34,7 +34,7 @@ Architecture doesn't wait for this point. Its own plan comes to the founder with
 - **Q2 splits.** Its first step, Yemen's axes and cases, runs early (Stage 1). Its marks ran in the pilot. From Stage 4, one Yemen row per decision replaces them, after the subject's analysis (section 6, step 6; the founder, 25 October).
 - **Q3 runs at the end of the class's model's extent,** as its check for what the model misses, and again at close-out only where the register has changed what it covers (Stages 4A and 5). The rows never feed a subject's analysis or the model's.
 - **Q1's matches.** The 88 matches stand as joins for the class's model, since they rest on the platforms' terms, identifiers or definitions. The 84 unclear candidates are engineering's to rule under the founder's intent: each join on role alone is a reading the coordinator checks (Stage 4A).
-- **Gaps** are closed only where closing one could change the class's model or a decision, and a proportionate route exists (the founder, 28 October; widened on 29 October). Before a gap goes to anyone, its route is checked against what is held.
+- **Gaps** are closed only where closing one could change the class's model or a decision, and a proportionate route exists (method). Before a gap goes to anyone, its route is checked against what is held.
 
 ## 3. Who does what
 
@@ -52,7 +52,7 @@ Architecture doesn't wait for this point. Its own plan comes to the founder with
 
 Nothing reaches the founder without a decision attached. Each item comes with its evidence, its options and the coordinator's recommendation, marked as such. Section 5 says when each is needed and what an item looks like.
 
-**Plain words** (the founder, 18 October). Everything for the founder is in plain business words, and a term that can't be avoided is defined in one line. Quotes and ids stay in the files. Several decisions may come in one message, each with its own answer line. Each method ruling is listed in one plain line at the next report, and the founder may overturn any.
+**Plain words** (the founder, 18 October). Everything for the founder is in plain business words, and a term that can't be avoided is defined in one line. Quotes and ids stay in the files. Several decisions may come in one message, each with its own answer line. Each method ruling is listed in one plain line at the next report, and the founder may overturn any. A ruling listed for veto says what it decides, why, what it risks, and its alternative, never its code alone (method).
 
 **Not the founder's to settle.** These follow from evidence and rule, or are the coordinator's engineering calls. The founder may challenge any of them.
 - what a platform states, and whether two platforms' concepts match (section 6);
@@ -742,3 +742,8 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
     - section 8 now sends to the founder a step whose first measured part passes its estimate, and anything added or widened;
     - risk 1's control, proposed on 31 October, enters the plan on the founder's word (section 7).
   - **What this removes or weakens:** the budget's quarter-over trigger. It had fired for the extent since 30 October and no longer told the founder anything. Its risk, cost growing unseen, is reassigned to the estimate per step and to cost as a trend.
+- **12 December 2026,** two rules the plan credited to the founder, with no decision or saved message of the founder's behind them, are the coordinator's method, judged on their merits like any other:
+  - the gap rule (section 2);
+  - how a ruling is listed for veto (section 3).
+
+  `CLAUDE.md` now states how the founder's decisions are read: a later row holds over an earlier one, and each is assessed on its merits before anything builds on it (the founder, 25 October). **What this removes or weakens:** nothing. The rules stay, without the founder's name.

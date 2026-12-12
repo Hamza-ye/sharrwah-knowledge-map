@@ -74,16 +74,14 @@
   - the start test is no longer proposed as a gate;
   - the 6.04 billion threshold is no longer credited to the founder.
 
-  Decided on 12 December: the references witness by role, classified on the founder's four axes, with what Shopify and Salla share always kept. That replaces the architecture plan's equal-count ruling (`founder-decisions.tsv`). Also decided: cost reaches the founder per step, and nothing is added or widened without the founder's go (`PLAN.md`, section 8). Two decisions remain, brought one at a time:
-  - **rules credited to the founder with no row:** the gap rule ("a proportionate route exists", given as the founder's of 28 October), and the format for listing rulings (31 October);
-  - **the rows' status:** each row marked in force, changed by a later row, or spent. Nothing is deleted, since the rows are the record behind the plan's citations of the founder.
+  Decided on 12 December: the references witness by role, classified on the founder's four axes, with what Shopify and Salla share always kept. That replaces the architecture plan's equal-count ruling (`founder-decisions.tsv`). Also decided: cost reaches the founder per step, and nothing is added or widened without the founder's go (`PLAN.md`, section 8). The two rules credited to the founder with no row behind them (the gap rule, how a ruling is listed for veto) are the coordinator's method. The rows aren't re-marked: a later row holds, and each row is assessed on its merits before anything builds on it (`CLAUDE.md`). T6c is closed.
 - **T7. Durable citations,** measured and settled as method on 12 December (`PLAN.md`, section 6, Evidence; section 11): new citations of observed-sh take its own form, and earlier ones are re-made as the decisions resting on them are read again. Kept here for the founder's veto.
 
 *Settled on 28 October:*
 - **The founder's evidence is in.** The founder's local agent took Salla and Zid as far as they can be taken:
   - Salla's runs are in observed-sa at `b0bd0b16`;
   - Zid's, BigCommerce's and WooCommerce's are in `other-product-class`, read from the founder's own repository (`CLAUDE.md`).
-- **The founder's rule for what remains:** a gap is pursued only if closing it could change the class's model or a decision (widened on 29 October), and a proportionate route exists. [`gap-assessment.tsv`](studies/subjects/S-02/gap-assessment.tsv) gives each gap's verdict.
+- **The rule for what remains** (method): a gap is pursued only if closing it could change the class's model or a decision (widened on 29 October), and a proportionate route exists. [`gap-assessment.tsv`](studies/subjects/S-02/gap-assessment.tsv) gives each gap's verdict.
 - **The scope:** MENA is the target, and Yemen is one market among those. Neither Yemen's circumstances nor today's capacity becomes a permanent constraint without a justified reason (`founder-decisions.tsv`).
 
 **Stage 4, S-02, what a market is.**

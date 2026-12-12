@@ -6,6 +6,8 @@
 - **`PLAN.md`:** the plan, the authority on how the work is done. It works within the founder's decisions.
 - **`STATE.md`:** where the work is, and the next step.
 - **`founder-decisions.tsv`:** the founder's decisions in force. They decide what Sharrwah does, and they bind the plan: where the plan differs from one, the decision holds and the plan is corrected.
+  - **A later row** holds over an earlier one where they differ.
+  - **No row is applied blindly.** Each is assessed on its merits before anything builds on it: its rationale, its evidence, and whether it still holds (the founder, 25 October). A row that would block what the evidence supports goes back to the founder with that evidence.
 - **The evidence:** `evidence/`; the evidence repositories observed-sh and observed-sa (cloned at `/home/user/observed-sh` and `/home/user/observed-sa`); other-product-class, where the founder's local agent captures Zid, BigCommerce and WooCommerce. It is the founder's repository `Hamza-ye/other-product-class`, cloned read-only at `/home/user/other-product-class`: add it to the session if it isn't there. Every commit the work cites is on its `main`; and the WooCommerce release that `evidence/product-class/woocommerce-11.2.1/` fixes by checksum (unpacked at `/home/user/woocommerce-release/11.2.1`). They are the only authority on facts. The evidence repositories' own plans and notes, such as their `docs/PLAN.md`, govern their capture work, not this work.
 - **The inputs the plan names:**
   - `studies/concern-map/`: Q1's map, the index subjects draw from;

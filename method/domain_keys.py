@@ -1,0 +1,501 @@
+"""Evidence keys for the domain's records: how a key is written, and check_key(), which resolves a key by structure.
+
+Usage: python3 -I method/domain_keys.py FILE.tsv [--cite] [--limit N]
+  Checks the key of every row of an extract or a domain file with the columns item, type, description and key
+  (studies/class-model/briefs/DR-domain-design.md, sections 3 and 4, step 7). Prints each failure and a count.
+  --cite also runs observed-sh's own `capture/check.py --cite` on each observed-sh key (slow: about 5 s a key); its
+  Python is $OBSERVED_SH_PYTHON, else observed-sh's .venv/bin/python (observed-sh README, "Getting it").
+
+A key names where a value is held, in its repository's citation form (PLAN.md, section 6, Evidence):
+  observed-sh  observed-sh@<commit>:<path> <at> [--in <pointer>] sha256:<hex>
+               the view row's `at`, a place inside it with --in, and the sha256 of the value written compactly
+               (observed-sh docs/READING.md, "How to cite"); checked by observed-sh's `capture/check.py --cite`.
+  others       <repo>@<commit>:<path> <locator> [--in <pointer>] [sha256:<hex>]
+               commit-pinned, as each repository's guide gives it (other-product-class README, "Citing":
+               <repo>@<commit>:<path>[:<line>]): the locator is a JSON pointer into a JSON file, a pointer whose first
+               segment is the line (from 0) into a JSON Lines file, or L<n>[-L<m>] into a text file; --in a place inside
+               the value at the locator (a YAML block's parsed document, a row's member).
+  woocommerce  woocommerce-11.2.1:<path> L<n>[-L<m>] sha256:<hex>
+               the release 11.2.1, fixed by the checksum of each file in evidence/product-class/woocommerce-11.2.1/
+               files.tsv; the sha256 is of the cited lines joined by newlines.
+Inside a locator or a pointer, a space is written %20, a "%" %25 and a tab %09 (RFC 6901's URI fragment form, for those
+three only), so that a key is one cell.
+
+check_key(row) resolves the key by structure, not by searching the source: the value at the locator must be the item
+the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quoted under type Order must fail):
+  GraphQL (a schema view): the row at `at` is the type the item names, the member at --in has the item's member name,
+           and the description, where the row gives one, is the member's own;
+  OpenAPI: the document holds the item's method and path, and --in is the component and properties the item names;
+  an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's, and
+           the file is the one its run lists for the item's endpoint or topic;
+  code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
+           item names.
+"""
+import csv, hashlib, json, os, re, subprocess, sys
+from functools import lru_cache
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REPOS = {
+    "observed-sh": os.environ.get("OBSERVED_SH", "/home/user/observed-sh"),
+    "observed-sa": os.environ.get("OBSERVED_SA", "/home/user/observed-sa"),
+    "other-product-class": os.environ.get("OTHER_PRODUCT_CLASS", "/home/user/other-product-class"),
+    "sharrwah-knowledge-map": ROOT,
+    "woocommerce-11.2.1": os.environ.get("WOO_RELEASE", "/home/user/woocommerce-release/11.2.1/woocommerce"),
+}
+WOO_SUMS = os.path.join(ROOT, "evidence/product-class/woocommerce-11.2.1/files.tsv")
+csv.field_size_limit(10**9)
+
+
+# --- writing -------------------------------------------------------------------------------------------------------
+
+def json_sha(v):
+    """observed-sh's capture/fidelity.py json_sha: the value written compactly, keys in their order, UTF-8."""
+    return hashlib.sha256(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def lines_sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def enc(s):
+    return s.replace("%", "%25").replace(" ", "%20").replace("\t", "%09")
+
+
+def dec(s):
+    return s.replace("%20", " ").replace("%09", "\t").replace("%25", "%")
+
+
+def ptr(*parts):
+    """A JSON pointer (RFC 6901) from its segments."""
+    return "".join("/" + str(p).replace("~", "~0").replace("/", "~1") for p in parts)
+
+
+def pointer(doc, p):
+    if p in ("", None):
+        return doc
+    for seg in p.split("/")[1:]:
+        seg = seg.replace("~1", "/").replace("~0", "~")
+        doc = doc[int(seg)] if isinstance(doc, list) else doc[seg]
+    return doc
+
+
+@lru_cache(maxsize=None)
+def head(repo):
+    if repo == "woocommerce-11.2.1":
+        return None
+    return subprocess.run(["git", "-C", REPOS[repo], "rev-parse", "HEAD"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
+def key(repo, path, locator, inside=None, sha=None, commit=None):
+    if repo == "woocommerce-11.2.1":
+        k = f"{repo}:{path} {enc(locator)}"
+    else:
+        k = f"{repo}@{commit or head(repo)}:{path} {enc(locator)}"
+    if inside:
+        k += f" --in {enc(inside)}"
+    if sha:
+        k += f" sha256:{sha}"
+    return k
+
+
+KEY = re.compile(r"^(?P<repo>[a-z0-9.-]+)(?:@(?P<commit>[0-9a-f]{7,40}))?:(?P<path>\S+) (?P<loc>\S+)"
+                 r"(?: --in (?P<inside>\S+))?(?: sha256:(?P<sha>[0-9a-f]{64}))?$")
+
+
+def parse_key(k):
+    m = KEY.match(k or "")
+    if not m:
+        return None
+    d = m.groupdict()
+    d["loc"] = dec(d["loc"])
+    d["inside"] = dec(d["inside"]) if d["inside"] else None
+    return d
+
+
+# --- escaping of cells -----------------------------------------------------------------------------------------------
+
+def esc(s):
+    """A cell's text with backslash, tab and line breaks escaped (\\\\, \\t, \\n, \\r), so a TSV row is one line."""
+    return str(s).replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r")
+
+
+def unesc(s):
+    return re.sub(r"\\(.)", lambda m: {"t": "\t", "n": "\n", "r": "\r"}.get(m.group(1), m.group(1)), s)
+
+
+# --- reading at a commit ---------------------------------------------------------------------------------------------
+
+@lru_cache(maxsize=64)
+def show(repo, commit, path):
+    if repo == "woocommerce-11.2.1":
+        fp = os.path.join(REPOS[repo], path)
+        return open(fp, "rb").read() if os.path.isfile(fp) else None
+    p = subprocess.run(["git", "-C", REPOS[repo], "show", f"{commit}:{path}"], capture_output=True)
+    return p.stdout if p.returncode == 0 else None
+
+
+@lru_cache(maxsize=None)
+def woo_sums():
+    with open(WOO_SUMS, encoding="utf-8", newline="") as f:
+        return {r["path"]: r["sha256"] for r in csv.DictReader(f, delimiter="\t")}
+
+
+def text_lines(data):
+    """Lines as sed counts them (observed-sh READING, "How to cite")."""
+    t = data.decode("utf-8", "replace")
+    ls = t.split("\n")
+    if ls and ls[-1] == "":
+        ls.pop()
+    return ls
+
+
+LINES = re.compile(r"^L(\d+)(?:-L(\d+))?$")
+
+
+def located(k):
+    """(the value at the key's locator, then at --in; the whole file's bytes) or raises LookupError."""
+    data = show(k["repo"], k["commit"], k["path"])
+    if data is None:
+        raise LookupError(f"no file {k['path']} at {k['commit'] or 'the release'}")
+    loc, m = k["loc"], LINES.match(k["loc"])
+    if m:
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        ls = text_lines(data)
+        if b > len(ls) or a < 1:
+            raise LookupError(f"the file has {len(ls)} lines")
+        value = "\n".join(ls[a - 1:b])
+        if k["inside"] is not None:
+            value = pointer(yaml_doc(value), k["inside"])
+        return value, data
+    if k["path"].endswith(".jsonl"):
+        rows = [l for l in text_lines(data) if l.strip()]
+        if k["repo"] == "observed-sh" and view_rows(k["path"]):
+            hit = [r for r in (json.loads(l) for l in rows) if r.get("at") == loc]
+            if not hit:
+                raise LookupError(f"no row has at {loc}")
+            value = hit[0]
+        else:
+            first, _, rest = loc[1:].partition("/")
+            value = pointer(json.loads(rows[int(first)]), "/" + rest if rest else "")
+    else:
+        value = pointer(json.loads(data), loc)
+    if k["inside"] is not None:
+        value = pointer(value, k["inside"])
+    return value, data
+
+
+def view_rows(path):
+    """Whether an observed-sh .jsonl file is a view (its rows are cited by their `at`): its folder's meta.json names it
+    under view.rows."""
+    folder = os.path.dirname(path)
+    meta = os.path.join(REPOS["observed-sh"], folder, "meta.json")
+    if not os.path.isfile(meta):
+        return False
+    rows = (json.load(open(meta, encoding="utf-8")).get("view") or {}).get("rows") or {}
+    return os.path.basename(path) in rows
+
+
+def yaml_doc(text):
+    """The OpenAPI document of a Markdown page's ```yaml block, its lines given (the fences excluded)."""
+    import yaml
+    return yaml.safe_load(text)
+
+
+# --- the structure an item names -------------------------------------------------------------------------------------
+
+def gql_item(item):
+    """'Type' or 'Type.member'."""
+    t, _, m = item.partition(".")
+    return t, m
+
+
+OPENAPI_ITEM = re.compile(r"^(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) (?P<path>\S+)(?: (?P<rest>.+))?$")
+
+
+def openapi_pointer(rest):
+    """'Comp.prop[].sub' -> /components/schemas/Comp/properties/prop/items/properties/sub; 'scope:x' -> None."""
+    if rest.startswith("scope:"):
+        return None
+    m = re.match(r"^(?P<comp>[^.\[]+(?: [^.\[]*)?)(?P<tail>.*)$", rest)
+    comp, tail = m.group("comp"), m.group("tail")
+    enum = re.search(r" = (.*)$", tail)
+    if enum:
+        tail = tail[:enum.start()]
+    parts = ["components", "schemas", comp]
+    for seg in re.findall(r"\.([^.\[]+)|(\[\])", tail):
+        if seg[1]:
+            parts.append("items")
+        else:
+            parts += ["properties", seg[0]]
+    return ptr(*parts), (enum.group(1) if enum else None)
+
+
+def json_path(p):
+    """A JSON pointer spelled as a JSON path, array indexes as []: /data/0/amount -> $.data[].amount."""
+    out = "$"
+    for seg in p.split("/")[1:]:
+        seg = seg.replace("~1", "/").replace("~0", "~")
+        out += "[]" if seg.isdigit() else "." + seg
+    return out
+
+
+def seen_type(v):
+    return {dict: "object", list: "array", str: "string", bool: "boolean", type(None): "null"}.get(
+        type(v), "integer" if isinstance(v, int) else "number")
+
+
+def example(v):
+    s = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    return s if len(s) <= 200 else s[:199] + "…"
+
+
+# --- the check -------------------------------------------------------------------------------------------------------
+
+def check_key(row, cite=False):
+    """(ok, reason): the row's key resolves, by structure, to the item, type and description the row states."""
+    k = parse_key(row.get("key", ""))
+    if not k:
+        return False, "the key is not in a citation form this check reads"
+    if k["repo"] not in REPOS:
+        return False, f"unknown repository {k['repo']}"
+    if k["repo"] != "woocommerce-11.2.1" and not k["commit"]:
+        return False, "the key names no commit"
+    item, desc = row.get("item", ""), unesc(row.get("description", ""))
+    try:
+        value, data = located(k)
+    except (LookupError, KeyError, IndexError, ValueError, TypeError) as e:
+        return False, f"the locator resolves to nothing: {e}"
+    if k["sha"]:
+        got = lines_sha(value) if isinstance(value, str) and LINES.match(k["loc"]) and k["inside"] is None \
+            else json_sha(value)
+        if got != k["sha"]:
+            return False, f"the value's sha256 is {got}, not the key's"
+    kind = source_kind(k, item)
+    if kind == "graphql":
+        return check_gql(k, item, desc, row, cite)
+    if kind == "openapi":
+        return check_openapi(k, item, desc, data)
+    if kind == "instance":
+        return check_instance(k, item, row, value)
+    if kind == "code":
+        return check_code(k, item, value)
+    if kind == "list":
+        return check_list(item, value)
+    return False, f"no structural check for this key's source ({k['path']})"
+
+
+def source_kind(k, item):
+    if k["repo"] == "woocommerce-11.2.1":
+        return "code"
+    if re.search(r"structures/shopify/[a-z-]*graphql-schema/", k["path"]) and k["path"].endswith("items.jsonl"):
+        return "graphql"
+    if OPENAPI_ITEM.match(item) and (k["path"].endswith("docs-operations/md-openapi/items.jsonl") or LINES.match(k["loc"])):
+        return "openapi"
+    if " $" in item:
+        return "instance"
+    return "list"
+
+
+def check_gql(k, item, desc, row, cite):
+    tname, member = gql_item(item)
+    whole, _ = located(dict(k, inside=None))
+    if whole.get("name") != tname:
+        return False, f"the row at {k['loc']} is type {whole.get('name')}, not {tname}"
+    if member:
+        if not k["inside"] or not re.match(r"^/(fields|inputFields|enumValues)/\d+$", k["inside"]):
+            return False, "a member is cited with --in /fields/<i>, /inputFields/<i> or /enumValues/<i>"
+        v = pointer(whole, k["inside"])
+        if v.get("name") != member:
+            return False, f"{tname}{k['inside']} is {v.get('name')}, not {member}"
+        own = v.get("description") or ""
+    else:
+        if k["inside"]:
+            return False, "a type is cited without --in"
+        own = whole.get("description") or ""
+    if desc and desc != own:
+        return False, f"the description is not {item}'s own"
+    if cite:
+        return cite_sh(k)
+    return True, "ok"
+
+
+def check_openapi(k, item, desc, data):
+    m = OPENAPI_ITEM.match(item)
+    if LINES.match(k["loc"]):        # a YAML block in a page
+        a, b = map(int, LINES.match(k["loc"]).groups(default=k["loc"][1:]))
+        doc = yaml_doc("\n".join(text_lines(data)[a - 1:b]))
+        inside = k["inside"] or ""
+    else:                              # a docs-operations row: /<line>/document/...
+        first = k["loc"][1:].partition("/")[0]
+        rowv = json.loads([l for l in text_lines(data) if l.strip()][int(first)])
+        doc = rowv["document"]
+        inside = (k["loc"][1 + len(first):] + (k["inside"] or "")).removeprefix("/document")
+    ops = (doc.get("paths") or {}).get(m.group("path")) or {}
+    if m.group("method").lower() not in ops:
+        return False, f"the document holds no {m.group('method')} {m.group('path')}"
+    rest = m.group("rest")
+    if not rest:
+        return (True, "ok") if inside in ("", ptr("paths", m.group("path"), m.group("method").lower())) else \
+            (False, "an operation is cited at its paths entry")
+    if rest.startswith("scope:"):
+        sec = pointer(doc, inside) if inside else None
+        names = [s for d in (sec or []) for v in d.values() for s in v]
+        return (True, "ok") if rest[6:] in names else (False, f"the security there has no scope {rest[6:]}")
+    want, enum = openapi_pointer(rest)
+    if inside != want:
+        return False, f"the item names {want}, the key {inside}"
+    v = pointer(doc, inside)
+    if enum is not None and enum not in [str(x) for x in (v.get("enum") or [])]:
+        return False, f"{rest}: no enum value {enum}"
+    if desc and enum is None and desc != (v.get("description") or v.get("title") or ""):
+        return False, f"the description is not {rest}'s own"
+    return True, "ok"
+
+
+def check_instance(k, item, row, value):
+    endpoint, _, path = item.rpartition(" $")
+    path = "$" + path
+    inside = k["inside"] if k["inside"] is not None else k["loc"]
+    if k["inside"] is None and k["path"].endswith(".jsonl"):
+        inside = "/" + k["loc"][1:].partition("/")[2]
+    spelled = json_path(inside)
+    if k["path"].endswith("app-webhook-deliveries/demo/items.jsonl"):
+        spelled = json_path(inside.removeprefix("/payload")) if inside.startswith("/payload") else "?"
+    if spelled != path:
+        return False, f"the pointer spells {spelled}, the item {path}"
+    if row.get("type") and row["type"] != seen_type(value):
+        return False, f"the value seen is {seen_type(value)}, not {row['type']}"
+    ok, why = endpoint_of(k, endpoint)
+    return (True, "ok") if ok else (False, why)
+
+
+def endpoint_of(k, endpoint):
+    """The file is the one its run lists for the endpoint or topic the item names."""
+    repo, path = k["repo"], k["path"]
+    if repo == "observed-sh" and "/webhook-deliveries" in path:
+        body = k["loc"].rstrip("#").rsplit("/", 1)[-1]
+        items = [json.loads(l) for l in text_lines(show(repo, k["commit"], path.rsplit("/", 1)[0] + "/items.jsonl"))]
+        for r in items:
+            if r.get("body_file") == body and os.path.dirname(k["loc"]).endswith("files"):
+                topic = {a.lower(): b for a, b in r.get("headers", [])}.get("x-shopify-topic")
+                return (topic == endpoint), f"the delivery's topic is {topic}, not {endpoint}"
+        return False, "no delivery holds that body"
+    if repo == "observed-sa" and path.endswith("app-webhook-deliveries/demo/items.jsonl"):
+        r = json.loads([l for l in text_lines(show(repo, k["commit"], path)) if l.strip()][int(k["loc"][1:].split("/")[0])])
+        return (r.get("event") == endpoint), f"the delivery's event is {r.get('event')}, not {endpoint}"
+    if repo == "observed-sa" and "/responses/" in path:
+        run = path.split("/responses/")[0]
+        for l in text_lines(show(repo, k["commit"], run + "/responses.jsonl")):
+            r = json.loads(l)
+            if r.get("file") == "responses/" + path.rsplit("/", 1)[-1]:
+                got = f"{r['method']} {r['host']}{r['path']}"
+                return (got == endpoint or normal(got) == endpoint), f"the run lists that file for {got}"
+        return False, "the run lists no call with that file"
+    if repo == "other-product-class" and "/answers/" in path:
+        run = path.split("/answers/")[0]
+        rel = path[len(run) + 1:]
+        for l in text_lines(show(repo, k["commit"], run + "/answers.jsonl")):
+            r = json.loads(l)
+            if r.get("file") == rel:
+                got = f"{r['method']} {r['host']}{opc_path(r)}"
+                return (got == endpoint), f"the run lists that file for {got}"
+        return False, "the run lists no answer with that file"
+    if repo == "observed-sa" and path.startswith("structures/"):
+        return True, "ok"                # a structure's own source (the kyc-schema answer)
+    return False, f"no endpoint check for {path}"
+
+
+def opc_path(r):
+    """A WordPress answer's endpoint is its rest_route; any other's, its path."""
+    q = (r.get("calls") or [{}])[0].get("query") or ""
+    m = re.search(r"(?:^|&)rest_route=([^&]+)", q)
+    if m:
+        from urllib.parse import unquote
+        return "?rest_route=" + unquote(m.group(1))
+    return r["path"]
+
+
+def normal(endpoint):
+    """Ids in a path written {id}, as observed-sa's index/rest-endpoints.tsv writes them."""
+    return re.sub(r"/(\d+|[0-9a-f]{8}-[0-9a-f-]{27,}|[0-9a-f]{24,})(?=/|$)", "/{id}", endpoint)
+
+
+def check_code(k, item, value):
+    data = show(k["repo"], None, k["path"])
+    want = woo_sums().get(k["path"])
+    if not want:
+        return False, f"{k['path']} is not a file of the release (files.tsv)"
+    if hashlib.sha256(data).hexdigest() != want:
+        return False, f"{k['path']}'s sha256 is not the release's"
+    m = LINES.match(k["loc"])
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    fn = item.split(" ", 1)[0]
+    last = re.split(r"[ .]", item)[-1]
+    if f"'{last}'" not in value and f'"{last}"' not in value:
+        return False, f"lines {a}-{b} do not hold '{last}'"
+    span = function_span(text_lines(data), fn.split(".")[-1].split("::")[-1])
+    if fn not in ("table", "topic") and (not span or not (span[0] <= a and b <= span[1])):
+        return False, f"lines {a}-{b} are not inside {fn}"
+    return True, "ok"
+
+
+def function_span(lines, name):
+    """The lines (from 1) of a PHP function's body, by its braces."""
+    for i, l in enumerate(lines):
+        if re.search(rf"\bfunction\s+{re.escape(name)}\s*\(", l):
+            depth, started = 0, False
+            for j in range(i, len(lines)):
+                depth += lines[j].count("{") - lines[j].count("}")
+                started = started or "{" in lines[j]
+                if started and depth <= 0:
+                    return i + 1, j + 1
+    return None
+
+
+def check_list(item, value):
+    """An entry of a list a structure holds: the value names the item's last part."""
+    last = item.rsplit(" ", 1)[-1]
+    text = json.dumps(value, ensure_ascii=False)
+    return (True, "ok") if last in text else (False, f"the value does not name {last}")
+
+
+def cite_sh(k):
+    """observed-sh's own check of the citation (its capture/check.py --cite)."""
+    py = os.environ.get("OBSERVED_SH_PYTHON") or os.path.join(REPOS["observed-sh"], ".venv/bin/python")
+    if not os.path.exists(py):
+        return False, f"observed-sh's check needs its setup (README, Getting it): no {py}"
+    argv = [py, os.path.join(REPOS["observed-sh"], "capture/check.py"), "--cite", k["commit"], k["path"], k["loc"]]
+    if k["sha"]:
+        argv.append(k["sha"])
+    if k["inside"]:
+        argv += ["--in", k["inside"]]
+    p = subprocess.run(argv, capture_output=True, text=True, cwd=REPOS["observed-sh"])
+    if p.returncode == 0:
+        return True, "ok (observed-sh check.py --cite)"
+    if p.returncode == 2:
+        return True, "held, not measured (observed-sh check.py --cite exit 2)"
+    lines = [l for l in p.stdout.splitlines() if l.startswith("FAIL") or "fail" in l.lower()]
+    return False, "observed-sh check.py --cite: " + (lines[0] if lines else f"exit {p.returncode}")
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    cite = "--cite" in argv
+    limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else None
+    with open(argv[0], encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+    bad = 0
+    for n, r in enumerate(rows[:limit], start=2):
+        ok, why = check_key(r, cite=cite)
+        if not ok:
+            bad += 1
+            print(f"{argv[0]}:{n}\t{r.get('item')}\t{why}")
+    print(f"{len(rows[:limit])} keys checked, {bad} failed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
