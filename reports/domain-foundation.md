@@ -79,7 +79,7 @@ The axes are a useful lens for classifying the references, and they match much o
 - **The store-group and storefront levels.**
 - **The difference between the seller's country and the store's default market.**
 
-**Risk of divergence:** if the axes become requirements before they are verified, Sharrwah's model leaves out things Shopify and Salla actually do: their own payment services, merchant of record in some markets, organizations of stores. It would then diverge from the platforms it means to follow without anyone deciding so. Use them as a classification recorded per reference with its evidence, and let each exception surface as a variation point.
+**What the axes are for** (the founder, 12 December). They are a lens that can be revisited at any time, not requirements. They aren't a statement that Sharrwah leaves out what Shopify and Salla have in common, and their purpose is to keep the five platforms from counting as equal votes. So they are held as a classification of each reference, with its evidence (`studies/class-model/briefs/DR-domain-design.md`, `references.tsv`). The distinctions above are recorded as variations on the records, not dropped. How the platforms then count waits on the founder's decision (`STATE.md`, T6c).
 
 ## 5. Practices that produce what's missing
 
