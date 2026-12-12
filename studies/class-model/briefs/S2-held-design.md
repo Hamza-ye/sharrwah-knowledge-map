@@ -414,7 +414,7 @@ On the draft's open questions:
 7. **A held cell whose placement a passage would change** is read at the final review, from this stage's notes.
 8. **`S2-NEW`** runs, as one more part, if this stage makes new capabilities: their cells, searched so far only in the concern map, are read against the held pages before the omission review.
 9. **The omission review samples this stage's `not-found` rows,** so this stage's rate of misses is measured.
-10. **The cost** goes to the founder only if its projection's top moves past 6.04 billion (the founder's standing rule since 27 October).
+10. **The cost** goes to the founder only if its projection's top moves past 6.04 billion. No founder decision holds this threshold: it was the top of the coordinator's projection at 14:00 on 31 October, later recorded as the founder's rule. How cost reaches the founder waits on the founder (`STATE.md`, T6c).
 11. **One batch per platform** (`S2-SH`, `S2-SA`, `S2-ZD`, `S2-WC`, `S2-BC`), the parts' rows landed into it in turn.
 
 **S2-R1 and S2-R2** are kept as engineering rulings, listed for the founder's veto with the extent's report.

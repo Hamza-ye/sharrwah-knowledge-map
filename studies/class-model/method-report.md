@@ -594,7 +594,7 @@ The top stays under the 6.04 billion the founder was given at 14:00, so no new p
 | The coordinator's own, at about a fifth of the agents' | 140 to 250 |
 | **The extent, in all** | **about 6.3 to 6.9 billion** |
 
-- **Its top passes 6.04 billion, so it goes to the founder** (their standing instruction: a new projection only if its top passes 6.04 billion). The work goes on by the founder's standing decision of 27 October, that the budget never costs evidence.
+- **Its top passes 6.04 billion, so it goes to the founder** (recorded here as their standing instruction, a new projection only if its top passes 6.04 billion; no founder decision holds it: it was the top of the coordinator's own projection at 14:00). The work goes on by the founder's standing decision of 27 October, that the budget never costs evidence.
 - **What keeps it down,** none of it costing evidence:
   - the second stage is measured on its first part, S2-ZD-1, before the other eight run;
   - the omission review runs its full sample on Zid first, then the lean one (about 550 items) wherever its design's measure allows;
