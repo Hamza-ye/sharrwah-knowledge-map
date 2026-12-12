@@ -258,7 +258,7 @@ A record, or a mechanism, is done when:
 3. Money with its order, owner and market parts, and the contract, first, because T6a waits on them.
 4. Rows live in the class's model, in part files merged by script, not in a separate document.
 5. A subject's statements of what the platforms do land on these rows, and its register keeps Sharrwah's rulings.
-6. The founder's four axes are held in `references.tsv` as a lens the founder can revise. How the platforms count, by role or alike, waits on the founder's T6c decision. Until it is made, rows name the platforms behind each item, and no count decides.
+6. The founder's four axes are held in `references.tsv` as a lens the founder can revise. *Decided by the founder, 12 December:* the platforms witness by role on these axes, and what Shopify and Salla share stays the class's (`founder-decisions.tsv`). On how a platform runs stores, the platform-operated references are the witnesses. On commerce concepts, all five are. Rows name the platforms behind each item, and no count decides.
 
 ## 13. Open questions, each with a proposed answer
 

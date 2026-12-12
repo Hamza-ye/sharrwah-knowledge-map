@@ -11,7 +11,6 @@
 **What this plan decides, for your veto** (section 7):
 - every amount of money points to an entry in one table of currencies, decided now, before the currency subject runs. It changes a ruling of the markets subject that you passed on 30 October, which left this choice to the currency subject;
 - each part of the platform owns its records, and the others reach them only through it;
-- Zid, BigCommerce and WooCommerce are graded as three of the five references, like Shopify and Salla, and not as further reference platforms, as the source types you chose name them.
 
 **What happens on your go,** in this order:
 1. The quality scenarios and the scale bands are written (section 5), and the model's capabilities are grouped into candidate parts (section 3). They come to you in a first short report, before any decision builds on them: the bands stand in for your scale numbers, so you can correct them.
@@ -229,6 +228,10 @@ From `PLAN.md`, Stage 4A:
 - **an area's architecture that would bind a question a subject not yet run covers,** such as S-09's currency of records or S-03's contracting company, keeps that variation point open until the subject has run. The cheapest step that keeps a subject's variation point open may be taken before the subject runs, where it closes only what a ruling in force already rules out. It is listed for the founder's veto (31 October; section 4's worked example is one);
 - **no production code** before requirements, an architecture description and engineering documentation exist to validate it against; spikes are allowed (`founder-decisions.tsv`, 24 October).
 
+From the founder's decision of 12 December (`founder-decisions.tsv`), which replaces this plan's ruling that counted the five alike:
+- **the references witness by role,** classified on the founder's four axes, held with their evidence in `studies/class-model/domain/references.tsv`, a lens that can be revisited at any time. On how a platform runs stores, the platform-operated references are the witnesses; on commerce concepts, all five are. What Shopify and Salla share stays the class's, whatever the axes say;
+- **what stays:** each reference's sources are graded by type, as Shopify's and Salla's are (DECL, SHIP, OBS), and the model's count stays a plain count of the five, which decides nothing by vote.
+
 From `PLAN.md`, sections 6 and 1, binding every decision this plan governs:
 - **the narrowing test:** a design that leaves out what the class establishes, or its room, needs your decision or a reason with evidence (`PLAN.md`, section 6);
 - **the guard on the first market:** a need only one market shows is written without its name, and each record says whether it comes out the same without that market (`PLAN.md`, section 1).
@@ -248,12 +251,6 @@ Each is engineering's, listed in plain words. A veto reverses it as section 2 sa
 - **Why:** a decision likely to change is then held in one place (Parnas 1972), and each word keeps one meaning inside its part (Evans 2003).
 - **Risks:** a report or a search across parts needs a path to each part's records; a part cut wrongly means moving records between parts later.
 - **Instead:** one shared set of records for every part, with the decisions likely to change hidden behind modules. It is simpler at first; a change to a shared record then reaches every part that uses it.
-
-### Zid, BigCommerce and WooCommerce are graded as three of the five references
-- **Decides:** the source types you chose name Zid, BigCommerce and WooCommerce as further references (REF): one more vote on commonality, read at declaration level (`studies/class-model/seed/km-source-types.tsv`). Here their sources are graded by type, as Shopify's and Salla's are: a Zid help page is DECL, WooCommerce's release is SHIP, an observed page is OBS. REF is kept for a platform beyond the five, such as Adobe Commerce, read only where a decision needs one more comparison (section 1).
-- **Why:** the model counts the five alike: a capability's count is how many of the five place it in their core or as their own service (`PLAN.md`, Stage 4A, "The kind and the count"). A reading: grading three of them as one more vote, read at declaration level, would have designs weigh them below Shopify and Salla, against the count the model gives, and would set aside what is held for them beyond declarations, such as WooCommerce's shipped release (`evidence/product-class/woocommerce-11.2.1/`).
-- **Risks:** it departs from the file you chose, for three of its examples. The three are held at less depth than Shopify and Salla. Each has 14 to 20 runs of its own admin or store, from 28 and 29 October, beside its declarations and, for WooCommerce, its shipped code; Shopify has 446 and Salla 215 (`studies/class-model/held-vs-read.tsv`; `PLAN.md`, section 7, risk 5). Graded by type, a declaration still carries its type's limit, but a design could give a thinly held platform the same weight as a deeply held one, unless it says what each citation can't tell.
-- **Instead:** grade the three as the file says, REF: one more vote on commonality, read at declaration level. It keeps your chosen scale as written; designs then weigh the three below Shopify and Salla, and the model's count, which counts the five alike, and the designs' weighing no longer match.
 
 ## Sources
 

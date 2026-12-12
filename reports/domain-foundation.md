@@ -79,7 +79,7 @@ The axes are a useful lens for classifying the references, and they match much o
 - **The store-group and storefront levels.**
 - **The difference between the seller's country and the store's default market.**
 
-**What the axes are for** (the founder, 12 December). They are a lens that can be revisited at any time, not requirements. They aren't a statement that Sharrwah leaves out what Shopify and Salla have in common, and their purpose is to keep the five platforms from counting as equal votes. So they are held as a classification of each reference, with its evidence (`studies/class-model/briefs/DR-domain-design.md`, `references.tsv`). The distinctions above are recorded as variations on the records, not dropped. How the platforms then count waits on the founder's decision (`STATE.md`, T6c).
+**What the axes are for** (the founder, 12 December). They are a lens that can be revisited at any time, not requirements. They aren't a statement that Sharrwah leaves out what Shopify and Salla have in common, and their purpose is to keep the five platforms from counting as equal votes. So they are held as a classification of each reference, with its evidence (`studies/class-model/briefs/DR-domain-design.md`, `references.tsv`). The distinctions above are recorded as variations on the records, not dropped. The founder decided the same day that the platforms witness by role on these axes, with what Shopify and Salla share always kept (`founder-decisions.tsv`).
 
 ## 5. Practices that produce what's missing
 
