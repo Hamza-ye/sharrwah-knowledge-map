@@ -28,6 +28,24 @@ def type_name(t):
     return t.get("name") or ""
 
 
+def archive_path(root, rel):
+    """The fetch archive at rel: in the repository's tree where it is held there; for observed-sh, whose archives left
+    its git history for its release raw-1 on 2026-11-09, in the folder method/observed_archive.py fills, and only if its
+    sha256 is the one observed-sh's index/SHA256SUMS states."""
+    path = os.path.join(root, rel)
+    if os.path.isfile(path):
+        return path
+    import hashlib, observed_archive
+    if os.path.realpath(root) != os.path.realpath(observed_archive.OBS):
+        sys.exit(f"no file {path}")
+    held = os.path.join(observed_archive.ARCHIVE, rel)
+    if not os.path.isfile(held):
+        sys.exit(f"{rel} is not in observed-sh's git; fetch it: python3 -I method/observed_archive.py {rel.split('/')[2]}")
+    if hashlib.sha256(open(held, "rb").read()).hexdigest() != observed_archive.sums().get(rel):
+        sys.exit(f"{held}'s sha256 is not the one observed-sh's index/SHA256SUMS states for {rel}")
+    return held
+
+
 def load(structure):
     meta = json.load(open(os.path.join(structure, "meta.json"), encoding="utf-8"))["source"]
     root = subprocess.run(["git", "-C", structure, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
@@ -42,7 +60,7 @@ def load(structure):
             offset = int(f[8])
     if offset is None:
         sys.exit(f"no record {meta['record_id']} in {cdx}")
-    warc, status, headers, body = read_record(os.path.join(root, meta["warc"]), offset)
+    warc, status, headers, body = read_record(archive_path(root, meta["warc"]), offset)
     data = json.loads(body.decode("utf-8"))
     types = (data.get("data") or data)["__schema"]["types"]
     return f"{os.path.basename(root)}@{commit}:{meta['warc']}", offset, {t["name"]: t for t in types}
