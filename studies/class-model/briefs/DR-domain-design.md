@@ -176,6 +176,8 @@ Money is measured (section 9) before the rest runs.
 
 ## 7. The founder's view
 
+**The veto list at GM** (the founder, 12 December): `method/veto_list.py` (to be built) writes it from `depends.tsv`. It takes every ruling whose `rests_as` is `binds` on a domain item, with what it rests on, what it binds and leaves open, why, its risk and its alternative. Nothing else is listed. Every other ruling stays in the files, open to veto.
+
 The Knowledge Map's page (`method/km_page.py`) gains three views from these files:
 - **per area:** its records, fields, states, events, rules and actors, each with its status and its platforms' cells;
 - **per decision:** the domain items it rests on and how, what it binds, and what it leaves open;

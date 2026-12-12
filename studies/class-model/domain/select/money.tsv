@@ -1,0 +1,76 @@
+# The first record's selection (studies/class-model/briefs/DR-domain-design.md, section 5, item 1): the identifiers the
+# design and its inspection name for money, with the money-bearing parts of the order, the owner and the market, and the
+# event and extension contract. A reader of method/domain_extract.py, the identifier it reads, the hops a GraphQL root is
+# followed (connections unwrapped), and where the identifier is named. An input of the extraction, not a domain row: the
+# record's root types are the agents' reading (design, step 3), and replace these once reviewed.
+platform	reader	identifier	hops	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsAccount	1	design:144 (payments records); inspection-DR.md:162 (ShopifyPaymentsAccount)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsPayout	1	design:144 (payouts); inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsBalanceTransaction	1	design:144 (balance records); inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderTransaction	1	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MoneyV2	0	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MoneyBag	0	the type of Order's money fields (Order.totalPriceSet), as the schema states it
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CurrencyCode	0	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Order	0	design:144 (the Order's money and merchant-of-record fields, merchantOfRecordApp)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:BusinessEntity	1	design:144
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Market	0	design:144 (the Market's payment assignment)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:WebhookSubscriptionTopic	0	design:143 (the event contract)
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:*	0	design:144 (the payments apps' sessions and states); design:37
+shopify	gql	structures/shopify/functions-graphql-schema/payment_customization/2026-10:*	0	design:143 (the extension contract): the payment customization function's schema
+shopify	topics	all		design:143 (the event contract)
+shopify	delivery	orders/paid		design:37 (762 deliveries of the order journey); the money-bearing parts of the order
+shopify	delivery	orders/create		design:37; the money-bearing parts of the order
+shopify	delivery	order_transactions/create		design:37
+shopify	delivery	tender_transactions/create		design:37
+shopify	delivery	refunds/create		design:37
+salla	openapi	GET /transactions		design:38 (Transaction); design:145
+salla	openapi	GET /transactions/{transaction_id}		design:145
+salla	openapi	PUT /transactions/{transaction_id}		design:145
+salla	openapi	GET /settlements/instant		design:38 (Settlement); design:145
+salla	openapi	POST /settlements/instant		design:145
+salla	openapi	GET /settlements/instant/{id}		design:145
+salla	openapi	PUT /settlements/instant/{id}		design:145
+salla	openapi	GET /orders/{order_id}		design:38 (Order); the money-bearing parts of the order
+salla	openapi	GET /payment/methods		inspection-DR.md:64 (/payment/methods)
+salla	openapi	GET /currencies		inspection-DR.md:64 (/currencies)
+salla	openapi	GET /currencies/available		inspection-DR.md:64 (/currencies)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/wallet/summary		design:38 (the store-wallet answers); design:145 (store_validation)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/transactions/by-source/wallet		design:145 (the store wallet)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/payment-method		design:145 (the store wallet)
+salla	answer	GET api.salla.dev/admin/v2/transactions		inspection-DR.md:73 (/admin/v2/transactions)
+salla	answer	GET api.salla.dev/merchant-reports/v1/wallets/transactions-list		inspection-DR.md:73
+salla	structure-answer	structures/salla/kyc-schema/demo@en		design:38 (kyc-schema); design:145 (the kyc-schema workflows)
+salla	delivery	order.updated		design:38 (app-webhook-deliveries); the money-bearing parts of the order
+salla	delivery	order.status.updated		design:38
+salla	topics	all		design:143 (the event contract)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/transactions		design:146 (ZidPay's transactions)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/deposits		design:146 (deposits)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/details		design:146 (ZidPay)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/profile		design:146 (ZidPay)
+zid	answer	GET hermod.zid.sa/v1/managers/store/kyc-schema		design:146 (its kyc answer)
+zid	openapi	040-docs.zid.sa		inspection-DR.md:84 (040 list-of-payment-method)
+zid	openapi	029-docs.zid.sa		Get Payment Options (/v1/managers/store/payment-options), beside 040
+zid	openapi	067-docs.zid.sa		inspection-DR.md:82 (067 view-order, order_status and payment_status); the money-bearing parts of the order
+zid	openapi	028-docs.zid.sa		List Order Credit Notes: the money-bearing parts of the order
+zid	openapi	20261012T104936Z-s01-sources/items/012-docs.zid.sa		Payment Paid Event: the event contract (design:143)
+zid	openapi	20261019T003327Z-proposals-Q7-zid/items/001-docs.zid.sa		Execute Payment Request: how providers plug in, the extension contract (design:143)
+zid	topics	all		design:39 (its webhooks page); design:143
+woocommerce	schema	WC_REST_Refunds_Controller		design:147 (refunds)
+woocommerce	schema	WC_REST_Order_Refunds_Controller		design:147 (refunds)
+woocommerce	schema	WC_REST_Payment_Gateways_Controller		design:147 (payment gateways)
+woocommerce	schema	WC_REST_Orders_Controller		the money-bearing parts of the order (design:143)
+woocommerce	schema	WC_REST_Data_Currencies_Controller		inspection-DR.md:471 (data-currencies)
+woocommerce	topics	all		design:40 (the webhook topic-to-hook map); design:143
+woocommerce	table	woocommerce_payment_tokens		design:40 (the literal SQL): payment tokens
+woocommerce	table	woocommerce_payment_tokenmeta		design:40
+woocommerce	table	woocommerce_order_items		design:40; the money-bearing parts of the order
+woocommerce	table	woocommerce_order_itemmeta		design:40
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/accounts		design:147 (WooPayments); inspection-DR.md:100
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/deposits/overview-all		inspection-DR.md:100 (wc/v3/payments/deposits/overview-all)
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/settings		design:147 (WooPayments)
+woocommerce	answer	* POST ?rest_route=/wc/v3/payment_gateways/cod		design:147 (payment gateways)
+woocommerce	answer	* GET ?rest_route=/wc/v3/orders		the money-bearing parts of the order
+bigcommerce	list	payment-gateways		design:41 (payment-gateways)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v0/payments/profiles		inspection-DR.md:99 (/payments/profiles)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v2/currencies		inspection-DR.md:99 (/currencies)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/payments/providers		the payments providers' answer, beside payment-gateways

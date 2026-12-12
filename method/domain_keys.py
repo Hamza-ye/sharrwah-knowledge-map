@@ -170,20 +170,39 @@ def located(k):
             value = pointer(yaml_doc(value), k["inside"])
         return value, data
     if k["path"].endswith(".jsonl"):
-        rows = [l for l in text_lines(data) if l.strip()]
         if k["repo"] == "observed-sh" and view_rows(k["path"]):
-            hit = [r for r in (json.loads(l) for l in rows) if r.get("at") == loc]
-            if not hit:
+            value = view_index(k["repo"], k["commit"], k["path"]).get(loc)
+            if value is None:
                 raise LookupError(f"no row has at {loc}")
-            value = hit[0]
         else:
             first, _, rest = loc[1:].partition("/")
-            value = pointer(json.loads(rows[int(first)]), "/" + rest if rest else "")
+            value = pointer(jsonl_rows(k["repo"], k["commit"], k["path"])[int(first)], "/" + rest if rest else "")
     else:
-        value = pointer(json.loads(data), loc)
+        value = pointer(json_file(k["repo"], k["commit"], k["path"]), loc)
     if k["inside"] is not None:
         value = pointer(value, k["inside"])
     return value, data
+
+
+@lru_cache(maxsize=32)
+def view_index(repo, commit, path):
+    """A view's rows by their `at`, as the commit holds them (each row as loaded: its `at` kept)."""
+    out = {}
+    for l in text_lines(show(repo, commit, path)):
+        if l.strip():
+            r = json.loads(l)
+            out.setdefault(r.get("at"), r)
+    return out
+
+
+@lru_cache(maxsize=32)
+def jsonl_rows(repo, commit, path):
+    return [json.loads(l) for l in text_lines(show(repo, commit, path)) if l.strip()]
+
+
+@lru_cache(maxsize=256)
+def json_file(repo, commit, path):
+    return json.loads(show(repo, commit, path))
 
 
 def view_rows(path):
@@ -324,12 +343,13 @@ def check_gql(k, item, desc, row, cite):
 def check_openapi(k, item, desc, data):
     m = OPENAPI_ITEM.match(item)
     if LINES.match(k["loc"]):        # a YAML block in a page
-        a, b = map(int, LINES.match(k["loc"]).groups(default=k["loc"][1:]))
+        lm = LINES.match(k["loc"])
+        a, b = int(lm.group(1)), int(lm.group(2) or lm.group(1))
         doc = yaml_doc("\n".join(text_lines(data)[a - 1:b]))
         inside = k["inside"] or ""
     else:                              # a docs-operations row: /<line>/document/...
         first = k["loc"][1:].partition("/")[0]
-        rowv = json.loads([l for l in text_lines(data) if l.strip()][int(first)])
+        rowv = jsonl_rows(k["repo"], k["commit"], k["path"])[int(first)]
         doc = rowv["document"]
         inside = (k["loc"][1 + len(first):] + (k["inside"] or "")).removeprefix("/document")
     ops = (doc.get("paths") or {}).get(m.group("path")) or {}
@@ -357,12 +377,18 @@ def check_openapi(k, item, desc, data):
 def check_instance(k, item, row, value):
     endpoint, _, path = item.rpartition(" $")
     path = "$" + path
-    inside = k["inside"] if k["inside"] is not None else k["loc"]
-    if k["inside"] is None and k["path"].endswith(".jsonl"):
-        inside = "/" + k["loc"][1:].partition("/")[2]
-    spelled = json_path(inside)
+    if k["repo"] == "observed-sh":                     # a view row, at its `at`: the pointer is --in
+        inside = k["inside"] or ""
+    elif k["path"].endswith(".jsonl"):                 # /<line>/..., then --in
+        inside = "/" + k["loc"][1:].partition("/")[2] if "/" in k["loc"][1:] else ""
+        inside = inside.rstrip("/") + (k["inside"] or "")
+    else:
+        inside = k["loc"] + (k["inside"] or "")
     if k["path"].endswith("app-webhook-deliveries/demo/items.jsonl"):
-        spelled = json_path(inside.removeprefix("/payload")) if inside.startswith("/payload") else "?"
+        if not inside.startswith("/payload"):
+            return False, "a delivery's value is cited inside its payload"
+        inside = inside[len("/payload"):]
+    spelled = json_path(inside)
     if spelled != path:
         return False, f"the pointer spells {spelled}, the item {path}"
     if row.get("type") and row["type"] != seen_type(value):
@@ -383,7 +409,7 @@ def endpoint_of(k, endpoint):
                 return (topic == endpoint), f"the delivery's topic is {topic}, not {endpoint}"
         return False, "no delivery holds that body"
     if repo == "observed-sa" and path.endswith("app-webhook-deliveries/demo/items.jsonl"):
-        r = json.loads([l for l in text_lines(show(repo, k["commit"], path)) if l.strip()][int(k["loc"][1:].split("/")[0])])
+        r = jsonl_rows(repo, k["commit"], path)[int(k["loc"][1:].split("/")[0])]
         return (r.get("event") == endpoint), f"the delivery's event is {r.get('event')}, not {endpoint}"
     if repo == "observed-sa" and "/responses/" in path:
         run = path.split("/responses/")[0]
@@ -423,6 +449,8 @@ def normal(endpoint):
 
 
 def check_code(k, item, value):
+    """Code: the file is the release's, and the lines name the item's last name inside the function the item names (or
+    in the file that function includes)."""
     data = show(k["repo"], None, k["path"])
     want = woo_sums().get(k["path"])
     if not want:
@@ -431,14 +459,30 @@ def check_code(k, item, value):
         return False, f"{k['path']}'s sha256 is not the release's"
     m = LINES.match(k["loc"])
     a, b = int(m.group(1)), int(m.group(2) or m.group(1))
-    fn = item.split(" ", 1)[0]
-    last = re.split(r"[ .]", item)[-1]
-    if f"'{last}'" not in value and f'"{last}"' not in value:
-        return False, f"lines {a}-{b} do not hold '{last}'"
-    span = function_span(text_lines(data), fn.split(".")[-1].split("::")[-1])
-    if fn not in ("table", "topic") and (not span or not (span[0] <= a and b <= span[1])):
-        return False, f"lines {a}-{b} are not inside {fn}"
-    return True, "ok"
+    fn, _, rest = item.partition(" ")
+    name = rest.split(" = ", 1)[1] if " = " in rest else rest
+    if not rest:
+        cands = ["title"]                  # a schema itself, cited at its title
+    elif name.endswith(" enum"):
+        cands = ["enum"]
+    else:
+        cands = [name, re.split(r"\.|\[\]\.?", name)[-1]]
+    if not any(c and re.search(r"(?<![\w-])" + re.escape(c) + r"(?![\w-])", value) for c in cands):
+        return False, f"lines {a}-{b} do not name {cands[-1]}"
+    fname = fn.split("::")[-1]
+    span = function_span(text_lines(data), fname)
+    if span:
+        if not (span[0] <= a and b <= span[1]):
+            return False, f"lines {a}-{b} are not inside {fname}"
+        return True, "ok"
+    for rel in sorted(woo_sums()):
+        if rel.endswith(".php") and (rel.startswith("includes/") or rel.startswith("src/")):
+            src = show(k["repo"], None, rel)
+            if src and re.search(rb"function\s+" + re.escape(fname.encode()) + rb"\s*\(", src):
+                if k["path"].encode() in src:
+                    return True, "ok (the file the function includes)"
+                return False, f"{k['path']} is not {fname}'s file, nor one it includes"
+    return False, f"no function {fname} in the release"
 
 
 def function_span(lines, name):
