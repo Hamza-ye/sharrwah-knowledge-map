@@ -28,7 +28,7 @@ From S-02, a subject's folder also holds:
 | 4. Independent review | `F-review.md` | one agent that produced none of it | `review.md` |
 | 5. Method report | none | the coordinator | `method-report.md`: what broke and what changed |
 
-Step 2 needs Stage 1's `studies/yemen-cases/`. Q3, placing the existing rows, runs once at close-out (`PLAN.md` section 11), so no subject places them.
+Step 2 needs Stage 1's `studies/yemen-cases/`. Q3, placing the existing rows, runs at the end of the class's model's extent, and again at close-out only where the register has changed what it covers (`PLAN.md`, section 2), so no subject places them.
 
 ## Checking
 

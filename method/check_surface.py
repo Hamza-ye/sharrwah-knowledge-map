@@ -89,6 +89,14 @@ ALLOWED = {
     ("studies/subjects/S-02/shopify/citations.tsv", "the milestone reports"): "Shopify's own store list (\"M8 My Store 8\"), quoted",
     ("studies/subjects/S-02/slices/RD1/statements.tsv", "the milestone reports"): "Shopify's own store list (\"M8 My Store 8\"), quoted",
     ("studies/subjects/S-02/zid/notes.md", "the re-frame's questions"): "the Zid part's short name for a held run, 20261019T052111Z-proposals-Q8-zid",
+    ("studies/class-model/held/salla/", "the re-frame's questions"): "the held pass's part SA-30's own finding ids, Q4 to Q7, not the history's questions",
+    ("studies/class-model/parts/", "the re-frame's questions"): "SA-30's own finding ids, Q4 to Q7 (\"SA-30's Q5\"), cited in the parts' evidence, not the history's questions",
+    ("studies/class-model/merged/", "the re-frame's questions"): "SA-30's own finding ids, Q4 to Q7 (\"SA-30's Q5\"), carried by the merge, not the history's questions",
+    ("studies/class-model/parts/", "the milestone reports"): "SA-42's own finding ids, M3 to M7 (\"SA-42's M6\"), and a carrier in Shopify's tracking list (\"M3 Logistics\"), cited in the parts, not the history's milestone reports",
+    ("studies/class-model/merged/", "the milestone reports"): "SA-42's own finding ids, M3 to M7, and Shopify's carrier \"M3 Logistics\", carried by the merge, not the history's milestone reports",
+    ("method/held_router_gates.py", "the milestone reports"): "its docstring cites SA-42's own finding id M6, not the history's milestone reports",
+    ("studies/class-model/parts/", "the payment seam"): "Shopify's own Editions text, quoted (\"Give customers a seam…\"), not the history's payment seam",
+    ("studies/class-model/merged/", "the payment seam"): "Shopify's own Editions text, quoted, carried by the merge, not the history's payment seam",
 }
 PINNED = re.compile(r"https://github\.com/Hamza-ye/[\w.-]+/(?:blob|tree)/[0-9a-f]{40}/[^\s)\]>|]*")
 RUN_ID = re.compile(r"\b\d{8}T\d{6}Z-[\w.-]+")
