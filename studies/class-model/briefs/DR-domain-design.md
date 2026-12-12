@@ -1,158 +1,290 @@
-# The domain's records: their design, for the coordinator (12 December 2026)
+# The domain's records: their design, for the coordinator (12 December 2026, revised after inspection)
 
-**What this is.** The design of `PLAN.md`, Stage 4A, "The domain's records, before GM" (the founder, 12 December; `founder-decisions.tsv`). An agent that made none of it inspects it before anything runs (Stage 4A: "The brief is inspected before it runs"). Then a run brief, `DR-domain.md`, is written for the agents from it. Counts are from the files at this commit; each judgement is marked *a reading* or *an assumption*.
+**What this is.** The design of `PLAN.md`, Stage 4A, "The domain's records, before GM" (the founder, 12 December; `founder-decisions.tsv`).
+- **Inspected before anything runs.** It was inspected (`studies/class-model/inspection-DR.md`, 18 findings). This version takes every finding. Section 14 says where each one went.
+- **Run brief:** `DR-domain.md`, for the agents, is written from this design.
+- **Marks:** counts are from the files at this commit; each judgement is marked *a reading* or *an assumption*.
 
 ## 1. The design in one view
 
 - **What is read.** The class's *how* for six hub records and three mechanisms:
-  - its records' fields and relations;
-  - their states and transitions;
-  - the rules and bounds that hold on them;
-  - the actors who act on them, with their authority.
-- **From where.** The platforms' own schemas, event lists and permission lists, held in the evidence repositories, plus the statements the model already cites for the records' capabilities.
-- **How.** Scripts extract what is held in a platform's own shape. Agents then align the platforms' items into the class's items, by evidence, and state the rules and actors the schemas don't.
-- **Into what.** Rows of the class's model in `studies/class-model/domain/`, keyed to its capabilities and checked by script.
-- **In what order.** Money, and the event and extension contract, come first: the founder's T6a (Decision 1) waits on them. The other records follow in section 5.
-- **What it costs.** Measured on the first record before the rest runs (section 9).
+  - each record's fields and relations, and its states and transitions;
+  - its events and extension points;
+  - its settings;
+  - the rules and bounds that hold on it;
+  - the actors who act on it, with their authority.
+- **From where.** The platforms' own API references, schemas, event lists, permission lists, and the answers and deliveries their runs captured, found one level down in each repository (section 2). Then the statements the model already cites, selected by each record's own identifiers.
+- **How.**
+  - A script extracts what is held in a platform's own shape.
+  - A skeleton of every record is extracted first.
+  - Agents then name the class's items from what the platforms declare in common, with Salla or Zid read beside Shopify.
+  - Agents align each platform to those items on a closed list of bases, and state the rules and actors the schemas don't.
+- **Into what.** Rows of the class's model in `studies/class-model/domain/`, one part file per record, merged and checked by script (section 3).
+- **In what order.** Money first, with the money-bearing parts of the order, the owner and the market, and the event and extension contract. Together these answer the founder's T6a (Decision 1). Then the rest (section 5).
+- **Done when.** Each record passes `method/check_domain.py`; E3 and E4 of the fitness test are recomputed for every decision whose list meets it; and Q3's rows on its capabilities are scored again (section 10).
 
-## 2. What is held, per record and platform
+## 2. What is held, and where step 0 looks
 
-A first count, by name in each repository's structures (*a reading*: step 0 replaces it with a script's matrix, section 4):
+The design's first table missed held shapes, most of them for money (`inspection-DR.md`, DR-1, appendix A). This is the corrected view. **Step 0** re-derives it by script, one level down in each repository, and replaces it:
+- each repository's guides first;
+- then its register or catalogue;
+- then the items inside it.
 
-| Record or mechanism | Shopify | Salla | WooCommerce | Zid | BigCommerce |
-| --- | --- | --- | --- | --- | --- |
-| Money: payments, payouts, currency | admin schema (OrderTransaction, ShopifyPaymentsPayout, ShopifyPaymentsBalanceTransaction, MoneyV2, CurrencyCode); payments-apps schema | data schemas: Currencies, Payment Failed and Payment Info Entered events, Customer Wallet; no payout or transaction schema | REST: payment-gateways, refunds, data-currencies | none held | none held |
-| Event and extension contract | admin-webhook-topics, cli-webhook-topics, functions schema, AppInstallation, WebhookSubscription | 37 webhook event models, app-webhook-deliveries (samples), App, AppFunctions models | REST: webhooks | dashboard-api-resources (calls only) | none held |
-| The order, from checkout to return and refund | Order, LineItem, FulfillmentOrder, Fulfillment, Return, Refund, and their status enums | Order events (Completed, Updated, Refunded, Cancelled), Shipment, Invoice events | REST: orders, order-notes, order-refunds, refunds | none held | none held |
-| Products and variants | Product, ProductVariant, SellingPlan | ProductVariant, Product events | REST: products, variations, attributes | none held | none held |
-| Inventory and locations | InventoryItem, InventoryLevel, Location | Branch; no stock schema | stock fields on products | none held | none held |
-| Customers | Customer, CustomerAccount schema | Customer, customer events | REST: customers | none held | none held |
-| The store, its owner and staff | Shop, StaffMember, access scopes | Store, staff-permission-groups (192 permissions in 16 groups) | settings, system status | store-permissions | none held |
-| The market-parameter mechanism | Market and its types | none as schema; S-02's statements | data-countries, data-continents | none held | none held |
-| Configuration and plan limits | Shop settings types; plan | store plan, feature flags | setting-options, options | store-plan-policies, store-feature-flags, plans-offered | plan-comparison |
+The record each item serves is an agent's assignment: a reading, reviewed, never a match on names.
 
-**What follows** (*a reading*):
-- **Shopify and Salla** give two platforms for most records.
-- **WooCommerce's release source** gives a third.
-- **Zid and BigCommerce hold no data schema.** Where a record's shape can't meet the rule of two platforms, one of them Salla or Zid, the gap becomes a capture request (section 7), not a reason to read Shopify alone.
+| Platform | Its reference for records | Its instances | Other |
+| --- | --- | --- | --- |
+| Shopify | `admin-graphql-schema/2026-10` (the capture of 30 September, which the model cites 79 times); `payments-apps-graphql-schema/2026-10` (PaymentSession, CaptureSession and their states); `customer-account-graphql-schema`; `functions-graphql-schema` | admin-webhook-topics and cli-webhook-topics; sample payloads; 762 deliveries of the order journey; run answers and `derived/` operation catalogues | the access scopes |
+| Salla | `docs-operations`: 285 OpenAPI documents of the Merchant API (Order with 40 properties; OrderStatus; ProductDetails with 56; Transaction; Settlement; inventory quantities, audit and branch allocation; countries). `docs-dataschemas` (409 definitions, mixing the theme engine and App Functions) is a cross-check only | `index/rest-endpoints.tsv`; the store-wallet answers (balance, a payout schedule with a 100 SAR threshold, withdrawal blocked until the store is documented); `/admin/v2/inventory` answers; app-webhook-deliveries | `staff-permission-groups` (201 permissions in 16 groups); `kyc-schema`; `settings-center` (Markets); `dashboard-countries` |
+| Zid | its API reference pages, held in this repository's `evidence/product-class/runs/` (70 pages: orders, returns, locations, webhooks) | its runs' answers: orders, statuses, ZidPay transactions and deposits, customers, locations, kyc, moderators | `store-permissions`; `store-plan-policies`; `store-feature-flags`; `plans-offered`; its webhooks page |
+| WooCommerce | the release 11.2.1 source: the Version3 REST controllers (24 of 53 define `get_item_schema`, 6 from `parent::`), the literal functions their enums call (`wc_get_order_statuses`), and the literal SQL | the test store's answers | WooPayments' code (held inside an archive); the webhook topic-to-hook map; capabilities |
+| BigCommerce | none held as a schema | its runs' localization answers | `payment-gateways`; `localization-countries`; `plan-comparison` |
+
+**The rule for surfaces:**
+- **Where fields come from.** A record's fields come from its platform's admin or merchant API reference.
+- **What the other surfaces evidence:** the theme engine, App Functions, the storefront, an instance, or a delivery. Each is evidence for an event, or for a view of the record.
+- **An instance is not a list.** Absence from an answer is not absence from the platform.
 
 ## 3. What a row holds
 
-All files live in `studies/class-model/domain/`. Ids are `DR-<hub>-<n>` for records, and `F-`, `S-`, `R-` and `A-` with the record's id for its fields, states, rules and actors. Every row carries its evidence keys: the model's existing key forms, or a quote_check citation at its commit.
+**Where rows live.** All files are in `studies/class-model/domain/`.
+- Each record is written as a part folder, `parts/<record>/`, by its agents.
+- `method/domain_merge.py` merges the parts into the files below, as `class_merge.py` does for the extent. That way up to four agents at once never write one file.
+- **Ids,** apart from the subjects' and statements' prefixes:
+  - `DR-<hub>-<n>` for a record;
+  - `DRF-`, `DRS-`, `DRE-`, `DRX-`, `DRT-`, `DRR-` and `DRA-` for its fields, states, events, extension points, settings, rules and actors.
 
-| File | One row is | Columns |
+| File | One row is | Its own columns |
 | --- | --- | --- |
-| `records.tsv` | a record of the class | id, hub, record (the class's name), each platform's own name for it, the capabilities it serves (`cap_ids`), status, evidence |
-| `fields.tsv` | a field or relation of a record | id, record, field, kind (value, relation, money, state), each platform's field, its type and its key, status, basis of the alignment |
-| `states.tsv` | a state or a transition | id, record, state or `from → to`, trigger, each platform's own value, status, evidence |
-| `rules.tsv` | a rule or a bound on a record | id, record, the rule in the platform's words where held, kind (invariant, policy, bound, exception), scope (general, or a market's), platforms, status, evidence |
-| `actors.tsv` | an actor's action on a record | id, record, actor (buyer, merchant, staff, app, partner, platform, outside party), action, authority (the platform's permission or scope), platforms, evidence |
-| `extract/<platform>.tsv` | what a script extracted | platform, source (type or schema), item, type, description, key. Mechanical only, never edited by hand |
-| `depends.tsv` | a decision resting on a domain item | decision (a founder row, a register row, an architecture decision), domain id, how it rests on it |
+| `records.tsv` | a record of the class | hub, record, its root types per platform (an agent's reading, reviewed), `cap_ids` |
+| `fields.tsv` | a field or relation | record, field, kind (value, relation, money, state), `shape` |
+| `states.tsv` | a state or a transition | record, state or `from → to`, `fired_by` |
+| `events.tsv` | an event | record, the transition it reports, each platform's topic, its delivery terms |
+| `extensions.tsv` | an extension point | what it reads or changes, its authority |
+| `settings.tsv` | a setting | record, its scope (store, market, plan), its plan gate |
+| `rules.tsv` | a rule or a bound of the class's own | record, the rule in the platform's words, kind (invariant, policy, bound, exception) |
+| `actors.tsv` | an actor's action | record, actor (buyer, merchant, staff, app, partner, platform, outside party), action, authority |
+| `references.tsv` | a reference's place on the founder's four axes | reference, axis, value, evidence, status. A lens the founder can revise at any time (the founder, 12 December) |
+| `extract/<platform>.tsv` | what a script extracted | platform, surface, source, item, type, description, key. Mechanical, never edited by hand |
+| `depends.tsv` | a decision resting on a domain item | decision key, domain id, `rests_as` (binds, leaves open, assumes, reads) |
 
-**Status, one of five:**
-- **established:** stated by the platforms that hold it, named;
-- **varies:** the platforms state it differently. Each variant is kept with its scope, and none is the class's default;
-- **inferred:** a reading from structure, such as a relation implied by a field's type, not stated in words;
-- **disputed:** one platform's evidence conflicts with itself, or two readings of it stand;
-- **open:** not held for any platform, or no platform can tell (law, a market's practice, Sharrwah's choice).
+**Every row of the first eight files also carries:**
+- one cell per platform: `<the platform's own value> | <how held>`. How held is one of:
+  - stated in a complete list;
+  - stated on a page;
+  - seen in an instance;
+  - observed in a delivery or a run;
+  - absent from a complete list at its commit;
+  - not held;
+- the alignment `basis` (below);
+- `scope`: general, or a market's;
+- `vp_id` and `binding_time`, where a subject's variation point lands on it (Stage 4A; `architecture/plan.md`, "binding time");
+- `status`, `closes_by` and `settled_when`;
+- the evidence keys.
 
-**Alignment.** Items of two platforms are joined only by what the platforms themselves state: the same key, a link, a declared meaning. Never by a similar name alone (observed-sh's practice; Q1's joins). The basis is written in the row, and a join on meaning is marked as a reading.
+**The row's status is computed by script from its cells and basis:**
+- **established:** two or more platforms state it with the same declared meaning, one of them Salla or Zid where held. Differences of shape go in `shape`, not in the status;
+- **varies:** the platforms' meanings differ. Each meaning is kept with its scope, and none is the class's default;
+- **inferred:** the only basis is `role`, a reading. It can't be established;
+- **disputed:** the evidence conflicts, between references or within one;
+- **open:** not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), a market's practice, or Sharrwah's own decision.
+
+Market scope is a column, not a status. "varies" is between platforms.
+
+**Alignment, on a closed list of bases:**
+- `standard`: both platforms name the same external list, such as ISO 4217;
+- `link`: one platform's item points to the other's;
+- `declared meaning`: both platforms' own descriptions are quoted in the row, at their commits;
+- `role`: the same place in a flow, with no declared meaning. A reading.
+
+Only the first three can make a row established. Every join on a field of kind money, state or relation goes to the independent review, all of them, not a sample.
+
+**Naming the class's items** guards against Shopify's shape becoming the class's (F2):
+- they are named from what the platforms declare in common, with Salla or Zid read beside Shopify, as the extent's anchor read both;
+- they are never named from the deepest extract alone (Shopify's `Order` has 154 fields, Salla's 40);
+- each record reports how many of its class items Shopify alone holds.
 
 ## 4. How each record is read
 
-0. **Step 0, the matrix, by script.** For each record and platform: the structures held, with paths and commits, from each repository's `structures/REGISTER.tsv` and indexes. It replaces section 2's table, and it decides the capture requests.
-1. **Extraction, by script** (`method/domain_extract.py`, to be built and tested on a fixture before use):
-   - Shopify's GraphQL types and enums, through `method/schema_type.py`;
-   - Salla's data schemas, from `docs-dataschemas/definitions`;
-   - the webhook topics and event lists;
-   - the permission and scope lists;
-   - WooCommerce's REST item schemas, where the PHP gives them as literal arrays. The rest are listed for agents.
+0. **Step 0, the matrix, by script.** It covers section 2, one level down. It decides the capture requests (section 8).
+1. **The skeleton of every record, by script, before any agent.** For each record and platform: its root types, relations, state enums, topics and scopes. This is cheap. It gives every record its relation targets, and it makes the measure on money representative.
+2. **Extraction, by script** (`method/domain_extract.py`), surface by surface:
+   - **Shopify:** from the type's row in `items.jsonl` at the cited folder, and from `method/schema_type.py` for full descriptions;
+   - **Salla:** `docs-operations`' components and scopes, with `docs-dataschemas` as a cross-check;
+   - **Zid:** its held OpenAPI pages, with the same code;
+   - **instances and deliveries:** the JSON path, the type as seen, an example, and the file and pointer;
+   - **WooCommerce:** the literal functions the schemas' enums call, the status list, the literal SQL, the capabilities, and the topic-to-hook map.
 
-   Each row goes into `extract/<platform>.tsv` with its key.
-2. **The model's own statements first, by agent.** For the record's capabilities, the cells' evidence rows already quote the rules, actors and states the platforms state (31,927 rows across the model). The agent reads those before any page.
-3. **Alignment and statement, by agent.** The agent writes the class's items, aligns each platform's items to them, and states the rules, bounds and actors with their evidence. A bound is a quality (Stage 4A's qualities pass), so the record's qualities are read here.
-4. **Gaps.** Where a record can't meet the rule of two platforms, one of them Salla or Zid where held, the agent names what would change the row. The coordinator turns that into a capture request.
-5. **The check, by script** (`method/check_domain.py`, to be built):
-   - ids and columns;
-   - every key resolves, and every quote is found at its commit (`method/quote_check.py`);
-   - every alignment states its basis;
-   - "established" counts only the platforms the evidence names;
-   - no open item exists only in prose.
+   Checks on extraction:
+   - its counts equal the sources' own (Shopify's `meta.json` types, `docs-operations`' 285, `definitions`' 409);
+   - the extractor is tested on a fixture before use;
+   - the difference between `2026-10` and observed-sh's default is read by script, so that a later version is read only where a record changed.
+3. **The record's extent.** The agent names the record's root types (a reading, reviewed). The script reaches one hop from them, with connections and payload wrappers unwrapped. Deeper types come in only through a field of kind relation, money or state. The agent sets `cap_ids` from the statements that name the record's own identifiers exactly (types, topics, scopes, paths), and the review checks them.
+4. **The model's own statements, by agent.** These are only the evidence rows whose statements name the record's identifiers exactly, not every row of its capabilities (PAY alone holds 3,528).
+5. **Alignment and statement, by agent.** The agent aligns the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted. The agent then states the rules, bounds, events, extension points, settings and actors, each with its evidence.
+   - **Qualities.** A record's qualities are read here: commitments, bounds, attestations, how its data is kept.
+   - **Where they land.** They go into the qualities pass's files with the record's id, so a quality has one home. `rules.tsv` keeps only the class's own bounds.
+6. **Omissions, by script, for the coordinator.** Two lists of candidate omissions:
+   - the extracted items that serve no capability;
+   - the cells of the record's areas that hold nothing where an extract holds an item.
+
+   This is the omission control the plan moved here (Stage 4A).
+7. **The check, by script** (`method/check_domain.py`):
+   - **Keys resolve by structure,** not by searching the whole source:
+     - Shopify: folder, type, and field or value, against `items.jsonl` at the cited commit;
+     - Salla's and Zid's OpenAPI: path, method, component and property;
+     - answers: file and JSON pointer.
+   - **Descriptions** are then quote-checked by `method/quote_check.py` in `--batch`.
+   - **Its test set includes a case that must fail:** a payout field quoted under type `Order`, which `quote_check.py` alone passes (DR-6).
+   - **It also checks** ids and columns, the bases (only the closed list), the computed status, and that no open item exists only in prose.
 
 ## 5. The order
 
-1. **Money:** payments, payouts and every amount's currency. Then **the event and extension contract**, including the payments apps' schema. Together these give T6a its evidence: the platforms' own payment services, merchant of record (CM-MKS-003), and how providers plug in.
+1. **Money, with the money-bearing parts of the order, the owner and the market, and the event and extension contract.** This is the evidence T6a needs:
+   - on Shopify: the payments, payouts and balance records; the Order's money and merchant-of-record fields (`merchantOfRecordApp`); `BusinessEntity`, which payouts go to; the Market's payment assignment; and the payments apps' sessions and states;
+   - on Salla: Transaction, Settlement and the store wallet, with its `store_validation` and the `kyc-schema` workflows;
+   - on Zid: ZidPay's transactions and deposits, and its kyc answer;
+   - on WooCommerce: refunds, payment gateways and WooPayments.
+
+   The record names which of T6a's questions this step answers, and which wait for a later record.
 2. **The order,** from checkout through fulfilment to return and refund.
 3. **Products and variants;** then **inventory and locations.**
 4. **Customers;** then **the store, its owner and staff.**
-5. **The market-parameter mechanism.** S-02's rulings are its first part: its statements of "What the platforms do" land here, and its rulings stay in its register.
+5. **The market-parameter mechanism.** S-02's statements of what the platforms do land here, with their `vp_id`s. Its rulings stay in its register.
 6. **Configuration and plan limits.**
 
-The first record, money, is measured (section 9) before the rest run.
+Money is measured (section 9) before the rest runs.
 
-## 6. Traceability and the founder's view
+## 6. Traceability
 
-- **`depends.tsv`** links each decision to the domain items it rests on. Its first rows are:
-  - the founder's rows on Decision 1, for T6a;
-  - S-01's and S-02's register rows;
-  - the architecture plan's six first decisions, whose capability lists (`architecture/fitness-test.md`, appendix) map through `records.tsv`'s `cap_ids`.
-- **`method/domain_impact.py`** (to be built): given a changed domain id or evidence key, it lists every decision that rests on it, directly or through a record. Its test: in a shadow copy, change one item's status, and the list must hold exactly the decisions `depends.tsv` gives.
-- **The Knowledge Map's page** (`method/km_page.py`) gains three views from these files:
-  - per area: its records, states, rules and actors, each with its status;
-  - per decision: the domain items it addresses, what it binds and what it leaves open;
-  - what is open: every item marked varies, disputed or open, with its trigger.
+**Keys** (no file is reworded):
+- a founder row: its date and question, checked unique, so the founder's words stay untouched;
+- a register row: its id;
+- the architecture plan's six first decisions and its section 7 rulings: ids given in `architecture/plan.md`, a draft until GM;
+- the currency ruling, "Every amount points to a currency entry", is among the first rows.
 
-## 7. Capture requests
+**`depends.tsv`** links each of them to the domain items it rests on. `rests_as` says how: it binds, leaves open, assumes, or reads.
 
-- **Zid:** its merchant API reference (records, fields and webhook events). Zid publishes one. It is not held: Zid's structures are its dashboard's routes, locales, API calls, permissions and plans.
-- **BigCommerce:** its API reference (its OpenAPI documents).
-- **Salla, where its data schemas hold no shape:** stock and inventory, payouts and settlements, returns. Its API reference pages first, through observed-sa's guides.
+**Checks:**
+- **Completeness:** every register row whose `cap_ids` meet a record's, every founder row on a hub capability, and every architecture decision has a `depends.tsv` row, or a stated "none".
+- **A newer capture:**
+  - for each cited folder, read observed-sh's `index/structures.tsv`, where `default` says "no: <newer folder>", and the other repositories' equivalents;
+  - list the rows that cite a superseded folder, and feed their keys to the impact check.
+- **The impact check** (`method/domain_impact.py`) takes a changed domain id or evidence key, and lists every decision that rests on it, directly or through a record. Two tests:
+  - in a shadow copy, change one item's status, and the list must be exactly the dependents `depends.tsv` gives;
+  - remove one `depends.tsv` row, and the completeness check must fail.
 
-Each request is written only where the row it could change is named, by `handoffs/README.md`'s form, and the founder hands it on.
+## 7. The founder's view
 
-## 8. Risks of this design, and their controls
+The Knowledge Map's page (`method/km_page.py`) gains three views from these files:
+- **per area:** its records, fields, states, events, rules and actors, each with its status and its platforms' cells;
+- **per decision:** the domain items it rests on and how, what it binds, and what it leaves open;
+- **what is open:** every row marked varies, disputed or open, with its `closes_by` and `settled_when`. Differences of shape aren't in it, so it shows only what is open in meaning (risk 9).
 
-| Risk | Control |
-| --- | --- |
-| Shopify's shape becomes the class's (F2), because it is the deepest held | The rule of two platforms, one of them Salla or Zid where held; "varies" names no default; capture requests where the region isn't held |
-| A script mis-extracts, and the error spreads into every record | The extractor is tested on a fixture before use; its rows are never edited by hand; the checker resolves every key |
-| An agent joins items on similar names | Every alignment states its basis, a join on meaning is marked as a reading, and the independent review samples the alignments |
-| Scope creeps past the founder's list | The nine records and mechanisms are fixed by the founder's decision; a record outside them needs the founder's go |
-| What is open is lost in prose | Open is a status in a row; the checker fails an open item found only in prose; the page's open view lists them |
-| The rows drift from the evidence | They live in the model and are checked by its checkers, at the same commits |
+## 8. Capture requests
 
-## 9. Cost factors, and the routes weighed (`PLAN.md`, section 8)
+Each is written only after step 0, only where it names the rows it could change, by `handoffs/README.md`'s form. The founder hands it on.
+- **Salla:** none. Its Merchant API reference and its store-wallet answers are held.
+- **Zid:** narrowed to what neither its 70 held pages nor its answers hold. Named after step 0.
+- **BigCommerce:** its API reference, for the rows it could change. That BigCommerce publishes one as OpenAPI documents is *an assumption*, to be checked before the request goes.
+- **WooCommerce:** the resolved REST schemas, saved from the test store the local agent already runs. That WordPress answers an OPTIONS request on a route with its schema is *an assumption, not tested*. Until it is, the literal functions are followed.
+
+## 9. Cost (`PLAN.md`, section 8)
 
 **Factors:**
 - agent tokens (`method/count_tokens.py`);
 - running time;
 - the founder's attention: the veto list, and the page's open view;
-- captures by the local agent (section 7);
-- the rework a weaker result would cause: architecture building on a shape read from one platform, or a rule missed.
+- captures by the local agent;
+- the rework a weaker result would cause.
 
 **Routes weighed** (*readings*):
-- **Agents read pages, record by record.** This was the held pass's second-stage route, measured at about 660,000 tokens a row on Zid's first part (`method-report.md`). It is rejected where a schema is held: it reads by hand what a script extracts exactly.
-- **Scripts alone.** They extract fields, enums, events and permissions, but they can't align across platforms or state rules the schemas don't carry. Not enough on its own.
-- **Scripts first, then agents.** Scripts extract, and agents align, rule and state, reading the model's own statements before pages. Chosen.
 
-**The measure.** On the first record (money), count:
-- the tokens per record;
-- the share of rows a script wrote;
+| Route | Cost | Result |
+| --- | --- | --- |
+| Agents read pages, record by record (the second stage's route) | about 660,000 tokens a row on Zid's first part (`method-report.md`) | no better than a script's where a reference is held; rejected there |
+| Scripts alone | low | can't name the class's items, align on meaning, or state rules: not enough |
+| Scripts first (step 0, the skeleton, extraction by surface), then agents on the selected grain | a script's cost, plus agents on relation, money and state fields and on the statements that name the record's identifiers | chosen |
+| Held OpenAPI references parsed by script, not read by agents | none in agent tokens | the same as an agent's reading, exactly; taken (Salla, Zid) |
+| Statements selected by the record's own identifiers, not every row of its capabilities | a fraction of PAY's 3,528 rows | the same where the identifiers are exact; taken, with the misses counted by step 6 |
+
+**Estimate** (*an assumption*, to be replaced by money's measure):
+- **Scripts:** step 0, the skeleton and extraction cost the coordinator's running time and few agent tokens.
+- **Agents:**
+  - 30 to 80 million tokens for money with its parts and the contract;
+  - 15 to 50 million for each later record;
+  - about 150 to 450 million for all nine.
+
+**What it counts against.**
+- Stage 4A's budgets, the extent's 250 million and architecture's 30 million, don't fit it, since the extent's was passed on 30 October.
+- How cost reaches the founder waits on the founder's T6c decision. Until then:
+  - section 8 of the plan applies;
+  - the control the coordinator keeps (`PLAN.md`, section 11, risk 1) applies too: if money's measure runs past its estimate's top, it goes to the founder before the rest runs;
+  - so does a cheaper route that gives a weaker result.
+
+**The measure on money reports:**
+- tokens;
+- the share of rows written by script;
 - the agent tokens per aligned item;
-- the running time.
+- the running time;
+- the done-when measures of section 10, so that "the same result" is measured, not asserted.
 
-The estimate for the rest is made from that measure, an assumption until then. If the measure shows that a cheaper route gives the same result, it is taken. If a cheaper route gives a weaker result, it goes to the founder with both (section 8 of the plan).
+## 10. Done when
 
-## 10. Rulings this design makes, listed for the founder's veto
+A record, or a mechanism, is done when:
+- `method/check_domain.py` passes;
+- E3 and E4 of the fitness test are recomputed for each decision whose capability list meets it;
+- Q3's rows on its capabilities are scored again: how many its records now answer with their *how* and evidence (`reports/domain-foundation.md`, section 8).
 
-1. The five statuses, and "varies" naming no default.
-2. Money and the event and extension contract run first, because T6a waits on them.
-3. Rows live in the class's model (`studies/class-model/domain/`), not in a separate document.
-4. A subject's statements of what the platforms do land on these rows; its register keeps Sharrwah's rulings.
+## 11. Risks and their controls
 
-## 11. Open questions, each with a proposed answer
+| Risk | Control |
+| --- | --- |
+| Shopify's shape becomes the class's (F2) | The class's items are named from shared declared meanings with Salla or Zid read beside Shopify; each record reports how many items Shopify alone holds; "varies" names no default |
+| A script misreads a source | Extract counts equal the sources' own; keys resolve by structure; a test that must fail |
+| Joins on similar names | The closed list of bases; `role` can't establish; every money, state and relation join is reviewed |
+| Scope creeps past the founder's nine, or shrinks below them | The nine are fixed by the founder's decision; checkout and the owner are inside them (the order, the store); step 6 lists candidate omissions |
+| What is open is lost in prose | Open is a status in a row, with `closes_by`; no prose file holds items; the checker reads the rows |
+| The rows drift from newer captures | The newer-capture check (section 6) |
+| Schemas of the same name from different surfaces of one platform | The `surface` column, and the rule that fields come from the admin or merchant API |
+| An instance read as a list | "seen in an instance" is its own kind of holding; absence from an answer isn't absence |
+| The founder's open view overloaded by differences of shape | Shape is a column, not a status; the open view shows meaning only |
+| Up to four agents writing one file | Part files per record, merged by script |
 
-- **Which Shopify API version?** *Proposed:* `2026-10`, the version held at the work's pins, with later versions read only where a record changed between them (observed-sh holds `2027-01` and `unstable`).
-- **WooCommerce's schemas given in PHP that isn't literal.** *Proposed:* listed by the script, read by the agent from the release source, and cited by file and line in the release the path pins by checksum.
-- **Salla's data schemas that describe events, not records** (many of the 409 are event payloads). *Proposed:* an event's payload is evidence for the record it carries, aligned like any other.
+## 12. Rulings this design makes, listed for the founder's veto
+
+1. The statuses, computed by script, with "varies" naming no default and "inferred" never established.
+2. The closed list of alignment bases.
+3. Money with its order, owner and market parts, and the contract, first, because T6a waits on them.
+4. Rows live in the class's model, in part files merged by script, not in a separate document.
+5. A subject's statements of what the platforms do land on these rows, and its register keeps Sharrwah's rulings.
+6. The founder's four axes are held in `references.tsv` as a lens the founder can revise. How the platforms count, by role or alike, waits on the founder's T6c decision. Until it is made, rows name the platforms behind each item, and no count decides.
+
+## 13. Open questions, each with a proposed answer
+
+- **Which Shopify folder?** *Proposed:* `2026-10`, the capture of 30 September, which the model cites 79 times. The difference to the default is read by script, and a later folder is read only where a record changed.
+- **WooCommerce's schemas built by inheritance or by function calls.** *Proposed:* follow the literal functions; ask for the resolved schemas from the test store if the OPTIONS route proves out.
+- **Salla's App Functions and theme-engine schemas.** *Proposed:* evidence for events and views only, never for a record's fields.
+
+## 14. What the inspection changed
+
+| Finding | Taken in |
+| --- | --- |
+| DR-1, held shapes missed; requests for what is held | Section 2 rewritten; step 0 one level down; section 8 |
+| DR-2, the wrong Salla source; no Zid, instance or code extraction | Section 2's rule for surfaces; step 2 |
+| DR-3, T6a's evidence beyond money and events | Section 5, step 1 |
+| DR-4, statuses and per-platform state | Section 3: cells with how held; status computed; `closes_by`, `settled_when`; actors' status; `fired_by` |
+| DR-5, alignment on meaning | Section 3's closed list; every money, state and relation join reviewed; section 8 no longer pairs settlements with payouts |
+| DR-6, the key check | Step 7: keys by structure; the must-fail test |
+| DR-7, qualities, omissions, checkout, owner | Step 5's qualities; step 6; checkout in the order, the owner in the store and money |
+| DR-8, keys and checks for `depends.tsv` | Section 6 |
+| DR-9, a record's extent, `cap_ids`, the grain | Steps 3 and 5 |
+| DR-10, events, extensions, settings | `events.tsv`, `extensions.tsv`, `settings.tsv` |
+| DR-11, variation points | `vp_id`, `binding_time`; market scope a column |
+| DR-12, which "2026-10" | Section 13; step 2 reads the difference |
+| DR-13, cost | Section 9: estimate, routes with cost and result, what it counts against, the trigger |
+| DR-14, done when | Section 10 |
+| DR-15, controls and missing risks | Section 11 |
+| DR-16, counts | Section 2: 201 permissions; the event-model count dropped; the claims about Zid and BigCommerce marked |
+| DR-17, no `REGISTER.tsv` in observed-sh | Step 0 reads each repository's own guides and catalogues, whatever they are named |
+| DR-18, id prefixes | The `DR`-prefixed ids of section 3 |
