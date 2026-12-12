@@ -74,8 +74,7 @@
   - the start test is no longer proposed as a gate;
   - the 6.04 billion threshold is no longer credited to the founder.
 
-  Decided on 12 December: the references witness by role, classified on the founder's four axes, with what Shopify and Salla share always kept. That replaces the architecture plan's equal-count ruling (`founder-decisions.tsv`). Three decisions remain, brought one at a time:
-  - **how cost reaches the founder:** the extent's 250 million budget (29 October) was passed on 30 October. The 6.04 billion threshold was the coordinator's own projection. The control that a step whose first part runs past its estimate goes to the founder is only proposed (`PLAN.md`, section 11);
+  Decided on 12 December: the references witness by role, classified on the founder's four axes, with what Shopify and Salla share always kept. That replaces the architecture plan's equal-count ruling (`founder-decisions.tsv`). Also decided: cost reaches the founder per step, and nothing is added or widened without the founder's go (`PLAN.md`, section 8). Two decisions remain, brought one at a time:
   - **rules credited to the founder with no row:** the gap rule ("a proportionate route exists", given as the founder's of 28 October), and the format for listing rulings (31 October);
   - **the rows' status:** each row marked in force, changed by a later row, or spent. Nothing is deleted, since the rows are the record behind the plan's citations of the founder.
 - **T7. Durable citations,** measured and settled as method on 12 December (`PLAN.md`, section 6, Evidence; section 11): new citations of observed-sh take its own form, and earlier ones are re-made as the decisions resting on them are read again. Kept here for the founder's veto.

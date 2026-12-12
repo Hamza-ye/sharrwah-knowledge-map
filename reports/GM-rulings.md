@@ -1917,7 +1917,7 @@ These rulings were made after the two drafts were joined. The architecture plan'
 
 ## Not listed here
 
-- **Not the founder's, though recorded as theirs:** the cost goes to you only if the projection's top passes 6.04 billion. It was the top of the coordinator's projection at 14:00 on 31 October, and no founder decision holds it; it waits on you (`STATE.md`, T6c) ([S2-held-design.md, line 404](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/27ba96d2024dd0b7bbb377a23d79351f5de8c363/studies/class-model/briefs/S2-held-design.md?plain=1#L404)). Your decision of 27 October says the budget never costs evidence, and sets no threshold.
+- **Not the founder's, though recorded as theirs:** the cost goes to you only if the projection's top passes 6.04 billion. It was the top of the coordinator's projection at 14:00 on 31 October, and no founder decision held it, and you retired it as a trigger on 12 December ([S2-held-design.md, line 404](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/27ba96d2024dd0b7bbb377a23d79351f5de8c363/studies/class-model/briefs/S2-held-design.md?plain=1#L404)). Your decision of 27 October says the budget never costs evidence, and sets no threshold.
 - **The digests' ways of reading:** listed by number only, in the section on how the three digests are listed.
 - **The rulings since overturned:** each replacement says, in one clause, what it replaced:
   - SH-36's middle case;

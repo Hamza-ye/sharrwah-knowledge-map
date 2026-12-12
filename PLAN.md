@@ -259,7 +259,7 @@ The founder's intent puts the class's model before architecture. The subjects co
 
   Its practice: architecture processes and descriptions (ISO/IEC/IEEE 42020:2019 and 42010:2022), design by quality drivers (Cervantes & Kazman 2016), and decision records (Nygard 2011). Its first part, what architecture needs to know, is drafted with the dry run's conventions, so the extent records what architecture will need before the other domains run. **Budget:** about 30 million agent tokens, counted beside the extent's.
 - **Then, on the founder's go, architecture and the rest of the model's detail,** in the order the plan sets, beside the subjects, with spikes for the questions the model raises.
-- **Budget:** 250 million agent tokens for the extent (the founder, 29 October). Past a quarter over it, the cost comes to the founder as section 8 says, and the work goes on.
+- **Cost:** each step's brief states its estimate, its cost factors and the routes it weighed. Its first measured part comes to the founder before the rest runs if it passes its estimate's top, as section 8 says. The extent's budget of 250 million agent tokens (the founder, 29 October) was retired as a trigger on 12 December (the founder).
 
 ### Stage 5. Close-out
 
@@ -419,7 +419,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
 
 | # | Risk | How it shows | What happens |
 | --- | --- | --- | --- |
-| 1 | The analysis grows past what decisions need | A row or file tied to no subject and no area of the class's model; a stage past its expected size | The checker rejects untied rows; growth goes to the next gate |
+| 1 | The analysis grows past what decisions need | A row or file tied to no subject and no area of the class's model; a step past its estimate | The checker rejects untied rows; nothing is added or widened without the founder's go, and a step whose first measured part passes its estimate goes to the founder before the rest runs (section 8; the founder, 12 December) |
 | 2 | A rule, label, example or brief of ours makes the result, as our category names, the matching example and the salla.com rule did | The brief review finds a presupposition; the pilot shows it; an error traces to a rule | Briefs are reviewed before they run, and the pilot runs before anything scales. Each error is traced to its cause, and everything it touched is re-run |
 | 3 | Evidence we hold goes unread | A gap's route is held | The gap can't go to the founder; the reader is extended |
 | 4 | A search claims more than it read | A "searched, not found" without its list | The checker rejects it |
@@ -441,7 +441,8 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
 
 - **An error touches results already delivered.** It is measured and reported, then fixed, as with the Salla gaps.
 - **The pilot misses its "done when".**
-- **A subject or stage runs past its budget by a quarter.** It comes to the founder with its measured cost and a new projection, and the coordinator says whether a higher plan is needed. The work goes on, re-planned to cost less, never cut short of the evidence (the founder, 27 October). Below that, a run whose projection passes its share of the budget is re-planned the same way (Stage 4).
+- **A step's first measured part passes its estimate's top** (the founder, 12 December). It comes to the founder with its measure and a re-planned route before the rest runs, and the coordinator says whether a higher plan is needed. The work is re-planned to cost less, never cut short of the evidence (the founder, 27 October).
+- **Something would be added or widened** (the founder, 12 December). Nothing is added to the work, or widened, without the founder's go.
 - **A cheaper route that gives a weaker result** (the founder, 12 December: "affordability shouldn't fall into inferior path"; "affordability isn't something silently asserted").
   - Each step's design states its cost factors: agent tokens, running time, the founder's attention, captures by the local agent, and the rework a weaker result would cause.
   - It names the routes it weighed, mechanical ones first.
@@ -735,3 +736,9 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
     - the cited text is still in raw bytes observed-sh holds at its head.
   - **So** new citations take observed-sh's own durable form, and earlier ones are re-made as the decisions resting on them are read again.
   - **What this removes or weakens:** nothing. Re-making all earlier citations now is not done: it would change no claim, and it is left to the decisions that need it.
+- **12 December 2026,** the founder's decision (`founder-decisions.tsv`, "§8 (cost)").
+  - **What changes:**
+    - the extent's 250 million budget and the 6.04 billion threshold are retired as triggers;
+    - section 8 now sends to the founder a step whose first measured part passes its estimate, and anything added or widened;
+    - risk 1's control, proposed on 31 October, enters the plan on the founder's word (section 7).
+  - **What this removes or weakens:** the budget's quarter-over trigger. It had fired for the extent since 30 October and no longer told the founder anything. Its risk, cost growing unseen, is reassigned to the estimate per step and to cost as a trend.

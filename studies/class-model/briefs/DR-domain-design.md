@@ -215,12 +215,7 @@ Each is written only after step 0, only where it names the rows it could change,
   - 15 to 50 million for each later record;
   - about 150 to 450 million for all nine.
 
-**What it counts against.**
-- Stage 4A's budgets, the extent's 250 million and architecture's 30 million, don't fit it, since the extent's was passed on 30 October.
-- How cost reaches the founder waits on the founder's T6c decision. Until then:
-  - section 8 of the plan applies;
-  - the control the coordinator keeps (`PLAN.md`, section 11, risk 1) applies too: if money's measure runs past its estimate's top, it goes to the founder before the rest runs;
-  - so does a cheaper route that gives a weaker result.
+**What governs it** (`PLAN.md`, section 8; the founder, 12 December): money's measured cost goes to the founder before the rest runs if it passes this estimate's top, with a re-planned route. Nothing is added or widened without the founder's go, and a cheaper route that gives a weaker result goes to the founder with both.
 
 **The measure on money reports:**
 - tokens;
