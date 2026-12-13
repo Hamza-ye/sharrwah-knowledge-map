@@ -6,6 +6,8 @@ From `select/money.tsv`, part EXT: `admin-graphql-schema/2026-10:WebhookSubscrip
 
 Statements cited: SA-C-192/reason/SA-S-5092; ZD-C-022/boundary/ZD-S-0074; ZD-I-0079; ZD-I-0081.
 
+Added after the review: Salla's App Functions event list (`app-functions.supported-events`: Payment Info Entered, DRE-EXT-19; Order Payment Updated, in DRE-EXT-2); and, for WooCommerce, `wc_is_webhook_valid_topic` (includes/wc-webhook-functions.php L113) and `WC_Order::payment_complete` (includes/class-wc-order.php L186).
+
 ## cap_ids (a reading)
 
 CM-API-008 (webhooks), CM-API-009 (webhooks set up in the admin), CM-API-010 (conditional webhooks), CM-APP-004 (app lifecycle events, for the app charge events). The rows cite the app-facing lists; the admin's own webhook lists (Shopify admin-webhook-topics, Salla dashboard-webhook-events) were read, not cited.
@@ -14,33 +16,36 @@ CM-API-008 (webhooks), CM-API-009 (webhooks set up in the admin), CM-API-010 (co
 
 Shopify `WebhookSubscriptionTopic` (the Admin API's enum); Salla the Partners portal's event list (`portal-webhook-events/partner@en`); Zid the webhooks page of docs.zid.sa (070); WooCommerce `WC_Webhook::get_default_topic_hooks`. The record row DR-EXT-1 names one money topic of each list beside Shopify's enum.
 
+WooCommerce's topic-to-hook map is not a complete list of its topics: `wc_is_webhook_valid_topic` accepts any `action.woocommerce_*` or `action.wc_*` hook as a topic, and the release fires hooks the map does not name, such as `woocommerce_payment_complete`. Since the review its topics are `stated on a page` (DR-EXT-1, DRE-EXT-1, DRE-EXT-6), and no WooCommerce cell is absent from it.
+
 ## Readings to review
 
 - Bases, re-based per platform after the tools' fix of 13 December (each holder in one group; a `declared meaning` group only where two or more holders' own descriptions state the meaning):
   - the record row DR-EXT-1 is `role` for all four holders: it groups different topics, so no description joins them;
   - DRE-EXT-1 and DRE-EXT-6 are `declared meaning` for Shopify, Salla and Zid, each topic's own description quoted in its extract row, and `role` for WooCommerce, whose topics carry no description;
-  - DRE-EXT-2 is `declared meaning` for its three holders (WooCommerce is absent, not a holder);
+  - DRE-EXT-2 is `declared meaning` for Shopify and Zid, and `role` for Salla and WooCommerce (since the review). Salla's topic is described as a payment method updated, which these notes read as joining by role. WooCommerce holds it by role through the hook fired when the order's payment completes, which an `action.woocommerce_payment_complete` topic would deliver; no such delivery was observed;
   - DRE-EXT-9 is `declared meaning` for Shopify and Salla, and `role` for Zid: of Zid's three statements only one describes its topic, and two (ZD-I-0079, ZD-I-0081) give the topic's name alone;
-  - DRE-EXT-11 is `declared meaning` for Shopify and Salla, as before.
+  - DRE-EXT-11 is `declared meaning` for Shopify and Salla, as before;
+  - DRE-EXT-19 (Salla alone): the App Functions event Payment Info Entered, "Customer enters payment information", a step at checkout.
 - Meanings (none changed in the re-basing):
   - DRE-EXT-1 `same`: each list's "order created" (Shopify "Occurs whenever an order is created", Salla "This event is triggered when an order has been created.", Zid "Triggered when a new order is created."). With the per-platform basis it computes `established` on the `declared meaning` group of Shopify, Salla and Zid.
   - DRE-EXT-2 `differ`: Shopify reports the order paid; Zid reports the payment status changing to `paid` or `unpaid`; Salla's `order.payment.updated` is described in the Partners list as "an order's payment method has been updated" and in the docs list as "an order payment has been updated". Joining Salla's topic here is a reading by role, its own descriptions quoted.
   - DRE-EXT-6 `differ`: Shopify a refund created; Salla an order refunded; Zid the payment status to `unpaid`, which includes `refunded` (DRQ-EXT-5); WooCommerce `order.updated`, fired by the hook `woocommerce_order_refunded`.
   - DRE-EXT-9 `differ`: Shopify reports the app charge updated; Salla and Zid report each step (started, renewed, refunded).
-  - DRE-EXT-11 `same`: Shopify's subscription billing attempts and Salla's subscription charges, both described as a recurring payment succeeding or failing. That Salla's `subscription` is the buyer's subscription to the store is a reading from its place in the store's own webhook list; the row computes `established`, so the review should check this reading first.
-- Absence: Zid's cells in DRE-EXT-3 (`transaction`) and DRE-EXT-8 (`payout`) were `not held` in the first run only because Zid's complete lists overlapped. Re-judged against the webhooks page (070) alone, neither word is on it, so both cells are now absent from that list. The looked-for values (`order.paid`, `transactions`, `transaction`, `dispute`, `payout`, `PAYOUT`, `STORE_CREDIT`) are words in each list's own naming style. For Shopify's enum the check compares whole names only; I also searched the enum's values for the substrings PAYOUT and STORE_CREDIT and found none.
+  - DRE-EXT-11 `same`: Shopify's subscription billing attempts and Salla's subscription charges, both described as a recurring payment succeeding or failing. Since the review, the transition no longer says whose subscription: Salla's descriptions do not state it.
+- Absence: WooCommerce's cells in DRE-EXT-3, DRE-EXT-7 and DRE-EXT-8 are `not held` since the review, not absent: its topic map is not a complete list. Zid's cells in DRE-EXT-3 (`transaction`) and DRE-EXT-8 (`payout`) were `not held` in the first run only because Zid's complete lists overlapped. Re-judged against the webhooks page (070) alone, neither word is on it, so both cells are now absent from that list. The looked-for values (`order.paid`, `transactions`, `transaction`, `dispute`, `payout`, `PAYOUT`, `STORE_CREDIT`) are words in each list's own naming style. For Shopify's enum the check compares whole names only; I also searched the enum's values for the substrings PAYOUT and STORE_CREDIT and found none.
 
 ## What the rows let a reader answer
 
-**Question 1 (the money's path, where an event shows it).** For Shopify, the events that mark each step are: the order created (DRE-EXT-1), a transaction created or its status updated (DRE-EXT-3), a tender transaction (DRE-EXT-4), and the order paid (DRE-EXT-2). One delivered sale transaction (DRE-EXT-5) shows kind `sale`, status `success`, through the test gateway `bogus`. For Salla and Zid, the order's created and payment events mark the steps (DRE-EXT-1, DRE-EXT-2). Refunds are marked by DRE-EXT-6. Disputes have topics only in Shopify's enum (DRE-EXT-7). No list held has a topic for a payout (DRE-EXT-8, absent for Shopify, Salla, Zid and WooCommerce); nor do Salla's, Zid's or WooCommerce's lists have a transaction topic (DRE-EXT-3). These events name no account or balance the money passes through; the payloads carry the order's fields, which are OMM's. For the provider's leg, see DR-EXT-2's notes.
+**Question 1 (the money's path, where an event shows it).** For Shopify, the events that mark each step are: the order created (DRE-EXT-1), a transaction created or its status updated (DRE-EXT-3), a tender transaction (DRE-EXT-4), and the order paid (DRE-EXT-2). One delivered sale transaction (DRE-EXT-5) shows kind `sale`, status `success`, through the test gateway `bogus`. For Salla and Zid, the order's created and payment events mark the steps (DRE-EXT-1, DRE-EXT-2); at Salla, the buyer entering payment information at checkout is an App Functions event (DRE-EXT-19). For WooCommerce, the order created (DRE-EXT-1), and the hook fired when the order's payment completes, which a topic `action.woocommerce_payment_complete` would deliver (DRE-EXT-2, held by role). Refunds are marked by DRE-EXT-6. Disputes have topics only in Shopify's enum (DRE-EXT-7). Shopify's, Salla's and Zid's lists have no topic for a payout (DRE-EXT-8, absent for each); nor do Salla's or Zid's lists have a transaction topic (DRE-EXT-3). For WooCommerce these are not absences: any `action.woocommerce_*` hook is a valid topic, and these rows hold none for a payout, a dispute or a transaction (DRE-EXT-8, DRE-EXT-7, DRE-EXT-3, WooCommerce not held). These events name no account or balance the money passes through; the payloads carry the order's fields, which are OMM's. For the provider's leg, see DR-EXT-2's notes.
 
 **Question 3:** see DR-EXT-2's notes.
 
-Rows whose status is open: DRE-EXT-4, DRE-EXT-5, DRE-EXT-10, DRE-EXT-13, DRE-EXT-14, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17 (each held by one platform, the others not held; capture would close them).
+Rows whose status is open: DRE-EXT-4, DRE-EXT-5, DRE-EXT-10, DRE-EXT-13, DRE-EXT-14, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17, DRE-EXT-19 (each held by one platform, the others not held; capture would close them).
 
 ## Class items Shopify alone holds
 
-8 of this record's 17 event rows: DRE-EXT-3, DRE-EXT-4, DRE-EXT-5, DRE-EXT-7, DRE-EXT-10, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17. Salla alone holds DRE-EXT-12, DRE-EXT-13 and DRE-EXT-14.
+8 of this record's 18 event rows: DRE-EXT-3, DRE-EXT-4, DRE-EXT-5, DRE-EXT-7, DRE-EXT-10, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17. Salla alone holds DRE-EXT-12, DRE-EXT-13, DRE-EXT-14 and DRE-EXT-19.
 
 ## Extract rows left at their keys
 
@@ -49,6 +54,11 @@ Of the part's 5,591 extract rows (`domain_extract.py --show money --part-name EX
 - Salla's delivery rows: all 849.
 - The admin-side and CLI topic lists: Shopify 99 + 230, Salla 63 + 58 + 76.
 - The non-money topics of every list.
+
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
 
 ## Proposed records
 

@@ -36,8 +36,8 @@
 
 ## Extract rows left at their keys
 
-- 62 of the 840 extract rows that belong to this record's identifiers are cited in these rows.
-- The other 778 stay in the extract with their keys: Shopify 382, Salla 196, Zid 33 and WooCommerce 167.
+- 65 of the 840 extract rows that belong to this record's identifiers are cited in these rows (three Zid rows added after the review: DRF-PAY-69 to DRF-PAY-71).
+- The other 775 stay in the extract with their keys: Shopify 382, Salla 196, Zid 30 and WooCommerce 167.
 - Most of them are outside the grain: the hop into `Order`, `Location`, `Image` and `StaffMember`, the 47 values of `OrderTransactionErrorCode`, the card and customer fields, the tax and meta lines of a refund, and the Salla operations' response envelopes.
 - A row was counted to this record by its type or its endpoint. The method is in the coordinator's hands to check.
 
@@ -51,10 +51,10 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
   - Salla's `Transaction` and WooCommerce's refund schema have no description of their own, so the row stays role.
 - DRF-PAY-1, DRF-PAY-4, DRF-PAY-9 and DRS-PAY-3 (declared meaning: shopify, salla; role: zid; same): Shopify and Salla describe these items, and Zid is seen only in an instance. DRS-PAY-3 reads Shopify's SUCCESS and Salla's paid as the same state of a payment.
 - DRF-PAY-3 (role: shopify, zid; same): Shopify's kind and Zid's type, Purchase seen. Only Shopify describes it.
-- DRA-PAY-2 (declared meaning: shopify, salla, zid, woocommerce; same):
-  - Shopify and WooCommerce describe the refund's creator as a staff member or user.
-  - Salla's and Zid's permission lists name a staff permission to refund: Salla's `order_refund_payment`, labeled order refund payment, and Zid's `refund.zidpay.transactions`, Refund transactions.
-  - Reading all four as declaring that staff issue refunds is the row's reading.
+- DRA-PAY-2 and DRA-PAY-12 (split after the review: a refund that records who created it is not a permission that gates refunds):
+  - DRA-PAY-2 (declared meaning: shopify, woocommerce; same): Shopify's refund names "The staff member who created the refund", WooCommerce's the user who created it. WooCommerce does not state that the user is staff.
+  - DRA-PAY-12 (role: salla, zid; same): Salla's staff permission `order_refund_payment`, labeled order refund payment, and Zid's `refund.zidpay.transactions`, Refund transactions. A permission's label names it and declares no meaning to join on, as DR-EXT-3 reads its permission rows, so the join is by role. Salla's `order_refund_payment` is written here only; DRA-EXT-11 no longer cites it.
+- DRF-PAY-69 to DRF-PAY-71 (Zid alone, seen in an instance): Zid's transaction names the deposit it is paid out in (`depositNumber`, Shopify's counterpart being on the balance movement, DRF-PAY-26), a refund status of its own, and a suspicion flag. All three were null or false on the one transaction seen.
 - DRT-PAY-3 (role: shopify, woocommerce; same): Shopify's manual setting is a statement, but WooCommerce's flag is seen only in an instance.
 - DRR-PAY-1 (declared meaning: salla, zid; same): both state that a refund needs enough balance in the merchant's account.
 - DRR-PAY-2 (role: salla, zid; same): Zid states a 30-day limit. Salla's answer has a `within_refund_period` flag on the payment method, which names a refund period without stating it.
@@ -66,14 +66,23 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
 ## Questions
 
 - Questions 1, 4 and 5 are answered in the notes of DR-PAY-2, DR-PAY-3 and DR-PAY-4.
-- For question 1, this record is the path's first step. A payment is recorded with its amount (DRF-PAY-1), status (DRF-PAY-4) and provider (DRF-PAY-9). A refund is recorded as a kind or a state (DRS-PAY-9), and needs enough balance to cover it (DRR-PAY-1).
-- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRA-PAY-1, DRR-PAY-5 and DRR-PAY-7.
+- For question 1, this record is the path's first step.
+  - A payment is recorded with its amount (DRF-PAY-1), status (DRF-PAY-4) and provider (DRF-PAY-9): Shopify and Salla describe these, and Zid is seen in an instance. No WooCommerce payment transaction is held; WooCommerce holds only the refund.
+  - A refund is recorded as a kind (Shopify) or as the payment's state (Salla) (DRS-PAY-9).
+  - Salla and Zid state that a refund needs enough balance to cover it (DRR-PAY-1). Shopify and WooCommerce hold nothing on it in these rows.
+  - Zid's transaction names the deposit it is paid out in (DRF-PAY-69).
+- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRF-PAY-69, DRA-PAY-1, DRR-PAY-5 and DRR-PAY-7.
 
 ## What the evidence did not allow
 
 - Both limits of the first run are lifted by the tools' fix of 13 December.
   - Salla's SA-E-cb0032a9 is now cited through its translations, and DRT-PAY-1 quotes the setting's own description.
   - A statement's verbatim phrase now counts as its platform's description, so DRR-PAY-1 is `declared meaning`.
+
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
 
 ## Proposed record
 

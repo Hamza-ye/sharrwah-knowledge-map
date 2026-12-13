@@ -25,7 +25,7 @@ From `select/money.tsv`, part OMM, for this record:
 
 ## Readings, for the review
 
-- **Root types:** Shopify `BusinessEntity`, a record with its own id; Salla the verification workflow `merchants_saudi_kyc` (its answer carries `workflow_id` and `workflow_ref`); Zid the store's KYC schema. Basis `role`, meanings `same`. Salla's and Zid's are forms about the store's entity, and Shopify's is the entity itself: they share a place in the flow, not a declared meaning.
+- **Root types:** Shopify `BusinessEntity`, a record with its own id; Salla the verification workflow `merchants_saudi_kyc` (its answer carries `workflow_id` and `workflow_ref`); Zid the store's KYC schema. Basis `role`, meanings `differ` since the review (the row is `varies`): Salla's and Zid's are forms about the store's entity, and Shopify's is the entity itself, so the record row joins an entity and a verification form. They share a place in the flow, not a declared meaning, and the verification workflow is proposed as a record of its own (below).
 - **The basis names its holders per group** (re-based on 14 December, after the tools' fix `8b1f9a0f`). A Salla or Zid holder backed by a verbatim phrase of its statement now has its own description. No `meanings` changed.
 - **`declared meaning` groups:**
   - DRR-STO-1, `declared meaning: salla, zid`, meanings `same`. Salla: "مطلوب توثيق المتجر لتفعيل طريقة الدفع هذه." (store verification is required to activate this payment method). Zid: "لتفعيل زد باي و استقبال عمليات الدفع الإلكتروني يشترط لمالك المتجر اجتياز التحقق من نفاذ." (to activate Zid Pay and receive electronic payments, the owner must pass the Nafath check). Both declare a verification as a condition of activating electronic payments, and the rule is worded as that now. What is verified differs: the store on Salla, the owner's identity on Zid. The row is now established on this group.
@@ -54,6 +54,11 @@ From `select/money.tsv`, part OMM, for this record:
 Open rows: DRF-STO-5, DRF-STO-6, DRF-STO-8, DRF-STO-9, DRS-STO-1, DRS-STO-2, DRR-STO-3, DRR-STO-4, DRR-STO-5, DRR-STO-6, DRR-STO-7, DRR-STO-8, DRA-STO-3.
 
 **Question 2, the merchant of record:** Shopify's order names the business entity responsible for it (DRF-ORD-23); this record holds the entity. Its rows state nothing else on question 2.
+
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
 
 ## Records proposed
 

@@ -54,30 +54,31 @@ Statements cited:
   - DRA-EXT-3 is `differ`: Salla lists all available methods; Zid's two operations list payment methods and the enabled payment options.
   - DRA-EXT-4 is `same`.
   - DRA-EXT-8 is `differ`: Shopify's store credit and gift card transactions against Salla's customer wallet.
-  - DRA-EXT-11 is `differ`: Zid's permission requests a refund, while the others make one.
-  - DRA-EXT-13 to DRA-EXT-18 are `same`.
+  - DRA-EXT-11 is `differ`: Zid's permission requests a refund, while Shopify's makes one. Salla's `order_refund_payment` is written in PAY's DRA-PAY-12 since the review (the run sheet: one platform item in one part).
+  - DRA-EXT-13 and DRA-EXT-15 are Shopify's alone since the review. Zid's `orders.manage.payment.status` is OMM's (DRA-ORD-1, the order's payment status), and its `zidpay.view.deposits` PAY's (DRA-PAY-7, the payout).
+  - DRA-EXT-14 and DRA-EXT-16 to DRA-EXT-18 are `same`.
   - DRE-EXT-18 is `differ`: Shopify fires when the scopes of an installation change; Salla when a scope is authorized; Zid when the merchant authorizes before installing.
   - DRR-EXT-9 is `differ`: an app's function in Shopify, a merchant's restriction in Salla.
   - DRT-EXT-2 is `same`.
   - The record row is `differ`.
-- **Payouts and settlements are kept apart.** Shopify's payout scope (DRA-EXT-5) and Salla's settlements scope area (DRA-EXT-6) are separate rows. Salla's scope name does not say whose settlements it reads, so they are not paired.
+- **Payouts and settlements are kept apart.** Shopify's payout scope (DRA-EXT-5) and Salla's settlements scope area (DRA-EXT-6) are separate rows. The operations that require Salla's settlements scopes state what they are, and DRA-EXT-6 cites them since the review: instant settlements, amounts a dropshipping app holds from the merchant's wallet for settlement, allowed only for dropshipping applications. They are a partner's holds, not the merchant's payouts, so they are not paired.
 - **The staff rows** (DRA-EXT-11 to DRA-EXT-18) are on this record because the selection put the staff permission lists in EXT. They are a staff member's authority, not an app's.
 
 ## What the rows let a reader answer
 
 **Question 3, the authority part.**
 - *Shopify:* an app reads payouts, the payments account and its bank accounts, and disputes only with the scopes named in DRA-EXT-5 and DRA-EXT-7, each open. It reads orders, and is told of transactions, with `read_orders` (DRA-EXT-4). It writes payment customizations with their scopes (DRA-EXT-9, open), through a function that hides, moves or renames payment methods and sets payment terms (DRX-EXT-6, open).
-- *Salla:* scope areas, each read or read and write, cover orders, transactions, settlements, payments and the customer wallet (DRA-EXT-4, DRA-EXT-6, DRA-EXT-8, DRA-EXT-3). An access token lasts 14 days (DRQ-EXT-6).
+- *Salla:* scope areas, each read or read and write, cover orders, transactions, settlements, payments and the customer wallet (DRA-EXT-4, DRA-EXT-6, DRA-EXT-8, DRA-EXT-3). The settlements scopes govern a dropshipping app's instant settlements on the merchant's wallet (DRA-EXT-6). An access token lasts 14 days (DRQ-EXT-6).
 - *Zid:* scopes are stated per operation (DRA-EXT-3). The merchant approves the scopes an app requests (DRA-EXT-10).
-- *WooCommerce and BigCommerce:* no app authority over money is held in these rows.
+- *WooCommerce and BigCommerce:* no app authority over money is held in these rows. That is true of the rows, not of the platforms (below).
 
 **Question 1:** not answered by these rows.
 
-Rows whose status is open: DRA-EXT-5, DRA-EXT-6, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRX-EXT-6, DRX-EXT-7, DRR-EXT-10 (each held by one platform; capture would close them).
+Rows whose status is open: DRA-EXT-5, DRA-EXT-6, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRA-EXT-13, DRA-EXT-15, DRX-EXT-6, DRX-EXT-7, DRR-EXT-10 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 
-6: DRA-EXT-5, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRX-EXT-6, DRX-EXT-7.
+8: DRA-EXT-5, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRA-EXT-13, DRA-EXT-15, DRX-EXT-6, DRX-EXT-7.
 
 ## Extract rows left at their keys
 
@@ -89,6 +90,11 @@ This record cites 51 extract rows. The rest stay at their keys:
 - Salla's staff permissions: 197 of 201.
 - Zid's store permissions: 207 of 215.
 - WooCommerce's capabilities: 20 of 20.
+
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
 
 ## Proposed records
 

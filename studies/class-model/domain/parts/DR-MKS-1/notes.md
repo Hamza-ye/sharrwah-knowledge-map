@@ -31,3 +31,8 @@ This run asks only what the platforms' markets state about payments. Later runs 
 **Question 2, the merchant of record:** Salla states a partnership area, "المدفوعات و البيع بالنيابة (MoR)", whose partner collects payments and manages taxes, settlements and financial obligations in the target market (DRA-MKS-1). Neither the order nor the market names it in any field held. Open rows: DRA-MKS-1, DRR-MKS-1.
 
 **Question 4, payouts:** not answered by these rows.
+
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.

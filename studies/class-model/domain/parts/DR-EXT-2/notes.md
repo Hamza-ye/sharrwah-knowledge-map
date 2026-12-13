@@ -9,7 +9,7 @@ From `select/money.tsv`, part EXT:
 - WooCommerce: `WC_REST_Payment_Gateways_Controller` and the answer `POST ?rest_route=/wc/v3/payment_gateways/cod`.
 - BigCommerce: the answer `.../v0/payments/profiles`; `payment-gateways` and `admin/payments/providers` were read, not cited.
 
-Statements cited: SA-C-127/boundary/SA-S-5056, SA-C-120/where/SA-S-0099, SA-C-120/decides/SA-S-0100, SA-C-120/decides/SA-S-0130, SA-C-120/boundary/SA-S-0205, SA-C-120/decides/SA-S-3129, S01-SA-107, ZD-C-011/boundary/ZD-S-0614, ZD-C-011/boundary/ZD-S-0613, ZD-C-011/decides/ZD-S-0609, ZD-C-011/decides/ZD-S-0605, ZD-E-e4d46cdb.
+Statements cited: SA-C-127/boundary/SA-S-5056, SA-C-120/where/SA-S-0099, SA-C-120/decides/SA-S-0100, SA-C-120/decides/SA-S-0130, SA-C-120/boundary/SA-S-0205, SA-C-120/decides/SA-S-3129, ZD-C-011/boundary/ZD-S-0614, ZD-C-011/boundary/ZD-S-0613, ZD-C-011/decides/ZD-S-0609, ZD-C-011/decides/ZD-S-0605, ZD-E-e4d46cdb.
 
 Two statements on these capabilities carry no `cite_key` and are not cited:
 - ZD-C-011/where/ZD-S-0604 says where other gateways are reached: Payments > other payment gateways. Its quote is on no single line of the page's captures.
@@ -101,10 +101,10 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
 
 **Question 1 (where a provider's connection shows the path).**
 - *Zid:* the payment is executed at the provider at Zid Payments' request, and the outcome returns to Zid Payments (DRR-EXT-3, DRX-EXT-1, DRX-EXT-2). Whose account the money then reaches is not stated in these rows.
-- *Salla:* with an outside gateway, the money is collected by the gateway instead of Salla's own payments (DRR-EXT-3). For one provider, Al Rajhi Mokafaa, the payments are transferred by Mokafaa to the merchant's own account at Mokafaa, and the commission follows the merchant's agreement with Mokafaa (DRR-EXT-8).
+- *Salla:* with an outside gateway, the money is collected by the gateway instead of Salla's own payments (DRR-EXT-3). For one provider, Al Rajhi Mokafaa, the payments are transferred by Mokafaa to the merchant's own account at Mokafaa (S01-SA-107, written in PAY's DRR-PAY-13 since the review; this record no longer carries it).
 - *Shopify:* a partner-managed gateway is configured on the store (DRR-EXT-3). Where its money goes is not stated in these rows.
 
-Rows whose status is open: DRX-EXT-1, DRX-EXT-5, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-5, DRR-EXT-6, DRR-EXT-7, DRR-EXT-8, DRA-EXT-1 (each held by one platform; capture would close them).
+Rows whose status is open: DRX-EXT-1, DRX-EXT-5, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-5, DRR-EXT-6, DRR-EXT-7, DRA-EXT-1 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 
@@ -124,6 +124,11 @@ This record cites 54 extract rows. The rest stay at their keys:
 
 - **The payment session.** Shopify's PaymentSession, CaptureSession, RefundSession, VoidSession and VerificationSession, each with an ID and states, and Zid's payment at the provider, with its own id and status. This exchange could be a record of its own, beside the connection. DRS-EXT-1 to DRS-EXT-5, DRF-EXT-5, DRF-EXT-6, DRF-EXT-10 and DRX-EXT-1 to DRX-EXT-3 would move to it.
 
+## What BigCommerce's and WooCommerce's cells reflect
+
+- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
+- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+
 ## Records that a different party receives
 
-- Salla's Al Rajhi Mokafaa statement (DRR-EXT-8) is a payment to the merchant by an outside provider, not by the platform. It is kept here and not paired with any platform payout (PAY's).
+- Salla's Al Rajhi Mokafaa statement is a payment to the merchant by an outside provider, not by the platform. It was written here and in PAY; since the review it is in PAY's DRR-PAY-13 only (the run sheet: one platform item in one part), not paired with any platform payout.
