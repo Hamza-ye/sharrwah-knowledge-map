@@ -7,11 +7,12 @@
 Your part is named in the message that starts you. Its records are fixed here, set by the coordinator, so the parts don't overlap. Each record has its own folder, `studies/class-model/domain/parts/<record id>/`.
 - Write only into your part's record folders.
 - If you find a thing that needs a record of its own, propose it in `notes.md` instead of creating it.
-- A record is a thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. Everything else is a field, state, rule or actor of a record.
+- **What a record is.** Mostly, a thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. Three of the records below are groupings the coordinator set for this run, and they stay as listed even though they don't meet that test: `DR-PAY-5` the money amount, `DR-EXT-1` the money events, and `DR-EXT-3` an app's authority. Everything else is a field, state, rule or actor of a record.
+- **`cap_ids`.** A record's `cap_ids` in its `records.tsv` are the capabilities of your part, from `studies/class-model/domain/select/money-parts.tsv`, that the record serves. This is your reading: list it in `notes.md`.
 
 | Part | Records | Covers |
 | --- | --- | --- |
-| `PAY` | `DR-PAY-1` the payment transaction (authorization, capture, sale, void, refund, as the platforms record them); `DR-PAY-2` the balance and its movements; `DR-PAY-3` the payout; `DR-PAY-4` the charge (fees, app charges and other charges on the money's path); `DR-PAY-5` the money amount and its currency | The money records themselves, their states, and the rules and bounds on them |
+| `PAY` | `DR-PAY-1` the payment transaction and its kinds, as each platform records them; `DR-PAY-2` the balance and its movements; `DR-PAY-3` the payout; `DR-PAY-4` the charge (fees, app charges and other charges on the money's path); `DR-PAY-5` the money amount and its currency | The money records themselves, their states, and the rules and bounds on them |
 | `OMM` | `DR-ORD-1` the order; `DR-STO-1` the store's owner and business entity; `DR-MKS-1` the market | Only the money-bearing parts of these three records for now: the order's amounts, totals and payment status, and any statement of a merchant of record; the owner's records that payments or payouts name, and any condition the platforms state on them; what markets state about payments, if anything. Later runs extend these same folders with the rest of each record |
 | `EXT` | `DR-EXT-1` the money events; `DR-EXT-2` the payment provider's connection; `DR-EXT-3` an app's authority over money | Every event or webhook topic that reports money or its states; how a payment provider other than the platform connects; the scopes and permissions an app needs to read or change money |
 
@@ -33,7 +34,7 @@ Your part is named in the message that starts you. Its records are fixed here, s
 1. **Your identifiers:** `studies/class-model/domain/select/money.tsv`, the rows whose `part` is yours.
 2. **Your extract rows:** run `python3 -I method/domain_extract.py --show money --part-name <your part>`. Each row holds an item's type, its description, its surface and its key.
 3. **Relation targets:** `studies/class-model/domain/extract/skeleton/<platform>.tsv`, for the targets of your records' relations, one hop away.
-4. **Your statements:** `studies/class-model/domain/select/money-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities: those that name your identifiers in code form, plus every statement of Salla and Zid on those capabilities. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. `money-<your part>-misses.tsv` counts what wasn't selected.
+4. **Your statements:** `studies/class-model/domain/select/money-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities: for Shopify, WooCommerce and BigCommerce, those that name one of your identifiers (an identifier that is also an ordinary word counts only in code form); for Salla and Zid, every statement on those capabilities. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. The evidence item is a phrase of the statement, quoted word for word. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `money-<your part>-misses.tsv` counts what wasn't selected.
 5. **Where something is held:** `studies/class-model/domain/matrix.tsv`, only when an extract row isn't enough.
 6. **A source itself:** only through a row's key, when you need its full text. `python3 -I method/domain_keys.py` explains how a key is read, in its docstring.
 
@@ -61,7 +62,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - "`declared meaning`: both platforms' own descriptions are quoted in the row, at their commits";
   - "`role`: the same place in a flow, with no declared meaning. A reading."
 
-  Only the first three can make a row established. A `declared meaning` row needs each holder's own description, so a holder seen only in an instance or a delivery joins by `standard` or `link`, or the row stays `role`. Never join two platforms' items because their names look alike.
+  Only the first three can make a row established. A `declared meaning` row needs each holder's own description, so a holder seen only in an instance or a delivery joins by `standard` or `link`, or the row stays `role`. Never join two platforms' items because their names look alike (this brief's own rule).
 - **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty.
 - **Naming the class's items.** "they are named from what the platforms declare in common, with Salla or Zid read beside Shopify, as the extent's anchor read both; they are never named from the deepest extract alone". In `notes.md`, give the count of your record's class items that Shopify alone holds.
 - **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted." Give that count in `notes.md`.

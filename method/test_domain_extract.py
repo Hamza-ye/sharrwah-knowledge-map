@@ -142,6 +142,16 @@ def main():
           sorted({x for r in sel for x in __import__("re").findall(r"design:(\d+)", r["named_in"])}),
           ["151", "152", "153", "154", "155", "37", "38", "39", "40", "41"])
 
+    sessions = {"PaymentSession", "CaptureSession", "RefundSession", "VoidSession", "VerificationSession"}
+    named = {r["identifier"].rsplit(":", 1)[1] for r in sel if r["reader"] == "gql" and "payments-apps" in r["identifier"]
+             and r["part"] == "EXT" and r["named_in"].startswith("reading")}
+    check("money.tsv names the payments apps' five session types, EXT, as readings (DRB-11)", sessions <= named, True)
+    rc, items = show("EXT", "shopify")
+    check("--show EXT holds every session type", sessions <= set(items), True)
+    check("money.tsv's market row reads 'what markets state about payments, if anything' (DRB-10)",
+          any(r["identifier"].endswith(":Market") and "what markets state about payments, if anything" in r["named_in"]
+              for r in sel), True)
+
     # Counts against the sources' own
     for what, got, want in E.counts():
         check(f"count: {what}", got, want)

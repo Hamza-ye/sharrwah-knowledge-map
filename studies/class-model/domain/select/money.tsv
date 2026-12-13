@@ -15,7 +15,7 @@ shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MoneyBag	0	PAY	the t
 shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CurrencyCode	0	PAY	inspection-DR.md:471
 shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Order	0	OMM	design:152 (the Order's money and merchant-of-record fields, merchantOfRecordApp)
 shopify	gql	structures/shopify/admin-graphql-schema/2026-10:BusinessEntity	1	OMM	design:152
-shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Market	0	OMM	design:152 (the Market's payment assignment)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Market	0	OMM	design:152 (what markets state about payments, if anything)
 shopify	gql	structures/shopify/admin-graphql-schema/2026-10:WebhookSubscriptionTopic	0	EXT	design:151 (the event contract)
 shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:*	0	EXT	design:152 (the payments apps' sessions and states); design:37
 shopify	gql	structures/shopify/functions-graphql-schema/payment_customization/2026-10:*	0	EXT	design:151 (the extension contract): the payment customization function's schema
@@ -93,3 +93,8 @@ zid	answer	GET hermod.zid.sa/v1/managers/market/apps/active		PAY	reading (the co
 zid	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the permission list (store-permissions; design:39)
 woocommerce	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the capabilities (WC_Install::get_core_capabilities; design:40)
 bigcommerce	list	contracting-entities		OMM	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): contracting-entities (inspection-DRB.md DRB-11), the platform's contracting entity per merchant country
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:PaymentSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' PaymentSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:CaptureSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' CaptureSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:RefundSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' RefundSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:VoidSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' VoidSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:VerificationSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' VerificationSession, named so that the statements selector has its identifier

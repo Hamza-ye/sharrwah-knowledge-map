@@ -272,6 +272,14 @@ def list_texts(repo, commit, glob_path, locator):
     return out
 
 
+def same_blob(repo, path, a, b):
+    """Whether a file is the same bytes at two commits (a list cited at another commit than the one it is named at)."""
+    import subprocess
+    ids = [subprocess.run(["git", "-C", K.REPOS[repo], "rev-parse", "-q", "--verify", f"{c}:{path}"], capture_output=True,
+                          text=True).stdout.strip() for c in (a, b)]
+    return bool(ids[0]) and ids[0] == ids[1]
+
+
 def check_absent(platform, looked_for, key, lists=None):
     """An absent cell: its key cites a list of complete-lists.tsv for its platform (repository, path, commit), and that
     list does not name the item the cell looked for (its value), as a whole word."""
@@ -288,8 +296,9 @@ def check_absent(platform, looked_for, key, lists=None):
             continue
         if L["platform"] != platform or L["repository"] != k["repo"] or not fnmatch.fnmatch(k["path"], L["path"]):
             continue
-        if L["commit"] and not (k["commit"] or "").startswith(L["commit"]) and not L["commit"].startswith(k["commit"] or "-"):
-            continue
+        if L["commit"] and not (k["commit"] or "").startswith(L["commit"]) and not L["commit"].startswith(k["commit"] or "-") \
+                and not same_blob(k["repo"], k["path"], k["commit"], L["commit"]):
+            continue                      # another commit, where the cited file differs from the list's
         texts = list_texts(k["repo"], k["commit"], L["path"], L.get("locator", ""))
         if not texts:
             return [f"the complete list {L['list']} holds nothing at {k['commit']}"]

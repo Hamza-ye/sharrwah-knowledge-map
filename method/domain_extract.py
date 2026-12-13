@@ -477,8 +477,16 @@ def salla_topics():
 
 def salla_scopes():
     sa = "structures/salla/"
-    out = view_list_rows("salla", "permission list", "observed-sa", sa + "portal-app-scopes/partner@en",
-                         lambda r: [(f"{r['slug']} {o['item']}", r["name"].get("en")) for o in r.get("options") or []], "scope")
+    path = sa + "portal-app-scopes/partner@en/items.jsonl"
+    out = []
+    for i, l in enumerate(x for x in open(os.path.join(SA, path), encoding="utf-8") if x.strip()):
+        r = json.loads(l)                 # each area, and each of its options at its own place in the row
+        out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en", f"partner@en {r['slug']}",
+                       "scope area", r["name"].get("en"), K.key("observed-sa", path, f"/{i}", sha=K.json_sha(r))))
+        for j, o in enumerate(r.get("options") or []):
+            out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en", f"partner@en {o['item']}",
+                           f"scope ({r['slug']})", r["name"].get("en"),
+                           K.key("observed-sa", path, f"/{i}/options/{j}", sha=K.json_sha(o))))
     out += view_list_rows("salla", "permission list", "observed-sa", sa + "staff-permission-groups/demo@en",
                           lambda r: [(p["name"], p.get("label")) for p in r.get("permissions") or []], "permission")
     return out
@@ -491,7 +499,7 @@ def zid_topics():
     for n, l in enumerate(ls, start=1):
         m = re.match(r"^\| ([a-z_]+(?:\.[a-z_*]+)+)\b[^|]*\| ([^|]*)\|", l)
         if m:
-            out.append(row("zid", "event list", "docs.zid.sa webhooks (070)", f"webhooks {m.group(1)}", "topic",
+            out.append(row("zid", "event list", "docs.zid.sa webhooks (070)", f"070-docs.zid.sa {m.group(1)}", "topic",
                            m.group(2).strip(), K.key("sharrwah-knowledge-map", rel, f"L{n}", sha=K.lines_sha(l))))
     return out
 

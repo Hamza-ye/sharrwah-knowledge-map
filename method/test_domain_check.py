@@ -373,6 +373,8 @@ def main():
         for part in M.part_dirs(d):
             check(f"EXAMPLE.md's rows of {part} pass check_domain.py --part", C.check(d, only=[part], merged_files=False)[0], [])
         st = {r["id"]: r["status"] for f in M.ROW_FILES for r in M.merge(d)[0][f]}
+        check("EXAMPLE.md's event names its transition by the platform's own value (N-5)",
+              ex["events"][0]["transition"], "OrderTransaction.status: SUCCESS")
         check("EXAMPLE.md's statuses", (st["DRF-PAY-1"], st["DRS-PAY-1"], st["DRE-EXT-1"], st["DR-PAY-1"]),
               ("established", "established", "varies", "inferred"))
         p = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "domain_merge.py"),

@@ -131,7 +131,7 @@ Only the first three can make a row established. Every join on a field of kind m
    - and nothing else. The rest are counted as misses, per platform and capability. Shopify's are read from its schema instead: PAY alone holds 3,528 rows.
 5. **Alignment and statement, by agent.** The agent aligns the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted. The agent then states the rules, bounds, events, extension points, settings and actors, each with its evidence.
    - **Qualities.** A record's qualities are read here: commitments, bounds, attestations, how its data is kept.
-   - **Where they land.** They go into the qualities pass's files with the record's id, so a quality has one home. `rules.tsv` keeps only the class's own bounds.
+   - **Where they land** (ruled on 12 December, the coordinator's, for veto: `inspection-DRB.md`, DRB-6). They are written in each record's `qualities.tsv`, merged into `domain/qualities.tsv`, and landed in the qualities pass's files with the record's id, so a quality has one home. `rules.tsv` keeps only the class's own bounds.
 6. **Omissions, by script, for the coordinator.** Two lists of candidate omissions:
    - the extracted items that serve no capability;
    - the cells of the record's areas that hold nothing where an extract holds an item.

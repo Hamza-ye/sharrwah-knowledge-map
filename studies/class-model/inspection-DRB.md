@@ -331,3 +331,76 @@ Its `named_in` cites "design:143" to "design:147" for section 5 (fact). Those ar
 - **`--cite`.** It runs observed-sh's own `capture/check.py --cite` and needs its environment (`check_domain.py:9–10`). It wasn't run, and the brief doesn't ask for it.
 - **Whether a correct answer to each question exists in the held evidence.** That is the run's work. The coverage above is measured by what is selected and extracted, not by reading every source.
 - **Concurrency beyond the selector.** Two `check_domain.py --part` runs at once write nothing, so they can't collide (fact, from the code). The selector's race (DRB-1) was shown by running in sequence, not in parallel.
+
+---
+
+## Verification at 0befb056
+
+**What this is:** a check of whether each finding above is fixed at `0befb056`. It is not a new inspection. Line numbers are at `0befb056`.
+- **What was read:** the revised brief, the design's diff, `select/money.tsv`, `money-parts.tsv`, `complete-lists.tsv`, the per-part statement files, `parts/_template/` with `EXAMPLE.md`, and the diffs of the four tools.
+- **Where commands ran:** every command that would write ran on scratch folders under `/tmp/claude-0/s/175695490003/scratchpad/inspect-drb/`: `v/` for the tiny record, `ex/` for `EXAMPLE.md`'s rows, and `a1`–`a3`, `n1` and `c1` for the cases that must fail.
+- **Marks:** each claim is a *fact* (with its command or line) unless marked *a reading*.
+
+**In one line:** 13 fixed, 5 partly fixed, 1 not fixed (a note). No must-fix finding remains. The revision brings four new problems that should be fixed, and three notes.
+
+### End to end
+
+- **The tiny record passes.** It was rewritten against the current template: one record, `DR-PAY-1`, and one field, `DRF-PAY-1`, the transaction amount's currency, held by Shopify and Salla on `declared meaning`, with `- | not held` cells as in `EXAMPLE.md`. `check_domain.py --part v/parts/DR-PAY-1` gave "0 problem(s)".
+- **`EXAMPLE.md`'s rows pass as written.** Loaded into `ex/parts/DR-PAY-1`, `DR-PAY-3` and `DR-EXT-1`, each `--part` check gave "0 problem(s)". `python3 -I method/domain_merge.py --dir ex` gave "merged 3 parts: records 3, fields 1, … qualities 1, references 1, depends 1; status: established 2, inferred 3, open 4, varies 1".
+- **One statement, cited by its `cite_key`, passes.** The statement is Salla's `SA-C-111/boundary/SA-S-0050`, on CM-PAY-005 in `money-PAY-statements.tsv`. Its `cite_key` is `sharrwah-knowledge-map@d357efa7…:evidence/product-class/runs/20261010T235130Z-q1-salla-sources/items/023-help.salla.sa/text.txt L726 sha256:94f8d38b…`. Cited in a `rules.tsv` row, it gave:
+  - with the statement's own words as the item ("تذهب الأموال أولاً إلى رصيد المدفوعات الإلكترونية."): 0 problems;
+  - with the statement's model key as the item (`SA-C-111/boundary/SA-S-0050`): failed, "the value does not name SA-C-111/boundary/SA-S-0050";
+  - with an unrelated word as the item (`payout`): failed, as it should.
+
+  The route works. What the item should be is not written down (DRB-5, N-1).
+
+### Each finding
+
+| Id | Now | Evidence |
+| --- | --- | --- |
+| DRB-1 | fixed | `domain_statements.py` requires `--part-name` and writes `select/money-<PART>-statements.tsv` and `-misses.tsv` (its `main`). The three files are committed, and the brief has agents read them, not run the tool (brief:36) |
+| DRB-2 | fixed | Each part's capabilities come from `select/money-parts.tsv`, the coordinator's reading. `money-PAY-statements.tsv` holds 29 capabilities, CM-PAY-002, 004, 005, 006, 007, 011, 029, CM-APP-003 and CM-PLN-003 among them. CM-PAY-003 is OMM's. See N-3 for `records.tsv`'s `cap_ids` |
+| DRB-3 | fixed | The questions are reworded neutrally and marked "the coordinator's questions, listed for the founder's veto" (brief:74–79), with "'Not stated' is an answer" (brief:3). The part table no longer presupposes (brief:14–16). See N-6 |
+| DRB-4 | fixed | `EXAMPLE.md` gives every closed column's literal values (lines 15–30), the evidence form and the verbatim rule (lines 7–8), and one row per file. Every row passes, as tested above. The brief points to it (brief:45) and empties `vp_id`, `binding_time` and `settled_when` (brief:46) |
+| DRB-5 | partly | `cite_key` exists and works (above). Still open: nothing says what the evidence item is for a statement, and the model key fails (tested). 56 of 1,920 statement rows have no `cite_key` (PAY 34, OMM 16, EXT 6; their `cite_note` says why), and the brief doesn't say what to do with them. See N-1 |
+| DRB-6 | partly | `qualities.tsv` is in the template (`id record cap_id platform quality value kind evidence`) and is checked (`check_quality`), with `DRQ-` ids and the kinds closed. But the brief puts qualities in the record folder (brief:68), while the design still says "They go into the qualities pass's files with the record's id" (design:134). The difference is neither carried into the design nor marked as a ruling (PLAN.md:83). Fees now have a home, `DR-PAY-4`, the charge |
+| DRB-7 | fixed | Ownership rules (brief:18–24), and a `part` column in `money.tsv` (PAY 45, OMM 14, EXT 28 rows). An overlap remains in what the parts are shown (N-4) |
+| DRB-8 | fixed | One `notes.md` per record, read against every part. `n1`: notes in `DR-PAY-1` naming `DRR-PAY-1` (in `DR-PAY-3`) and `DRE-EXT-1`, with "Question 1: open, see DRX-EXT-1" (an open row), gave 0 problems. The rule on "open" is at brief:74 |
+| DRB-9 | fixed | The records are fixed per part (brief:14–16), item ids run per hub (brief:27–28), and later runs extend the same folders (brief:15). `c1`: `DRF-PAY-1` in both `DR-PAY-1` and `DR-PAY-3` now fails at `--part`: "id DRF-PAY-1 is also in parts/DR-PAY-1". See N-2 |
+| DRB-10 | partly | The brief ("what markets state about payments, if anything", brief:15) and design:152 are reworded. Still open: no other platform's market source is selected (`grep -E "settings-center\|dashboard-countries" money.tsv` gives nothing), and `money.tsv:18` still names `Market` "(the Market's payment assignment)" |
+| DRB-11 | partly | Added and extracted: `AppSubscription` (10 rows), `AppUsageRecord` (7), `AppPurchaseOneTime` (7), `Refund` (17) and `TenderTransaction` (10). Also the scope and permission lists of all four platforms (Shopify 174 + 143, Salla 201 + 48, Zid 215, WooCommerce's core capabilities), `business-entity-types` and `contracting-entities`. Still open: the payments-apps types are not named (`grep -c "PaymentSession\|CaptureSession\|RefundSession\|VoidSession" money.tsv` → 0, and `money.tsv:20` is still `:*`), so the statements selector has no identifier for them |
+| DRB-12 | fixed | `domain_extract.py --show money --part-name <P>` prints a part's own rows (brief:34): PAY 2,970, OMM 3,613, EXT 5,471. It writes nothing (`git status` clean after running it) |
+| DRB-13 | fixed | brief:69 keeps records that different parties receive apart, naming Salla's dropshipping settlement |
+| DRB-14 | fixed | `select/complete-lists.tsv`, with 15 lists, is marked as the coordinator's ruling. `check_absent` was tested three ways. `a1`: Zid absent for `order.create` failed, "the complete list OpenAPI set names 'order.create'". `a3`: Salla absent citing a wallet answer failed, "cites no list of select/complete-lists.tsv". `EXAMPLE.md`'s Zid absence passes |
+| DRB-15 | partly | Now quoted: the description rule for `declared meaning` and "only the first three can make a row established" (brief:64). Still open: brief:36 still says statements "name your identifiers in code form" (only stop-list words need code form; `domain_statements.py`'s `STOPLIST` and `matches`), and "Never join two platforms' items because their names look alike" (brief:64) is still unmarked as the brief's own wording |
+| DRB-16 | fixed | `python3 -I method/domain_merge.py --dir ex` ran and merged (above) |
+| DRB-17 | fixed | brief:82–84 names the parts `PAY`, `OMM` and `EXT` |
+| DRB-18 | fixed | `named_in` now cites design:151–152, which at HEAD is section 5's list. The one stale wording is under DRB-10 |
+| DRB-19 | not fixed (a note) | EXT is still shown the payment customization schema's 1,034 rows, mostly `CountryCode`, `CurrencyCode` and `LanguageCode` values, and OMM Salla's 1,779 `kyc-schema` rows (`--show` counts). The 17 identifiers added are marked "reading (the coordinator's ruling of 13 December …)", and they are sound |
+
+### New problems the revision brings
+
+None is a must-fix.
+
+- **N-1 (should fix): a statement's cell is checked only by its item's last word.**
+  - **What happens.** For a statement cited by `cite_key`, `check_key` falls to `check_list`: "the value names the item's last part". Tried: the item `payouts are monthly الإلكترونية` against Salla's L726 gave `(True, 'ok')`, though the statement says nothing of a month.
+  - **What the files say.** Neither the brief nor `EXAMPLE.md` (line 7: "as … the statements' `cite_key` gives it") says what the item is for a statement. A `cite_key` is a key, not an item.
+  - **Why it matters** (*a reading*). Rules and actors come mostly from statements, so a paraphrase can pass as the platform's own words.
+  - **Fix.** Say the item is a verbatim phrase of the statement, and have the check require the whole item in the cited value.
+- **N-2 (should fix): the brief's definition of a record contradicts three of its fixed records.**
+  - **The definition.** "A record is a thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. Everything else is a field, state, rule or actor of a record" (brief:10).
+  - **The three records.** `DR-PAY-5`, "the money amount and its currency", where `MoneyV2` and `MoneyBag` have no id; `DR-EXT-1`, "the money events"; and `DR-EXT-3`, "an app's authority over money" (brief:14, 16).
+  - **Why it matters** (*a reading*). An agent applying brief:10 may decline these records, or fold them into others.
+  - **Fix.** Exempt the fixed records, or define a record so that the mechanisms' records fit.
+- **N-3 (should fix): nothing says how to fill `records.tsv`'s `cap_ids`.** The brief names neither the column's source nor `select/money-parts.tsv`. The check fails a `cap_id` that is not in `merged/capabilities.tsv` (`check_domain.py`, `check_row`). **Fix:** "`cap_ids`: your part's capabilities in `select/money-parts.tsv` that bear on the record".
+- **N-4 (note): PAY and OMM are shown 180 of the same extract rows.** They are all 155 of `Order`'s fields, 16 of `ShopifyPaymentsAccount`'s and 9 of `BusinessEntity`'s, reached through hops: compare `--show` for the two parts. OMM is also shown WooCommerce's 164 rows of `i18n/currencies.php`, though currency is PAY's `DR-PAY-5`. brief:24 ("Never write the same platform item in two parts") governs the writing; the reading costs tokens twice.
+- **N-5 (note): `EXAMPLE.md`'s event row names its transition "OrderTransaction created".** brief:20 asks for the state by the platform's own value (`OrderTransaction.status: SUCCESS`). The example's `DR-EXT-1` record also takes Zid's `webhooks order.create` as its root. `EXAMPLE.md` says "copy the form, not the content" (line 3), so these show the form only.
+- **N-6 (note): `DR-PAY-1`'s gloss echoes Shopify's own enum.** "authorization, capture, sale, void, refund" (brief:14) is five of `OrderTransactionKind`'s eight values (SALE, CAPTURE, AUTHORIZATION, VOID, REFUND, CHANGE, EMV_AUTHORIZATION, SUGGESTED_REFUND, from the extract). "As the platforms record them" softens it (*a reading*).
+
+### Not verified
+
+- **The full test files.** I started `test_domain_check.py` in the background: see the line after this section.
+- **`--cite`.** It needs observed-sh's environment.
+- **Concurrent `--part` runs**, now that each run merges every part folder. Reading the code, other parts' problems are filtered out of a run's report (`check`, `only`), so a part another agent has half-written shouldn't fail this one. That is not tested.
+
+**The test file, run at 0befb056:** `python3 -I method/test_domain_check.py` gave "all domain_merge and check_domain tests pass".

@@ -29,7 +29,9 @@ the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quot
   an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's, and
            the file is the one its run lists for the item's endpoint or topic;
   code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
-           item names.
+           item names;
+  a list or a statement: the whole item verbatim in the cited value, or, for an extract list row `<label> <name>` whose
+           label is its list's folder, the whole name.
 """
 import csv, hashlib, json, os, re, subprocess, sys
 from functools import lru_cache
@@ -312,7 +314,7 @@ def check_key(row, cite=False):
         elif kind == "code":
             ok, why = check_code(k, item, value)
         else:
-            ok, why = check_list(item, value)
+            ok, why = check_list(item, value, k)
     except (LookupError, KeyError, IndexError, ValueError, TypeError, AttributeError) as e:
         return False, f"the structure the item names is not there: {type(e).__name__} {e}"
     if ok and cite and k["repo"] == "observed-sh":
@@ -520,11 +522,36 @@ def function_span(lines, name):
     return None
 
 
-def check_list(item, value):
-    """An entry of a list a structure holds: the value names the item's last part."""
-    last = item.rsplit(" ", 1)[-1]
-    text = json.dumps(value, ensure_ascii=False)
-    return (True, "ok") if last in text else (False, f"the value does not name {last}")
+def check_list(item, value, k=None):
+    """An entry of a list, or a statement, cited by its key: the whole item is found verbatim in the cited value
+    (whitespace collapsed; a JSON value as written and as its strings). An extract list row's item is `<label> <name>`,
+    the label its list's folder (the key path's parent folder's name): there, the whole name is found as a word.
+    Nothing else passes: a paraphrase, or a word of the statement with others added, fails (inspection-DRB.md N-1)."""
+    norm = lambda t: " ".join(str(t).split())
+    texts = [norm(value)] if isinstance(value, str) else \
+        [norm(json.dumps(value, ensure_ascii=False))] + [norm(x) for x in _strings(value)]
+    whole = norm(item)
+    if any(whole in t for t in texts):
+        return True, "ok"
+    label, _, name = whole.partition(" ")
+    folder = os.path.basename(os.path.dirname(k["path"])) if k else ""
+    if name and label == folder:
+        pat = re.compile(r"(?<![\w.-])" + re.escape(name) + r"(?![\w-])")
+        if any(pat.search(t) for t in texts):
+            return True, "ok"
+        return False, f"the list's row does not name {name}"
+    return False, f"the cited value does not hold the item verbatim ({whole[:60]!r})"
+
+
+def _strings(v):
+    if isinstance(v, dict):
+        for x in v.values():
+            yield from _strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from _strings(x)
+    elif isinstance(v, str):
+        yield v
 
 
 def cite_sh(k):

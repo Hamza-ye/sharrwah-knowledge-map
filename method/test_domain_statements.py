@@ -147,6 +147,23 @@ def main():
           D.translate("https://docs.zid.sa/llms.txt", "x", "a sentence no page holds at all")[0], "")
     check("MUST FAIL: a source in no repository gives no key", D.translate("somewhere:else.txt", "line 3")[0], "")
 
+    # a statement cited by its cite_key: the whole item is found verbatim in the cited text (inspection-DRB.md N-1)
+    rel = "evidence/product-class/runs/20261010T235130Z-q1-salla-sources/items/023-help.salla.sa/text.txt"
+    line = open(os.path.join(D.ROOT, rel), encoding="utf-8").read().split("\n")[725]
+    skey = K.key("sharrwah-knowledge-map", rel, "L726", sha=K.lines_sha(line))
+    phrase = "تذهب الأموال أولاً إلى رصيد المدفوعات الإلكترونية."
+    check("the statement's own words, verbatim: pass", (phrase in line, K.check_key({"item": phrase, "key": skey})[0]), (True, True))
+    check("MUST FAIL: a paraphrase ending in the statement's last word (the inspector's case)",
+          K.check_key({"item": "payouts are monthly الإلكترونية", "key": skey})[0], False)
+    check("MUST FAIL: the statement's words with one added",
+          K.check_key({"item": phrase.replace("أولاً", "أولاً شهرياً"), "key": skey})[0], False)
+    check("MUST FAIL: the statement's model key as the item",
+          K.check_key({"item": "SA-C-111/boundary/SA-S-0050", "key": skey})[0], False)
+    check("an extract list row `<label> <name>` still passes by its whole name",
+          K.check_key({"item": "conditional-webhooks category.updated", "key": D.translate(src, loc)[0]})[0], True)
+    check("MUST FAIL: a list row with another list's label",
+          K.check_key({"item": "webhooks category.updated.extra", "key": D.translate(src, loc)[0]})[0], False)
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
