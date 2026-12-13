@@ -50,7 +50,7 @@ The record each item serves is an agent's assignment: a reading, reviewed, never
 **Where rows live.** All files are in `studies/class-model/domain/`.
 - Each record is written as a part folder, `parts/<record>/`, by its agents.
 - `method/domain_merge.py` merges the parts into the files below, as `class_merge.py` does for the extent. That way up to four agents at once never write one file.
-- **Ids,** apart from the subjects' and statements' prefixes:
+- **Ids,** apart from the subjects' and statements' prefixes, with one part folder per record (`parts/<record id>/`). The hubs are PAY (money), ORD (the order), CAT (products and variants), INV (inventory and locations), CUS (customers), STO (the store, its owner and staff), EXT (the event and extension contract), MKS (the market-parameter mechanism) and CFG (configuration and plan limits):
   - `DR-<hub>-<n>` for a record;
   - `DRF-`, `DRS-`, `DRE-`, `DRX-`, `DRT-`, `DRR-` and `DRA-` for its fields, states, events, extension points, settings, rules and actors.
 
@@ -82,12 +82,17 @@ The record each item serves is an agent's assignment: a reading, reviewed, never
 - `status`, `closes_by` and `settled_when`;
 - the evidence keys.
 
-**The row's status is computed by script from its cells and basis:**
-- **established:** two or more platforms state it with the same declared meaning, one of them Salla or Zid where held. Differences of shape go in `shape`, not in the status;
-- **varies:** the platforms' meanings differ. Each meaning is kept with its scope, and none is the class's default;
+**The row's status is computed by script from its cells, basis and meanings** (`method/domain_merge.py`). The rule below was settled on 12 December where the first version left cases undecided. These are the coordinator's rulings, listed for the founder's veto:
+- **held:** a platform holds an item when its cell is anything other than "not held". Being seen in an instance, or observed in a delivery or a run, counts, as stated does. Meaning still comes only from the basis;
+- **`meanings`** is the agent's reading wherever two or more platforms hold the item: `same`, `differ` or `conflict`. It is a column of every row, beside `basis`. With two or more holders and no basis, the check fails.
+
+In this order, the first that applies:
+- **disputed:** `meanings` is `conflict`. The evidence conflicts, between references or within one;
+- **varies:** `meanings` is `differ`, or presence differs: at least one platform holds the item and at least one is absent from a complete list at its commit. A Salla or Zid absence falls here. Each meaning is kept with its scope, and none is the class's default;
 - **inferred:** the only basis is `role`, a reading. It can't be established;
-- **disputed:** the evidence conflicts, between references or within one;
-- **open:** not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), a market's practice, or Sharrwah's own decision.
+- **established:** two or more platforms hold it, the basis is standard, link or declared meaning, `meanings` is `same`, and Salla or Zid is among the holders wherever either holds it. Differences of shape go in `shape`, not in the status. On a `declared meaning` row, each holder's evidence item must carry its description, checked by script;
+- **absent:** no platform holds the item, and at least one is absent from a complete list at its commit. It is known, so it needs no `closes_by`;
+- **open:** none of the above: not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), a market's practice, or Sharrwah's own decision.
 
 Market scope is a column, not a status. "varies" is between platforms.
 
@@ -120,7 +125,10 @@ Only the first three can make a row established. Every join on a field of kind m
    - the extractor is tested on a fixture before use;
    - the difference between `2026-10` and observed-sh's default is read by script, so that a later version is read only where a record changed.
 3. **The record's extent.** The agent names the record's root types (a reading, reviewed). The script reaches one hop from them, with connections and payload wrappers unwrapped. Deeper types come in only through a field of kind relation, money or state. The agent sets `cap_ids` from the statements that name the record's own identifiers exactly (types, topics, scopes, paths), and the review checks them.
-4. **The model's own statements, by agent.** These are only the evidence rows whose statements name the record's identifiers exactly, not every row of its capabilities (PAY alone holds 3,528).
+4. **The model's own statements, by agent,** selected by `method/domain_statements.py` (settled on 12 December, after its first run matched mostly ordinary words). It takes:
+   - the evidence rows whose statements name the record's identifiers exactly, where an identifier that is also an ordinary word (Order, Market, Payment…) matches only in code form;
+   - for Salla and Zid, every evidence row of the record's capabilities. They are the regional witnesses, their identifiers rarely appear in statements, and the rule of two needs them;
+   - and nothing else. The rest are counted as misses, per platform and capability. Shopify's are read from its schema instead: PAY alone holds 3,528 rows.
 5. **Alignment and statement, by agent.** The agent aligns the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted. The agent then states the rules, bounds, events, extension points, settings and actors, each with its evidence.
    - **Qualities.** A record's qualities are read here: commitments, bounds, attestations, how its data is kept.
    - **Where they land.** They go into the qualities pass's files with the record's id, so a quality has one home. `rules.tsv` keeps only the class's own bounds.

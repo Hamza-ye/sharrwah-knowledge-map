@@ -1,0 +1,118 @@
+# Tests method/domain_statements.py (studies/class-model/briefs/DR-domain-design.md, section 4, step 4) on made-up
+# selection rows, evidence rows and statements. Each test names its rule; MUST FAIL marks a text that must not match.
+# Run: python3 -I method/test_domain_statements.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import domain_statements as D
+
+failures = []
+
+
+def check(name, got, want):
+    if got != want:
+        failures.append(f"{name}: got {got!r}, want {want!r}")
+
+
+def m(ident, text):
+    return bool(D.pattern(ident).search(text))
+
+
+def main():
+    check("a type named as a word", m("Order", "The Order object holds money."), True)
+    check("MUST FAIL: a type inside a longer word", m("Order", "an OrderTransaction is a payment"), False)
+    check("MUST FAIL: a type inside a longer word, after it", m("Order", "see SubscriptionOrder"), False)
+    check("MUST FAIL: case as the platform writes it", m("Order", "the order was paid"), False)
+    check("a path as written", m("/transactions", "GET /transactions lists them"), True)
+    check("MUST FAIL: a path inside a longer path", m("/transactions", "GET /transactions/{transaction_id}"), False)
+    check("MUST FAIL: a path at the end of another path", m("/transactions", "GET /admin/v2/transactions"), False)
+    check("a topic at a sentence's end", m("orders/paid", "It fires orders/paid."), True)
+    check("MUST FAIL: a topic inside a longer topic", m("order.updated", "order.updated.status fires"), False)
+    check("a topic in backquotes", m("order.updated", "the `order.updated` event"), True)
+
+    sel = [{"platform": "shopify", "reader": "gql", "identifier": "structures/x/2026-10:Order"},
+           {"platform": "shopify", "reader": "gql", "identifier": "structures/x/2026-10:*"},
+           {"platform": "salla", "reader": "openapi", "identifier": "GET /transactions"},
+           {"platform": "salla", "reader": "answer", "identifier": "GET api.salla.dev/admin/v2/transactions"},
+           {"platform": "woocommerce", "reader": "answer", "identifier": "* GET ?rest_route=/wc/v3/payments/accounts"},
+           {"platform": "shopify", "reader": "delivery", "identifier": "orders/paid"},
+           {"platform": "salla", "reader": "topics", "identifier": "all"}]
+    ids, none = D.identifiers(sel)
+    check("identifiers per platform", {p: sorted(v) for p, v in ids.items()},
+          {"shopify": ["Order", "orders/paid"], "salla": ["/admin/v2/transactions", "/transactions"],
+           "woocommerce": ["/wc/v3/payments/accounts"]})
+    check("rows naming no identifier are listed", [(p, r) for p, r, _ in none], [("shopify", "gql"), ("salla", "topics")])
+
+    evidence = [{"cap_id": "CM-PAY-001", "platform": "shopify", "key": "k1"},
+                {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "k2"},
+                {"cap_id": "CM-PAY-002", "platform": "salla", "key": "k3"},
+                {"cap_id": "CM-PAY-002", "platform": "salla", "key": "k4"},
+                {"cap_id": "CM-PAY-002", "platform": "zid", "key": "k5"}]
+    resolve = {"shopify": {"k1": {"statement": "Order.totalPriceSet is a MoneyBag"},
+                           "k2": {"statement": "OrderTransaction holds a gateway"}},
+               "salla": {"k3": {"statement": "GET /transactions/{transaction_id} returns one"},
+                         "k4": {"statement": "GET /admin/v2/transactions\nanswered"}},
+               "zid": {}}
+    chosen, unresolved = D.select(evidence, ids, resolve)
+    check("selected rows: an exact identifier of the same platform only",
+          [(r["key"], r["identifier"]) for r in chosen], [("k1", "Order"), ("k4", "/admin/v2/transactions")])
+    check("a key that resolves to no statement is counted", unresolved, ["k5"])
+    check("the statement's text is written on one line", chosen[1]["statement"], "GET /admin/v2/transactions answered")
+
+    # the stoplist: an ordinary English word matches only in code form (the coordinator's ruling of 13 December)
+    sm = lambda ident, text: D.matches(ident, D.pattern(ident), text)
+    check("MUST FAIL: a stoplisted identifier in prose", sm("Order", "Order status shows on the Order page."), False)
+    check("a stoplisted identifier in backquotes", sm("Order", "the `Order` object"), True)
+    check("a stoplisted identifier as a type in a backquoted field", sm("Order", "see `Order.merchantOfRecordApp`"), True)
+    check("a stoplisted identifier as a field", sm("Order", "Order.totalPriceSet holds it"), True)
+    check("a stoplisted identifier in a path", sm("Order", "gid://shopify/Order/123"), True)
+    check("an identifier off the stoplist matches in prose", sm("OrderTransaction", "An OrderTransaction holds it."), True)
+    check("MUST FAIL: a stoplisted word, backquoted alone after the prose word",
+          sm("Market", "Market rules apply; see `markets`"), False)
+
+    # rule (b): every Salla and Zid row of the record's capabilities; rule (c): the misses per platform
+    ev = [{"cap_id": "CM-PAY-001", "platform": "salla", "key": "s1"}, {"cap_id": "CM-PAY-001", "platform": "zid", "key": "z1"},
+          {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "h1"}, {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "h2"},
+          {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "h2"},
+          {"cap_id": "CM-ORD-001", "platform": "salla", "key": "s2"}]
+    res = {"salla": {"s1": {"statement": "a"}, "s2": {"statement": "b"}}, "zid": {"z1": {"statement": "c"}},
+           "shopify": {"h1": {"statement": "the `Order` type"}, "h2": {"statement": "an Order page"}}}
+    chosen, _ = D.select(ev, {"shopify": {"Order"}}, res)
+    check("rule (a) under the stoplist", [x["key"] for x in chosen], ["h1"])
+    chosen += D.regional(ev, {"CM-PAY-001"}, chosen, res)
+    check("rule (b): Salla's and Zid's rows of the record's capabilities, and no other",
+          sorted((x["key"], x["selected_by"]) for x in chosen),
+          [("h1", "identifier"), ("s1", "regional witness"), ("z1", "regional witness")])
+    check("rule (c): misses per capability and platform, a repeated key counted once",
+          [(m["platform"], m["evidence_rows"], m["selected"], m["not_selected"]) for m in D.misses(ev, {"CM-PAY-001"}, chosen)],
+          [("salla", "1", "1", "0"), ("shopify", "2", "1", "1"), ("zid", "1", "1", "0")])
+
+    # the record's capabilities: from its part's records.tsv, else --areas
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        folder = os.path.join(d, "DR-PAY-1")
+        os.makedirs(folder)
+        open(os.path.join(folder, "records.tsv"), "w").write("id\thub\trecord\tcap_ids\nDR-PAY-1\tPAY\tmoney\tCM-PAY-001; CM-PAY-020\n")
+        caps, whence = D.record_caps("money", ["money", "--part", folder], [])
+        check("--part: the capabilities are the part's records.tsv cap_ids", (sorted(caps), "the part's records.tsv" in whence),
+              (["CM-PAY-001", "CM-PAY-020"], True))
+        caps, _ = D.record_caps("money", ["money", "--part", folder, "--caps", "CM-ORD-001"], [])
+        check("--caps overrides", caps, {"CM-ORD-001"})
+        open(os.path.join(folder, "records.tsv"), "w").write("id\thub\trecord\tcap_ids\n")
+        try:
+            D.record_caps("money", ["money", "--part", folder], [])
+            got = "no exit"
+        except SystemExit as e:
+            got = "exit"
+        check("MUST FAIL: --part on a records.tsv with no cap_ids stops", got, "exit")
+    caps, whence = D.record_caps("no-such-record", ["no-such-record", "--areas", "PAY"], [])
+    check("--areas: every capability of the area", (len(caps) > 0 and all(c.startswith("CM-PAY-") for c in caps), whence),
+          (True, "--areas PAY"))
+
+    if failures:
+        print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
+        sys.exit(1)
+    print("all domain_statements tests pass")
+
+
+if __name__ == "__main__":
+    main()
