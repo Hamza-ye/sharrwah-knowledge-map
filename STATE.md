@@ -48,10 +48,10 @@
 
 | Step | State |
 | --- | --- |
-| The domain's records: the hub records and mechanisms, from two or more platforms' held schemas | Next: its brief |
+| The domain's records: the hub records and mechanisms, from two or more platforms' held schemas | Money read and merged (`dc2224f7`): 11 records. Its three reading agents took 58.8 million tokens, within the 30 to 80 estimate; with the tools and inspections, about 204 million. The founder's go to continue (13 December). Now: the tools fixed for what money's run found; money's rows re-based; then the seven other records, each measured |
 | Capture requests for Zid's and BigCommerce's schemas, where one could change a row | With the brief |
 | The file linking each decision to the domain items it rests on, its impact check, and the Knowledge Map page's views per area, per decision and of what is open | After the first records |
-| The independent review of the domain's records and their areas' cells | After the records |
+| The independent review of the domain's records and their areas' cells | Money's joins and readings first, before T6a is framed on them; then each record's |
 | The architecture plan finished, and reviewed by an agent that made none of it | Before GM |
 | GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `depends.tsv` (only the rulings that bind a domain item); the orientation page | |
 
