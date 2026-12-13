@@ -100,6 +100,52 @@ def main():
     check("MUST FAIL: Zid: order_status quoted under another component",
           ok({"item": "GET /v1/managers/store/orders/{order-id}/view OrderStatus.order_status", "key": zkey}), False)
 
+    # OpenAPI: an operation's own request body and response, outside components/schemas (Zid's provider page, 001)
+    rel = "evidence/product-class/runs/20261019T003327Z-proposals-Q7-zid/items/001-docs.zid.sa/raw.txt"
+    ls = open(os.path.join(K.ROOT, rel), encoding="utf-8").read().split("\n")
+    a = ls.index("```yaml") + 2
+    b = next(n for n in range(a, len(ls)) if ls[n] == "```")
+    doc = K.yaml_doc("\n".join(ls[a - 1:b]))
+    op = "/paths/~1{ProviderUrl}~1payments/post"
+    body = lambda inside: K.key("sharrwah-knowledge-map", rel, f"L{a}-L{b}", inside=inside, sha=K.json_sha(K.pointer(doc, inside)))
+    req = f"{op}/requestBody/content/application~1json/schema"
+    resp = f"{op}/responses/200/content/application~1json/schema"
+    amount = K.pointer(doc, req + "/properties/amount")
+    check("Zid: a request body's property, by path, method, request and property: passes",
+          ok({"item": "POST /{ProviderUrl}/payments request.amount", "description": amount["description"],
+              "key": body(req + "/properties/amount")}), True)
+    check("Zid: the request body itself: passes",
+          ok({"item": "POST /{ProviderUrl}/payments request", "key": body(req)}), True)
+    check("Zid: a response's property and its enum value: pass",
+          (ok({"item": "POST /{ProviderUrl}/payments response:200.status", "key": body(resp + "/properties/status")}),
+           ok({"item": "POST /{ProviderUrl}/payments response:200.status = pending", "key": body(resp + "/properties/status/enum/1")})),
+          (True, True))
+    check("MUST FAIL: Zid: a request's property cited as the response's",
+          ok({"item": "POST /{ProviderUrl}/payments response:200.amount", "key": body(req + "/properties/amount")}), False)
+    check("MUST FAIL: Zid: a response's property under another code",
+          ok({"item": "POST /{ProviderUrl}/payments response:400.status", "key": body(resp + "/properties/status")}), False)
+    check("MUST FAIL: Zid: a request's property under another method",
+          ok({"item": "GET /{ProviderUrl}/payments request.amount", "key": body(req + "/properties/amount")}), False)
+    check("openapi_pointer reads a request and a response by the document",
+          (K.openapi_pointer("request.amount", "/{ProviderUrl}/payments", "post", doc)[0],
+           K.openapi_pointer("response:200.status = paid", "/{ProviderUrl}/payments", "post", doc)),
+          (req + "/properties/amount", (resp + "/properties/status", "paid")))
+    check("openapi_pointer: a response code with a space and a colon, and a property name with a dot",
+          K.openapi_pointer("response:x-200:Deprecated Response.a.b.c", "/p", "get",
+                            {"paths": {"/p": {"get": {"responses": {"x-200:Deprecated Response": {"content": {"application/json": {
+                                "schema": {"properties": {"a.b": {"properties": {"c": {}}}}}}}}}}}}})[0],
+          "/paths/~1p/get/responses/x-200:Deprecated Response/content/application~1json/schema/properties/a.b/properties/c")
+
+    # A list's option named by its own scope: Salla's app scopes, `<area>.<option>` (docs-operations' scope names)
+    sc = "structures/salla/portal-app-scopes/partner@en/items.jsonl"
+    rows_sc = K.jsonl_rows("observed-sa", K.head("observed-sa"), sc)
+    n = next(i for i, r_ in enumerate(rows_sc) if r_["slug"] == "orders")
+    jw = next(j for j, o in enumerate(rows_sc[n]["options"]) if o["item"] == "read_write")
+    okey = K.key("observed-sa", sc, f"/{n}", inside=f"/options/{jw}", sha=K.json_sha(rows_sc[n]["options"][jw]))
+    check("Salla: an app scope named by its area and option: passes", ok({"item": "partner@en orders.read_write", "key": okey}), True)
+    check("MUST FAIL: Salla: an app scope under another area", ok({"item": "partner@en customers.read_write", "key": okey}), False)
+    check("MUST FAIL: Salla: an app scope with another option", ok({"item": "partner@en orders.read", "key": okey}), False)
+
     # An answer: Salla's store-wallet summary
     ans = "raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/1722.json"
     ep = "GET api.salla.dev/admin/v2/store-wallet/wallet/summary"

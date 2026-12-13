@@ -21,7 +21,10 @@ keeping) and evidence. The merge writes domain/qualities.tsv; the qualities pass
 
 The columns. Every row of the first eight files ends with the shared columns:
   shopify, salla, zid, woocommerce, bigcommerce   one cell per platform: `<the platform's own value> | <how held>`
-  basis          the alignment basis, `;`-separated, from BASES
+  basis          the alignment basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each
+                 basis from BASES, groups separated by `;` and platforms by `,` (e.g. `declared meaning: shopify, salla;
+                 role: zid`). Every platform it names holds the item; wherever two or more hold it, each holder is
+                 named in exactly one group
   meanings       the agent's reading of the holders' meanings: same, differ or conflict
   scope          `general`, or `market:<name>` for a market's
   vp_id          the subject's variation point that lands on the row, where one does
@@ -31,19 +34,20 @@ The columns. Every row of the first eight files ends with the shared columns:
   evidence       ` ;; `-separated entries `<platform> <item> <- <key>`: the item as the platform's extract or source
                  names it, and its key (method/domain_keys.py)
 
-The status (design, section 3, with the coordinator's rulings of 13 December), computed by compute_status() from the
-cells, the basis and `meanings`, the first rule that holds:
+The status (design, section 3, with the coordinator's rulings of 13 December, and the basis per holder group of 14
+December), computed by compute_status() from the cells, the basis and `meanings`, the first rule that holds:
   disputed      meanings `conflict`;
   varies        meanings `differ`, or one platform holds the item and another is absent from its complete list;
-  inferred      the only basis is `role`;
-  established   two or more platforms hold it (any how held but `not held` and `absent from a complete list at its
-                commit`), a basis from standard, link or declared meaning, meanings `same`, and Salla or Zid among the
-                holders wherever either holds it;
+  inferred      every group of the basis is `role`;
+  established   one group whose basis is standard, link or declared meaning names two or more of the holders (any how
+                held but `not held` and `absent from a complete list at its commit`), meanings `same`, and that group
+                names Salla or Zid wherever either holds the item. Holders in other groups count as holding; the basis
+                lists them;
   absent        no platform holds it, and one or more is absent from its complete list: known, so no closes_by;
   open          otherwise (check_domain.py requires its closes_by).
 `meanings` (`same`, `differ` or `conflict`) is the agent's reading, required wherever two or more platforms hold the
 item, and refused where fewer than two hold it; meaning comes only from it and the basis, never from how a cell is held.
-A malformed cell gives undecided:cells.
+A malformed cell gives undecided:cells, a basis not in groups undecided:basis.
 
 The merge writes only when every part passes method/check_domain.py on its own (`check_domain.py --part <folder>`):
 a status the merge computes (a row with no basis is computed open) never lands unless the check has passed its part.
@@ -112,8 +116,28 @@ def cell(v):
     return (value.strip(), how.strip()) if how.strip() in HOW_HELD else None
 
 
+GROUP = re.compile(r"^(?P<basis>[a-z ]+?)\s*:\s*(?P<platforms>\S.*)$")
+
+
+def basis_groups(v):
+    """[(basis, [platform])] of a basis cell `<basis>: <platform>, <platform>; <basis>: <platform>`, or None where a
+    group is not in that form (the bare basis of the first run's rows, `role`, names no platforms). Neither the bases
+    nor the platforms are checked here: check_domain.py names each off its list."""
+    out = []
+    for g in [x.strip() for x in (v or "").split(";") if x.strip()]:
+        m = GROUP.match(g)
+        if not m:
+            return None
+        out.append((m.group("basis").strip(), [p.strip() for p in m.group("platforms").split(",") if p.strip()]))
+    return out
+
+
 def bases(v):
-    return [b.strip() for b in (v or "").split(";") if b.strip()]
+    """The bases a basis cell names, in order (each group's basis; a group not in form, by its text)."""
+    groups = basis_groups(v)
+    if groups is None:
+        return [g.split(":", 1)[0].strip() for g in (v or "").split(";") if g.strip()]
+    return [b for b, _ in groups]
 
 
 def presence(row):
@@ -125,25 +149,38 @@ def presence(row):
     return how, [p for p in PLATFORMS if how[p] in PRESENT], [p for p in PLATFORMS if how[p] == ABSENT]
 
 
+def establishing_group(groups, holders):
+    """The first group of the basis that establishes the row: its basis standard, link or declared meaning, two or more
+    of the holders in it, and Salla or Zid in it wherever either holds the item; else None."""
+    regional = [p for p in ("salla", "zid") if p in holders]
+    for b, ps in groups or []:
+        mine = [p for p in ps if p in holders]
+        if b in ALIGNING and len(set(mine)) >= 2 and (not regional or any(p in mine for p in regional)):
+            return b, ps
+    return None
+
+
 def compute_status(row):
-    """The row's status (design, section 3, with the coordinator's rulings of 13 December), first rule that holds:
-    disputed (meanings conflict); varies (meanings differ, or one platform holds it and another is absent from its
-    complete list); inferred (the only basis is role); established (two or more hold it, a basis from standard, link
-    or declared meaning, meanings same, and Salla or Zid among the holders wherever either holds it); open (otherwise).
-    A malformed cell gives undecided:cells, which check_domain.py names."""
+    """The row's status (design, section 3, with the coordinator's rulings of 13 December and the basis per holder group
+    of 14 December), first rule that holds: disputed (meanings conflict); varies (meanings differ, or one platform holds
+    it and another is absent from its complete list); inferred (every group of the basis is role); established (one
+    group of standard, link or declared meaning names two or more holders, Salla or Zid among them wherever either holds
+    it, and meanings same); absent (no holder, one or more absent from its list); open (otherwise). A malformed cell
+    gives undecided:cells, a basis not in groups undecided:basis, which check_domain.py names."""
     how, holders, absent = presence(row)
     if how is None:
         return "undecided:cells"
-    b = set(bases(row.get("basis")))
+    groups = basis_groups(row.get("basis"))
+    if groups is None:
+        return "undecided:basis"
     meanings = (row.get("meanings") or "").strip()
     if meanings == "conflict":
         return "disputed"
     if meanings == "differ" or (holders and absent):
         return "varies"
-    if b == {"role"}:
+    if groups and all(b == "role" for b, _ in groups):
         return "inferred"
-    sz = [p for p in ("salla", "zid") if how[p] != "not held"]
-    if len(holders) >= 2 and b & ALIGNING and meanings == "same" and (not sz or any(p in holders for p in sz)):
+    if meanings == "same" and establishing_group(groups, holders):
         return "established"
     if not holders and absent:
         return "absent"                   # known: no platform holds it, and a complete list shows it absent
@@ -320,20 +357,20 @@ def example_rows(domain=DOMAIN):
         "records": [
             dict(base, id="DR-PAY-1", hub="PAY", record="the payment transaction", cap_ids="CM-PAY-002",
                  shopify=f"{it('tx')} | stated in a complete list", salla=f"{it('tx_sa')} | stated in a complete list",
-                 basis="role", meanings="same", evidence=ev("tx", "tx_sa")),
+                 basis="role: shopify, salla", meanings="same", evidence=ev("tx", "tx_sa")),
             dict(base, id="DR-PAY-3", hub="PAY", record="the payout", cap_ids="CM-PAY-005",
                  shopify=f"{it('payout')} | stated in a complete list", salla=f"{it('schedule')} | seen in an instance",
-                 basis="role", meanings="same", evidence=ev("payout", "schedule")),
+                 basis="role: shopify, salla", meanings="same", evidence=ev("payout", "schedule")),
             dict(base, id="DR-EXT-1", hub="EXT", record="the money events", cap_ids="CM-API-008",
                  shopify=f"{it('topic_enum')} | stated in a complete list", zid=f"{it('topic_zid')} | stated on a page",
-                 basis="role", meanings="same", evidence=ev("topic_enum", "topic_zid"))],
+                 basis="role: shopify, zid", meanings="same", evidence=ev("topic_enum", "topic_zid"))],
         "fields": [dict(base, id="DRF-PAY-1", record="DR-PAY-1", field="the transaction's amount", kind="money",
                         shape="Shopify: a MoneyBag (shop and presentment amounts); Salla: a number, its currency beside it",
                         shopify=f"{it('amount')} | stated in a complete list", salla=f"{it('amount_sa')} | stated in a complete list",
-                        basis="declared meaning", meanings="same", evidence=ev("amount", "amount_sa"))],
+                        basis="declared meaning: shopify, salla", meanings="same", evidence=ev("amount", "amount_sa"))],
         "states": [dict(base, id="DRS-PAY-1", record="DR-PAY-1", state="pending", fired_by="",
                         shopify=f"{it('pending')} | stated in a complete list", salla=f"{it('pending_sa')} | stated in a complete list",
-                        basis="declared meaning", meanings="same", evidence=ev("pending", "pending_sa"))],
+                        basis="declared meaning: shopify, salla", meanings="same", evidence=ev("pending", "pending_sa"))],
         "events": [dict(base, id="DRE-EXT-1", record="DR-EXT-1", transition="OrderTransaction.status: SUCCESS", delivery_terms="",
                         shopify=f"{it('topic')} | stated in a complete list",
                         zid="order_transactions/create | absent from a complete list at its commit",
@@ -378,13 +415,24 @@ def write_example(domain=DOMAIN, to=None):
              "`cite_key`). Every cell other than `not held` has an entry for its platform.",
              "- **`vp_id`, `binding_time` and `settled_when` stay empty in this run.**",
              "- **`meanings`** is required where two or more platforms hold the item, and refused where fewer do.",
-             "- **`declared meaning`** needs each holder's own description in its extract row (or source), and finds it "
-             "there by `quote_check.py`.",
+             "- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` "
+             "(groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or "
+             "more hold it, each holder is in exactly one group. The row is established when one group of `standard`, "
+             "`link` or `declared meaning` names two or more holders, Salla or Zid among them wherever either holds it, "
+             "and `meanings` is `same`; inferred when every group is `role`.",
+             "- **`declared meaning`** needs, for each platform of its group, the holder's own description: its extract "
+             "row's (or the source's), or, for an item cited by a statement's `cite_key`, the item itself, a verbatim "
+             "phrase of the platform's statement. `quote_check.py` finds it at the source.",
+             "- **Quoted text** (in quotation marks) in a platform cell or a rule, beyond the evidence items, must be "
+             "found verbatim in a source the row cites (for a cell, its platform's).",
+             "- **Nothing from outside the reference platforms** in a row's own text or `notes.md`: not Sharrwah as a "
+             "subject, its market, the founder, its decisions, the plan's gates or the subjects' ids (`check_domain.py`, "
+             "OUTSIDE). `closes_by` may be `Sharrwah's decision`.",
              "- **Ids** run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` … whichever PAY record they are on.",
              "- **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, "
              "undecided or not known names only rows whose status is open.", "",
              "## Every closed column's literal values", ""]
-    lists = [("how held (a platform cell's second half)", HOW_HELD), ("basis (`;`-separated)", BASES),
+    lists = [("how held (a platform cell's second half)", HOW_HELD), ("basis (`<basis>: <platform>, …`, groups `;`-separated)", BASES),
              ("meanings", MEANINGS), ("scope", ["general", "market:<name>"]), ("closes_by", CLOSES_BY),
              ("binding_time (empty in this run)", BINDING_TIMES), ("hubs", list(HUBS))]
     lists += [(f"{f}.{c}", v) for (f, c), v in CLOSED.items()]

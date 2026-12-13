@@ -17,7 +17,17 @@ def check(name, got, want):
 
 
 OPENAPI = {
-    "paths": {"/things/{id}": {"get": {"summary": "Get a thing", "security": [{"oauth": ["things.read"]}]}}},
+    "paths": {"/things/{id}": {"get": {"summary": "Get a thing", "security": [{"oauth": ["things.read"]}]},
+                               "post": {"summary": "Pay for a thing",
+                                        "requestBody": {"content": {"application/json": {"schema": {
+                                            "type": "object", "title": "PayDto", "description": "What to pay",
+                                            "properties": {"amount": {"type": "integer", "description": "In halalas"},
+                                                           "card": {"type": "object", "properties": {"brand": {"type": "string"}}}}}}}},
+                                        "responses": {"200": {"content": {"application/json": {"schema": {
+                                            "type": "object", "properties": {"status": {"type": "string", "enum": ["paid", "pending"]},
+                                                                             "owner": {"$ref": "#/components/schemas/Owner"}}}}}},
+                                                      "x-401:Unauthorized": {"content": {"application/json": {"schema": {
+                                                          "type": "object", "properties": {"message.text": {"type": "string"}}}}}}}}}},
     "components": {"schemas": {
         "Thing": {"type": "object", "properties": {
             "status": {"type": "string", "description": "Its status", "enum": ["new", "done"],
@@ -70,9 +80,23 @@ def main():
     check("a reference keeps its target as its type", st["GET /things/{id} Thing.owner"][4], "$ref:Owner")
     check("every item's pointer is the one its key gives",
           [r[3] for r in rows if len(r[3].split(" ", 2)) == 3 and "scope:" not in r[3] and " = " not in r[3]
+           and not r[3].split(" ", 2)[2].startswith(("request", "response:"))
            and K.openapi_pointer(r[3].split(" ", 2)[2])[0] != r[6][len("fixture "):]], [])
     check("the pointer test reads the component rows", sum(1 for r in rows if len(r[3].split(" ", 2)) == 3
                                                           and "scope:" not in r[3] and " = " not in r[3]) > 8, True)
+    # an operation's own request body and responses, outside components/schemas (Zid's provider pages, 012 and 001)
+    for it, want in [("POST /things/{id} request", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema"),
+                     ("POST /things/{id} request.amount", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema/properties/amount"),
+                     ("POST /things/{id} request.card.brand", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema/properties/card/properties/brand"),
+                     ("POST /things/{id} response:200.status = pending", "/paths/~1things~1{id}/post/responses/200/content/application~1json/schema/properties/status/enum/1"),
+                     ("POST /things/{id} response:200.owner", "/paths/~1things~1{id}/post/responses/200/content/application~1json/schema/properties/owner"),
+                     ("POST /things/{id} response:x-401:Unauthorized.message.text", "/paths/~1things~1{id}/post/responses/x-401:Unauthorized/content/application~1json/schema/properties/message.text")]:
+        check(f"the inline item {it} is extracted at its pointer", st.get(it, [""] * 7)[6], "fixture " + want)
+    check("a request body carries its own description", st["POST /things/{id} request.amount"][5], "In halalas")
+    bodies = [r for r in rows if " request" in r[3] or " response:" in r[3]]
+    check("every inline item's pointer is the one domain_keys.openapi_pointer reads from the document",
+          [r[3] for r in bodies if " = " not in r[3]
+           and K.openapi_pointer(r[3].split(" ", 2)[2], "/things/{id}", "post", OPENAPI)[0] != r[6][len("fixture "):]], [])
     sk = [r[3] for r in E.openapi_rows("x", "merchant API", "fixture", OPENAPI, keyf, skeleton=True)]
     check("the skeleton keeps relations and state enums", all(i in sk for i in
           ["GET /things/{id} Thing.owner", "GET /things/{id} Thing.status", "GET /things/{id} Thing.status = done"]), True)
@@ -136,6 +160,49 @@ def main():
           (0, True, False))
     rc, items = show("NOPE", "shopify")
     check("MUST FAIL: --show for a part money.tsv doesn't name", rc, 1)
+
+    # --show only prints: every file under extract/ (and select/) stays byte-identical, whatever the arguments
+    import hashlib, shutil, glob as G
+    with tempfile.TemporaryDirectory() as d:
+        for sub in ("select", "extract"):
+            shutil.copytree(os.path.join(E.DOMAIN, sub), os.path.join(d, sub))
+        sums = lambda: {os.path.relpath(f, d): hashlib.sha256(open(f, "rb").read()).hexdigest()
+                        for f in G.glob(os.path.join(d, "**", "*"), recursive=True) if os.path.isfile(f)}
+        before = sums()
+        keep, E.DOMAIN = E.DOMAIN, d
+        try:
+            import io, contextlib
+            for argv in (["--show", "money", "--part-name", "PAY", "--platform", "zid"], ["--show=money", "--part-name=OMM"],
+                         ["--show", "money", "--part-name", "EXT", "--platform", "salla"]):
+                with contextlib.redirect_stdout(io.StringIO()) as buf:
+                    rc = E.main(argv)
+                check(f"{' '.join(argv)}: prints rows and exits 0", (rc, buf.getvalue().count("\n") > 1), (0, True))
+                check(f"{' '.join(argv)}: every file under extract/ and select/ byte-identical", sums(), before)
+            for argv, why in ((["--shw", "money", "--part-name", "PAY"], "a misspelt option"),
+                              (["--show", "money", "--part", "PAY"], "--part for --part-name"),
+                              (["--show", "money"], "--show without --part-name"),
+                              (["--part-name", "PAY"], "--part-name without --show"),
+                              (["--show", "money", "--part-name", "PAY", "--skeleton"], "--show beside --skeleton"),
+                              (["money"], "a stray word")):
+                with contextlib.redirect_stderr(io.StringIO()):
+                    try:
+                        rc = E.main(argv)
+                    except SystemExit as e:
+                        rc = e.code
+                check(f"MUST FAIL: {why}: exit 2", rc, 2)
+                check(f"{why}: nothing written", sums(), before)
+        finally:
+            E.DOMAIN = keep
+
+    # Salla's app scopes, each named by its own scope (its area's slug and its option)
+    sc = [r for r in E.salla_scopes() if r[2] == "salla/portal-app-scopes/partner@en"]
+    names = [r[3] for r in sc]
+    check("each Salla app scope names its area and option (no two alike)", (len(names), len(set(names))), (len(sc), len(sc)))
+    check("Salla's orders scopes", [n for n in names if n.startswith("partner@en orders")],
+          ["partner@en orders", "partner@en orders.read", "partner@en orders.read_write"])
+    check("MUST FAIL: no app scope reads only `partner@en read` or `partner@en read_write`",
+          [n for n in names if n in ("partner@en read", "partner@en read_write")], [])
+    check("each app scope's key resolves by structure", [r[3] for r in sc if not K.check_key(dict(zip(E.COLS, r)))[0]], [])
     sel = E.read_select_rows(os.path.join(E.DOMAIN, "select", "money.tsv"))
     check("every row of money.tsv names its part", sorted({r["part"] for r in sel}), ["EXT", "OMM", "PAY"])
     check("money.tsv's design references are section 5's current lines or section 2's",

@@ -13,8 +13,11 @@ Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM
   row of the record's capabilities (rule b: the regional witnesses, whose identifiers rarely appear in statements).
   `selected_by` says which rule. `cite_key` is the statement's own citation in its repository's form, which
   domain_keys.check_key reads (an agent cites the statement by it), translated from the concern map's citation or the
-  held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0; `cite_note` says why a
-  statement has none (a web page, a commit the clone lacks). Each part writes its own files,
+  held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0; a statement that runs over
+  several lines of a text is cited by the run of lines that holds it whole (L<n>-L<m>); a translation key written
+  without its parents by the one place that holds it; a row of Salla's settings center, which holds only translation
+  keys, by each key it names in the settings translations (en, then ar), the keys joined by ` ;; `. `cite_note` says
+  why a statement has none (a web page, a commit the clone lacks). Each part writes its own files,
   select/RECORD-PART-statements.tsv and select/RECORD-PART-misses.tsv (inspection-DRB.md DRB-1). The misses: for each of
   the part's capabilities and each platform, its evidence rows, how many were selected and how many not (rule c; design, section 9: "with the misses
   counted"), and prints the counts. The rules (a) to (c) are the coordinator's of 13 December.
@@ -211,9 +214,48 @@ def citations(platform):
 _pages = {}
 
 
+def quote_lines(lines, quote, width=40):
+    """((first, last) lines, from 1, that hold the quote, or None, why): the one line that holds it, whitespace
+    collapsed; else the one shortest run of consecutive lines (up to `width`) whose text, joined, holds it, so that a
+    statement that runs over several lines is cited whole (L<n>-L<m>)."""
+    q = " ".join((quote or "").split())
+    if not q:
+        return None, "the citation has no quote"
+    norm = [" ".join(l.split()) for l in lines]
+    hits = [i for i, l in enumerate(norm, start=1) if q in l]
+    if len(hits) == 1:
+        return (hits[0], hits[0]), ""
+    if hits:
+        return None, f"the quote is on {len(hits)} lines of the file, not one"
+    first = q.split(" ", 1)[0]
+    runs = []
+    for i in range(len(norm)):
+        if not norm[i] or first[:8] not in norm[i] and not any(norm[i].endswith(first[:k]) for k in range(1, min(len(first), 8) + 1)):
+            continue
+        acc = ""
+        for j in range(i, min(len(norm), i + width)):
+            if norm[j]:
+                acc = (acc + " " + norm[j]).strip()
+            if q in acc:
+                runs.append((i + 1, j + 1))
+                break
+    runs = [r for r in runs if not any(o != r and r[0] <= o[0] and o[1] <= r[1] for o in runs)]
+    if len(runs) == 1:
+        return runs[0], ""
+    return None, ("the quote is on no line or run of lines of the file" if not runs else
+                  f"the quote is on {len(runs)} runs of lines of the file, not one")
+
+
+def line_key(repo, rel, data, a, b, commit=None):
+    import domain_keys as K
+    text = "\n".join(K.text_lines(data)[a - 1:b])
+    return K.key(repo, rel, f"L{a}" + (f"-L{b}" if b != a else ""), sha=K.lines_sha(text), commit=commit)
+
+
 def page_capture(url, quote):
-    """(key, note) of a web page this repository captured (evidence/product-class/runs/*/manifest.tsv): the one line of
-    its text that holds the quote (else its first 60 characters), at this repository's commit."""
+    """(key, note) of a web page this repository captured (evidence/product-class/runs/*/manifest.tsv): the line of its
+    text that holds the quote, or the run of lines a quote over several lines takes (L<n>-L<m>), else the one line
+    that holds its first 60 characters, at the commit that last changed the capture (domain_keys.key)."""
     import domain_keys as K
     if not _pages:
         for mf in sorted(__import__("glob").glob(os.path.join(ROOT, "evidence/product-class/runs/*/manifest.tsv"))):
@@ -225,19 +267,68 @@ def page_capture(url, quote):
     q = " ".join((quote or "").split())
     if not dirs or not q:
         return "", "a web page this repository holds no capture of" if not dirs else "the citation has no quote"
-    for d in dirs:
-        for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
-            fp = os.path.join(d, name)
-            if not os.path.isfile(fp):
-                continue
-            lines = open(fp, encoding="utf-8", errors="replace").read().split("\n")
-            for needle in (q, q[:60]):
-                hits = [i for i, l in enumerate(lines, start=1) if needle in " ".join(l.split())]
-                if len(hits) == 1:
-                    rel = os.path.relpath(fp, ROOT)
-                    text = K.text_lines(open(fp, "rb").read())[hits[0] - 1]
-                    return K.key("sharrwah-knowledge-map", rel, f"L{hits[0]}", sha=K.lines_sha(text)), ""
-    return "", "the quote is on no single line of the page's captures"
+    for needle in (q, q[:60]):
+        for d in dirs:
+            for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
+                fp = os.path.join(d, name)
+                if not os.path.isfile(fp):
+                    continue
+                data = open(fp, "rb").read()
+                lines = K.text_lines(data)
+                if needle is q:
+                    span, _ = quote_lines(lines, q)
+                else:
+                    hits = [i for i, l in enumerate(lines, start=1) if needle in " ".join(l.split())]
+                    span = (hits[0], hits[0]) if len(hits) == 1 else None
+                if span:
+                    return line_key("sharrwah-knowledge-map", os.path.relpath(fp, ROOT), data, *span), ""
+    return "", "the quote is on no line, nor one run of lines, of the page's captures"
+
+
+# --- Salla's settings center: its rows hold translation keys; each label is cited in the translations it names -------
+
+SETTINGS_CENTER = re.compile(r"^structures/salla/settings-center/[^/]+/items\.jsonl$")
+SETTINGS_TRANSLATIONS = "structures/salla/dashboard-translations/{lang}/settings.json"
+
+
+def settings_labels(repo, commit, path, row_value, quote):
+    """(key, note) for a settings-center row, which holds only translation keys (observed-sa's REGISTER: every label and
+    description key resolves in the settings translations): each translation key the row holds, then each the
+    statement names in brackets, cited in dashboard-translations/en and /ar settings.json at the citation's commit,
+    joined by ` ;; `."""
+    import domain_keys as K
+    langs = {}
+    for lang in ("en", "ar"):
+        tp = SETTINGS_TRANSLATIONS.format(lang=lang)
+        try:
+            langs[lang] = (tp, K.json_file(repo, commit, tp))
+        except Exception:  # noqa: BLE001 - a translations file the commit lacks: that language is not cited
+            continue
+    if not langs:
+        return "", "the settings translations are not held at the citation's commit"
+    named = [x for x in (row_value.values() if isinstance(row_value, dict) else []) if isinstance(x, str)]
+    named += re.findall(r"\[([^\[\]\s]+)\]", quote or "")
+    keys, seen = [], set()
+    for tkey in named:
+        if tkey in seen:
+            continue
+        seen.add(tkey)
+        for lang, (tp, doc) in langs.items():
+            if isinstance(doc, dict) and isinstance(doc.get(tkey), str):
+                keys.append(K.key(repo, tp, K.ptr(tkey), sha=K.json_sha(doc[tkey]), commit=commit))
+    if not keys:
+        return "", "the settings-center row names no key of the settings translations"
+    return " ;; ".join(keys), ""
+
+
+def leaf_pointers(doc, segs, at=()):
+    """Every pointer in a JSON document whose last segments are `segs` (a translation key written without its parents)."""
+    if isinstance(doc, dict):
+        for k, v in doc.items():
+            here = at + (k,)
+            if len(here) >= len(segs) and list(here[-len(segs):]) == segs:
+                yield here
+            yield from leaf_pointers(v, segs, here)
 
 
 def translate(source, locator, quote=""):
@@ -264,25 +355,45 @@ def translate(source, locator, quote=""):
     pm = re.search(r"\bpointer (/[^\s+]*)", locator or "")
     pointer = pm.group(1) if pm else None
     tries = []
+    tk = re.match(r'^key "([^"]+)"', (locator or "").strip())
     if path.endswith(".jsonl") and ln:
         n = int(ln.group(1))
         lines = K.text_lines(K.show(repo, commit, path) or b"")
         if repo == "observed-sh" and K.view_rows(path) and n <= len(lines) and '"at"' in lines[n - 1]:
             tries.append((__import__("json").loads(lines[n - 1])["at"], pointer))
         tries.append((f"/{n - 1}", pointer))       # line N, counted from 1, is the JSON Lines pointer's N-1
+        if repo == "observed-sa" and SETTINGS_CENTER.match(path) and not pointer and n <= len(lines):
+            return settings_labels(repo, commit, path, __import__("json").loads(lines[n - 1]), quote)
     elif path.endswith(".json") and pointer:
         tries += [(pointer, None), ("/data" + pointer, None)]   # a held entry's pointer is inside the answer's data
-    elif path.endswith(".json") and re.fullmatch(r"[\w.#/-]+", (locator or "").strip()):
-        keyp = locator.strip()                     # a translation's key: nested by its dots, or flat
-        tries += [(K.ptr(*keyp.split(".")), None), (K.ptr(keyp), None)]
+    elif path.endswith(".json") and (tk or re.fullmatch(r"[\w.#/-]+", (locator or "").strip())):
+        keyp = tk.group(1) if tk else locator.strip()   # a translation's key: flat, nested by its dots, or a leaf
+        tries += [(K.ptr(keyp), None), (K.ptr(*keyp.split(".")), None)]
+        try:
+            doc = K.json_file(repo, commit, path)
+            for segs in ([keyp], keyp.split(".")):
+                found = list(leaf_pointers(doc, segs))
+                if len(found) == 1:               # written without its parents, and only one place has it
+                    tries.append((K.ptr(*found[0]), None))
+        except Exception:  # noqa: BLE001 - the tries above name why nothing resolves
+            pass
     elif ln and not path.endswith((".json", ".jsonl")):
         tries.append((f"L{ln.group(1)}" + (f"-L{ln.group(2)}" if ln.group(2) else ""), None))
     elif locator and not path.endswith((".json", ".jsonl")):
-        hits = [i for i, l in enumerate(K.text_lines(K.show(repo, commit, path) or b""), start=1) if locator.strip() in l]
+        lines = K.text_lines(K.show(repo, commit, path) or b"")
+        hits = [i for i, l in enumerate(lines, start=1) if locator.strip() in l]
         if len(hits) == 1:                         # a quoted locator: the one line that holds it
             tries.append((f"L{hits[0]}", None))
-        else:
-            return "", f"the locator's text is on {len(hits)} lines of the file, not one"
+        else:                                      # else the line, or the run of lines, that holds the quote itself,
+            span, why = quote_lines(lines, quote)   # or the quote's first line under the locator's first line (a
+            q = " ".join((quote or "").split())     # page that repeats a block holds it twice, the same words)
+            qhits = [i for i, l in enumerate(lines, start=1) if q and q in " ".join(l.split())]
+            under = [x for x in qhits if hits and x >= hits[0]]
+            if not span and under:
+                span = (under[0], under[0])
+            if not span:
+                return "", f"the locator's text is on {len(hits)} lines of the file, not one, and {why}"
+            tries.append((f"L{span[0]}" + (f"-L{span[1]}" if span[1] != span[0] else ""), None))
     else:
         return "", f"a locator this form doesn't read: {locator!r}"
     why = ""

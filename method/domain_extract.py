@@ -5,7 +5,8 @@ Usage: python3 -I method/domain_extract.py --skeleton [--platform P]
        python3 -I method/domain_extract.py --counts
        python3 -I method/domain_extract.py --show RECORD --part-name PART
   --show      prints the extract rows of one part: those of the selection rows of select/RECORD.tsv whose `part` is
-              PART, extracted again (hop types included), as TSV.
+              PART, extracted again (hop types included), as TSV. It only prints: no file is written. Any argument
+              this tool does not know stops it before anything is read or written (exit 2).
   --skeleton  writes studies/class-model/domain/extract/skeleton/<platform>.tsv: for every surface held, only the
               root types (object types and documents' components), their relations (members whose type is another
               object), the state enums (an enum whose own name, or the name of a member it types, holds "status" or
@@ -27,8 +28,10 @@ form (domain_keys.py). Sources, by surface:
                answers (responses/NNNN.json); the kyc-schema answer; app-webhook-deliveries; the event, scope and
                permission lists.
   Zid          the OpenAPI documents in this repository's evidence/product-class/runs/*/items/*docs.zid.sa/raw.txt
-               (the ```yaml block, keyed by its lines and a pointer into it); its runs' answers; its webhooks page's
-               event tables; its permissions.
+               (the ```yaml block, keyed by its lines and a pointer into it, at the commit that last changed the page);
+               its runs' answers; its webhooks page's event tables; its permissions.
+  OpenAPI      (Salla and Zid) each operation's own request body and responses where they declare a schema in place,
+               outside components/schemas, as `<op> request` and `<op> response:<code>`, every property inside.
   WooCommerce  the release 11.2.1: each Version3 controller's get_item_schema, read as a literal PHP array, following
                parent::get_item_schema() and the assignments and unsets made on it; the literal functions its enums
                call; the topic-to-hooks map; the core capabilities; the tables of WC_Install::get_schema; the test
@@ -306,6 +309,32 @@ def openapi_rows(platform, surface, source, doc, keyf, skeleton=False):
             for cname, schema in comps.items():
                 out += schema_rows(platform, surface, source, f"{opid} {cname}", schema, K.ptr("components", "schemas", cname),
                                    keyf, skeleton, top=True)
+            out += body_rows(platform, surface, source, opid, path, method, op, keyf, skeleton)
+    return out
+
+
+def body_rows(platform, surface, source, opid, path, method, op, keyf, skeleton=False):
+    """The operation's own request body and responses, where they declare a schema in place, outside
+    components/schemas: `<op> request` and `<op> response:<code>` (with `(<content type>)` where there are several),
+    and every property inside, keyed by their pointers (domain_keys.openapi_pointer reads the same names)."""
+    out = []
+    bodies = []
+    rb = op.get("requestBody")
+    if isinstance(rb, dict):
+        bodies.append(("request", ["requestBody"], rb.get("content")))
+    for code, resp in (op.get("responses") or {}).items():
+        if isinstance(resp, dict):
+            bodies.append((f"response:{code}", ["responses", str(code)], resp.get("content")))
+    for label, at, content in bodies:
+        if not isinstance(content, dict):
+            continue
+        for ctype, media in content.items():
+            schema = (media or {}).get("schema") if isinstance(media, dict) else None
+            if not isinstance(schema, dict):
+                continue
+            name = label + (f"({ctype})" if len(content) > 1 else "")
+            out += schema_rows(platform, surface, source, f"{opid} {name}", schema,
+                               K.ptr("paths", path, method, *at, "content", ctype, "schema"), keyf, skeleton, top=True)
     return out
 
 
@@ -484,9 +513,11 @@ def salla_scopes():
         out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en", f"partner@en {r['slug']}",
                        "scope area", r["name"].get("en"), K.key("observed-sa", path, f"/{i}", sha=K.json_sha(r))))
         for j, o in enumerate(r.get("options") or []):
-            out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en", f"partner@en {o['item']}",
-                           f"scope ({r['slug']})", r["name"].get("en"),
-                           K.key("observed-sa", path, f"/{i}/options/{j}", sha=K.json_sha(o))))
+            # each option by its own scope, its area's slug and its item (`orders.read_write`, as docs-operations names
+            # Salla's scopes), cited at the area's row with --in the option
+            out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en",
+                           f"partner@en {r['slug']}.{o['item']}", f"scope ({r['slug']})", r["name"].get("en"),
+                           K.key("observed-sa", path, f"/{i}", inside=f"/options/{j}", sha=K.json_sha(o))))
     out += view_list_rows("salla", "permission list", "observed-sa", sa + "staff-permission-groups/demo@en",
                           lambda r: [(p["name"], p.get("label")) for p in r.get("permissions") or []], "permission")
     return out
@@ -1076,31 +1107,81 @@ def write(path, rows):
             f.write("\t".join(K.esc(x) for x in r) + "\n")
 
 
+USAGE = ("usage: domain_extract.py --skeleton [--platform P] | [--select FILE ...] [--platform P] | --counts | "
+         "--show RECORD --part-name PART [--platform P]")
+
+
+def usage_error(msg):
+    print(f"{msg}: nothing read or written\n{USAGE}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def parse_args(argv):
+    """{option: value} of the command line, or SystemExit (exit 2, nothing read or written) on anything else: an option
+    this tool does not know, one without its value, a stray word, or --show beside a writing mode. `--opt=value` is read
+    as `--opt value`."""
+    flags, valued = {"--skeleton", "--counts"}, {"--select", "--platform", "--show", "--part-name"}
+    out, i, args = {"--select": []}, 0, []
+    for a in argv:
+        args += a.split("=", 1) if a.startswith("--") and "=" in a else [a]
+    while i < len(args):
+        a = args[i]
+        if a in flags:
+            out[a] = True
+            i += 1
+        elif a in valued:
+            if i + 1 >= len(args) or args[i + 1].startswith("--"):
+                usage_error(f"{a} needs a value")
+            if a == "--select":
+                out[a].append(args[i + 1])
+            else:
+                out[a] = args[i + 1]
+            i += 2
+        else:
+            usage_error(f"unknown argument {a!r}")
+    modes = [m for m in ("--skeleton", "--counts", "--show") if m in out]
+    if len(modes) > 1 or ("--show" in out and out["--select"]):
+        usage_error(f"{', '.join(modes + (['--select'] if out['--select'] else []))} do not go together")
+    if "--part-name" in out and "--show" not in out:
+        usage_error("--part-name goes with --show")
+    if "--show" in out and "--part-name" not in out:
+        usage_error("--show needs --part-name")
+    if "--platform" in out and out["--platform"] not in PLATFORMS:
+        usage_error(f"--platform is one of {', '.join(PLATFORMS)}")
+    return out
+
+
+def show(record, part, plats, out=None):
+    """A part's own extract rows, printed: its selection rows of select/RECORD.tsv, extracted again. It only prints:
+    nothing under extract/ (or anywhere) is written."""
+    out = out or sys.stdout
+    rows_ = [r for r in read_select_rows(os.path.join(DOMAIN, "select", record + ".tsv")) if r.get("part") == part]
+    if not rows_:
+        raise SystemExit(f"select/{record}.tsv names no identifier for part {part}")
+    sel = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in rows_:
+        sel[r["platform"]][r["reader"]].append(r)
+    out.write("\t".join(COLS) + "\n")
+    for p in plats:
+        for r in extract(p, sel):
+            out.write("\t".join(K.esc(x) for x in r) + "\n")
+    return 0
+
+
 def main(argv):
-    plats = [argv[argv.index("--platform") + 1]] if "--platform" in argv else PLATFORMS
-    if "--counts" in argv:
+    a = parse_args(argv)
+    plats = [a["--platform"]] if "--platform" in a else PLATFORMS
+    if "--counts" in a:
         bad = 0
         for what, got, want in counts():
             ok = got == want
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'}\t{what}\t{got}\t{want}")
         return 1 if bad else 0
+    if "--show" in a:                 # a part's own extract rows: its selection rows, extracted again, printed only
+        return show(a["--show"], a["--part-name"], plats)
     summary = collections.Counter()
-    if "--show" in argv:              # a part's own extract rows: its selection rows, extracted again
-        record = argv[argv.index("--show") + 1]
-        part = argv[argv.index("--part-name") + 1] if "--part-name" in argv else sys.exit("--show needs --part-name")
-        rows_ = [r for r in read_select_rows(os.path.join(DOMAIN, "select", record + ".tsv")) if r.get("part") == part]
-        if not rows_:
-            sys.exit(f"select/{record}.tsv names no identifier for part {part}")
-        sel = collections.defaultdict(lambda: collections.defaultdict(list))
-        for r in rows_:
-            sel[r["platform"]][r["reader"]].append(r)
-        print("\t".join(COLS))
-        for p in plats:
-            for r in extract(p, sel):
-                print("\t".join(K.esc(x) for x in r))
-        return 0
-    if "--skeleton" in argv:
+    if "--skeleton" in a:
         for p in plats:
             rows = skeleton(p)
             write(os.path.join(DOMAIN, "extract/skeleton", f"{p}.tsv"), rows)
@@ -1108,7 +1189,7 @@ def main(argv):
                 summary[(p, r[1])] += 1
             print(f"{p}\t{len(rows)} rows -> studies/class-model/domain/extract/skeleton/{p}.tsv")
     else:
-        files = [argv[i + 1] for i, a in enumerate(argv) if a == "--select"] or sorted(glob.glob(os.path.join(DOMAIN, "select/*.tsv")))
+        files = a["--select"] or sorted(glob.glob(os.path.join(DOMAIN, "select/*.tsv")))
         sel = read_select(files)
         for p in plats:
             rows = extract(p, sel)
@@ -1116,8 +1197,8 @@ def main(argv):
             for r in rows:
                 summary[(p, r[1])] += 1
             print(f"{p}\t{len(rows)} rows -> studies/class-model/domain/extract/{p}.tsv")
-    for (p, s), n in sorted(summary.items()):
-        print(f"  {p}\t{s}\t{n}")
+    for (p, s_), n in sorted(summary.items()):
+        print(f"  {p}\t{s_}\t{n}")
     return 0
 
 

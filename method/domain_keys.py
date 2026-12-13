@@ -25,7 +25,8 @@ check_key(row) resolves the key by structure, not by searching the source: the v
 the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quoted under type Order must fail):
   GraphQL (a schema view): the row at `at` is the type the item names, the member at --in has the item's member name,
            and the description, where the row gives one, is the member's own;
-  OpenAPI: the document holds the item's method and path, and --in is the component and properties the item names;
+  OpenAPI: the document holds the item's method and path, and --in is the component and properties the item names, or
+           the operation's own request body (`request`) or response (`response:<code>`) and the properties it names;
   an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's, and
            the file is the one its run lists for the item's endpoint or topic;
   code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
@@ -90,11 +91,25 @@ def head(repo):
                           check=True).stdout.strip()
 
 
+@lru_cache(maxsize=None)
+def last_change(repo, path):
+    """The commit that last changed a file, from HEAD: a key of this repository is pinned there, so that a later commit
+    (this repository moves with every change to the work) does not re-pin a key whose file is unchanged. A file the
+    history does not hold, or one changed in the working tree, is pinned at HEAD."""
+    r = REPOS[repo]
+    dirty = subprocess.run(["git", "-C", r, "status", "--porcelain", "--", path], capture_output=True, text=True).stdout
+    c = subprocess.run(["git", "-C", r, "log", "-1", "--format=%H", "HEAD", "--", path], capture_output=True,
+                       text=True).stdout.strip()
+    return c if c and not dirty.strip() else head(repo)
+
+
 def key(repo, path, locator, inside=None, sha=None, commit=None):
     if repo == "woocommerce-11.2.1":
         k = f"{repo}:{path} {enc(locator)}"
     else:
-        k = f"{repo}@{commit or head(repo)}:{path} {enc(locator)}"
+        if not commit:
+            commit = last_change(repo, path) if repo == "sharrwah-knowledge-map" else head(repo)
+        k = f"{repo}@{commit}:{path} {enc(locator)}"
     if inside:
         k += f" --in {enc(inside)}"
     if sha:
@@ -242,24 +257,78 @@ OPENAPI_ITEM = re.compile(r"^(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) 
 COMB = r"\{(?:allOf|oneOf|anyOf):\d+\}"
 
 
-def openapi_pointer(rest):
+BODY = re.compile(r"^(?P<which>request|response:(?P<code>[^.\[{(]+))(?:\((?P<ctype>[^()\s]+)\))?(?=\.|\[\]|\{|$)")
+
+
+def body_match(rest, path, method, doc):
+    """BODY's match of an item's rest, a response's code read as the longest of the operation's own response codes
+    that starts it (a code may hold a space or a colon: `x-200:Deprecated Response`)."""
+    if rest.startswith("response:") and doc is not None:
+        try:
+            codes = [str(c) for c in (pointer(doc, ptr("paths", path, method, "responses")) or {})]
+        except (KeyError, IndexError, TypeError):
+            codes = []
+        for c in sorted(codes, key=len, reverse=True):
+            after = rest[len("response:") + len(c):]
+            if rest[len("response:"):].startswith(c) and (after == "" or after[0] in ".[{("):
+                return re.match(rf"^(?P<which>response:(?P<code>{re.escape(c)}))(?:\((?P<ctype>[^()\s]+)\))?(?=\.|\[\]|\{{|$)", rest)
+    return BODY.match(rest)
+
+
+def openapi_pointer(rest, path=None, method=None, doc=None):
     """'Comp.prop[].sub' -> /components/schemas/Comp/properties/prop/items/properties/sub, with {anyOf:<i>} for a member
-    of a combinator and ' = <value>' for an enum value: (pointer, enum value or None)."""
+    of a combinator and ' = <value>' for an enum value: (pointer, enum value or None). An operation's own body, outside
+    components/schemas, is `request` (its request body's schema) or `response:<code>` (that response's schema), with
+    `(<content type>)` after it where the operation has more than one: `request.amount` ->
+    /paths/<path>/<method>/requestBody/content/<content type>/schema/properties/amount (the path and method given)."""
     enum = None
     if " = " in rest:
         rest, enum = rest.split(" = ", 1)
-    m = re.match(rf"^(.+?)(?=\.|\[\]|{COMB}|$)", rest)
-    comp, tail = m.group(1), rest[m.end():]
-    parts = ["components", "schemas", comp]
-    for seg in re.finditer(rf"\[\]|{COMB}|\.(.+?)(?=\.|\[\]|{COMB}|$)", tail):
+    b = body_match(rest, path, method, doc) if rest.startswith(("request", "response:")) else None
+    if b:
+        if b.group("which") == "request":
+            base = ["paths", path, method, "requestBody"]
+        else:
+            base = ["paths", path, method, "responses", b.group("code")]
+        ctype = b.group("ctype")
+        if ctype is None:
+            content = pointer(doc, ptr(*base) + "/content") if doc is not None else {}
+            if not isinstance(content, dict) or len(content) != 1:
+                raise LookupError(f"{b.group('which')} has {len(content or {})} content types: name one, "
+                                  f"`{b.group('which')}(<content type>)`")
+            ctype = next(iter(content))
+        parts, tail = base + ["content", ctype, "schema"], rest[b.end():]
+    else:
+        m = re.match(rf"^(.+?)(?=\.|\[\]|{COMB}|$)", rest)
+        comp, tail = m.group(1), rest[m.end():]
+        parts = ["components", "schemas", comp]
+    pos = 0
+    while pos < len(tail):
+        seg = re.compile(rf"\[\]|{COMB}|\.(.+?)(?=\.|\[\]|{COMB}|$)").match(tail, pos)
+        if not seg:
+            raise LookupError(f"the item's tail {tail[pos:]!r} is not .<property>, [] or {{<combinator>:<i>}}")
         t = seg.group(0)
         if t == "[]":
             parts.append("items")
         elif t.startswith("{"):
             c, i = t[1:-1].split(":")
             parts += [c, i]
-        else:
-            parts += ["properties", seg.group(1)]
+        else:                        # a property: the longest the schema declares there, a name may hold a dot
+            name = seg.group(1)
+            try:
+                node = pointer(doc, ptr(*parts)) if doc is not None else None
+            except (KeyError, IndexError, TypeError):
+                node = None
+            props = (node or {}).get("properties") if isinstance(node, dict) else None
+            for k in sorted(props or {}, key=len, reverse=True):
+                after = tail[pos + 1 + len(k):]
+                if tail[pos + 1:].startswith(k) and (after == "" or after.startswith((".", "[]", "{"))):
+                    name = k
+                    break
+            parts += ["properties", name]
+            pos += 1 + len(name)
+            continue
+        pos = seg.end()
     return ptr(*parts), enum
 
 
@@ -378,7 +447,7 @@ def check_openapi(k, item, desc, data):
         sec = pointer(doc, inside) if inside else None
         names = [s for d in (sec or []) for v in d.values() for s in v]
         return (True, "ok") if rest[6:] in names else (False, f"the security there has no scope {rest[6:]}")
-    want, enum = openapi_pointer(rest)
+    want, enum = openapi_pointer(rest, m.group("path"), m.group("method").lower(), doc)
     if enum is not None:                 # an enum value: cited at its place in the property's enum
         m2 = re.match(r"^(.*)/enum/(\d+)$", inside)
         if not m2 or m2.group(1) != want:
@@ -535,6 +604,14 @@ def check_list(item, value, k=None):
         return True, "ok"
     label, _, name = whole.partition(" ")
     folder = os.path.basename(os.path.dirname(k["path"])) if k else ""
+    if name and label == folder and k and k.get("inside") and isinstance(value, dict) and "item" in value:
+        # an option of a list row, named by its scope: the row's slug and the option's item (`orders.read_write`, as
+        # Salla's scopes are named in docs-operations), cited at the row with --in the option
+        row, _ = located(dict(k, inside=None))
+        if isinstance(row, dict) and name == f"{row.get('slug')}.{value.get('item')}":
+            return True, "ok"
+        return False, f"the row's slug and the option's item are {row.get('slug') if isinstance(row, dict) else '?'}." \
+                      f"{value.get('item')}, not {name}"
     if name and label == folder:
         pat = re.compile(r"(?<![\w.-])" + re.escape(name) + r"(?![\w-])")
         if any(pat.search(t) for t in texts):

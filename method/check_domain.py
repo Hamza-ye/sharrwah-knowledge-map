@@ -17,18 +17,28 @@ It checks:
   studies/class-model/merged/capabilities.tsv; the closed lists (kind, actor, setting scope, rests_as, how held,
   bases, closes_by, binding time; scope is `general` or `market:<name>`);
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
-  computes it; `established` only where two or more platforms hold it, none absent from its list, with a basis from
-  standard, link or declared meaning and meanings `same`, Salla or Zid among the holders where either holds it; `role`
-  alone never established; `meanings` required, and a basis given, wherever two or more platforms hold it, and
-  refused where fewer than two do; an open row has `closes_by` (an absent row, known, needs none); a record's hub is one of domain_merge.HUBS;
-- declared meaning: on a row with that basis, each holder's evidence item has a description of its own (its extract
-  row's in the domain folder's extract/, else the value its key cites), and quote_check.py --batch finds it at the
-  key's source;
+  computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
+  more holders, Salla or Zid among them wherever either holds it, none absent from its list, and meanings `same`; a
+  basis of `role` groups alone never established; `meanings` required, and a basis given, wherever two or more platforms
+  hold it, and refused where fewer than two do; an open row has `closes_by` (an absent row, known, needs none); a
+  record's hub is one of domain_merge.HUBS;
+- the basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each basis from the closed list,
+  each platform one that holds the item, named once, and wherever two or more hold it, every holder named;
+- declared meaning: for each platform of a `declared meaning` group, its evidence item has a description of its own
+  (its extract row's in the domain folder's extract/, else the value its key cites, else, where the key is a
+  statement's cite_key of select/*-statements.tsv and the item a verbatim phrase of the value it cites, the item
+  itself), and quote_check.py --batch finds it at the key's source;
+- quoted text: text in quotation marks in a platform cell or a rule, beyond the evidence items, is found verbatim by
+  quote_check.py in a source the row cites (a cell's: its platform's);
+- nothing from outside the reference platforms (OUTSIDE): no row's own text and no notes.md names Sharrwah as a subject,
+  Yemen, the founder, a Decision <n>, the plan's gates (G0 to G4, GM) or the subjects' ids (S-01 to S-11); a key, a
+  store's name or a capture's folder is no subject, and closes_by may be `Sharrwah's decision`;
 - evidence: every held cell has an evidence entry for its platform, naming an item the cell holds, and every key
   resolves by structure (domain_keys.check_key);
 - absence: an absent cell's value is the item looked for, and its key cites a list of select/complete-lists.tsv (its
   repository, path and commit), which must not name that item (a schema by its types' and members' names, any other
-  list by its text);
+  list by its text); each list matches only its own files (a glob never takes a file another list names exactly, and
+  an OpenAPI set only its pages holding an OpenAPI document);
 - qualities.tsv: kind from its closed list, the platform's own value holding its evidence item, keys by structure;
 - prose: each record folder's notes.md may name the ids of every part's rows; a sentence saying open, unknown, unclear,
   undecided or not known names ids whose rows are open, and never an item without one (no open item only in prose);
@@ -71,14 +81,48 @@ def evidence_entries(v):
 
 
 def established_ok(r):
-    """The condition for `established`, checked apart from compute_status()."""
+    """The condition for `established`, checked apart from compute_status(): one group of the basis, of standard, link
+    or declared meaning, names two or more holders, Salla or Zid among them wherever either holds the item; none is
+    absent from its list; meanings same."""
     how, holders, absent = M.presence(r)
-    if how is None:
+    groups = M.basis_groups(r.get("basis"))
+    if how is None or groups is None or absent or r.get("meanings") != "same":
         return False
-    b = set(M.bases(r.get("basis")))
-    sz = [p for p in ("salla", "zid") if how[p] != "not held"]
-    return (len(holders) >= 2 and not absent and bool(b & M.ALIGNING) and r.get("meanings") == "same"
-            and (not sz or any(p in holders for p in sz)))
+    regional = {p for p in ("salla", "zid") if how[p] in M.PRESENT}
+    for b, ps in groups:
+        named = {p for p in ps if p in holders}
+        if b in M.ALIGNING and len(named) >= 2 and (not regional or named & regional):
+            return True
+    return False
+
+
+def check_basis(where, r, holders):
+    """The basis names its platforms per group: [problem]."""
+    p = []
+    groups = M.basis_groups(r.get("basis"))
+    if groups is None:
+        return [f"{where}: basis {r.get('basis')!r} does not name its platforms: write `<basis>: <platform>, <platform>` "
+                f"per group, groups separated by `;` (e.g. `declared meaning: shopify, salla; role: zid`)"]
+    seen = {}
+    for b, ps in groups:
+        if b not in M.BASES:
+            p.append(f"{where}: basis {b!r} is not one of the closed list {M.BASES}")
+        if not ps:
+            p.append(f"{where}: the basis group {b!r} names no platform")
+        for pl in ps:
+            if pl not in M.PLATFORMS:
+                p.append(f"{where}: the basis group {b!r} names {pl!r}, which is not one of {M.PLATFORMS}")
+            elif pl in seen:
+                p.append(f"{where}: the basis names {pl} in two groups ({seen[pl]!r} and {b!r})")
+            elif pl not in holders:
+                p.append(f"{where}: the basis group {b!r} names {pl}, which does not hold the item")
+            seen.setdefault(pl, b)
+    if len(holders) >= 2 and groups:
+        missing = [pl for pl in holders if pl not in seen]
+        if missing:
+            p.append(f"{where}: the basis names no group for {', '.join(missing)}, which hold(s) the item: every holder is "
+                     f"named in one group")
+    return p
 
 
 # --- decision keys ---------------------------------------------------------------------------------------------------
@@ -166,13 +210,51 @@ def extract_index(domain):
                      __import__("glob").glob(os.path.join(domain, "extract", "skeleton", "*.tsv"))):
         for r in rows_of(fp) or []:
             out.setdefault((r["item"], r["key"]), K.unesc(r["description"]))
+            if uncommitted(r["key"]) != r["key"]:      # the same value at another commit: by its sha256, not its commit
+                out.setdefault((r["item"], uncommitted(r["key"])), K.unesc(r["description"]))
     return out
 
 
-def description(item, key, extracts):
-    """The item's own description: its extract row's, else the value the key cites (a member's or a property's)."""
+def uncommitted(key):
+    """A key without its commit, where it carries a sha256 of the value (the value, not the commit, is what it names)."""
+    k = K.parse_key(key or "")
+    if not k or not k["sha"] or not k["commit"]:
+        return key
+    return re.sub(r"@[0-9a-f]{7,40}:", "@:", key, count=1)
+
+
+def statement_keys(domain):
+    """{(repo, path, locator, --in): {commit}} of every statement's cite_key in the domain folder's
+    select/*-statements.tsv (method/domain_statements.py writes them; a cite_key may hold several keys, ` ;; `)."""
+    out = {}
+    for fp in sorted(__import__("glob").glob(os.path.join(domain, "select", "*-statements.tsv"))):
+        for r in rows_of(fp) or []:
+            for k in [x.strip() for x in (r.get("cite_key") or "").split(" ;; ") if x.strip()]:
+                pk = K.parse_key(k)
+                if pk:
+                    out.setdefault((pk["repo"], pk["path"], pk["loc"], pk["inside"]), set()).add(pk["commit"])
+    return out
+
+
+def is_statement_key(key, statements):
+    """Whether a key cites a statement: a cite_key of select/*-statements.tsv, at its commit or at another commit where
+    the file is the same bytes."""
+    k = K.parse_key(key)
+    if not k or not statements:
+        return False
+    commits = statements.get((k["repo"], k["path"], k["loc"], k["inside"])) or set()
+    return k["commit"] in commits or any(c and k["commit"] and same_blob(k["repo"], k["path"], k["commit"], c) for c in commits) \
+        or (k["repo"] == "woocommerce-11.2.1" and bool(commits))
+
+
+def description(item, key, extracts, statements=None):
+    """The item's own description: its extract row's, else the value the key cites (a member's or a property's), else,
+    for an item cited by a statement's cite_key and found verbatim in the value it cites, the item itself: a verbatim
+    phrase of the platform's own statement is its own description."""
     if (item, key) in extracts:
         return extracts[(item, key)].strip()
+    if (item, uncommitted(key)) in extracts:
+        return extracts[(item, uncommitted(key))].strip()
     k = K.parse_key(key)
     try:
         v, _ = K.located(k)
@@ -183,20 +265,31 @@ def description(item, key, extracts):
                          if isinstance(e, dict) and str(e.get("value")) == str(v)), "").strip()
     except Exception:          # noqa: BLE001 - the key's own check names why it does not resolve
         return ""
-    return ((v.get("description") or v.get("title") or "") if isinstance(v, dict) else "").strip()
+    own = ((v.get("description") or v.get("title") or "") if isinstance(v, dict) else "").strip()
+    if own:
+        return own
+    if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
+        return item.strip()
+    return ""
 
 
 def quote_sources(quotes):
-    """The quote_check.py --batch result of each description at its source: [problem]."""
+    """The quote_check.py --batch result of each quote at its sources: [problem]. A quote is a tuple
+    (where, what, [key], text, why): it passes where any of its keys' sources holds the text verbatim."""
     import subprocess, tempfile
     lines, back = [], []
-    for where, pl, item, key, desc in quotes:
-        k = K.parse_key(key)
-        src = f"{k['repo']}:{k['path']}" if k["repo"] == "woocommerce-11.2.1" else f"{k['repo']}@{k['commit']}:{k['path']}"
-        lines.append(f"{src}\t\t{' '.join(desc.split())}")
-        back.append((where, pl, item))
+    for where, what, keys, text, why in quotes:
+        ns = []
+        for key in keys:
+            k = K.parse_key(key)
+            if not k:
+                continue
+            src = f"{k['repo']}:{k['path']}" if k["repo"] == "woocommerce-11.2.1" else f"{k['repo']}@{k['commit']}:{k['path']}"
+            lines.append(f"{src}\t\t{' '.join(text.split())}")
+            ns.append(len(lines))
+        back.append((where, what, why, ns))
     if not lines:
-        return []
+        return [f"{where}: {what}: {why} (it cites no source)" for where, what, why, ns in back if not ns]
     with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     try:
@@ -206,11 +299,96 @@ def quote_sources(quotes):
         os.unlink(f.name)
     res = {int(l.split("\t", 1)[0]): l.split("\t", 1)[1] for l in out.splitlines() if "\t" in l and l.split("\t", 1)[0].isdigit()}
     problems = []
-    for n, (where, pl, item) in enumerate(back, start=1):
-        got = res.get(n, "no result")
-        if not got.startswith("found"):
-            problems.append(f"{where}: {pl} {item}: its description is not found at its source (quote_check.py: {got})")
+    for where, what, why, ns in back:
+        got = [res.get(n, "no result") for n in ns]
+        if not any(g.startswith("found") for g in got):
+            problems.append(f"{where}: {what}: {why} (quote_check.py: {got[0] if got else 'no source cited'})")
     return problems
+
+
+# --- quoted text beyond the item: found verbatim in a cited source ---------------------------------------------------
+
+QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d|\u00ab([^\u00bb]+)\u00bb')
+
+
+def quoted_spans(text, items=()):
+    """The texts a value quotes (in "…", \u201c…\u201d or \u00ab…\u00bb), once its evidence items are taken out of it."""
+    for it in sorted({i for i in items if i}, key=len, reverse=True):
+        text = text.replace(it, " ")
+    return [next(g for g in m.groups() if g is not None).strip() for m in QUOTED.finditer(text)
+            if next(g for g in m.groups() if g is not None).strip()]
+
+
+def quoted_text(where, f, r, cells, ents, quotes):
+    """A platform cell's or a rule's quoted text, beyond its evidence items, goes to the quote check against the sources
+    the row cites: a cell's, its platform's; a rule's, any of the row's."""
+    for pl, c in cells.items():
+        if not c or c[1] not in M.PRESENT:
+            continue
+        mine = [(i, k) for p_, i, k in ents if p_ == pl]
+        for q in quoted_spans(c[0], [i for i, _ in mine]):
+            quotes.append((where, f"{pl}'s cell quotes {q[:60]!r}", [k for _, k in mine],
+                           q, "the quoted text is not found verbatim in a source the platform's evidence cites"))
+    if f == "rules":
+        for q in quoted_spans(r.get("rule", ""), [i for _, i, _ in ents]):
+            quotes.append((where, f"the rule quotes {q[:60]!r}", [k for _, _, k in ents], q,
+                           "the quoted text is not found verbatim in a source the row cites"))
+
+
+# --- nothing from outside the reference platforms steers the rows ----------------------------------------------------
+
+# The words that name Sharrwah's choices or anything decided for it (the coordinator's list). "Sharrwah" counts as a
+# subject, not inside a key, a store's name or a capture's folder (`sharrwah-knowledge-map@…`, `fake-demo-sharrwah`,
+# `sharrwah@…`, `sharrwah.myshopify.com`): no letter, digit, `@`, `/`, `-` or `_` beside it, nor a `.` and a letter
+# after it.
+OUTSIDE = [
+    ("Sharrwah as a subject", re.compile(r"(?<![\w@./-])sharrwah(?![\w@/-]|\.\w)", re.I)),
+    ("Yemen", re.compile(r"\byemen(?:i|is)?\b|\u0627\u0644\u064a\u0645\u0646|\u064a\u0645\u0646\u064a", re.I)),
+    ("the founder", re.compile(r"\bfounder(?:s|'s|s')?\b", re.I)),
+    ("a decision of Sharrwah's (Decision <n>)", re.compile(r"\bdecision\s+\d+\b", re.I)),
+    ("the plan's gates (G0 to G4, GM)", re.compile(r"(?<![\w-])(?:G[0-4]|GM)(?![\w-])")),
+    ("a subject's id (S-01 to S-11)", re.compile(r"(?<![\w-])S-?(?:0[1-9]|1[01])(?![\w]|-[A-Z]{2}-)")),
+]
+OWN_TEXT_SKIP = {"id", "record", "evidence", "part", "status", "hub", "cap_ids", "cap_id", "platform", "decision_key",
+                 "domain_id", "rests_as"}
+
+
+def outside_words(text):
+    """[(what, the words found)] of OUTSIDE in a text."""
+    out = []
+    for what, pat in OUTSIDE:
+        m = pat.search(text or "")
+        if m:
+            out.append((what, m.group(0)))
+    return out
+
+
+def check_outside(where, r, f):
+    """No row's own text names Sharrwah's choices or anything decided for it (OUTSIDE). A platform cell is read without
+    its evidence items (the platform's own words); closes_by may be `Sharrwah's decision`."""
+    p = []
+    try:
+        items = [i for _, i, _ in evidence_entries(r.get("evidence"))]
+    except ValueError:
+        items = []
+    for col, v in r.items():
+        if col in OWN_TEXT_SKIP or not v:
+            continue
+        if col == "closes_by" and v == "Sharrwah's decision":
+            continue
+        text = v
+        if col in M.PLATFORMS or col == "value":
+            for it in sorted(set(items), key=len, reverse=True):
+                text = text.replace(it, " ")
+        for what, w in outside_words(text):
+            p.append(f"{where}: {col} names {what} ({w!r}): nothing from outside the reference platforms steers a row")
+    return p
+
+
+def check_notes_outside(path):
+    text = open(path, encoding="utf-8").read()
+    return [f"{os.path.relpath(path, ROOT)}: names {what} ({w!r}): nothing from outside the reference platforms steers a "
+            f"record's notes" for what, w in outside_words(text)]
 
 
 # --- absence from a complete list (inspection-DRB.md DRB-14) ----------------------------------------------------------
@@ -243,19 +421,42 @@ def gql_names(texts):
     return names
 
 
-def list_texts(repo, commit, glob_path, locator):
-    """The texts of a complete list: each file its path (a glob) names, at its commit; with a locator, only the view row
-    at that `at` (observed-sh) or the value at that pointer."""
+GLOB = "*?["
+# Lists whose glob covers pages of which only those holding an OpenAPI document (a ```yaml block that starts
+# `openapi:`, as method/domain_extract.py's zid_pages() reads them) are the list's own files.
+OPENAPI_LISTS = {("zid", "OpenAPI set")}
+
+
+def holds_openapi(data):
+    ls = (data or b"").decode("utf-8", "replace").split("\n")
+    return any(l == "```yaml" and i + 1 < len(ls) and ls[i + 1].startswith("openapi:") for i, l in enumerate(ls))
+
+
+def own_file(L, repo, commit, path, exact):
+    """Whether a file the list's path matches is the list's own: not named exactly by another list of the platform, and,
+    for an OpenAPI set, a page holding an OpenAPI document."""
+    if any(ch in L["path"] for ch in GLOB) and (L["platform"], L["repository"], path) in exact:
+        return False
+    if (L["platform"], L["list"]) in OPENAPI_LISTS and not holds_openapi(K.show(repo, commit, path)):
+        return False
+    return True
+
+
+def list_texts(repo, commit, glob_path, locator, keep=None):
+    """The texts of a complete list: each file its path (a glob) names, at its commit, those `keep` refuses apart (a list
+    matches only its own files: own_file()); with a locator, only the view row at that `at` (observed-sh) or the value
+    at that pointer."""
     import fnmatch, subprocess
     if repo == "woocommerce-11.2.1":
         import glob
         files = [os.path.relpath(f, K.REPOS[repo]) for f in glob.glob(os.path.join(K.REPOS[repo], glob_path))]
-    elif any(ch in glob_path for ch in "*?["):
+    elif any(ch in glob_path for ch in GLOB):
         listed = subprocess.run(["git", "-C", K.REPOS[repo], "ls-tree", "-r", "--name-only", commit],
                                 capture_output=True, text=True).stdout.split("\n")
         files = [f for f in listed if fnmatch.fnmatch(f, glob_path)]
     else:
         files = [glob_path]
+    files = [f for f in files if keep is None or keep(f)]
     out = []
     for f in files:
         if locator:
@@ -289,17 +490,23 @@ def check_absent(platform, looked_for, key, lists=None):
         return ["an absent cell's key is in no citation form"]
     if not looked_for or looked_for.strip() in ("-", ""):
         return ["an absent cell names the item looked for as its value"]
-    cands = [L for L in (lists if lists is not None else complete_lists())]
-    cands.sort(key=lambda L: L.get("locator", "") != k["loc"])     # a list narrowed to the cited row first
+    every = [L for L in (lists if lists is not None else complete_lists())]
+    # a list matches only its own files: a glob never takes a file another list of the platform names exactly
+    exact = {(L["platform"], L["repository"], L["path"]) for L in every if not any(ch in L["path"] for ch in GLOB)}
+    cands = sorted(every, key=lambda L: (L.get("locator", "") != k["loc"],          # a list narrowed to the cited row,
+                                         any(ch in L["path"] for ch in GLOB)))     # then one naming the file exactly
     for L in cands:
         if L.get("locator") and L["locator"] != k["loc"]:
             continue
         if L["platform"] != platform or L["repository"] != k["repo"] or not fnmatch.fnmatch(k["path"], L["path"]):
             continue
+        if not own_file(L, k["repo"], k["commit"], k["path"], exact):
+            continue                      # the file is another list's, or no page of an OpenAPI set
         if L["commit"] and not (k["commit"] or "").startswith(L["commit"]) and not L["commit"].startswith(k["commit"] or "-") \
                 and not same_blob(k["repo"], k["path"], k["commit"], L["commit"]):
             continue                      # another commit, where the cited file differs from the list's
-        texts = list_texts(k["repo"], k["commit"], L["path"], L.get("locator", ""))
+        texts = list_texts(k["repo"], k["commit"], L["path"], L.get("locator", ""),
+                           lambda f, L=L: own_file(L, k["repo"], k["commit"], f, exact))
         if not texts:
             return [f"the complete list {L['list']} holds nothing at {k['commit']}"]
         if "graphql-schema/" in L["path"]:      # a schema: by its types' and members' names, not by its text
@@ -347,7 +554,7 @@ def check_quality(r, records, caps, cite):
 
 # --- rows ------------------------------------------------------------------------------------------------------------
 
-def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
+def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=None):
     extracts = extracts if extracts is not None else {}
     quotes = quotes if quotes is not None else []
     p = []
@@ -372,9 +579,6 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
         if c is None:
             p.append(f"{where}: {pl}'s cell is not `<value> | <how held>` with a how held of {M.HOW_HELD}")
         cells[pl] = c
-    for b in M.bases(r["basis"]):
-        if b not in M.BASES:
-            p.append(f"{where}: basis {b!r} is not one of the closed list {M.BASES}")
     if not (r["scope"] == "general" or re.match(r"^market:\S+$", r["scope"])):
         p.append(f"{where}: scope {r['scope']!r} is neither general nor market:<name>")
     if r["binding_time"] and r["binding_time"] not in M.BINDING_TIMES:
@@ -387,6 +591,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
     if r.get("status") != want:
         p.append(f"{where}: status {r.get('status')!r} is not the one computed from its cells, basis and meanings ({want})")
     _, holders, _ = M.presence(r)
+    p += check_basis(where, r, holders)
     if r.get("meanings") and r["meanings"] not in M.MEANINGS:
         p.append(f"{where}: meanings {r['meanings']!r} is not one of {M.MEANINGS}")
     if len(holders) < 2 and r.get("meanings"):
@@ -396,8 +601,9 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
     if len(holders) >= 2 and not M.bases(r["basis"]):
         p.append(f"{where}: two or more platforms hold it, and it gives no basis")
     if r.get("status") == "established" and not established_ok(r):
-        p.append(f"{where}: established, but not two platforms stating it with a basis other than role, one Salla or Zid where held")
-    if M.bases(r["basis"]) == ["role"] and r.get("status") == "established":
+        p.append(f"{where}: established, but no group of standard, link or declared meaning names two or more holders, "
+                 f"Salla or Zid among them where either holds it")
+    if M.bases(r["basis"]) and set(M.bases(r["basis"])) == {"role"} and r.get("status") == "established":
         p.append(f"{where}: a row whose only basis is role is never established")
     if (r.get("status") == "open" or want == "open") and not r["closes_by"]:
         p.append(f"{where}: an open row names what would close it (closes_by)")
@@ -408,7 +614,9 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
     for pl, c in cells.items():
         if c and c[1] != "not held" and not any(e[0] == pl for e in ents):
             p.append(f"{where}: {pl}'s cell is {c[1]} with no evidence entry for {pl}")
-    declared = "declared meaning" in M.bases(r["basis"])
+    declared = {pl for b, ps in (M.basis_groups(r["basis"]) or []) if b == "declared meaning" for pl in ps}
+    p += check_outside(where, r, f)
+    quoted_text(where, f, r, cells, ents, quotes)
     for pl, item, key in ents:
         if pl not in M.PLATFORMS:
             p.append(f"{where}: evidence names platform {pl!r}")
@@ -421,12 +629,13 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
         ok, why = K.check_key({"item": item, "key": key}, cite=cite)
         if not ok:
             p.append(f"{where}: {pl} {item}: its key does not resolve by structure: {why}")
-        elif declared and cells.get(pl) and cells[pl][1] in M.PRESENT:
-            desc = description(item, key, extracts)
+        elif pl in declared and cells.get(pl) and cells[pl][1] in M.PRESENT:
+            desc = description(item, key, extracts, statements)
             if not desc:
-                p.append(f"{where}: basis declared meaning, but {pl} {item} has no description of its own (extract or source)")
+                p.append(f"{where}: basis declared meaning, but {pl} {item} has no description of its own (extract, "
+                         f"source, or a statement's cite_key whose value holds it verbatim)")
             else:
-                quotes.append((where, pl, item, key, desc))
+                quotes.append((where, f"{pl} {item}", [key], desc, "its description is not found at its source"))
     return p
 
 
@@ -461,14 +670,15 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     caps = {r["cap_id"] for r in caps_rows} if caps_rows is not None else None
     records = {r["id"] for r in every["records"]} | {r["id"] for r in out["records"]}
     # the rows as written in the merged files, so that a status edited by hand is caught
-    extracts, quotes = extract_index(domain), []
+    extracts, quotes, statements = extract_index(domain), [], statement_keys(domain)
     global complete_lists_override
     complete_lists_override = lists
     for f in M.ROW_FILES:
         for r in (rows_of(os.path.join(domain, f + ".tsv")) if merged_files else None) or out[f]:
-            problems += check_row(f, r, records, caps, cite, extracts, quotes)
+            problems += check_row(f, r, records, caps, cite, extracts, quotes, statements)
     for r in (rows_of(os.path.join(domain, "qualities.tsv")) if merged_files else None) or out["qualities"]:
         problems += check_quality(r, records, caps, cite)
+        problems += check_outside(f"qualities.tsv {r.get('id')} ({r.get('part', '')})", r, "qualities")
     problems += quote_sources(quotes)
     # notes.md, one per record folder, read against every part's rows (inspection-DRB.md DRB-8)
     status = {r["id"]: r["status"] for f in M.ROW_FILES for r in every[f]}
@@ -478,12 +688,14 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         nf = os.path.join(domain, "parts", part, "notes.md")
         if os.path.isfile(nf):
             problems += check_notes(nf, status)
+            problems += check_notes_outside(nf)
     own_ids = {r["id"] for f in M.ITEM_FILES for r in out[f]}
     p, missing = check_depends(out["depends"], own_ids, root, complete and only is None)
     problems += p
     if missing and not complete and only is None:
         notes.append(f"depends.tsv: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
     for r in out["references"]:
+        problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
             problems.append(f"references.tsv {r['reference']} {r['axis']}: status {r['status']!r} is not one of {M.STATUSES}")
     return problems, notes

@@ -62,19 +62,19 @@ def fixture(domain):
     files = {
         "records": [row("records", id="DR-PAY-1", hub="PAY", record="Payout", cap_ids="CM-PAY-002",
                         shopify="ShopifyPaymentsPayout | stated in a complete list",
-                        salla="GET /settlements/instant Settlement | stated in a complete list", basis="role", meanings="same",
+                        salla="GET /settlements/instant Settlement | stated in a complete list", basis="role: shopify, salla", meanings="same",
                         evidence=ev(("shopify", "ShopifyPaymentsPayout", payout),
                                     ("salla", "GET /settlements/instant Settlement", settle)))],
         "fields": [
             row("fields", id="DRF-PAY-1", record="DR-PAY-1", field="status", kind="state",
                 shopify="ShopifyPaymentsPayout.status | stated in a complete list",
-                salla="GET /settlements/instant Settlement.status | stated in a complete list", basis="declared meaning",
+                salla="GET /settlements/instant Settlement.status | stated in a complete list", basis="declared meaning: shopify, salla",
                 meanings="same",
                 evidence=ev(("shopify", "ShopifyPaymentsPayout.status", status_sh),
                             ("salla", "GET /settlements/instant Settlement.status", status_sa))),
             row("fields", id="DRF-PAY-2", record="DR-PAY-1", field="the payout itself", kind="relation",
                 shopify="ShopifyPaymentsPayout | stated in a complete list",
-                salla="GET /settlements/instant Settlement | stated in a complete list", basis="role", meanings="same",
+                salla="GET /settlements/instant Settlement | stated in a complete list", basis="role: shopify, salla", meanings="same",
                 evidence=ev(("shopify", "ShopifyPaymentsPayout", payout), ("salla", "GET /settlements/instant Settlement", settle))),
             row("fields", id="DRF-PAY-3", record="DR-PAY-1", field="payout threshold", kind="money", closes_by="capture"),
         ],
@@ -97,37 +97,174 @@ def run(domain, **kw):
     return mp, problems
 
 
+ZID_070 = "evidence/product-class/runs/20261012T045101Z-q1-zid-sources/items/070-docs.zid.sa/raw.txt"
+ZID_067 = "evidence/product-class/runs/20261012T045101Z-q1-zid-sources/items/067-docs.zid.sa/raw.txt"
+
+
+def zid_key(path, a, b=None, inside=None):
+    data = K.show("sharrwah-knowledge-map", K.head("sharrwah-knowledge-map"), path)
+    ls = K.text_lines(data)
+    if inside is None:
+        return K.key("sharrwah-knowledge-map", path, f"L{a}", sha=K.lines_sha(ls[a - 1]))
+    v = K.pointer(K.yaml_doc("\n".join(ls[a - 1:b])), inside)
+    return K.key("sharrwah-knowledge-map", path, f"L{a}-L{b}", inside=inside, sha=K.json_sha(v))
+
+
+def first_run_fixes():
+    import domain_statements as D
+    S = "stated in a complete list"
+
+    # 3. Zid's complete lists: each matches only its own files; absence from the webhooks page is judged by that page
+    l26 = zid_key(ZID_070, 26)
+    check("absence from Zid's webhooks page: a word other pages hold, the page doesn't (MUST NOT be judged by the OpenAPI set)",
+          C.check_absent("zid", "refund", l26), [])
+    check("MUST FAIL: absence from the webhooks page of a topic it names, by the webhooks page",
+          [x for x in C.check_absent("zid", "order.create", l26)], ["the complete list webhooks page names 'order.create': it is not absent"])
+    rel67 = K.parse_key(next(r[6] for r in [l.split("\t") for l in open(os.path.join(M.DOMAIN, "extract", "zid.tsv"), encoding="utf-8")]
+                             if "067-docs.zid.sa" in r[6]))
+    lines67 = K.LINES.match(rel67["loc"])
+    k67 = zid_key(ZID_067, int(lines67.group(1)), int(lines67.group(2)), inside="/components/schemas/ResponseEnvelopMessage")
+    check("absence from Zid's OpenAPI set: an item no OpenAPI page names", C.check_absent("zid", "dispute", k67), [])
+    check("MUST FAIL: absence from the OpenAPI set of a word an OpenAPI page names",
+          C.check_absent("zid", "refund", k67), ["the complete list OpenAPI set names 'refund': it is not absent"])
+    check("the OpenAPI set's files are its pages holding an OpenAPI document, the webhooks page not among them",
+          (C.holds_openapi(K.show("sharrwah-knowledge-map", K.head("sharrwah-knowledge-map"), ZID_067)),
+           C.holds_openapi(K.show("sharrwah-knowledge-map", K.head("sharrwah-knowledge-map"), ZID_070))), (True, False))
+
+    # 8. nothing from outside the reference platforms steers the rows
+    r = lambda **kv: row("rules", **dict(dict(id="DRR-PAY-1", record="DR-PAY-1", kind="policy", closes_by="capture"), **kv))
+    out = lambda x: C.check_outside("rules.tsv DRR-PAY-1", x, "rules")
+    for text in ["Sharrwah needs a payout schedule", "the payout is Sharrwah's to decide", "as for Sharrwah.",
+                 "payouts in Yemen", "a Yemeni bank", "as the founder ruled", "Decision 1 holds it", "before G2",
+                 "at GM", "S-04 lands here", "S01 lands here"]:
+        check(f"MUST FAIL: a rule naming {text!r}", bool(out(r(rule=text))), True)
+    for text in ["fake-demo-sharrwah ORDER_TRANSACTIONS_CREATE | stated in a complete list",
+                 "sharrwah.myshopify.com answers it | seen in an instance", "the capture sharrwah@demo holds it | seen in an instance"]:
+        check(f"a store's name or a capture's folder is no subject: {text.split(' |')[0]!r}", out(r(rule="x", shopify=text)), [])
+    check("a key naming this repository is no subject",
+          out(r(rule="x", evidence="shopify a <- sharrwah-knowledge-map@abc1234:x.txt L1")), [])
+    check("closes_by may be Sharrwah's decision", out(r(rule="x", closes_by="Sharrwah's decision")), [])
+    check("MUST FAIL: settled_when naming Sharrwah", bool(out(r(rule="x", settled_when="when Sharrwah picks"))), True)
+    check("an evidence item in a platform's cell is the platform's words (a list's country)",
+          out(r(rule="x", salla="countries Yemen | stated in a complete list", evidence="salla countries Yemen <- k")), [])
+    check("MUST FAIL: a platform's cell naming the founder beyond its item",
+          bool(out(r(rule="x", salla="countries | stated in a complete list, as the founder wants", evidence="salla countries <- k"))), True)
+    check("the word list is written in the script", [w for w, _ in C.OUTSIDE][:3],
+          ["Sharrwah as a subject", "Yemen", "the founder"])
+
+    # 1, 2 and 9, on the fixture's part folder
+    with tempfile.TemporaryDirectory() as d:
+        files = fixture(d)
+        status_sh = files["fields"][0]["evidence"].split(" ;; ")[0]
+        cod_key, why = D.translate("observed-sa@145f137:structures/salla/dashboard-translations/en/settings.json",
+                                   'key "shipping/shipping.cod" (settings centre section, items.jsonl line 746)')
+        check("a translation's key written in its locator resolves (7)", (bool(cod_key), why), (True, ""))
+        cod = row("fields", id="DRF-PAY-4", record="DR-PAY-1", field="cash on delivery", kind="value",
+                  shopify="ShopifyPaymentsPayout.status | stated in a complete list", salla="Cash on delivery | stated on a page",
+                  basis="declared meaning: shopify, salla", meanings="same",
+                  evidence=f"{status_sh} ;; salla Cash on delivery <- {cod_key}")
+        write_part(d, "DR-PAY-1", {"fields": files["fields"] + [cod]})
+        mp, problems = run(d)
+        check("MUST FAIL: declared meaning on a cited page value no statement names (no description of its own)",
+              has(problems, "DRF-PAY-4 (DR-PAY-1): basis declared meaning, but salla Cash on delivery has no description"), True)
+        os.makedirs(os.path.join(d, "select"), exist_ok=True)
+        with open(os.path.join(d, "select", "money-PAY-statements.tsv"), "w", encoding="utf-8") as fh:
+            fh.write("cap_id\tplatform\tkey\tidentifier\tselected_by\tcite_key\tcite_note\tstatement\n")
+            fh.write(f"CM-PAY-002\tsalla\tSA-C-116/where/SA-S-1765\t\tregional witness\t{cod_key}\t\t"
+                     f"\"shipping/shipping.cod\":\"Cash on delivery\"\n")
+        mp, problems = run(d)
+        check("1: a statement cited by its cite_key, the item a verbatim phrase of it, carries declared meaning",
+              [x for x in problems if "DRF-PAY-4" in x], [])
+        check("1: its status is established", next(x["status"] for x in M.merge(d)[0]["fields"] if x["id"] == "DRF-PAY-4"),
+              "established")
+        write_part(d, "DR-PAY-1", {"fields": files["fields"] + [dict(cod, salla="Cash on delivery only | stated on a page",
+                   evidence=f"{status_sh} ;; salla Cash on delivery only <- {cod_key}")]})
+        mp, problems = run(d)
+        check("MUST FAIL: a phrase the statement's value does not hold", has(problems, "salla Cash on delivery only: its key does not resolve"), True)
+
+        # 2. the basis names its platforms
+        for basis, want in [("declared meaning", "does not name its platforms"),
+                            ("standard; role", "does not name its platforms"),
+                            ("declared meaning: shopify", "the basis names no group for salla"),
+                            ("declared meaning: shopify, salla, zid", "names zid, which does not hold the item"),
+                            ("declared meaning: shopify, salla; role: salla", "names salla in two groups"),
+                            ("declared meaning: shopify, sala", "names 'sala', which is not one of")]:
+            write_part(d, "DR-PAY-1", {"fields": [dict(files["fields"][0], basis=basis)] + files["fields"][1:]})
+            mp, problems = run(d)
+            check(f"MUST FAIL: basis {basis!r}", has(problems, want), True)
+
+        # 9. quoted text in a cell or a rule is found verbatim in a source the row cites
+        ok_cell = dict(files["fields"][0], shopify='ShopifyPaymentsPayout.status, "The transfer status of the payout." | ' + S)
+        bad_cell = dict(files["fields"][0], shopify='ShopifyPaymentsPayout.status, "settled every Friday" | ' + S)
+        rule = row("rules", id="DRR-PAY-1", record="DR-PAY-1", kind="policy", closes_by="capture",
+                   rule='a payout has "The transfer status of the payout."', shopify=f"ShopifyPaymentsPayout.status | {S}",
+                   evidence=status_sh)
+        write_part(d, "DR-PAY-1", {"fields": [ok_cell] + files["fields"][1:], "rules": [rule]})
+        mp, problems = run(d)
+        check("9: a cell's and a rule's quoted text found at the source cited passes", problems, [])
+        write_part(d, "DR-PAY-1", {"fields": [bad_cell] + files["fields"][1:],
+                                   "rules": [dict(rule, rule='a payout is "paid out on Fridays only"')]})
+        mp, problems = run(d)
+        check("MUST FAIL: a cell quoting text its source does not hold",
+              has(problems, "shopify's cell quotes 'settled every Friday': the quoted text is not found verbatim"), True)
+        check("MUST FAIL: a rule quoting text no cited source holds",
+              has(problems, "the rule quotes 'paid out on Fridays only': the quoted text is not found verbatim"), True)
+        os.remove(os.path.join(d, "parts", "DR-PAY-1", "rules.tsv"))
+
+        # 8, through the check: a row's own text and notes.md
+        write_part(d, "DR-PAY-1", {"fields": [dict(files["fields"][0], shape="the shape Sharrwah needs")] + files["fields"][1:]})
+        open(os.path.join(d, "parts", "DR-PAY-1", "notes.md"), "w").write("DRF-PAY-3 is open until Yemen's market is read.\n")
+        mp, problems = run(d)
+        check("MUST FAIL: a row's shape naming Sharrwah, through the check", has(problems, "shape names Sharrwah as a subject"), True)
+        check("MUST FAIL: notes.md naming Yemen", has(problems, "notes.md: names Yemen"), True)
+
+
 def main():
     # the status rule, case by case (design, section 3, with the coordinator's rulings of 13 December)
     st = lambda **kv: M.compute_status(row("fields", **kv))
     S, P, I, O = "stated in a complete list", "stated on a page", "seen in an instance", "observed in a delivery or a run"
     A = "absent from a complete list at its commit"
-    check("meanings conflict: disputed, whatever else", st(shopify=f"a | {S}", salla=f"b | {S}", basis="standard",
+    check("meanings conflict: disputed, whatever else", st(shopify=f"a | {S}", salla=f"b | {S}", basis="standard: shopify, salla",
                                                            meanings="conflict"), "disputed")
-    check("meanings differ: varies", st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning", meanings="differ"), "varies")
+    check("meanings differ: varies", st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning: shopify, salla",
+                                        meanings="differ"), "varies")
     check("U2: one holds it, another is absent from its list: varies (presence differs), meanings same or not",
-          st(shopify=f"a | {S}", zid=f"- | {A}", basis="link", meanings="same"), "varies")
+          st(shopify=f"a | {S}", zid=f"- | {A}", basis="link: shopify", meanings="same"), "varies")
     check("U5: two hold it, Salla absent from its list: varies",
-          st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"- | {A}", basis="link", meanings="same"), "varies")
-    check("role alone: inferred", st(shopify=f"a | {S}", salla=f"b | {S}", basis="role", meanings="same"), "inferred")
+          st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"- | {A}", basis="link: shopify, woocommerce", meanings="same"), "varies")
+    check("role alone: inferred", st(shopify=f"a | {S}", salla=f"b | {S}", basis="role: shopify, salla", meanings="same"), "inferred")
+    check("every group role: inferred", st(shopify=f"a | {S}", salla=f"b | {S}", zid=f"c | {S}",
+                                          basis="role: shopify, salla; role: zid", meanings="same"), "inferred")
     check("two hold it, Salla among them, a basis other than role, meanings same: established",
-          st(shopify=f"a | {S}", salla=f"b | {P}", basis="standard", meanings="same"), "established")
+          st(shopify=f"a | {S}", salla=f"b | {P}", basis="standard: shopify, salla", meanings="same"), "established")
     check("U1: a cell seen in an instance holds it, as a stated one does",
-          st(shopify=f"a | {S}", zid=f"b | {I}", basis="declared meaning", meanings="same"), "established")
-    check("U1: a delivery holds it too", st(shopify=f"a | {O}", salla=f"b | {I}", basis="link", meanings="same"), "established")
-    check("role beside another basis can establish", st(shopify=f"a | {S}", zid=f"b | {S}", basis="role; link",
-                                                         meanings="same"), "established")
+          st(shopify=f"a | {S}", zid=f"b | {I}", basis="declared meaning: shopify, zid", meanings="same"), "established")
+    check("U1: a delivery holds it too", st(shopify=f"a | {O}", salla=f"b | {I}", basis="link: shopify, salla", meanings="same"),
+          "established")
+    check("a basis per holder group: two own descriptions agree, a third holder seen only in an instance by role: established",
+          st(shopify=f"a | {S}", salla=f"b | {S}", zid=f"c | {I}", basis="declared meaning: shopify, salla; role: zid",
+             meanings="same"), "established")
+    check("MUST NOT establish: the aligning group holds neither Salla nor Zid, though Salla holds it",
+          st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {S}",
+             basis="declared meaning: shopify, woocommerce; role: salla", meanings="same"), "open")
+    check("MUST NOT establish: an aligning group of one holder, the rest by role",
+          st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning: salla; role: shopify", meanings="same"), "open")
     check("two hold it, neither Salla nor Zid holds it: established (where held)",
-          st(shopify=f"a | {S}", woocommerce=f"b | {S}", basis="declared meaning", meanings="same"), "established")
-    check("Salla seen in an instance is among the holders: established",
-          st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {I}", basis="link", meanings="same"), "established")
-    check("MUST NOT establish: meanings not given", st(shopify=f"a | {S}", salla=f"b | {S}", basis="standard"), "open")
+          st(shopify=f"a | {S}", woocommerce=f"b | {S}", basis="declared meaning: shopify, woocommerce", meanings="same"), "established")
+    check("Salla seen in an instance is in the aligning group: established",
+          st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {I}", basis="link: shopify, woocommerce, salla",
+             meanings="same"), "established")
+    check("MUST NOT establish: meanings not given", st(shopify=f"a | {S}", salla=f"b | {S}", basis="standard: shopify, salla"), "open")
     check("MUST NOT establish: U4, no basis", st(shopify=f"a | {S}", salla=f"b | {S}", meanings="same"), "open")
-    check("nothing held: open", st(basis="declared meaning"), "open")
-    check("one platform holds it, no other: open", st(shopify=f"a | {S}", basis="declared meaning"), "open")
+    check("MUST NOT establish: a basis that names no platforms (the first run's form)",
+          st(shopify=f"a | {S}", salla=f"b | {S}", basis="standard; role", meanings="same"), "undecided:basis")
+    check("nothing held: open", st(), "open")
+    check("one platform holds it, no other: open", st(shopify=f"a | {S}", basis="declared meaning: shopify"), "open")
     check("no holder, one or more absent from a complete list: absent", st(shopify=f"- | {A}", salla=f"- | {A}"), "absent")
     check("absent beside not held: absent", st(zid=f"- | {A}"), "absent")
     check("MUST NOT be absent: a holder beside an absent cell is varies", st(shopify=f"a | {S}", zid=f"- | {A}"), "varies")
+    check("the basis's groups", M.basis_groups("declared meaning: shopify, salla; role: zid"),
+          [("declared meaning", ["shopify", "salla"]), ("role", ["zid"])])
     check("a malformed cell", st(shopify="a"), "undecided:cells")
 
     with tempfile.TemporaryDirectory() as d:
@@ -186,7 +323,7 @@ def main():
         check("MUST FAIL: an open row without closes_by", has(problems, "names what would close it"), True)
 
         # MUST FAIL: a basis off the closed list, and a held cell with no evidence
-        bad = dict(files["fields"][0], basis="similar name")
+        bad = dict(files["fields"][0], basis="similar name: shopify, salla")
         bad2 = dict(files["fields"][1], evidence=files["fields"][1]["evidence"].split(" ;; ")[0])
         write_part(d, "DR-PAY-1", {"fields": [bad, bad2, files["fields"][2]]})
         mp, problems = run(d)
@@ -357,6 +494,9 @@ def main():
         open(nf, "w").write("DRF-PAY-3 is open until a capture.\n")
         mp, problems = run(d)
         check("prose naming an open row as open passes", problems, [])
+
+    # the fixes after the first record's run (14 December)
+    first_run_fixes()
 
     # EXAMPLE.md's rows pass the check (DRB-4), and the merge runs as a script under -I (DRB-16)
     import subprocess

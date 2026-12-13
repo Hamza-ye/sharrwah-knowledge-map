@@ -1,7 +1,7 @@
 # Tests method/domain_statements.py (studies/class-model/briefs/DR-domain-design.md, section 4, step 4) on made-up
 # selection rows, evidence rows and statements. Each test names its rule; MUST FAIL marks a text that must not match.
 # Run: python3 -I method/test_domain_statements.py
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import domain_statements as D
 
@@ -163,6 +163,49 @@ def main():
           K.check_key({"item": "conditional-webhooks category.updated", "key": D.translate(src, loc)[0]})[0], True)
     check("MUST FAIL: a list row with another list's label",
           K.check_key({"item": "webhooks category.updated.extra", "key": D.translate(src, loc)[0]})[0], False)
+
+    # a statement over several lines: the run of lines that holds it whole (L<n>-L<m>)
+    lines = ["intro", "You can reach bank accounts via :", "", "Payments > Bank accounts", "end"]
+    check("a quote on one line is that line", D.quote_lines(lines, "reach bank accounts")[0], (2, 2))
+    check("a quote over lines (an empty line between) is the shortest run that holds it",
+          D.quote_lines(lines, "You can reach bank accounts via : Payments > Bank accounts")[0], (2, 4))
+    check("MUST FAIL: a quote on two lines is no one line", D.quote_lines(["a b", "a b"], "a b"), (None, "the quote is on 2 lines of the file, not one"))
+    check("MUST FAIL: a quote no line or run holds", D.quote_lines(lines, "Payments > Cards")[0], None)
+    key, note = D.translate("https://help.zid.sa/bank-accounts/", "intro",
+                            "يمكنك الوصول الى الحسابات البنكية من خلال : إدارة طرق الدفع > الحسابات البنكية")
+    k = K.parse_key(key)
+    check("a help page's statement over three lines is cited L<n>-L<m>, and its whole text is the item it holds",
+          (note, bool(k and re.match(r"^L\d+-L\d+$", k["loc"])),
+           K.check_key({"item": "يمكنك الوصول الى الحسابات البنكية من خلال : إدارة طرق الدفع > الحسابات البنكية", "key": key})[0]),
+          ("", True, True))
+    check("a key of this repository is pinned at the commit that last changed the file, not at HEAD",
+          k["commit"], K.last_change("sharrwah-knowledge-map", k["path"]))
+
+    # a translation key: written in its locator as key "<key>", or without its parents
+    key, note = D.translate("observed-sa@145f137:structures/salla/dashboard-translations/en/settings.json",
+                            'key "shipping/shipping.cod" (settings centre section, items.jsonl line 746)')
+    check("a locator `key \"<key>\"` is the translation's flat key",
+          (note, K.parse_key(key)["loc"], K.check_key({"item": "Cash on delivery", "key": key})[0]), ("", "/shipping~1shipping.cod", True))
+    key, note = D.translate("observed-sa@145f137:structures/salla/dashboard-translations/ar/payments.json", "apply_policy_desc")
+    check("a translation key written without its parents is found at the one place that holds it",
+          (note, K.parse_key(key)["loc"]), ("", "/gateway_settings/apply_policy_desc"))
+    check("MUST FAIL: a translation key no place holds gives no key",
+          D.translate("observed-sa@145f137:structures/salla/dashboard-translations/ar/payments.json", "no_such_key_anywhere")[0], "")
+
+    # Salla's settings center holds only translation keys: each label is cited in the translations it names
+    sc = "observed-sa@b0bd0b163:structures/salla/settings-center/demo@en/items.jsonl"
+    quote = ("section: Shipping label cost deduction [orders/shipping-label-deduction]; kind: s:item; id: method; "
+             "label: How to deduct shipping label costs [orders/shipping-label-deduction#method.label]")
+    key, note = D.translate(sc, "line 582", quote)
+    keys = key.split(" ;; ")
+    check("a settings-center row is cited at the translations of each key it and its statement name, en then ar",
+          (note, [K.parse_key(x)["path"].split("/")[-2:] for x in keys][:2], len(keys)),
+          ("", [["en", "settings.json"], ["ar", "settings.json"]], 4))
+    check("the label's English words are held at the label's key",
+          any(K.check_key({"item": "How to deduct shipping label costs", "key": x})[0] for x in keys), True)
+    check("MUST FAIL: the label's words at the settings-center row itself (it holds only the key)",
+          K.check_key({"item": "How to deduct shipping label costs",
+                       "key": D.translate(sc.replace("items.jsonl", "items.jsonl"), "line 582 pointer /label")[0] or "x"})[0], False)
 
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))

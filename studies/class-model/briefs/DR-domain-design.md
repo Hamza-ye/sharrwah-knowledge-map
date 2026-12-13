@@ -89,12 +89,14 @@ The record each item serves is an agent's assignment: a reading, reviewed, never
 In this order, the first that applies:
 - **disputed:** `meanings` is `conflict`. The evidence conflicts, between references or within one;
 - **varies:** `meanings` is `differ`, or presence differs: at least one platform holds the item and at least one is absent from a complete list at its commit. A Salla or Zid absence falls here. Each meaning is kept with its scope, and none is the class's default;
-- **inferred:** the only basis is `role`, a reading. It can't be established;
-- **established:** two or more platforms hold it, the basis is standard, link or declared meaning, `meanings` is `same`, and Salla or Zid is among the holders wherever either holds it. Differences of shape go in `shape`, not in the status. On a `declared meaning` row, each holder's evidence item must carry its description, checked by script;
+- **inferred:** every group of the basis is `role`, a reading. It can't be established;
+- **established:** one group of the basis, of standard, link or declared meaning, names two or more of the platforms that hold the item, `meanings` is `same`, and that group names Salla or Zid wherever either holds the item. Holders in other groups count as holding, and the basis lists them. Differences of shape go in `shape`, not in the status. On a `declared meaning` group, each of its holders' evidence items must carry its own description: its extract row's, its source's, or, for an item cited by a statement's `cite_key`, the item itself, a verbatim phrase of the platform's statement. This is checked by script;
 - **absent:** no platform holds the item, and at least one is absent from a complete list at its commit. It is known, so it needs no `closes_by`;
 - **open:** none of the above: not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), a market's practice, or Sharrwah's own decision.
 
 Market scope is a column, not a status. "varies" is between platforms.
+
+**The basis** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid`. Groups are separated by `;` and platforms by `,`. Every platform it names holds the item. Wherever two or more hold it, each holder is named in exactly one group (settled on 12 December, after money's run: one basis for a whole row let a single holder seen only in an instance make every row `role`).
 
 **Alignment, on a closed list of bases:**
 - `standard`: both platforms name the same external list, such as ISO 4217;
