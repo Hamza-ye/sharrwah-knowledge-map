@@ -1,16 +1,18 @@
 # Run sheet: the rest of the event and extension contract (`ext`)
 
-Read with `DR-domain.md`, which this sheet completes. Selection: `select/ext.tsv`, `select/ext-parts.tsv`. The records are the coordinator's, listed for the founder's veto.
+Read with `DR-domain.md`, which this sheet completes. Selection: `select/ext.tsv`, `select/ext-parts.tsv`. The records are the coordinator's.
 
 ## Parts and records
 
 | Part | Records |
 | --- | --- |
-| `EXT-B` | DR-EXT-4 the webhook subscription and its delivery; DR-EXT-5 the app installation and its authorization. DR-EXT-3, an app's authority over money, is money's slice of DR-EXT-5 and keeps its rows: point to them, rewrite none |
+| `EXT-B` | DR-EXT-4 the webhook subscription and its delivery (a grouping: each platform's records under it stay apart, joined only on a basis); DR-EXT-5 the app installation and its authorization. DR-EXT-3 holds money's app scopes and the staff permissions on money (DRA-EXT-11 to DRA-EXT-18), as corrected by `review/money.tsv`: point to them, rewrite none |
 
 ## Who owns an item that touches two parts or hubs
 
 - Each record's own events are in that record's `events.tsv`. EXT-B states how subscription and delivery work, not every topic.
+- The scopes reader returns app scopes and staff permissions together. App scopes and an app's authority are DR-EXT-5's. Staff permissions are DR-STO-4's.
+- An app scope that gates an action on another hub's record is written as an actor row there, by the part that owns the record (`DR-domain.md`, "Across records"). DR-EXT-5 states how scopes are requested, granted, changed and revoked.
 
 ## What your rows should let a reader answer
 

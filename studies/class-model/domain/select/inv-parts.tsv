@@ -1,0 +1,10 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+INV	CM-INV-001	stock quantities: DR-INV-1
+INV	CM-INV-002	inventory history: DR-INV-3's log
+INV	CM-INV-003	counts and stocktakes: a kind of DR-INV-3
+INV	CM-INV-004	low stock: an event of DR-INV-1
+INV	CM-INV-005	locations: DR-INV-2
+INV	CM-INV-006	transfers and inventory shipments: DR-INV-3
+INV	CM-INV-007	purchase orders and suppliers: DR-INV-5
+INV	CM-INV-008	stock held for unpaid orders: a part of DR-INV-1
+INV	CM-CAT-012	the coordinator's ruling of 13 December: moved from CAT; a product's cost is INV's (DR-run-inv.md:16), on Shopify a field of the inventory item: DR-INV-4

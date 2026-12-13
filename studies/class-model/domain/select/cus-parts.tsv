@@ -1,0 +1,16 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+CUS	CM-CUS-001	customer records: DR-CUS-1
+CUS	CM-CUS-002	segments and groups: DR-CUS-2
+CUS	CM-CUS-003	bulk actions on customers: actions on DR-CUS-1
+CUS	CM-CUS-004	merging customers: a transition of DR-CUS-1
+CUS	CM-CUS-005	blocking customers: a state of DR-CUS-1
+CUS	CM-CUS-006	flagging non-serious customers: a field or state of DR-CUS-1
+CUS	CM-CUS-007	marketing consent: fields of DR-CUS-1
+CUS	CM-CUS-008	addresses: a relation of DR-CUS-1
+CUS	CM-CUS-010	customer accounts: DR-CUS-1's account, its fields and states (DR-run-cus.md:9)
+CUS	CM-CUS-011	third-party sign-in: DR-CUS-1's sign-in, and a row of its settings.tsv (DR-run-cus.md:13)
+CUS	CM-CUS-012	reCAPTCHA at sign-in: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13); kept here by the coordinator's ruling of 13 December
+CUS	CM-CUS-013	WhatsApp verification codes: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+CUS	CM-TRU-007	customer data requests and erasure: events on DR-CUS-1
+CUS	CM-TRU-005	the coordinator's ruling of 13 December: customers' personal data, privacy settings and consent: DR-CUS-1's consent fields and settings rows (question 4)
+CUS	CM-TRU-006	the coordinator's ruling of 13 December: privacy settings and cookie consent: DR-CUS-1's consent and the store's settings rows for it (question 4)

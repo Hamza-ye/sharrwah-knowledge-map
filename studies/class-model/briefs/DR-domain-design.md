@@ -91,7 +91,7 @@ In this order, the first that applies:
 - **inferred:** every group of the basis is `role`, a reading. It can't be established;
 - **established:** one group of the basis, of standard, link or declared meaning, names two or more of the platforms that hold the item, `meanings` is `same`, and that group names Salla or Zid wherever either holds the item. Holders in other groups count as holding, and the basis lists them. Differences of shape go in `shape`, not in the status. On a `declared meaning` group, each of its holders' evidence items must carry its own description: its extract row's, its source's, or, for an item cited by a statement's `cite_key`, the item itself, a verbatim phrase of the platform's statement. This is checked by script;
 - **absent:** no platform holds the item, and at least one is absent from a complete list at its commit. It is known, so it needs no `closes_by`;
-- **open:** none of the above: not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), a market's practice, or Sharrwah's own decision.
+- **open:** none of the above: not held enough to say. `closes_by` names what would close it: a capture, law (the founder's, with a lawyer), or a market's practice. A product's own choice never closes a domain row: the domain holds nothing of any product's choices (section 6), so a decision that rests on an open row is traced from the decision side (inspection-DRC.md, DRC-15).
 
 Market scope is a column, not a status. "varies" is between platforms.
 

@@ -1,0 +1,74 @@
+# The rest of the event and extension contract (design, section 5, item 1, line 151), for the run sheet
+# briefs/DR-run-ext.md, whose records, ids and names govern: EXT-B (DR-EXT-4 the webhook subscription and its delivery,
+# DR-EXT-5 the app installation and its authorization). DR-EXT-3 holds money's app scopes and the staff permissions on
+# money: point to them, rewrite none.
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its
+# headers were brought to the run sheet (inspection-DRC.md, DRC-1), and the second capture of Shopify's webhook-subscription
+# answers, which repeats the first's shape, was dropped (DRC-16). Each named_in cell begins with the record it is chosen
+# for. A row marked "reading" is the selecting agent's, not the design's; the record each identifier serves is an
+# assignment, a reading throughout, never a pairing across platforms. A row another part also selects names, in named_in,
+# the run-sheet line that says who owns which of its items (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# EXT-B). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:WebhookSubscription	1	EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AppInstallation	1	EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:App	0	EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AccessScope	0	EXT-B	DR-EXT-5: capabilities.tsv:315 CM-API-003 (Access scopes)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:StorefrontAccessToken	1	EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization); a token, with its own id
+shopify	list	webhook-subscription-answers/demo-fake-dev-store@2026-11-02		EXT-B	DR-EXT-4: design:37 (event lists); the subscriptions as answered; the subscriptions made, made after the scopes were granted, and deleted; one answer per batch of aliased mutations, one alias per topic. The second capture, @2026-11-02_2026-11-03 (the order journeys' subscriptions), answers the same mutations with the same 15 JSON paths once its aliases are set aside, and is no longer named (DRC-16)
+shopify	list	app-install-consent/collabs@capture-plus		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization); the consent an installation asks
+shopify	list	app-install-consent/marketplace-connect@capture-plus		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization)
+shopify	list	app-install-consent/search-and-discovery@capture-plus		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization)
+shopify	scopes	all		EXT-B	DR-EXT-5: design:37 (dev-dashboard-scopes); reading (the selecting agent's, 13 December): the same row as money.tsv's EXT; also in sto.tsv (STO) and money.tsv (EXT): DR-run-ext.md:14, app scopes and an app's authority are DR-EXT-5's (here the Dev Dashboard's scopes); staff permissions are DR-STO-4's (here the admin permission tree). The scopes reader takes `all` only: the selection can't take the scopes apart
+shopify	delivery	app/scopes_update		EXT-B	DR-EXT-5: design:37 (deliveries); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+shopify	topic	app/uninstalled		EXT-B	DR-EXT-5: design:37 (cli-webhook-topics); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	openapi	POST /webhooks/subscribe		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	openapi	GET /webhooks		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	openapi	PUT /webhooks/{id}		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	openapi	DELETE /webhooks/unsubscribe		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	openapi	GET /webhooks/events		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	openapi	POST /exchange-authority/v1/introspect		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization) (Token Introspect)
+salla	openapi	GET /apps/{app_id}/settings		EXT-B	DR-EXT-5: capabilities.tsv:312 CM-APP-010 (App settings)
+salla	openapi	POST /apps/{app_id}/settings		EXT-B	DR-EXT-5: capabilities.tsv:312 CM-APP-010 (App settings)
+salla	answer	GET api.salla.dev/admin/v2/webhooks		EXT-B	DR-EXT-4: capabilities.tsv:321 CM-API-009 (Webhooks set up in the admin)
+salla	answer	GET api.salla.dev/admin/v2/webhooks/events		EXT-B	DR-EXT-4: capabilities.tsv:321 CM-API-009 (Webhooks set up in the admin)
+salla	answer	GET api.salla.dev/partners/v1/api/app/{id}/webhooks		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks); an app's webhooks, in the partners' portal
+salla	answer	POST api.salla.dev/partners/v1/api/app/{id}/webhooks		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+salla	answer	GET api.salla.dev/partners/v1/api/app/{id}/webhooks/secret-regenerate		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks); the signing secret
+salla	answer	GET api.salla.dev/marketplace/v2/apps/installed		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps) (Installed apps)
+salla	answer	GET api.salla.dev/marketplace/v2/apps/installed/statuses		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+salla	answer	GET api.salla.dev/marketplace/v2/apps/installed/e-1793945445		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); one installation, by its id
+salla	answer	GET api.salla.dev/marketplace/v2/apps/installed/e-1793945445/history		EXT-B	DR-EXT-5: capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	answer	GET api.salla.dev/marketplace/v2/apps/installed/e-1793945445/settings		EXT-B	DR-EXT-5: capabilities.tsv:312 CM-APP-010 (App settings)
+salla	answer	POST api.salla.dev/marketplace/v2/apps/installed/e-1793945445/token/authorize		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization)
+salla	answer	POST api.salla.dev/marketplace/v2/apps/{id}/install		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+salla	delivery	app.installed		EXT-B	DR-EXT-5: design:38 (app-webhook-deliveries); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	delivery	app.store.authorize		EXT-B	DR-EXT-5: design:38 (app-webhook-deliveries); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	delivery	app.uninstalled		EXT-B	DR-EXT-5: design:38 (app-webhook-deliveries); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	delivery	app.settings.updated		EXT-B	DR-EXT-5: design:38 (app-webhook-deliveries); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	topic	app.trial.started		EXT-B	DR-EXT-5: design:38 (portal-webhook-events); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	topic	app.trial.expired		EXT-B	DR-EXT-5: design:38 (portal-webhook-events); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+salla	topic	app.subscription.started		EXT-B	DR-EXT-5: design:38 (portal-webhook-events); capabilities.tsv:306 CM-APP-004 (App lifecycle events)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/014-docs.zid.sa		EXT-B	DR-EXT-4: design:39 (webhooks); Create Webhook
+zid	openapi	20261012T045101Z-q1-zid-sources/items/022-docs.zid.sa		EXT-B	DR-EXT-4: design:39 (webhooks); Delete Webhook By subscriber
+zid	openapi	20261012T045101Z-q1-zid-sources/items/032-docs.zid.sa		EXT-B	DR-EXT-4: design:39 (webhooks); Health Summary
+zid	openapi	20261012T045101Z-q1-zid-sources/items/055-docs.zid.sa		EXT-B	DR-EXT-4: design:39 (webhooks); Recover Broken Webhooks
+zid	page	https://docs.zid.sa/webhook-health-tracking-2197281m0.md		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks); a page with no OpenAPI block; reading (the selecting agent's, 13 December)
+zid	page	https://docs.zid.sa/zid-app-activation-oauth-policy-2422816m0.md		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization); a page with no OpenAPI block
+zid	page	https://docs.zid.sa/merchant-activation.md		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization); a page with no OpenAPI block
+zid	answer	GET hermod.zid.sa/v1/managers/market/apps/		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+zid	answer	GET hermod.zid.sa/v1/managers/market/apps/16		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); one app, by its id
+zid	answer	POST hermod.zid.sa/v1/managers/market/apps/install-js/16		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); an installation
+zid	answer	GET hermod.zid.sa/v1/market/md/uninstallation-reasons		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps)
+woocommerce	schema	WC_REST_Webhooks_Controller		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+woocommerce	table	wc_webhooks		EXT-B	DR-EXT-4: design:40 (the literal SQL)
+woocommerce	table	woocommerce_api_keys		EXT-B	DR-EXT-5: design:40 (the literal SQL); capabilities.tsv:314 CM-API-002 (App authorization): the REST API keys
+woocommerce	answer	* GET ?rest_route=/wc-admin/plugins/installed		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); reading (the selecting agent's, 13 December): plugins installed on the store
+woocommerce	answer	* GET ?rest_route=/wc-admin/plugins/active		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); reading (the selecting agent's, 13 December)
+woocommerce	answer	* POST ?rest_route=/wc-admin/plugins/install		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); reading (the selecting agent's, 13 December)
+bigcommerce	page	rest/integrations/webhooks.md		EXT-B	DR-EXT-4: capabilities.tsv:320 CM-API-008 (Webhooks)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/iac/apps		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); the store's apps, as answered
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/iac/apps/58914/express_install		EXT-B	DR-EXT-5: capabilities.tsv:303 CM-APP-001 (Apps); an installation
+bigcommerce	page	rest/admin/authentication-apis/storefront-api-tokens/overview.md		EXT-B	DR-EXT-5: capabilities.tsv:314 CM-API-002 (App authorization)

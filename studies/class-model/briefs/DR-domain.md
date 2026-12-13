@@ -1,6 +1,6 @@
 # Brief: the domain's records (Stage 4A)
 
-**What this is.** A brief for one agent, one part of three. Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading. You state how the commerce platform class handles the records your run sheet names, from what the five reference platforms hold: Shopify, Salla, Zid, WooCommerce and BigCommerce. You state the class's *how*: its records, fields, states, events, extension points, settings, rules, qualities and actors. You don't design anything, and you don't say what any platform, or anyone, should do. **An answer says what the records state, and stops there. "Not stated" is an answer.**
+**What this is.** A brief for one agent, working one part of a run sheet. Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading. You state how the commerce platform class handles the records your run sheet names, from what the five reference platforms hold: Shopify, Salla, Zid, WooCommerce and BigCommerce. You state the class's *how*: its records, fields, states, events, extension points, settings, rules, qualities and actors. You don't design anything, and you don't say what any platform, or anyone, should do. **An answer says what the records state, and stops there. "Not stated" is an answer.**
 
 ## Your run sheet
 
@@ -12,27 +12,33 @@ The message that starts you names your **run sheet**, `studies/class-model/brief
 Each record has its own folder, `studies/class-model/domain/parts/<record id>/`.
 - Write only into your part's record folders. Where a record already holds rows from an earlier run, add to it: never rewrite or renumber another run's rows.
 - If you find a thing that needs a record of its own, propose it in `notes.md` instead of creating it.
-- **What a record is.** A thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. The run sheet names any record that is a grouping instead. Everything else is a field, state, rule or actor of a record.
+- **What a record is.** A thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. The run sheet names any record that is a grouping instead: under a grouping, each platform's records stay apart, joined only on a basis. Everything else is a field, state, rule or actor of a record.
+- **Record names are the coordinator's labels,** some of them one platform's type names. Name the class's items from what the platforms declare in common, and give each platform's own name in its cell.
 - **`cap_ids`.** A record's `cap_ids` in its `records.tsv` are the capabilities of your part, from `select/<selection>-parts.tsv`, that the record serves. This is your reading: list it in `notes.md`.
 
 **Ids.**
 - Item ids run per hub across all its records: `DRF-ORD-1`, `DRF-ORD-2` and so on for all the ORD records' fields.
 - The same goes for `DRS-` (states), `DRE-` (events), `DRX-` (extension points), `DRT-` (settings), `DRR-` (rules), `DRA-` (actors) and `DRQ-` (qualities).
-- Continue after the highest id the hub already has.
+- Continue after the highest id the hub already has, unless your run sheet gives your part its own range: then use that range.
 - Each row's `record` column names its record.
 
 **Across records.**
 - A field that points to a record of another hub is a field of kind relation, naming the target by the platform's own type.
 - A record's own events go in its own `events.tsv`.
 - Settings that only one record has go in its own `settings.tsv`. Settings of the store at large are `CFG`'s.
+- **A permission or a scope.** A staff permission or an app scope that gates an action is written as an actor row in the record the action acts on, by the part that owns that record. The records of roles (STO) and of an app's authorization (EXT) state how permissions and scopes are grouped, granted and limited; they don't list every permission. The permission lists stay at their keys, counted.
+- A thing that no record of your run holds (a channel, a discount, a tax, a gift card) is named by its platform's own type in a relation field. If it seems to need a record, propose it in `notes.md`.
+- **One item, one part.** Never write the same platform item in two parts or two records. Where your extract holds an item that your run sheet gives to another record, or that an earlier run already wrote, leave it, and name it in `notes.md` if it matters. The merge refuses a field, state, event, extension point, setting or actor written twice.
 
 ## What you read, in this order
 
 1. **Your identifiers:** `studies/class-model/domain/select/<selection>.tsv`, the rows whose `part` is yours.
 2. **Your extract rows:** run `python3 -I method/domain_extract.py --show <selection> --part-name <your part>`. Each row holds an item's type, its description, its surface and its key.
+   - An answer's extract row shows the first value seen, as an example. Where its path runs through an array (`[]`), read the answer at its key, every element, before naming what it holds: one array's elements may be different things (wallets by type, statuses by slug).
 3. **Relation targets:** `studies/class-model/domain/extract/skeleton/<platform>.tsv`, for the targets of your records' relations, one hop away.
-4. **Your statements:** `studies/class-model/domain/select/<selection>-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities: for Shopify, WooCommerce and BigCommerce, those that name one of your identifiers (an identifier that is also an ordinary word counts only in code form); for Salla and Zid, every statement on those capabilities. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. Where the column holds several keys joined by ` ;; `, cite only the one whose value holds your phrase. The evidence item is a phrase of the statement, quoted word for word. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `<selection>-<your part>-misses.tsv` counts what wasn't selected.
+4. **Your statements:** `studies/class-model/domain/select/<selection>-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities. Your run sheet says which rules selected them, and so which platforms' statements you have; its `selected_by` column says it row by row. Where a platform's statements were not selected, its cells say what its extract rows hold, not what its statements might. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. Where the column holds several keys joined by ` ;; `, cite only the one whose value holds your phrase. The evidence item is a phrase of the statement, quoted word for word. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `<selection>-<your part>-misses.tsv` counts what wasn't selected.
 5. **Where something is held:** `studies/class-model/domain/matrix.tsv`, only when an extract row isn't enough.
+   - **Before writing `not held`,** search your part's extract and the platform's skeleton (`extract/skeleton/<platform>.tsv`) for the item under any name: a type your selection didn't name can still hold it. Say in `notes.md` where you looked.
 6. **A source itself:** only through a row's key, when you need its full text. `python3 -I method/domain_keys.py` explains how a key is read, in its docstring.
 
 Evidence repositories are read-only. Run Python with `python3 -I`.
@@ -52,6 +58,8 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - absent from a complete list at its commit;
   - not held"
 - **Absence.** A cell may say "absent from a complete list at its commit" only by citing one of the lists in `studies/class-model/domain/select/complete-lists.tsv` that doesn't name the item. "Absence from an answer is not absence from the platform."
+  - A list is complete only for what it lists: its row in `complete-lists.tsv` states its bound (one page's operations, one store's answer, one version's API).
+  - Search the list for the item under any name the platform uses. An item held under another name is held.
 - **Where fields come from.** "A record's fields come from its platform's admin or merchant API reference." The theme engine, App Functions, the storefront, an instance or a delivery are evidence "for an event, or for a view of the record".
 - **The bases,** a closed list:
   - "`standard`: both platforms name the same external list, such as ISO 4217";
@@ -65,17 +73,19 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`.
   - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
   - **Never join two platforms' items because their names look alike** (this brief's own rule).
-- **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty.
+- **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty, with one exception below.
+- **A platform that contradicts itself.** Where one platform's own sources state different values for one item, cite every one of them in its cell and in the evidence, and say so in the row's text and in `notes.md`. Write `meanings` `conflict`, even if it is the row's only holder. Never cite one value and leave the other.
 - **Naming the class's items.** "they are named from what the platforms declare in common, with Salla or Zid read beside Shopify, as the extent's anchor read both; they are never named from the deepest extract alone". In `notes.md`, give the count of your record's class items that Shopify alone holds.
 - **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted." Give that count in `notes.md`.
 - **Qualities.** Commitments, bounds, attestations, and how data is kept, as stated on your records, go in `qualities.tsv`. `rules.tsv` keeps only the class's own rules and bounds.
 - **Don't pair records by name.** A platform's record that a different party receives isn't the same record as one the merchant receives. Salla's settlement to a dropshipping partner is one example; Shopify's payout to the merchant is another. Keep each in its own place, and say in `notes.md` where they differ.
+  - Join only items of the same kind (a record with a record, a field with a field, a permission with a permission) whose own descriptions state the same purpose and the same party. A balance that a platform states is for its own services is not a balance of the merchant's sales. A permission that gates an action is not the field that records who took it.
 - **Nothing from outside the platforms.** No row's text and no `notes.md` names Sharrwah's choices or anything decided for it: Yemen, the founder, a decision by number, the plan's gates, or the subject ids. You state what the platforms hold, and nothing else. The check enforces it.
-- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by`, one of `capture`, `law`, `market practice` or `Sharrwah's decision`, exactly as the template lists them.
+- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by` as `capture`, `law` or `market practice`.
 
 ## What your rows should let a reader answer
 
-Your run sheet lists the questions. They are the coordinator's, listed for the founder's veto. Answer each in the `notes.md` of the record it concerns, in a few lines, pointing only to row ids. "Open" names only rows whose status is open. Otherwise, write "not answered by these rows".
+Your run sheet lists the questions. They are the coordinator's. Answer each in the `notes.md` of the record it concerns, in a few lines, pointing only to row ids. Name the platforms behind each claim, and don't state of the class what only some platforms hold. Where a platform's cells are `not held` because none of its statements was selected, say that, not that the platform holds nothing. "Open" names only rows whose status is open. Otherwise, write "not answered by these rows".
 
 ## Before you finish
 

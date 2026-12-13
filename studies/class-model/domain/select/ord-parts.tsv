@@ -1,0 +1,50 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+ORD-A	CM-ORD-001	the order: DR-ORD-1, with its line items, DR-ORD-2
+ORD-A	CM-ORD-002	order editing: changes to DR-ORD-1 and DR-ORD-2, and the buyer's requests
+ORD-A	CM-ORD-003	order statuses: DR-ORD-1's states, the payment status apart (money's, DR-run-ord.md:18)
+ORD-A	CM-ORD-004	cancellation: a transition of DR-ORD-1
+ORD-A	CM-ORD-005	orders the merchant creates: DR-ORD-7, the draft order
+ORD-A	CM-ORD-006	risk: a field and an event of DR-ORD-1
+ORD-A	CM-ORD-007	assignment to staff: a relation of DR-ORD-1
+ORD-A	CM-ORD-008	invoices issued for an order: DR-ORD-8
+ORD-A	CM-ORD-009	printed order documents: DR-ORD-8, the store's document to its buyer; a reading
+ORD-A	CM-ORD-010	order receiving settings: rows of DR-ORD-1's settings.tsv
+ORD-A	CM-ORD-011	order tags: fields of DR-ORD-1
+ORD-A	CM-ORD-012	deleting orders: a transition of DR-ORD-1
+ORD-A	CM-ORD-013	notes and comments: fields of DR-ORD-1
+ORD-A	CM-ORD-014	reorder: DR-ORD-1 made from another
+ORD-A	CM-ORD-015	payment status: money's, in DR-ORD-1 and DR-EXT-1 (DR-run-ord.md:18): point to it, write none of it
+ORD-A	CM-CHK-001	checkout: DR-ORD-3
+ORD-A	CM-CHK-002	cart: DR-ORD-3
+ORD-A	CM-CHK-005	cart and checkout validation: an extension point of DR-ORD-3
+ORD-A	CM-CHK-006	cart transform: an extension point of DR-ORD-3 and DR-ORD-2
+ORD-A	CM-CHK-007	abandoned checkouts and carts: DR-ORD-3's states
+ORD-A	CM-CHK-008	quick checkout: a way into DR-ORD-3
+ORD-A	CM-CHK-009	order options and custom fields: fields of DR-ORD-1
+ORD-A	CM-CHK-010	persistent cart: DR-ORD-3 kept on the account
+ORD-A	CM-CHK-011	order limits: rules on DR-ORD-3
+ORD-A	CM-CHK-012	tipping: a line or amount of DR-ORD-1
+ORD-B	CM-SHP-009	order fulfilment: DR-ORD-4, the work assigned to a place, and DR-ORD-5, the fulfilment or shipment
+ORD-B	CM-SHP-001	shipping setup: DR-ORD-9, the shipping zone and rate
+ORD-B	CM-SHP-004	third-party calculated rates: DR-ORD-10, the carrier service that quotes DR-ORD-9's rates
+ORD-B	CM-SHP-002	shipping labels: a part of DR-ORD-5
+ORD-B	CM-SHP-005	order routing: assigns DR-ORD-4 to a place (DR-run-ord.md:22)
+ORD-B	CM-SHP-006	local pickup and delivery: kinds of DR-ORD-5
+ORD-B	CM-SHP-007	local pickup: a kind of DR-ORD-5
+ORD-B	CM-SHP-008	local delivery: a kind of DR-ORD-5
+ORD-B	CM-SHP-010	fulfilment batching: DR-ORD-4's
+ORD-B	CM-SHP-011	fulfilment services: DR-ORD-10
+ORD-B	CM-SHP-013	delivery customization: an extension point of DR-ORD-9's delivery options
+ORD-B	CM-SHP-014	fulfilment constraints: an extension point of DR-ORD-4
+ORD-B	CM-SHP-015	carriers: DR-ORD-10
+ORD-B	CM-SHP-017	shipment tracking: DR-ORD-5's tracking
+ORD-B	CM-SHP-019	delivery option generators: an extension point of DR-ORD-9
+ORD-B	CM-SHP-024	a shipment received by another person: DR-ORD-5
+ORD-B	CM-RET-001	returns and refunds: DR-ORD-6; a refund's money record is DR-PAY-1's (DR-run-ord.md:20)
+ORD-B	CM-RET-002	refunds: the outcome of DR-ORD-6; the refund record is DR-PAY-1's (DR-run-ord.md:20)
+ORD-B	CM-RET-003	returns and exchanges: DR-ORD-6
+ORD-B	CM-RET-004	the coordinator's ruling of 13 December, which keeps it here: a buyer's request to withdraw from an order (DR-ORD-1), which the merchant reviews; it moves the order, as ORD-B's question 2 asks
+ORD-B	CM-SHP-016	the coordinator's ruling of 13 December: Salla's shipping routes, which control the shipping options a buyer sees at checkout: DR-ORD-9
+ORD-B	CM-SHP-012	the coordinator's ruling of 13 December: the fulfilment network, a service that stores stock and fulfils orders: DR-ORD-10
+ORD-B	CM-SHP-018	the coordinator's ruling of 13 December: the delivery promises the store makes, with their settings: DR-ORD-9's delivery options
+ORD-B	CM-INV-009	the coordinator's ruling of 13 December: moved from INV; which place stock is withdrawn from for an order is ORD-B's (DR-run-ord.md:22, DR-run-inv.md:15): DR-ORD-4

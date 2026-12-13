@@ -1,0 +1,269 @@
+# The order's selection (studies/class-model/briefs/DR-domain-design.md, section 5, item 2, line 158), for the run sheet
+# briefs/DR-run-ord.md, whose records, ids and names govern: ORD-A (DR-ORD-1 the order, DR-ORD-2 the line item, DR-ORD-3 the
+# checkout or cart, DR-ORD-7 the draft order, DR-ORD-8 the invoice or credit note), ORD-B (DR-ORD-4 the fulfilment order,
+# DR-ORD-5 the fulfilment or shipment, DR-ORD-6 the return, DR-ORD-9 the shipping zone and rate, DR-ORD-10 the carrier or
+# fulfilment service).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1). Each named_in cell begins with the record it is
+# chosen for. A row marked "reading" is the selecting or the fixing agent's, as it says, not the design's; the record each
+# identifier serves is an assignment, a reading throughout, never a pairing across platforms. A row another part also
+# selects names, in named_in, the run-sheet line that says who owns which of its items (DRC-4).
+# The Functions schemas are named by their root types, one hop (design, section 4, step 3), not by `:*` (every type of the
+# schema; DRC-16). Salla's Order Reservations moved to cat.tsv with CM-SEL-004, and Salla's stock relocation and
+# withdrawal strategy came here from inv.tsv with CM-INV-009 (the coordinator's rulings of 13 December).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held), `page` (a held API reference page
+# with no OpenAPI block) and `store-api`; method/domain_extract.py reads all three at this commit (`--show` prints no
+# `not read` line for ORD-A or ORD-B). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Order	0	ORD-A	DR-ORD-1: design:158 (the order, from checkout through fulfilment to return and refund); hops 0, as money.tsv: Order has 154 fields, so its state enums are named apart; also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's already, written by money (DR-run-ord.md:18): point to them
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderDisplayFulfillmentStatus	0	ORD-A	DR-ORD-1: capabilities.tsv:100 CM-ORD-003 (Order statuses); the state enum of Order.displayFulfillmentStatus
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderCancelReason	0	ORD-A	DR-ORD-1: capabilities.tsv:101 CM-ORD-004 (Order cancellation); the enum of Order.cancelReason
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderCancellation	0	ORD-A	DR-ORD-1: capabilities.tsv:101 CM-ORD-004 (Order cancellation); Order.cancellation
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderReturnStatus	0	ORD-A	DR-ORD-1: capabilities.tsv:177 CM-RET-003 (Returns and exchanges); the state enum of Order.returnStatus
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderRiskSummary	1	ORD-A	DR-ORD-1: capabilities.tsv:103 CM-ORD-006 (Order risk and fraud analysis); Order.risk
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CalculatedOrder	0	ORD-A	DR-ORD-1: capabilities.tsv:99 CM-ORD-002 (Order editing); the order being edited (orderEditBegin)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderDisplayRequestedEditStatus	0	ORD-A	DR-ORD-1: capabilities.tsv:99 CM-ORD-002 (Order editing); the state enum of a buyer's requested edit
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:LineItem	1	ORD-A	DR-ORD-2: design:158; capabilities.tsv:98 CM-ORD-001 (Orders); Order.lineItems
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DraftOrder	0	ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); a draft order, with its own id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DraftOrderStatus	0	ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); the state enum of DraftOrder.status
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DraftOrderLineItem	0	ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); DraftOrder.lineItems: the draft order's own lines
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AbandonedCheckout	1	ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts); the checkout the admin API holds with its own id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Abandonment	1	ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts); an abandonment, with its own id, pointing to the checkout
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:Cart	1	ORD-A	DR-ORD-3: design:37 (the other schemas); capabilities.tsv:90 CM-CHK-002 (Cart); the Storefront API's cart
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:CartLine	0	ORD-A	DR-ORD-2: capabilities.tsv:90 CM-CHK-002 (Cart); Cart.lines
+shopify	gql	structures/shopify/functions-graphql-schema/cart_transform/2026-10:Input	1	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:94 CM-CHK-006 (Cart transform); the function's input, its root (one hop, design section 4 step 3, in place of every type of the schema, inspection-DRC.md DRC-16)
+shopify	gql	structures/shopify/functions-graphql-schema/cart_transform/2026-10:CartTransformRunResult	0	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:94 CM-CHK-006 (Cart transform); the result of the function's run target (MutationRoot), a root
+shopify	gql	structures/shopify/functions-graphql-schema/cart_transform/2026-10:Operation	1	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:94 CM-CHK-006 (Cart transform); the operations the result may hold, a root (one hop)
+shopify	gql	structures/shopify/functions-graphql-schema/cart_transform/2026-10:CartLine	0	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:94 CM-CHK-006 (Cart transform); the type the operations act on, reached from Cart by a relation field (Cart.lines); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/functions-graphql-schema/cart_checkout_validation/2026-10:Input	1	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:93 CM-CHK-005 (Cart and checkout validation); the function's input, its root (one hop, design section 4 step 3, in place of every type of the schema, inspection-DRC.md DRC-16)
+shopify	gql	structures/shopify/functions-graphql-schema/cart_checkout_validation/2026-10:CartValidationsGenerateRunResult	0	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:93 CM-CHK-005 (Cart and checkout validation); the result of the function's run target (MutationRoot), a root
+shopify	gql	structures/shopify/functions-graphql-schema/cart_checkout_validation/2026-10:Operation	1	ORD-A	DR-ORD-3: design:37 (functions-graphql-schema); capabilities.tsv:93 CM-CHK-005 (Cart and checkout validation); the operations the result may hold, a root (one hop)
+shopify	delivery	orders/create		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries); also in money.tsv (EXT): DR-run-ord.md:21, money wrote DRE-EXT-1 (order created) in DR-EXT-1; don't write it again
+shopify	delivery	orders/updated		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries)
+shopify	delivery	orders/cancelled		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries)
+shopify	delivery	orders/edited		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries)
+shopify	delivery	orders/delete		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries)
+shopify	delivery	orders/risk_assessment_changed		ORD-A	DR-ORD-1: design:37 (the order journey's deliveries)
+shopify	delivery	draft_orders/create		ORD-A	DR-ORD-7: design:37 (the order journey's deliveries)
+shopify	delivery	draft_orders/update		ORD-A	DR-ORD-7: design:37 (the order journey's deliveries)
+shopify	delivery	draft_orders/delete		ORD-A	DR-ORD-7: design:37 (the order journey's deliveries)
+shopify	delivery	checkouts/create		ORD-A	DR-ORD-3: design:37 (the order journey's deliveries)
+shopify	delivery	checkouts/update		ORD-A	DR-ORD-3: design:37 (the order journey's deliveries)
+shopify	delivery	carts/create		ORD-A	DR-ORD-3: design:37 (the order journey's deliveries)
+shopify	delivery	carts/update		ORD-A	DR-ORD-3: design:37 (the order journey's deliveries)
+shopify	topic	checkouts/delete		ORD-A	DR-ORD-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	orders/link_requested		ORD-A	DR-ORD-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	orders/shopify_protect_eligibility_changed		ORD-A	DR-ORD-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	requested_order_edit/created		ORD-A	DR-ORD-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	requested_order_edit/declined		ORD-A	DR-ORD-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	requested_order_edit/resolved		ORD-A	DR-ORD-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:FulfillmentOrder	1	ORD-B	DR-ORD-4: design:158; capabilities.tsv:161 CM-SHP-009 (Order fulfilment)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:FulfillmentOrderLineItem	0	ORD-B	DR-ORD-4: capabilities.tsv:161 CM-SHP-009 (Order fulfilment)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Fulfillment	1	ORD-B	DR-ORD-5: design:158; capabilities.tsv:161 CM-SHP-009 (Order fulfilment)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:FulfillmentEvent	0	ORD-B	DR-ORD-5: capabilities.tsv:169 CM-SHP-017 (Shipment tracking)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:FulfillmentHold	0	ORD-B	DR-ORD-4: capabilities.tsv:161 CM-SHP-009 (Order fulfilment); a hold on a fulfillment order, with its own id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:FulfillmentService	1	ORD-B	DR-ORD-10: capabilities.tsv:163 CM-SHP-011 (Fulfillment services and third-party logistics)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShippingLabel	0	ORD-B	DR-ORD-5: capabilities.tsv:154 CM-SHP-002 (Shipping labels bought through the platform)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Return	1	ORD-B	DR-ORD-6: design:158; capabilities.tsv:177 CM-RET-003 (Returns and exchanges)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ReturnLineItem	1	ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ReverseFulfillmentOrder	1	ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges) (reverse deliveries)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ReverseDelivery	1	ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges) (reverse deliveries)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ExchangeV2	1	ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges) (exchanges)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ReturnReasonDefinition	0	ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges) (return reasons)
+shopify	gql	structures/shopify/functions-graphql-schema/fulfillment_constraints/2026-10:Input	1	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:166 CM-SHP-014 (Fulfillment constraints); the function's input, its root (one hop, design section 4 step 3, in place of every type of the schema, inspection-DRC.md DRC-16)
+shopify	gql	structures/shopify/functions-graphql-schema/fulfillment_constraints/2026-10:CartFulfillmentConstraintsGenerateRunResult	0	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:166 CM-SHP-014 (Fulfillment constraints); the result of the function's run target (MutationRoot), a root
+shopify	gql	structures/shopify/functions-graphql-schema/fulfillment_constraints/2026-10:Operation	1	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:166 CM-SHP-014 (Fulfillment constraints); the operations the result may hold, a root (one hop)
+shopify	gql	structures/shopify/functions-graphql-schema/fulfillment_constraints/2026-10:DeliverableCartLine	0	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:166 CM-SHP-014 (Fulfillment constraints); the type the operations act on, reached from Cart by a relation field (Cart.deliverableLines); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/functions-graphql-schema/order_routing_location_rule/2026-10:Input	1	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:157 CM-SHP-005 (Order routing); the function's input, its root (one hop, design section 4 step 3, in place of every type of the schema, inspection-DRC.md DRC-16)
+shopify	gql	structures/shopify/functions-graphql-schema/order_routing_location_rule/2026-10:CartFulfillmentGroupsLocationRankingsGenerateRunResult	0	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:157 CM-SHP-005 (Order routing); the result of the function's run target (MutationRoot), a root
+shopify	gql	structures/shopify/functions-graphql-schema/order_routing_location_rule/2026-10:Operation	1	ORD-B	DR-ORD-4: design:37 (functions-graphql-schema); capabilities.tsv:157 CM-SHP-005 (Order routing); the operations the result may hold, a root (one hop)
+shopify	gql	structures/shopify/functions-graphql-schema/delivery_customization/2026-10:Input	1	ORD-B	DR-ORD-9: design:37 (functions-graphql-schema); capabilities.tsv:165 CM-SHP-013 (Delivery customization); the function's input, its root (one hop, design section 4 step 3, in place of every type of the schema, inspection-DRC.md DRC-16)
+shopify	gql	structures/shopify/functions-graphql-schema/delivery_customization/2026-10:CartDeliveryOptionsTransformRunResult	0	ORD-B	DR-ORD-9: design:37 (functions-graphql-schema); capabilities.tsv:165 CM-SHP-013 (Delivery customization); the result of the function's run target (MutationRoot), a root
+shopify	gql	structures/shopify/functions-graphql-schema/delivery_customization/2026-10:Operation	1	ORD-B	DR-ORD-9: design:37 (functions-graphql-schema); capabilities.tsv:165 CM-SHP-013 (Delivery customization); the operations the result may hold, a root (one hop)
+shopify	gql	structures/shopify/functions-graphql-schema/delivery_customization/2026-10:CartDeliveryGroup	0	ORD-B	DR-ORD-9: design:37 (functions-graphql-schema); capabilities.tsv:165 CM-SHP-013 (Delivery customization); the type the operations act on, reached from Cart by a relation field (Cart.deliveryGroups and CartDeliveryGroup.deliveryOptions); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/functions-graphql-schema/delivery_customization/2026-10:CartDeliveryOption	0	ORD-B	DR-ORD-9: design:37 (functions-graphql-schema); capabilities.tsv:165 CM-SHP-013 (Delivery customization); the type the operations act on, reached from Cart by a relation field (Cart.deliveryGroups and CartDeliveryGroup.deliveryOptions); reading (the fixing agent's, 13 December)
+shopify	list	return-reasons/capture-plus@the-complete-snowboard		ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges); the return reasons a return form offers
+shopify	list	tracking-carriers/capture-plus@return-form		ORD-B	DR-ORD-10: capabilities.tsv:169 CM-SHP-017 (Shipment tracking); the carriers a return's tracking can name (the return, DR-ORD-6, names one)
+shopify	delivery	fulfillment_events/create		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_events/delete		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_holds/added		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_holds/released		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/cancellation_request_accepted		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/cancellation_request_rejected		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/cancellation_request_submitted		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/cancelled		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/fulfillment_request_accepted		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/fulfillment_request_rejected		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/fulfillment_request_submitted		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/fulfillment_service_failed_to_complete		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/hold_released		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/line_items_prepared_for_local_delivery		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/line_items_prepared_for_pickup		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/manually_reported_progress_stopped		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/merged		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/moved		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/order_routing_complete		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/placed_on_hold		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/progress_reported		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/rescheduled		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/scheduled_fulfillment_order_ready		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillment_orders/split		ORD-B	DR-ORD-4: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillments/create		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries)
+shopify	delivery	fulfillments/update		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries)
+shopify	delivery	orders/fulfilled		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries); the order's fulfilment status itself is DR-ORD-1's (ORD-A); reading (the fixing agent's, 13 December)
+shopify	delivery	orders/partially_fulfilled		ORD-B	DR-ORD-5: design:37 (the order journey's deliveries); the order's fulfilment status itself is DR-ORD-1's (ORD-A); reading (the fixing agent's, 13 December)
+shopify	delivery	returns/approve		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/cancel		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/close		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/decline		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/process		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/reopen		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/request		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	returns/update		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	reverse_deliveries/attach_deliverable		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	delivery	reverse_fulfillment_orders/dispose		ORD-B	DR-ORD-6: design:37 (the order journey's deliveries)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DeliveryProfile	1	ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); the delivery profile, with its own id, that holds the zones and their rates (one hop); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DeliveryLocationGroupZone	1	ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); a zone with its method definitions (rates), one hop; reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DeliveryCarrierService	0	ORD-B	DR-ORD-10: capabilities.tsv:156 CM-SHP-004 (Third-party calculated shipping rates); the carrier service, with its own id; reading (the fixing agent's, 13 December)
+shopify	topic	profiles/create		ORD-B	DR-ORD-9: design:37 (cli-webhook-topics); a topic no delivery holds; reading (the fixing agent's, 13 December)
+shopify	topic	profiles/update		ORD-B	DR-ORD-9: design:37 (cli-webhook-topics); a topic no delivery holds; reading (the fixing agent's, 13 December)
+shopify	topic	profiles/delete		ORD-B	DR-ORD-9: design:37 (cli-webhook-topics); a topic no delivery holds; reading (the fixing agent's, 13 December)
+shopify	topic	delivery_promise_settings/update		ORD-B	DR-ORD-9: capabilities.tsv:170 CM-SHP-018 (Delivery promises), which names the topic; a topic no delivery holds; reading (the fixing agent's, 13 December)
+salla	openapi	GET /orders/{order_id}		ORD-A	DR-ORD-1: design:38 (Order); also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's already, written by money (DR-run-ord.md:18): point to them
+salla	openapi	GET /orders		ORD-A	DR-ORD-1: design:38 (Order)
+salla	openapi	POST /orders		ORD-A	DR-ORD-1: design:38 (Order)
+salla	openapi	PUT /orders/{order_id}		ORD-A	DR-ORD-1: capabilities.tsv:99 CM-ORD-002 (Order editing)
+salla	openapi	POST /orders/draft		ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); an order created in the Draft status
+salla	openapi	POST /orders/duplicate		ORD-A	DR-ORD-1: capabilities.tsv:111 CM-ORD-014 (Reorder)
+salla	openapi	POST /orders/{order_id}/status		ORD-A	DR-ORD-1: design:38 (OrderStatus); capabilities.tsv:100 CM-ORD-003 (Order statuses)
+salla	openapi	GET /orders/statuses		ORD-A	DR-ORD-1: design:38 (OrderStatus); capabilities.tsv:100 CM-ORD-003 (Order statuses)
+salla	openapi	POST /orders/statuses		ORD-A	DR-ORD-1: capabilities.tsv:100 CM-ORD-003 (Order statuses) (statuses the merchant customizes)
+salla	openapi	GET /orders/statuses/{status_id}		ORD-A	DR-ORD-1: capabilities.tsv:100 CM-ORD-003 (Order statuses)
+salla	openapi	GET /orders/{order_id}/histories		ORD-A	DR-ORD-1: capabilities.tsv:110 CM-ORD-013 (Notes and comments on an order); the order's history
+salla	openapi	GET /orders/assignment/rules		ORD-A	DR-ORD-1: capabilities.tsv:104 CM-ORD-007 (Order assignment to staff)
+salla	openapi	GET /orders/assignment/{order_id}		ORD-A	DR-ORD-1: capabilities.tsv:104 CM-ORD-007 (Order assignment to staff)
+salla	openapi	GET /orders/invoices		ORD-A	DR-ORD-8: capabilities.tsv:105 CM-ORD-008 (Order invoices)
+salla	openapi	GET /orders/invoices/{invoice_id}		ORD-A	DR-ORD-8: capabilities.tsv:105 CM-ORD-008 (Order invoices); the invoice, with its own id
+salla	openapi	GET /orders/options		ORD-A	DR-ORD-1: capabilities.tsv:97 CM-CHK-009 (Order options and custom fields at checkout)
+salla	openapi	GET /orders/items		ORD-A	DR-ORD-2: design:158; capabilities.tsv:98 CM-ORD-001 (Orders); the order's items, listed apart
+salla	openapi	POST /orders/items		ORD-A	DR-ORD-2: capabilities.tsv:99 CM-ORD-002 (Order editing)
+salla	openapi	PUT /orders/items/{item_id}		ORD-A	DR-ORD-2: capabilities.tsv:99 CM-ORD-002 (Order editing)
+salla	openapi	GET /carts/abandoned		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts)
+salla	openapi	GET /carts/abandoned/{cart-id}		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts)
+salla	openapi	POST /generate		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart) (Checkout APIs: Generate cart)
+salla	openapi	GET /{id}		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart) (Checkout APIs: Get cart)
+salla	openapi	POST /{id}/items		ORD-A	DR-ORD-2: capabilities.tsv:90 CM-CHK-002 (Cart) (Checkout APIs: Add cart item)
+salla	openapi	PATCH /{id}/items/{item}		ORD-A	DR-ORD-2: capabilities.tsv:90 CM-CHK-002 (Cart) (Checkout APIs: Update cart item)
+salla	openapi	POST /{id}/assign		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart) (Checkout APIs: Assign cart to Customer)
+salla	openapi	POST /{id}/guest		ORD-A	DR-ORD-3: capabilities.tsv:89 CM-CHK-001 (Checkout) (guest checkout)
+salla	answer	GET api.salla.dev/admin/v2/orders		ORD-A	DR-ORD-1: capabilities.tsv:98 CM-ORD-001 (Orders)
+salla	answer	GET api.salla.dev/admin/v2/orders/{id}		ORD-A	DR-ORD-1: capabilities.tsv:98 CM-ORD-001 (Orders)
+salla	answer	GET api.salla.dev/admin/v2/orders/statuses		ORD-A	DR-ORD-1: capabilities.tsv:100 CM-ORD-003 (Order statuses)
+salla	answer	GET api.salla.dev/admin/v2/orders/{id}/histories		ORD-A	DR-ORD-1: capabilities.tsv:110 CM-ORD-013 (Notes and comments on an order)
+salla	answer	GET api.salla.dev/admin/v2/orders/items		ORD-A	DR-ORD-2: capabilities.tsv:98 CM-ORD-001 (Orders)
+salla	answer	GET api.salla.dev/admin/v2/orders/trashed		ORD-A	DR-ORD-1: capabilities.tsv:109 CM-ORD-012 (Deleting orders, and deleted orders kept for restoring)
+salla	answer	GET api.salla.dev/admin/v2/carts/abandoned		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts)
+salla	answer	GET demostore.salla.sa/{token}/cart/latest		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart); the storefront's cart, as answered
+salla	structure-answer	structures/salla/order-statuses/merchant@ar		ORD-A	DR-ORD-1: capabilities.tsv:100 CM-ORD-003 (Order statuses); the store's order statuses, each with its id, as answered
+salla	topic	order.created		ORD-A	DR-ORD-1: design:38 (the event lists); DR-run-ord.md:21: DRE-EXT-1 (order created) is money's, in DR-EXT-1; point to it
+salla	topic	order.cancelled		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	order.deleted		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	order.products.updated		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	order.total.price.updated		ORD-A	DR-ORD-1: design:38 (the event lists); DR-run-ord.md:21: DRE-EXT-14 (order total updated) is money's, in DR-EXT-1; point to it
+salla	topic	order.shipping.address.updated		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	order.customer.updated		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	order.coupon.updated		ORD-A	DR-ORD-1: design:38 (the event lists)
+salla	topic	invoice.created		ORD-A	DR-ORD-8: design:38 (the event lists); DR-run-ord.md:21: DRE-EXT-13 (invoice created) is money's, in DR-EXT-1; point to it
+salla	topic	abandoned.cart		ORD-A	DR-ORD-3: design:38 (the event lists)
+salla	topic	abandoned.cart.update		ORD-A	DR-ORD-3: design:38 (the event lists)
+salla	topic	abandoned.cart.status.changed		ORD-A	DR-ORD-3: design:38 (the event lists)
+salla	topic	abandoned.cart.purchased		ORD-A	DR-ORD-3: design:38 (the event lists)
+salla	delivery	order.updated		ORD-A	DR-ORD-1: design:38 (app-webhook-deliveries); also in money.tsv (EXT): DR-run-ord.md:21, money's events are in DR-EXT-1; only a topic DR-EXT-1 doesn't hold goes in this record's events.tsv
+salla	delivery	order.status.updated		ORD-A	DR-ORD-1: design:38 (app-webhook-deliveries); also in money.tsv (EXT): DR-run-ord.md:21, money's events are in DR-EXT-1; only a topic DR-EXT-1 doesn't hold goes in this record's events.tsv
+salla	openapi	POST /shipments		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	GET /shipments		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	GET /shipments/{shipment_id}		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	PUT /shipments/{shipment_id}		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	POST /shipments/{shipment_id}/cancel		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	GET /shipments/{shipment_id}/tracking		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment) (Salla Shipments); two documents state each, both selected
+salla	openapi	POST /shipments/{shipment_id}/return		ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges) (Return Shipment); reading (the selecting agent's, 13 December): it answers with a Shipment, whose type is pickup or delivery; no return record apart from the shipment is in docs-operations
+salla	openapi	GET /shipping/companies/		ORD-B	DR-ORD-10: capabilities.tsv:167 CM-SHP-015 (Shipping carriers); the shipping companies a shipment names
+salla	answer	GET api.salla.dev/admin/v2/shipments		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment)
+salla	answer	GET api.salla.dev/admin/v2/orders/{id}/shipments		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment)
+salla	answer	GET api.salla.dev/admin/v2/shipping/shipments-history		ORD-B	DR-ORD-5: capabilities.tsv:169 CM-SHP-017 (Shipment tracking)
+salla	answer	GET api.salla.dev/admin/v2/orders/items/refunded		ORD-B	DR-ORD-6: capabilities.tsv:175 CM-RET-001 (Returns and refunds)
+salla	structure-answer	structures/salla/shipping-carriers/real-merchant@en		ORD-B	DR-ORD-10: capabilities.tsv:167 CM-SHP-015 (Shipping carriers); the carriers, each with its id
+salla	topic	order.shipment.creating		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	order.shipment.created		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	order.shipment.cancelled		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	shipment.creating		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	shipment.created		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	shipment.updated		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	shipment.cancelled		ORD-B	DR-ORD-5: design:38 (the event lists)
+salla	topic	order.shipment.return.creating		ORD-B	DR-ORD-6: design:38 (the event lists)
+salla	topic	order.shipment.return.created		ORD-B	DR-ORD-6: design:38 (the event lists)
+salla	topic	order.shipment.return.cancelled		ORD-B	DR-ORD-6: design:38 (the event lists)
+salla	openapi	POST /orders/{order_id}/inventory/relocate		ORD-B	DR-ORD-4: capabilities.tsv:77 CM-INV-005 (Inventory locations); Relocate Order Stock, the place an order's stock is taken from; moved from inv.tsv, as DR-run-ord.md:22 and DR-run-inv.md:15 give it to ORD-B; reading (the selecting agent's, 13 December)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/multi_warehouses.shipment_strategy		ORD-B	DR-ORD-4: capabilities.tsv:86 CM-INV-009 (Inventory withdrawal priority); moved from inv.tsv with CM-INV-009 (the coordinator's ruling of 13 December; DR-run-ord.md:22); reading (the selecting agent's, 13 December)
+salla	openapi	GET /shipping/zones		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery) (Shipping Zones: List Shipping Zones); reading (the fixing agent's, 13 December)
+salla	openapi	GET /shipping/zones/{zone_id}		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery) (Shipping Zones); reading (the fixing agent's, 13 December)
+salla	openapi	GET /shipping/routes		ORD-B	DR-ORD-9: capabilities.tsv:168 CM-SHP-016 (Shipping routes) (Routes List: routes that control how shipping options appear to customers at checkout); two documents state it, both selected; reading (the fixing agent's, 13 December)
+salla	openapi	GET /shipping/routes/{id}		ORD-B	DR-ORD-9: capabilities.tsv:168 CM-SHP-016 (Shipping routes); reading (the fixing agent's, 13 December)
+salla	openapi	GET /delivery-promises		ORD-B	DR-ORD-9: capabilities.tsv:170 CM-SHP-018 (Delivery promises) (Shipping Delivery Promises); reading (the fixing agent's, 13 December)
+salla	openapi	GET /shipping/companies/{company_id}		ORD-B	DR-ORD-10: capabilities.tsv:167 CM-SHP-015 (Shipping carriers); one company, by its id; reading (the fixing agent's, 13 December)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/067-docs.zid.sa		ORD-A	DR-ORD-1: design:39 (orders); View Order
+zid	openapi	20261012T045101Z-q1-zid-sources/items/039-docs.zid.sa		ORD-A	DR-ORD-1: design:39 (orders); List Orders
+zid	openapi	20261012T045101Z-q1-zid-sources/items/019-docs.zid.sa		ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); Create Order (/v1/managers/store/drafts)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/066-docs.zid.sa		ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates); Validate Order Request
+zid	openapi	20261012T045101Z-q1-zid-sources/items/062-docs.zid.sa		ORD-A	DR-ORD-1: design:39 (statuses); capabilities.tsv:100 CM-ORD-003 (Order statuses); Change Order Status
+zid	openapi	20261012T045101Z-q1-zid-sources/items/041-docs.zid.sa		ORD-A	DR-ORD-1: capabilities.tsv:108 CM-ORD-011 (Order tags and automatic tagging); List Order Tags
+zid	openapi	20261012T045101Z-q1-zid-sources/items/034-docs.zid.sa		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts); List Carts (abandoned carts)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/065-docs.zid.sa		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts); Validate Abandoned Cart Messages
+zid	answer	GET hermod.zid.sa/v1/managers/store/orders/		ORD-A	DR-ORD-1: design:39 (its runs' answers: orders)
+zid	answer	GET hermod.zid.sa/v1/managers/store/orders/custom-statuses		ORD-A	DR-ORD-1: design:39 (statuses); capabilities.tsv:100 CM-ORD-003 (Order statuses)
+zid	answer	GET hermod.zid.sa/v1/managers/order/tags		ORD-A	DR-ORD-1: capabilities.tsv:108 CM-ORD-011 (Order tags and automatic tagging)
+zid	answer	GET hermod.zid.sa/v1/managers/store/drafts/		ORD-A	DR-ORD-7: capabilities.tsv:102 CM-ORD-005 (Orders the merchant creates)
+zid	answer	GET hermod.zid.sa/v1/managers/store/abandoned-carts/		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts)
+zid	answer	GET hermod.zid.sa/v1/managers/store/checkout-constraints/		ORD-A	DR-ORD-3: capabilities.tsv:183 CM-CHK-011 (Order limits); reading (the selecting agent's, 13 December)
+zid	answer	GET gx4idm.zid.store/api/v1/cart		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart); the storefront's cart, as answered
+zid	topic	order.create		ORD-A	DR-ORD-1: design:39 (its webhooks page); DR-run-ord.md:21: DRE-EXT-1 (order created) is money's, in DR-EXT-1; point to it
+zid	topic	order.status.update		ORD-A	DR-ORD-1: design:39 (its webhooks page)
+zid	topic	abandoned_cart.created		ORD-A	DR-ORD-3: design:39 (its webhooks page)
+zid	topic	abandoned_cart.completed		ORD-A	DR-ORD-3: design:39 (its webhooks page)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/020-docs.zid.sa		ORD-B	DR-ORD-6: design:39 (returns); Create Reverse Orders
+zid	openapi	20261012T045101Z-q1-zid-sources/items/042-docs.zid.sa		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); List Store Shipping Methods: the store's shipping methods and their rates; reading (the fixing agent's, 13 December)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidship/shipments		ORD-B	DR-ORD-5: capabilities.tsv:161 CM-SHP-009 (Order fulfilment); capabilities.tsv:154 CM-SHP-002 (Shipping labels bought through the platform)
+zid	answer	GET hermod.zid.sa/v1/managers/store/shipping/store-couriers		ORD-B	DR-ORD-10: capabilities.tsv:167 CM-SHP-015 (Shipping carriers)
+zid	answer	GET hermod.zid.sa/v1/managers/store/return-policy		ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges); the store's return policy
+zid	answer	GET hermod.zid.sa/v1/managers/store/refund-exchange-policy/		ORD-B	DR-ORD-6: capabilities.tsv:177 CM-RET-003 (Returns and exchanges); the store's refund and exchange policy
+woocommerce	schema	WC_REST_Orders_Controller		ORD-A	DR-ORD-1: design:40; the order beyond its money parts; also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's already, written by money (DR-run-ord.md:18): point to them
+woocommerce	schema	WC_REST_Order_Notes_Controller		ORD-A	DR-ORD-1: capabilities.tsv:110 CM-ORD-013 (Notes and comments on an order)
+woocommerce	function	wc_get_order_statuses		ORD-A	DR-ORD-1: design:40 (wc_get_order_statuses); capabilities.tsv:100 CM-ORD-003 (Order statuses)
+woocommerce	table	woocommerce_order_items		ORD-A	DR-ORD-2: design:40 (the literal SQL); the order's items, rows of their own; also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's and DR-ORD-2's already, written by money (DR-run-ord.md:18): point to them
+woocommerce	table	woocommerce_order_itemmeta		ORD-A	DR-ORD-2: design:40 (the literal SQL); also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's and DR-ORD-2's already, written by money (DR-run-ord.md:18): point to them
+woocommerce	table	wc_order_product_lookup		ORD-A	DR-ORD-2: design:40 (the literal SQL)
+woocommerce	table	woocommerce_sessions		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart); reading (the selecting agent's, 13 December): the cart lives in the buyer's session
+woocommerce	answer	* GET ?rest_route=/wc/v3/orders		ORD-A	DR-ORD-1: the test store's answers (design:40); also in money.tsv (OMM): its money fields, total and payment status are DR-ORD-1's already, written by money (DR-run-ord.md:18): point to them
+woocommerce	answer	* POST ?rest_route=/wc/v3/orders		ORD-A	DR-ORD-1: the test store's answers (design:40)
+woocommerce	topic	order.created		ORD-A	DR-ORD-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	order.updated		ORD-A	DR-ORD-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	order.deleted		ORD-A	DR-ORD-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	order.restored		ORD-A	DR-ORD-1: design:40 (the webhook topic-to-hook map)
+woocommerce	schema	WC_REST_Shipping_Zones_Controller		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); the shipping zone; reading (the fixing agent's, 13 December)
+woocommerce	schema	WC_REST_Shipping_Zone_Locations_Controller		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); a zone's locations; reading (the fixing agent's, 13 December)
+woocommerce	schema	WC_REST_Shipping_Zone_Methods_Controller		ORD-B	DR-ORD-9: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); a zone's shipping methods and their settings; reading (the fixing agent's, 13 December)
+woocommerce	schema	WC_REST_Shipping_Methods_Controller		ORD-B	DR-ORD-10: capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); the shipping methods the store offers; reading (the fixing agent's, 13 December)
+woocommerce	table	woocommerce_shipping_zones		ORD-B	DR-ORD-9: design:40 (the literal SQL); reading (the fixing agent's, 13 December)
+woocommerce	table	woocommerce_shipping_zone_locations		ORD-B	DR-ORD-9: design:40 (the literal SQL); reading (the fixing agent's, 13 December)
+woocommerce	table	woocommerce_shipping_zone_methods		ORD-B	DR-ORD-9: design:40 (the literal SQL); reading (the fixing agent's, 13 December)
+bigcommerce	page	rest/admin/management/orders.md		ORD-A	DR-ORD-1: design:41 (76 API reference pages); capabilities.tsv:98 CM-ORD-001 (Orders)
+bigcommerce	page	rest/admin/management/order-operations.md		ORD-A	DR-ORD-1: capabilities.tsv:98 CM-ORD-001 (Orders)
+bigcommerce	page	rest/admin/management/carts.md		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart)
+bigcommerce	page	rest/admin/management/checkouts.md		ORD-A	DR-ORD-3: capabilities.tsv:89 CM-CHK-001 (Checkout)
+bigcommerce	page	rest/admin/management/abandoned-carts.md		ORD-A	DR-ORD-3: capabilities.tsv:95 CM-CHK-007 (Abandoned checkouts and abandoned carts)
+bigcommerce	page	rest/storefront/carts.md		ORD-A	DR-ORD-3: capabilities.tsv:90 CM-CHK-002 (Cart)
+bigcommerce	page	rest/storefront/checkouts.md		ORD-A	DR-ORD-3: capabilities.tsv:89 CM-CHK-001 (Checkout)
+bigcommerce	page	rest/admin/management/pickup.md		ORD-B	DR-ORD-5: capabilities.tsv:159 CM-SHP-007 (Local pickup); pickup, a kind of fulfilment; reading (the fixing agent's, 13 December)
+bigcommerce	page	rest/integrations/shipping-provider.md		ORD-B	DR-ORD-10: capabilities.tsv:156 CM-SHP-004 (Third-party calculated shipping rates); the carrier service that quotes rates; reading (the fixing agent's, 13 December)
+bigcommerce	page	rest/admin/management/shipping.md		ORD-B	DR-ORD-9: design:41 (76 API reference pages); capabilities.tsv:153 CM-SHP-001 (Shipping and delivery); reading (the fixing agent's, 13 December)
+woocommerce	store-api	cart		ORD-A	DR-ORD-3: design:40 (WooCommerce literal code); capabilities.tsv:90 CM-CHK-002 (Cart); reading (the tool agent's, 13 December): the Store API's cart routes and the schema classes they name, read by the store-api reader
