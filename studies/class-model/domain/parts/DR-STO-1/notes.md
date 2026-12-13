@@ -1,4 +1,4 @@
-# DR-STO-1, the store's owner and business entity: the money-bearing parts (part OMM, first run; part OMX-b, the added pass)
+# DR-STO-1, the business entity and its verification (named, until 13 December, the store's owner and business entity; the owner is DR-STO-3): the money-bearing parts (part OMM, first run; part OMX-b, the added pass)
 
 This run writes only what payments or payouts name of the owner and the business entity, and the conditions the platforms state on them before the store takes payments. Later runs extend this folder with the rest of the record.
 

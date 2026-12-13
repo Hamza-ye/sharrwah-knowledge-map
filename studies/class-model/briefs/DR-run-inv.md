@@ -18,8 +18,8 @@ Read with `DR-domain.md`, which this sheet completes. Selection: `select/inv.tsv
 ## What your rows should let a reader answer
 
 1. How do the records state stock: per item, per place, and which quantities, by each platform's own names, do they distinguish?
-2. What places hold stock, what does a place record hold, and how does a place relate to selling and fulfilling?
-3. What moves stock (a sale, a return, a transfer, an adjustment, a count, a purchase order)? Who may move it, with what reasons, and which events report it?
+2. What places hold stock, what does a place record hold, and what relation fields tie a place to selling and fulfilling?
+3. What moves stock (a sale, a return, a transfer, an adjustment, a count, a purchase order)? Who do the records state may move it, which reasons do they list, and which events report it? Where none states it, "not stated".
 4. What rules and bounds do the platforms state on stock: overselling, reserving, tracking switched off?
 
 By part:
@@ -27,7 +27,7 @@ By part:
 
 ## Measures
 
-| Part | Records | Extract rows | Statements (by identifier / regional witness / rule (b′); without a cite key) | Estimate |
+| Part | Records | Extract rows | Statements (by identifier / regional witness / all platforms (b'); without a cite key) | Estimate |
 | --- | --- | --- | --- | --- |
 | `INV` | 5 | 2,673 | 475 (140 / 244 / 91; 6) | about 19 million tokens (13 to 24) |
 

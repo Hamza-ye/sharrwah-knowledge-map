@@ -26,7 +26,7 @@ By part:
 
 ## Measures
 
-| Part | Records | Extract rows | Statements (by identifier / regional witness / rule (b′); without a cite key) | Estimate |
+| Part | Records | Extract rows | Statements (by identifier / regional witness / all platforms (b'); without a cite key) | Estimate |
 | --- | --- | --- | --- | --- |
 | `CUS` | 2 | 3,862 | 561 (134 / 207 / 220; 14) | about 21 million tokens (15 to 28) |
 

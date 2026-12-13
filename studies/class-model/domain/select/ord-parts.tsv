@@ -43,7 +43,7 @@ ORD-B	CM-SHP-024	a shipment received by another person: DR-ORD-5
 ORD-B	CM-RET-001	returns and refunds: DR-ORD-6; a refund's money record is DR-PAY-1's (DR-run-ord.md:20)
 ORD-B	CM-RET-002	refunds: the outcome of DR-ORD-6; the refund record is DR-PAY-1's (DR-run-ord.md:20)
 ORD-B	CM-RET-003	returns and exchanges: DR-ORD-6
-ORD-B	CM-RET-004	the coordinator's ruling of 13 December, which keeps it here: a buyer's request to withdraw from an order (DR-ORD-1), which the merchant reviews; it moves the order, as ORD-B's question 2 asks
+ORD-B	CM-RET-004	the coordinator's ruling of 13 December: a buyer's request to withdraw from an order, where a platform keeps it as a request record: DR-ORD-6; its effect on the order's states is ORD-A's (DR-ORD-1), named in notes.md
 ORD-B	CM-SHP-016	the coordinator's ruling of 13 December: Salla's shipping routes, which control the shipping options a buyer sees at checkout: DR-ORD-9
 ORD-B	CM-SHP-012	the coordinator's ruling of 13 December: the fulfilment network, a service that stores stock and fulfils orders: DR-ORD-10
 ORD-B	CM-SHP-018	the coordinator's ruling of 13 December: the delivery promises the store makes, with their settings: DR-ORD-9's delivery options

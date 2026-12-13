@@ -20,7 +20,7 @@ Read with `DR-domain.md`, which this sheet completes. Selection: `select/cat.tsv
 
 1. What do the records state a product and a variant hold, and how are variants formed from options or attributes?
 2. How are products grouped (collections, categories, tags, brands), and what do the records state decides a product's membership?
-3. What selling models do the records show (selling plans, subscriptions, pre-orders, digital goods), and what does each change on the product and the order?
+3. What selling models do the records show (selling plans, subscriptions, pre-orders, digital goods), and what fields or states do the records show each adds to the product and the order?
 4. What states and bounds do the platforms state: whether a product is published or active, and limits on variants, options and media?
 
 By part:
@@ -28,7 +28,7 @@ By part:
 
 ## Measures
 
-| Part | Records | Extract rows | Statements (by identifier / regional witness / rule (b′); without a cite key) | Estimate |
+| Part | Records | Extract rows | Statements (by identifier / regional witness / all platforms (b'); without a cite key) | Estimate |
 | --- | --- | --- | --- | --- |
 | `CAT` | 7 | 7,444 | 952 (270 / 450 / 232; 22) | about 31 million tokens (21 to 40) |
 

@@ -129,7 +129,8 @@ Only the first three can make a row established. Every join on a field of kind m
 4. **The model's own statements, by agent,** selected by `method/domain_statements.py` (settled on 12 December, after its first run matched mostly ordinary words). It takes:
    - the evidence rows whose statements name the record's identifiers exactly, where an identifier that is also an ordinary word (Order, Market, Payment…) matches only in code form;
    - for Salla and Zid, every evidence row of the record's capabilities. They are the regional witnesses, their identifiers rarely appear in statements, and the rule of two needs them;
-   - and nothing else. The rest are counted as misses, per platform and capability. Shopify's are read from its schema instead: PAY alone holds 3,528 rows.
+   - for BigCommerce and WooCommerce, every evidence row of the part's capabilities, and for Shopify every concern-map and landed-subject statement of them (rule (b′), `all platforms (b')`: the founder's go of 13 December, after money's review found the first two rules took none of BigCommerce's statements). Shopify's held-pass entries stay selected by identifier: its schema is read instead, and PAY alone holds 3,528 of them.
+   - The rest are counted as misses, per platform and capability.
 5. **Alignment and statement, by agent.** The agent aligns the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted. The agent then states the rules, bounds, events, extension points, settings and actors, each with its evidence.
    - **Qualities.** A record's qualities are read here: commitments, bounds, attestations, how its data is kept.
    - **Where they land** (ruled on 12 December, the coordinator's, for veto: `inspection-DRB.md`, DRB-6). They are written in each record's `qualities.tsv`, merged into `domain/qualities.tsv`, and landed in the qualities pass's files with the record's id, so a quality has one home. `rules.tsv` keeps only the class's own bounds.
@@ -222,7 +223,7 @@ Each is written only after step 0, only where it names the rows it could change,
 - **Scripts:** step 0, the skeleton and extraction cost the coordinator's running time and few agent tokens.
 - **Agents:**
   - 30 to 80 million tokens for money with its parts and the contract;
-  - 15 to 50 million for each later record;
+  - 15 to 50 million for each later part;
   - about 150 to 450 million for all nine.
 
 **What governs it** (`PLAN.md`, section 8; the founder, 12 December): money's measured cost goes to the founder before the rest runs if it passes this estimate's top, with a re-planned route. Nothing is added or widened without the founder's go, and a cheaper route that gives a weaker result goes to the founder with both.
