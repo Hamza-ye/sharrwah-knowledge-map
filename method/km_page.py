@@ -12,12 +12,21 @@ the five platforms, from merged/qualities.tsv and qualities/coverage.tsv and out
 values; "searched, not found at <commit>", with what was read; "not held", with its capture lead; or "not read yet",
 never "absent". The qualities on the platform as a whole sit under their kind.
 
-    python3 -I method/km_page.py [--commit <sha>] [--out <file>] [--draft]
+The domain's records (briefs/DR-domain-design.md, section 7): three views of studies/class-model/domain/'s merged
+files, read by their columns. "Records, by hub": each record with its capabilities, its items (every file's rows), each
+item's status, its platforms' cells (value and how held, "nothing held" apart from "absent from a complete list"),
+its evidence on expand, and the record's notes.md under it. "What is open": every row whose status is varies, disputed
+or open, by record, with its closes_by and settled_when. The views show the domain only: no decision and no
+depends.tsv row is read or linked (traceability runs from a decision to the domain items it rests on, never back).
+Each record's notes.md is read at the pinned commit.
 
---commit is the commit the links pin, by default HEAD; the merged files and Q3's check in the working tree must equal
-it. --draft marks the page as a draft, for a view before every domain and platform has run.
+    python3 -I method/km_page.py [--commit <sha>] [--out <file>] [--draft] [--split]
+
+--commit is the commit the links pin, by default HEAD; the merged files (the extent's and the domain's) and Q3's check
+in the working tree must equal it. --draft marks the page as a draft, for a view before every domain and platform has
+run. --split puts the evidence, its sources and the domain's evidence in files beside the page.
 """
-import argparse, collections, json, os, re, subprocess, sys
+import argparse, collections, csv, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from class_slice import MODEL, PLATFORMS, rows, items, key, citable, subject_citations
@@ -31,6 +40,18 @@ MERGED = os.path.join(MODEL, "merged")
 Q3 = os.path.join(MODEL, "q3")   # Q3's check, as its parts wrote it: check-Q-01.tsv to check-Q-14.tsv, one header
 QDIR = os.path.join(MODEL, "qualities")
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "km_page_template.html")
+DOMAIN = os.path.join(MODEL, "domain")
+# the domain's merged files the views show (briefs/DR-domain-design.md, section 3), in the records view's order;
+# depends.tsv (decisions on domain items) and references.tsv (the references on the founder's axes) are not shown
+DFILES = ("records", "fields", "states", "events", "extensions", "settings", "rules", "actors", "qualities")
+DITEMS = DFILES[:8]           # the files whose rows carry platform cells and a status
+DPLAT = ("shopify", "salla", "zid", "woocommerce", "bigcommerce")
+# the columns every row of the first eight files shares; a file's other columns are its own
+DCOMMON = ("id", "record") + DPLAT + ("basis", "meanings", "scope", "vp_id", "binding_time", "closes_by",
+                                      "settled_when", "evidence", "status", "part")
+HUBS = {"PAY": "money", "ORD": "the order", "CAT": "products and variants", "INV": "inventory and locations",
+        "CUS": "customers", "STO": "the store, its owner and staff", "EXT": "the event and extension contract",
+        "MKS": "the market-parameter mechanism", "CFG": "configuration and plan limits"}
 
 
 def git(*a):
@@ -67,6 +88,95 @@ def source(src, locator, commit):
     return clip(src + at, 140), ""
 
 
+# --- the domain's records ------------------------------------------------------------------------------------------
+
+class Pinned:
+    """This repository's files as they are at one commit: what the page shows beside the merged files."""
+
+    def __init__(self, commit):
+        self.commit = commit
+
+    def text(self, rel):
+        r = git("show", f"{self.commit}:{rel}")
+        return r.stdout if r.returncode == 0 else None
+
+
+
+def dkey_source(key, commit):
+    """A domain evidence key (method/domain_keys.py's form) as a label and a link to its file at its commit."""
+    m = re.match(r"(observed-sh|observed-sa|other-product-class|sharrwah-knowledge-map)@([0-9a-f]+):(\S+)\s*(.*)$", key)
+    w = re.match(r"woocommerce-(\d+\.\d+\.\d+):(\S+)\s*(.*)$", key)
+    rest = (m.group(4) if m else w.group(3) if w else "")
+    at = " ".join(t for t in rest.split() if not t.startswith("sha256:"))
+    ln = re.search(r"(?:^|\s)(L\d+(?:-L\d+)?)(?:\s|$)", rest)
+    anchor = "#" + ln.group(1) if ln else ""
+    if m:
+        repo, sha, path = m.groups()[:3]
+        base = REPO if repo == "sharrwah-knowledge-map" else f"https://github.com/Hamza-ye/{repo}"
+        return clip(f"{repo} {path}" + (f" {at}" if at else ""), 160), f"{base}/blob/{sha}/{path}{anchor}"
+    if w:
+        return clip(f"WooCommerce {w.group(1)} {w.group(2)}" + (f" {at}" if at else ""), 160), \
+            f"https://plugins.trac.wordpress.org/browser/woocommerce/tags/{w.group(1)}/{w.group(2)}{anchor}"
+    return clip(key, 160), ""
+
+
+def devidence(text, commit):
+    """A row's evidence column: ` ;; `-separated `<platform> <item> <- <key>`, each with its source's label and link."""
+    out = []
+    for e in (text or "").split(" ;; "):
+        e = e.strip()
+        if not e:
+            continue
+        plat, _, rest = e.partition(" ")
+        item, sep, k = rest.rpartition(" <- ")
+        if not sep:
+            item, k = rest, ""
+        label, url = dkey_source(k, commit) if k else ("", "")
+        out.append([plat, item, k, label, url])
+    return out
+
+
+def dcell(text):
+    """A platform cell, `<the platform's own value> | <how held>`, as [value, how held]."""
+    v, sep, how = (text or "").rpartition(" | ")
+    return [v.strip(), how.strip()] if sep else [(text or "").strip(), ""]
+
+
+
+def domain_data(ddir, pinned, commit):
+    """The domain's views' data and its evidence: ({files, notes, hubs, plat}, {"<file>:<line>": evidence})."""
+    files, dev = {}, {}
+    for f in DFILES:
+        path = os.path.join(ddir, f + ".tsv")
+        head = []
+        if os.path.exists(path):
+            with open(path, encoding="utf-8", newline="") as fh:
+                head = next(csv.reader(fh, delimiter="\t", quoting=csv.QUOTE_NONE), [])
+        items = f in DITEMS and all(c in head for c in DCOMMON)
+        own = [c for c in head if c not in DCOMMON] if items else [c for c in head if c not in ("evidence", "part")]
+        out = []
+        for r, ln in numbered(path):
+            x = {c: (r.get(c) or "") for c in head if c != "evidence" and c not in DPLAT}
+            x["line"] = ln
+            if items:
+                x["cells"] = [dcell(r.get(p)) for p in DPLAT]
+            if "evidence" in head:
+                ev = devidence(r.get("evidence"), commit)
+                x["nev"] = len(ev)
+                if ev:
+                    dev[f"{f}:{ln}"] = ev
+            out.append(x)
+        files[f] = {"head": head, "own": own, "items": items, "rows": out}
+    notes = {}
+    parts = sorted({r["part"] for f in DFILES for r in files[f]["rows"] if r.get("part")}
+                   | {r["id"] for r in files["records"]["rows"] if r.get("id")})
+    for p in parts:
+        t = pinned.text(os.path.relpath(os.path.join(ddir, "parts", p, "notes.md"), ROOT))
+        if t is not None:
+            notes[p] = t
+    return {"files": files, "notes": notes, "hubs": HUBS, "plat": list(DPLAT)}, dev
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--commit", default="HEAD")
@@ -81,8 +191,9 @@ def main():
     commit = r.stdout.strip()
     watched = [os.path.relpath(MERGED, ROOT)] + ([os.path.relpath(Q3, ROOT)] if os.path.isdir(Q3) else [])
     watched += [os.path.relpath(os.path.join(QDIR, f), ROOT) for f in ("coverage.tsv", "outcomes.tsv") if os.path.exists(os.path.join(QDIR, f))]
+    watched += [os.path.relpath(os.path.join(DOMAIN, f + ".tsv"), ROOT) for f in DFILES if os.path.exists(os.path.join(DOMAIN, f + ".tsv"))]
     if git("diff", "--quiet", commit, "--", *watched).returncode:
-        sys.exit(f"the merged files, Q3's check or the qualities' coverage differ from {commit[:9]}: commit them, then pin that commit")
+        sys.exit(f"the merged files, the domain's merged files, Q3's check or the qualities' coverage differ from {commit[:9]}: commit them, then pin that commit")
     date = git("show", "-s", "--format=%cs", commit).stdout.strip()
 
     pi = {p: i for i, p in enumerate(PLATFORMS)}
@@ -187,11 +298,17 @@ def main():
         "qual": qual, "fill": fill, "q3": q3, "sources": src_types,
         "terms": terms, "qplat": qplat, "qkinds": qkinds, "qcover": qcover, "qlabelled": labelled,
     }
+    D["dom"], D["dev"] = domain_data(DOMAIN, Pinned(commit), commit)
+    stale = git("diff", "--name-only", commit, "--", os.path.relpath(os.path.join(DOMAIN, "parts"), ROOT)).stdout.split()
+    stale = [s for s in stale if s.endswith("/notes.md")]
+    if stale:
+        print(f"note: {len(stale)} notes.md differ from {commit[:9]} in the working tree; the page shows them as at {commit[:9]}", file=sys.stderr)
+    domain_ev = D["dev"]
     parts = {}
     if a.split:
         base = os.path.splitext(os.path.basename(a.out))[0]
         D["split"] = {}
-        for k in ("ev", "cites"):
+        for k in ("ev", "cites", "dev"):
             chunk, size, n = {}, 0, 0
             names = []
             for key_, v in D[k].items():
@@ -212,7 +329,10 @@ def main():
     for name, chunk in parts.items():
         open(os.path.join(os.path.dirname(os.path.abspath(a.out)), name), "w", encoding="utf-8").write(
             json.dumps(chunk, ensure_ascii=False, separators=(",", ":")))
+    dom = D["dom"]["files"]
     print(f"{os.path.relpath(a.out, ROOT)}: {len(caps)} capabilities, {len(cells)} cells, {sum(len(v) for v in ev.values())} evidence rows, "
+          f"the domain's {len(dom['records']['rows'])} records and {sum(len(dom[f]['rows']) for f in DFILES[1:])} other rows "
+          f"({len(D['dom']['notes'])} notes, {sum(len(v) for v in domain_ev.values())} evidence entries), "
           f"{len(cites)} sources, {sum(len(v) for v in qual.values()) + len(qplat)} quality rows ({len(qplat)} platform-wide) and "
           f"{sum(len(v) for v in terms.values())} of the plans' terms, {len(qcover)} coverage rows, "
           f"Q3's check {'with ' + str(len(q3['rows'])) + ' rows' if q3 else 'not yet run'}; "

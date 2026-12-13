@@ -144,8 +144,56 @@ tr:last-child td{border-bottom:0}
 .glist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .glist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
 .glist .pg{margin-top:4px}
+/* the domain's records: a status mark (round) per item, a how-held mark (square) per platform cell */
+.st{width:12px;height:12px;flex:none;display:inline-block;border-radius:50%;border:1.6px solid var(--ink);position:relative}
+.st-established{background:var(--ink)}
+.st-inferred{border-color:var(--plum);background:linear-gradient(to right,var(--plum) 50%,transparent 50%)}
+.st-varies{border-color:var(--ochre);background:repeating-linear-gradient(90deg,var(--ochre) 0 2px,transparent 2px 4px)}
+.st-disputed{border-color:var(--risk);background:var(--risk)}
+.st-absent{border-color:var(--slate)} .st-absent::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.6px;margin-top:-.8px;background:var(--slate)}
+.st-open{border-style:dashed;border-color:var(--muted)}
+.st-other{border-color:var(--muted);border-style:dotted}
+.hh{width:11px;height:11px;flex:none;display:inline-block;border:1.5px solid var(--ink);border-radius:2px;position:relative}
+.h-list{background:var(--ink)}
+.h-page{background:linear-gradient(to top,var(--ink) 50%,transparent 50%)}
+.h-instance::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--ink)}
+.h-run{border-color:var(--accent);background:var(--accent-soft)}
+.h-absent{border-color:var(--slate)} .h-absent::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:1.5px;margin-top:-.75px;background:var(--slate)}
+.h-none{border-color:var(--muted);border-style:dashed;background:linear-gradient(to top right,transparent calc(50% - .8px),var(--muted) calc(50% - .8px),var(--muted) calc(50% + .8px),transparent calc(50% + .8px))}
+.h-other{border-color:var(--muted);border-style:dotted}
+.sw{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--f-label);letter-spacing:.03em;white-space:nowrap}
+.did{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:400}
+details.drec{border-bottom:1px solid var(--line)}
+details.drec > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px var(--s3);padding:10px 4px;align-items:baseline}
+details.drec > summary::-webkit-details-marker{display:none}
+details.drec > summary:hover,details.drec[open] > summary{background:var(--surface)}
+.rname{font-size:15px;font-weight:500;min-width:0}
+.dcounts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.dcounts .sw{font-weight:500;color:var(--muted)}
+.rbody{display:grid;gap:var(--s4);padding:4px 4px var(--s5) var(--s4);background:var(--surface);min-width:0}
+.ditems{display:grid;gap:var(--s2)}
+.ditem{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);display:grid;gap:8px;min-width:0}
+.ditem > header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.ditem > header .nm{font-size:14px;font-weight:500;overflow-wrap:anywhere;min-width:0}
+.ditem:target{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.dcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.dcell{border:1px solid var(--line);border-radius:4px;padding:6px 8px;background:var(--surface);display:grid;gap:3px;min-width:0;align-content:start}
+.dcell .h{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:500 11.5px var(--f-label);letter-spacing:.02em;color:var(--muted)}
+.dcell .h b{color:var(--ink);font-weight:600}
+.dcell .v{font-family:var(--f-mono);font-size:11.5px;overflow-wrap:anywhere}
+details.dev > summary,details.dnote > summary{cursor:pointer;color:var(--muted);font:600 12.5px var(--f-label)}
+details.dev .ev{margin-top:6px} details.dev .ev li > span{min-width:0;overflow-wrap:anywhere}
+.dnotes{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:var(--s3)}
+.dnote .md{font-size:13.5px;max-width:84ch;overflow-wrap:anywhere;padding:4px 0 8px}
+.md p{margin:6px 0} .md ul,.md ol{margin:4px 0;padding-left:1.2em} .md li{margin:2px 0} .md h4{font:600 13px var(--f-label);margin:8px 0 2px}
+.md code{font-family:var(--f-mono);font-size:12px;background:var(--sunk);padding:0 3px;border-radius:3px}
+.dlegend{margin:0 0 var(--s3)}
+td.st-cell{white-space:nowrap}
+.hstrip{display:inline-flex;gap:5px;align-items:center}
 [hidden]{display:none!important}
 @media (max-width:760px){
+  .dcells{grid-template-columns:minmax(0,1fr)}
+  .rbody{padding-left:var(--s2);padding-right:var(--s2)}
   details.cap > summary,.colhead{grid-template-columns:minmax(0,1fr) auto}
   .colhead{display:none}
   .cid{grid-column:1/-1;padding-top:0}
@@ -174,6 +222,8 @@ tr:last-child td{border-bottom:0}
 
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" id="tab-capabilities" aria-selected="true" data-tab="capabilities">Capabilities</button>
+    <button role="tab" id="tab-records" aria-selected="false" data-tab="records">Records, by hub</button>
+    <button role="tab" id="tab-open" aria-selected="false" data-tab="open">What is open</button>
     <button role="tab" id="tab-qualities" aria-selected="false" data-tab="qualities">Qualities by kind</button>
     <button role="tab" id="tab-q3" aria-selected="false" data-tab="q3">Q3's check</button>
     <button role="tab" id="tab-areas" aria-selected="false" data-tab="areas">Areas</button>
@@ -192,6 +242,14 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="status"><span id="count"></span><button class="link" id="clear" type="button">Clear filters</button></div>
     <div id="register"></div>
+  </section>
+
+  <section id="view-records" role="tabpanel" aria-labelledby="tab-records" hidden>
+    <div id="records"></div>
+  </section>
+
+  <section id="view-open" role="tabpanel" aria-labelledby="tab-open" hidden>
+    <div id="open"></div>
   </section>
 
   <section id="view-qualities" role="tabpanel" aria-labelledby="tab-qualities" hidden>
@@ -282,6 +340,7 @@ const tN = Object.values(D.terms || {}).reduce((n, v) => n + v.length, 0);
 const QKN = Object.fromEntries((D.qkinds || []).map(k => [k[0], k[1]]));
 document.getElementById("totals").innerHTML = [[caps.length, "capabilities"], [kc("class"), "class"], [kc("slot"), "slot"], [openN, "open"], [`${areasWith} of ${D.areas.length}`, "areas"], [D.cells.length, "cells"], [evN, "evidence rows"]]
   .concat(D.qlabelled ? [[qN, "qualities"], [tN, "plans' terms"]] : [[qN, "quality rows, not yet labelled"]])
+  .concat(D.dom ? [[(D.dom.files.records || {rows: []}).rows.length, "domain records"], [["fields", "states", "events", "extensions", "settings", "rules", "actors", "qualities"].reduce((n, f) => n + ((D.dom.files[f] || {rows: []}).rows.length), 0), "domain items"]] : [])
   .map(([n, l]) => `<div><b>${esc(n)}</b><span class="muted">${esc(l)}</span></div>`).join("");
 document.getElementById("legend").innerHTML = ["core", "own-service", "extension-point", "outside", "shows", "not-stated", "none-held"].concat(D.meta.draft ? ["not mapped"] : [])
   .map(p => `<span>${glyph(p, WORD[p])}${esc(SHORT[p])}</span>`).join("") + `<span class="muted">· in the order ${PL.map(p => p[1]).join(", ")}</span>`;
@@ -468,11 +527,187 @@ function renderGuide() {
     <li><b>Open</b>: no platform does it itself, and at least one doesn't say who does. It is either third parties where stated (one platform places it with third parties, another doesn't say), or unplaced (no platform that shows it says who does it). It is never folded into class or slot.</li>
     <li>A class that holds only under a plan, a beta or one observed store carries that scope beside it. With fewer than five platforms mapped, a slot or an open is provisional.</li></ul></section>
   <section><h2>Qualities and the plans' terms</h2><p>A quality is what a platform states about how well, how safely, or within what bounds it does what it does: a commitment, a bound, an attestation, or how data is kept. Each sits on the capability it bears on, or on the platform as a whole, with its kind. Prices, fees and plan allowances are the plans' terms, not qualities: they are kept, folded under each cell as "The plans' terms". The view "Qualities by kind" sets the kinds against the platforms; where nothing is found it says what was searched, at which commit, or that the place isn't held.</p></section>
+  <section id="guide-domain"><h2>The domain's records</h2><p>The views "Records, by hub" and "What is open" show the domain's records: what the class holds as data and behaviour (a record's fields, states, events, extension points, settings, rules, actors and qualities), each item read from the platforms' own schemas, lists and pages. Every item has one cell per platform: the platform's own value, and how it is held. Each item's status is computed by script from its cells and from how the platforms' meanings align. Each status:</p>
+  <ul class="glist">${[["established", "two or more platforms that hold it declare the same meaning for it (a shared standard, a link between them, or their own descriptions quoted), Salla or Zid among them wherever either holds it."],
+    ["inferred", "the platforms hold it in the same place in a flow, but none declares its meaning, so the alignment is a reading."],
+    ["varies", "the platforms that hold it mean different things by it, or one holds it and another's complete list shows it isn't there."],
+    ["disputed", "the evidence conflicts, between platforms or within one."],
+    ["absent", "no platform holds it, and at least one platform's complete list shows it isn't there: this is known."],
+    ["open", "not held enough to say; its \"closes by\" names what would close it (a capture, law, a market's practice, or Sharrwah's own decision)."]]
+    .map(([s, w]) => `<li><span class="st st-${s}" style="margin-top:5px" aria-hidden="true"></span><span><b>${s}</b>: ${esc(w)}</span></li>`).join("")}</ul>
+  <p>How a platform's cell is held:</p>
+  <ul class="glist">${[["stated in a complete list", "the platform's own complete list (a schema, a topic list, an API reference) names it."],
+    ["stated on a page", "a page the platform publishes states it."],
+    ["seen in an instance", "it appears in data a store showed, without the platform stating it."],
+    ["observed in a delivery or a run", "it was seen in a delivery or a recorded run."],
+    ["absent from a complete list at its commit", "the platform publishes a complete list, and at the commit read the list doesn't name it. The cell shows what was looked for."],
+    ["not held", "nothing held: the files hold nothing for it on this platform. It says nothing about whether the platform has it, and is never read as absent."]]
+    .map(([h, w]) => `<li>${howMark(h)}<span><b>${esc(howWord(h))}</b>: ${esc(w)}</span></li>`).join("")}</ul>
+  <p>An item also carries its basis (how two platforms' items are aligned: a standard, a link, their declared meanings, or their role in a flow, which is a reading), its meanings (same, differ or conflict), its scope, and, where written, what closes it and when it is settled. Differences of shape (a number here, an object there) are kept apart from the status, so they never make an item open. A record's notes are its agents' notes, as at ${esc(D.meta.short)}. Each id is shown small beside the words it names.</p></section>
   <section><h2>Facts and readings</h2><p>An evidence row is a fact: a statement or an inventory entry of the concern map, traced to its source at a commit or on the day it was read. A cell's reading is the part's reading of those facts, marked as one. Your words are never evidence of what a platform does.</p></section>
   <section><h2>What it can't tell</h2><ul><li>What a platform doesn't publish, and why it chose so.</li><li>How it behaves on stores never observed.</li><li>What a market needs: that comes from the subjects' registers.</li><li>Anything about Sharrwah's own design: that is the architecture's, on your go.</li></ul></section>`;
 }
+// the domain's records (briefs/DR-domain-design.md, section 7): read by their columns, the domain only
+const DM = D.dom || {files: {}, notes: {}, hubs: {}, plat: []};
+const DF = DM.files;
+const DITEMS = ["records", "fields", "states", "events", "extensions", "settings", "rules", "actors"].filter(f => DF[f]);
+const DSTAT = ["established", "inferred", "varies", "disputed", "absent", "open"];
+const DOPEN = ["varies", "disputed", "open"];
+const DHOW = {"stated in a complete list": ["h-list", "stated in a complete list"], "stated on a page": ["h-page", "stated on a page"],
+  "seen in an instance": ["h-instance", "seen in an instance"], "observed in a delivery or a run": ["h-run", "observed in a delivery or a run"],
+  "absent from a complete list at its commit": ["h-absent", "absent from a complete list"], "not held": ["h-none", "nothing held"]};
+const DNAME = {records: ["The record", "record"], fields: ["Fields", "field"], states: ["States", "state"], events: ["Events", "event"],
+  extensions: ["Extension points", "extension point"], settings: ["Settings", "setting"], rules: ["Rules", "rule"],
+  actors: ["Actors", "actor's action"], qualities: ["Qualities", "quality"]};
+const NAMECOLS = {records: ["record"], actors: ["actor", "action"]};
+const SHOWN = new Set(["basis", "meanings", "scope", "vp_id", "binding_time", "closes_by", "settled_when"]);
+const LABEL = {vp_id: "variation point", cap_id: "capability", cap_ids: "capabilities"};
+const lab = c => LABEL[c] || c.replace(/_/g, " ");
+const stMark = s => `<span class="sw"><span class="st ${DSTAT.includes(s) ? "st-" + s : "st-other"}" aria-hidden="true"></span>${esc(s || "no status")}</span>`;
+const howMark = (h, title) => `<span class="hh ${(DHOW[h] || ["h-other"])[0]}"${title ? ` role="img" aria-label="${esc(title)}" title="${esc(title)}"` : ` aria-hidden="true"`}></span>`;
+const howWord = h => (DHOW[h] || [, h || "how held not written"])[1];
+const drows = f => (DF[f] && DF[f].rows) || [];
+const nameOf = (f, r) => { const cols = NAMECOLS[f] && NAMECOLS[f].every(c => c in r) ? NAMECOLS[f] : [DF[f].own[0]];
+  return cols.map(c => r[c]).filter(Boolean).join(": ") || r.id || ""; };
+const recOf = (f, r) => f === "records" ? r.id : r.record;
+const DIDX = {}; DITEMS.concat(DF.qualities ? ["qualities"] : []).forEach(f => drows(f).forEach(r => { if (r.id && !DIDX[r.id]) DIDX[r.id] = [f, r]; }));
+const recById = Object.fromEntries(drows("records").map(r => [r.id, r]));
+const capLink = id => byId[id] ? `<a href="#cap-${esc(id)}">${esc((byId[id].name.match(/^(.*?)\s*(\((?:Shopify|Salla|WooCommerce|Zid|BigCommerce)[\s\S]*\))?$/) || [])[1] || byId[id].name)}</a> <span class="did">${esc(id)}</span>` : `<span class="did">${esc(id)}</span>`;
+const capList = s => String(s || "").split(/[;,\s]+/).filter(Boolean).map(capLink).join(", ");
+const domRow = (f, ln) => repoFile(`studies/class-model/domain/${f}.tsv`, ln);
+const platName = p => (PL.find(x => x[0] === p) || [p, p])[1];
+// one item of the first eight files: its words, status, own columns, the platforms' cells, evidence on expand
+function ditem(f, r, title) {
+  const own = DF[f].own.filter(c => !(NAMECOLS[f] || [DF[f].own[0]]).includes(c) && c !== "hub" && c !== "cap_ids");
+  const kv = own.concat(DF[f].head.filter(c => SHOWN.has(c))).filter(c => r[c]).map(c => [lab(c), esc(r[c])]);
+  const cells = PL.map(p => { const j = DM.plat.indexOf(p[0]); if (j < 0 || !r.cells) return "";
+    const [v, h] = r.cells[j], none = h === "not held";
+    return `<div class="dcell" data-plat="${esc(p[0])}" data-how="${esc(h)}"><span class="h">${howMark(h)}<b>${esc(p[1])}</b><span>${esc(howWord(h))}</span></span>${none && (!v || v === "-") ? "" : `<span class="v">${h.startsWith("absent") ? "looked for: " : ""}${esc(v)}</span>`}</div>`; }).join("");
+  return `<div class="ditem" id="dr-${esc(r.id)}" data-row="${esc(f)}:${r.line}" data-file="${esc(f)}" data-status="${esc(r.status)}">
+    <header>${stMark(r.status)}<span class="nm">${esc(title || nameOf(f, r))}</span><span class="did">${esc(r.id)}</span></header>
+    ${kv.length ? `<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+    <div class="dcells">${cells}</div>${devHtml(f, r)}</div>`;
+}
+const devHtml = (f, r) => `${r.nev ? `<details class="dev" data-k="${esc(f)}:${r.line}"><summary>Evidence (${r.nev})</summary><ul class="ev"></ul></details>` : `<p class="muted" style="font-size:12.5px">No evidence key written.</p>`}
+  <div class="rowlinks"><a href="${domRow(f, r.line)}" target="_blank" rel="noopener">The row at ${esc(D.meta.short)}</a><span>written by ${esc(r.part || "")}</span></div>`;
+// a row of a file without platform cells (qualities.tsv): its own columns, a platform by its name, a capability linked
+function dplain(f, r) {
+  const cols = DF[f].own.filter(c => !["record", "id"].includes(c));
+  const title = "quality" in r && "value" in r ? `${r.quality}: ${r.value}` : nameOf(f, r);
+  const kv = cols.filter(c => r[c] && !(c === "quality" || c === "value") && c !== "status").map(c => [lab(c), c === "platform" ? esc(platName(r[c])) : /^cap_ids?$/.test(c) ? capList(r[c]) : esc(r[c])]);
+  return `<div class="ditem" id="dr-${esc(r.id)}" data-row="${esc(f)}:${r.line}" data-file="${esc(f)}" data-status="${esc(r.status || "")}">
+    <header>${r.status !== undefined ? stMark(r.status) : ""}<span class="nm">${esc(title)}</span><span class="did">${esc(r.id || "")}</span></header>
+    ${kv.length ? `<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}${devHtml(f, r)}</div>`;
+}
+function fillEvidence(d) {
+  const ev = (D.dev || {})[d.dataset.k] || [];
+  d.querySelector("ul").innerHTML = ev.map(([p, item, k, label, url]) => `<li><span class="sup s-shows">${esc(platName(p))}</span><span>${esc(item)}
+    <span class="src">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label)}</span><span class="src">${esc(k)}</span></span></li>`).join("");
+  d.dataset.done = 1;
+}
+// a record's notes.md, as at the pinned commit: each of its sections folded, those that answer a question open
+const linkIds = s => s.replace(/\b(DR[A-Z]?-[A-Z]{2,3}-\d+)\b/g, (m, id) => DIDX[id] ? `<a href="#dr-${id}">${id}</a>` : m)
+  .replace(/\b(CM-[A-Z]{3}-\d{3})\b/g, (m, id) => byId[id] ? `<a href="#cap-${id}">${id}</a>` : m);
+function md(t) {
+  const inline = s => linkIds(esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"));
+  let html = "", para = []; const stack = [];
+  const flush = () => { if (para.length) { html += `<p>${inline(para.join(" "))}</p>`; para = []; } };
+  const closeTo = ind => { while (stack.length && stack[stack.length - 1][0] > ind) html += `</li></${stack.pop()[1]}>`; };
+  for (const raw of t.split("\n")) {
+    const m = raw.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/);
+    if (m) { flush(); const ind = m[1].length, tag = /\d/.test(m[2]) ? "ol" : "ul"; closeTo(ind);
+      const top = stack[stack.length - 1];
+      if (top && top[0] === ind) html += `</li><li>${inline(m[3])}`; else { stack.push([ind, tag]); html += `<${tag}><li>${inline(m[3])}`; }
+      continue; }
+    if (!raw.trim()) { flush(); continue; }
+    const h = raw.match(/^#{1,6}\s+(.*)$/);
+    if (h) { flush(); closeTo(-1); html += `<h4>${inline(h[1])}</h4>`; continue; }
+    if (stack.length && /^\s+/.test(raw)) { html += " " + inline(raw.trim()); continue; }
+    closeTo(-1); para.push(raw.trim());
+  }
+  flush(); closeTo(-1); return html;
+}
+function notesHtml(part) {
+  const t = (DM.notes || {})[part];
+  const link = `<a href="${D.meta.repo}/blob/${D.meta.commit}/studies/class-model/domain/parts/${encodeURIComponent(part)}/notes.md" target="_blank" rel="noopener">notes.md at ${esc(D.meta.short)}</a>`;
+  if (t == null) return `<section class="dnotes" data-notes="${esc(part)}"><h3>The record's notes</h3><p class="muted">No notes.md for ${esc(part)} at ${esc(D.meta.short)}.</p></section>`;
+  const secs = []; let cur = null, intro = [];
+  for (const line of t.split("\n")) {
+    const h = line.match(/^##\s+(.*)$/);
+    if (h) { cur = [h[1], []]; secs.push(cur); } else if (/^#\s/.test(line) && !cur) continue; else (cur ? cur[1] : intro).push(line);
+  }
+  return `<section class="dnotes" data-notes="${esc(part)}"><h3>The record's notes <span class="did">${link}</span></h3>
+    ${intro.join("").trim() ? `<div class="md">${md(intro.join("\n"))}</div>` : ""}
+    ${secs.map(([h, b]) => `<details class="dnote"${/question|answer/i.test(h) ? " open" : ""}><summary>${esc(h)}</summary><div class="md">${md(b.join("\n"))}</div></details>`).join("")}</section>`;
+}
+const countLine = list => { const c = {}; list.forEach(s => c[s] = (c[s] || 0) + 1);
+  return DSTAT.concat(Object.keys(c).filter(s => !DSTAT.includes(s))).filter(s => c[s]).map(s => `<span class="sw"><span class="st ${DSTAT.includes(s) ? "st-" + s : "st-other"}" aria-hidden="true"></span>${c[s]} ${esc(s || "no status")}</span>`).join(""); };
+const dlegend = () => `<div class="legend dlegend">${DSTAT.map(s => `<span>${stMark(s)}</span>`).join("")}<span class="muted">·</span>${Object.keys(DHOW).map(h => `<span>${howMark(h)}${esc(howWord(h))}</span>`).join("")}<span class="muted">· what each means: <a href="#guide">How to read it</a></span></div>`;
+// the items of each record, the record's own row first
+const byRec = {};
+DITEMS.concat(DF.qualities ? ["qualities"] : []).forEach(f => drows(f).forEach(r => (byRec[recOf(f, r)] ||= []).push([f, r])));
+function recBody(rec) {
+  const its = byRec[rec.id] || [];
+  const facts = [`<span>Hub <b>${esc(rec.hub)}</b>${DM.hubs[rec.hub] ? ", " + esc(DM.hubs[rec.hub]) : ""}</span>`];
+  if (rec.cap_ids) facts.push(`<span>Capabilities: ${capList(rec.cap_ids)}</span>`);
+  const out = [`<div class="facts">${facts.join("")}</div>`];
+  for (const f of DITEMS.concat(DF.qualities ? ["qualities"] : [])) {
+    const rs = its.filter(x => x[0] === f).map(x => x[1]);
+    if (f === "records") { rs.forEach(r => out.push(`<section class="ditems"><h3>${esc(DNAME[f][0])} across the platforms</h3>${ditem(f, r)}</section>`)); continue; }
+    out.push(`<section class="ditems"><h3>${esc((DNAME[f] || [f])[0])} (${rs.length})</h3>${rs.length ? rs.map(r => f === "qualities" || !DF[f].items ? dplain(f, r) : ditem(f, r)).join("") : `<p class="muted" style="font-size:13px">No row of ${esc(f)}.tsv names this record.</p>`}</section>`);
+  }
+  out.push(notesHtml(rec.part || rec.id));
+  return out.join("");
+}
+function ensureBody(d) { if (!d.dataset.done) { d.querySelector(".rbody").innerHTML = recBody(recById[d.dataset.rec]); d.dataset.done = 1; } }
+function renderRecords() {
+  const el = document.getElementById("records"), recs = drows("records");
+  if (!recs.length && !DITEMS.some(f => drows(f).length)) { el.innerHTML = `<p class="empty">The domain's merged files hold no rows yet.</p>`; return; }
+  const stats = DSTAT.concat([...new Set(DITEMS.flatMap(f => drows(f).map(r => r.status)))].filter(s => !DSTAT.includes(s)));
+  const table = `<div class="tablewrap" style="margin-bottom:var(--s4)"><table id="dstatus"><thead><tr><th>File</th>${stats.map(s => `<th>${stMark(s)}</th>`).join("")}<th>Rows</th></tr></thead><tbody>${DITEMS.map(f => {
+    const rs = drows(f); return `<tr><td class="mono">${esc(f)}.tsv</td>${stats.map(s => `<td class="num" data-file="${esc(f)}" data-status="${esc(s)}">${rs.filter(r => r.status === s).length}</td>`).join("")}<td class="num">${rs.length}</td></tr>`; }).join("")}
+    ${DF.qualities ? `<tr><td class="mono">qualities.tsv</td><td colspan="${stats.length}" class="muted">each row is one platform's statement, with no status</td><td class="num">${drows("qualities").length}</td></tr>` : ""}</tbody></table></div>`;
+  const hubs = Object.keys(DM.hubs).concat([...new Set(recs.map(r => r.hub))].filter(h => !(h in DM.hubs)));
+  const recHtml = r => { const its = (byRec[r.id] || []).filter(([f]) => f !== "qualities");
+    return `<details class="drec" id="drec-${esc(r.id)}" data-rec="${esc(r.id)}"><summary><span class="rname">${esc(r.record)} <span class="did">${esc(r.id)}</span></span>${stMark(r.status)}
+      <span class="dcounts">${its.length} rows with a status: ${countLine(its.map(x => x[1].status))}</span></summary><div class="rbody"></div></details>`; };
+  const orphans = Object.keys(byRec).filter(id => !recById[id]);
+  el.innerHTML = `<p class="muted" style="margin:0 0 var(--s3);max-width:85ch">The domain's records, by hub, as the merged files in <a href="${D.meta.repo}/tree/${D.meta.commit}/studies/class-model/domain" target="_blank" rel="noopener">studies/class-model/domain</a> hold them at ${esc(D.meta.short)}: each record's fields, states, events, extension points, settings, rules, actors and qualities, each with its status and every platform's cell, the evidence on expand, and the record's notes under it.</p>
+    ${dlegend()}${table}
+    ${hubs.filter(h => recs.some(r => r.hub === h)).map(h => `<section class="group dhub"><header><h2>${esc(DM.hubs[h] || h)}</h2><span class="mono muted">${esc(h)}</span></header>${recs.filter(r => r.hub === h).map(recHtml).join("")}</section>`).join("")}
+    ${orphans.length ? `<section class="group"><header><h2>Rows whose record has no row in records.tsv</h2></header><div class="ditems" style="margin-top:var(--s3)">${orphans.flatMap(id => byRec[id].map(([f, r]) => f === "qualities" ? dplain(f, r) : ditem(f, r))).join("")}</div></section>` : ""}`;
+}
+document.getElementById("records").addEventListener("toggle", e => { const d = e.target;
+  if (d.classList.contains("drec") && d.open) ensureBody(d);
+  if (d.classList.contains("dev") && d.open && !d.dataset.done) fillEvidence(d); }, true);
+// what is open: every row whose status is varies, disputed or open, by record; shape alone never puts a row here
+function renderOpen() {
+  const el = document.getElementById("open");
+  const rows = DITEMS.flatMap(f => drows(f).filter(r => DOPEN.includes(r.status)).map(r => [f, r]));
+  const all = DITEMS.reduce((n, f) => n + drows(f).length, 0);
+  if (!rows.length) { el.innerHTML = `<p class="empty">No row of the domain's files is varies, disputed or open.</p>`; return; }
+  const groups = {}; rows.forEach(([f, r]) => (groups[recOf(f, r)] ||= []).push([f, r]));
+  const order = drows("records").map(r => r.id).filter(id => groups[id]).concat(Object.keys(groups).filter(id => !recById[id]));
+  const strip = r => `<span class="hstrip">${PL.map(p => { const j = DM.plat.indexOf(p[0]); return j < 0 || !r.cells ? "" : howMark(r.cells[j][1], `${p[1]}: ${howWord(r.cells[j][1])}`); }).join("")}</span>`;
+  el.innerHTML = `<p class="muted" style="margin:0 0 var(--s3);max-width:85ch">Every row of the domain's files whose status is varies, disputed or open: ${rows.length} of ${all}, ${DOPEN.map(s => `${rows.filter(x => x[1].status === s).length} ${s}`).join(", ")}. Differences of shape alone are not in it. The marks follow ${PL.map(p => p[1]).join(", ")}.</p>${dlegend()}
+    ${order.map(id => { const rec = recById[id];
+      return `<section class="group" data-open-rec="${esc(id)}"><header><h2>${esc(rec ? rec.record : id)}</h2><span class="did">${esc(id)}</span>${rec ? `<span class="muted" style="font-size:13px">${esc(DM.hubs[rec.hub] || rec.hub)}</span>` : ""}</header>
+      <div class="tablewrap" style="margin-top:var(--s2)"><table><thead><tr><th>Status</th><th>Item</th><th>Closes by</th><th>Settled when</th><th>Platforms</th></tr></thead><tbody>
+      ${groups[id].map(([f, r]) => `<tr data-row="${esc(f)}:${r.line}" data-file="${esc(f)}" data-status="${esc(r.status)}"><td class="st-cell">${stMark(r.status)}</td>
+        <td><a href="#dr-${esc(r.id)}">${esc(nameOf(f, r))}</a> <span class="did">${esc(r.id)}</span><div class="muted" style="font-size:12px">${esc(DNAME[f][1])}</div></td>
+        <td>${esc(r.closes_by || "none written")}</td><td>${esc(r.settled_when || "none written")}</td><td>${strip(r)}</td></tr>`).join("")}</tbody></table></div></section>`; }).join("")}`;
+}
+function openItem(id) {
+  const [f, r] = DIDX[id]; const rid = recOf(f, r);
+  show("records");
+  const d = document.getElementById("drec-" + rid);
+  if (d) { ensureBody(d); d.open = true; }
+  const it = document.getElementById("dr-" + id);
+  if (it) it.scrollIntoView({block: "start"});
+}
+
 // tabs and links
-const TABS = ["capabilities", "qualities", "q3", "areas", "sources", "guide"];
+const TABS = ["capabilities", "records", "open", "qualities", "q3", "areas", "sources", "guide"];
 function show(tab) { TABS.forEach(t => { document.getElementById("view-" + t).hidden = t !== tab; document.getElementById("tab-" + t).setAttribute("aria-selected", t === tab); }); }
 document.querySelector("nav.tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (!b) return; show(b.dataset.tab); try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (_) {} });
 function route() {
@@ -482,9 +717,10 @@ function route() {
     let d = document.getElementById(h);
     if (!d) { document.getElementById("clear").click(); d = document.getElementById(h); }
     if (d) { d.open = true; d.scrollIntoView({block: "start"}); }
-  } else show(TABS.includes(h) ? h : "capabilities");
+  } else if (h.startsWith("dr-") && DIDX[h.slice(3)]) openItem(h.slice(3));
+  else show(TABS.includes(h) ? h : "capabilities");
 }
 window.addEventListener("hashchange", route);
-renderMap(); render(); renderQualities(); renderQ3(); renderAreas(); renderGuide(); route();
+renderMap(); render(); renderRecords(); renderOpen(); renderQualities(); renderQ3(); renderAreas(); renderGuide(); route();
 })().catch(e => { const n = document.getElementById("loading"); n.hidden = false; n.textContent = "The page couldn't load its evidence files: " + (e && e.message || e); });
 </script>
