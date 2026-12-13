@@ -48,10 +48,10 @@
 
 | Step | State |
 | --- | --- |
-| The domain's records: the hub records and mechanisms, from two or more platforms' held schemas | Money read and merged (`dc2224f7`): 11 records. Its three reading agents took 58.8 million tokens, within the 30 to 80 estimate; with the tools and inspections, about 204 million. The founder's go to continue (13 December). Now: the tools fixed for what money's run found; money's rows re-based; then the seven other records, each measured |
+| The domain's records: the hub records and mechanisms, from two or more platforms' held schemas | Money read and merged (`dc2224f7`): 11 records. Its three reading agents took 58.8 million tokens, within the 30 to 80 estimate; with the tools and inspections, about 204 million. The founder's go to continue (13 December). Money reviewed independently (54 findings) and corrected (`ae697aa3`): absent 1, disputed 4, established 52, inferred 47, open 189, varies 42. The tools fixed (`91592623`). The seven records' selections, run sheets and brief fixed after inspection DRC (`c548009e`). Now: the extractor's size cuts; then ORD-A and ORD-B, measured. **Waiting on the founder:** whether the statement selection widens to BigCommerce's and WooCommerce's statements and Shopify's help-centre statements (the review found the selection took none of BigCommerce's) |
 | Capture requests for Zid's and BigCommerce's schemas, where one could change a row | With the brief |
-| The file linking each decision to the domain items it rests on, its impact check, and the Knowledge Map page's views per area, per decision and of what is open | After the first records |
-| The independent review of the domain's records and their areas' cells | Money's joins and readings first, before T6a is framed on them; then each record's |
+| The file linking each decision to the domain items it rests on (`architecture/depends.tsv`, written from the decision side), its impact check, and the veto list | After the first records. The Knowledge Map page's domain views (per area, and what is open) are built (`642b987b`) |
+| The independent review of the domain's records and their areas' cells | Money's done and taken (`ae697aa3`); then each record's |
 | The architecture plan finished, and reviewed by an agent that made none of it | Before GM |
 | GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `architecture/depends.tsv` (only the rulings that bind a domain item); the orientation page | |
 
