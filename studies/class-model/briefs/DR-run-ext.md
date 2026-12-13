@@ -14,6 +14,8 @@ Read with `DR-domain.md`, which this sheet completes. Selection: `select/ext.tsv
 - The scopes reader returns app scopes and staff permissions together. App scopes and an app's authority are DR-EXT-5's: this part writes them. Staff permissions are STO's.
 - This part writes, in DR-EXT-5, how scopes are requested, granted, changed and revoked, and an actor row for each app scope that gates an action on a record of this round, its `action` naming that record by id (`DR-domain.md`, "A permission or a scope"). Money's app-scope rows in DR-EXT-3 stay where they are.
 
+- **The references' place on one axis** (`references.tsv`; design, section 3): in DR-EXT-5's folder, each platform's extension locus (where third parties extend it: apps through the platform's API and events, plugins inside the merchant's own installation, or other). The axes are a lens, never a ranking: write each platform's place as its evidence states it, cited like any row, or "not stated".
+
 ## What your rows should let a reader answer
 
 1. How does an app or another party subscribe to events, and how are deliveries made: format, signing, retries, ordering, how deliveries are identified, as the records state them? Otherwise "not stated".

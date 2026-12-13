@@ -17,6 +17,8 @@ A value the records let each market set is a row of `settings.tsv` in the record
 - Zid's feature flag `must_use_markets_pricing` is DR-MKS-2's; Zid's other flags are DR-CFG-3's.
 - A channel is named by its platform's own type in a relation field.
 
+- **The references' place on one axis** (`references.tsv`; design, section 3): in DR-MKS-1's folder, each platform's market scope (how it serves markets beyond a store's home market: one market, a set it names, markets the merchant sets up, or other). The axes are a lens, never a ranking: write each platform's place as its evidence states it, cited like any row, or "not stated".
+
 ## What your rows should let a reader answer
 
 1. What do the records state a market is: which conditions define it (countries, currencies, languages, channels, others), and what do the records state matches a buyer to one, if anything?

@@ -15,6 +15,8 @@ Read with `DR-domain.md`, which this sheet completes. Selection: `select/sto.tsv
 - Money's run wrote staff actor rows on money: the permissions DRA-EXT-11 to DRA-EXT-18, DRA-PAY-5, DRA-PAY-7, DRA-PAY-12 and DRA-PAY-16, and Zid's in DRA-ORD-1; and DRA-PAY-2, which records who created a refund, not a permission. They stay where they are: don't write those permissions again.
 - The store's verification (KYC) form and its states: say in `notes.md` whether a platform keeps it as a record of its own, and propose it there. DRE-EXT-17 (the finance KYC update) is money's, in DR-EXT-1: point to it.
 
+- **The references' place on two axes** (`references.tsv`; design, section 3): in DR-STO-2's folder, each platform's operating model (who operates the software a store runs on) and tenancy relation (how a store relates to other stores and to the merchant's account). The axes are a lens, never a ranking: write each platform's place as its evidence states it, cited like any row, or "not stated".
+
 ## What your rows should let a reader answer
 
 1. What do the records state a store holds, and what relation fields tie it to business entities, an owner or an organization above it, if any?
