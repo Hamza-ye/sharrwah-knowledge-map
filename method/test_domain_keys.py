@@ -1,0 +1,172 @@
+# Tests method/domain_keys.py: check_key() resolves a key by structure (studies/class-model/briefs/DR-domain-design.md,
+# section 4, step 7), on fixtures taken from the held sources at the commits the repositories hold, each test naming
+# the case. Among them, the case that must fail: a payout field quoted under type Order (inspection-DR.md, DR-6), which
+# method/quote_check.py alone passes. With $OBSERVED_SH_PYTHON set (or observed-sh's .venv present), the observed-sh
+# keys are also checked by observed-sh's own capture/check.py --cite.
+# Run: python3 -I method/test_domain_keys.py
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import domain_keys as K
+
+failures = []
+
+
+def check(name, got, want):
+    if got != want:
+        failures.append(f"{name}: got {got!r}, want {want!r}")
+
+
+def sh_row(tname):
+    """(at, row) of a type in the admin schema's 2026-10 folder, as observed-sh's HEAD holds it."""
+    path = "structures/shopify/admin-graphql-schema/2026-10/items.jsonl"
+    for r in K.view_index("observed-sh", K.head("observed-sh"), path).values():
+        if r.get("name") == tname:
+            return r["at"], r
+    raise LookupError(tname)
+
+
+def member(r, name):
+    i = next(i for i, f in enumerate(r["fields"]) if f["name"] == name)
+    return i, r["fields"][i]
+
+
+def ok(row, cite=False):
+    return K.check_key(row, cite=cite)[0]
+
+
+def main():
+    path = "structures/shopify/admin-graphql-schema/2026-10/items.jsonl"
+    p_at, payout = sh_row("ShopifyPaymentsPayout")
+    o_at, order = sh_row("Order")
+    i, issued = member(payout, "issuedAt")
+    payout_key = K.key("observed-sh", path, p_at, inside=f"/fields/{i}", sha=K.json_sha(issued))
+    desc = issued["description"]
+
+    # GraphQL
+    check("a payout field cited as its own: passes",
+          ok({"item": "ShopifyPaymentsPayout.issuedAt", "description": desc, "key": payout_key}), True)
+    check("MUST FAIL (DR-6): a payout field quoted under type Order, with the payout's key",
+          ok({"item": "Order.issuedAt", "description": desc, "key": payout_key}), False)
+    check("MUST FAIL (DR-6): a payout field quoted under type Order, at Order's row and the payout field's place",
+          ok({"item": "Order.issuedAt", "description": desc,
+              "key": K.key("observed-sh", path, o_at, inside=f"/fields/{i}", sha=K.json_sha(issued))}), False)
+    check("MUST FAIL: a description that is not the member's own",
+          ok({"item": "ShopifyPaymentsPayout.issuedAt", "description": order["description"], "key": payout_key}), False)
+    check("MUST FAIL: a sha256 that is not the value's",
+          ok({"item": "ShopifyPaymentsPayout.issuedAt", "description": desc, "key": payout_key[:-64] + "0" * 64}), False)
+    check("a type cited whole: passes",
+          ok({"item": "Order", "description": order["description"],
+              "key": K.key("observed-sh", path, o_at, sha=K.json_sha(order))}), True)
+    check("MUST FAIL: a member cited without --in",
+          ok({"item": "Order.id", "description": "", "key": K.key("observed-sh", path, o_at, sha=K.json_sha(order))}), False)
+    check("MUST FAIL: a key in no citation form", ok({"item": "Order", "key": "observed-sh:Order"}), False)
+    check("MUST FAIL: a key naming no commit",
+          ok({"item": "Order", "key": f"observed-sh:{path} {o_at}"}), False)
+
+    # OpenAPI: Salla's docs-operations, line 62 (GET /settlements/instant)
+    ops = "structures/salla/docs-operations/md-openapi/items.jsonl"
+    line = next(n for n, r in enumerate(K.jsonl_rows("observed-sa", K.head("observed-sa"), ops))
+                if r["path"] == "/settlements/instant" and r["method"] == "get")
+    sett = K.jsonl_rows("observed-sa", K.head("observed-sa"), ops)[line]["document"]["components"]["schemas"]["Settlement"]
+    st = sett["properties"]["status"]
+    skey = K.key("observed-sa", ops, f"/{line}", inside="/document/components/schemas/Settlement/properties/status",
+                 sha=K.json_sha(st))
+    check("Salla: Settlement.status cited at its component: passes",
+          ok({"item": "GET /settlements/instant Settlement.status", "description": st["description"], "key": skey}), True)
+    check("MUST FAIL: Salla: the settlement's status quoted under Transaction",
+          ok({"item": "GET /settlements/instant Transaction.status", "description": st["description"], "key": skey}), False)
+    check("MUST FAIL: Salla: a method and path the document does not hold",
+          ok({"item": "GET /transactions Settlement.status", "description": st["description"], "key": skey}), False)
+    j = st["enum"].index("settled")
+    ekey = K.key("observed-sa", ops, f"/{line}", inside=f"/document/components/schemas/Settlement/properties/status/enum/{j}",
+                 sha=K.json_sha("settled"))
+    meaning = next(e["description"] for e in st["x-apidog-enum"] if e["value"] == "settled")
+    check("Salla: an enum value with its own meaning: passes",
+          ok({"item": "GET /settlements/instant Settlement.status = settled", "description": meaning, "key": ekey}), True)
+    check("MUST FAIL: Salla: an enum value cited at another value's place",
+          ok({"item": "GET /settlements/instant Settlement.status = pending", "description": meaning, "key": ekey}), False)
+
+    # OpenAPI: Zid's View Order page, held in this repository
+    rel = "evidence/product-class/runs/20261012T045101Z-q1-zid-sources/items/067-docs.zid.sa/raw.txt"
+    ls = open(os.path.join(K.ROOT, rel), encoding="utf-8").read().split("\n")
+    a = ls.index("```yaml") + 2
+    b = next(n for n in range(a, len(ls)) if ls[n] == "```")
+    doc = K.yaml_doc("\n".join(ls[a - 1:b]))
+    prop = doc["components"]["schemas"]["DefaultOrderSerializer"]["properties"]["order_status"]
+    zkey = K.key("sharrwah-knowledge-map", rel, f"L{a}-L{b}",
+                 inside="/components/schemas/DefaultOrderSerializer/properties/order_status", sha=K.json_sha(prop))
+    check("Zid: View Order's order_status: passes",
+          ok({"item": "GET /v1/managers/store/orders/{order-id}/view DefaultOrderSerializer.order_status", "key": zkey}), True)
+    check("MUST FAIL: Zid: order_status quoted under another component",
+          ok({"item": "GET /v1/managers/store/orders/{order-id}/view OrderStatus.order_status", "key": zkey}), False)
+
+    # An answer: Salla's store-wallet summary
+    ans = "raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/1722.json"
+    ep = "GET api.salla.dev/admin/v2/store-wallet/wallet/summary"
+    v = K.json_file("observed-sa", K.head("observed-sa"), ans)["data"]["store_validation"]["is_store_documented"]
+    akey = K.key("observed-sa", ans, "/data/store_validation/is_store_documented", sha=K.json_sha(v))
+    check("an answer's value at its pointer: passes",
+          ok({"item": f"{ep} $.data.store_validation.is_store_documented", "type": "boolean", "key": akey}), True)
+    check("MUST FAIL: an answer's value under another JSON path",
+          ok({"item": f"{ep} $.data.total_balance", "type": "boolean", "key": akey}), False)
+    check("MUST FAIL: an answer's value under another endpoint",
+          ok({"item": f"GET api.salla.dev/admin/v2/transactions $.data.store_validation.is_store_documented",
+              "type": "boolean", "key": akey}), False)
+    check("MUST FAIL: an answer's value with another type seen",
+          ok({"item": f"{ep} $.data.store_validation.is_store_documented", "type": "string", "key": akey}), False)
+
+    # Code: WooCommerce's payment gateway schema
+    rel = "includes/rest-api/Controllers/Version3/class-wc-rest-payment-gateways-controller.php"
+    src = open(os.path.join(K.REPOS["woocommerce-11.2.1"], rel), encoding="utf-8").read().split("\n")
+    span = K.function_span(src, "get_item_schema")
+    n = next(i for i, l in enumerate(src, start=1) if "'enabled'" in l and span[0] <= i <= span[1])
+    wkey = K.key("woocommerce-11.2.1", rel, f"L{n}", sha=K.lines_sha(src[n - 1]))
+    check("Woo: a schema property at its line inside get_item_schema: passes",
+          ok({"item": "WC_REST_Payment_Gateways_Controller::get_item_schema enabled", "key": wkey}), True)
+    check("MUST FAIL: Woo: another property at that line",
+          ok({"item": "WC_REST_Payment_Gateways_Controller::get_item_schema order", "key": wkey}), False)
+    first = next(i for i, l in enumerate(src, start=1) if "'enabled'" in l)   # in prepare_item_for_response
+    if first < span[0]:
+        check("MUST FAIL: Woo: a line outside the function the item names",
+              ok({"item": "WC_REST_Payment_Gateways_Controller::get_item_schema enabled",
+                  "key": K.key("woocommerce-11.2.1", rel, f"L{first}", sha=K.lines_sha(src[first - 1]))}), False)
+
+    # Round trips
+    check("esc and unesc round-trip", K.unesc(K.esc("a\tb\nc\\d")), "a\tb\nc\\d")
+    check("a key with a space in its pointer round-trips",
+          K.parse_key(K.key("observed-sa", ops, "/1", inside="/document/components/schemas/AvailableCurrencies /type"))["inside"],
+          "/document/components/schemas/AvailableCurrencies /type")
+    check("json_path spells array indexes as []", K.json_path("/data/0/amount"), "$.data[].amount")
+    check("openapi_pointer reads combinators and arrays",
+          K.openapi_pointer("C{anyOf:1}.a[].b = x"),
+          ("/components/schemas/C/anyOf/1/properties/a/items/properties/b", "x"))
+
+    # The contrast DR-6 found: quote_check.py alone finds the quote anywhere in the introspection record
+    import quote_check as Q
+    warc = "raw/runs/20260930T002617Z-graphql-introspection/fetch.warc.gz"
+    if os.path.isfile(os.path.join(os.environ.get("OBSERVED_SH_ARCHIVE", "/home/user/observed-sh-archive"), warc)):
+        S = Q.Sources({"observed-sh": K.REPOS["observed-sh"]})
+        check("quote_check.py alone finds the payout field's words under 'type Order' (why the structural check exists)",
+              S.check_quote("issuedAt " + desc, f"observed-sh@{K.head('observed-sh')}:{warc}", "1029798 (type Order)")[0],
+              "found")
+    else:
+        print("skipped: quote_check.py's contrast case needs the introspection archive (method/observed_archive.py)")
+
+    # observed-sh's own check of the citation
+    py = os.environ.get("OBSERVED_SH_PYTHON") or os.path.join(K.REPOS["observed-sh"], ".venv/bin/python")
+    if os.path.exists(py):
+        check("check.py --cite: the payout field's key holds",
+              K.check_key({"item": "ShopifyPaymentsPayout.issuedAt", "description": desc, "key": payout_key}, cite=True)[0], True)
+        k = K.parse_key(K.key("observed-sh", path, o_at, inside=f"/fields/{i}", sha=K.json_sha(issued)))
+        check("MUST FAIL: check.py --cite: the payout field's value under Order's row", K.cite_sh(k)[0], False)
+    else:
+        print(f"skipped: observed-sh's check.py --cite needs its setup (no {py})")
+
+    if failures:
+        print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
+        sys.exit(1)
+    print("all domain_keys tests pass")
+
+
+if __name__ == "__main__":
+    main()

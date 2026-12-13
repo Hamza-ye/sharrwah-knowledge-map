@@ -308,8 +308,10 @@ def schema_rows(platform, surface, source, item, s, p, keyf, skeleton, top=False
         out.append(row(platform, surface, source, item, typ + (" enum" if is_enum else ""),
                        s.get("description") or s.get("title") or "", keyf(p, s)))
     if is_enum and (not skeleton or state):
-        for v in s["enum"]:
-            out.append(row(platform, surface, source, f"{item} = {v}", "enum value", "", keyf(p, s)))
+        meaning = {str(e.get("value")): e.get("description") or "" for e in s.get("x-apidog-enum") or [] if isinstance(e, dict)}
+        for i, v in enumerate(s["enum"]):     # each value with its own meaning, where the document states one
+            out.append(row(platform, surface, source, f"{item} = {v}", "enum value", meaning.get(str(v), ""),
+                           keyf(p + K.ptr("enum", i), v)))
     for k, sub in (s.get("properties") or {}).items():
         out += schema_rows(platform, surface, source, f"{item}.{k}", sub, p + K.ptr("properties", k), keyf, skeleton)
     if isinstance(s.get("items"), dict):
@@ -318,8 +320,8 @@ def schema_rows(platform, surface, source, item, s, p, keyf, skeleton, top=False
     for comb in ("allOf", "oneOf", "anyOf"):
         for i, sub in enumerate(s.get(comb) or []):
             if isinstance(sub, dict) and "properties" in sub:
-                out += [r for r in schema_rows(platform, surface, source, item, sub, p + K.ptr(comb, i), keyf, skeleton)
-                        if r[3] != item]
+                out += [r for r in schema_rows(platform, surface, source, f"{item}{{{comb}:{i}}}", sub, p + K.ptr(comb, i),
+                                               keyf, skeleton) if r[3] != f"{item}{{{comb}:{i}}}"]
     return out
 
 
@@ -383,7 +385,7 @@ def salla_answers(endpoints):
                 continue
             rel = f"{run}/{r['file']}"
             out += instance_rows("salla", "admin answer", run.split("/")[-1], ep, doc,
-                                 lambda p, v, rel=rel: K.key("observed-sa", rel, p or "", sha=K.json_sha(v)), seen)
+                                 lambda p, v, rel=rel: K.key("observed-sa", rel, p, sha=K.json_sha(v)), seen, exclude={""})
     return out
 
 
@@ -405,7 +407,8 @@ def opc_answers(platform, endpoints):
                 continue
             rel = f"{run}/{r['file']}"
             out += instance_rows(platform, "admin answer", run.split("/")[-1], ep, doc,
-                                 lambda p, v, rel=rel: K.key("other-product-class", rel, p or "", sha=K.json_sha(v)), seen)
+                                 lambda p, v, rel=rel: K.key("other-product-class", rel, p, sha=K.json_sha(v)), seen,
+                                 exclude={""})
     return out
 
 
@@ -413,7 +416,7 @@ def salla_structure_answer(folder, label):
     path = f"{folder}/source.json"
     doc = json.load(open(os.path.join(SA, path), encoding="utf-8"))
     return instance_rows("salla", "admin answer", folder.split("structures/salla/", 1)[1], label, doc,
-                         lambda p, v: K.key("observed-sa", path, p or "", sha=K.json_sha(v)), set())
+                         lambda p, v: K.key("observed-sa", path, p, sha=K.json_sha(v)), set(), exclude={""})
 
 
 def salla_deliveries(events):
@@ -437,7 +440,7 @@ def salla_topics():
                          lambda r: [(r["slug"], (r.get("description") or {}).get("en"))], "topic")
     out += view_list_rows("salla", "event list", "observed-sa", sa + "dashboard-webhook-events/demo@en",
                           lambda r: [(r["event"], r.get("label"))], "topic")
-    name = lambda r: [(re.sub(r"[\[\]`*]|\(.*?\)", "", r["cells"].get("Name") or r["cells"].get("Event Name") or r["cells"].get("Event") or "").strip(),
+    name = lambda r: [(re.sub(r"[\[\]`*~]|\(.*?\)", "", r["cells"].get("Name") or r["cells"].get("Event Name") or r["cells"].get("Event") or "").strip(),
                        r["cells"].get("Description", ""))] if r.get("cells") else []
     out += view_list_rows("salla", "event list", "observed-sa", sa + "docs-event-lists/webhooks", name, "topic")
     out += view_list_rows("salla", "App Functions", "observed-sa", sa + "docs-event-lists/app-functions.supported-events",
@@ -448,7 +451,7 @@ def salla_topics():
 def salla_scopes():
     sa = "structures/salla/"
     out = view_list_rows("salla", "permission list", "observed-sa", sa + "portal-app-scopes/partner@en",
-                         lambda r: [(f"{r['slug']}:{o['item']}", r["name"].get("en")) for o in r.get("options") or []], "scope")
+                         lambda r: [(f"{r['slug']} {o['item']}", r["name"].get("en")) for o in r.get("options") or []], "scope")
     out += view_list_rows("salla", "permission list", "observed-sa", sa + "staff-permission-groups/demo@en",
                           lambda r: [(p["name"], p.get("label")) for p in r.get("permissions") or []], "permission")
     return out
@@ -473,7 +476,8 @@ def zid_scopes():
 
 def bc_gateways():
     return view_list_rows("bigcommerce", "docs", "other-product-class", "bigcommerce/structures/payment-gateways",
-                          lambda r: [(r.get("Payment Gateway"), json.dumps({k: v for k, v in r.items() if k not in ("table", "section", "Payment Gateway")}, ensure_ascii=False))],
+                          lambda r: [(next(v for k, v in r.items() if k not in ("table", "section")),
+                                      json.dumps({k: v for k, v in list(r.items())[3:]}, ensure_ascii=False))],
                           "payment gateway")
 
 
@@ -654,6 +658,7 @@ def item_schema(cls, depth=0):
                     merged = PDict(dig(schema, keys) or {})
                     merged.lines = dict(getattr(dig(schema, keys), "lines", {}) or {})
                     merged.file = getattr(dig(schema, keys), "file", rel)
+                    merged.files = dict(getattr(dig(schema, keys), "files", {}) or {})
                     a = k0 + 1
                     while php.t(a) not in (")", ""):
                         arg, a = php.value(a)
@@ -664,7 +669,7 @@ def item_schema(cls, depth=0):
                         if php.t(a) == ",":
                             a += 1
                     v = merged
-                put(schema, keys, v, php.line(j + 2))
+                put(schema, keys, v, php.line(j + 2), rel)
                 continue
         if php.t(i) == "unset" and php.t(i + 1) == "(" and php.t(i + 2) == "$schema":
             keys, j = [], i + 2
@@ -686,13 +691,15 @@ def dig(d, keys):
     return d
 
 
-def put(d, keys, v, ln):
+def put(d, keys, v, ln, rel):
+    """An assignment $schema['a']['b'] = v, at line ln of file rel."""
     for k in keys[:-1]:
         d = d.setdefault(k, PDict())
     d[keys[-1]] = v
     if not hasattr(d, "lines"):
         d.lines = {}
     d.lines[keys[-1]] = ln
+    d.files = dict(getattr(d, "files", {}) or {}, **{keys[-1]: rel})
 
 
 def woo_key(rel, a, b=None):

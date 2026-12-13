@@ -216,6 +216,7 @@ def view_rows(path):
     return os.path.basename(path) in rows
 
 
+@lru_cache(maxsize=64)
 def yaml_doc(text):
     """The OpenAPI document of a Markdown page's ```yaml block, its lines given (the fences excluded)."""
     import yaml
@@ -233,22 +234,28 @@ def gql_item(item):
 OPENAPI_ITEM = re.compile(r"^(?P<method>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) (?P<path>\S+)(?: (?P<rest>.+))?$")
 
 
+COMB = r"\{(?:allOf|oneOf|anyOf):\d+\}"
+
+
 def openapi_pointer(rest):
-    """'Comp.prop[].sub' -> /components/schemas/Comp/properties/prop/items/properties/sub; 'scope:x' -> None."""
-    if rest.startswith("scope:"):
-        return None
-    m = re.match(r"^(?P<comp>[^.\[]+(?: [^.\[]*)?)(?P<tail>.*)$", rest)
-    comp, tail = m.group("comp"), m.group("tail")
-    enum = re.search(r" = (.*)$", tail)
-    if enum:
-        tail = tail[:enum.start()]
+    """'Comp.prop[].sub' -> /components/schemas/Comp/properties/prop/items/properties/sub, with {anyOf:<i>} for a member
+    of a combinator and ' = <value>' for an enum value: (pointer, enum value or None)."""
+    enum = None
+    if " = " in rest:
+        rest, enum = rest.split(" = ", 1)
+    m = re.match(rf"^(.+?)(?=\.|\[\]|{COMB}|$)", rest)
+    comp, tail = m.group(1), rest[m.end():]
     parts = ["components", "schemas", comp]
-    for seg in re.findall(r"\.([^.\[]+)|(\[\])", tail):
-        if seg[1]:
+    for seg in re.finditer(rf"\[\]|{COMB}|\.(.+?)(?=\.|\[\]|{COMB}|$)", tail):
+        t = seg.group(0)
+        if t == "[]":
             parts.append("items")
+        elif t.startswith("{"):
+            c, i = t[1:-1].split(":")
+            parts += [c, i]
         else:
-            parts += ["properties", seg[0]]
-    return ptr(*parts), (enum.group(1) if enum else None)
+            parts += ["properties", seg.group(1)]
+    return ptr(*parts), enum
 
 
 def json_path(p):
@@ -292,17 +299,22 @@ def check_key(row, cite=False):
         if got != k["sha"]:
             return False, f"the value's sha256 is {got}, not the key's"
     kind = source_kind(k, item)
-    if kind == "graphql":
-        return check_gql(k, item, desc, row, cite)
-    if kind == "openapi":
-        return check_openapi(k, item, desc, data)
-    if kind == "instance":
-        return check_instance(k, item, row, value)
-    if kind == "code":
-        return check_code(k, item, value)
-    if kind == "list":
-        return check_list(item, value)
-    return False, f"no structural check for this key's source ({k['path']})"
+    try:
+        if kind == "graphql":
+            ok, why = check_gql(k, item, desc, row)
+        elif kind == "openapi":
+            ok, why = check_openapi(k, item, desc, data)
+        elif kind == "instance":
+            ok, why = check_instance(k, item, row, value)
+        elif kind == "code":
+            ok, why = check_code(k, item, value)
+        else:
+            ok, why = check_list(item, value)
+    except (LookupError, KeyError, IndexError, ValueError, TypeError, AttributeError) as e:
+        return False, f"the structure the item names is not there: {type(e).__name__} {e}"
+    if ok and cite and k["repo"] == "observed-sh":
+        return cite_sh(k)
+    return ok, why
 
 
 def source_kind(k, item):
@@ -317,7 +329,7 @@ def source_kind(k, item):
     return "list"
 
 
-def check_gql(k, item, desc, row, cite):
+def check_gql(k, item, desc, row):
     tname, member = gql_item(item)
     whole, _ = located(dict(k, inside=None))
     if whole.get("name") != tname:
@@ -335,8 +347,6 @@ def check_gql(k, item, desc, row, cite):
         own = whole.get("description") or ""
     if desc and desc != own:
         return False, f"the description is not {item}'s own"
-    if cite:
-        return cite_sh(k)
     return True, "ok"
 
 
@@ -364,12 +374,21 @@ def check_openapi(k, item, desc, data):
         names = [s for d in (sec or []) for v in d.values() for s in v]
         return (True, "ok") if rest[6:] in names else (False, f"the security there has no scope {rest[6:]}")
     want, enum = openapi_pointer(rest)
+    if enum is not None:                 # an enum value: cited at its place in the property's enum
+        m2 = re.match(r"^(.*)/enum/(\d+)$", inside)
+        if not m2 or m2.group(1) != want:
+            return False, f"the item names {want}/enum/<i>, the key {inside}"
+        prop = pointer(doc, want)
+        if str(prop["enum"][int(m2.group(2))]) != enum:
+            return False, f"{want}/enum/{m2.group(2)} is {prop['enum'][int(m2.group(2))]}, not {enum}"
+        own = {str(e.get("value")): e.get("description") or "" for e in prop.get("x-apidog-enum") or [] if isinstance(e, dict)}
+        if desc and desc != own.get(enum, ""):
+            return False, f"the description is not {enum}'s own"
+        return True, "ok"
     if inside != want:
         return False, f"the item names {want}, the key {inside}"
     v = pointer(doc, inside)
-    if enum is not None and enum not in [str(x) for x in (v.get("enum") or [])]:
-        return False, f"{rest}: no enum value {enum}"
-    if desc and enum is None and desc != (v.get("description") or v.get("title") or ""):
+    if desc and desc != (v.get("description") or v.get("title") or ""):
         return False, f"the description is not {rest}'s own"
     return True, "ok"
 

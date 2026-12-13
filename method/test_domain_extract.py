@@ -1,0 +1,148 @@
+# Tests method/domain_extract.py (studies/class-model/briefs/DR-domain-design.md, section 4, steps 1 and 2): its readers
+# on small made-up fixtures (an OpenAPI document, an answer, a PHP controller), its counts against the sources' own
+# (the design names Shopify's meta.json types, docs-operations' 285 and definitions' 409), and that every key it writes
+# for the held sources resolves by structure (domain_keys.check_key). Each test names what it checks.
+# Run: python3 -I method/test_domain_extract.py
+import os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import domain_extract as E
+import domain_keys as K
+
+failures = []
+
+
+def check(name, got, want):
+    if got != want:
+        failures.append(f"{name}: got {got!r}, want {want!r}")
+
+
+OPENAPI = {
+    "paths": {"/things/{id}": {"get": {"summary": "Get a thing", "security": [{"oauth": ["things.read"]}]}}},
+    "components": {"schemas": {
+        "Thing": {"type": "object", "properties": {
+            "status": {"type": "string", "description": "Its status", "enum": ["new", "done"],
+                       "x-apidog-enum": [{"value": "new", "description": "just made"}, {"value": "done", "description": "finished"}]},
+            "amount": {"type": "number", "description": "How much"},
+            "lines": {"type": "array", "items": {"type": "object", "properties": {"sku": {"type": "string"}}}},
+            "owner": {"$ref": "#/components/schemas/Owner"},
+            "place": {"anyOf": [{"type": "null"}, {"type": "object", "properties": {"city": {"type": "string"}}}]}}},
+        "Owner": {"type": "object", "properties": {"name": {"type": "string"}}}}},
+}
+
+PHP_FIXTURE = """<?php
+class Fixture_Parent_Controller {
+	public function get_item_schema() {
+		$schema = array(
+			'title'      => 'thing',
+			'properties' => array(
+				'id'     => array(
+					'description' => __( 'Unique identifier.', 'woocommerce' ),
+					'type'        => 'integer',
+				),
+				'status' => array(
+					'description' => __( 'Status.', 'woocommerce' ),
+					'type'        => 'string',
+					'enum'        => array( 'pending', 'paid' ),
+				),
+				'gone'   => array( 'type' => 'string' ),
+			),
+		);
+		return $schema;
+	}
+}
+"""
+
+
+def main():
+    # OpenAPI, on a made-up document
+    keyf = lambda p, v: f"fixture {p or '/'}"
+    rows = E.openapi_rows("x", "merchant API", "fixture", OPENAPI, keyf)
+    items = [r[3] for r in rows]
+    check("an operation row, then its scope, then its components", items[:3],
+          ["GET /things/{id}", "GET /things/{id} scope:things.read", "GET /things/{id} Thing"])
+    for it in ["GET /things/{id} Thing.status = new", "GET /things/{id} Thing.lines[].sku", "GET /things/{id} Thing.owner",
+               "GET /things/{id} Thing.place{anyOf:1}.city", "GET /things/{id} Owner.name"]:
+        check(f"the item {it} is extracted", it in items, True)
+    st = {r[3]: r for r in rows}
+    check("an enum value carries its own meaning", st["GET /things/{id} Thing.status = done"][5], "finished")
+    check("an enum value is keyed at its place in the enum",
+          st["GET /things/{id} Thing.status = done"][6], "fixture /components/schemas/Thing/properties/status/enum/1")
+    check("a reference keeps its target as its type", st["GET /things/{id} Thing.owner"][4], "$ref:Owner")
+    check("every item's pointer is the one its key gives",
+          [r[3] for r in rows if len(r[3].split(" ", 2)) == 3 and "scope:" not in r[3] and " = " not in r[3]
+           and K.openapi_pointer(r[3].split(" ", 2)[2])[0] != r[6][len("fixture "):]], [])
+    check("the pointer test reads the component rows", sum(1 for r in rows if len(r[3].split(" ", 2)) == 3
+                                                          and "scope:" not in r[3] and " = " not in r[3]) > 8, True)
+    sk = [r[3] for r in E.openapi_rows("x", "merchant API", "fixture", OPENAPI, keyf, skeleton=True)]
+    check("the skeleton keeps relations and state enums", all(i in sk for i in
+          ["GET /things/{id} Thing.owner", "GET /things/{id} Thing.status", "GET /things/{id} Thing.status = done"]), True)
+    check("the skeleton leaves out plain values", "GET /things/{id} Thing.amount" in sk, False)
+
+    # An answer, on a made-up document
+    seen = set()
+    doc = {"data": [{"amount": 5, "currency": "SAR"}, {"amount": 7, "currency": "SAR", "note": None}]}
+    rows = E.instance_rows("x", "admin answer", "run", "GET h/p", doc, lambda p, v: f"k {p}", seen, exclude={""})
+    check("one row per JSON path, as first seen", [(r[3], r[4], r[5], r[6]) for r in rows], [
+        ("GET h/p $.data", "array", '[{"amount":5,"currency":"SAR"},{"amount":7,"currency":"SAR","note":null}]', "k /data"),
+        ("GET h/p $.data[]", "object", '{"amount":5,"currency":"SAR"}', "k /data/0"),
+        ("GET h/p $.data[].amount", "integer", "5", "k /data/0/amount"),
+        ("GET h/p $.data[].currency", "string", '"SAR"', "k /data/0/currency"),
+        ("GET h/p $.data[].note", "null", "null", "k /data/1/note")])
+    check("a path seen before for the endpoint is not repeated",
+          E.instance_rows("x", "admin answer", "run", "GET h/p", doc, lambda p, v: "k", seen, exclude={""}), [])
+
+    # PHP, on a made-up controller
+    with tempfile.TemporaryDirectory() as d:
+        fp = os.path.join(d, "class-fixture.php")
+        open(fp, "w").write(PHP_FIXTURE)
+        php = E.PHP(fp)
+        i, end = php.function("get_item_schema")
+        while not (php.t(i).lower() == "array" and php.t(i + 1) == "("):
+            i += 1
+        schema, _ = php.value(i)
+        check("a literal schema array is read", list(schema["properties"]), ["id", "status", "gone"])
+        check("a translated description is its string", schema["properties"]["id"]["description"], "Unique identifier.")
+        check("a property's line is its key's line", schema["properties"].lines["status"], 11)
+        check("an enum's values keep their lines", (list(schema["properties"]["status"]["enum"]),
+                                                    schema["properties"]["status"]["enum"].lines), (["pending", "paid"], [14, 14]))
+
+    # The release's own schemas: inheritance and assignments
+    rows = E.woo_schema_rows("WC_REST_Refunds_Controller")
+    by = {r[3]: r for r in rows}
+    check("Refunds inherits Order_Refunds' assignment of refund_total, keyed in the file that makes it",
+          "class-wc-rest-order-refunds-controller.php" in by["WC_REST_Refunds_Controller::get_item_schema line_items[].refund_total"][6], True)
+    check("Refunds' own array_merge adds parent_id", "WC_REST_Refunds_Controller::get_item_schema parent_id" in by, True)
+    rows = E.woo_schema_rows("WC_REST_Orders_Controller")
+    st = [r[3].split(" ", 1)[1] for r in rows if r[3].startswith("wc_get_order_statuses ")]
+    check("the orders' status enum is followed to wc_get_order_statuses, its seven literal statuses", len(st), 7)
+    check("a status constant is resolved to its value",
+          next(r[4] for r in rows if r[3] == "wc_get_order_statuses OrderInternalStatus::PENDING"), "enum value wc-pending")
+    cur = E.literal_function("get_woocommerce_currencies", None)
+    check("the currency list is read from the file the function includes", (len(cur) > 150, cur[0][2]), (True, "i18n/currencies.php"))
+
+    # Counts against the sources' own
+    for what, got, want in E.counts():
+        check(f"count: {what}", got, want)
+
+    # Every key written resolves by structure
+    for sub in ("", "skeleton/"):
+        for p in E.PLATFORMS:
+            fp = os.path.join(E.DOMAIN, "extract", sub + p + ".tsv")
+            if not os.path.isfile(fp):
+                failures.append(f"{fp} not written: run domain_extract.py first")
+                continue
+            import csv
+            with open(fp, encoding="utf-8", newline="") as f:
+                rws = list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+            bad = [(r["item"], K.check_key(r)[1]) for r in rws[::max(1, len(rws) // 400)] if not K.check_key(r)[0]]
+            check(f"{sub}{p}.tsv: a sample of its keys resolve by structure", bad[:3], [])
+            check(f"{sub}{p}.tsv: its columns", list(rws[0].keys()) if rws else E.COLS, E.COLS)
+
+    if failures:
+        print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
+        sys.exit(1)
+    print("all domain_extract tests pass")
+
+
+if __name__ == "__main__":
+    main()
