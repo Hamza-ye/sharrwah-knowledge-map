@@ -1,0 +1,2 @@
+id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-PAY-1	DR-PAY-1	CM-PAY-020	shopify	the gateway's receipt on a transaction	OrderTransaction.receiptJson	commitment	shopify OrderTransaction.receiptJson <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/2446 --in /fields/29 sha256:b97e88b05ba5c0dddd684df850662335a0461fca570a7813867f25d7c1ff02c2

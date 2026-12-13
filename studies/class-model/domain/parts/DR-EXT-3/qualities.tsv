@@ -1,0 +1,2 @@
+id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-EXT-6	DR-EXT-3	CM-API-002	salla	how long an access token is valid	The access token is valid for 14 days.	bound	salla The access token is valid for 14 days. <- observed-sa@b0bd0b16355f5a7de0358db4895f3e77c2e1fc96:structures/salla/portal-help-center-article/partner@en/items.jsonl /2 --in /articles/2 sha256:b5c1ecd0e1f1d58161f0a65f6d03b4bbcbb866aa78b2727b5f0974c5340cfd7a
