@@ -149,7 +149,7 @@ Only the first three can make a row established. Every join on a field of kind m
 ## 5. The order
 
 1. **Money, with the money-bearing parts of the order, the owner and the market, and the event and extension contract.** This is the evidence T6a needs:
-   - on Shopify: the payments, payouts and balance records; the Order's money and merchant-of-record fields (`merchantOfRecordApp`); `BusinessEntity`, which payouts go to; the Market's payment assignment; and the payments apps' sessions and states;
+   - on Shopify: the payments, payouts and balance records; the Order's money and merchant-of-record fields (`merchantOfRecordApp`); `BusinessEntity`, which payouts go to; what markets state about payments, if anything (Shopify's `Market` holds no payment field in `2026-10`: `inspection-DRB.md`, DRB-10); and the payments apps' records and their states;
    - on Salla: Transaction, Settlement and the store wallet, with its `store_validation` and the `kyc-schema` workflows;
    - on Zid: ZidPay's transactions and deposits, and its kyc answer;
    - on WooCommerce: refunds, payment gateways and WooPayments.

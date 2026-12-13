@@ -108,6 +108,45 @@ def main():
     check("--areas: every capability of the area", (len(caps) > 0 and all(c.startswith("CM-PAY-") for c in caps), whence),
           (True, "--areas PAY"))
 
+    # the part's capabilities from select/money-parts.tsv (inspection-DRB.md DRB-2), and its own files (DRB-1)
+    caps, whence = D.record_caps("money", ["money", "--part-name", "PAY"], [])
+    check("--part-name PAY: its capabilities are select/money-parts.tsv's PAY rows",
+          (len(caps) > 30, "CM-PAY-005" in caps, "CM-APP-003" in caps, "money-parts.tsv" in whence), (True, True, True, True))
+    try:
+        D.record_caps("money", ["money", "--part-name", "NOPE"], [])
+        got = "no exit"
+    except SystemExit:
+        got = "exit"
+    check("MUST FAIL: a part money-parts.tsv doesn't name stops", got, "exit")
+    try:
+        D.main(["money"])
+        got = "no exit"
+    except SystemExit:
+        got = "exit"
+    check("MUST FAIL: a run without --part-name writes no shared file and stops", got, "exit")
+
+    # a statement's citation, translated to a key check_key reads (DRB-5): a held entry's line N, counted from 1,
+    # is the JSON Lines pointer's N-1
+    import domain_keys as K
+    src, loc = "observed-sa@b0bd0b163:structures/salla/docs-event-lists/conditional-webhooks/items.jsonl", "line 30"
+    key, note = D.translate(src, loc)
+    k = K.parse_key(key)
+    check("line 30 becomes the pointer /29", (k["loc"], note), ("/29", ""))
+    item = "conditional-webhooks category.updated"
+    check("the translated key resolves to the entry's own row (check_key)", K.check_key({"item": item, "key": key})[0], True)
+    off = K.key("observed-sa", k["path"], "/30", commit=k["commit"])
+    check("MUST FAIL: the same line read from 0 (/30) is the next row, which doesn't name it",
+          K.check_key({"item": item, "key": off})[0], False)
+    key, note = D.translate("https://docs.zid.sa/llms.txt",
+                            "## API Docs, first page listed under this heading",
+                            "Merchant APIs > Account > Me [Me](https://docs.zid.sa/me-33664055e0.md)")
+    k = K.parse_key(key)
+    check("a web page's citation becomes the one line of its capture that holds the quote",
+          (k["repo"], k["path"].endswith("text.txt") or k["path"].endswith("raw.txt"), note), ("sharrwah-knowledge-map", True, ""))
+    check("MUST FAIL: a quote no capture holds gives no key",
+          D.translate("https://docs.zid.sa/llms.txt", "x", "a sentence no page holds at all")[0], "")
+    check("MUST FAIL: a source in no repository gives no key", D.translate("somewhere:else.txt", "line 3")[0], "")
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)

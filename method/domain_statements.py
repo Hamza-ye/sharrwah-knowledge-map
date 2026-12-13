@@ -1,21 +1,24 @@
 """Step 4 of the domain's records: the model's own statements that name a record's identifiers exactly.
 
-Usage: python3 -I method/domain_statements.py RECORD [--part PART_FOLDER] [--caps CM-..;..] [--areas PAY;ORD]
+Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM-..;..]
+  e.g. python3 -I method/domain_statements.py money --part-name PAY
   Reads studies/class-model/domain/select/RECORD.tsv (the record's selection; method/domain_extract.py reads the same
   file) and studies/class-model/merged/evidence.tsv, resolves each evidence row's key to its statement through
   method/class_slice.py (the concern map's statements and placed entries, the landed subjects' statements, the held
-  pass's entries), and writes studies/class-model/domain/select/RECORD-statements.tsv: every evidence row whose statement
-  text names one of the record's identifiers of the same platform exactly (case as the platform writes it, bounded so
+  pass's entries), and writes studies/class-model/domain/select/RECORD-PART-statements.tsv: every evidence row whose
+  statement text names one of the record's identifiers of the same platform exactly (case as the platform writes it, bounded so
   that an identifier inside a longer word or path is no match), with cap_id, platform, key, the identifier matched and
   the statement's text (rule a). An identifier that is also an ordinary English word (STOPLIST: Order, Market, …)
   matches only in code form: in backquotes, or as a field, path or topic. Then, for Salla and Zid only, every evidence
   row of the record's capabilities (rule b: the regional witnesses, whose identifiers rarely appear in statements).
-  `selected_by` says which rule. Also writes RECORD-misses.tsv: for each of the record's capabilities and each
-  platform, its evidence rows, how many were selected and how many not (rule c; design, section 9: "with the misses
+  `selected_by` says which rule. `cite_key` is the statement's own citation in its repository's form, which
+  domain_keys.check_key reads (an agent cites the statement by it), translated from the concern map's citation or the
+  held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0; `cite_note` says why a
+  statement has none (a web page, a commit the clone lacks). Each part writes its own files,
+  select/RECORD-PART-statements.tsv and select/RECORD-PART-misses.tsv (inspection-DRB.md DRB-1). The misses: for each of
+  the part's capabilities and each platform, its evidence rows, how many were selected and how many not (rule c; design, section 9: "with the misses
   counted"), and prints the counts. The rules (a) to (c) are the coordinator's of 13 December.
-The record's capabilities (record_caps): --caps; else the cap_ids of records.tsv in --part's folder (an agent runs it on
-its own record once it has written records.tsv) or in parts/RECORD/; else of the merged records.tsv; else --areas
-(every capability of those areas); else, as it says, the capabilities rule (a)'s rows belong to.
+The part's capabilities (record_caps): --caps; else its rows of select/RECORD-parts.tsv (the coordinator's split).
 The design is studies/class-model/briefs/DR-domain-design.md, section 4, step 4.
 
 The identifiers come from the selection's rows, each reader its own (IDENTIFIER): a GraphQL type's name; an OpenAPI
@@ -165,56 +168,183 @@ def misses(evidence, caps, chosen):
 
 
 def record_caps(record, argv, chosen):
-    """(the record's capabilities, where they come from): --caps; else the cap_ids of the records.tsv in --part's folder,
-    or in parts/<record>/; else of the merged records.tsv's row for the record; else --areas; else, stated as such, the
-    capabilities rule (a)'s rows belong to."""
+    """(the part's capabilities, where they come from): --caps; else the part's rows of select/RECORD-parts.tsv
+    (--part-name; the coordinator's split, inspection-DRB.md DRB-2); else the cap_ids of the records.tsv in --part's
+    folder; else --areas. Nothing else: the capabilities are never guessed from the matches."""
     if "--caps" in argv:
         return set(S.ids(argv[argv.index("--caps") + 1])), "--caps"
-    domain = os.path.join(ROOT, "studies/class-model/domain")
-    folder = argv[argv.index("--part") + 1] if "--part" in argv else os.path.join(domain, "parts", record)
-    for rec, label in ((os.path.join(folder, "records.tsv"), "the part's records.tsv"),
-                       (os.path.join(domain, "records.tsv"), "the merged records.tsv")):
-        rs = S.rows(rec)
-        if label.startswith("the merged"):
-            rs = [r for r in rs if record in (r.get("record"), r.get("id"))]
-        caps = {c for r in rs for c in S.ids(r.get("cap_ids", ""))}
-        if caps:
-            return caps, f"{label}'s cap_ids ({os.path.relpath(rec, ROOT)})"
+    if "--part-name" in argv:
+        name = argv[argv.index("--part-name") + 1]
+        fp = os.path.join(SELECT, f"{record}-parts.tsv")
+        caps = {r["cap_id"] for r in S.rows(fp) if r["part"] == name}
+        if not caps:
+            sys.exit(f"select/{record}-parts.tsv names no capability for part {name}")
+        return caps, f"select/{record}-parts.tsv, part {name}"
     if "--part" in argv:
-        sys.exit(f"{folder}/records.tsv gives no cap_ids: write records.tsv first, or pass --areas")
+        folder = argv[argv.index("--part") + 1]
+        caps = {c for r in S.rows(os.path.join(folder, "records.tsv")) for c in S.ids(r.get("cap_ids", ""))}
+        if not caps:
+            sys.exit(f"{folder}/records.tsv gives no cap_ids: write records.tsv first, or pass --areas")
+        return caps, f"the part's records.tsv ({os.path.relpath(folder, ROOT)})"
     if "--areas" in argv:
         areas = set(S.ids(argv[argv.index("--areas") + 1]))
         return {r["cap_id"] for r in S.rows(CAPS) if r["area"] in areas}, f"--areas {' '.join(sorted(areas))}"
-    return {r["cap_id"] for r in chosen}, "the capabilities rule (a)'s rows belong to (no records.tsv, no --areas)"
+    sys.exit("name the part's capabilities: --part-name P (select/<record>-parts.tsv), --part FOLDER, --areas or --caps")
+
+
+# --- a statement's citation, in a form domain_keys.check_key reads (inspection-DRB.md DRB-5) -------------------------
+
+_cites = {}
+
+
+def citations(platform):
+    """{cite_id: (source, locator)}: the concern map's citations, the landed subjects' and the held pass's entries."""
+    if platform not in _cites:
+        d = {r["cite_id"]: (r["source"], r["locator"], r.get("quote", ""))
+             for r in S.rows(os.path.join(S.CMAP, "platforms", platform, "citations.tsv"))}
+        for cid, r in S.subject_citations(platform).items():
+            d.setdefault(cid, (r.get("source", ""), r.get("locator", ""), r.get("quote", "")))
+        _cites[platform] = d
+    return _cites[platform]
+
+
+_pages = {}
+
+
+def page_capture(url, quote):
+    """(key, note) of a web page this repository captured (evidence/product-class/runs/*/manifest.tsv): the one line of
+    its text that holds the quote (else its first 60 characters), at this repository's commit."""
+    import domain_keys as K
+    if not _pages:
+        for mf in sorted(__import__("glob").glob(os.path.join(ROOT, "evidence/product-class/runs/*/manifest.tsv"))):
+            for r in S.rows(mf):
+                if r.get("result") == "captured":
+                    _pages.setdefault(r["url"].split("#")[0].rstrip("/"), []).append(os.path.join(os.path.dirname(mf), r["dir"]))
+    u = url.split("#")[0].rstrip("/")
+    dirs = _pages.get(u) or _pages.get(u[:-3] if u.endswith(".md") else u + ".md") or []
+    q = " ".join((quote or "").split())
+    if not dirs or not q:
+        return "", "a web page this repository holds no capture of" if not dirs else "the citation has no quote"
+    for d in dirs:
+        for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
+            fp = os.path.join(d, name)
+            if not os.path.isfile(fp):
+                continue
+            lines = open(fp, encoding="utf-8", errors="replace").read().split("\n")
+            for needle in (q, q[:60]):
+                hits = [i for i, l in enumerate(lines, start=1) if needle in " ".join(l.split())]
+                if len(hits) == 1:
+                    rel = os.path.relpath(fp, ROOT)
+                    text = K.text_lines(open(fp, "rb").read())[hits[0] - 1]
+                    return K.key("sharrwah-knowledge-map", rel, f"L{hits[0]}", sha=K.lines_sha(text)), ""
+    return "", "the quote is on no single line of the page's captures"
+
+
+def translate(source, locator, quote=""):
+    """(key, note): a citation `<repo>@<commit>:<path>` with a locator `line N` (from 1, as the held entries and the
+    concern map count), `lines N-M`, `pointer /p` or `line N pointer /p`, as a key in its repository's form:
+    a JSON Lines file's line N is /N-1 (from 0), or the row's `at` in an observed-sh view; a JSON file is its pointer;
+    any other file is L<N>. A web page, or a locator of another form, gives no key, with the reason."""
+    import domain_keys as K
+    if re.match(r"^https?://", source or ""):
+        return page_capture(source, quote)
+    m = re.match(r"^([a-z0-9.-]+)(?:@([0-9a-f]{6,40}))?:(\S+)$", source or "")
+    if not m or m.group(1) not in K.REPOS:
+        return "", "not a repository citation"
+    repo, commit, path = m.groups()
+    if repo != "woocommerce-11.2.1":
+        if not commit:
+            return "", "the citation names no commit"
+        full = __import__("subprocess").run(["git", "-C", K.REPOS[repo], "rev-parse", "--verify", "-q", commit + "^{commit}"],
+                                            capture_output=True, text=True).stdout.strip()
+        if not full:
+            return "", f"commit {commit} is not in the clone of {repo}"
+        commit = full
+    ln = re.search(r"\blines? (\d+)(?:\s*-\s*(\d+))?", locator or "")
+    pm = re.search(r"\bpointer (/[^\s+]*)", locator or "")
+    pointer = pm.group(1) if pm else None
+    tries = []
+    if path.endswith(".jsonl") and ln:
+        n = int(ln.group(1))
+        lines = K.text_lines(K.show(repo, commit, path) or b"")
+        if repo == "observed-sh" and K.view_rows(path) and n <= len(lines) and '"at"' in lines[n - 1]:
+            tries.append((__import__("json").loads(lines[n - 1])["at"], pointer))
+        tries.append((f"/{n - 1}", pointer))       # line N, counted from 1, is the JSON Lines pointer's N-1
+    elif path.endswith(".json") and pointer:
+        tries += [(pointer, None), ("/data" + pointer, None)]   # a held entry's pointer is inside the answer's data
+    elif path.endswith(".json") and re.fullmatch(r"[\w.#/-]+", (locator or "").strip()):
+        keyp = locator.strip()                     # a translation's key: nested by its dots, or flat
+        tries += [(K.ptr(*keyp.split(".")), None), (K.ptr(keyp), None)]
+    elif ln and not path.endswith((".json", ".jsonl")):
+        tries.append((f"L{ln.group(1)}" + (f"-L{ln.group(2)}" if ln.group(2) else ""), None))
+    elif locator and not path.endswith((".json", ".jsonl")):
+        hits = [i for i, l in enumerate(K.text_lines(K.show(repo, commit, path) or b""), start=1) if locator.strip() in l]
+        if len(hits) == 1:                         # a quoted locator: the one line that holds it
+            tries.append((f"L{hits[0]}", None))
+        else:
+            return "", f"the locator's text is on {len(hits)} lines of the file, not one"
+    else:
+        return "", f"a locator this form doesn't read: {locator!r}"
+    why = ""
+    for loc, inside in tries:
+        try:
+            k = K.parse_key(K.key(repo, path, loc, inside=inside, commit=commit))
+            value, _ = K.located(k)
+            break
+        except Exception as e:  # noqa: BLE001 - the next form, else the reason is the note
+            why = f"does not resolve: {type(e).__name__} {e}"[:160]
+    else:
+        return "", why
+    sha = K.lines_sha(value) if isinstance(value, str) and K.LINES.match(k["loc"]) and k["inside"] is None else K.json_sha(value)
+    return K.key(repo, k["path"], k["loc"], inside=k["inside"], sha=sha, commit=commit), ""
+
+
+def cite_key(platform, st):
+    cid = S.first_cite(st.get("cite_ids") or "")
+    src = citations(platform).get(cid)
+    if not src:
+        return "", f"no citation for {cid}"
+    return translate(*src)
 
 
 def main(argv):
     if not argv or argv[0].startswith("-"):
         sys.exit(__doc__)
     record = argv[0]
-    sel = read_select(os.path.join(SELECT, record + ".tsv"))
+    if "--part-name" not in argv:
+        sys.exit("--part-name P is required: each part writes its own files (inspection-DRB.md DRB-1)")
+    name = argv[argv.index("--part-name") + 1]
+    sel = [r for r in read_select(os.path.join(SELECT, record + ".tsv")) if r.get("part") == name]
     ids, none = identifiers(sel)
     evidence = S.rows(EVIDENCE)
     res = resolver()
     chosen, unresolved = select(evidence, ids, res)
     caps, whence = record_caps(record, argv, chosen)
     chosen = chosen + regional(evidence, caps, chosen, res)
-    write(os.path.join(SELECT, f"{record}-statements.tsv"),
-          ["cap_id", "platform", "key", "identifier", "selected_by", "statement"], chosen)
+    notes = collections.Counter()
+    for x in chosen:
+        st = res.get(x["platform"], {}).get(x["key"]) or {}
+        x["cite_key"], x["cite_note"] = cite_key(x["platform"], st)
+        notes[(x["platform"], x["cite_note"].split(":")[0] if x["cite_note"] else "ok")] += 1
+    out = os.path.join(SELECT, f"{record}-{name}-statements.tsv")
+    write(out, ["cap_id", "platform", "key", "identifier", "selected_by", "cite_key", "cite_note", "statement"], chosen)
     miss = misses(evidence, caps, chosen)
-    write(os.path.join(SELECT, f"{record}-misses.tsv"), ["cap_id", "platform", "evidence_rows", "selected", "not_selected"], miss)
+    write(os.path.join(SELECT, f"{record}-{name}-misses.tsv"),
+          ["cap_id", "platform", "evidence_rows", "selected", "not_selected"], miss)
     rows = [x for x in {(x["cap_id"], x["key"]): x for x in chosen}.values() if x["cap_id"] in caps]
     outside = len({(x["cap_id"], x["key"]) for x in chosen if x["cap_id"] not in caps})
+    print(f"part {name}: wrote {os.path.relpath(out, ROOT)} and its -misses.tsv")
     print("identifiers: " + ", ".join(f"{p} {len(v)}" for p, v in sorted(ids.items())))
     print(f"selection rows naming no identifier: {len(none)} ({'; '.join(f'{p} {r} {i}' for p, r, i in none)})")
     print(f"evidence rows: {len(evidence)}; keys not resolved: {len(unresolved)}")
-    print(f"the record's capabilities: {len(caps)}, from {whence}; rows selected by identifier outside them (kept, not counted): {outside}")
+    print(f"the part's capabilities: {len(caps)}, from {whence}; rows selected by identifier outside them (kept, not counted): {outside}")
     by = collections.Counter((x["platform"], x["selected_by"]) for x in rows)
     tot = collections.Counter(m["platform"] for m in miss for _ in range(int(m["evidence_rows"])))
     for p in S.PLATFORMS:
         sel_p = by[(p, "identifier")] + by[(p, "regional witness")]
         print(f"  {p}: {tot[p]} evidence rows in those capabilities; selected {sel_p} "
               f"(by identifier {by[(p, 'identifier')]}, as regional witness {by[(p, 'regional witness')]}); not selected {tot[p] - sel_p}")
+    print("cite_key: " + ", ".join(f"{p} {n_}: {n}" for (p, n_), n in sorted(notes.items())))
     return 0
 
 

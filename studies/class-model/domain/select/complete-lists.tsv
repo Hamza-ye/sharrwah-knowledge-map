@@ -1,0 +1,20 @@
+# The lists that are complete for money (the coordinator's ruling of 13 December, inspection-DRB.md DRB-14): an absent cell
+# cites one of them, at its commit, and check_domain.py requires that the list does not name the item. `path` is a glob
+# within the repository; `locator`, where given, narrows the list to one view row (its at) or pointer. A coordinator's
+# reading of which lists are complete, listed for the founder's veto.
+platform	list	repository	path	locator	commit	what it lists
+shopify	admin schema types	observed-sh	structures/shopify/admin-graphql-schema/2026-10/items.jsonl		b22c71ed1065dea228b12ab9a43aa02d9eabaae6	every type of the Admin API 2026-10 (the capture of 30 September), with its fields, input fields and enum values
+shopify	WebhookSubscriptionTopic	observed-sh	structures/shopify/admin-graphql-schema/2026-10/items.jsonl	/data/__schema/types/3703	b22c71ed1065dea228b12ab9a43aa02d9eabaae6	the webhook topics the Admin API 2026-10 enumerates
+shopify	admin-webhook-topics	observed-sh	structures/shopify/admin-webhook-topics/fake-demo-sharrwah/items.jsonl		b22c71ed1065dea228b12ab9a43aa02d9eabaae6	the topics the admin offers for a webhook made in its settings
+shopify	dev-dashboard-scopes	observed-sh	structures/shopify/dev-dashboard-scopes/dev-dashboard@select-scopes/items.jsonl		b22c71ed1065dea228b12ab9a43aa02d9eabaae6	the access scopes the Dev Dashboard offers an app
+shopify	admin-permission-tree	observed-sh	structures/shopify/admin-permission-tree/use-store-options-419712be79af/items.jsonl		b22c71ed1065dea228b12ab9a43aa02d9eabaae6	the staff permissions of the admin build latest captured
+salla	docs-operations	observed-sa	structures/salla/docs-operations/md-openapi/items.jsonl		ef100c5dc6274cbbdd3628d140e7c83de50257e6	the Merchant API's 285 operations, each with its components
+salla	portal-webhook-events	observed-sa	structures/salla/portal-webhook-events/partner@en/items.jsonl		ef100c5dc6274cbbdd3628d140e7c83de50257e6	the events the Partners portal offers an app (79)
+salla	dashboard-webhook-events	observed-sa	structures/salla/dashboard-webhook-events/demo@en/items.jsonl		ef100c5dc6274cbbdd3628d140e7c83de50257e6	the events the dashboard offers a store's webhook (63)
+salla	docs-event-lists	observed-sa	structures/salla/docs-event-lists/*/items.jsonl		ef100c5dc6274cbbdd3628d140e7c83de50257e6	the event lists of docs.salla.dev (37)
+salla	staff-permission-groups	observed-sa	structures/salla/staff-permission-groups/demo@en/items.jsonl		ef100c5dc6274cbbdd3628d140e7c83de50257e6	the staff permissions, 201 in 16 groups
+zid	OpenAPI set	sharrwah-knowledge-map	evidence/product-class/runs/*/items/*docs.zid.sa/raw.txt		d357efa720980729e3b5a08b75df82227e4fb80d	the docs.zid.sa pages held, 53 of them holding an OpenAPI document
+zid	webhooks page	sharrwah-knowledge-map	evidence/product-class/runs/20261012T045101Z-q1-zid-sources/items/070-docs.zid.sa/raw.txt		d357efa720980729e3b5a08b75df82227e4fb80d	the merchant events of docs.zid.sa's webhooks page
+zid	store-permissions	other-product-class	zid/structures/store-permissions/items.jsonl		0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4	the permissions a team member can be given
+woocommerce	topic-to-hook map	woocommerce-11.2.1	includes/class-wc-webhook.php			WC_Webhook::get_default_topic_hooks, every topic with the hooks that fire it
+woocommerce	REST controllers	woocommerce-11.2.1	includes/rest-api/Controllers/Version*/*.php			the REST controllers' schemas, Version3 with the Version2 and Version1 parents they read

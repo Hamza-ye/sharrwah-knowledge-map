@@ -2,8 +2,9 @@
 
 Usage: python3 -I method/check_domain.py [--dir DOMAIN_DIR] [--cite] [--complete]
        python3 -I method/check_domain.py --part studies/class-model/domain/parts/<record> [--cite]
-  --part      checks one part folder alone, its rows as the merge would compute them (no merged file needed): an
-              agent runs it on its own record, and domain_merge.py runs it on every part before it writes anything.
+  --part      checks one part folder alone, its rows as the merge would compute them (no merged file needed), its ids
+              against every other part folder (a collision fails here, not at the merge): an agent runs it on its own
+              record, and domain_merge.py runs it on every part before it writes anything.
   Reads the part folders and the merged files of studies/class-model/domain/ (method/domain_merge.py writes them) and
   prints each problem; exits 1 if there is one.
   --cite      also checks each observed-sh evidence key with observed-sh's own capture/check.py --cite (slow; needs
@@ -25,15 +26,19 @@ It checks:
   key's source;
 - evidence: every held cell has an evidence entry for its platform, naming an item the cell holds, and every key
   resolves by structure (domain_keys.check_key);
-- prose: a part's notes.md may name only ids its rows hold; a sentence saying open, unknown, unclear, undecided or not
-  known names ids whose rows are open, and never an item without one (no open item only in prose);
+- absence: an absent cell's value is the item looked for, and its key cites a list of select/complete-lists.tsv (its
+  repository, path and commit), which must not name that item (a schema by its types' and members' names, any other
+  list by its text);
+- qualities.tsv: kind from its closed list, the platform's own value holding its evidence item, keys by structure;
+- prose: each record folder's notes.md may name the ids of every part's rows; a sentence saying open, unknown, unclear,
+  undecided or not known names ids whose rows are open, and never an item without one (no open item only in prose);
 - depends.tsv: each decision key resolves (a founder row by `founder:<date> <question>`, unique; a register row by its
   id; the architecture plan's first decisions `arch:first-<n>` and section 7's rulings `arch:ruling:<heading>`), each
   domain id exists or is `none`, and completeness: every architecture decision has a row or a stated `none`. Which
   founder rows are "on a hub capability" and which register rows' cap_ids meet a record's the files do not say (the
   registers hold no cap_ids, the founder rows name none), so those keys are checked where written, not required.
 """
-import collections, csv, os, re, sys
+import collections, csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -171,6 +176,11 @@ def description(item, key, extracts):
     k = K.parse_key(key)
     try:
         v, _ = K.located(k)
+        m = re.match(r"^(.*)/enum/(\d+)$", k["inside"] or "")
+        if m and not isinstance(v, dict):          # an OpenAPI enum value: its meaning in the property's x-apidog-enum
+            prop, _ = K.located(dict(k, inside=m.group(1)))
+            return next((str(e.get("description") or "") for e in prop.get("x-apidog-enum") or []
+                         if isinstance(e, dict) and str(e.get("value")) == str(v)), "").strip()
     except Exception:          # noqa: BLE001 - the key's own check names why it does not resolve
         return ""
     return ((v.get("description") or v.get("title") or "") if isinstance(v, dict) else "").strip()
@@ -201,6 +211,129 @@ def quote_sources(quotes):
         if not got.startswith("found"):
             problems.append(f"{where}: {pl} {item}: its description is not found at its source (quote_check.py: {got})")
     return problems
+
+
+# --- absence from a complete list (inspection-DRB.md DRB-14) ----------------------------------------------------------
+
+COMPLETE = os.path.join(M.DOMAIN, "select", "complete-lists.tsv")
+
+
+def complete_lists(path=None):
+    fp = path or COMPLETE
+    if not os.path.isfile(fp):
+        return []
+    with open(fp, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def gql_names(texts):
+    """The names a GraphQL schema view's rows give: each type, each `Type.member`, and each enum value alone."""
+    names = set()
+    for t in texts:
+        for line in t.split("\n"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            names.add(r.get("name"))
+            for m in ("fields", "inputFields", "enumValues"):
+                for x in r.get(m) or []:
+                    names.add(f"{r.get('name')}.{x['name']}")
+                    if m == "enumValues":
+                        names.add(x["name"])
+    return names
+
+
+def list_texts(repo, commit, glob_path, locator):
+    """The texts of a complete list: each file its path (a glob) names, at its commit; with a locator, only the view row
+    at that `at` (observed-sh) or the value at that pointer."""
+    import fnmatch, subprocess
+    if repo == "woocommerce-11.2.1":
+        import glob
+        files = [os.path.relpath(f, K.REPOS[repo]) for f in glob.glob(os.path.join(K.REPOS[repo], glob_path))]
+    elif any(ch in glob_path for ch in "*?["):
+        listed = subprocess.run(["git", "-C", K.REPOS[repo], "ls-tree", "-r", "--name-only", commit],
+                                capture_output=True, text=True).stdout.split("\n")
+        files = [f for f in listed if fnmatch.fnmatch(f, glob_path)]
+    else:
+        files = [glob_path]
+    out = []
+    for f in files:
+        if locator:
+            k = {"repo": repo, "commit": commit, "path": f, "loc": locator, "inside": None}
+            try:
+                v, _ = K.located(k)
+            except Exception:       # noqa: BLE001 - a locator that names nothing gives no text, and the check fails
+                continue
+            out.append(json.dumps(v, ensure_ascii=False))
+        else:
+            data = K.show(repo, commit, f)
+            if data is not None:
+                out.append(data.decode("utf-8", "replace"))
+    return out
+
+
+def check_absent(platform, looked_for, key, lists=None):
+    """An absent cell: its key cites a list of complete-lists.tsv for its platform (repository, path, commit), and that
+    list does not name the item the cell looked for (its value), as a whole word."""
+    import fnmatch
+    k = K.parse_key(key)
+    if not k:
+        return ["an absent cell's key is in no citation form"]
+    if not looked_for or looked_for.strip() in ("-", ""):
+        return ["an absent cell names the item looked for as its value"]
+    cands = [L for L in (lists if lists is not None else complete_lists())]
+    cands.sort(key=lambda L: L.get("locator", "") != k["loc"])     # a list narrowed to the cited row first
+    for L in cands:
+        if L.get("locator") and L["locator"] != k["loc"]:
+            continue
+        if L["platform"] != platform or L["repository"] != k["repo"] or not fnmatch.fnmatch(k["path"], L["path"]):
+            continue
+        if L["commit"] and not (k["commit"] or "").startswith(L["commit"]) and not L["commit"].startswith(k["commit"] or "-"):
+            continue
+        texts = list_texts(k["repo"], k["commit"], L["path"], L.get("locator", ""))
+        if not texts:
+            return [f"the complete list {L['list']} holds nothing at {k['commit']}"]
+        if "graphql-schema/" in L["path"]:      # a schema: by its types' and members' names, not by its text
+            if looked_for.strip() in gql_names(texts):
+                return [f"the complete list {L['list']} names {looked_for!r}: it is not absent"]
+            return []
+        pat = re.compile(r"(?<![\w./-])" + re.escape(looked_for.strip()) + r"(?![\w/-])")
+        if any(pat.search(t) for t in texts):
+            return [f"the complete list {L['list']} names {looked_for!r}: it is not absent"]
+        return []
+    return [f"its key ({k['path']}) cites no list of select/complete-lists.tsv for {platform}"]
+
+
+# --- qualities (inspection-DRB.md DRB-6) -------------------------------------------------------------------------------
+
+def check_quality(r, records, caps, cite):
+    where = f"qualities.tsv {r.get('id')} ({r.get('part', '')})"
+    p = []
+    if r["kind"] not in M.CLOSED[("qualities", "kind")]:
+        p.append(f"{where}: kind {r['kind']!r} is not one of {M.CLOSED[('qualities', 'kind')]}")
+    if r["platform"] not in M.PLATFORMS:
+        p.append(f"{where}: platform {r['platform']!r} is not one of {M.PLATFORMS}")
+    if r["record"] not in records:
+        p.append(f"{where}: no record {r['record']}")
+    if not CAP.match(r["cap_id"]) or (caps is not None and r["cap_id"] not in caps):
+        p.append(f"{where}: cap_id {r['cap_id']} is not a capability of merged/capabilities.tsv")
+    if not r["quality"].strip() or not r["value"].strip():
+        p.append(f"{where}: a quality names itself and its value")
+    try:
+        ents = evidence_entries(r["evidence"])
+    except ValueError as e:
+        return p + [f"{where}: {e}"]
+    if not ents:
+        p.append(f"{where}: a quality cites its evidence")
+    for pl, item, key in ents:
+        if pl != r["platform"]:
+            p.append(f"{where}: its evidence is {pl}'s, not {r['platform']}'s")
+        if item not in r["value"]:
+            p.append(f"{where}: evidence item {item!r} is not in its value")
+        ok, why = K.check_key({"item": item, "key": key}, cite=cite)
+        if not ok:
+            p.append(f"{where}: {item}: its key does not resolve by structure: {why}")
+    return p
 
 
 # --- rows ------------------------------------------------------------------------------------------------------------
@@ -273,7 +406,9 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
             continue
         if cells.get(pl) and cells[pl][1] != M.ABSENT and item not in cells[pl][0]:
             p.append(f"{where}: evidence item {item!r} is not in {pl}'s cell ({cells[pl][0]!r})")
-        # an absent cell cites the complete list that lacks the item: its item is the list, not the cell's value
+        # an absent cell cites the complete list that lacks the item: its item is the list's, not the cell's value
+        if cells.get(pl) and cells[pl][1] == M.ABSENT:
+            p += [f"{where}: {pl}: {x}" for x in check_absent(pl, cells[pl][0], key, complete_lists_override)]
         ok, why = K.check_key({"item": item, "key": key}, cite=cite)
         if not ok:
             p.append(f"{where}: {pl} {item}: its key does not resolve by structure: {why}")
@@ -286,10 +421,20 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None):
     return p
 
 
-def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, merged_files=True):
-    """(problems, notes) of the domain folder; with `only`, of those parts alone, and with merged_files False, of their
-    rows as the merge would compute them, before any merged file is written."""
-    out, problems = M.merge(domain, only)
+def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, merged_files=True, lists=None):
+    """(problems, notes) of the domain folder; with `only`, of those parts alone (their ids still checked against every
+    other part folder, so a collision fails before the merge), and with merged_files False, of their rows as the merge
+    would compute them, before any merged file is written."""
+    every, all_problems = M.merge(domain)
+    if only is None:
+        out, problems = every, list(all_problems)
+    else:
+        out = {f: [r for r in rows if r.get("part") in only] for f, rows in every.items()}
+        own, problems = M.merge(domain, only)
+        problems += [x for x in all_problems if x not in problems and any(f"parts/{o}" in x for o in only)]
+        for f in M.FILES:      # a part's rows the merge of all refused (a collision) are still its rows to check
+            ids = {r.get("id") for r in out[f]}
+            out[f] += [r for r in own[f] if r.get("id") not in ids or not r.get("id")]
     notes = []
     for f in (M.FILES if merged_files else []):
         merged = rows_of(os.path.join(domain, f + ".tsv"))
@@ -305,19 +450,27 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
             problems.append(f"{f}.tsv: not what the parts merge to (a hand edit, or stale: run method/domain_merge.py)")
     caps_rows = rows_of(os.path.join(root, "studies/class-model/merged/capabilities.tsv"))
     caps = {r["cap_id"] for r in caps_rows} if caps_rows is not None else None
-    records = {r["id"] for r in out["records"]}
+    records = {r["id"] for r in every["records"]} | {r["id"] for r in out["records"]}
     # the rows as written in the merged files, so that a status edited by hand is caught
     extracts, quotes = extract_index(domain), []
+    global complete_lists_override
+    complete_lists_override = lists
     for f in M.ROW_FILES:
         for r in (rows_of(os.path.join(domain, f + ".tsv")) if merged_files else None) or out[f]:
             problems += check_row(f, r, records, caps, cite, extracts, quotes)
+    for r in (rows_of(os.path.join(domain, "qualities.tsv")) if merged_files else None) or out["qualities"]:
+        problems += check_quality(r, records, caps, cite)
     problems += quote_sources(quotes)
-    status = {r["id"]: r["status"] for f in M.ROW_FILES for r in out[f]}
+    # notes.md, one per record folder, read against every part's rows (inspection-DRB.md DRB-8)
+    status = {r["id"]: r["status"] for f in M.ROW_FILES for r in every[f]}
+    status.update({r["id"]: r["status"] for f in M.ROW_FILES for r in out[f]})
+    status.update({r["id"]: "quality" for r in every["qualities"] + out["qualities"]})
     for part in M.part_dirs(domain, only):
         nf = os.path.join(domain, "parts", part, "notes.md")
         if os.path.isfile(nf):
             problems += check_notes(nf, status)
-    p, missing = check_depends(out["depends"], set(status), root, complete and only is None)
+    own_ids = {r["id"] for f in M.ITEM_FILES for r in out[f]}
+    p, missing = check_depends(out["depends"], own_ids, root, complete and only is None)
     problems += p
     if missing and not complete and only is None:
         notes.append(f"depends.tsv: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
@@ -325,6 +478,9 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         if r["status"] not in M.STATUSES:
             problems.append(f"references.tsv {r['reference']} {r['axis']}: status {r['status']!r} is not one of {M.STATUSES}")
     return problems, notes
+
+
+complete_lists_override = None
 
 
 def main(argv):

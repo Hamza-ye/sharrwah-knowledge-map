@@ -172,6 +172,9 @@ def located(k):
     if k["path"].endswith(".jsonl"):
         if k["repo"] == "observed-sh" and view_rows(k["path"]):
             value = view_index(k["repo"], k["commit"], k["path"]).get(loc)
+            if value is None and re.match(r"^/\d+(/|$)", loc):   # rows held before the view had `at`: by line, from 0
+                first, _, rest = loc[1:].partition("/")
+                value = pointer(jsonl_rows(k["repo"], k["commit"], k["path"])[int(first)], "/" + rest if rest else "")
             if value is None:
                 raise LookupError(f"no row has at {loc}")
         else:

@@ -3,6 +3,9 @@
 Usage: python3 -I method/domain_extract.py --skeleton [--platform P]
        python3 -I method/domain_extract.py [--select FILE ...] [--platform P]
        python3 -I method/domain_extract.py --counts
+       python3 -I method/domain_extract.py --show RECORD --part-name PART
+  --show      prints the extract rows of one part: those of the selection rows of select/RECORD.tsv whose `part` is
+              PART, extracted again (hop types included), as TSV.
   --skeleton  writes studies/class-model/domain/extract/skeleton/<platform>.tsv: for every surface held, only the
               root types (object types and documents' components), their relations (members whose type is another
               object), the state enums (an enum whose own name, or the name of a member it types, holds "status" or
@@ -179,13 +182,37 @@ def view_list_rows(platform, surface, repo, folder, name_of, typ, desc_of=lambda
         for i, l in enumerate(x for x in f if x.strip()):
             r = json.loads(l)
             for name, desc in name_of(r):
-                if repo == "observed-sh":
+                if repo == "observed-sh" and K.view_rows(path):
                     k = K.key(repo, path, r["at"], sha=K.json_sha(r))
                 else:
                     k = K.key(repo, path, f"/{i}", sha=K.json_sha(r))
                 out.append(row(platform, surface, folder.split("structures/", 1)[-1], f"{os.path.basename(folder)} {name}",
                                typ, desc if desc else desc_of(r), k))
     return out
+
+
+def sh_default_folder(structure):
+    """The default folder of an observed-sh structure, the latest captured where several are default."""
+    with open(os.path.join(SH, "index/structures.tsv"), encoding="utf-8", newline="") as f:
+        rs = [r for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+              if r["structure"] == structure and r["default"] == "yes"]
+    return sorted(rs, key=lambda r: r["captured"])[-1]["folder"]
+
+
+def sh_permission_tree():
+    return view_list_rows("shopify", "permission list", "observed-sh", sh_default_folder("shopify/admin-permission-tree"),
+                          lambda r: [(r["id"], r.get("title"))], "permission")
+
+
+def sh_business_entity_types():
+    return view_list_rows("shopify", "admin answer", "observed-sh", "structures/shopify/business-entity-types/fake-demo-sharrwah@types",
+                          lambda r: [(r["attributes"]["data-listbox-option-value"], r["attributes"].get("aria-label"))]
+                          if (r.get("attributes") or {}).get("data-listbox-option-value") else [], "business entity type")
+
+
+def bc_contracting():
+    return view_list_rows("bigcommerce", "docs", "other-product-class", "bigcommerce/structures/contracting-entities",
+                          lambda r: [(r.get("Country of Residence of Merchant"), r.get("Commerce Entity"))], "contracting entity")
 
 
 def sh_topics():
@@ -910,12 +937,18 @@ def dedupe(rows):
     return out
 
 
+def read_select_rows(fp):
+    with open(fp, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
 def read_select(files):
     sel = collections.defaultdict(lambda: collections.defaultdict(list))
     for fp in files:
-        with open(fp, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t", quoting=csv.QUOTE_NONE):
-                sel[r["platform"]][r["reader"]].append(r)
+        if fp.endswith(("-parts.tsv", "-statements.tsv", "-misses.tsv")) or os.path.basename(fp) == "complete-lists.tsv":
+            continue                  # the selector's and the check's files beside the selections
+        for r in read_select_rows(fp):
+            sel[r["platform"]][r["reader"]].append(r)
     return sel
 
 
@@ -939,6 +972,10 @@ def extract(platform, sel):
             out += sh_deliveries(set(ids("delivery")))
         if s.get("topics"):
             out += [r for r in sh_topics() if r[2] != "admin-graphql-schema/2026-10"]
+        if s.get("scopes"):
+            out += sh_scopes() + sh_permission_tree()
+        if "business-entity-types" in ids("list"):
+            out += sh_business_entity_types()
     elif platform == "salla":
         if s.get("openapi"):
             out += salla_ops(select=set(ids("openapi")))
@@ -950,6 +987,8 @@ def extract(platform, sel):
             out += salla_deliveries(set(ids("delivery")))
         if s.get("topics"):
             out += salla_topics()
+        if s.get("scopes"):
+            out += salla_scopes()
     elif platform == "zid":
         if s.get("openapi"):
             out += zid_ops(select=set(ids("openapi")))
@@ -957,6 +996,8 @@ def extract(platform, sel):
             out += opc_answers("zid", ids("answer"))
         if s.get("topics"):
             out += zid_topics()
+        if s.get("scopes"):
+            out += zid_scopes()
     elif platform == "woocommerce":
         for cls in ids("schema"):
             out += woo_schema_rows(cls)
@@ -968,11 +1009,15 @@ def extract(platform, sel):
             out += woo_tables(names=set(ids("table")))
         if s.get("answer"):
             out += opc_answers("woocommerce", ids("answer"))
+        if s.get("scopes"):
+            out += woo_scopes()
     elif platform == "bigcommerce":
         if s.get("answer"):
             out += opc_answers("bigcommerce", ids("answer"))
-        if s.get("list"):
+        if "payment-gateways" in ids("list"):
             out += bc_gateways()
+        if "contracting-entities" in ids("list"):
+            out += bc_contracting()
     return dedupe(out)
 
 
@@ -1033,6 +1078,20 @@ def main(argv):
             print(f"{'ok  ' if ok else 'FAIL'}\t{what}\t{got}\t{want}")
         return 1 if bad else 0
     summary = collections.Counter()
+    if "--show" in argv:              # a part's own extract rows: its selection rows, extracted again
+        record = argv[argv.index("--show") + 1]
+        part = argv[argv.index("--part-name") + 1] if "--part-name" in argv else sys.exit("--show needs --part-name")
+        rows_ = [r for r in read_select_rows(os.path.join(DOMAIN, "select", record + ".tsv")) if r.get("part") == part]
+        if not rows_:
+            sys.exit(f"select/{record}.tsv names no identifier for part {part}")
+        sel = collections.defaultdict(lambda: collections.defaultdict(list))
+        for r in rows_:
+            sel[r["platform"]][r["reader"]].append(r)
+        print("\t".join(COLS))
+        for p in plats:
+            for r in extract(p, sel):
+                print("\t".join(K.esc(x) for x in r))
+        return 0
     if "--skeleton" in argv:
         for p in plats:
             rows = skeleton(p)

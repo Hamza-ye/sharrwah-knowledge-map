@@ -239,7 +239,8 @@ def main():
         # the sixth status: an absent row needs no closes_by; meanings with fewer than two holders fails
         payout_ev = files["records"][0]["evidence"].split(" ;; ")[0]      # the type whose complete list of fields lacks it
         absent_row = row("fields", id="DRF-PAY-4", record="DR-PAY-1", field="instant payout fee", kind="money",
-                         shopify="- | absent from a complete list at its commit", evidence=payout_ev)
+                         shopify="ShopifyPaymentsPayout.instantFee | absent from a complete list at its commit",
+                         evidence=payout_ev)
         write_part(d, "DR-PAY-1", {"fields": files["fields"] + [absent_row]})
         mp, problems = run(d)
         check("an absent row, known, needs no closes_by", (has(problems, "DRF-PAY-4"), [r["status"] for r in M.merge(d)[0]["fields"]][-1]),
@@ -268,6 +269,55 @@ def main():
         check("check_domain.py --part passes a good part, before any merged file exists",
               C.main(["--part", os.path.join(d, "parts", "DR-PAY-1")]), 0)
         check("the merge writes once every part passes", (M.main(["--dir", d]), os.path.exists(os.path.join(d, "fields.tsv"))), (0, True))
+
+        # absence: the key cites a complete list, which must not name the item (inspection-DRB.md DRB-14)
+        for cell, want in [("ShopifyPaymentsPayout.net | absent from a complete list at its commit", "it is not absent"),
+                           ("- | absent from a complete list at its commit", "names the item looked for")]:
+            write_part(d, "DR-PAY-1", {"fields": files["fields"] + [dict(absent_row, shopify=cell)]})
+            mp, problems = run(d)
+            check(f"MUST FAIL: an absent cell {cell.split(' |')[0]!r}", has(problems, want), True)
+        ans = "raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/1722.json"
+        v = K.json_file("observed-sa", K.head("observed-sa"), ans)["data"]["total_balance"]
+        akey = K.key("observed-sa", ans, "/data/total_balance", sha=K.json_sha(v))
+        item = "GET api.salla.dev/admin/v2/store-wallet/wallet/summary $.data.total_balance"
+        write_part(d, "DR-PAY-1", {"fields": files["fields"] + [dict(absent_row, shopify="- | not held",
+                   salla="instant_fee | absent from a complete list at its commit", evidence=f"salla {item} <- {akey}")]})
+        mp, problems = run(d)
+        check("MUST FAIL: an absent cell citing an answer, which is no complete list",
+              has(problems, "cites no list of select/complete-lists.tsv for salla"), True)
+        write_part(d, "DR-PAY-1", {"fields": files["fields"]})
+
+        # qualities (inspection-DRB.md DRB-6)
+        q = {"id": "DRQ-PAY-1", "record": "DR-PAY-1", "cap_id": "CM-PAY-002", "platform": "salla",
+             "quality": "settlement status", "value": "GET /settlements/instant Settlement.status",
+             "kind": "attestation", "evidence": files["fields"][0]["evidence"].split(" ;; ")[1]}
+        write_part(d, "DR-PAY-1", {"qualities": [q]})
+        mp, problems = run(d)
+        check("a quality row passes", problems, [])
+        for change, want in [({"kind": "fee"}, "kind 'fee' is not one of"),
+                             ({"value": "the settlement's state"}, "is not in its value"),
+                             ({"platform": "zid"}, "its evidence is salla's, not zid's"),
+                             ({"id": "DRQ-ORD-1"}, "is not DRQ-PAY-<n>")]:
+            write_part(d, "DR-PAY-1", {"qualities": [dict(q, **change)]})
+            mp, problems = run(d)
+            check(f"MUST FAIL: a quality with {change}", has(problems + mp, want), True)
+        os.remove(os.path.join(d, "parts", "DR-PAY-1", "qualities.tsv"))
+
+        # notes.md read against every part's rows (DRB-8); ids per hub checked across folders by --part (DRB-9)
+        write_part(d, "DR-PAY-2", {"records": [row("records", id="DR-PAY-2", hub="PAY", record="Balance", cap_ids="CM-PAY-002")],
+                                   "fields": [row("fields", id="DRF-PAY-5", record="DR-PAY-2", field="x", kind="value",
+                                                  closes_by="capture")]})
+        open(os.path.join(d, "parts", "DR-PAY-1", "notes.md"), "w").write("DRF-PAY-5 is open until a capture.\n")
+        check("notes may name another part's open row", C.check(d, only=["DR-PAY-1"], merged_files=False)[0], [])
+        open(os.path.join(d, "parts", "DR-PAY-1", "notes.md"), "w").write("DRF-PAY-1 is in DR-PAY-2's sense unknown.\n")
+        check("MUST FAIL: notes calling another part's established row unknown",
+              has(C.check(d, only=["DR-PAY-1"], merged_files=False)[0], "but its row is established"), True)
+        os.remove(os.path.join(d, "parts", "DR-PAY-1", "notes.md"))
+        write_part(d, "DR-PAY-2", {"fields": [row("fields", id="DRF-PAY-1", record="DR-PAY-2", field="x", kind="value",
+                                                  closes_by="capture")]})
+        check("MUST FAIL: --part finds an id another folder of the hub already uses, before the merge",
+              has(C.check(d, only=["DR-PAY-1"], merged_files=False)[0], "id DRF-PAY-1 is also in parts/DR-PAY-1"), True)
+        shutil.rmtree(os.path.join(d, "parts", "DR-PAY-2"))
 
         # MUST FAIL: a duplicate id across two parts; a part writing another record's row
         write_part(d, "DR-PAY-2", {
@@ -307,6 +357,30 @@ def main():
         open(nf, "w").write("DRF-PAY-3 is open until a capture.\n")
         mp, problems = run(d)
         check("prose naming an open row as open passes", problems, [])
+
+    # EXAMPLE.md's rows pass the check (DRB-4), and the merge runs as a script under -I (DRB-16)
+    import subprocess
+    ex = M.example_rows()
+    with tempfile.TemporaryDirectory() as d:
+        for f, rows in ex.items():
+            by = {}
+            for r in rows:
+                folder = r.get("record") if f in M.ITEM_FILES and f != "records" else r.get("id")
+                folder = folder or ("DR-PAY-1")
+                by.setdefault(folder if f not in ("depends", "references") else "DR-PAY-1", []).append(r)
+            for part, rs in by.items():
+                write_part(d, part, {f: rs})
+        for part in M.part_dirs(d):
+            check(f"EXAMPLE.md's rows of {part} pass check_domain.py --part", C.check(d, only=[part], merged_files=False)[0], [])
+        st = {r["id"]: r["status"] for f in M.ROW_FILES for r in M.merge(d)[0][f]}
+        check("EXAMPLE.md's statuses", (st["DRF-PAY-1"], st["DRS-PAY-1"], st["DRE-EXT-1"], st["DR-PAY-1"]),
+              ("established", "established", "varies", "inferred"))
+        p = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "domain_merge.py"),
+                            "--dir", d], capture_output=True, text=True)
+        check("python3 -I method/domain_merge.py runs, and merges the example", (p.returncode, "ModuleNotFoundError" in p.stderr,
+              os.path.exists(os.path.join(d, "qualities.tsv"))), (0, False, True))
+    check("the template holds qualities.tsv and EXAMPLE.md",
+          all(os.path.exists(os.path.join(M.DOMAIN, "parts", "_template", x)) for x in ("qualities.tsv", "EXAMPLE.md")), True)
 
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))

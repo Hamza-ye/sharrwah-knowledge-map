@@ -1,0 +1,62 @@
+part	cap_id	why (the coordinator's reading, from the capability's own name)
+PAY	CM-PAY-001	a capability of the money area (PAY)
+PAY	CM-PAY-002	a capability of the money area (PAY)
+PAY	CM-PAY-004	a capability of the money area (PAY)
+PAY	CM-PAY-005	a capability of the money area (PAY)
+PAY	CM-PAY-006	a capability of the money area (PAY)
+PAY	CM-PAY-007	a capability of the money area (PAY)
+PAY	CM-PAY-008	a capability of the money area (PAY)
+PAY	CM-PAY-009	a capability of the money area (PAY)
+PAY	CM-PAY-010	a capability of the money area (PAY)
+PAY	CM-PAY-011	a capability of the money area (PAY)
+PAY	CM-PAY-012	a capability of the money area (PAY)
+PAY	CM-PAY-013	a capability of the money area (PAY)
+PAY	CM-PAY-014	a capability of the money area (PAY)
+PAY	CM-PAY-015	a capability of the money area (PAY)
+PAY	CM-PAY-016	a capability of the money area (PAY)
+PAY	CM-PAY-017	a capability of the money area (PAY)
+PAY	CM-PAY-018	a capability of the money area (PAY)
+PAY	CM-PAY-019	a capability of the money area (PAY)
+PAY	CM-PAY-020	a capability of the money area (PAY)
+PAY	CM-PAY-021	a capability of the money area (PAY)
+PAY	CM-PAY-022	a capability of the money area (PAY)
+PAY	CM-PAY-023	a capability of the money area (PAY)
+PAY	CM-PAY-024	a capability of the money area (PAY)
+PAY	CM-PAY-025	a capability of the money area (PAY)
+PAY	CM-PAY-026	a capability of the money area (PAY)
+PAY	CM-PAY-027	a capability of the money area (PAY)
+PAY	CM-PAY-028	a capability of the money area (PAY)
+PAY	CM-PAY-029	a capability of the money area (PAY)
+PAY	CM-PAY-030	a capability of the money area (PAY)
+PAY	CM-PAY-031	a capability of the money area (PAY)
+PAY	CM-PAY-032	a capability of the money area (PAY)
+PAY	CM-PAY-033	a capability of the money area (PAY)
+PAY	CM-PLN-003	the platform's fee on the merchant's sales
+PAY	CM-APP-003	app charges billed through the platform
+PAY	CM-RET-002	refunds: an amount returned to the buyer
+PAY	CM-MKS-005	the store's currency
+PAY	CM-MKS-006	prices in the buyer's currency
+PAY	CM-MKS-007	currency conversion
+OMM	CM-ORD-001	the order, for its money fields
+OMM	CM-ORD-003	order statuses, for the money-bearing ones
+OMM	CM-ORD-015	the order's payment status
+OMM	CM-CHK-001	checkout, where the order's amounts are set
+OMM	CM-MKS-001	markets, for what they state about payments
+OMM	CM-MKS-003	merchant of record
+OMM	CM-ACC-001	the store's owner
+OMM	CM-ACC-004	the business entity a store operates as
+OMM	CM-ACC-005	several business entities in one store
+OMM	CM-TRU-002	verification of the people behind a store
+OMM	CM-PAY-003	onboarding and verification before a store takes payments
+EXT	CM-API-001	the developer API
+EXT	CM-API-002	app authorization
+EXT	CM-API-003	access scopes
+EXT	CM-API-008	webhooks
+EXT	CM-API-009	webhooks set up in the admin
+EXT	CM-API-010	conditional webhooks
+EXT	CM-APP-001	apps a store installs
+EXT	CM-APP-004	app lifecycle events
+EXT	CM-APP-005	functions the platform hosts
+EXT	CM-PAY-011	third-party payment providers: how they connect
+EXT	CM-PAY-019	payment method rules written by apps
+EXT	CM-CHK-004	checkout extensions

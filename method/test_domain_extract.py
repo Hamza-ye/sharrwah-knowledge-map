@@ -120,6 +120,28 @@ def main():
     cur = E.literal_function("get_woocommerce_currencies", None)
     check("the currency list is read from the file the function includes", (len(cur) > 150, cur[0][2]), (True, "i18n/currencies.php"))
 
+    # --show: one part's own extract rows, from money.tsv's `part` column (inspection-DRB.md DRB-12)
+    import subprocess
+    def show(part, plat):
+        p = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "domain_extract.py"),
+                            "--show", "money", "--part-name", part, "--platform", plat], capture_output=True, text=True)
+        return p.returncode, [l.split("\t")[3] for l in p.stdout.splitlines()[1:]]
+    rc, items = show("PAY", "shopify")
+    check("--show PAY lists the payout's fields, and the app charges and Refund added by DRB-11",
+          (rc, "ShopifyPaymentsPayout.issuedAt" in items, "AppSubscription.lineItems" in items, "Refund.totalRefundedSet" in items),
+          (0, True, True, True))
+    rc, items = show("EXT", "shopify")
+    check("--show EXT holds the topics, and none of PAY's payout fields",
+          (rc, any(i.startswith("WebhookSubscriptionTopic.") for i in items), any(i.startswith("ShopifyPaymentsPayout.") for i in items)),
+          (0, True, False))
+    rc, items = show("NOPE", "shopify")
+    check("MUST FAIL: --show for a part money.tsv doesn't name", rc, 1)
+    sel = E.read_select_rows(os.path.join(E.DOMAIN, "select", "money.tsv"))
+    check("every row of money.tsv names its part", sorted({r["part"] for r in sel}), ["EXT", "OMM", "PAY"])
+    check("money.tsv's design references are section 5's current lines or section 2's",
+          sorted({x for r in sel for x in __import__("re").findall(r"design:(\d+)", r["named_in"])}),
+          ["151", "152", "153", "154", "155", "37", "38", "39", "40", "41"])
+
     # Counts against the sources' own
     for what, got, want in E.counts():
         check(f"count: {what}", got, want)

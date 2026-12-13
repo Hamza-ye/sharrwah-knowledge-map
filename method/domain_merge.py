@@ -2,16 +2,22 @@
 
 Usage: python3 -I method/domain_merge.py [--template] [--dir DOMAIN_DIR]
   (default)   reads studies/class-model/domain/parts/<record>/*.tsv (every folder but _template) and writes
-              studies/class-model/domain/<file>.tsv for the ten files below, each row with its computed `status` (the
+              studies/class-model/domain/<file>.tsv for the eleven files below, each row with its computed `status` (the
               first eight files) and its `part`. Prints problems; writes nothing and exits 1 if there is one.
-  --template  writes the header-only part files into studies/class-model/domain/parts/_template/.
+  --template  writes the header-only part files, and EXAMPLE.md (one filled row per file, keys from the extract), into
+              studies/class-model/domain/parts/_template/.
   --dir       another domain folder (for tests).
 The design is studies/class-model/briefs/DR-domain-design.md, section 3; method/check_domain.py checks the result.
 
-A part folder is named by its record's id (DR-<hub>-<n>, the hub one of HUBS); one agent may write several. Agents write its files with exactly the template's columns,
-and never `status`: the merge computes it. A part's rows are its own record's: each row's `record` is the folder's id
+A part folder is named by its record's id (DR-<hub>-<n>, the hub one of HUBS); one agent may write several. Agents
+write its files with exactly the template's columns, and never `status`: the merge computes it. Item ids run per hub
+across all its records (DRF-PAY-<n> unique in the hub), and each folder may hold one notes.md. A part's rows are its own record's: each row's `record` is the folder's id
 (in records.tsv, the row's `id` is), and each `depends.tsv` row names one of the part's own ids or `none`. Ids are unique
 across all parts, so no part writes or edits another's rows.
+
+qualities.tsv (inspection-DRB.md DRB-6) holds a record's qualities: id (DRQ-<hub>-<n>), record, cap_id, platform,
+quality, value (the platform's own, holding its evidence item verbatim), kind (commitment, bound, attestation, data
+keeping) and evidence. The merge writes domain/qualities.tsv; the qualities pass's files take it later.
 
 The columns. Every row of the first eight files ends with the shared columns:
   shopify, salla, zid, woocommerce, bigcommerce   one cell per platform: `<the platform's own value> | <how held>`
@@ -46,6 +52,7 @@ import collections, csv, os, re, sys
 
 csv.field_size_limit(10**9)
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)                    # python3 -I leaves the script's folder off sys.path (inspection-DRB.md DRB-16)
 ROOT = os.path.dirname(HERE)
 DOMAIN = os.path.join(ROOT, "studies/class-model/domain")
 
@@ -77,10 +84,12 @@ OWN = {
 }
 ROW_FILES = list(OWN)
 COLUMNS = {f: OWN[f] + SHARED for f in ROW_FILES}
+COLUMNS["qualities"] = ["id", "record", "cap_id", "platform", "quality", "value", "kind", "evidence"]
 COLUMNS["references"] = ["reference", "axis", "value", "evidence", "status"]
 COLUMNS["depends"] = ["decision_key", "domain_id", "rests_as"]
-FILES = ROW_FILES + ["references", "depends"]
-PREFIX = {"fields": "DRF", "states": "DRS", "events": "DRE", "extensions": "DRX", "settings": "DRT", "rules": "DRR",
+ITEM_FILES = ROW_FILES + ["qualities"]      # the files whose rows are a record's items, each with its id
+FILES = ITEM_FILES + ["references", "depends"]
+PREFIX = {"qualities": "DRQ", "fields": "DRF", "states": "DRS", "events": "DRE", "extensions": "DRX", "settings": "DRT", "rules": "DRR",
           "actors": "DRA"}
 RECORD_ID = re.compile(r"^DR-([A-Z]{3})-(\d+)$")
 CLOSED = {   # a column's closed list, where the design gives one
@@ -89,6 +98,7 @@ CLOSED = {   # a column's closed list, where the design gives one
     ("rules", "kind"): ["invariant", "policy", "bound", "exception"],
     ("actors", "actor"): ["buyer", "merchant", "staff", "app", "partner", "platform", "outside party"],
     ("depends", "rests_as"): ["binds", "leaves open", "assumes", "reads"],
+    ("qualities", "kind"): ["commitment", "bound", "attestation", "data keeping"],
 }
 def item_id_re(f):
     return re.compile(rf"^{PREFIX[f]}-([A-Z]{{3}})-(\d+)$")
@@ -164,7 +174,7 @@ def part_dirs(domain, only=None):
 
 
 def own_id(f, r):
-    return r.get("id") if f in ROW_FILES else None
+    return r.get("id") if f in ITEM_FILES else None
 
 
 def merge(domain, only=None):
@@ -201,7 +211,7 @@ def merge(domain, only=None):
                 if f == "records" and rid != part:
                     problems.append(f"{where}:{n}: records.tsv holds only its part's record ({part}), not {rid}")
                     continue
-                if f in ROW_FILES and f != "records":
+                if f in ITEM_FILES and f != "records":
                     if r["record"] != part:
                         problems.append(f"{where}:{n}: {rid} names record {r['record']}: a part writes only its own record's rows")
                         continue
@@ -218,7 +228,7 @@ def merge(domain, only=None):
                     r["status"] = compute_status(r)
                 r["part"] = part
                 out[f].append(r)
-    ids = {r["id"]: r["part"] for f in ROW_FILES for r in out[f]}
+    ids = {r["id"]: r["part"] for f in ITEM_FILES for r in out[f]}
     for r in out["depends"]:
         if r["domain_id"] != "none" and ids.get(r["domain_id"]) != r["part"]:
             problems.append(f"parts/{r['part']}/depends.tsv: {r['decision_key']} rests on {r['domain_id']}, which is not one of the part's own ids")
@@ -242,7 +252,8 @@ def main(argv):
     domain = argv[argv.index("--dir") + 1] if "--dir" in argv else DOMAIN
     if "--template" in argv:
         write_template(domain)
-        print(f"wrote {len(FILES)} header-only files to {os.path.relpath(os.path.join(domain, 'parts', '_template'), ROOT)}")
+        write_example(domain)
+        print(f"wrote {len(FILES)} header-only files and EXAMPLE.md to {os.path.relpath(os.path.join(domain, 'parts', '_template'), ROOT)}")
         return 0
     out, problems = merge(domain)
     import check_domain                   # each part must pass its own check before anything lands
@@ -259,6 +270,135 @@ def main(argv):
     print(f"merged {len(part_dirs(domain))} parts: " + ", ".join(f"{f} {len(out[f])}" for f in FILES))
     print("status: " + (", ".join(f"{k} {v}" for k, v in sorted(st.items())) or "no rows"))
     return 0
+
+
+
+# --- the template's example (inspection-DRB.md DRB-4) ------------------------------------------------------------------
+
+EXAMPLE_ITEMS = {   # (platform, source or None, item): each example's evidence item, its key read from the extract
+    "tx": ("shopify", "admin-graphql-schema/2026-10", "OrderTransaction"),
+    "tx_sa": ("salla", "docs-operations", "GET /transactions Transaction"),
+    "amount": ("shopify", "admin-graphql-schema/2026-10", "OrderTransaction.amountSet"),
+    "amount_sa": ("salla", "docs-operations", "GET /transactions Transaction.total.amount"),
+    "pending": ("shopify", "admin-graphql-schema/2026-10", "OrderTransactionStatus.PENDING"),
+    "pending_sa": ("salla", "docs-operations", "GET /transactions Transaction.status.slug = pending"),
+    "topic_enum": ("shopify", "admin-graphql-schema/2026-10", "WebhookSubscriptionTopic"),
+    "topic_zid": ("zid", None, "webhooks order.create"),
+    "topic": ("shopify", None, "fake-demo-sharrwah ORDER_TRANSACTIONS_CREATE"),
+    "session": ("shopify", "payments-apps-graphql-schema/2026-10", "PaymentSession"),
+    "parent": ("shopify", "admin-graphql-schema/2026-10", "OrderTransaction.parentTransaction"),
+    "currencies": ("salla", "docs-operations", "GET /currencies Currencies"),
+    "scope": ("salla", "docs-operations", "GET /transactions scope:offline_access"),
+    "payout": ("shopify", "admin-graphql-schema/2026-10", "ShopifyPaymentsPayout"),
+    "schedule": ("salla", None, "GET api.salla.dev/admin/v2/store-wallet/wallet/summary $.data.payout_schedule_messages"),
+    "schedule_ep": ("salla", None, "GET api.salla.dev/admin/v2/store-wallet/wallet/summary $.data.payout_schedule_messages.epayment"),
+}
+
+
+def example_rows(domain=DOMAIN):
+    """{file: [row]}: one filled row per file, each key read from the domain folder's extract files. They show the
+    form; whether two platforms' meanings are the same, or what closes an open row, is each row's own reading."""
+    ext = {}
+    for p in PLATFORMS:
+        fp = os.path.join(domain, "extract", p + ".tsv")
+        if os.path.isfile(fp):
+            head, rows = read_tsv(fp)
+            for r in rows:
+                d = dict(zip(head, r))
+                ext.setdefault((p, d["item"]), []).append(d)
+    keys = {}
+    for name, (p, src, item) in EXAMPLE_ITEMS.items():
+        hits = [d for d in ext.get((p, item), []) if src is None or d["source"] == src]
+        if not hits:
+            raise LookupError(f"the extract holds no {p} {item}: run method/domain_extract.py first")
+        keys[name] = f"{p} {item} <- {hits[0]['key']}"
+    blank = {pl: "- | not held" for pl in PLATFORMS}
+    base = dict(blank, basis="", meanings="", scope="general", vp_id="", binding_time="", closes_by="", settled_when="")
+    ev = lambda *names: " ;; ".join(keys[n] for n in names)
+    it = lambda n: EXAMPLE_ITEMS[n][2]
+    return {
+        "records": [
+            dict(base, id="DR-PAY-1", hub="PAY", record="the payment transaction", cap_ids="CM-PAY-002",
+                 shopify=f"{it('tx')} | stated in a complete list", salla=f"{it('tx_sa')} | stated in a complete list",
+                 basis="role", meanings="same", evidence=ev("tx", "tx_sa")),
+            dict(base, id="DR-PAY-3", hub="PAY", record="the payout", cap_ids="CM-PAY-005",
+                 shopify=f"{it('payout')} | stated in a complete list", salla=f"{it('schedule')} | seen in an instance",
+                 basis="role", meanings="same", evidence=ev("payout", "schedule")),
+            dict(base, id="DR-EXT-1", hub="EXT", record="the money events", cap_ids="CM-API-008",
+                 shopify=f"{it('topic_enum')} | stated in a complete list", zid=f"{it('topic_zid')} | stated on a page",
+                 basis="role", meanings="same", evidence=ev("topic_enum", "topic_zid"))],
+        "fields": [dict(base, id="DRF-PAY-1", record="DR-PAY-1", field="the transaction's amount", kind="money",
+                        shape="Shopify: a MoneyBag (shop and presentment amounts); Salla: a number, its currency beside it",
+                        shopify=f"{it('amount')} | stated in a complete list", salla=f"{it('amount_sa')} | stated in a complete list",
+                        basis="declared meaning", meanings="same", evidence=ev("amount", "amount_sa"))],
+        "states": [dict(base, id="DRS-PAY-1", record="DR-PAY-1", state="pending", fired_by="",
+                        shopify=f"{it('pending')} | stated in a complete list", salla=f"{it('pending_sa')} | stated in a complete list",
+                        basis="declared meaning", meanings="same", evidence=ev("pending", "pending_sa"))],
+        "events": [dict(base, id="DRE-EXT-1", record="DR-EXT-1", transition="OrderTransaction created", delivery_terms="",
+                        shopify=f"{it('topic')} | stated in a complete list",
+                        zid="order_transactions/create | absent from a complete list at its commit",
+                        evidence=ev("topic", "topic_zid"))],
+        "extensions": [dict(base, id="DRX-EXT-1", record="DR-EXT-1", point="a payments app's payment session",
+                            reads_or_changes="changes: resolves, rejects or pends the session", authority="the payments app",
+                            shopify=f"{it('session')} | stated in a complete list", closes_by="capture",
+                            evidence=ev("session"))],
+        "settings": [dict(base, id="DRT-PAY-1", record="DR-PAY-1", setting="the store's currencies", setting_scope="store",
+                          plan_gate="", salla=f"{it('currencies')} | stated in a complete list", closes_by="capture",
+                          evidence=ev("currencies"))],
+        "rules": [dict(base, id="DRR-PAY-1", record="DR-PAY-3", rule="the epayment payout schedule, as the answer states it",
+                       kind="policy", salla=f"{it('schedule_ep')} | seen in an instance", closes_by="capture",
+                       evidence=ev("schedule_ep"))],
+        "actors": [dict(base, id="DRA-PAY-1", record="DR-PAY-1", actor="app", action="reads the store's transactions",
+                        authority="the scope the operation states", salla=f"{it('scope')} | stated in a complete list",
+                        closes_by="capture", evidence=ev("scope"))],
+        "qualities": [{"id": "DRQ-PAY-1", "record": "DR-PAY-3", "cap_id": "CM-PAY-005", "platform": "salla",
+                       "quality": "payout schedule", "value": it("schedule_ep"), "kind": "bound",
+                       "evidence": ev("schedule_ep")}],
+        "references": [{"reference": "zid", "axis": "extension locus", "value": "webhooks to an app's URL",
+                        "evidence": ev("topic_zid"), "status": "open"}],
+        "depends": [{"decision_key": "arch:first-3", "domain_id": "DRF-PAY-1", "rests_as": "reads"}],
+    }
+
+
+def write_example(domain=DOMAIN, to=None):
+    rows = example_rows(domain)
+    lines = ["# One filled row per file (inspection-DRB.md DRB-4)", "",
+             "These rows show the form; each passes `python3 -I method/check_domain.py --part` (tested by "
+             "`method/test_domain_check.py`). They are not findings: whether two platforms' meanings are the same, what "
+             "closes an open row, and every wording is each row's own reading. Copy the form, not the content. Each row "
+             "goes in its record's folder (`parts/<record id>/`); `depends.tsv` and `references.tsv` in the folder of the "
+             "record they rest on.", "",
+             "## The rules the check applies to every row", "",
+             "- **A platform cell** is `<the platform's own value> | <how held>`. The value holds each of its evidence "
+             "items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives "
+             "it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, "
+             "which must not name that item.",
+             "- **Evidence** is ` ;; `-separated entries `<platform> <item> <- <key>`: the item verbatim, and its key in "
+             "the form `method/domain_keys.py` gives (copy it from the extract's `key` column, or a statement's "
+             "`cite_key`). Every cell other than `not held` has an entry for its platform.",
+             "- **`vp_id`, `binding_time` and `settled_when` stay empty in this run.**",
+             "- **`meanings`** is required where two or more platforms hold the item, and refused where fewer do.",
+             "- **`declared meaning`** needs each holder's own description in its extract row (or source), and finds it "
+             "there by `quote_check.py`.",
+             "- **Ids** run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` … whichever PAY record they are on.",
+             "- **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, "
+             "undecided or not known names only rows whose status is open.", "",
+             "## Every closed column's literal values", ""]
+    lists = [("how held (a platform cell's second half)", HOW_HELD), ("basis (`;`-separated)", BASES),
+             ("meanings", MEANINGS), ("scope", ["general", "market:<name>"]), ("closes_by", CLOSES_BY),
+             ("binding_time (empty in this run)", BINDING_TIMES), ("hubs", list(HUBS))]
+    lists += [(f"{f}.{c}", v) for (f, c), v in CLOSED.items()]
+    lists += [("references.status", STATUSES)]
+    for name, vals in lists:
+        lines.append(f"- **{name}:** " + ", ".join(f"`{v}`" for v in vals))
+    for f in FILES:
+        lines += ["", f"## {f}.tsv", "", "```tsv", "\t".join(COLUMNS[f])]
+        lines += ["\t".join(r.get(h, "") for h in COLUMNS[f]) for r in rows[f]]
+        lines.append("```")
+    path = to or os.path.join(domain, "parts", "_template", "EXAMPLE.md")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return path
 
 
 if __name__ == "__main__":
