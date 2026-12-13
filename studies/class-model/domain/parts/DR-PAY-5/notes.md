@@ -34,14 +34,21 @@
 
 ## Readings
 
-- DR-PAY-5 (role, same): each holder keeps an amount with a currency. Zid and BigCommerce are seen only in an instance.
-- DRF-PAY-49 and DRF-PAY-50 (role, same): Shopify's MoneyV2, Salla's amount and currency beside it, and Zid's amount object (instance).
-- DRF-PAY-51 (standard; role, same):
-  - Shopify's `CurrencyCode`, Salla's available currencies and WooCommerce's currency list each name ISO 4217, Salla as the International Organization for Standardization's three-letter code. That is the `standard` basis.
+The basis names each holder's group (re-based on 13 December). No `meanings` changed.
+
+- DR-PAY-5 (role: all five; same): each holder keeps an amount with a currency. Salla's and WooCommerce's schemas give no description, and Zid and BigCommerce are seen only in an instance.
+- DRF-PAY-49 and DRF-PAY-50 (declared meaning: shopify, salla; role: zid; same): Shopify's MoneyV2 amount and currency code, and Salla's transaction amount value and its currency value. Zid's amount object is seen in an instance.
+- DRF-PAY-51 (standard: shopify, salla, woocommerce; role: bigcommerce; same):
+  - Shopify's `CurrencyCode` names ISO 4217. WooCommerce's code is an ISO4217 currency code. Salla's available currency code is named as the International Organization for Standardization's three-letter code for a currency.
+  - These three join by `standard`. Salla's description does not say 4217, and taking it as the same list is the row's reading.
   - BigCommerce's code, OMR seen, names no list and joins by `role`.
   - Shopify's list also holds legacy and non-standard codes (USDC, XXX for an unrecognized currency).
-- DRT-PAY-8, DRT-PAY-9 and DRT-PAY-10 (role, same): BigCommerce and WooCommerce are seen only in an instance, and Zid's and Salla's are statements.
-- DRR-PAY-52 (role, same): Shopify's settlement rate and Zid's statement that the paid amount is converted at the active gateway's rate.
+- DRT-PAY-8 (declared meaning: salla, zid; role: bigcommerce, woocommerce; same): Salla's currency status, enabled or disabled, and Zid's store-supported currencies. BigCommerce and WooCommerce are seen in an instance.
+- DRT-PAY-9 (role: bigcommerce, zid, woocommerce; same):
+  - Zid's statement on the default currency is now cited across its two lines (ZD-S-0813), and Zid's cell is held.
+  - The other holders are seen only in an instance, so the row stays role.
+- DRT-PAY-10 (role: salla, bigcommerce; same): BigCommerce's exchange rate is seen in an instance.
+- DRR-PAY-52 (declared meaning: shopify, zid; same): Shopify's rate for converting to the settlement currency, and Zid's paid amount converted at the active gateway's rate.
 
 ## Questions
 
@@ -52,8 +59,8 @@
 
 ## What the evidence did not allow
 
-- Zid's statement on the store's default currency (ZD-S-0813) is cited at one line of a page where the sentence runs over two. Only its first half, the supported languages and currencies, can be quoted, so Zid's cell in DRT-PAY-9 is not held.
-- Zid's statement ZD-S-0806, on where the main currency is set, has no cite key.
+- Zid's statement on the store's default currency (ZD-S-0813) is now cited across its two lines, and DRT-PAY-9 holds Zid's cell.
+- Zid's statement ZD-S-0806, on where the main currency is set, now has a cite key. It names a dashboard path and is not used.
 
 ## Proposed record
 

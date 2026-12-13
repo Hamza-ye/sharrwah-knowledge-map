@@ -44,12 +44,23 @@
 
 ## Readings
 
-- DR-PAY-2 (role, differ): every holder keeps a balance for the merchant, but Salla keeps two, for different uses.
-- DRF-PAY-17 (role, same): sales proceeds held before payout. Salla and Zid state it, Shopify describes it, and WooCommerce is seen in an instance.
-- DRF-PAY-18 (role, differ): Zid's balance under processing comes after the money is in the balance and before the deposit. WooCommerce's pending is money not yet available.
-- DRF-PAY-20, DRF-PAY-22 and DRF-PAY-23 (role, same): Shopify's movement and Salla's wallet movement, seen in an instance.
-- DRF-PAY-27 (role, differ): Shopify's movement status is the status of the payout it is in. Salla's is the review of a deposit into the wallet.
-- DRR-PAY-8, DRR-PAY-9, DRR-PAY-12 and DRR-PAY-14 (role, same): stated by Salla or Zid in statements, with Shopify's description or type beside them in DRR-PAY-8 and DRR-PAY-14.
+The basis names each holder's group (re-based on 13 December). No `meanings` changed.
+
+- DR-PAY-2 (declared meaning: shopify, zid; role: salla, woocommerce; differ):
+  - Shopify's account and Zid's statement describe the merchant's balance.
+  - Salla's cell joins its statement to two answers seen only in an instance, so Salla is role.
+  - Salla keeps two balances, for different uses.
+- DRF-PAY-17 (declared meaning: shopify, salla, zid; role: woocommerce; same): sales proceeds held before payout.
+  - Shopify's account balances; Salla's electronic payments balance, which holds sales dues before transfer; and Zid's merchant balance, whose amount is transferred to the bank account.
+  - WooCommerce is seen only in an instance.
+  - Zid's phrase changed for the re-base, from the current balance (ZD-S-0545) to the balance that is transferred to the bank (ZD-S-0556), which states the meaning.
+- DRF-PAY-18 (role: zid, woocommerce; differ): Zid's balance under processing comes after the money is in the balance and before the deposit. WooCommerce's pending is money not yet available.
+- DRF-PAY-20, DRF-PAY-22 and DRF-PAY-23 (role: shopify, salla; same): Shopify's movement and Salla's wallet movement, seen in an instance.
+- DRF-PAY-27 (role: shopify, salla; differ): Shopify's movement status is the status of the payout it is in. Salla's is the review of a deposit into the wallet.
+- DRR-PAY-8 (declared meaning: shopify, salla, zid; same): Shopify's balance transaction contributes charges to the account's balance. Salla's payment goes first to the electronic payments balance. Zid's amount due is added to the merchant's balance.
+- DRR-PAY-9 (declared meaning: salla, zid; same): Salla transfers cash-on-delivery balances collected under its own shipping policies, and Zid collects for the merchant and transfers.
+- DRR-PAY-12 (declared meaning: salla, zid; same): the buyer pays by bank transfer into the merchant's own account, shown at checkout.
+- DRR-PAY-14 (role: shopify, zid; same): Shopify's reserved-funds type is described by its name alone.
 
 ## Question 1: the money's path from the buyer to the merchant
 

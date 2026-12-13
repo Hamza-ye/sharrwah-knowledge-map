@@ -36,15 +36,27 @@
 
 ## Readings
 
-- DR-PAY-3 (role, same): every holder's record pays the merchant's sales proceeds into a bank account.
-- DRF-PAY-30 (role, same): Shopify's net amount, Salla's latest electronic payment amount, Zid's net amount and WooCommerce's amount. The fee on WooCommerce's payout was 0, so its amount is read as net.
-- DRF-PAY-33 and DRT-PAY-5 (role, same): a bank account in every case.
-- DRF-PAY-35, DRF-PAY-36, DRF-PAY-38 and DRS-PAY-18 (role, same): WooCommerce's and Salla's values are seen only in an instance.
-- DRT-PAY-4 (role, same): Shopify's interval and anchors, Salla's transfer cycle, and WooCommerce's interval and anchors.
-- DRR-PAY-20 (role, same): Zid's set days and Salla's Wednesday in the wallet answer. Zid's own statements disagree with each other: Sunday, Tuesday and Thursday; daily from Sunday to Thursday; and, in a quality, every 2 to 3 days (DRQ-PAY-2).
-- DRR-PAY-21 (role, same): Salla's 100 SAR minimum and WooCommerce's minimum per currency. Salla also states, elsewhere, that there is no minimum (SA-S-0087, not cited: the statement alone does not say which plan or market it applies to).
-- DRR-PAY-24, DRR-PAY-25 and DRR-PAY-26 (role, same): statements and instances.
-- DRR-PAY-27 (role, differ): Salla requires the account holder's name to match the verification. Zid pays to the bank details given at registration.
+The basis names each holder's group (re-based on 13 December). No `meanings` changed.
+
+- DR-PAY-3 (role: shopify, salla, zid, woocommerce; same):
+  - Every holder's record pays the merchant's sales proceeds into a bank account.
+  - Salla's and Zid's cells join statements to answers seen only in an instance, and WooCommerce is seen only in an instance. With Shopify the only described holder, the row stays role.
+  - Zid's statement that the merchant's balance is transferred to the bank account (ZD-S-0556) was added to Zid's cell in the re-base.
+- DRF-PAY-30 (role: shopify, salla, zid, woocommerce; same): Shopify's net amount and the other three seen in an instance. The fee on WooCommerce's payout was 0, so its amount is read as net.
+- DRF-PAY-33 (declared meaning: shopify, salla; role: zid, woocommerce; same): Shopify's bank account for the payout, and Salla's transfers sent to the bank account given at verification.
+- DRT-PAY-5 (declared meaning: shopify, salla, zid; same): the bank accounts configured for payouts. That is Salla's account linked to the store's verification, and the account Zid's merchant chooses to receive deposits.
+- DRF-PAY-35, DRF-PAY-36, DRF-PAY-38 and DRS-PAY-18 (role; same): WooCommerce's and Salla's values are seen only in an instance.
+- DRT-PAY-4 (declared meaning: shopify, salla; role: woocommerce; same): Shopify's payout interval and Salla's transfer cycle. WooCommerce's interval is seen in an instance.
+- DRR-PAY-20 (role: salla, zid; same):
+  - Zid's set days are stated. Salla's Wednesday is seen in the wallet answer.
+  - Zid's own statements disagree with each other: Sunday, Tuesday and Thursday; daily from Sunday to Thursday; and, in a quality, every 2 to 3 days (DRQ-PAY-2).
+- DRR-PAY-21 (role: salla, woocommerce; same): Salla's 100 SAR minimum and WooCommerce's minimum per currency, seen in an instance. Salla also states, elsewhere, that there is no minimum (SA-S-0087, not cited: the statement alone does not say which plan or market it applies to).
+- DRR-PAY-24 (role: zid, woocommerce; same): Zid's daily move to processing and WooCommerce's delay days.
+- DRR-PAY-25 (declared meaning: salla, zid; same):
+  - Salla states the days cash-on-delivery balances are transferred, Sunday and Wednesday. Zid states it transfers them twice a month.
+  - Salla's statement SA-S-0122 was added to Salla's cell in the re-base, beside the wallet answer that shows the same days.
+- DRR-PAY-26 (declared meaning: salla, zid; role: woocommerce; same): Salla holds funds until verification, and Zid reviews the data before the deposit. WooCommerce's banner is seen in an instance.
+- DRR-PAY-27 (declared meaning: salla, zid; differ): Salla requires the account holder's name to match the verification. Zid pays to the bank details given at registration.
 
 ## Question 4: payouts
 

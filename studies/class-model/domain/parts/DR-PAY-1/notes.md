@@ -43,17 +43,25 @@
 
 ## Readings
 
-- DR-PAY-1 (role, differ): Shopify, Salla and Zid hold a payment transaction, but WooCommerce holds only the refund. Salla records a refund as the payment's status, Shopify as a transaction of its own kind.
-- DRF-PAY-1, DRF-PAY-4, DRF-PAY-9 and DRS-PAY-3 (role, same): Shopify and Salla describe these items. Zid is seen only in an instance, so the row stays role.
-- DRF-PAY-3 (role, same): Shopify's kind and Zid's type, Purchase seen. Zid is seen only in an instance.
-- DRA-PAY-2 (role, same): Shopify and WooCommerce record the staff member or user who made the refund, and Salla and Zid give staff a permission to refund. The permissions are statements, which have no description the check can quote.
-- DRT-PAY-3 (role, same): Shopify's manual setting is a statement and WooCommerce's flag is seen in an instance.
-- DRR-PAY-1 (role, same): Salla and Zid each state the rule in a statement.
-- DRR-PAY-2 (role, same): Zid states a 30-day limit. Salla's answer has a `within_refund_period` flag on the payment method, which names a refund period without stating it.
-- DRF-PAY-2, DRF-PAY-13 and DRF-PAY-14 (declared meaning, same): Shopify's and WooCommerce's descriptions of the refund's amount and its lines.
-- DRF-PAY-5 (declared meaning, same): Shopify's associated order, Salla's order id, and WooCommerce's parent order id on the refund.
-- DRS-PAY-2 (declared meaning, same): Shopify's and Salla's pending.
-- DRS-PAY-9 (declared meaning, differ): Salla's refunded and partially refunded are states of the payment, but Shopify's REFUND is a transaction of its own kind.
+The basis names each holder's group (re-based on 13 December). `declared meaning` rests on each platform's own description, or on a verbatim phrase of its statement. A holder seen only in an instance is `role`. No `meanings` changed.
+
+- DR-PAY-1 (role: shopify, salla, zid, woocommerce; differ):
+  - Shopify, Salla and Zid hold a payment transaction, but WooCommerce holds only the refund.
+  - Salla records a refund as the payment's status, Shopify as a transaction of its own kind.
+  - Salla's `Transaction` and WooCommerce's refund schema have no description of their own, so the row stays role.
+- DRF-PAY-1, DRF-PAY-4, DRF-PAY-9 and DRS-PAY-3 (declared meaning: shopify, salla; role: zid; same): Shopify and Salla describe these items, and Zid is seen only in an instance. DRS-PAY-3 reads Shopify's SUCCESS and Salla's paid as the same state of a payment.
+- DRF-PAY-3 (role: shopify, zid; same): Shopify's kind and Zid's type, Purchase seen. Only Shopify describes it.
+- DRA-PAY-2 (declared meaning: shopify, salla, zid, woocommerce; same):
+  - Shopify and WooCommerce describe the refund's creator as a staff member or user.
+  - Salla's and Zid's permission lists name a staff permission to refund: Salla's `order_refund_payment`, labeled order refund payment, and Zid's `refund.zidpay.transactions`, Refund transactions.
+  - Reading all four as declaring that staff issue refunds is the row's reading.
+- DRT-PAY-3 (role: shopify, woocommerce; same): Shopify's manual setting is a statement, but WooCommerce's flag is seen only in an instance.
+- DRR-PAY-1 (declared meaning: salla, zid; same): both state that a refund needs enough balance in the merchant's account.
+- DRR-PAY-2 (role: salla, zid; same): Zid states a 30-day limit. Salla's answer has a `within_refund_period` flag on the payment method, which names a refund period without stating it.
+- DRF-PAY-2, DRF-PAY-13 and DRF-PAY-14 (declared meaning: shopify, woocommerce; same): their descriptions of the refund's amount and its lines.
+- DRF-PAY-5 (declared meaning: shopify, salla, woocommerce; same): Shopify's associated order, Salla's order id, and WooCommerce's parent order id on the refund.
+- DRS-PAY-2 (declared meaning: shopify, salla; same): pending.
+- DRS-PAY-9 (declared meaning: shopify, salla; differ): Salla's refunded and partially refunded are states of the payment, but Shopify's REFUND is a transaction of its own kind.
 
 ## Questions
 
@@ -63,8 +71,9 @@
 
 ## What the evidence did not allow
 
-- Salla's statement SA-E-cb0032a9 renders the setting's label from translations, but its cited source holds only the translation keys. So DRT-PAY-1 quotes the setting's id, `control-refund`.
-- A statement has no description of its own that the check can quote. So a row whose holders state the same rule in statements can only be `role`, as DRR-PAY-1 is.
+- Both limits of the first run are lifted by the tools' fix of 13 December.
+  - Salla's SA-E-cb0032a9 is now cited through its translations, and DRT-PAY-1 quotes the setting's own description.
+  - A statement's verbatim phrase now counts as its platform's description, so DRR-PAY-1 is `declared meaning`.
 
 ## Proposed record
 

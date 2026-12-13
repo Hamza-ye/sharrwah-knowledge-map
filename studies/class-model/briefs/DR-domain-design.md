@@ -66,7 +66,6 @@ The record each item serves is an agent's assignment: a reading, reviewed, never
 | `actors.tsv` | an actor's action | record, actor (buyer, merchant, staff, app, partner, platform, outside party), action, authority |
 | `references.tsv` | a reference's place on the founder's four axes | reference, axis, value, evidence, status. A lens the founder can revise at any time (the founder, 12 December) |
 | `extract/<platform>.tsv` | what a script extracted | platform, surface, source, item, type, description, key. Mechanical, never edited by hand |
-| `depends.tsv` | a decision resting on a domain item | decision key, domain id, `rests_as` (binds, leaves open, assumes, reads) |
 
 **Every row of the first eight files also carries:**
 - one cell per platform: `<the platform's own value> | <how held>`. How held is one of:
@@ -167,31 +166,30 @@ Money is measured (section 9) before the rest runs.
 
 ## 6. Traceability
 
-**Keys** (no file is reworded):
-- a founder row: its date and question, checked unique, so the founder's words stay untouched;
-- a register row: its id;
-- the architecture plan's six first decisions and its section 7 rulings: ids given in `architecture/plan.md`, a draft until GM;
-- the currency ruling, "Every amount points to a currency entry", is among the first rows.
+**Which way it runs** (settled on 13 December, on established practice, the founder's pointer). The domain's records hold nothing of any product's choices. Traceability runs one way: from Sharrwah's decisions to the domain items they rest on, never from the domain to the decisions. This is product line engineering's split, where an application's artifacts refer to the domain's and the domain's don't refer back (Pohl, Böckle & van der Linden 2005). So:
+- **The trace file is `architecture/depends.tsv`,** outside the domain's folder. It is written by the coordinator from the decision side, never by the agents who read the platforms.
+- **Its keys** (no file is reworded):
+  - a founder row: its date and question, checked unique, so the founder's words stay untouched;
+  - a register row: its id;
+  - the architecture plan's six first decisions and its section 7 rulings: ids given in `architecture/plan.md`, a draft until GM.
+- **Each row** links a decision to the domain items it rests on. `rests_as` says how: it binds, leaves open, assumes, or reads.
 
-**`depends.tsv`** links each of them to the domain items it rests on. `rests_as` says how: it binds, leaves open, assumes, or reads.
-
-**Checks:**
-- **Completeness:** every register row whose `cap_ids` meet a record's, every founder row on a hub capability, and every architecture decision has a `depends.tsv` row, or a stated "none".
-- **A newer capture:**
-  - for each cited folder, read observed-sh's `index/structures.tsv`, where `default` says "no: <newer folder>", and the other repositories' equivalents;
-  - list the rows that cite a superseded folder, and feed their keys to the impact check.
-- **The impact check** (`method/domain_impact.py`) takes a changed domain id or evidence key, and lists every decision that rests on it, directly or through a record. Two tests:
-  - in a shadow copy, change one item's status, and the list must be exactly the dependents `depends.tsv` gives;
-  - remove one `depends.tsv` row, and the completeness check must fail.
+**Checks,** run from the decision side:
+- **Completeness:** every architecture decision has a row, or a stated "none".
+- **A newer capture:** for each cited folder, read observed-sh's `index/structures.tsv`, where `default` says "no: <newer folder>", and the other repositories' equivalents. List the domain rows that cite a superseded folder, and feed their keys to the impact check.
+- **The impact check** (`method/domain_impact.py`) takes a changed domain id or evidence key, and lists every decision in `architecture/depends.tsv` that rests on it. Two tests:
+  - in a shadow copy, change one item's status, and the list must be exactly the dependents;
+  - remove one row, and the completeness check must fail.
 
 ## 7. The founder's view
 
-**The veto list at GM** (the founder, 12 December): `method/veto_list.py` (to be built) writes it from `depends.tsv`. It takes every ruling whose `rests_as` is `binds` on a domain item, with what it rests on, what it binds and leaves open, why, its risk and its alternative. Nothing else is listed. Every other ruling stays in the files, open to veto.
-
-The Knowledge Map's page (`method/km_page.py`) gains three views from these files:
-- **per area:** its records, fields, states, events, rules and actors, each with its status and its platforms' cells;
-- **per decision:** the domain items it rests on and how, what it binds, and what it leaves open;
+The Knowledge Map's page (`method/km_page.py`) gains two views of the domain, generated from these files:
+- **per record:** its fields, states, events, rules and actors, each with its status and its platforms' cells;
 - **what is open:** every row marked varies, disputed or open, with its `closes_by` and `settled_when`. Differences of shape aren't in it, so it shows only what is open in meaning (risk 9).
+
+The domain's views show no decision. A view of Sharrwah's decisions, with the domain items each rests on, belongs with the decisions, generated from `architecture/depends.tsv`, outside the domain's views.
+
+**The veto list at GM** (the founder, 12 December): `method/veto_list.py` (to be built) writes it from `architecture/depends.tsv`. It takes every ruling whose `rests_as` is `binds` on a domain item, with what it rests on, what it binds and leaves open, why, its risk and its alternative. Nothing else is listed. Every other ruling stays in the files, open to veto.
 
 ## 8. Capture requests
 

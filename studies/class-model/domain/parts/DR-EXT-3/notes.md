@@ -36,7 +36,7 @@ Statements cited:
 
 **Apps.**
 - Shopify: the access scopes the Dev Dashboard offers an app.
-- Salla: the Partners portal's scope areas, each `read` or `read_write`.
+- Salla: the Partners portal's scope areas, each `read` or `read_write`. Since the tools' fix, each scope is named by its area and option (`partner@en orders.read`), and the rows cite those names.
 - Zid: the scopes each merchant API operation states in its description. No list of Zid's app scopes is in the selection.
 
 **Staff.** Each platform's staff permission list: Shopify's admin permission tree, Salla's staff permission groups and Zid's store permissions.
@@ -45,7 +45,12 @@ Statements cited:
 
 ## Readings to review
 
-- **Every multi-platform row is `role`.** Scopes and permissions are joined by the action they name, never by their names. Their meanings are readings:
+- **Bases, re-based per platform after the tools' fix of 13 December.** A `declared meaning` group is written only where two or more holders' own descriptions, or statement phrases, state the meaning. No `meanings` changed.
+  - **DRA-EXT-10, `declared meaning: salla, zid`, `same` (now computes `established`).** Salla: "Merchants are asked to authorize you, as the service provider, to access only specific portions of their account." Zid: "The merchant will see the scopes that your application is requesting and approve (or decline)". Both statements say that the merchant grants the scopes an app asks for.
+  - DRE-EXT-18 (`declared meaning: shopify, salla, zid`) and DRR-EXT-9 (`declared meaning: shopify, salla`) quote each holder's own description, but their meanings are `differ`, so they stay `varies`.
+  - DRA-EXT-3 stays `role: salla, zid`, because the descriptions of Zid's two operations, which carry the page's markup, are not found by `quote_check.py`.
+  - Every other multi-platform row is `role` for each holder. Scopes and permissions are joined by the action they name, never by their names. Their labels ("Orders", "Refund to original payment", "Request a Refund") name a permission and do not declare a meaning to join on.
+- **Meanings, each a reading:**
   - DRA-EXT-3 is `differ`: Salla lists all available methods; Zid's two operations list payment methods and the enabled payment options.
   - DRA-EXT-4 is `same`.
   - DRA-EXT-8 is `differ`: Shopify's store credit and gift card transactions against Salla's customer wallet.

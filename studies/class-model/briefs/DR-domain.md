@@ -1,40 +1,37 @@
-# Brief: the domain's records, first record: money (Stage 4A)
+# Brief: the domain's records (Stage 4A)
 
-**What this is.** A brief for one agent, one part of three. Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading. You state how the commerce platform class handles money, from what the five reference platforms hold: Shopify, Salla, Zid, WooCommerce and BigCommerce. You state the class's *how*: its records, fields, states, events, extension points, settings, rules, qualities and actors. You don't design anything, and you don't say what any platform, or anyone, should do. **An answer says what the records state, and stops there. "Not stated" is an answer.**
+**What this is.** A brief for one agent, one part of three. Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading. You state how the commerce platform class handles the records your run sheet names, from what the five reference platforms hold: Shopify, Salla, Zid, WooCommerce and BigCommerce. You state the class's *how*: its records, fields, states, events, extension points, settings, rules, qualities and actors. You don't design anything, and you don't say what any platform, or anyone, should do. **An answer says what the records state, and stops there. "Not stated" is an answer.**
 
-## Your part and its records
+## Your run sheet
 
-Your part is named in the message that starts you. Its records are fixed here, set by the coordinator, so the parts don't overlap. Each record has its own folder, `studies/class-model/domain/parts/<record id>/`.
-- Write only into your part's record folders.
+The message that starts you names your **run sheet**, `studies/class-model/briefs/DR-run-<selection>.md`, and your **part**. The run sheet fixes, set by the coordinator so that parts don't overlap:
+- your part's records;
+- who owns an item that touches two parts;
+- the questions your rows should let a reader answer.
+
+Each record has its own folder, `studies/class-model/domain/parts/<record id>/`.
+- Write only into your part's record folders. Where a record already holds rows from an earlier run, add to it: never rewrite or renumber another run's rows.
 - If you find a thing that needs a record of its own, propose it in `notes.md` instead of creating it.
-- **What a record is.** Mostly, a thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. Three of the records below are groupings the coordinator set for this run, and they stay as listed even though they don't meet that test: `DR-PAY-5` the money amount, `DR-EXT-1` the money events, and `DR-EXT-3` an app's authority. Everything else is a field, state, rule or actor of a record.
-- **`cap_ids`.** A record's `cap_ids` in its `records.tsv` are the capabilities of your part, from `studies/class-model/domain/select/money-parts.tsv`, that the record serves. This is your reading: list it in `notes.md`.
-
-| Part | Records | Covers |
-| --- | --- | --- |
-| `PAY` | `DR-PAY-1` the payment transaction and its kinds, as each platform records them; `DR-PAY-2` the balance and its movements; `DR-PAY-3` the payout; `DR-PAY-4` the charge (fees, app charges and other charges on the money's path); `DR-PAY-5` the money amount and its currency | The money records themselves, their states, and the rules and bounds on them |
-| `OMM` | `DR-ORD-1` the order; `DR-STO-1` the store's owner and business entity; `DR-MKS-1` the market | Only the money-bearing parts of these three records for now: the order's amounts, totals and payment status, and any statement of a merchant of record; the owner's records that payments or payouts name, and any condition the platforms state on them; what markets state about payments, if anything. Later runs extend these same folders with the rest of each record |
-| `EXT` | `DR-EXT-1` the money events; `DR-EXT-2` the payment provider's connection; `DR-EXT-3` an app's authority over money | Every event or webhook topic that reports money or its states; how a payment provider other than the platform connects; the scopes and permissions an app needs to read or change money |
-
-**Who owns an item that touches two parts.**
-- A money record's states belong to `PAY`.
-- The events that report them belong to `EXT`, in `events.tsv`, naming the state by the platform's own value (for example `OrderTransaction.status: SUCCESS`). The coordinator links the ids after the merge.
-- A refund is a `PAY` record's kind.
-- The order's payment status is `OMM`'s, as a field of the order.
-- Where a payout is paid to, as a field of the payout, belongs to `PAY`. The owner's own record belongs to `OMM`.
-- Never write the same platform item in two parts.
+- **What a record is.** A thing at least one platform stores with its own identity: an object or resource with an id in its API, or a table or schema of its own. The run sheet names any record that is a grouping instead. Everything else is a field, state, rule or actor of a record.
+- **`cap_ids`.** A record's `cap_ids` in its `records.tsv` are the capabilities of your part, from `select/<selection>-parts.tsv`, that the record serves. This is your reading: list it in `notes.md`.
 
 **Ids.**
-- Item ids run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` and so on for all the PAY records' fields.
+- Item ids run per hub across all its records: `DRF-ORD-1`, `DRF-ORD-2` and so on for all the ORD records' fields.
 - The same goes for `DRS-` (states), `DRE-` (events), `DRX-` (extension points), `DRT-` (settings), `DRR-` (rules), `DRA-` (actors) and `DRQ-` (qualities).
+- Continue after the highest id the hub already has.
 - Each row's `record` column names its record.
+
+**Across records.**
+- A field that points to a record of another hub is a field of kind relation, naming the target by the platform's own type.
+- A record's own events go in its own `events.tsv`.
+- Settings that only one record has go in its own `settings.tsv`. Settings of the store at large are `CFG`'s.
 
 ## What you read, in this order
 
-1. **Your identifiers:** `studies/class-model/domain/select/money.tsv`, the rows whose `part` is yours.
-2. **Your extract rows:** run `python3 -I method/domain_extract.py --show money --part-name <your part>`. Each row holds an item's type, its description, its surface and its key.
+1. **Your identifiers:** `studies/class-model/domain/select/<selection>.tsv`, the rows whose `part` is yours.
+2. **Your extract rows:** run `python3 -I method/domain_extract.py --show <selection> --part-name <your part>`. Each row holds an item's type, its description, its surface and its key.
 3. **Relation targets:** `studies/class-model/domain/extract/skeleton/<platform>.tsv`, for the targets of your records' relations, one hop away.
-4. **Your statements:** `studies/class-model/domain/select/money-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities: for Shopify, WooCommerce and BigCommerce, those that name one of your identifiers (an identifier that is also an ordinary word counts only in code form); for Salla and Zid, every statement on those capabilities. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. The evidence item is a phrase of the statement, quoted word for word. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `money-<your part>-misses.tsv` counts what wasn't selected.
+4. **Your statements:** `studies/class-model/domain/select/<selection>-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities: for Shopify, WooCommerce and BigCommerce, those that name one of your identifiers (an identifier that is also an ordinary word counts only in code form); for Salla and Zid, every statement on those capabilities. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. Where the column holds several keys joined by ` ;; `, cite only the one whose value holds your phrase. The evidence item is a phrase of the statement, quoted word for word. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `<selection>-<your part>-misses.tsv` counts what wasn't selected.
 5. **Where something is held:** `studies/class-model/domain/matrix.tsv`, only when an extract row isn't enough.
 6. **A source itself:** only through a row's key, when you need its full text. `python3 -I method/domain_keys.py` explains how a key is read, in its docstring.
 
@@ -62,27 +59,23 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - "`declared meaning`: both platforms' own descriptions are quoted in the row, at their commits";
   - "`role`: the same place in a flow, with no declared meaning. A reading."
 
-  Only the first three can make a row established. A `declared meaning` row needs each holder's own description, so a holder seen only in an instance or a delivery joins by `standard` or `link`, or the row stays `role`. Never join two platforms' items because their names look alike (this brief's own rule).
+  Only the first three can make a row established.
+  - **The basis names its platforms, one group per basis:** `declared meaning: shopify, salla; role: zid`. Each holder is named in exactly one group.
+  - **Established** needs one group of standard, link or declared meaning that names two or more holders, and that group names Salla or Zid wherever either holds the item.
+  - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`.
+  - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
+  - **Never join two platforms' items because their names look alike** (this brief's own rule).
 - **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty.
 - **Naming the class's items.** "they are named from what the platforms declare in common, with Salla or Zid read beside Shopify, as the extent's anchor read both; they are never named from the deepest extract alone". In `notes.md`, give the count of your record's class items that Shopify alone holds.
 - **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted." Give that count in `notes.md`.
 - **Qualities.** Commitments, bounds, attestations, and how data is kept, as stated on your records, go in `qualities.tsv`. `rules.tsv` keeps only the class's own rules and bounds.
 - **Don't pair records by name.** A platform's record that a different party receives isn't the same record as one the merchant receives. Salla's settlement to a dropshipping partner is one example; Shopify's payout to the merchant is another. Keep each in its own place, and say in `notes.md` where they differ.
+- **Nothing from outside the platforms.** No row's text and no `notes.md` names Sharrwah's choices or anything decided for it: Yemen, the founder, a decision by number, the plan's gates, or the subject ids. You state what the platforms hold, and nothing else. The check enforces it.
 - **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by`, one of `capture`, `law`, `market practice` or `Sharrwah's decision`, exactly as the template lists them.
 
 ## What your rows should let a reader answer
 
-These are the coordinator's questions, listed for the founder's veto. Answer each in the `notes.md` of the record it concerns, in a few lines, pointing only to row ids. "Open" names only rows whose status is open. Otherwise, write "not answered by these rows".
-1. For each payment route a platform's records show, what do they state about the money's path from the buyer to the merchant? Which records does it pass through, whose account or balance do they name, and which events mark each step? Where they state nothing, say so.
-2. What do the platforms' records state about an order's merchant of record? Which field or statement names it, what can it be, and under what stated conditions is it someone other than the store?
-3. What does each platform hold on how a payment provider other than the platform connects? What does the platform send it, what does the provider call or report back, what states do the platforms record for that exchange, and with what authority?
-4. Where the platforms' records show payouts: what are they paid to, on what schedule, and what conditions do the platforms state before one is made?
-5. What charges do the records show on the money's path (fees, app charges, others)? What amount does each apply to, and how is each collected?
-
-By part:
-- `PAY`: questions 1, 4 and 5.
-- `OMM`: questions 2 and 4, as far as the owner's and the order's records reach.
-- `EXT`: question 3, and question 1 where an event or a provider's connection shows the path.
+Your run sheet lists the questions. They are the coordinator's, listed for the founder's veto. Answer each in the `notes.md` of the record it concerns, in a few lines, pointing only to row ids. "Open" names only rows whose status is open. Otherwise, write "not answered by these rows".
 
 ## Before you finish
 

@@ -26,7 +26,17 @@ From `select/money.tsv`, part OMM, for this record:
 ## Readings, for the review
 
 - **Root types:** Shopify `BusinessEntity`, a record with its own id; Salla the verification workflow `merchants_saudi_kyc` (its answer carries `workflow_id` and `workflow_ref`); Zid the store's KYC schema. Basis `role`, meanings `same`. Salla's and Zid's are forms about the store's entity, and Shopify's is the entity itself: they share a place in the flow, not a declared meaning.
-- **`role` rows and their meanings:** DRF-STO-1 (`differ`: Shopify's types are individual, company and non-profit; Salla's single establishment, company, institution, charity and government; Zid's individual, establishment, corporate and ngo), DRF-STO-2, DRF-STO-3, DRF-STO-4, DRF-STO-10 and DRA-STO-2 (`same`), DRF-STO-7 (`differ`: Salla collects the IBAN, the account holder, the account type, personal or business, and an IBAN certificate; Zid only a bank certificate file), DRR-STO-1 and DRR-STO-2 (`same`), DRA-STO-1 (`differ`: Salla's team reviews the verification and the payments activation with it; Zid's dashboard updates the status and creates the Zid Pay account itself after the identity check).
+- **The basis names its holders per group** (re-based on 14 December, after the tools' fix `8b1f9a0f`). A Salla or Zid holder backed by a verbatim phrase of its statement now has its own description. No `meanings` changed.
+- **`declared meaning` groups:**
+  - DRR-STO-1, `declared meaning: salla, zid`, meanings `same`. Salla: "مطلوب توثيق المتجر لتفعيل طريقة الدفع هذه." (store verification is required to activate this payment method). Zid: "لتفعيل زد باي و استقبال عمليات الدفع الإلكتروني يشترط لمالك المتجر اجتياز التحقق من نفاذ." (to activate Zid Pay and receive electronic payments, the owner must pass the Nafath check). Both declare a verification as a condition of activating electronic payments, and the rule is worded as that now. What is verified differs: the store on Salla, the owner's identity on Zid. The row is now established on this group.
+  - DRA-STO-1, `declared meaning: salla, zid`, meanings `differ`: Salla's team reviews the verification and the payments activation with it; Zid's dashboard updates the status and creates the Zid Pay account itself after the identity check.
+- **`role` groups:**
+  - DRF-STO-1 (`differ`: Shopify's types are individual, company and non-profit; Salla's single establishment, company, institution, charity and government; Zid's individual, establishment, corporate and ngo; all seen in instances).
+  - DRF-STO-2 (`same`: Shopify's address country and Salla's country of registration don't declare the same thing).
+  - DRF-STO-3, DRF-STO-4 and DRF-STO-10 (`same`: Salla is seen only in an instance).
+  - DRF-STO-7 (`differ`: Salla collects the IBAN, the account holder, the account type, personal or business, and an IBAN certificate; Zid only a bank certificate file).
+  - DRR-STO-2 (`same`: Salla states that the country sets the documents, Zid that the type and the country do).
+  - DRA-STO-2 (`same`: Salla states that Absher sends a text to the owner's number, Zid that the owner verifies with Nafath; neither declares the other's step).
 - **Records not paired by name:** BigCommerce's contracting entity (DRF-STO-9) is the platform's own company that a merchant in each country contracts with. It isn't the merchant's business entity, and it isn't paired with Shopify's `BusinessEntity`.
 
 ## The coordinator's questions
@@ -35,7 +45,7 @@ From `select/money.tsv`, part OMM, for this record:
 - **Paid to:** Salla's verification collects the bank account, with IBAN, holder, account type and certificate, and Zid's a bank certificate (DRF-STO-7). Shopify's business entity points to its payments account (DRF-STO-6), whose bank accounts and payouts are PAY's records. Shopify's payout names its business entity (`ShopifyPaymentsPayout.businessEntity`), a field of the payout and so PAY's.
 - **Schedule:** not answered by these rows.
 - **Conditions stated before the store takes payments:**
-  - verification first (DRR-STO-1), its documents set by the entity's type and country (DRR-STO-2);
+  - a verification as a condition of activating electronic payments (DRR-STO-1), its documents set by the entity's type and country (DRR-STO-2);
   - on Zid, a commercial registration only to connect payment gateways (DRR-STO-3), only those permitted to make and receive payments in their own country (DRR-STO-4), and one published product matching the activity (DRR-STO-5);
   - on Salla, the beneficial owners and the managers named (DRR-STO-6), and an individual verifying with the owner's freelance document, for Saudi citizens only (DRR-STO-7);
   - a government identity service verifies the owner (DRA-STO-2), and the platform reviews or updates the result (DRA-STO-1).
@@ -51,6 +61,6 @@ Open rows: DRF-STO-5, DRF-STO-6, DRF-STO-8, DRF-STO-9, DRS-STO-1, DRS-STO-2, DRR
 
 ## Notes for the coordinator
 
-- The statement `ZD-C-035/boundary/ZD-S-0757` runs over more than one line of its page; its `cite_key` (L17) holds only "Retrieves the KYC (Know Your Customer) verification details of the", so DRF-STO-3 quotes only that part.
-- `SA-C-006/reason/SA-S-0118` (the e-commerce certificate from the business platform is mandatory) has no `cite_key` ("does not resolve: KeyError 'answer4'"); it is not cited here.
+- `ZD-C-035/boundary/ZD-S-0757`'s re-pinned `cite_key` (L17-L19) holds the whole statement, so DRF-STO-3 now quotes "including the Commercial Registration (CR) information".
+- `SA-C-006/reason/SA-S-0118` (the e-commerce certificate from the business platform is mandatory) now has a `cite_key`. It isn't cited here: it states a mandate, not a condition on payments.
 - Zid's KYC schema also asks for a VAT registration certificate "(Income greater than 375K SAR)" and an e-commerce certificate (`vat_registration_certificate`, `element_business_center_certificate`); they are left at their keys.

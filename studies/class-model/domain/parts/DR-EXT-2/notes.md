@@ -17,7 +17,9 @@ Two statements on these capabilities carry no `cite_key` and are not cited:
 
 Neither changes a row.
 
-**Zid's two provider pages (012, 001).** The extract holds only their response envelope. Their request bodies and inline response schemas are cited through a key into the page's YAML block (`L6-L312 --in <pointer>` and `L6-L446 --in <pointer>`, at sharrwah-knowledge-map@c141290b). The item is the property's own description, quoted, and the cell names the property beside it.
+**Zid's two provider pages (012, 001).** After the tools' fix, their request and response bodies are extracted and keyed (`<op> request.<prop>`, `<op> response:<code>.<prop>`), and the rows now cite those keys: DRF-EXT-2, DRF-EXT-3, DRF-EXT-5 to DRF-EXT-8, DRS-EXT-1 to DRS-EXT-3 and DRR-EXT-7. Three citations keep their key into the page's YAML block (`L6-L312 --in <pointer>` and `L6-L446 --in <pointer>`, at sharrwah-knowledge-map@c141290b), because the extract still holds no row for them:
+- the operations' `Authorization` and `ProviderUrl` parameters (DRA-EXT-1, DRX-EXT-3);
+- the Payment Paid Event's summary in DRX-EXT-2. The operation's extract row is not used there because its description, which carries the page's markup, is not found by `quote_check.py`; the YAML operation's own description is found.
 
 ## cap_ids (a reading)
 
@@ -37,9 +39,17 @@ The record row's meanings are `differ`. Shopify's and Zid's connections are an e
 
 ## Readings to review
 
-- **DRF-EXT-2, `declared meaning`, `same` (computes `established`).** Shopify's `externalHandle` ("A username or identifier associated with the account that the merchant has used with the partner") and Zid's `merchantId` ("Merchant's ID on the provider side.").
-- **DRX-EXT-2, `declared meaning`, `same` (computes `established`).** Shopify's resolve, reject and pending mutations, and Zid's Payment Paid Event ("used to notify Zid Payments system of any updates regarding the status of a payment"). Both are the provider reporting the payment's outcome to the platform.
-- **`role` rows, each a reading:** the record row, DRF-EXT-1, DRF-EXT-4, DRF-EXT-5, DRF-EXT-8, DRS-EXT-1 to DRS-EXT-3, DRX-EXT-3, DRX-EXT-4, DRR-EXT-3, DRR-EXT-4, DRT-EXT-1 and DRA-EXT-2.
+Bases were re-based per platform after the tools' fix of 13 December. A `declared meaning` group is written only where two or more holders' own descriptions state the meaning. Where only one holder's description does, the join between them is by role, and the row's basis is `role` for every holder. No `meanings` changed.
+
+- **DRF-EXT-1, `declared meaning: salla, zid; role: woocommerce, bigcommerce`, `same` (now computes `established`).** Salla's `Payment.slug` ("A short identifier for a payment option.") and Zid's `payload[].code` ("A unique identifier code for the payment method, which can be used for reference in other parts of the system."). WooCommerce's `id` ("Payment gateway ID.") names a gateway, not a method, so it joins by role, as does BigCommerce's `provider_id`, seen only in an instance. That a payment option and a payment method are the same thing is the reading the review should check.
+- **DRF-EXT-2, `declared meaning: shopify, zid`, `same` (computes `established`).** Shopify's `externalHandle` ("A username or identifier associated with the account that the merchant has used with the partner") and Zid's `merchantId` ("Merchant's ID on the provider side.").
+- **DRX-EXT-2, `declared meaning: shopify, zid`, `same` (computes `established`).** Shopify's resolve, reject and pending mutations, and Zid's Payment Paid Event ("used to notify Zid Payments system of any updates regarding the status of a payment"). Both are the provider reporting the payment's outcome to the platform.
+- **Groups with `declared meaning` on rows whose `meanings` is `differ`** (they stay `varies`): DRF-EXT-4 (`declared meaning: shopify, zid, woocommerce; role: bigcommerce`), DRX-EXT-4 (`declared meaning: shopify, salla, zid; role: woocommerce`), DRR-EXT-3 (`declared meaning: shopify, salla; role: zid`, Zid's operation description not being found by `quote_check.py`) and DRR-EXT-4 (`declared meaning: salla, zid`).
+- **`role` for every holder, each a reading:** the record row, DRF-EXT-5, DRF-EXT-8, DRS-EXT-1 to DRS-EXT-3, DRX-EXT-3, DRT-EXT-1 and DRA-EXT-2.
+  - DRF-EXT-5: Shopify's `PaymentSession.id` is described only as "A globally-unique ID.", so only Zid's description states the meaning.
+  - DRF-EXT-8: Zid names ISO 4217; BigCommerce's `currency_code` is seen only in an instance and names no list, so the row cannot be `standard`.
+  - DRX-EXT-3: Zid's `ProviderUrl` description states that refunds are sent to the provider, not that the provider answers, so the join stays by role.
+  - DRT-EXT-1 and DRA-EXT-2: the statements are a feature flag, a plan policy, and two steps that differ (Salla's credentials, Zid's identity check through Nafath), so no statement declares the row's meaning for both.
   - DRS-EXT-1 to DRS-EXT-3 join Shopify's session state codes to Zid's status values (`paid`, `failed`, `pending`) by their place in the exchange. Zid's values have no description of their own.
   - DRF-EXT-4 is `differ`: Shopify's `ready` is whether the provider is ready to process; Zid's and WooCommerce's `enabled` is a flag on a method or gateway.
   - DRF-EXT-8 is `differ`: Zid's currency is the payment's, while BigCommerce's is the profile's.
@@ -102,9 +112,9 @@ Rows whose status is open: DRX-EXT-1, DRX-EXT-5, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7
 
 ## The grain, and extract rows left at their keys
 
-This record cites 43 extract rows. The rest stay at their keys:
+This record cites 54 extract rows. The rest stay at their keys:
 - Shopify payments-apps: 585 of 613. These include the user-error types, the 3-D Secure inputs, the verification sessions and the redirect, modal and next-action payloads, which are value fields that no rule, state, event or actor row names.
-- Zid's four pages: 5 of 6 (029), 13 of 17 (040), 6 of 6 (012) and 5 of 6 (001).
+- Zid's four pages: 5 of 6 (029), 13 of 17 (040), and 53 of the 65 rows of 012 and 001, which now include their request and response bodies.
 - WooCommerce's gateway schema: 26 of 29.
 - WooCommerce's `cod` answer: 69 of 70.
 - BigCommerce's answers: 11 of 16.

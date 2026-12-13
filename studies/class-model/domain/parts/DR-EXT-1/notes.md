@@ -16,18 +16,23 @@ Shopify `WebhookSubscriptionTopic` (the Admin API's enum); Salla the Partners po
 
 ## Readings to review
 
-- Bases: every `role` row (DR-EXT-1, DRE-EXT-1, DRE-EXT-6, DRE-EXT-9) is a reading: WooCommerce's topics carry no description of their own, and Zid's app events come from statements, so those rows cannot be `declared meaning`.
-- Meanings:
-  - DRE-EXT-1 `same`: each list's "order created".
+- Bases, re-based per platform after the tools' fix of 13 December (each holder in one group; a `declared meaning` group only where two or more holders' own descriptions state the meaning):
+  - the record row DR-EXT-1 is `role` for all four holders: it groups different topics, so no description joins them;
+  - DRE-EXT-1 and DRE-EXT-6 are `declared meaning` for Shopify, Salla and Zid, each topic's own description quoted in its extract row, and `role` for WooCommerce, whose topics carry no description;
+  - DRE-EXT-2 is `declared meaning` for its three holders (WooCommerce is absent, not a holder);
+  - DRE-EXT-9 is `declared meaning` for Shopify and Salla, and `role` for Zid: of Zid's three statements only one describes its topic, and two (ZD-I-0079, ZD-I-0081) give the topic's name alone;
+  - DRE-EXT-11 is `declared meaning` for Shopify and Salla, as before.
+- Meanings (none changed in the re-basing):
+  - DRE-EXT-1 `same`: each list's "order created" (Shopify "Occurs whenever an order is created", Salla "This event is triggered when an order has been created.", Zid "Triggered when a new order is created."). With the per-platform basis it computes `established` on the `declared meaning` group of Shopify, Salla and Zid.
   - DRE-EXT-2 `differ`: Shopify reports the order paid; Zid reports the payment status changing to `paid` or `unpaid`; Salla's `order.payment.updated` is described in the Partners list as "an order's payment method has been updated" and in the docs list as "an order payment has been updated". Joining Salla's topic here is a reading by role, its own descriptions quoted.
   - DRE-EXT-6 `differ`: Shopify a refund created; Salla an order refunded; Zid the payment status to `unpaid`, which includes `refunded` (DRQ-EXT-5); WooCommerce `order.updated`, fired by the hook `woocommerce_order_refunded`.
   - DRE-EXT-9 `differ`: Shopify reports the app charge updated; Salla and Zid report each step (started, renewed, refunded).
   - DRE-EXT-11 `same`: Shopify's subscription billing attempts and Salla's subscription charges, both described as a recurring payment succeeding or failing. That Salla's `subscription` is the buyer's subscription to the store is a reading from its place in the store's own webhook list; the row computes `established`, so the review should check this reading first.
-- Absence: the looked-for values (`order.paid`, `transactions`, `transaction`, `dispute`, `payout`, `PAYOUT`, `STORE_CREDIT`) are words in each list's own naming style. For Shopify's enum the check compares whole names only; I also searched the enum's values for the substrings PAYOUT and STORE_CREDIT and found none.
+- Absence: Zid's cells in DRE-EXT-3 (`transaction`) and DRE-EXT-8 (`payout`) were `not held` in the first run only because Zid's complete lists overlapped. Re-judged against the webhooks page (070) alone, neither word is on it, so both cells are now absent from that list. The looked-for values (`order.paid`, `transactions`, `transaction`, `dispute`, `payout`, `PAYOUT`, `STORE_CREDIT`) are words in each list's own naming style. For Shopify's enum the check compares whole names only; I also searched the enum's values for the substrings PAYOUT and STORE_CREDIT and found none.
 
 ## What the rows let a reader answer
 
-**Question 1 (the money's path, where an event shows it).** For Shopify, the events that mark each step are: the order created (DRE-EXT-1), a transaction created or its status updated (DRE-EXT-3), a tender transaction (DRE-EXT-4), and the order paid (DRE-EXT-2). One delivered sale transaction (DRE-EXT-5) shows kind `sale`, status `success`, through the test gateway `bogus`. For Salla and Zid, the order's created and payment events mark the steps (DRE-EXT-1, DRE-EXT-2). Refunds are marked by DRE-EXT-6. Disputes have topics only in Shopify's enum (DRE-EXT-7). No list held has a topic for a payout (DRE-EXT-8, absent for Shopify, Salla and WooCommerce). These events name no account or balance the money passes through; the payloads carry the order's fields, which are OMM's. For the provider's leg, see DR-EXT-2's notes.
+**Question 1 (the money's path, where an event shows it).** For Shopify, the events that mark each step are: the order created (DRE-EXT-1), a transaction created or its status updated (DRE-EXT-3), a tender transaction (DRE-EXT-4), and the order paid (DRE-EXT-2). One delivered sale transaction (DRE-EXT-5) shows kind `sale`, status `success`, through the test gateway `bogus`. For Salla and Zid, the order's created and payment events mark the steps (DRE-EXT-1, DRE-EXT-2). Refunds are marked by DRE-EXT-6. Disputes have topics only in Shopify's enum (DRE-EXT-7). No list held has a topic for a payout (DRE-EXT-8, absent for Shopify, Salla, Zid and WooCommerce); nor do Salla's, Zid's or WooCommerce's lists have a transaction topic (DRE-EXT-3). These events name no account or balance the money passes through; the payloads carry the order's fields, which are OMM's. For the provider's leg, see DR-EXT-2's notes.
 
 **Question 3:** see DR-EXT-2's notes.
 
@@ -39,7 +44,7 @@ Rows whose status is open: DRE-EXT-4, DRE-EXT-5, DRE-EXT-10, DRE-EXT-13, DRE-EXT
 
 ## Extract rows left at their keys
 
-Of the part's 5,495 extract rows (`domain_extract.py --show money --part-name EXT`), this record cites 39, and the whole part cites 132. 5,363 stay at their keys. Among them are:
+Of the part's 5,591 extract rows (`domain_extract.py --show money --part-name EXT`, after the tools' fix), this record cites 39, and the whole part cites 143. 5,448 stay at their keys. Among them are:
 - Shopify's delivery rows: 1,040 of 1,043.
 - Salla's delivery rows: all 849.
 - The admin-side and CLI topic lists: Shopify 99 + 230, Salla 63 + 58 + 76.

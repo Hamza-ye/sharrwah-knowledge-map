@@ -53,7 +53,7 @@
 | The file linking each decision to the domain items it rests on, its impact check, and the Knowledge Map page's views per area, per decision and of what is open | After the first records |
 | The independent review of the domain's records and their areas' cells | Money's joins and readings first, before T6a is framed on them; then each record's |
 | The architecture plan finished, and reviewed by an agent that made none of it | Before GM |
-| GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `depends.tsv` (only the rulings that bind a domain item); the orientation page | |
+| GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `architecture/depends.tsv` (only the rulings that bind a domain item); the orientation page | |
 
 **After GM:**
 - the held pass's second stage, with 633 cells left (Zid's first part was measured at 59.3 million tokens, about two and a half times its estimate's top);
