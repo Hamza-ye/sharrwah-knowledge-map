@@ -2,8 +2,10 @@
 
 Usage: python3 -I method/domain_merge.py [--template] [--dir DOMAIN_DIR]
   (default)   reads studies/class-model/domain/parts/<record>/*.tsv (every folder but _template) and writes
-              studies/class-model/domain/<file>.tsv for the eleven files below, each row with its computed `status` (the
-              first eight files) and its `part`. Prints problems; writes nothing and exits 1 if there is one.
+              studies/class-model/domain/<file>.tsv for the ten files below, each row with its computed `status` (the
+              first eight files) and its `part`. Prints problems; writes nothing and exits 1 if there is one. A
+              `depends.tsv` found in a part folder is ignored, with a warning: decision links are not the domain's
+              (below).
   --template  writes the header-only part files, and EXAMPLE.md (one filled row per file, keys from the extract), into
               studies/class-model/domain/parts/_template/.
   --dir       another domain folder (for tests).
@@ -12,8 +14,16 @@ The design is studies/class-model/briefs/DR-domain-design.md, section 3; method/
 A part folder is named by its record's id (DR-<hub>-<n>, the hub one of HUBS); one agent may write several. Agents
 write its files with exactly the template's columns, and never `status`: the merge computes it. Item ids run per hub
 across all its records (DRF-PAY-<n> unique in the hub), and each folder may hold one notes.md. A part's rows are its own record's: each row's `record` is the folder's id
-(in records.tsv, the row's `id` is), and each `depends.tsv` row names one of the part's own ids or `none`. Ids are unique
-across all parts, so no part writes or edits another's rows.
+(in records.tsv, the row's `id` is). Ids are unique across all parts, so no part writes or edits another's rows. One
+platform item is written in one part only: the same platform and key in the evidence of rows of the same kind in two
+parts is a problem of both for fields, states, events, extensions, settings and actors, and a warning for rules,
+qualities and records, whose evidence is a statement that may support two records (written_twice; a key a notes.md
+cites is no writing).
+
+Decision links are not the domain's: traceability runs from a product's decisions to the domain, never the reverse, and
+the domain holds nothing of a product's choices (the coordinator's instruction of 13 December). They are written in
+architecture/depends.tsv (DEPENDS_COLUMNS: decision_key, domain_id, rests_as), outside the domain's folder, which
+method/check_domain.py checks; no agent writes one in a part folder, and the merge never reads or writes one.
 
 qualities.tsv (inspection-DRB.md DRB-6) holds a record's qualities: id (DRQ-<hub>-<n>), record, cap_id, platform,
 quality, value (the platform's own, holding its evidence item verbatim), kind (commitment, bound, attestation, data
@@ -29,7 +39,8 @@ The columns. Every row of the first eight files ends with the shared columns:
   scope          `general`, or `market:<name>` for a market's
   vp_id          the subject's variation point that lands on the row, where one does
   binding_time   with a vp_id: build, market setup or store setting (architecture/plan.md, "binding time")
-  closes_by      what would close an open row: capture, law, market practice or Sharrwah's decision
+  closes_by      what would close an open row: capture, law or market practice (the domain holds nothing of a
+                 product's choices: design, section 6; DRC-15)
   settled_when   when it is settled, in words
   evidence       ` ;; `-separated entries `<platform> <item> <- <key>`: the item as the platform's extract or source
                  names it, and its key (method/domain_keys.py)
@@ -46,7 +57,8 @@ December), computed by compute_status() from the cells, the basis and `meanings`
   absent        no platform holds it, and one or more is absent from its complete list: known, so no closes_by;
   open          otherwise (check_domain.py requires its closes_by).
 `meanings` (`same`, `differ` or `conflict`) is the agent's reading, required wherever two or more platforms hold the
-item, and refused where fewer than two hold it; meaning comes only from it and the basis, never from how a cell is held.
+item, and refused where fewer than two hold it, but for `conflict` on one holder whose evidence cites two or more of its
+keys: a platform whose own sources state different values (inspection-DRC.md DRC-14), so the row is disputed; meaning comes only from it and the basis, never from how a cell is held.
 A malformed cell gives undecided:cells, a basis not in groups undecided:basis.
 
 The merge writes only when every part passes method/check_domain.py on its own (`check_domain.py --part <folder>`):
@@ -71,7 +83,7 @@ HUBS = {"PAY": "money", "ORD": "the order", "CAT": "products and variants", "INV
         "CUS": "customers", "STO": "the store, its owner and staff", "EXT": "the event and extension contract",
         "MKS": "the market-parameter mechanism", "CFG": "configuration and plan limits"}
 BASES = ["standard", "link", "declared meaning", "role"]
-CLOSES_BY = ["capture", "law", "market practice", "Sharrwah's decision"]
+CLOSES_BY = ["capture", "law", "market practice"]
 BINDING_TIMES = ["build", "market setup", "store setting"]
 STATUSES = ["established", "varies", "inferred", "disputed", "open"]        # the design's five (references.tsv)
 ROW_STATUSES = STATUSES + ["absent"]        # a row's, with the coordinator's sixth of 13 December
@@ -90,9 +102,12 @@ ROW_FILES = list(OWN)
 COLUMNS = {f: OWN[f] + SHARED for f in ROW_FILES}
 COLUMNS["qualities"] = ["id", "record", "cap_id", "platform", "quality", "value", "kind", "evidence"]
 COLUMNS["references"] = ["reference", "axis", "value", "evidence", "status"]
-COLUMNS["depends"] = ["decision_key", "domain_id", "rests_as"]
 ITEM_FILES = ROW_FILES + ["qualities"]      # the files whose rows are a record's items, each with its id
-FILES = ITEM_FILES + ["references", "depends"]
+FILES = ITEM_FILES + ["references"]
+# The decision links, outside the domain's folder: a product's decisions resting on domain items (check_domain.py)
+DEPENDS = "architecture/depends.tsv"
+DEPENDS_COLUMNS = ["decision_key", "domain_id", "rests_as"]
+RESTS_AS = ["binds", "leaves open", "assumes", "reads"]
 PREFIX = {"qualities": "DRQ", "fields": "DRF", "states": "DRS", "events": "DRE", "extensions": "DRX", "settings": "DRT", "rules": "DRR",
           "actors": "DRA"}
 RECORD_ID = re.compile(r"^DR-([A-Z]{3})-(\d+)$")
@@ -101,7 +116,6 @@ CLOSED = {   # a column's closed list, where the design gives one
     ("settings", "setting_scope"): ["store", "market", "plan"],
     ("rules", "kind"): ["invariant", "policy", "bound", "exception"],
     ("actors", "actor"): ["buyer", "merchant", "staff", "app", "partner", "platform", "outside party"],
-    ("depends", "rests_as"): ["binds", "leaves open", "assumes", "reads"],
     ("qualities", "kind"): ["commitment", "bound", "attestation", "data keeping"],
 }
 def item_id_re(f):
@@ -214,9 +228,11 @@ def own_id(f, r):
     return r.get("id") if f in ITEM_FILES else None
 
 
-def merge(domain, only=None):
-    """({file: [rows]}, problems), of every part or of the parts named in `only`."""
+def merge(domain, only=None, warnings=None):
+    """({file: [rows]}, problems), of every part or of the parts named in `only`. A part's `depends.tsv` is never
+    merged: `warnings`, a list, gets a line for each one found."""
     problems, out = [], {f: [] for f in FILES}
+    warnings = warnings if warnings is not None else []
     owner = {}                              # id -> part
     for part in part_dirs(domain, only):
         if not RECORD_ID.match(part):
@@ -232,6 +248,9 @@ def merge(domain, only=None):
                 continue
             f = name[:-4]
             where = f"parts/{part}/{name}"
+            if f == "depends":
+                warnings.append(f"{where}: ignored: decision links are not the domain's; they go in {DEPENDS}")
+                continue
             if f not in COLUMNS:
                 problems.append(f"{where}: not one of the domain's files ({', '.join(FILES)})")
                 continue
@@ -265,15 +284,66 @@ def merge(domain, only=None):
                     r["status"] = compute_status(r)
                 r["part"] = part
                 out[f].append(r)
-    ids = {r["id"]: r["part"] for f in ITEM_FILES for r in out[f]}
-    for r in out["depends"]:
-        if r["domain_id"] != "none" and ids.get(r["domain_id"]) != r["part"]:
-            problems.append(f"parts/{r['part']}/depends.tsv: {r['decision_key']} rests on {r['domain_id']}, which is not one of the part's own ids")
+    twice_p, twice_w = written_twice(out)
+    problems += twice_p
+    warnings += twice_w
     seen = collections.Counter((r["reference"], r["axis"]) for r in out["references"])
     for k, n in seen.items():
         if n > 1:
             problems.append(f"references.tsv: {k[0]} on axis {k[1]} is written {n} times across parts")
     return out, problems
+
+
+def evidence_entries(v):
+    """[(platform, item, key)] of an evidence cell's ` ;; `-separated entries `<platform> <item> <- <key>`."""
+    out = []
+    for e in [x.strip() for x in (v or "").split(" ;; ") if x.strip()]:
+        head, sep, key = e.rpartition(" <- ")
+        if not sep:
+            continue
+        platform, _, item = head.partition(" ")
+        out.append((platform, item, key.strip()))
+    return out
+
+
+# The kinds of row that write the platform item itself; a rule, quality or record row cites a statement as its evidence,
+# and one statement may honestly support rows of two records (the coordinator, 13 December).
+WRITES_ITEM = {"fields", "states", "events", "extensions", "settings", "actors"}
+
+
+def written_twice(out):
+    """(problems, warnings): one platform item is written in one part only (the run sheets; money's independent review,
+    13 December). The same platform and key in the evidence cell of rows of the same kind in two or more parts is, for
+    the kinds that write the item itself (WRITES_ITEM: fields, states, events, extensions, settings, actors), a problem,
+    named in each part's terms so that each part's own check (--part) fails too; for rules, qualities and records, which
+    cite a statement as evidence, a warning listing the rows, and the merge writes. A key cited in a notes.md is no
+    writing; rows of different kinds, or of one part, may cite the same key."""
+    import domain_keys as K
+
+    def same(key):
+        """A key as the same item: its repository, path, locator, --in and sha256; the commit only where it gives no
+        sha256 (the same value cited at two commits is one item: DRA-PAY-2 and DRA-EXT-11 cite one Salla permission)."""
+        k = K.parse_key(key)
+        if not k:
+            return key
+        return (k["repo"], k["path"], k["loc"], k["inside"] or "", k["sha"] or k["commit"] or "")
+    where = collections.defaultdict(list)
+    for f in ITEM_FILES:
+        for r in out[f]:
+            for platform, item, key in evidence_entries(r.get("evidence")):
+                where[(f, platform, same(key))].append((r["part"], r.get("id", ""), item, key))
+    problems, warnings = [], []
+    for (f, platform, key), hits in sorted(where.items()):
+        parts = sorted({h[0] for h in hits})
+        if len(parts) > 1:
+            rows_ = "; ".join(sorted({f"parts/{h[0]}/{f}.tsv {h[1]}" for h in hits}))
+            head = f"{f}.tsv: {platform} {hits[0][2]} (its key {hits[0][3]}) is written in {len(parts)} parts: {rows_}"
+            if f in WRITES_ITEM:
+                problems.append(f"{head}: one platform item is written in one part only")
+            else:
+                warnings.append(f"{head}: one statement cited by {f} rows of {len(parts)} parts (a warning: a statement "
+                                f"may support rows of two records)")
+    return problems, warnings
 
 
 def merged_head(f):
@@ -292,7 +362,10 @@ def main(argv):
         write_example(domain)
         print(f"wrote {len(FILES)} header-only files and EXAMPLE.md to {os.path.relpath(os.path.join(domain, 'parts', '_template'), ROOT)}")
         return 0
-    out, problems = merge(domain)
+    warnings = []
+    out, problems = merge(domain, warnings=warnings)
+    for w in warnings:
+        print("WARNING\t" + w)
     import check_domain                   # each part must pass its own check before anything lands
     for part in part_dirs(domain):
         problems += [f"{part}: {p}" for p in check_domain.check(domain, only=[part], merged_files=False)[0]]
@@ -393,7 +466,6 @@ def example_rows(domain=DOMAIN):
                        "evidence": ev("schedule_ep")}],
         "references": [{"reference": "zid", "axis": "extension locus", "value": "webhooks to an app's URL",
                         "evidence": ev("topic_zid"), "status": "open"}],
-        "depends": [{"decision_key": "arch:first-3", "domain_id": "DRF-PAY-1", "rests_as": "reads"}],
     }
 
 
@@ -403,8 +475,8 @@ def write_example(domain=DOMAIN, to=None):
              "These rows show the form; each passes `python3 -I method/check_domain.py --part` (tested by "
              "`method/test_domain_check.py`). They are not findings: whether two platforms' meanings are the same, what "
              "closes an open row, and every wording is each row's own reading. Copy the form, not the content. Each row "
-             "goes in its record's folder (`parts/<record id>/`); `depends.tsv` and `references.tsv` in the folder of the "
-             "record they rest on.", "",
+             "goes in its record's folder (`parts/<record id>/`); `references.tsv` in the folder of the record it rests "
+             "on. A part writes no decision links: no `depends.tsv` (the merge ignores one, with a warning).", "",
              "## The rules the check applies to every row", "",
              "- **A platform cell** is `<the platform's own value> | <how held>`. The value holds each of its evidence "
              "items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives "
@@ -414,7 +486,10 @@ def write_example(domain=DOMAIN, to=None):
              "the form `method/domain_keys.py` gives (copy it from the extract's `key` column, or a statement's "
              "`cite_key`). Every cell other than `not held` has an entry for its platform.",
              "- **`vp_id`, `binding_time` and `settled_when` stay empty in this run.**",
-             "- **`meanings`** is required where two or more platforms hold the item, and refused where fewer do.",
+             "- **`meanings`** is required where two or more platforms hold the item, and refused where fewer do, with one "
+             "exception: a platform contradicting itself. One holder whose cell cites two or more of its own keys stating "
+             "different values takes `meanings` `conflict`, and the row is `disputed` (within one reference). `same` and "
+             "`differ` stay refused below two holders.",
              "- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` "
              "(groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or "
              "more hold it, each holder is in exactly one group. The row is established when one group of `standard`, "
@@ -427,7 +502,7 @@ def write_example(domain=DOMAIN, to=None):
              "found verbatim in a source the row cites (for a cell, its platform's).",
              "- **Nothing from outside the reference platforms** in a row's own text or `notes.md`: not Sharrwah as a "
              "subject, its market, the founder, its decisions, the plan's gates or the subjects' ids (`check_domain.py`, "
-             "OUTSIDE). `closes_by` may be `Sharrwah's decision`.",
+             "OUTSIDE). `closes_by` is `capture`, `law` or `market practice`, never a product's choice.",
              "- **Ids** run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` … whichever PAY record they are on.",
              "- **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, "
              "undecided or not known names only rows whose status is open.", "",

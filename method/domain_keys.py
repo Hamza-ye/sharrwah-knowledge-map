@@ -28,7 +28,12 @@ the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quot
   OpenAPI: the document holds the item's method and path, and --in is the component and properties the item names, or
            the operation's own request body (`request`) or response (`response:<code>`) and the properties it names;
   an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's, and
-           the file is the one its run lists for the item's endpoint or topic;
+           the file is the one its run lists for the item's endpoint or topic; an observed-sh view row or answer copy
+           read as an instance (`<label>/<file> $.path`): the path is spelled from the row's `at` (its place in its
+           source) and --in, and the key's file is the one the item names;
+  a page:  (a held page's raw.txt or text.txt, item `<folder> <trail>`) the page's own structure (page_items: its
+           headings, field bullets, table rows and operation lines) states, at the key's lines, an item with that trail,
+           and the description, where the row gives one, is that item's own;
   code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
            item names;
   a list or a statement: the whole item verbatim in the cited value, or, for an extract list row `<label> <name>` whose
@@ -226,14 +231,17 @@ def json_file(repo, commit, path):
 
 
 def view_rows(path):
-    """Whether an observed-sh .jsonl file is a view (its rows are cited by their `at`): its folder's meta.json names it
-    under view.rows."""
+    """Whether an observed-sh .jsonl file is a view (its rows are cited by their `at`): the meta.json of its folder, or
+    of a folder above it within its structure (product-taxonomy's categories/<vertical>.jsonl), names it under
+    view.rows by its path from there."""
     folder = os.path.dirname(path)
-    meta = os.path.join(REPOS["observed-sh"], folder, "meta.json")
-    if not os.path.isfile(meta):
-        return False
-    rows = (json.load(open(meta, encoding="utf-8")).get("view") or {}).get("rows") or {}
-    return os.path.basename(path) in rows
+    while folder.count("/") >= 3:                      # structures/<platform>/<structure>/<label>, at the highest
+        meta = os.path.join(REPOS["observed-sh"], folder, "meta.json")
+        if os.path.isfile(meta):
+            rows = (json.load(open(meta, encoding="utf-8")).get("view") or {}).get("rows") or {}
+            return os.path.relpath(path, folder) in rows
+        folder = os.path.dirname(folder)
+    return False
 
 
 @lru_cache(maxsize=64)
@@ -382,6 +390,8 @@ def check_key(row, cite=False):
             ok, why = check_instance(k, item, row, value)
         elif kind == "code":
             ok, why = check_code(k, item, value)
+        elif kind == "page":
+            ok, why = check_page(k, item, desc, data)
         else:
             ok, why = check_list(item, value, k)
     except (LookupError, KeyError, IndexError, ValueError, TypeError, AttributeError) as e:
@@ -398,9 +408,157 @@ def source_kind(k, item):
         return "graphql"
     if OPENAPI_ITEM.match(item) and (k["path"].endswith("docs-operations/md-openapi/items.jsonl") or LINES.match(k["loc"])):
         return "openapi"
-    if " $" in item:
+    if is_page_item(k, item):
+        return "page"
+    if re.search(r" \$(?:[.\[]|$)", item):     # a JSON path ($, $.a, $[]...), not a price ("$27")
         return "instance"
     return "list"
+
+
+# --- a page held as Markdown in this repository's runs (a BigCommerce reference page, a Zid page with no OpenAPI) ----
+
+PAGE_PATH = re.compile(r"^evidence/product-class/runs/[^/]+/items/(?P<label>[^/]+)/(?:raw|text)\.txt$")
+PAGE_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+PAGE_FIELD = re.compile(r"^(\s*)[-*+]\s+`([^`]+)`\s*(?:\(([^()]*)\))?\s*(?:(?:—|–|-|:)\s*)?(.*)$")
+PAGE_OP = re.compile(r"^\s*(?:\*\*)?(GET|POST|PUT|PATCH|DELETE)(?:\*\*)?\s+(https?://\S+|/\S*)\s*$")
+PAGE_TABLE_SEP = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
+
+
+def page_norm(t):
+    """A page's text as an item names it: HTML tags and ** dropped, a link `[text](address)` as its text, whitespace
+    collapsed."""
+    t = re.sub(r"!?\[([^\]]*)\]\([^)\s]*\)", r"\1", t)
+    return " ".join(re.sub(r"<[^>]+>", " ", t).replace("**", "").split())
+
+
+def page_cells(line):
+    s = line.strip()
+    s = s[1:] if s.startswith("|") else s
+    s = s[:-1] if s.endswith("|") else s
+    return [c.strip() for c in s.split("|")]
+
+
+def page_items(lines):
+    """The items a Markdown page states, by its structure: [{a, b, trail, type, description}], lines counted from 1.
+    - a heading (`#`…`######`): its trail is the headings above it, by level, then its own text; its description the
+      paragraph right after it, if any, which its lines (a to b) take in;
+    - a field: a bullet whose first word is in backquotes (`- \\`name\\` (type) — description`), under the headings
+      above it and the field bullets it is indented under; an `Allowed values:` line indented under it gives each
+      backquoted value as `<field> = <value>`, at that line;
+    - a table's row (a header row, its separator, then rows): its first cell, under the headings above; its other
+      cells are its description and the header names its type;
+    - an operation line (`GET https://…`, `**POST** /path`, backquoted or not): the method and path.
+    Lines inside a fenced block (```), blockquotes (`>`) and other prose give no item. A name or heading is written as
+    page_norm() gives it (HTML tags and ** dropped)."""
+    out, heads, bullets, fence, table, skip = [], [], [], False, None, set()
+    n = len(lines)
+    for i, raw in enumerate(lines, start=1):
+        line = raw.rstrip("\r")
+        if line.lstrip().startswith("```"):
+            fence, table = not fence, None
+            continue
+        if fence or i in skip:
+            continue
+        if not line.strip():
+            table = None
+            continue
+        h = PAGE_HEADING.match(line)
+        if h:
+            level, text = len(h.group(1)), page_norm(h.group(2))
+            heads = [x for x in heads if x[0] < level] + [(level, text)]
+            bullets, table = [], None
+            j, para = i + 1, []
+            while j <= n and not lines[j - 1].strip():
+                j += 1
+            k = j
+            while k <= n and lines[k - 1].strip() and not PAGE_OP.match(lines[k - 1].replace("`", "")) and \
+                    not re.match(r"^\s*(#|[-*+]\s|\d+\.\s|\||>|```|<|:::|!\[)", lines[k - 1]):
+                para.append(lines[k - 1])
+                k += 1
+            b = k - 1 if para else i
+            out.append({"a": i, "b": b, "trail": [t for _, t in heads], "type": f"heading {level}",
+                        "description": page_norm(" ".join(para))})
+            continue
+        trail = [t for _, t in heads]
+        if line.lstrip().startswith("|"):
+            cells = page_cells(line)
+            if table is None:
+                if i < n and PAGE_TABLE_SEP.match(lines[i].strip()):
+                    table = cells
+                    skip.add(i + 1)
+                continue
+            name = page_norm(cells[0].replace("`", "")) if cells else ""
+            if name:
+                out.append({"a": i, "b": i, "trail": trail + [name],
+                            "type": "table row (" + " | ".join(page_norm(c) for c in table) + ")",
+                            "description": " | ".join(page_norm(c) for c in cells[1:])})
+            continue
+        table = None
+        op = PAGE_OP.match(line.replace("`", ""))
+        if op:
+            out.append({"a": i, "b": i, "trail": trail + [f"{op.group(1)} {op.group(2)}"], "type": "operation",
+                        "description": ""})
+            continue
+        indent = len(line) - len(line.lstrip())
+        f = PAGE_FIELD.match(line)
+        if f or re.match(r"^\s*[-*+]\s", line):
+            while bullets and bullets[-1][0] >= indent:
+                bullets.pop()
+        if f:
+            name = f.group(2).strip()
+            out.append({"a": i, "b": i, "trail": trail + [b for _, b in bullets] + [name],
+                        "type": (f.group(3) or "").strip(), "description": page_norm(f.group(4) or "")})
+            bullets.append((indent, name))
+            continue
+        av = re.match(r"^\s*[-*+]\s+Allowed values:\s*(.*)$", line)
+        if av and bullets:
+            parent = [b for _, b in bullets]
+            for v in re.findall(r"`([^`]+)`", av.group(1)):
+                out.append({"a": i, "b": i, "trail": trail + parent[:-1] + [f"{parent[-1]} = {v}"], "type": "enum value",
+                            "description": ""})
+    return out
+
+
+def is_page_item(k, item):
+    """A page item: a key of this repository into a held page's raw.txt or text.txt, by its lines, no --in, whose item
+    is `<the page's folder> <trail>` with a trail of two or more steps, or one whose first cited line is a heading."""
+    m = PAGE_PATH.match(k["path"])
+    if k["repo"] != "sharrwah-knowledge-map" or not m or not LINES.match(k["loc"]) or k["inside"]:
+        return False
+    label, _, name = item.partition(" ")
+    if label != m.group("label") or not name:
+        return False
+    if " > " in name:
+        return True
+    data = show(k["repo"], k["commit"], k["path"])
+    a = int(LINES.match(k["loc"]).group(1))
+    ls = text_lines(data) if data is not None else []
+    return a <= len(ls) and bool(PAGE_HEADING.match(ls[a - 1]))
+
+
+def check_page(k, item, desc, data):
+    """A page item resolves by the page's structure (page_items): the item the page states at the key's lines has the
+    item's trail, and the description, where the row gives one, is that item's own. The leaf's name is on the first
+    cited line too."""
+    label, _, name = item.partition(" ")
+    lm = LINES.match(k["loc"])
+    a, b = int(lm.group(1)), int(lm.group(2) or lm.group(1))
+    lines = text_lines(data)
+    at = [x for x in page_items(lines) if x["a"] == a]
+    if not at:
+        return False, f"the page states no heading, field, table row or operation at L{a}"
+    want = [x for x in at if " > ".join(x["trail"]) == name]
+    if not want:
+        return False, f"the page's item at L{a} is {' > '.join(at[0]['trail'])!r}, not {name!r}"
+    x = want[0]
+    if x["b"] != b:
+        return False, f"the item takes L{x['a']}" + (f"-L{x['b']}" if x['b'] != x['a'] else "") + f", not {k['loc']}"
+    leaf = x["trail"][-1].split(" = ", 1)[-1] if x["type"] == "enum value" else x["trail"][-1]
+    if leaf not in page_norm(lines[a - 1]) and leaf not in page_norm(lines[a - 1].replace("`", "")):
+        return False, f"L{a} does not name {leaf!r}"
+    if desc and " ".join(desc.split()) != x["description"]:
+        return False, f"the description is not {name}'s own"
+    return True, "ok"
 
 
 def check_gql(k, item, desc, row):
@@ -470,8 +628,15 @@ def check_openapi(k, item, desc, data):
 def check_instance(k, item, row, value):
     endpoint, _, path = item.rpartition(" $")
     path = "$" + path
-    if k["repo"] == "observed-sh":                     # a view row, at its `at`: the pointer is --in
-        inside = k["inside"] or ""
+    if k["repo"] == "observed-sh" and k["path"].endswith(".jsonl"):
+        # a view row, at its `at`: the pointer is --in, after the place the `at` names in its source (`<file>#<pointer>`
+        # or `<pointer>`), so the JSON path is the value's place in the answer or file the row is read from
+        loc = k["loc"]
+        frag = loc.split("#", 1)[1] if "#" in loc else (loc if loc.startswith("/") and not
+                                                         re.match(r"^/\d+(/\d+)*$", loc) else "")
+        inside = frag + (k["inside"] or "")
+    elif k["repo"] == "observed-sh":                   # a JSON file that is no view's (a structure's answer copy)
+        inside = k["loc"] + (k["inside"] or "")
     elif k["path"].endswith(".jsonl"):                 # /<line>/..., then --in
         inside = "/" + k["loc"][1:].partition("/")[2] if "/" in k["loc"][1:] else ""
         inside = inside.rstrip("/") + (k["inside"] or "")
@@ -501,6 +666,11 @@ def endpoint_of(k, endpoint):
                 topic = {a.lower(): b for a, b in r.get("headers", [])}.get("x-shopify-topic")
                 return (topic == endpoint), f"the delivery's topic is {topic}, not {endpoint}"
         return False, "no delivery holds that body"
+    if repo == "observed-sh" and path.startswith("structures/"):
+        # a structure's view file or answer copy, read as an instance: the item's endpoint is the file's place in its
+        # label folder (`<label>/<file>`), so the key's file is the one the item names
+        return (path.endswith("/" + endpoint) and endpoint.count("/") >= 1), \
+            f"the key's file {path} is not the item's {endpoint}"
     if repo == "observed-sa" and path.endswith("app-webhook-deliveries/demo/items.jsonl"):
         r = jsonl_rows(repo, k["commit"], path)[int(k["loc"][1:].split("/")[0])]
         return (r.get("event") == endpoint), f"the delivery's event is {r.get('event')}, not {endpoint}"
@@ -515,12 +685,14 @@ def endpoint_of(k, endpoint):
     if repo == "other-product-class" and "/answers/" in path:
         run = path.split("/answers/")[0]
         rel = path[len(run) + 1:]
+        gots = []                        # a file the run lists for several calls (the same bytes answered twice)
         for l in text_lines(show(repo, k["commit"], run + "/answers.jsonl")):
             r = json.loads(l)
             if r.get("file") == rel:
-                got = f"{r['method']} {r['host']}{opc_path(r)}"
-                return (got == endpoint), f"the run lists that file for {got}"
-        return False, "the run lists no answer with that file"
+                gots.append(f"{r['method']} {r['host']}{opc_path(r)}")
+        if not gots:
+            return False, "the run lists no answer with that file"
+        return (endpoint in gots), f"the run lists that file for {' and '.join(gots)}"
     if repo == "observed-sa" and path.startswith("structures/"):
         return True, "ok"                # a structure's own source (the kyc-schema answer)
     return False, f"no endpoint check for {path}"

@@ -78,14 +78,24 @@ def fixture(domain):
                 evidence=ev(("shopify", "ShopifyPaymentsPayout", payout), ("salla", "GET /settlements/instant Settlement", settle))),
             row("fields", id="DRF-PAY-3", record="DR-PAY-1", field="payout threshold", kind="money", closes_by="capture"),
         ],
-        "depends": [{"decision_key": k, "domain_id": "DRF-PAY-1" if k == "arch:first-3" else "none",
-                     "rests_as": "binds" if k == "arch:first-3" else ""}
-                    for k in sorted(C.decision_keys()[1])],
     }
     write_part(domain, "DR-PAY-1", files)
+    # the decision links, outside the domain's folder (architecture/depends.tsv): never a part's file
+    files["depends"] = [{"decision_key": k, "domain_id": "DRF-PAY-1" if k == "arch:first-3" else "none",
+                         "rests_as": "binds" if k == "arch:first-3" else ""} for k in sorted(C.decision_keys()[1])]
+    write_depends(domain, files["depends"])
     open(os.path.join(domain, "parts", "DR-PAY-1", "notes.md"), "w").write(
         "# Notes\n\nThe payout threshold, DRF-PAY-3, is open until a capture.\n\nDRF-PAY-1 is held by two platforms.\n")
     return files
+
+
+def depends_path(domain):
+    """The test's architecture/depends.tsv, in the temporary folder but outside what the merge reads (parts/)."""
+    return os.path.join(domain, "architecture", "depends.tsv")
+
+
+def write_depends(domain, rows):
+    M.write_tsv(depends_path(domain), M.DEPENDS_COLUMNS, rows)
 
 
 def run(domain, **kw):
@@ -93,7 +103,7 @@ def run(domain, **kw):
     if not mp:
         for f in M.FILES:
             M.write_tsv(os.path.join(domain, f + ".tsv"), M.merged_head(f), out[f])
-    problems, notes = C.check(domain, **kw)
+    problems, notes = C.check(domain, depends=depends_path(domain), **kw)
     return mp, problems
 
 
@@ -143,7 +153,11 @@ def first_run_fixes():
         check(f"a store's name or a capture's folder is no subject: {text.split(' |')[0]!r}", out(r(rule="x", shopify=text)), [])
     check("a key naming this repository is no subject",
           out(r(rule="x", evidence="shopify a <- sharrwah-knowledge-map@abc1234:x.txt L1")), [])
-    check("closes_by may be Sharrwah's decision", out(r(rule="x", closes_by="Sharrwah's decision")), [])
+    check("MUST FAIL (DRC-15): closes_by naming Sharrwah's decision fails the steering check",
+          bool(out(r(rule="x", closes_by="Sharrwah's decision"))), True)
+    check("MUST FAIL (DRC-15): Sharrwah's decision is no closes_by value",
+          ("Sharrwah's decision" in M.CLOSES_BY, M.CLOSES_BY), (False, ["capture", "law", "market practice"]))
+    check("closes_by capture passes the steering check", out(r(rule="x", closes_by="capture")), [])
     check("MUST FAIL: settled_when naming Sharrwah", bool(out(r(rule="x", settled_when="when Sharrwah picks"))), True)
     check("an evidence item in a platform's cell is the platform's words (a list's country)",
           out(r(rule="x", salla="countries Yemen | stated in a complete list", evidence="salla countries Yemen <- k")), [])
@@ -269,8 +283,9 @@ def main():
 
     with tempfile.TemporaryDirectory() as d:
         M.write_template(d)
-        check("the template holds the ten files, header only",
-              sorted(os.listdir(os.path.join(d, "parts", "_template"))), sorted(f + ".tsv" for f in M.FILES))
+        check("the template holds the domain's files, header only, and no depends.tsv",
+              (sorted(os.listdir(os.path.join(d, "parts", "_template"))), "depends.tsv" in os.listdir(os.path.join(d, "parts", "_template"))),
+              (sorted(f + ".tsv" for f in M.FILES), False))
         check("no template file has a status column but references'",
               [f for f in M.FILES if "status" in M.COLUMNS[f] and f != "references"], [])
         fixture(d)
@@ -422,6 +437,20 @@ def main():
         mp, problems = run(d)
         check("MUST FAIL: an absent cell citing an answer, which is no complete list",
               has(problems, "cites no list of select/complete-lists.tsv for salla"), True)
+        # WooCommerce's topic-to-hook map is no complete list (money's review, 13 December): any action.woocommerce_* or
+        # action.wc_* hook is a topic (includes/wc-webhook-functions.php L113), so an absent cell resting on it fails
+        wrel = "includes/class-wc-webhook.php"
+        wls = K.text_lines(open(os.path.join(K.REPOS["woocommerce-11.2.1"], wrel), "rb").read())
+        wa = next(i for i, l in enumerate(wls, start=1) if "'order.created'" in l)
+        wkey = K.key("woocommerce-11.2.1", wrel, f"L{wa}", sha=K.lines_sha(wls[wa - 1]))
+        write_part(d, "DR-PAY-1", {"fields": files["fields"] + [dict(absent_row, shopify="- | not held",
+                   woocommerce="order.paid | absent from a complete list at its commit",
+                   evidence=f"woocommerce WC_Webhook::get_default_topic_hooks order.created <- {wkey}")]})
+        mp, problems = run(d, complete=True)
+        check("MUST FAIL (--complete): an absent cell resting on WooCommerce's topic-to-hook map, no complete list",
+              has(problems, f"its key ({wrel}) cites no list of select/complete-lists.tsv for woocommerce"), True)
+        check("the topic-to-hook map is not in complete-lists.tsv",
+              [L["list"] for L in C.complete_lists() if L["path"] == wrel], [])
         write_part(d, "DR-PAY-1", {"fields": files["fields"]})
 
         # qualities (inspection-DRB.md DRB-6)
@@ -466,22 +495,106 @@ def main():
         check("MUST FAIL: a part writing another record's row", has(mp, "a part writes only its own record's rows"), True)
         shutil.rmtree(os.path.join(d, "parts", "DR-PAY-2"))
 
-        # MUST FAIL: a depends row removed, so completeness fails
+        # the decision links (architecture/depends.tsv, outside the domain): MUST FAIL: a row removed, so completeness fails
         files = fixture(d)
-        write_part(d, "DR-PAY-1", {"depends": files["depends"][1:]})
+        write_depends(d, files["depends"][1:])
         mp, problems = run(d, complete=True)
-        check("MUST FAIL: a depends row removed: completeness fails",
+        check("MUST FAIL: a decision link removed from architecture/depends.tsv: completeness fails",
               has(problems, f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
         mp, problems = run(d)
         check("without --complete, the missing row is a note, not a problem", problems, [])
-        write_part(d, "DR-PAY-1", {"depends": files["depends"] + [
+        write_depends(d, files["depends"] + [
             {"decision_key": "founder:2026-13-01 no such question", "domain_id": "DRF-PAY-1", "rests_as": "binds"},
-            {"decision_key": "S02-R1", "domain_id": "DRF-PAY-7", "rests_as": "rests"}]})
+            {"decision_key": "S02-R1", "domain_id": "DRF-PAY-7", "rests_as": "rests"}])
         mp, problems = run(d)
         check("MUST FAIL: a decision key that resolves to nothing", has(problems, "no founder row, register row or architecture decision"), True)
-        check("MUST FAIL: a depends row on an id no row holds",
-              (has(mp, "rests on DRF-PAY-7, which is not one of the part's own ids"), has(problems, "rests_as 'rests'")), (True, True))
-        write_part(d, "DR-PAY-1", {"depends": files["depends"]})
+        check("MUST FAIL: a decision link on an id no row holds, and a rests_as off the list",
+              (has(problems, "no row has id DRF-PAY-7"), has(problems, "rests_as 'rests'")), (True, True))
+        M.write_tsv(depends_path(d), ["decision_key", "domain_id", "rests_as", "part"], [])
+        mp, problems = run(d)
+        check("MUST FAIL: architecture/depends.tsv with a column of a part's", has(problems, "its columns are not"), True)
+        write_depends(d, files["depends"])
+
+        # a platform contradicting itself (inspection-DRC.md DRC-14): conflict on one holder citing two of its keys
+        sh_status = [e for e in files["fields"][0]["evidence"].split(" ;; ") if e.startswith("shopify ")][0]
+        sh_payout = [e for e in files["records"][0]["evidence"].split(" ;; ") if e.startswith("shopify ")][0]
+        selfc = row("fields", id="DRF-PAY-6", record="DR-PAY-1", field="status, stated two ways", kind="state",
+                    shopify="ShopifyPaymentsPayout.status | stated in a complete list", meanings="conflict",
+                    evidence=f"{sh_status} ;; {sh_payout}")
+        for variant, want_ok in [({}, True), ({"evidence": sh_status}, False), ({"meanings": "same"}, False),
+                                 ({"meanings": "differ"}, False)]:
+            write_part(d, "DR-PAY-1", {"fields": files["fields"] + [dict(selfc, **variant)]})
+            mp, problems = run(d)
+            label = ("conflict on one holder citing two of its keys passes, and the row is disputed" if want_ok else
+                     f"MUST FAIL: {variant} on one holder")
+            got = (not has(problems, "where fewer than two platforms hold it"),
+                   [r["status"] for r in M.merge(d)[0]["fields"] if r["id"] == "DRF-PAY-6"])
+            check(label, got, (want_ok, ["disputed"] if want_ok else got[1]))
+        write_part(d, "DR-PAY-1", {"fields": files["fields"]})
+
+        # one platform item is written in one part only (money's review, 13 December): MUST FAIL across two parts
+        twin = dict(files["fields"][0], id="DRF-PAY-5", record="DR-PAY-2", field="status again")
+        write_part(d, "DR-PAY-2", {"records": [row("records", id="DR-PAY-2", hub="PAY", record="Balance", cap_ids="CM-PAY-002",
+                                                   closes_by="capture")], "fields": [twin]})
+        _, mp = M.merge(d)
+        check("MUST FAIL: the same platform item (platform and key) in fields of two parts",
+              [x for x in mp if "is written in 2 parts" in x and "parts/DR-PAY-1/fields.tsv DRF-PAY-1" in x
+               and "parts/DR-PAY-2/fields.tsv DRF-PAY-5" in x][:1] != [], True)
+        check("MUST FAIL: each of the two parts' own check (--part) names it",
+              [has(C.check(d, only=[p_], merged_files=False)[0], "one platform item is written in one part only")
+               for p_ in ("DR-PAY-1", "DR-PAY-2")], [True, True])
+        ev0 = files["fields"][0]["evidence"]
+        sa_ev = [e for e in ev0.split(" ;; ") if e.startswith("salla ")][0]
+        other = K.head("observed-sa")
+        old_commit = K.parse_key(sa_ev.rsplit(" <- ", 1)[1])["commit"]
+        write_part(d, "DR-PAY-2", {"fields": [dict(twin, shopify="- | not held", basis="", meanings="", closes_by="capture",
+                                                   salla=twin["salla"], evidence=sa_ev.replace(old_commit, "0" * 40))]})
+        _, mp = M.merge(d)
+        check("MUST FAIL: the same value cited at another commit (its sha256 alike) is the same item",
+              has(mp, "one platform item is written in one part only"), True)
+        write_part(d, "DR-PAY-2", {"fields": [], "rules": [row("rules", id="DRR-PAY-1", record="DR-PAY-2", rule="a rule on it",
+                                                               kind="policy", salla=twin["salla"], evidence=sa_ev)]})
+        _, mp = M.merge(d)
+        check("the same key in rows of another kind (a rule beside a field) is no second writing",
+              has(mp, "one platform item is written in one part only"), False)
+        # a rule (as a quality or a record) cites a statement, which may support rows of two records: a warning only
+        rule1 = row("rules", id="DRR-PAY-1", record="DR-PAY-1", rule="a rule on it", kind="policy", salla=twin["salla"],
+                    evidence=sa_ev, closes_by="capture")
+        write_part(d, "DR-PAY-1", {"rules": [rule1]})
+        write_part(d, "DR-PAY-2", {"fields": [], "rules": [dict(rule1, id="DRR-PAY-2", record="DR-PAY-2")]})
+        warns = []
+        _, mp = M.merge(d, warnings=warns)
+        check("a rules repeat across two parts only warns, listing both rows, and the merge writes",
+              (has(mp, "is written in 2 parts"), [w for w in warns if "is written in 2 parts" in w
+               and "parts/DR-PAY-1/rules.tsv DRR-PAY-1" in w and "parts/DR-PAY-2/rules.tsv DRR-PAY-2" in w][:1] != []),
+              (False, True))
+        os.remove(os.path.join(d, "parts", "DR-PAY-1", "rules.tsv"))
+        write_part(d, "DR-PAY-2", {"rules": []})
+        open(os.path.join(d, "parts", "DR-PAY-2", "notes.md"), "w").write(f"Supporting: {sa_ev}\n")
+        _, mp = M.merge(d)
+        check("a key a notes.md cites is no second writing", has(mp, "one platform item is written in one part only"), False)
+        shutil.rmtree(os.path.join(d, "parts", "DR-PAY-2"))
+
+        # MUST FAIL: a decision link written in a part folder is ignored, with a warning, and never merged
+        M.write_tsv(os.path.join(d, "parts", "DR-PAY-1", "depends.tsv"), M.DEPENDS_COLUMNS,
+                    [{"decision_key": "arch:first-3", "domain_id": "DRF-PAY-1", "rests_as": "binds"}])
+        warns = []
+        out, mp = M.merge(d, warnings=warns)
+        check("MUST FAIL: a part's depends.tsv is not merged: a warning, no problem, nothing of it in the merge",
+              (mp, [w for w in warns if "parts/DR-PAY-1/depends.tsv: ignored" in w] != [], "depends" in out), ([], True, False))
+        write_depends(d, files["depends"][1:])
+        mp, problems = run(d, complete=True)
+        check("MUST FAIL: a part's decision link never stands in for architecture/depends.tsv (completeness still fails)",
+              has(problems, f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
+        check("the whole domain's check notes the part's depends.tsv as ignored",
+              any("depends.tsv: ignored" in n for n in C.check(d, depends=depends_path(d))[1]), True)
+        p = __import__("subprocess").run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                          "domain_merge.py"), "--dir", d], capture_output=True, text=True)
+        check("domain_merge.py prints the warning, and writes no depends.tsv into the domain",
+              ("WARNING\tparts/DR-PAY-1/depends.tsv: ignored" in p.stdout, os.path.exists(os.path.join(d, "depends.tsv"))),
+              (True, False))
+        os.remove(os.path.join(d, "parts", "DR-PAY-1", "depends.tsv"))
+        write_depends(d, files["depends"])
 
         # MUST FAIL: open items in prose
         nf = os.path.join(d, "parts", "DR-PAY-1", "notes.md")
@@ -507,7 +620,7 @@ def main():
             for r in rows:
                 folder = r.get("record") if f in M.ITEM_FILES and f != "records" else r.get("id")
                 folder = folder or ("DR-PAY-1")
-                by.setdefault(folder if f not in ("depends", "references") else "DR-PAY-1", []).append(r)
+                by.setdefault(folder if f != "references" else "DR-PAY-1", []).append(r)
             for part, rs in by.items():
                 write_part(d, part, {f: rs})
         for part in M.part_dirs(d):
@@ -523,6 +636,13 @@ def main():
               os.path.exists(os.path.join(d, "qualities.tsv"))), (0, False, True))
     check("the template holds qualities.tsv and EXAMPLE.md",
           all(os.path.exists(os.path.join(M.DOMAIN, "parts", "_template", x)) for x in ("qualities.tsv", "EXAMPLE.md")), True)
+    tdir = os.path.join(M.DOMAIN, "parts", "_template")
+    check("MUST FAIL: the template holds no depends.tsv, and EXAMPLE.md shows none",
+          (os.path.exists(os.path.join(tdir, "depends.tsv")), "## depends.tsv" in open(os.path.join(tdir, "EXAMPLE.md")).read(),
+           "depends" in ex), (False, False, False))
+    check("architecture/depends.tsv is the decision links' file, with its columns",
+          M.read_tsv(os.path.join(M.ROOT, M.DEPENDS))[0], M.DEPENDS_COLUMNS)
+    check("MUST FAIL: the domain's folder holds no merged depends.tsv", os.path.exists(os.path.join(M.DOMAIN, "depends.tsv")), False)
 
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))

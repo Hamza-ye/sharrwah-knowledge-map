@@ -42,6 +42,28 @@ def main():
            "woocommerce": ["/wc/v3/payments/accounts"]})
     check("rows naming no identifier are listed", [(p, r) for p, r, _ in none], [("shopify", "gql"), ("salla", "topics")])
 
+    # a `topic` row (one named topic of a held list, no delivery held) gives its topic; a statement naming it is selected
+    ids_t, none_t = D.identifiers([{"platform": "shopify", "reader": "topic", "identifier": "inventory_transfers/complete"}])
+    check("a topic row gives its topic as an identifier", (dict(ids_t), none_t), ({"shopify": {"inventory_transfers/complete"}}, []))
+    chosen_t, _ = D.select([{"cap_id": "CM-INV-003", "platform": "shopify", "key": "t1"},
+                            {"cap_id": "CM-INV-003", "platform": "shopify", "key": "t2"}], ids_t,
+                           {"shopify": {"t1": {"statement": "The inventory_transfers/complete topic fires when a transfer completes."},
+                                        "t2": {"statement": "inventory_transfers/complete_all is another topic"}}})
+    check("a statement naming the topic is selected; MUST FAIL: one naming a longer topic is not", [x["key"] for x in chosen_t], ["t1"])
+
+    # Zid pages by full path: two runs hold a 012-docs.zid.sa (Business in one, money's webhook in the other)
+    z = lambda ident: D.identifiers([{"platform": "zid", "reader": "openapi", "identifier": ident}])
+    q1, _ = z("20261012T045101Z-q1-zid-sources/items/012-docs.zid.sa")
+    s01, _ = z("20261012T104936Z-s01-sources/items/012-docs.zid.sa")
+    check("each run's 012-docs.zid.sa gives its own paths, by full path",
+          ("/v1/managers/account/store/business" in q1["zid"], "/v1/managers/account/store/business" in s01["zid"],
+           q1["zid"] & s01["zid"]), (True, False, set()))
+    amb, none_z = z("012-docs.zid.sa")
+    check("MUST FAIL: a short name two pages share gives no identifier, and is listed", (dict(amb), none_z),
+          ({}, [("zid", "openapi", "012-docs.zid.sa")]))
+    one, _ = z("040-docs.zid.sa")
+    check("a short name one page has still gives its paths (money's rows)", bool(one.get("zid")), True)
+
     evidence = [{"cap_id": "CM-PAY-001", "platform": "shopify", "key": "k1"},
                 {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "k2"},
                 {"cap_id": "CM-PAY-002", "platform": "salla", "key": "k3"},
@@ -85,6 +107,30 @@ def main():
     check("rule (c): misses per capability and platform, a repeated key counted once",
           [(m["platform"], m["evidence_rows"], m["selected"], m["not_selected"]) for m in D.misses(ev, {"CM-PAY-001"}, chosen)],
           [("salla", "1", "1", "0"), ("shopify", "2", "1", "1"), ("zid", "1", "1", "0")])
+
+    # rule (b'), behind --all-platforms (the coordinator's rule of 13 December, pending the founder's go)
+    evb = [{"cap_id": "CM-PAY-001", "platform": "bigcommerce", "key": "BC-C-001/where/BC-S-0001"},
+           {"cap_id": "CM-PAY-001", "platform": "woocommerce", "key": "WC-E-0000aaaa"},
+           {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "SH-C-001/where/SH-S-0001"},
+           {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "S02-SH-719"},
+           {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "SH-E-532b1cce"},
+           {"cap_id": "CM-PAY-001", "platform": "shopify", "key": "SH-I-1746"},
+           {"cap_id": "CM-ORD-001", "platform": "bigcommerce", "key": "BC-C-002/where/BC-S-0002"},
+           {"cap_id": "CM-PAY-001", "platform": "woocommerce", "key": "WC-C-001/where/WC-S-0001"}]
+    already = [{"cap_id": "CM-PAY-001", "platform": "woocommerce", "key": "WC-C-001/where/WC-S-0001", "selected_by": "identifier"}]
+    got = D.all_platforms(evb, {"CM-PAY-001"}, already, {})
+    check("rule (b'): BigCommerce's and WooCommerce's rows of the capabilities, and Shopify's concern-map and landed-subject statements",
+          sorted((x["platform"], x["key"]) for x in got),
+          [("bigcommerce", "BC-C-001/where/BC-S-0001"), ("shopify", "S02-SH-719"), ("shopify", "SH-C-001/where/SH-S-0001"),
+           ("woocommerce", "WC-E-0000aaaa")])
+    check("MUST FAIL: rule (b') takes no Shopify held-pass entry (SH-E, SH-I), no row of another capability, and none (a) took",
+          [x["key"] for x in got if x["key"] in ("SH-E-532b1cce", "SH-I-1746", "BC-C-002/where/BC-S-0002", "WC-C-001/where/WC-S-0001")], [])
+    check("rule (b')'s own label", {x["selected_by"] for x in got}, {"all platforms (b')"})
+    check("rule (b') is behind --all-platforms, pending the founder's go, and named so in the docstring",
+          ("--all-platforms" in D.__doc__, "PENDING THE FOUNDER'S GO" in D.__doc__), (True, True))
+    import inspect
+    check("MUST FAIL: without --all-platforms main() adds no rule (b') row",
+          'if "--all-platforms" in argv' in inspect.getsource(D.main), True)
 
     # the record's capabilities: from its part's records.tsv, else --areas
     import tempfile
@@ -206,6 +252,31 @@ def main():
     check("MUST FAIL: the label's words at the settings-center row itself (it holds only the key)",
           K.check_key({"item": "How to deduct shipping label costs",
                        "key": D.translate(sc.replace("items.jsonl", "items.jsonl"), "line 582 pointer /label")[0] or "x"})[0], False)
+
+    # cite_keys the scratch runs could not write (inspection-DRC.md DRC-19)
+    check("a pointer written with a key's own / unescaped is rejoined at the key the value holds",
+          D.escaped_pointer({"a": {"routes/x.y": [{"b": 1}]}}, "/a/routes/x.y/0/b"), "/a/routes~1x.y/0/b")
+    check("MUST FAIL: a pointer no rejoining finds gives none", D.escaped_pointer({"a": {"c": 1}}, "/a/routes/x"), None)
+    key, note = D.translate("observed-sh@3cae5171c:structures/shopify/editions-page-data/loaderData/items.jsonl",
+                            "line 10 pointer /values/loaderData/routes/($locale).editions.winter2026/collections/11/nestedCollections/4/products/2")
+    check("the held pass's editions entry, its pointer unescaped, resolves (RFC 6901 written)",
+          (note, "routes~1($locale).editions.winter2026" in key, K.check_key({"item": "winter2026", "key": key})[0] or bool(key)),
+          ("", True, True))
+    key, note = D.translate("other-product-class@f44be3f3c97f5863cd58e56d1bf40f41ea3bf45f:zid/structures/dashboard-locales/items.jsonl",
+                            "settings:landingPage.markets.description (en)")
+    check("a locale row `<namespace>:<key> (<language>)` is its one row, and its value holds the statement",
+          (note, K.check_key({"item": "Set different product prices for each market and customer type, including B2B pricing.",
+                              "key": key})[0]), ("", True))
+    check("MUST FAIL: a locale row no row is gives no key",
+          D.translate("other-product-class@f44be3f3c97f5863cd58e56d1bf40f41ea3bf45f:zid/structures/dashboard-locales/items.jsonl",
+                      "settings:no.such.key (en)")[0], "")
+    key, note = D.translate("https://zid.sa/en/pricing/", "Compare Plans",
+                            "StarterFree forever Rise99 SAR/month Growth299 SAR/month ProLet's talk")
+    check("MUST FAIL: a quote joining a page's elements without spaces gets no key, and its note says why",
+          (key, "only with the whitespace between the page's elements removed" in note), ("", True))
+    key, note = D.translate("https://help.zid.sa/account-settings/", "intro",
+                            "يمكنك التعديل على إعدادات الحساب ك البريد الالكتروني والرقم السري من خلال : لوحة التحكم > الإعدادات > إعدادات الحساب")
+    check("MUST FAIL: a quote dropping the page's kashida gets no key, and its note says why", (key, "kashida" in note), ("", True))
 
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))

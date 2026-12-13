@@ -9,18 +9,19 @@ Usage: python3 -I method/check_domain.py [--dir DOMAIN_DIR] [--cite] [--complete
   prints each problem; exits 1 if there is one.
   --cite      also checks each observed-sh evidence key with observed-sh's own capture/check.py --cite (slow; needs
               $OBSERVED_SH_PYTHON or observed-sh's .venv).
-  --complete  depends.tsv's completeness is a problem, not a count of what is not yet covered.
+  --complete  architecture/depends.tsv's completeness is a problem, not a count of what is not yet covered.
 
 It checks:
 - ids and columns: every part file has the template's columns (no `status`); ids are unique across parts and of the
   form DR-<hub>-<n> and DR<F|S|E|X|T|R|A>-<hub>-<n>; every row's record exists; records' cap_ids name capabilities of
-  studies/class-model/merged/capabilities.tsv; the closed lists (kind, actor, setting scope, rests_as, how held,
+  studies/class-model/merged/capabilities.tsv; the closed lists (kind, actor, setting scope, how held,
   bases, closes_by, binding time; scope is `general` or `market:<name>`);
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
   computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
   more holders, Salla or Zid among them wherever either holds it, none absent from its list, and meanings `same`; a
   basis of `role` groups alone never established; `meanings` required, and a basis given, wherever two or more platforms
-  hold it, and refused where fewer than two do; an open row has `closes_by` (an absent row, known, needs none); a
+  hold it, and refused where fewer than two do, but for `conflict` on one holder whose evidence cites two or more of its
+  keys (a platform contradicting itself, DRC-14: the row is disputed within one reference); an open row has `closes_by` (an absent row, known, needs none); a
   record's hub is one of domain_merge.HUBS;
 - the basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each basis from the closed list,
   each platform one that holds the item, named once, and wherever two or more hold it, every holder named;
@@ -32,19 +33,25 @@ It checks:
   quote_check.py in a source the row cites (a cell's: its platform's);
 - nothing from outside the reference platforms (OUTSIDE): no row's own text and no notes.md names Sharrwah as a subject,
   Yemen, the founder, a Decision <n>, the plan's gates (G0 to G4, GM) or the subjects' ids (S-01 to S-11); a key, a
-  store's name or a capture's folder is no subject, and closes_by may be `Sharrwah's decision`;
+  store's name or a capture's folder is no subject, and closes_by is no exception (DRC-15: it names no product's
+  choice);
 - evidence: every held cell has an evidence entry for its platform, naming an item the cell holds, and every key
   resolves by structure (domain_keys.check_key);
 - absence: an absent cell's value is the item looked for, and its key cites a list of select/complete-lists.tsv (its
   repository, path and commit), which must not name that item (a schema by its types' and members' names, any other
   list by its text); each list matches only its own files (a glob never takes a file another list names exactly, and
-  an OpenAPI set only its pages holding an OpenAPI document);
+  an OpenAPI set only its pages holding an OpenAPI document); a list's `bound` is honoured: `per file`, the one file
+  the key cites is the list; `one store` or `one persona`, refused under --complete;
 - qualities.tsv: kind from its closed list, the platform's own value holding its evidence item, keys by structure;
 - prose: each record folder's notes.md may name the ids of every part's rows; a sentence saying open, unknown, unclear,
   undecided or not known names ids whose rows are open, and never an item without one (no open item only in prose);
-- depends.tsv: each decision key resolves (a founder row by `founder:<date> <question>`, unique; a register row by its
+- architecture/depends.tsv (domain_merge.DEPENDS), the decision links, outside the domain's folder (traceability runs
+  from a product's decisions to the domain, never the reverse; a part folder's depends.tsv is ignored by the merge,
+  with a warning, and never checked as the domain's): its columns are domain_merge.DEPENDS_COLUMNS; each decision key
+  resolves (a founder row by `founder:<date> <question>`, unique; a register row by its
   id; the architecture plan's first decisions `arch:first-<n>` and section 7's rulings `arch:ruling:<heading>`), each
-  domain id exists or is `none`, and completeness: every architecture decision has a row or a stated `none`. Which
+  domain id exists in the domain's rows or is `none`, rests_as is one of domain_merge.RESTS_AS, and completeness: every
+  architecture decision has a row or a stated `none`. Checked on the whole domain, not on one part (--part). Which
   founder rows are "on a hub capability" and which register rows' cap_ids meet a record's the files do not say (the
   registers hold no cap_ids, the founder rows name none), so those keys are checked where written, not required.
 """
@@ -156,8 +163,8 @@ def check_depends(depends, ids, root=ROOT, complete=False):
     """(problems, not yet covered)."""
     problems = []
     keys, required = decision_keys(root)
-    for r in depends:
-        where = f"depends.tsv ({r.get('part', '')}) {r['decision_key']}"
+    for n, r in enumerate(depends, start=2):
+        where = f"{M.DEPENDS}:{n} {r['decision_key']}"
         what = keys.get(r["decision_key"])
         if what is None:
             problems.append(f"{where}: no founder row, register row or architecture decision has that key")
@@ -169,13 +176,29 @@ def check_depends(depends, ids, root=ROOT, complete=False):
         else:
             if r["domain_id"] not in ids:
                 problems.append(f"{where}: no row has id {r['domain_id']}")
-            if r["rests_as"] not in M.CLOSED[("depends", "rests_as")]:
-                problems.append(f"{where}: rests_as {r['rests_as']!r} is not one of {M.CLOSED[('depends', 'rests_as')]}")
+            if r["rests_as"] not in M.RESTS_AS:
+                problems.append(f"{where}: rests_as {r['rests_as']!r} is not one of {M.RESTS_AS}")
     covered = {r["decision_key"] for r in depends}
     missing = sorted(required - covered)
     if complete:
-        problems += [f"depends.tsv: {k} has no row and no stated none (completeness)" for k in missing]
+        problems += [f"{M.DEPENDS}: {k} has no row and no stated none (completeness)" for k in missing]
     return problems, missing
+
+
+def read_depends(path):
+    """(rows, problems) of the decision links file: no file is no rows; its columns must be DEPENDS_COLUMNS."""
+    if not os.path.isfile(path):
+        return [], []
+    head, rows = M.read_tsv(path)
+    if head != M.DEPENDS_COLUMNS:
+        return [], [f"{M.DEPENDS}: its columns are not {M.DEPENDS_COLUMNS}"]
+    out, problems = [], []
+    for n, vals in enumerate(rows, start=2):
+        if len(vals) != len(head):
+            problems.append(f"{M.DEPENDS}:{n}: {len(vals)} cells, not {len(head)}")
+            continue
+        out.append(dict(zip(head, vals)))
+    return out, problems
 
 
 # --- prose -----------------------------------------------------------------------------------------------------------
@@ -365,7 +388,7 @@ def outside_words(text):
 
 def check_outside(where, r, f):
     """No row's own text names Sharrwah's choices or anything decided for it (OUTSIDE). A platform cell is read without
-    its evidence items (the platform's own words); closes_by may be `Sharrwah's decision`."""
+    its evidence items (the platform's own words). closes_by is checked like any other column (DRC-15)."""
     p = []
     try:
         items = [i for _, i, _ in evidence_entries(r.get("evidence"))]
@@ -373,8 +396,6 @@ def check_outside(where, r, f):
         items = []
     for col, v in r.items():
         if col in OWN_TEXT_SKIP or not v:
-            continue
-        if col == "closes_by" and v == "Sharrwah's decision":
             continue
         text = v
         if col in M.PLATFORMS or col == "value":
@@ -481,9 +502,15 @@ def same_blob(repo, path, a, b):
     return bool(ids[0]) and ids[0] == ids[1]
 
 
-def check_absent(platform, looked_for, key, lists=None):
+STORE_BOUNDS = ("one store", "one persona")
+
+
+def check_absent(platform, looked_for, key, lists=None, complete=None):
     """An absent cell: its key cites a list of complete-lists.tsv for its platform (repository, path, commit), and that
-    list does not name the item the cell looked for (its value), as a whole word."""
+    list does not name the item the cell looked for (its value), as a whole word. The list's `bound` (DRC-18): `per
+    file`, the list is the one file the key cites, never the glob's other files; `one store` or `one persona`, with
+    --complete (`complete`, else the check's mode), the absence is refused: it is that store's or account's only."""
+    complete = complete_mode if complete is None else complete
     import fnmatch
     k = K.parse_key(key)
     if not k:
@@ -505,7 +532,11 @@ def check_absent(platform, looked_for, key, lists=None):
         if L["commit"] and not (k["commit"] or "").startswith(L["commit"]) and not L["commit"].startswith(k["commit"] or "-") \
                 and not same_blob(k["repo"], k["path"], k["commit"], L["commit"]):
             continue                      # another commit, where the cited file differs from the list's
-        texts = list_texts(k["repo"], k["commit"], L["path"], L.get("locator", ""),
+        bound = (L.get("bound") or "platform").strip()
+        if bound in STORE_BOUNDS and complete:
+            return [f"the complete list {L['list']} is bounded to {bound} ({L.get('what it lists', '')[:80]}): with "
+                    f"--complete, an absent cell resting on it is refused"]
+        texts = list_texts(k["repo"], k["commit"], k["path"] if bound == "per file" else L["path"], L.get("locator", ""),
                            lambda f, L=L: own_file(L, k["repo"], k["commit"], f, exact))
         if not texts:
             return [f"the complete list {L['list']} holds nothing at {k['commit']}"]
@@ -595,7 +626,13 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
     if r.get("meanings") and r["meanings"] not in M.MEANINGS:
         p.append(f"{where}: meanings {r['meanings']!r} is not one of {M.MEANINGS}")
     if len(holders) < 2 and r.get("meanings"):
-        p.append(f"{where}: meanings {r['meanings']!r} where fewer than two platforms hold it")
+        # a platform contradicting itself (inspection-DRC.md DRC-14): `conflict` on one holder whose cell cites two or
+        # more keys of its own, so the row is disputed "within one" reference; `same` and `differ` stay refused
+        own_keys = {k for pl, _, k in M.evidence_entries(r.get("evidence")) if holders and pl == holders[0]}
+        if not (r["meanings"] == "conflict" and len(holders) == 1 and len(own_keys) >= 2):
+            p.append(f"{where}: meanings {r['meanings']!r} where fewer than two platforms hold it" +
+                     (" (conflict on one holder needs two or more of its keys in the evidence)"
+                      if r["meanings"] == "conflict" and len(holders) == 1 else ""))
     if len(holders) >= 2 and not r.get("meanings"):
         p.append(f"{where}: two or more platforms hold it ({', '.join(holders)}): meanings (same, differ, conflict) is required")
     if len(holders) >= 2 and not M.bases(r["basis"]):
@@ -639,11 +676,14 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
     return p
 
 
-def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, merged_files=True, lists=None):
+def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, merged_files=True, lists=None,
+          depends=None):
     """(problems, notes) of the domain folder; with `only`, of those parts alone (their ids still checked against every
     other part folder, so a collision fails before the merge), and with merged_files False, of their rows as the merge
-    would compute them, before any merged file is written."""
-    every, all_problems = M.merge(domain)
+    would compute them, before any merged file is written. The decision links are read from `depends` (default: root's
+    architecture/depends.tsv) on the whole domain's check; a part folder's depends.tsv is a note, never checked."""
+    warnings = []
+    every, all_problems = M.merge(domain, warnings=warnings)
     if only is None:
         out, problems = every, list(all_problems)
     else:
@@ -653,7 +693,7 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         for f in M.FILES:      # a part's rows the merge of all refused (a collision) are still its rows to check
             ids = {r.get("id") for r in out[f]}
             out[f] += [r for r in own[f] if r.get("id") not in ids or not r.get("id")]
-    notes = []
+    notes = [w for w in warnings if only is None or any(f"parts/{o}/" in w for o in only)]
     for f in (M.FILES if merged_files else []):
         merged = rows_of(os.path.join(domain, f + ".tsv"))
         want = [{h: r.get(h, "") for h in M.merged_head(f)} for r in out[f]]
@@ -671,8 +711,9 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     records = {r["id"] for r in every["records"]} | {r["id"] for r in out["records"]}
     # the rows as written in the merged files, so that a status edited by hand is caught
     extracts, quotes, statements = extract_index(domain), [], statement_keys(domain)
-    global complete_lists_override
+    global complete_lists_override, complete_mode
     complete_lists_override = lists
+    complete_mode = complete
     for f in M.ROW_FILES:
         for r in (rows_of(os.path.join(domain, f + ".tsv")) if merged_files else None) or out[f]:
             problems += check_row(f, r, records, caps, cite, extracts, quotes, statements)
@@ -689,11 +730,13 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         if os.path.isfile(nf):
             problems += check_notes(nf, status)
             problems += check_notes_outside(nf)
-    own_ids = {r["id"] for f in M.ITEM_FILES for r in out[f]}
-    p, missing = check_depends(out["depends"], own_ids, root, complete and only is None)
-    problems += p
-    if missing and not complete and only is None:
-        notes.append(f"depends.tsv: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
+    if only is None:                     # the decision links: outside the domain, read from architecture/
+        links, p = read_depends(depends or os.path.join(root, M.DEPENDS))
+        all_ids = {r["id"] for f in M.ITEM_FILES for r in every[f]}
+        p2, missing = check_depends(links, all_ids, root, complete)
+        problems += p + p2
+        if missing and not complete:
+            notes.append(f"{M.DEPENDS}: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -702,6 +745,7 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
 
 
 complete_lists_override = None
+complete_mode = False
 
 
 def main(argv):

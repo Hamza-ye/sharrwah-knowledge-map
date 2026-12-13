@@ -1,6 +1,6 @@
 """Step 4 of the domain's records: the model's own statements that name a record's identifiers exactly.
 
-Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM-..;..]
+Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM-..;..] [--all-platforms] [--out DIR]
   e.g. python3 -I method/domain_statements.py money --part-name PAY
   Reads studies/class-model/domain/select/RECORD.tsv (the record's selection; method/domain_extract.py reads the same
   file) and studies/class-model/merged/evidence.tsv, resolves each evidence row's key to its statement through
@@ -22,11 +22,22 @@ Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM
   the part's capabilities and each platform, its evidence rows, how many were selected and how many not (rule c; design, section 9: "with the misses
   counted"), and prints the counts. The rules (a) to (c) are the coordinator's of 13 December.
 The part's capabilities (record_caps): --caps; else its rows of select/RECORD-parts.tsv (the coordinator's split).
+--out DIR writes the two files into DIR instead of select/ (a scratch run).
+
+--all-platforms adds rule (b'), the coordinator's rule of 13 December, PENDING THE FOUNDER'S GO and not the default:
+rule (a) matches identifiers, and BigCommerce has none, WooCommerce's are PHP names statements rarely carry, and
+Shopify's help-centre statements name few types, so money's run took 0 of BigCommerce's evidence rows, 4 of
+WooCommerce's and 5 of Shopify's concern-map statements. Rule (b') adds, beside (a) and (b): for BigCommerce and
+WooCommerce, every evidence row of the part's capabilities; for Shopify, every concern-map and landed-subject statement
+of them (keys `SH-C-…/…` and `S0<n>-SH-…`), while Shopify's held-pass entries (`SH-E-…`, `SH-I-…`) stay identifier-only.
+Its rows read `selected_by` `all platforms (b')`. Without the switch nothing changes.
 The design is studies/class-model/briefs/DR-domain-design.md, section 4, step 4.
 
 The identifiers come from the selection's rows, each reader its own (IDENTIFIER): a GraphQL type's name; an OpenAPI
 operation's path; an answered endpoint's path (a WordPress answer's rest_route); a Zid page's operation path, read from
-its OpenAPI document; a delivery's topic; a WooCommerce controller's class or a table's name. A selection row that names
+its OpenAPI document (the page named by its full path, `<run>/items/<page>`, or by its short name only where one held
+page has it); a delivery's topic, or a `topic` row's (one named topic of a held list); a WooCommerce controller's class
+or a table's name. A selection row that names
 no identifier of the platform (a list, a capture's structure, `all`) gives none, and is listed.
 """
 import collections, csv, os, re, sys
@@ -57,9 +68,16 @@ def identifiers(sel_rows):
         elif reader == "openapi" and p == "zid":
             if zid is None:
                 import domain_extract as E
-                zid = {rel.split("/items/")[1].split("/")[0]: rel for rel, *_ in E.zid_pages()}
-                zid_doc = {rel: doc for rel, a, b, doc in E.zid_pages()}
-            rel = zid.get(ident) or next((v for k, v in zid.items() if ident.endswith(k) and ident.split("/items/")[0] in v), None)
+                pages = list(E.zid_pages())
+                # by full path, `<run>/items/<page>` (two runs hold pages of the same short name: 012-docs.zid.sa is
+                # Business in one, money in another); a short name only where one page has it
+                zid = {rel.split(E.EVID + "/", 1)[1].rsplit("/raw.txt", 1)[0]: rel for rel, *_ in pages}
+                short = collections.defaultdict(list)
+                for full, rel in zid.items():
+                    short[full.split("/items/", 1)[1]].append(rel)
+                zid.update({k: v[0] for k, v in short.items() if len(v) == 1 and k not in zid})
+                zid_doc = {rel: doc for rel, a, b, doc in pages}
+            rel = zid.get(ident)
             if rel:
                 for path in zid_doc[rel].get("paths") or {}:
                     ids[p].add(path.rstrip("/") or path)
@@ -68,8 +86,8 @@ def identifiers(sel_rows):
             ep = ident.split(" ", 2)[-1] if ident.startswith("* ") else ident.split(" ", 1)[1]
             m = re.search(r"\?rest_route=(.+)$", ep)
             got = m.group(1) if m else "/" + ep.split("/", 1)[1] if "/" in ep else None
-        elif reader in ("delivery", "schema", "table"):
-            got = ident
+        elif reader in ("delivery", "schema", "table", "topic"):
+            got = ident                   # a topic row: one named topic of a held list, no delivery held
         if got:
             ids[p].add(got.rstrip("/") if got.startswith("/") and len(got) > 1 else got)
         else:
@@ -157,6 +175,29 @@ def regional(evidence, caps, chosen, resolve):
             st = resolve.get(r["platform"], {}).get(r["key"]) or {}
             out.append({"cap_id": r["cap_id"], "platform": r["platform"], "key": r["key"], "identifier": "",
                         "selected_by": "regional witness", "statement": " ".join((st.get("statement") or "").split())})
+    return out
+
+
+B_PRIME = "all platforms (b')"
+ALL_PLATFORMS = ("bigcommerce", "woocommerce")         # rule (b'): every evidence row of the part's capabilities
+SH_STATEMENT = re.compile(r"^(?:SH-C-|S0\d-SH-)")      # rule (b'): Shopify's concern-map and landed-subject statements
+
+
+def all_platforms(evidence, caps, chosen, resolve):
+    """Rule (b'), behind --all-platforms (the coordinator's rule of 13 December, pending the founder's go): every
+    BigCommerce and WooCommerce evidence row of the part's capabilities, and every Shopify concern-map or landed-subject
+    statement of them (SH-C-…, S0<n>-SH-…), that (a) and (b) did not select; Shopify's held-pass entries are left out."""
+    have = {(x["cap_id"], x["key"]) for x in chosen}
+    out = []
+    for r in evidence:
+        p = r["platform"]
+        if r["cap_id"] not in caps or (r["cap_id"], r["key"]) in have:
+            continue
+        if p in ALL_PLATFORMS or (p == "shopify" and SH_STATEMENT.match(r["key"])):
+            have.add((r["cap_id"], r["key"]))
+            st = resolve.get(p, {}).get(r["key"]) or {}
+            out.append({"cap_id": r["cap_id"], "platform": p, "key": r["key"], "identifier": "",
+                        "selected_by": B_PRIME, "statement": " ".join((st.get("statement") or "").split())})
     return out
 
 
@@ -282,7 +323,26 @@ def page_capture(url, quote):
                     span = (hits[0], hits[0]) if len(hits) == 1 else None
                 if span:
                     return line_key("sharrwah-knowledge-map", os.path.relpath(fp, ROOT), data, *span), ""
-    return "", "the quote is on no line, nor one run of lines, of the page's captures"
+    # why (DRC-19): the quote's words joined without the whitespace the page puts between its elements (a quote taken
+    # from an element's textContent, "StarterFree forever"), which no line holds verbatim; or words no capture holds
+    flat = "".join(q.split())
+    for d in dirs:
+        for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
+            fp = os.path.join(d, name)
+            if os.path.isfile(fp) and flat and flat in "".join(open(fp, encoding="utf-8", errors="replace").read().split()):
+                return "", (f"the quote is on no line verbatim: its words are in {os.path.relpath(fp, ROOT)} only with the "
+                            f"whitespace between the page's elements removed (the quote joins them), so no key is written")
+    bare = lambda t: "".join(t.replace("\u0640", "").split())       # the kashida (tatweel), U+0640, set aside
+    for d in dirs:
+        for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
+            fp = os.path.join(d, name)
+            if os.path.isfile(fp) and flat and bare(q) in bare(open(fp, encoding="utf-8", errors="replace").read()):
+                return "", (f"the quote is not verbatim: its words are in {os.path.relpath(fp, ROOT)} only with the "
+                            f"kashida (U+0640) and whitespace set aside (the quote drops the page's kashida), so no key is "
+                            f"written")
+    return "", (f"the quote is on no line, nor one run of lines, of the page's {len(dirs)} capture(s), even with "
+                f"whitespace removed: its words are not held there (taken from a page state this repository did not "
+                f"capture)")
 
 
 # --- Salla's settings center: its rows hold translation keys; each label is cited in the translations it names -------
@@ -333,7 +393,8 @@ def leaf_pointers(doc, segs, at=()):
 
 def translate(source, locator, quote=""):
     """(key, note): a citation `<repo>@<commit>:<path>` with a locator `line N` (from 1, as the held entries and the
-    concern map count), `lines N-M`, `pointer /p` or `line N pointer /p`, as a key in its repository's form:
+    concern map count), `lines N-M`, `pointer /p`, `line N pointer /p`, or `<namespace>:<key> (<language>)` (a locale
+    row of a JSON Lines file whose rows state those three), as a key in its repository's form:
     a JSON Lines file's line N is /N-1 (from 0), or the row's `at` in an observed-sh view; a JSON file is its pointer;
     any other file is L<N>. A web page, or a locator of another form, gives no key, with the reason."""
     import domain_keys as K
@@ -360,10 +421,22 @@ def translate(source, locator, quote=""):
         n = int(ln.group(1))
         lines = K.text_lines(K.show(repo, commit, path) or b"")
         if repo == "observed-sh" and K.view_rows(path) and n <= len(lines) and '"at"' in lines[n - 1]:
-            tries.append((__import__("json").loads(lines[n - 1])["at"], pointer))
+            at = __import__("json").loads(lines[n - 1]).get("at")    # "at" may be only inside the row's values
+            if at is not None:
+                tries.append((at, pointer))
         tries.append((f"/{n - 1}", pointer))       # line N, counted from 1, is the JSON Lines pointer's N-1
         if repo == "observed-sa" and SETTINGS_CENTER.match(path) and not pointer and n <= len(lines):
             return settings_labels(repo, commit, path, __import__("json").loads(lines[n - 1]), quote)
+    elif path.endswith(".jsonl") and re.fullmatch(r"[\w-]+:\S+ \([\w-]+\)", (locator or "").strip()):
+        # a locale row named `<namespace>:<key> (<language>)` (Zid's dashboard-locales): the one row with those three
+        ns_key, lang = locator.strip()[:-1].split(" (")
+        ns, key_ = ns_key.split(":", 1)
+        rows_ = K.jsonl_rows(repo, commit, path) if K.show(repo, commit, path) else []
+        hit = [i for i, r in enumerate(rows_) if isinstance(r, dict) and r.get("namespace") == ns and r.get("key") == key_
+               and r.get("language") == lang]
+        if len(hit) != 1:
+            return "", f"{len(hit)} rows of {path} are {ns}:{key_} in {lang}, not one"
+        tries.append((f"/{hit[0]}", None))
     elif path.endswith(".json") and pointer:
         tries += [(pointer, None), ("/data" + pointer, None)]   # a held entry's pointer is inside the answer's data
     elif path.endswith(".json") and (tk or re.fullmatch(r"[\w.#/-]+", (locator or "").strip())):
@@ -400,7 +473,20 @@ def translate(source, locator, quote=""):
     for loc, inside in tries:
         try:
             k = K.parse_key(K.key(repo, path, loc, inside=inside, commit=commit))
-            value, _ = K.located(k)
+            try:
+                value, _ = K.located(k)
+            except (KeyError, IndexError, TypeError):
+                if not inside:
+                    raise
+                # a pointer written with a key's own "/" unescaped (the held pass's editions entries: a key
+                # `routes/($locale).editions.winter2026`): the same place, its segments rejoined where the value has
+                # such a key, then written in RFC 6901's form
+                whole, _ = K.located(dict(k, inside=None))
+                fixed = escaped_pointer(whole, inside)
+                if fixed is None:
+                    raise
+                k = K.parse_key(K.key(repo, path, loc, inside=fixed, commit=commit))
+                value, _ = K.located(k)
             break
         except Exception as e:  # noqa: BLE001 - the next form, else the reason is the note
             why = f"does not resolve: {type(e).__name__} {e}"[:160]
@@ -408,6 +494,31 @@ def translate(source, locator, quote=""):
         return "", why
     sha = K.lines_sha(value) if isinstance(value, str) and K.LINES.match(k["loc"]) and k["inside"] is None else K.json_sha(value)
     return K.key(repo, k["path"], k["loc"], inside=k["inside"], sha=sha, commit=commit), ""
+
+
+def escaped_pointer(doc, p):
+    """The RFC 6901 pointer of the one place `p` names in doc where its segments were written without escaping a key's
+    own "/": at each step the longest run of segments that is a key of the object there (an index into a list), or None
+    where none, or more than one way, is."""
+    import domain_keys as K
+    segs = p.split("/")[1:]
+    out, node, i = [], doc, 0
+    while i < len(segs):
+        if isinstance(node, list):
+            if not segs[i].isdigit() or int(segs[i]) >= len(node):
+                return None
+            out.append(segs[i])
+            node, i = node[int(segs[i])], i + 1
+            continue
+        if not isinstance(node, dict):
+            return None
+        hit = [j for j in range(len(segs), i, -1) if "/".join(segs[i:j]).replace("~1", "/").replace("~0", "~") in node]
+        if not hit:
+            return None
+        key = "/".join(segs[i:hit[0]]).replace("~1", "/").replace("~0", "~")
+        out.append(key)
+        node, i = node[key], hit[0]
+    return K.ptr(*out)
 
 
 def cite_key(platform, st):
@@ -432,15 +543,19 @@ def main(argv):
     chosen, unresolved = select(evidence, ids, res)
     caps, whence = record_caps(record, argv, chosen)
     chosen = chosen + regional(evidence, caps, chosen, res)
+    if "--all-platforms" in argv:        # rule (b'): pending the founder's go, never the default
+        chosen = chosen + all_platforms(evidence, caps, chosen, res)
     notes = collections.Counter()
     for x in chosen:
         st = res.get(x["platform"], {}).get(x["key"]) or {}
         x["cite_key"], x["cite_note"] = cite_key(x["platform"], st)
         notes[(x["platform"], x["cite_note"].split(":")[0] if x["cite_note"] else "ok")] += 1
-    out = os.path.join(SELECT, f"{record}-{name}-statements.tsv")
+    outdir = argv[argv.index("--out") + 1] if "--out" in argv else SELECT
+    os.makedirs(outdir, exist_ok=True)
+    out = os.path.join(outdir, f"{record}-{name}-statements.tsv")
     write(out, ["cap_id", "platform", "key", "identifier", "selected_by", "cite_key", "cite_note", "statement"], chosen)
     miss = misses(evidence, caps, chosen)
-    write(os.path.join(SELECT, f"{record}-{name}-misses.tsv"),
+    write(os.path.join(outdir, f"{record}-{name}-misses.tsv"),
           ["cap_id", "platform", "evidence_rows", "selected", "not_selected"], miss)
     rows = [x for x in {(x["cap_id"], x["key"]): x for x in chosen}.values() if x["cap_id"] in caps]
     outside = len({(x["cap_id"], x["key"]) for x in chosen if x["cap_id"] not in caps})
@@ -452,9 +567,11 @@ def main(argv):
     by = collections.Counter((x["platform"], x["selected_by"]) for x in rows)
     tot = collections.Counter(m["platform"] for m in miss for _ in range(int(m["evidence_rows"])))
     for p in S.PLATFORMS:
-        sel_p = by[(p, "identifier")] + by[(p, "regional witness")]
+        sel_p = by[(p, "identifier")] + by[(p, "regional witness")] + by[(p, B_PRIME)]
         print(f"  {p}: {tot[p]} evidence rows in those capabilities; selected {sel_p} "
-              f"(by identifier {by[(p, 'identifier')]}, as regional witness {by[(p, 'regional witness')]}); not selected {tot[p] - sel_p}")
+              f"(by identifier {by[(p, 'identifier')]}, as regional witness {by[(p, 'regional witness')]}"
+              + (f", by rule (b') {by[(p, B_PRIME)]}" if "--all-platforms" in argv else "")
+              + f"); not selected {tot[p] - sel_p}")
     print("cite_key: " + ", ".join(f"{p} {n_}: {n}" for (p, n_), n in sorted(notes.items())))
     return 0
 

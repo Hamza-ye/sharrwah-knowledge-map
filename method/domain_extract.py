@@ -37,6 +37,30 @@ form (domain_keys.py). Sources, by surface:
                call; the topic-to-hooks map; the core capabilities; the tables of WC_Install::get_schema; the test
                store's answers.
   BigCommerce  its runs' answers, and its payment-gateways list.
+Readers beyond money's (the selections of 13 December for the seven other records):
+  topic        one named topic of a held event list, no delivery held: each list's own entry that names it as written
+               (Shopify's cli-webhook-topics, Salla's event lists, Zid's webhooks page, WooCommerce's topic-to-hook map
+               with the hooks of the topic), keyed into the list it comes from.
+  page         a held page of this repository's runs (a BigCommerce reference page by its path under
+               docs.bigcommerce.com/developer/api-reference/, a Zid page with no OpenAPI block by its address): its
+               headings, field bullets, table rows and operation lines (domain_keys.page_items), each keyed to its line
+               or lines (L<n>, L<n>-L<m>) at the commit that last changed the capture.
+  list         each list by its own structure (its meta.json `view` and contract): Shopify's admin-roles,
+               admin-role-permissions, admin-assignable-permissions, collaborator-access-permissions (the choices, and
+               the labels with the choice each holds), billing-plans, dev-store-plans, admin-settings-nav (with its
+               children), return-reasons, tracking-carriers, inventory-adjustment-reasons, bulk-editor-columns (each
+               column under its heading), app-install-consent (each heading with the text after it), plan-feature-set
+               (each section and feature as first seen), product-taxonomy (its verticals, and each release file's JSON
+               paths as first seen), and the answers of shop-request-details, admin-api-state and
+               webhook-subscription-answers (JSON paths as first seen, spelled from each row's `at`); Salla's
+               com-plans-comparison; Zid's store-plan-policies; WooCommerce's options table (woocommerce/options, by
+               line); BigCommerce's payment-gateways, contracting-entities, plan-comparison and settings-list.
+  function     a literal function (as before), and a class's static method a name alone names: create_roles' add_role
+               calls (each role and each capability it grants) and add_cap calls (the role and what it adds).
+  store-api    `cart`: the Store API's cart routes (src/StoreApi/Routes/V1/Cart*.php: each path, its endpoints' methods
+               and args) and the schema classes they and their constructors name, by get_properties, as far as literal.
+An identifier no reader reads, or whose reader finds nothing, is printed `not read: <platform> <reader> <identifier>` on
+stderr (--show and the default mode).
 Instances and deliveries give one row per endpoint (or topic) and JSON path, as first seen: its type as seen, an
 example, and the file and pointer. An instance is not a list: absence from an answer is not absence from the platform.
 """
@@ -177,20 +201,51 @@ def sh_default_schema_folders():
 # --- Shopify: lists and deliveries -----------------------------------------------------------------------------------
 
 def view_list_rows(platform, surface, repo, folder, name_of, typ, desc_of=lambda r: "", file="items.jsonl"):
-    """One row per entry of a list a structure view holds, keyed by its `at` (observed-sh) or its line (the others)."""
+    """One row per entry of a list a structure view holds, keyed by its `at` (observed-sh) or its line (the others).
+    name_of(row) yields (name, description), or (name, description, type, inside): the entry's own type, and the place
+    inside the row it is cited at (--in), where it is one member of the row."""
     root = K.REPOS[repo]
     path = f"{folder}/{file}"
     out = []
+    view = repo == "observed-sh" and K.view_rows(path)
     with open(os.path.join(root, path), encoding="utf-8") as f:
         for i, l in enumerate(x for x in f if x.strip()):
             r = json.loads(l)
-            for name, desc in name_of(r):
-                if repo == "observed-sh" and K.view_rows(path):
-                    k = K.key(repo, path, r["at"], sha=K.json_sha(r))
-                else:
-                    k = K.key(repo, path, f"/{i}", sha=K.json_sha(r))
+            for e in name_of(r):
+                name, desc = e[0], e[1]
+                t = (e[2] if len(e) > 2 and e[2] else typ)
+                inside = e[3] if len(e) > 3 and e[3] else None
+                sha = K.json_sha(K.pointer(r, inside) if inside else r)
+                k = K.key(repo, path, r["at"] if view else f"/{i}", inside=inside, sha=sha)
                 out.append(row(platform, surface, folder.split("structures/", 1)[-1], f"{os.path.basename(folder)} {name}",
-                               typ, desc if desc else desc_of(r), k))
+                               t, desc if desc else desc_of(r), k))
+    return out
+
+
+def view_instance_rows(platform, surface, folder, file, seen=None):
+    """An observed-sh view file read as an instance (an answer's members, a release file's rows): one row per JSON path,
+    as first seen, spelled from each row's `at` (its place in its source: `<file>#<pointer>` or `<pointer>`) and the
+    member's place inside the row; the endpoint is `<label>/<file>`. A JSON file that is no view's (a structure's copy
+    of an answer) is read whole, by its pointers."""
+    path = f"{folder}/{file}"
+    label = os.path.basename(folder)
+    endpoint = f"{label}/{file}"
+    src = folder.split("structures/shopify/", 1)[-1]
+    seen = set() if seen is None else seen
+    out = []
+    if not file.endswith(".jsonl"):
+        doc = json.load(open(os.path.join(SH, path), encoding="utf-8"))
+        return instance_rows(platform, surface, src, endpoint, doc,
+                             lambda p, v: K.key("observed-sh", path, p, sha=K.json_sha(v)), seen, exclude={""})
+    for l in open(os.path.join(SH, path), encoding="utf-8"):
+        if not l.strip():
+            continue
+        r = json.loads(l)
+        at = r["at"]
+        base = at.split("#", 1)[1] if "#" in at else (at if at.startswith("/") else "")
+        out += instance_rows(platform, surface, src, endpoint, r,
+                             lambda p, v, at=at: K.key("observed-sh", path, at, inside=p or None, sha=K.json_sha(v)),
+                             seen, exclude={"/at"}, prefix=base)
     return out
 
 
@@ -235,6 +290,285 @@ def sh_scopes():
                           lambda r: [(r["data"], "")] if SCOPE.match(r.get("data") or "") else [], "scope")
 
 
+# --- Lists a selection names by its structure (`list` rows), each read by its own structure --------------------------
+
+def compact(v):
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+
+
+def dom_text(t):
+    """A DOM element's textContent as a reader sees it (observed-sh docs/READING.md, Structures: the readable form)."""
+    return " ".join((t or "").split())
+
+
+def sh_list_folders(ident):
+    """The observed-sh folders a `list` identifier names: `<structure>/<label>`, or `<structure>` (every label; for
+    business-entity-types, money's row, the types folder)."""
+    struct, _, label = ident.partition("/")
+    if not label and struct == "business-entity-types":
+        label = "fake-demo-sharrwah@types"
+    base = os.path.join(SH, "structures/shopify", struct)
+    labels = [label] if label else sorted(os.listdir(base)) if os.path.isdir(base) else []
+    return [f"structures/shopify/{struct}/{x}" for x in labels if os.path.isdir(os.path.join(base, x))]
+
+
+def sh_list_rows(struct, folder):
+    """The rows of one Shopify list folder, each by its structure's own shape (its meta.json `view` and contract)."""
+    S, L = "shopify", "admin answer"
+    v = lambda name_of, typ, file="items.jsonl", surface=L: view_list_rows(S, surface, "observed-sh", folder, name_of, typ,
+                                                                         file=file)
+    attr = lambda r, a: (r.get("attributes") or {}).get(a)
+    if struct == "business-entity-types":
+        return v(lambda r: [(attr(r, "data-listbox-option-value"), attr(r, "aria-label"))]
+                 if attr(r, "data-listbox-option-value") else [], "business entity type")
+    if struct == "admin-roles":                 # data.organization.accessRoles.nodes: each AccessRole
+        return v(lambda r: [(r["name"], r.get("description") or "", f"access role ({r.get('category')}, {r.get('roleType')})")],
+                 "access role", surface="permission list")
+    if struct == "admin-role-permissions":      # data.organization.accessRole.permissions, one answer per role
+        return v(lambda r: [(r["handle"], "", f"role permission ({r.get('accessLevel')})")], "role permission",
+                 surface="permission list")
+    if struct == "admin-assignable-permissions":
+        return v(lambda r: [(r["value"], "")], "assignable permission", surface="permission list")
+    if struct == "collaborator-access-permissions":
+        # the page's choices: each section's header (its section id, the text it shows) and each permission's input
+        # (its value); and, from labels.jsonl, each label, with the value of the choice it holds (its element contains it)
+        items = [json.loads(l) for l in open(os.path.join(SH, folder, "items.jsonl"), encoding="utf-8") if l.strip()]
+
+        def choice(r):
+            if r["localName"] == "button" and attr(r, "data-section-id"):
+                return [(attr(r, "data-section-id"), dom_text(r.get("textContent")), "permission section")]
+            if r["localName"] == "input" and attr(r, "value"):
+                return [(attr(r, "value"), "", f"collaborator permission (section {attr(r, 'data-section-id')}, "
+                                               f"parent {attr(r, 'data-parent-id') or '-'})")]
+            return []
+
+        def label(r):
+            held = [attr(x, "value") or attr(x, "data-node-id") for x in items
+                    if x["localName"] == "input" and x["at"].startswith(r["at"] + "/")]
+            return [(dom_text(r.get("textContent")), "", f"label of {held[0]}" if len(held) == 1 else "label")] \
+                if dom_text(r.get("textContent")) else []
+        return v(choice, "collaborator permission", surface="permission list") + \
+            v(label, "label", file="labels.jsonl", surface="permission list")
+    if struct in ("shop-request-details", "admin-api-state", "webhook-subscription-answers"):
+        # answers: data.shop's plan, resourceLimits, entitlements and features (a view whose rows are read from the
+        # answers); a capture's answer files copied under answers/ (the view lists them): their JSON paths, as first seen
+        if struct == "shop-request-details":
+            return view_instance_rows(S, L, folder, "items.jsonl")
+        out, seen = [], set()
+        for fp in sorted(glob.glob(os.path.join(SH, folder, "answers", "**", "*.json"), recursive=True)):
+            out += view_instance_rows(S, L, folder, os.path.relpath(fp, os.path.join(SH, folder)), seen)
+        return out
+    if struct == "plan-feature-set":
+        # each section and each feature as first seen: the same section or feature (all its members alike) answered
+        # again is not repeated; a feature's type names its section, by the section the answer holds it under
+        secs, out, seen = {}, [], set()
+        for l in open(os.path.join(SH, folder, "sections.jsonl"), encoding="utf-8"):
+            r = json.loads(l)
+            secs[r["at"]] = r.get("title")
+
+        def first(r, ident):
+            k = compact({a: b for a, b in r.items() if a != "at"})
+            if k in seen:
+                return False
+            seen.add(k)
+            return True
+
+        out += v(lambda r: [(r["featureCategory"], r.get("title"), "plan feature section")] if first(r, 0) else [],
+                 "plan feature section", file="sections.jsonl", surface="plan list")
+        out += v(lambda r: [(r["type"], compact({a: r.get(a) for a in ("summary", "description", "values",
+                                                                        "requiresShopifyPayments")}),
+                             f"plan feature ({secs.get(r['at'].rsplit('/features/', 1)[0], '?')})")]
+                 if first(r, 1) else [], "plan feature", file="features.jsonl", surface="plan list")
+        return out
+    if struct == "billing-plans":
+        return v(lambda r: [(r["plan"]["name"], compact(r["plan"]), "billing plan")], "billing plan", surface="plan list")
+    if struct in ("dev-store-plans", "return-reasons", "inventory-adjustment-reasons"):
+        typ = {"dev-store-plans": "plan option", "return-reasons": "return reason",
+               "inventory-adjustment-reasons": "adjustment reason"}[struct]
+        return v(lambda r: [(attr(r, "value"), dom_text(r.get("textContent")))] if attr(r, "value") else [], typ,
+                 surface="admin page")
+    if struct == "tracking-carriers":
+        return v(lambda r: [(attr(r, "data-listbox-option-value"), attr(r, "aria-label"))]
+                 if attr(r, "data-listbox-option-value") else [], "tracking carrier", surface="admin page")
+    if struct == "admin-settings-nav":           # data.shop.navigationSettings, each with its children
+        return v(lambda r: [(r["id"], r.get("title"), f"settings section ({r.get('scope')})")] +
+                 [(c["id"], c.get("title"), f"settings section ({c.get('scope')}, under {r['id']})", f"/children/{j}")
+                  for j, c in enumerate(r.get("children") or [])], "settings section")
+    if struct == "bulk-editor-columns":          # headings, then the columns' checkboxes under each, in page order
+        cur = [""]
+
+        def col(r):
+            if r["localName"] == "s-internal-heading":
+                cur[0] = dom_text(r.get("textContent"))
+                return [(cur[0], "", "column group")]
+            name = attr(r, "label") or dom_text(r.get("textContent"))
+            return [(name, "", f"column ({cur[0]})" + (" (disabled)" if attr(r, "disabled") is not None else ""))] if name else []
+        return v(col, "column", surface="admin page")
+    if struct == "app-install-consent":         # the install dialog's snapshot: each heading, with the text after it
+        def heads(r):
+            out, items = [], []
+
+            def flat(x):
+                if isinstance(x, list):
+                    for y in x:
+                        flat(y)
+                elif isinstance(x, dict):
+                    if set(x) == {"text"}:
+                        items.append(x)
+                    else:
+                        for k_, y in x.items():
+                            if k_ != "at":
+                                flat(y)
+                else:
+                    items.append(x)
+            flat(r)
+            for j, x in enumerate(items):
+                m = re.match(r'^heading "(.*)" \[level=(\d+)\]$', x) if isinstance(x, str) else None
+                if m:
+                    nxt = items[j + 1] if j + 1 < len(items) else None
+                    out.append((m.group(1), nxt["text"] if isinstance(nxt, dict) else "", f"heading (level {m.group(2)})"))
+            return out
+        return v(heads, "heading", surface="admin page")
+    if struct == "product-taxonomy":
+        # the verticals, each as an entry; every other release file by its JSON paths as first seen (the taxonomy's
+        # shape: 64,292 categories, 12,334 attributes and their values are the release's own instances)
+        out = v(lambda r: [(r["name"], r.get("prefix"))], "vertical", file="verticals.jsonl", surface="taxonomy")
+        meta = json.load(open(os.path.join(SH, folder, "meta.json"), encoding="utf-8"))
+        seen = set()
+        for f in sorted(meta["view"]["rows"]):
+            if f != "verticals.jsonl":
+                out += view_instance_rows(S, "taxonomy", folder, f, seen if f.startswith("categories/") else None)
+        return out
+    return None
+
+
+def salla_list_rows(ident):
+    if ident == "com-plans-comparison":          # salla.com's plan table: each group, and each feature with its marks
+        out = []
+        for d in sorted(glob.glob(os.path.join(SA, "structures/salla/com-plans-comparison/*/items.jsonl"))):
+            out += view_list_rows("salla", "plan list", "observed-sa", os.path.relpath(os.path.dirname(d), SA),
+                                  lambda r: [(r["text"], compact(r.get("marks") or {}) if r.get("marks") else "",
+                                              "plan feature group" if r.get("kind") == "group" else f"plan feature ({r.get('group')})")],
+                                  "plan feature")
+        return out
+    return None
+
+
+def zid_list_rows(ident):
+    if ident == "zid/store-plan-policies":       # policies_v2 keyed by policy key, with `policies`' boolean
+        return view_list_rows("zid", "plan list", "other-product-class", "zid/structures/store-plan-policies",
+                              lambda r: [(r["key"], compact({a: r.get(a) for a in ("config", "available_in", "policies")}),
+                                          "plan policy (" + ("enabled" if r.get("enabled") else "not enabled") + ")")],
+                              "plan policy")
+    return None
+
+
+def woo_options():
+    """The register's woocommerce/options: the options table as held (a TSV: option_name, autoload, option_value), one
+    row per option, keyed by its line."""
+    rel = "woocommerce/raw/runs/20261029T023745Z-db-after-country-change/options.tsv"
+    data = open(os.path.join(OPC, rel), "rb").read()
+    ls = K.text_lines(data)
+    head = ls[0].split("\t")
+    out = []
+    label = os.path.basename(os.path.dirname(rel))
+    for n, l in enumerate(ls[1:], start=2):
+        cells = dict(zip(head, l.split("\t")))
+        if not cells.get("option_name"):
+            continue
+        val = cells.get("option_value", "")
+        out.append(row("woocommerce", "database", rel.split("/raw/runs/", 1)[1], f"{label} {cells['option_name']}",
+                       f"option (autoload {cells.get('autoload')})", val if len(val) <= 200 else val[:199] + "…",
+                       K.key("other-product-class", rel, f"L{n}", sha=K.lines_sha(l))))
+    return out
+
+
+def woo_list_rows(ident):
+    return woo_options() if ident == "woocommerce/options" else None
+
+
+def bc_list_rows(ident):
+    if ident == "payment-gateways":
+        return bc_gateways()
+    if ident == "contracting-entities":
+        return bc_contracting()
+    if ident == "plan-comparison":               # the plan table: each feature with each plan's cell
+        return view_list_rows("bigcommerce", "plan list", "other-product-class", "bigcommerce/structures/plan-comparison",
+                              lambda r: [(r["feature"], compact({a: b for a, b in r.items() if a != "feature"}))],
+                              "plan feature")
+    if ident == "settings-list":                 # the control panel's settings: each section in its group
+        return view_list_rows("bigcommerce", "control panel", "other-product-class", "bigcommerce/structures/settings-list",
+                              lambda r: [(r["section"], r.get("description"), f"settings section ({r.get('group')})")],
+                              "settings section")
+    return None
+
+
+def list_rows(platform, ident):
+    """The rows of a `list` identifier, or None where no reader reads it."""
+    if platform == "shopify":
+        folders = sh_list_folders(ident)
+        out = None
+        for f in folders:
+            got = sh_list_rows(ident.split("/", 1)[0], f)
+            if got is not None:
+                out = (out or []) + got
+        return out
+    return {"salla": salla_list_rows, "zid": zid_list_rows, "woocommerce": woo_list_rows,
+            "bigcommerce": bc_list_rows}.get(platform, lambda i: None)(ident)
+
+
+# --- Topics a selection names one by one (`topic` rows: no delivery held) ---------------------------------------------
+
+def topic_rows(platform, topics):
+    """The rows of the platform's event lists that name one of the topics, as written: each list's own entry, keyed
+    into the list it comes from (a WooCommerce topic with the hooks that fire it)."""
+    rows_ = {"shopify": lambda: [r for r in sh_topics() if r[2] != "admin-graphql-schema/2026-10"],
+             "salla": salla_topics, "zid": zid_topics, "woocommerce": woo_topics}.get(platform, lambda: [])()
+    return [r for r in rows_ if r[3].split(" ", 1)[1].split(" = ", 1)[0] in topics]
+
+
+# --- Pages held as Markdown in this repository's runs (`page` rows) ---------------------------------------------------
+
+_page_index = {}
+
+
+def page_dirs(platform, ident):
+    """The captures of a page this repository holds (evidence/product-class/runs/*/manifest.tsv), by the address a
+    selection names: a BigCommerce reference page by its path under docs.bigcommerce.com/developer/api-reference/, any
+    other by its full address. Two captures with the same bytes are one."""
+    if not _page_index:
+        for mf in sorted(glob.glob(os.path.join(ROOT, EVID, "*/manifest.tsv"))):
+            with open(mf, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                    if r.get("result") == "captured" and r.get("primary_file"):
+                        _page_index.setdefault(r["url"], []).append(
+                            os.path.relpath(os.path.join(os.path.dirname(mf), r["dir"], r["primary_file"]), ROOT))
+    url = f"https://docs.bigcommerce.com/developer/api-reference/{ident}" if platform == "bigcommerce" else ident
+    out, shas = [], set()
+    for rel in _page_index.get(url, []):
+        sha = K.lines_sha(open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace").read())
+        if sha not in shas:
+            shas.add(sha)
+            out.append(rel)
+    return out
+
+
+def page_rows(platform, ident):
+    """A page's items by its structure (domain_keys.page_items: its headings, field bullets, table rows and operation
+    lines), each keyed to its line or lines at the commit that last changed the capture."""
+    out = []
+    for rel in page_dirs(platform, ident):
+        data = open(os.path.join(ROOT, rel), "rb").read()
+        lines = K.text_lines(data)
+        label = rel.split("/items/", 1)[1].split("/", 1)[0]
+        src = f"{ident.rsplit('://', 1)[-1]} ({rel.split(EVID + '/', 1)[1].rsplit('/', 1)[0]})"
+        for x in K.page_items(lines):
+            loc = f"L{x['a']}" + (f"-L{x['b']}" if x["b"] != x["a"] else "")
+            out.append(row(platform, "docs", src, f"{label} {' > '.join(x['trail'])}", x["type"], x["description"],
+                           K.key("sharrwah-knowledge-map", rel, loc, sha=K.lines_sha("\n".join(lines[x['a'] - 1:x['b']])))))
+    return out
+
+
 def json_walk(v, p=""):
     yield p, v
     if isinstance(v, dict):
@@ -245,15 +579,16 @@ def json_walk(v, p=""):
             yield from json_walk(x, p + K.ptr(i))
 
 
-def instance_rows(platform, surface, source, endpoint, doc, keyf, seen, skip="", exclude=()):
-    """One row per JSON path not yet seen for the endpoint: its type as seen, an example, and its key."""
+def instance_rows(platform, surface, source, endpoint, doc, keyf, seen, skip="", exclude=(), prefix=""):
+    """One row per JSON path not yet seen for the endpoint: its type as seen, an example, and its key. `prefix` is the
+    pointer of the document's own place in its source (a view row's `at`), which the JSON path is spelled from."""
     out = []
     for p, v in json_walk(doc):
         if skip and not p.startswith(skip):
             continue
-        if p in exclude:
+        if p in exclude or any(p.startswith(x + "/") for x in exclude if x):
             continue
-        jp = K.json_path(p[len(skip):] if skip else p)
+        jp = K.json_path(prefix + (p[len(skip):] if skip else p))
         if (endpoint, jp) in seen:
             continue
         seen.add((endpoint, jp))
@@ -786,6 +1121,14 @@ def woo_schema_rows(cls, skeleton=False, resolve=True):
     if getattr(schema, "lines", {}).get("title"):     # the schema itself, at its title
         out.append(row("woocommerce", "merchant API", src, fn, f"object ({title})", "",
                        woo_key(schema.file, schema.lines["title"])))
+    out += woo_props_rows(schema.get("properties"), "", fn, src, skeleton=skeleton, resolve=resolve, cls=cls)
+    return out
+
+
+def woo_props_rows(props, prefix, fn, src, surface="merchant API", skeleton=False, resolve=True, cls=None):
+    """The rows of a literal schema's properties (a get_item_schema's, a Store API schema's get_properties or a route's
+    args): each property at its own file and line, its enum's values, and the properties inside it."""
+    out = []
 
     def walk(props, prefix):
         if not isinstance(props, dict):        # properties a call returns: named in the parent row's type
@@ -804,11 +1147,13 @@ def woo_schema_rows(cls, skeleton=False, resolve=True):
                 typ = f"array<{s['items'].get('type', '')}>"
             if isinstance(s.get("properties"), Expr):
                 typ += f" (properties: {s['properties']})"
+            if isinstance(s.get("items"), dict) and isinstance(s["items"].get("properties"), Expr):
+                typ += f" (items' properties: {s['items']['properties']})"
             enum = s.get("enum")
             is_rel = "object" in typ
             state = enum is not None and STATE.search(name)
             if not skeleton or is_rel or state:
-                out.append(row("woocommerce", "merchant API", src, f"{fn} {item}", typ + (" enum" if enum is not None else ""),
+                out.append(row("woocommerce", surface, src, f"{fn} {item}", typ + (" enum" if enum is not None else ""),
                                s.get("description", "") if isinstance(s.get("description"), str) else "", woo_key(file, ln)))
             if enum is not None and (not skeleton or state):
                 eln = s.lines.get("enum") if hasattr(s, "lines") else ln
@@ -816,15 +1161,15 @@ def woo_schema_rows(cls, skeleton=False, resolve=True):
                 if isinstance(enum, PList):
                     for v, vl in zip(enum, enum.lines):
                         if isinstance(v, str):
-                            out.append(row("woocommerce", "merchant API", src, f"{fn} {item} = {v}", "enum value", "",
+                            out.append(row("woocommerce", surface, src, f"{fn} {item} = {v}", "enum value", "",
                                            woo_key(efile, vl)))
                         elif isinstance(v, Expr):
-                            out.append(row("woocommerce", "merchant API", src, f"{fn} {item} enum", "enum (expression)",
+                            out.append(row("woocommerce", surface, src, f"{fn} {item} enum", "enum (expression)",
                                            str(v), woo_key(efile, vl)))
                             if resolve and v.call:
                                 out.extend(literal_function(v.call, cls))
                 elif isinstance(enum, Expr):
-                    out.append(row("woocommerce", "merchant API", src, f"{fn} {item} enum", "enum (expression)", str(enum),
+                    out.append(row("woocommerce", surface, src, f"{fn} {item} enum", "enum (expression)", str(enum),
                                    woo_key(efile, eln or ln)))
                     for call in re.findall(r"(\$this->\w+|\b\w+)\s*\(", enum):
                         if resolve:
@@ -832,7 +1177,7 @@ def woo_schema_rows(cls, skeleton=False, resolve=True):
             walk(s.get("properties"), item + ".")
             if isinstance(s.get("items"), dict):
                 walk(s["items"].get("properties"), item + "[].")
-    walk(schema.get("properties"), "")
+    walk(props, prefix)
     return out
 
 
@@ -856,12 +1201,17 @@ def literal_function(call, cls, depth=0):
             c = parent
     else:
         rel = function_file(name)
+    owner = (cls + "::" if call.startswith("$this->") else "") + name
+    if not rel and depth == 0 and not call.startswith("$this->"):
+        rel, owner = method_file(call)       # a class's static method a selection names (create_roles)
     if not rel:
         return []
     php = PHP(rel)
     i, end = php.function(name)
     out = []
-    owner = (cls + "::" if call.startswith("$this->") else "") + name
+    roles = add_role_rows(php, i, end, rel, owner)
+    if roles:                            # the roles a function adds (add_role, add_cap): its literal arguments
+        return roles
     inc = re.search(r"include WC\(\)->plugin_path\(\) \. '/([\w/.-]+\.php)'", php.src[php.toks[i][2]:php.toks[end][2]])
     if inc:                              # the list is the file the function includes: its returned array
         php, i, end = PHP(inc.group(1)), 0, None
@@ -881,6 +1231,186 @@ def literal_function(call, cls, depth=0):
         if php.toks[i][0] == "id" and php.t(i + 1) == "(" and php.t(i - 1) not in ("function", "->", "::"):
             out += literal_function(php.t(i), cls, depth + 1)
         i += 1
+    return out
+
+
+def method_file(call):
+    """(file, `Class::method`) of the one class method of the release (includes/, src/) a name, or `Class::name`,
+    names; (None, None) where none or several do."""
+    cname, _, name = call.rpartition("::")
+    hits = []
+    for f in sorted(glob.glob(os.path.join(WOO, "includes/**/*.php"), recursive=True) +
+                    glob.glob(os.path.join(WOO, "src/**/*.php"), recursive=True)):
+        src = open(f, encoding="utf-8", errors="replace").read()
+        if re.search(rf"^\s*(?:public |protected |private |static |final )*function {re.escape(name)}\s*\(", src, re.M):
+            c = re.search(r"^\s*(?:abstract |final )?class (\w+)", src, re.M)
+            if c and (not cname or c.group(1) == cname):
+                hits.append((os.path.relpath(f, WOO), f"{c.group(1)}::{name}"))
+    return hits[0] if len(hits) == 1 else (None, None)
+
+
+def add_role_rows(php, i, end, rel, owner):
+    """The roles a function's body adds, as far as literal: each add_role( '<slug>', '<name>', array( '<cap>' => true,
+    … ) ) as the role (its name as description) and each capability it grants; each $wp_roles->add_cap( '<role>', … )
+    as the role it adds capabilities to, with the expression it adds."""
+    out = []
+    while i < end:
+        if php.t(i) == "add_role" and php.t(i + 1) == "(" and php.t(i - 1) not in ("function", "::"):
+            slug, j = php.value(i + 2)
+            ln = php.line(i + 2)
+            name, j = php.value(j + 1) if php.t(j) == "," else ("", j)
+            caps, j = php.value(j + 1) if php.t(j) == "," else (None, j)
+            if isinstance(slug, str) and not isinstance(slug, Expr):
+                out.append(row("woocommerce", "code", rel, f"{owner} {slug}", "role (add_role)",
+                               name if isinstance(name, str) else "", woo_key(rel, ln)))
+                if isinstance(caps, PDict):
+                    for c, granted in caps.items():
+                        out.append(row("woocommerce", "code", rel, f"{owner} {slug}.{c}", "role capability (add_role)",
+                                       str(granted).lower() if isinstance(granted, bool) else str(granted),
+                                       woo_key(rel, caps.lines[c])))
+            i = j
+            continue
+        if php.t(i) == "add_cap" and php.t(i - 1) == "->" and php.t(i + 1) == "(":
+            role_, j = php.value(i + 2)
+            cap, _ = php.value(j + 1) if php.t(j) == "," else ("", j)
+            if isinstance(role_, str) and not isinstance(role_, Expr):
+                out.append(row("woocommerce", "code", rel, f"{owner} {role_}", f"role (add_cap: {cap})", "",
+                               woo_key(rel, php.line(i + 2))))
+        i += 1
+    return out
+
+
+# --- WooCommerce: the Store API's cart routes and their schema classes ------------------------------------------------
+
+STORE_ROUTES = "src/StoreApi/Routes/V1"
+STORE_SCHEMAS = "src/StoreApi/Schemas/V1"
+
+
+def php_const(cls, name, depth=0):
+    """(value, file, line) of a class constant a class or its parents define literally, or (None, None, None)."""
+    rel, parent = class_file(cls)
+    if not rel or depth > 6:
+        return None, None, None
+    src = open(os.path.join(WOO, rel), encoding="utf-8").read()
+    m = re.search(rf"^\s*const {name}\s*=\s*'([^']*)'", src, re.M)
+    if m:
+        return m.group(1), rel, src[:m.start(1)].count("\n") + 1
+    return php_const(parent, name, depth + 1) if parent else (None, None, None)
+
+
+def schema_classes():
+    """{IDENTIFIER: class} of the Store API's schema classes (each one's const IDENTIFIER)."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(WOO, STORE_SCHEMAS, "*.php"))):
+        src = open(f, encoding="utf-8").read()
+        c = re.search(r"^\s*(?:abstract |final )?class (\w+)", src, re.M)
+        m = re.search(r"^\s*const IDENTIFIER\s*=\s*'([^']*)'", src, re.M)
+        if c and m:
+            out[m.group(1)] = c.group(1)
+    return out
+
+
+def method_array(cls, method, depth=0):
+    """(the literal array a method returns, the class that defines it): `return [ … ]`, or `return array_merge( … )`
+    of literal arrays and parent::<method>() (or a variable assigned from it), each property keeping its file and
+    line."""
+    rel, parent = class_file(cls)
+    if not rel or depth > 6:
+        return None, None
+    php = PHP(rel)
+    span = php.function(method)
+    if not span:
+        return method_array(parent, method, depth + 1) if parent else (None, None)
+    i, end = span
+    vars_ = {}
+    while i < end:
+        if php.toks[i][0] == "var" and php.t(i + 1) == "=" and php.t(i + 2) == "parent" and php.t(i + 3) == "::":
+            vars_[php.t(i)] = "parent"
+        if php.t(i) == "return":
+            if php.t(i + 1) == "[" or php.t(i + 1).lower() == "array" and php.t(i + 2) == "(":
+                arr, _ = php.value(i + 1)
+                return (arr if isinstance(arr, PDict) else PDict()), cls
+            if php.t(i + 1) == "array_merge" and php.t(i + 2) == "(":
+                merged = PDict()
+                merged.lines, merged.files = {}, {}
+                a = i + 3
+                while php.t(a) not in (")", ""):
+                    if php.t(a) == "parent" and php.t(a + 1) == "::" or vars_.get(php.t(a)) == "parent":
+                        base_, _ = method_array(parent, method, depth + 1)
+                        if isinstance(base_, PDict):
+                            for k, v in base_.items():
+                                merged[k] = v
+                                merged.lines[k] = base_.lines[k]
+                                merged.files[k] = (getattr(base_, "files", {}) or {}).get(k) or base_.file
+                        arg, a = php.value(a)
+                    else:
+                        arg, a = php.value(a)
+                        if isinstance(arg, PDict):
+                            for k, v in arg.items():
+                                merged[k] = v
+                                merged.lines[k] = arg.lines[k]
+                                merged.files[k] = arg.file
+                    if php.t(a) == ",":
+                        a += 1
+                merged.file = rel
+                return merged, cls
+        i += 1
+    return None, cls
+
+
+def store_cart_rows():
+    """The Store API's cart routes (src/StoreApi/Routes/V1/Cart*.php), as far as they are literal: each route's path
+    (get_path_regex), its arguments (get_args' `args`), and its schema class (its SCHEMA_TYPE, the schema class whose
+    IDENTIFIER it is); then each schema class a cart route names, and each its constructor gets from the controller
+    (`$this->x = $this->controller->get( <Class>::IDENTIFIER )`), by get_properties, read as a literal array."""
+    out, todo, done = [], [], set()
+    ids = schema_classes()
+    for f in sorted(glob.glob(os.path.join(WOO, STORE_ROUTES, "Cart*.php"))):
+        rel = os.path.relpath(f, WOO)
+        src = open(f, encoding="utf-8").read()
+        cls = re.search(r"^\s*class (\w+)", src, re.M).group(1)
+        ident, _, _ = php_const(cls, "IDENTIFIER")
+        stype, sfile, sline = php_const(cls, "SCHEMA_TYPE")
+        php = PHP(rel)
+        span = php.function("get_path_regex")
+        if span:
+            i, end = span
+            while i < end and php.t(i) != "return":
+                i += 1
+            path, _ = php.value(i + 1)
+            if isinstance(path, str) and not isinstance(path, Expr):
+                out.append(row("woocommerce", "Store API", f"{cls} ({ident})", f"{cls}::get_path_regex {path}",
+                               f"route ({ident}; schema {stype})", "", woo_key(rel, php.line(i + 1))))
+        if stype in ids:
+            todo.append(ids[stype])
+        span = php.function("get_args")
+        if span:
+            i, end = span
+            while i < end and php.t(i) != "return":
+                i += 1
+            eps, _ = php.value(i + 1)
+            # a list of endpoints, with `schema` and `allow_batch` beside them (a PHP array of both kinds)
+            for ep in (eps.values() if isinstance(eps, PDict) else eps if isinstance(eps, PList) else []):
+                if not isinstance(ep, PDict) or not ({"methods", "args"} & set(ep)):
+                    continue
+                meth = ep.get("methods")
+                if isinstance(meth, (str, Expr)):
+                    out.append(row("woocommerce", "Store API", f"{cls} ({ident})", f"{cls}::get_args methods",
+                                   f"methods ({meth})", "", woo_key(rel, ep.lines["methods"])))
+                out += woo_props_rows(ep.get("args"), "", f"{cls}::get_args", f"{cls} ({ident})", surface="Store API")
+    while todo:
+        cls = todo.pop(0)
+        if cls in done:
+            continue
+        done.add(cls)
+        props, owner = method_array(cls, "get_properties")
+        rel, _ = class_file(cls)
+        ident = next((k for k, v in ids.items() if v == cls), "")
+        src_ = f"{cls} ({ident})" + (f", get_properties of {owner}" if owner and owner != cls else "")
+        out += woo_props_rows(props, "", f"{cls}::get_properties", src_, surface="Store API")
+        text = open(os.path.join(WOO, rel), encoding="utf-8").read()
+        for m in re.finditer(r"\$this->controller->get\(\s*(\w+)::IDENTIFIER\s*\)", text):
+            todo.append(m.group(1))
     return out
 
 
@@ -991,10 +1521,13 @@ def read_select(files):
     return sel
 
 
-def extract(platform, sel):
+def extract(platform, sel, unread=None):
+    """The rows the selection's identifiers of a platform name, each by its reader. `unread`, a list, gets each
+    (platform, reader, identifier) no reader reads, or whose reader finds nothing."""
     s = sel.get(platform, {})
     ids = lambda reader: [r["identifier"] for r in s.get(reader, [])]
     out = []
+    miss = unread if unread is not None else []
     if platform == "shopify":
         by_folder = collections.defaultdict(dict)
         for r in s.get("gql", []):
@@ -1013,8 +1546,6 @@ def extract(platform, sel):
             out += [r for r in sh_topics() if r[2] != "admin-graphql-schema/2026-10"]
         if s.get("scopes"):
             out += sh_scopes() + sh_permission_tree()
-        if "business-entity-types" in ids("list"):
-            out += sh_business_entity_types()
     elif platform == "salla":
         if s.get("openapi"):
             out += salla_ops(select=set(ids("openapi")))
@@ -1041,7 +1572,11 @@ def extract(platform, sel):
         for cls in ids("schema"):
             out += woo_schema_rows(cls)
         for fn in ids("function"):
-            out += literal_function(fn, None)
+            _done_fn.clear()
+            got = literal_function(fn, None)
+            if not got:
+                miss.append((platform, "function", fn))
+            out += got
         if s.get("topics"):
             out += woo_topics()
         if s.get("table"):
@@ -1050,13 +1585,33 @@ def extract(platform, sel):
             out += opc_answers("woocommerce", ids("answer"))
         if s.get("scopes"):
             out += woo_scopes()
+        for r in s.get("store-api", []):
+            if r["identifier"] in ("cart", "all"):
+                out += store_cart_rows()
+            else:
+                miss.append((platform, "store-api", r["identifier"]))
     elif platform == "bigcommerce":
         if s.get("answer"):
             out += opc_answers("bigcommerce", ids("answer"))
-        if "payment-gateways" in ids("list"):
-            out += bc_gateways()
-        if "contracting-entities" in ids("list"):
-            out += bc_contracting()
+    for ident in ids("list"):
+        got = list_rows(platform, ident)
+        if not got:
+            miss.append((platform, "list", ident))
+        out += got or []
+    if s.get("topic"):
+        want = set(ids("topic"))
+        got = topic_rows(platform, want)
+        named = {r[3].split(" ", 1)[1].split(" = ", 1)[0] for r in got}
+        miss += [(platform, "topic", t) for t in sorted(want - named)]
+        out += got
+    for ident in ids("page"):
+        got = page_rows(platform, ident)
+        if not got:
+            miss.append((platform, "page", ident))
+        out += got
+    known = {"gql", "delivery", "topics", "scopes", "list", "topic", "page", "openapi", "answer", "structure-answer",
+             "schema", "function", "table", "store-api"}
+    miss += [(platform, rd, r["identifier"]) for rd in s if rd not in known for r in s[rd]]
     return dedupe(out)
 
 
@@ -1162,9 +1717,12 @@ def show(record, part, plats, out=None):
     for r in rows_:
         sel[r["platform"]][r["reader"]].append(r)
     out.write("\t".join(COLS) + "\n")
+    unread = []
     for p in plats:
-        for r in extract(p, sel):
+        for r in extract(p, sel, unread):
             out.write("\t".join(K.esc(x) for x in r) + "\n")
+    for p, rd, ident in unread:
+        print(f"not read: {p} {rd} {ident}", file=sys.stderr)
     return 0
 
 
@@ -1191,14 +1749,17 @@ def main(argv):
     else:
         files = a["--select"] or sorted(glob.glob(os.path.join(DOMAIN, "select/*.tsv")))
         sel = read_select(files)
+        unread = []
         for p in plats:
-            rows = extract(p, sel)
+            rows = extract(p, sel, unread)
             write(os.path.join(DOMAIN, "extract", f"{p}.tsv"), rows)
             for r in rows:
                 summary[(p, r[1])] += 1
             print(f"{p}\t{len(rows)} rows -> studies/class-model/domain/extract/{p}.tsv")
     for (p, s_), n in sorted(summary.items()):
         print(f"  {p}\t{s_}\t{n}")
+    for p, rd, ident in (unread if "--skeleton" not in a else []):
+        print(f"not read: {p} {rd} {ident}", file=sys.stderr)
     return 0
 
 

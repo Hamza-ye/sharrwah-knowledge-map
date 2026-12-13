@@ -86,7 +86,6 @@ shopify	list	business-entity-types		OMM	reading (the coordinator's ruling of 13 
 salla	openapi	GET /apps/{app_id}/subscriptions		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: an app's subscriptions
 salla	openapi	POST /apps/subscriptions/{subscription_id}/renew		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: renewing a subscription
 salla	openapi	POST /apps/balance		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: an app's balance
-salla	openapi	POST /admin/v2/subscriptions/{subscription_id}/charge		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: charging a subscription
 salla	answer	GET api.salla.dev/admin/v2/marketplace/merchant/subscriptions		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: the merchant's app subscriptions, as answered
 salla	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the scope and permission lists (portal-app-scopes, staff-permission-groups; design:38)
 zid	answer	GET hermod.zid.sa/v1/managers/market/apps/active		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: the store's active apps, as answered (whether it states charges is for the agent to read)

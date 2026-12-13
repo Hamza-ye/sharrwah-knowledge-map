@@ -208,6 +208,32 @@ def main():
     else:
         print(f"skipped: observed-sh's check.py --cite needs its setup (no {py})")
 
+    # the readers the seven records need (13 December)
+    tax = "structures/shopify/product-taxonomy/v2026-10/categories/ap.jsonl"
+    check("a view file in a folder under its structure's label is a view (its meta.json above names it)",
+          (K.view_rows(tax), K.view_rows("structures/shopify/product-taxonomy/v2026-10/no-such.jsonl")), (True, False))
+    at, r = next(iter(K.view_index("observed-sh", K.head("observed-sh"), tax).items()))
+    k = K.key("observed-sh", tax, at, inside="/full_name", sha=K.json_sha(r["full_name"]))
+    check("a view row read as an instance: the path its at and --in spell",
+          ok({"item": "v2026-10/categories/ap.jsonl $.verticals[].categories[].full_name", "type": "string", "key": k}), True)
+    check("MUST FAIL: the same value named at another path",
+          ok({"item": "v2026-10/categories/ap.jsonl $.categories[].full_name", "type": "string", "key": k}), False)
+    check("MUST FAIL: the same value named in another vertical's file",
+          ok({"item": "v2026-10/categories/aa.jsonl $.verticals[].categories[].full_name", "type": "string", "key": k}), False)
+    check("an item with a price in it is no instance", K.source_kind({"repo": "observed-sa", "path": "x", "loc": "/0"},
+                                                                      "en-sa Basic at $27 a month"), "list")
+    # a file a run lists for two calls (the same bytes answered with and without a trailing slash)
+    run = "zid/raw/runs/20261028T160128Z-dashboard-routes-rest-en"
+    f = "answers/hermod.zid.sa/v1/managers/store/customers/438d1c0f35825cc606084133b50d53af8cb0a9fdcad4f137f90bc4f0ce3abdad.json"
+    doc = K.json_file("other-product-class", K.head("other-product-class"), f"{run}/{f}")
+    if True:
+        ck = K.key("other-product-class", f"{run}/{f}", "/customers", sha=K.json_sha(doc["customers"]))
+        check("an answer the run lists for two calls is either call's",
+              [ok({"item": f"GET hermod.zid.sa/v1/managers/store/customers{x} $.customers", "type": "array", "key": ck})
+               for x in ("", "/")], [True, True])
+        check("MUST FAIL: an answer named for a call the run does not list for it",
+              ok({"item": "GET hermod.zid.sa/v1/managers/store/orders $.customers", "type": "array", "key": ck}), False)
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
