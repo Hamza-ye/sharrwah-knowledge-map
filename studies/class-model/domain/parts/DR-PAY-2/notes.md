@@ -6,7 +6,7 @@
 - Salla: the answers `GET api.salla.dev/admin/v2/store-wallet/wallet/summary` and `GET api.salla.dev/admin/v2/store-wallet/transactions/by-source/wallet` (the merchant run of 8 October and the public demo run of 9 October). The Merchant API's `GET /settlements/instant`, `POST /settlements/instant` and `PUT /settlements/instant/{id}`.
 - Zid: statements only. The answers `GET hermod.zid.sa/v1/managers/store/zidpay/details` and `.../zidpay/profile` were read and not used (see below).
 - WooCommerce: the answer `* GET ?rest_route=/wc/v3/payments/deposits/overview-all` (the WooPayments extension, run of 29 October).
-- BigCommerce: nothing was selected for this record.
+- BigCommerce: nothing was selected for this record in the first run. The added pass (b′) cites its statements on BigCommerce Payments, by key in each row's evidence.
 
 ## cap_ids (a reading)
 
@@ -32,7 +32,7 @@
 
 ## Class items Shopify alone holds
 
-10 rows: DRF-PAY-20, DRF-PAY-21, DRF-PAY-22, DRF-PAY-23, DRF-PAY-24, DRF-PAY-25, DRF-PAY-26, DRF-PAY-27, DRS-PAY-10 and DRS-PAY-11. The first, fourth and eighth joined Salla's store wallet movement until the review; they are Shopify's alone now.
+12 rows: DRF-PAY-20, DRF-PAY-21, DRF-PAY-22, DRF-PAY-23, DRF-PAY-24, DRF-PAY-25, DRF-PAY-26, DRF-PAY-27, DRS-PAY-10 and DRS-PAY-11; and, from the added pass, DRR-PAY-61 and DRR-PAY-62. The first, fourth and eighth joined Salla's store wallet movement until the review; they are Shopify's alone now.
 
 ## Extract rows left at their keys
 
@@ -63,12 +63,24 @@ The basis names each holder's group (re-based on 13 December). No `meanings` cha
 - DRR-PAY-12 (declared meaning: salla, zid; same): the buyer pays by bank transfer into the merchant's own account, shown at checkout.
 - DRR-PAY-14 (role: shopify, zid; same): Shopify's reserved-funds type is described by its name alone.
 
+## Readings of the added pass (b′)
+
+The pass changed no other run's cell. It filled empty cells and revised `basis` and `meanings` to take the new holders in.
+
+- DRR-PAY-8 (declared meaning: shopify, salla, zid, woocommerce; same): WooCommerce states that the payment amount, minus its fees, is added to the account balance. That balance sits in a Stripe account connected to WooPayments (DRR-PAY-60), and Shopify's own terms put the funds with the processor (DRR-PAY-60). Reading "a balance the platform holds" as the balance of the platform's payment service, whoever keeps the funds, is this row's reading.
+- DRR-PAY-13 (declared meaning: salla, shopify; same): Shopify states that providers such as PayPal have their own ways of moving funds from the customer to the merchant.
+- DRR-PAY-14 (role: shopify, zid, woocommerce; differ, changed in this pass from same): WooCommerce states that Stripe, not WooPayments, applies and manages reserves, which protect the processor. Shopify and Zid name the platform's own reserve.
+- DRR-PAY-15 (declared meaning: zid, shopify, woocommerce; role: bigcommerce; differ): Zid holds funds itself; Shopify's review can bring payout holds, reserves or delays; at WooCommerce, Stripe decides whether to withhold the balance; BigCommerce's help asks why funds are held or unavailable for payout. BigCommerce's cite key names the question's line, not its answer's, so only the question is cited, and BigCommerce is joined by role.
+- DRR-PAY-60 (declared meaning: shopify, woocommerce; role: bigcommerce; same): the payment processor processes and settles the platform's own payments. Shopify registers the merchant for processor accounts and states the processor settles; WooCommerce opens a Stripe Express account for the merchant; BigCommerce Payments is built on PayPal's infrastructure, which does not state settlement, so BigCommerce is role.
+- DRR-PAY-61 and DRR-PAY-62 (Shopify alone): Shopify's security interest over the funds, and a processor's hold on a creditor's notice. Shopify's statement that a Managed Markets order's money is held in a Global-e account is written by the other part in the market's record (DRR-MKS-4), so it is not written here; the id after DRR-PAY-62 is left unused. DRR-PAY-64 (WooCommerce alone): a negative balance recovered from the bank account.
+
 ## Question 1: the money's path from the buyer to the merchant
 
 - **An electronic payment through the platform's own payments** (Shopify Payments, Salla Payments, ZidPay, WooPayments):
   - The payment is recorded as a transaction: Shopify and Salla describe it, and Zid's is seen in an instance (DRF-PAY-1, DRF-PAY-4, DRF-PAY-9). No WooPayments transaction is held.
-  - Shopify, Salla and Zid state that the money goes first to a balance the platform holds for the merchant (DRR-PAY-8). The balance is held for those three by their descriptions, and for WooCommerce in an instance (DRF-PAY-17).
-  - Shopify and Zid state that the processing fee is deducted before the money reaches the balance (DRR-PAY-40). Salla and WooCommerce hold nothing on it in these rows.
+  - Shopify, Salla, Zid and WooCommerce state that the money goes first to a balance for the merchant (DRR-PAY-8). The balance is held for the first three by their descriptions, and for WooCommerce in an instance (DRF-PAY-17).
+  - Shopify, WooCommerce and BigCommerce name a payment processor behind their own payments: Shopify's processors settle, in processor accounts opened for the merchant; WooCommerce's is a Stripe account; BigCommerce's is built on PayPal (DRR-PAY-60). Shopify routes each payment to a processor, as the merchant's agent (DRA-PAY-13), and in some countries acts as payment facilitator for the acquirer (DRA-PAY-14).
+  - Shopify, Zid and WooCommerce state that the processing fee is deducted before the money reaches the balance (DRR-PAY-40); Shopify states the processor collects it on Shopify's behalf (DRR-PAY-75). Salla holds nothing on it in these rows.
   - Shopify links each movement to the transaction behind it (DRF-PAY-24) and to the payout it is paid out in (DRF-PAY-26); Zid's transaction names its deposit (DRF-PAY-69). The payout goes to a bank account (DRF-PAY-33).
   - The balance is named as the Shopify Payments account's, Salla's electronic payments balance (a wallet of its own in the answer, with fees and tax counted, DRF-PAY-61, and frozen in the instance, DRS-PAY-27), the merchant's balance at ZidPay, and the WooPayments account's.
 - **Cash on delivery:**
@@ -77,23 +89,30 @@ The basis names each holder's group (re-based on 13 December). No `meanings` cha
   - Under the merchant's own carrier contract, Salla states that it is settled between the merchant and the carrier (DRR-PAY-10).
   - Under Zid's service, the merchant takes nothing directly from the carrier (DRR-PAY-11).
 - **Bank transfer:** the buyer pays into the merchant's own bank account, shown at checkout, and no platform balance is named (DRR-PAY-12).
-- **Pay-later and some other providers:** the provider collects, pays the merchant under its own agreement (DRR-PAY-13, DRR-PAY-32), sets its own fees (DRR-PAY-49), and takes refunds from its own side (DRR-PAY-5).
-- **Holds on the path:** a reserve, at Shopify and Zid (DRR-PAY-14); holds for suspicious payments or chargebacks, at Zid (DRR-PAY-15); and Salla's amounts held for a dropshipping partner (DRF-PAY-28).
+- **Pay-later and some other providers:** at Salla, the provider collects, pays the merchant under its own agreement (DRR-PAY-13, DRR-PAY-32), sets its own fees (DRR-PAY-49), and takes refunds from its own side (DRR-PAY-5). Shopify states that providers such as PayPal move the funds by their own means (DRR-PAY-13).
+- **Installments through the platform's own payments:** Shopify and BigCommerce pay the merchant the full amount, in Shopify's payouts, while the buyer owes the lender (DRR-PAY-69).
+- **An order sold through a cross-border partner:** Shopify's payments hold the money in Global-e's account (DRR-MKS-4, the market's record).
+- **Holds on the path:** a reserve, at Shopify and Zid, and at WooCommerce by Stripe (DRR-PAY-14); holds for risk, chargebacks or suspicious payments, at Zid, Shopify and WooCommerce, and BigCommerce by role (DRR-PAY-15); a processor's hold on a creditor's notice, at Shopify (DRR-PAY-62); Shopify's security interest over the funds (DRR-PAY-61); Salla's amounts held for a dropshipping partner (DRF-PAY-28); and, at WooCommerce, a negative balance recovered from the bank account (DRR-PAY-64).
 - **Not on the path of sales proceeds:** Salla's store balance, which Salla states is for its own services (DRF-PAY-19), with its deposits (DRF-PAY-56 to DRF-PAY-59).
 - **Events:** these rows name none. The events that mark each step are the money events' record, kept by another part.
-- **WooCommerce:** no WooPayments transaction was captured. WooCommerce's path is held only from the balance on (DRF-PAY-17, DRF-PAY-18).
-- **BigCommerce:** these rows hold nothing of its path. That is true of the rows, not of the platform: the selection took none of BigCommerce's statements (below).
-- Open on question 1: DRR-PAY-10, DRR-PAY-11, DRR-PAY-13, DRR-PAY-15, DRF-PAY-24, DRF-PAY-26, DRF-PAY-28, DRF-PAY-60, DRF-PAY-61 and DRS-PAY-27.
+- **WooCommerce:** no WooPayments transaction was captured. WooCommerce's path is held from the Stripe account and the balance on (DRR-PAY-60, DRR-PAY-8, DRF-PAY-17, DRF-PAY-18).
+- **BigCommerce:** its own payments are built on PayPal (DRR-PAY-60), first payments wait up to 21 days before payout (DRR-PAY-30), and payments taken outside it are recorded as transactions (DR-PAY-1). No BigCommerce balance is cited: its statements that balance and payout reporting are in its Money Dashboard (BC-C-025/where/BC-S-0141, BC-C-025/reason/BC-S-0149) have no cite key.
+- Open on question 1: DRR-PAY-10, DRR-PAY-11, DRF-PAY-24, DRF-PAY-26, DRF-PAY-28, DRF-PAY-60, DRF-PAY-61, DRS-PAY-27, DRR-PAY-61, DRR-PAY-62, DRR-PAY-64 and DRA-PAY-13.
 
 ## What the evidence did not allow
 
 - Zid's statement that it may hold funds for repeated chargebacks (ZD-S-0581) is cited in DRR-PAY-15 by a phrase.
 - Salla's statement S01-SA-161 lists the withdrawal of the store balance and the transfer of the electronic payments balance as needing verification. DRR-PAY-16 cites the first, and DRR-PAY-26 carries the condition for payouts.
 
-## What BigCommerce's and WooCommerce's cells reflect
+## What the added pass read and found
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The added pass read every (b′) statement of `select/money-PAY-statements.tsv`: 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
+- Across DR-PAY-1 to DR-PAY-5 it cited 106 statements: 30 fill a cell of an existing row (24 rows), and 76 support the 39 rows it added. The other 1,237 were left: most concern payment methods, wallets, providers' lists, point of sale, cards, credit, bill pay, accounting apps, the providers' connection, the money events and the scopes, which belong to other records or to none of this run.
+- A `not held` in a BigCommerce or WooCommerce cell now says that neither the extract rows nor the (b′) statements hold the item. It still says nothing of what those platforms hold beyond both.
+- For this record:
+  - BigCommerce: 2 statements cited, 1 in a cell (DRR-PAY-15) and 1 in a new row (DRR-PAY-60).
+  - WooCommerce: 6 statements cited, 4 in cells (DRR-PAY-8, DRR-PAY-14, DRR-PAY-15) and 2 in new rows (DRR-PAY-60, DRR-PAY-64). Its statement that a negative balance from fraud or chargebacks is the merchant's to bear (WC-C-007/responsible/WC-S-0650) has no cite key.
+  - Shopify: 7 statements cited, 2 in cells (DRR-PAY-13, DRR-PAY-15) and 5 in new rows (DRR-PAY-60 to DRR-PAY-62). Its Global-e statements are the market's record's (DRR-MKS-4). Shopify's statements on the reserve's terms (an expiry date, terms sent by email, no interest on held funds) are held by DRR-PAY-14's Shopify cell and were left.
 
 ## Proposed records
 
@@ -102,8 +121,10 @@ The basis names each holder's group (re-based on 13 December). No `meanings` cha
   - Shopify's `ShopifyPaymentsAccount`, ZidPay's `zidpay/details` and WooPayments' `payments/accounts` each have an id of their own.
   - Each holds the account's country, default currency, payout settings, statement descriptors and onboarding state.
   - Its balance is here and its payout settings are in DR-PAY-3. Its owner and verification fields are the owner's record's.
+- **The platform's money account for the merchant** (Shopify Balance): Shopify states it is a money management account the merchant receives on activating Shopify Payments, where payouts arrive earlier than at a bank (DRR-PAY-70), from which Capital repayments are withdrawn, and which closes if Shopify Payments is deactivated. It is not the payments balance (DRF-PAY-17).
 - **The dispute:**
   - Shopify's `ShopifyPaymentsDispute` has an id, an amount, an evidence deadline and states.
   - Zid's `zidpay/details` answer has `chargebacks[]`, and its dashboard has a chargeback dispute route.
   - Salla shows the share of payments held by issuing banks for disputes.
-  - The money a lost dispute takes is in DR-PAY-4 (DRR-PAY-46).
+  - The money a lost dispute takes is in DR-PAY-4 (DRR-PAY-46), and the amount taken when the chargeback is made (DRR-PAY-78).
+  - The added pass found WooCommerce's statements on disputes too: a dispute is a cardholder contesting a payment, the card issuer decides it, and the amount and a fee are withdrawn at once.

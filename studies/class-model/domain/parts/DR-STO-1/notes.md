@@ -1,4 +1,4 @@
-# DR-STO-1, the store's owner and business entity: the money-bearing parts (part OMM, first run)
+# DR-STO-1, the store's owner and business entity: the money-bearing parts (part OMM, first run; part OMX-b, the added pass)
 
 This run writes only what payments or payouts name of the owner and the business entity, and the conditions the platforms state on them before the store takes payments. Later runs extend this folder with the rest of the record.
 
@@ -19,8 +19,8 @@ From `select/money.tsv`, part OMM, for this record:
 
 ## Counts
 
-- Rows: 1 record, 10 fields, 2 states, 8 rules, 3 actors, 2 qualities.
-- Class items Shopify alone holds: 3 (DRF-STO-6, DRF-STO-8, DRR-STO-8).
+- Rows: 1 record, 10 fields, 2 states, 14 rules, 6 actors, 1 setting, 4 qualities. The added pass added DRR-STO-9 to DRR-STO-14, DRA-STO-4 to DRA-STO-6, DRT-STO-1, DRQ-STO-3 and DRQ-STO-4, and filled Shopify's and WooCommerce's cells of DRR-STO-1, and Shopify's of DRR-STO-2 and DRA-STO-1.
+- Class items Shopify alone holds: 13 (DRF-STO-6, DRF-STO-8, DRR-STO-8, DRR-STO-9 to DRR-STO-14, DRA-STO-5, DRA-STO-6, DRT-STO-1; and the quality DRQ-STO-4).
 - Extract rows of this record's identifiers: 1,887, of which 1,779 are the Salla verification answer's JSON paths, most of them its form's markup. 21 are cited here; 1,866 stay in `extract/` at their keys. The 16 rows of `ShopifyPaymentsAccount` are counted apart, as PAY's.
 
 ## Readings, for the review
@@ -39,26 +39,42 @@ From `select/money.tsv`, part OMM, for this record:
   - DRA-STO-2 (`same`: Salla states that Absher sends a text to the owner's number, Zid that the owner verifies with Nafath; neither declares the other's step).
 - **Records not paired by name:** BigCommerce's contracting entity (DRF-STO-9) is the platform's own company that a merchant in each country contracts with. It isn't the merchant's business entity, and it isn't paired with Shopify's `BusinessEntity`.
 
+## The added pass: readings, for the review
+
+- **DRR-STO-1**, now `declared meaning: shopify, salla, zid, woocommerce`, `same`: Shopify "Before you can use the Payment Services, you need to pass our identity and KYC checks." (`SH-C-068/decides/SH-S-0132`); WooCommerce "we must gather certain information from you before you’ll be able to use WooPayments." (`WC-C-009/decides/WC-S-0516`). Both state a verification as a condition of the platform's own payments, as Salla's and Zid's do.
+- **DRR-STO-2**, Shopify added by `role` beside Salla and Zid, `same`: "it determines the information that you need to provide for financial services such as Shopify Payments" (`SH-C-004/responsible/SH-S-0248`). The business entity, not its type and country by name, is what Shopify says determines it.
+- **DRA-STO-1**, Shopify added to the `declared meaning` group, `differ` as before: Shopify evaluates the business when it applies and monitors risk throughout (`SH-C-068/decides/SH-S-0331`).
+- **DRA-STO-4**, `declared meaning: shopify, woocommerce`, `same` (computes established; neither Salla nor Zid holds it in these rows): an outside processor verifies the merchant's identity and business before the platform's payments are active. Shopify in China, through a WorldFirst account (`S02-SH-582`); WooCommerce, through a Stripe Express account (`WC-C-009/where/WC-S-0504`). DRA-STO-2 (a government identity service, Salla and Zid) is a different outside party, and is not joined to it.
+- **Seen, not cited:** WooCommerce's WooPayments onboarding answer lists a step `business_verification` (`WC-E-1ef364aa`, an instance); DRA-STO-4 rests on the statement.
+- **Statements with no `cite_key`:** Shopify's business entity form requires `legalEntity.registeredBusinessName` and `legalEntity.governmentIdentifiers` (`SH-C-004/decides/SH-S-7186`, `SH-S-7187`), and its entity types (`SH-S-7189` to `SH-S-7191`); DRF-STO-1 holds the types from the admin's answer.
+- **Left to PAY:** `SH-C-068/decides/SH-S-0332` (payout holds, reserves or payout delays after a review) and `SH-C-063/decides/SH-S-6120` (the scope of `ShopifyPaymentsMerchantCategoryCode`, a member of the payments account's records).
+
 ## The coordinator's questions
 
 **Question 4, payouts, as far as the owner's record reaches.**
 - **Paid to:** Salla's verification collects the bank account, with IBAN, holder, account type and certificate, and Zid's a bank certificate (DRF-STO-7). Shopify's business entity points to its payments account (DRF-STO-6), whose bank accounts and payouts are PAY's records. Shopify's payout names its business entity (`ShopifyPaymentsPayout.businessEntity`), a field of the payout and so PAY's.
+- **Paid to, by entity (Shopify):** each business entity has its own payments account, payout currency and bank account (DRR-STO-14); selling from several entities needs Shopify Payments and the Plus or Enterprise plan (DRT-STO-1), with a market for each entity (DRR-MKS-3).
 - **Schedule:** not answered by these rows.
 - **Conditions stated before the store takes payments:**
   - a verification as a condition of activating electronic payments (DRR-STO-1), its documents set by the entity's type and country (DRR-STO-2);
   - on Zid, a commercial registration only to connect payment gateways (DRR-STO-3), only those permitted to make and receive payments in their own country (DRR-STO-4), and one published product matching the activity (DRR-STO-5);
   - on Salla, the beneficial owners and the managers named (DRR-STO-6), and an individual verifying with the owner's freelance document, for Saudi citizens only (DRR-STO-7);
-  - a government identity service verifies the owner (DRA-STO-2), and the platform reviews or updates the result (DRA-STO-1).
-- **Conditions before a payout itself:** not answered by these rows.
+  - a government identity service verifies the owner (DRA-STO-2), and the platform reviews or updates the result (DRA-STO-1);
+  - Shopify and WooCommerce state the same condition for their own payments (DRR-STO-1); an outside processor verifies the business before they activate (DRA-STO-4: WorldFirst for Shopify in China, Stripe for WooPayments);
+  - on Shopify, the owner completes the identity verification, in most cases (DRA-STO-6), and account features may be restricted until it is complete (DRR-STO-11); neither the merchant nor its owners may be subject to sanctions (DRR-STO-10); all financial services are deactivated before the business entity changes (DRR-STO-12).
+- **Conditions before a payout itself:** Shopify states that its payments account is put on hold, and its funds may be held, while its banking partners or processors await information on the business (DRR-STO-9). Payout holds as such are PAY's (above). Otherwise not answered by these rows.
 
-Open rows: DRF-STO-5, DRF-STO-6, DRF-STO-8, DRF-STO-9, DRS-STO-1, DRS-STO-2, DRR-STO-3, DRR-STO-4, DRR-STO-5, DRR-STO-6, DRR-STO-7, DRR-STO-8, DRA-STO-3.
+Open rows: DRF-STO-5, DRF-STO-6, DRF-STO-8, DRF-STO-9, DRS-STO-1, DRS-STO-2, DRR-STO-3 to DRR-STO-14, DRA-STO-3, DRA-STO-5, DRA-STO-6, DRT-STO-1.
 
-**Question 2, the merchant of record:** Shopify's order names the business entity responsible for it (DRF-ORD-23); this record holds the entity. Its rows state nothing else on question 2.
+**Question 2, the merchant of record:** Shopify's order names the business entity responsible for it (DRF-ORD-23); this record holds the entity. Its rows state nothing else on question 2. BigCommerce's contracting entity (DRF-STO-9) is the platform's own company, not a merchant of record.
 
 ## What BigCommerce's and WooCommerce's cells reflect
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The first run read no BigCommerce statement and none of WooCommerce's for this record. The added pass read the 269 statements of `select/money-OMM-statements.tsv` selected by rule (b′): BigCommerce 30, WooCommerce 101, Shopify 138. Their counts across DR-ORD-1, DR-STO-1 and DR-MKS-1 are in DR-ORD-1's notes.
+- In this record:
+  - WooCommerce: 3 statements were used (WC-S-0516 filled DRR-STO-1; WC-S-0504 added DRA-STO-4; WC-S-0558 added DRQ-STO-3). The others on these capabilities were reasons (regulation, trust) or onboarding steps seen in an instance.
+  - BigCommerce: none of its 30 states anything on the owner's or the business entity's records that payments name. The nearest, "You are solely responsible for your Stores and Your Materials." and that a store owner enables MCP (no `cite_key`), are not about payments. Its cells here stay `not held`, now as what its statements hold, within the selection; DRF-STO-9 comes from its contracting-entities list.
+  - Shopify: 18 statements were used: 3 filled cells, 15 added rows.
 
 ## Records proposed
 

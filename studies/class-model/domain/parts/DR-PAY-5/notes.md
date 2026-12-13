@@ -24,7 +24,7 @@
 
 ## Class items Shopify alone holds
 
-4 rows: DRF-PAY-52, DRF-PAY-53, DRF-PAY-54 and DRF-PAY-55.
+5 rows: DRF-PAY-52, DRF-PAY-54 and DRF-PAY-55; and, from the added pass, DRR-PAY-86 and DRR-PAY-87. DRF-PAY-53 is no longer Shopify's alone: the added pass found BigCommerce's settlement currency.
 
 ## Extract rows left at their keys
 
@@ -51,22 +51,39 @@ The basis names each holder's group (re-based on 13 December). No `meanings` cha
 - DRT-PAY-11 (BigCommerce alone): Shopify's `CurrencySetting.enabled` makes a currency both visible to buyers and one orders are taken in, and it is cited in DRT-PAY-8. BigCommerce keeps `enabled` and `is_transactional` apart. Whether Shopify's one flag matches `is_transactional` is not stated, so Shopify's cell here stays not held.
 - DRR-PAY-52 (declared meaning: shopify, zid; same): Shopify's rate for converting to the settlement currency, and Zid's paid amount converted at the active gateway's rate.
 
+## Readings of the added pass (b′)
+
+The pass changed no other run's cell. It filled empty cells and revised `basis` and `meanings` to take the new holders in.
+
+- DRF-PAY-53 (declared meaning: shopify, bigcommerce; same): BigCommerce's merchant sets the settlement currency at the payment provider.
+- DRR-PAY-51 (declared meaning: zid, shopify; same): at Shopify, too, the price is converted at checkout to the store's default currency and charged in it (where the buyer's currency is not taken, DRR-PAY-85).
+- DRR-PAY-52 (declared meaning: shopify, zid, bigcommerce; same): at BigCommerce with Stripe's checkout, Stripe detects the shopper's currency and converts; the rate may not be BigCommerce's.
+- DRR-PAY-53 (declared meaning: zid, woocommerce; differ, changed in this pass): Zid converts the prices on a change of currency; WooCommerce states that a change converts no amounts.
+- DRT-PAY-10 (declared meaning: shopify, salla, woocommerce; role: bigcommerce; same): WooPayments retrieves exchange rates from its server, or takes a manual rate.
+- DRR-PAY-85 (declared meaning: shopify, bigcommerce, woocommerce; same): taking the buyer's currency needs Shopify Payments or Adyen as the primary gateway at Shopify, a gateway that settles in the presentment currency at BigCommerce, and WooPayments' multi-currency at WooCommerce.
+- DRR-PAY-86 and DRR-PAY-87 (Shopify alone): the rate at the moment of each capture, refund or chargeback, a mid-market rate without markup; the store currency changed after the first sale only through support. DRR-PAY-88 and DRT-PAY-13 (WooCommerce alone): one base currency per store; how amounts are shown. DRA-PAY-16 (BigCommerce alone): a currency payments are taken in is added in the control panel only.
+
 ## Questions
 
 - Questions 1, 4 and 5 are answered in the notes of DR-PAY-2, DR-PAY-3 and DR-PAY-4. This record carries the amount and currency every money row there uses.
-- For question 5, two rows are on the money's path: the conversion of a payment in another currency (DRR-PAY-52), and the amount lost or gained by it (DRF-PAY-54).
-- At Zid, prices shown in another currency are paid in the store's base currency (DRR-PAY-51).
-- Open among these: DRF-PAY-54 and DRR-PAY-51.
+- For question 5, these rows are on the money's path: the conversion of a payment in another currency (DRR-PAY-52), its rate at the time of each transaction at Shopify (DRR-PAY-86), the amount lost or gained by it (DRF-PAY-54), and the currency it is settled in (DRF-PAY-53). The conversion fees are in DR-PAY-4 (DRR-PAY-81, DRR-PAY-82).
+- At Zid and Shopify, prices shown in another currency can be paid in the store's base currency (DRR-PAY-51); taking the buyer's own currency needs a gateway that takes it, at Shopify, BigCommerce and WooCommerce (DRR-PAY-85).
+- Open among these: DRF-PAY-54 and DRR-PAY-86.
 
 ## What the evidence did not allow
 
 - Zid's statement on the store's default currency (ZD-S-0813) is now cited across its two lines, and DRT-PAY-9 holds Zid's cell.
 - Zid's statement ZD-S-0806, on where the main currency is set, now has a cite key. It names a dashboard path and is not used.
 
-## What BigCommerce's and WooCommerce's cells reflect
+## What the added pass read and found
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The added pass read every (b′) statement of `select/money-PAY-statements.tsv`: 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
+- Across DR-PAY-1 to DR-PAY-5 it cited 106 statements: 30 fill a cell of an existing row (24 rows), and 76 support the 39 rows it added. The other 1,237 were left: most concern payment methods, wallets, providers' lists, point of sale, cards, credit, bill pay, accounting apps, the providers' connection, the money events and the scopes, which belong to other records or to none of this run.
+- A `not held` in a BigCommerce or WooCommerce cell now says that neither the extract rows nor the (b′) statements hold the item. It still says nothing of what those platforms hold beyond both.
+- For this record:
+  - BigCommerce: 5 statements cited, 3 in cells (DRF-PAY-53, DRR-PAY-52) and 2 in new rows (DRR-PAY-85, DRA-PAY-16). Its statement on what a transactional currency is (BC-C-074/decides/BC-S-0402) has no cite key; DRT-PAY-11's BigCommerce cell already holds the flag.
+  - WooCommerce: 7 statements cited, 3 in cells (DRR-PAY-53, DRT-PAY-10) and 4 in new rows (DRR-PAY-85, DRR-PAY-88, DRT-PAY-13). Its base currency statements are held by DRT-PAY-9's WooCommerce cell and were left.
+  - Shopify: 5 statements cited, 1 in a cell (DRR-PAY-51) and 4 in new rows (DRR-PAY-85 to DRR-PAY-87). Its store currency and exchange rate statements are held by DRT-PAY-9 and DRT-PAY-10's Shopify cells and were left.
 
 ## Proposed record
 

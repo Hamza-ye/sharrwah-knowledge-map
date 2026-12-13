@@ -1,6 +1,8 @@
-# DR-ORD-1, the order: its money-bearing parts (part OMM, first run)
+# DR-ORD-1, the order: its money-bearing parts (part OMM, first run; part OMX-b, the added pass)
 
 This run writes only the order's amounts, totals, currencies, payment method and transaction references, payment status, the money-bearing values of its status, and what it states of a merchant of record. Later runs extend this folder with the rest of the order.
+
+The added pass (part OMX-b) read the statements of `select/money-OMM-statements.tsv` selected by rule (b′), BigCommerce's, WooCommerce's and Shopify's; what it changed here is listed under "The added pass" below.
 
 ## Identifiers used
 
@@ -19,8 +21,8 @@ Not used here, left at their keys: `woocommerce_order_items`, `woocommerce_order
 
 ## Counts
 
-- Rows: 1 record, 32 fields, 9 states, 5 rules, 1 setting, 2 actors.
-- Class items Shopify alone holds: 13 (DRF-ORD-2, DRF-ORD-22, DRF-ORD-23, DRF-ORD-29, DRF-ORD-30, DRF-ORD-31, DRS-ORD-2, DRS-ORD-3, DRS-ORD-5, DRS-ORD-8, DRR-ORD-1, DRR-ORD-2, DRA-ORD-2). In DRF-ORD-22 and DRF-ORD-23 the other platforms' order schemas are absent from their complete lists, so those two rows are `varies`, not Shopify's shape taken as the class's.
+- Rows: 1 record, 32 fields, 9 states, 7 rules, 1 setting, 2 actors (the added pass: 2 rules added, DRR-ORD-6 and DRR-ORD-7; 2 cells filled, BigCommerce's in DRF-ORD-18 and DRS-ORD-1).
+- Class items Shopify alone holds: 14 (DRF-ORD-2, DRF-ORD-22, DRF-ORD-23, DRF-ORD-29, DRF-ORD-30, DRF-ORD-31, DRS-ORD-2, DRS-ORD-3, DRS-ORD-5, DRS-ORD-8, DRR-ORD-1, DRR-ORD-2, DRR-ORD-7, DRA-ORD-2). In DRF-ORD-22 and DRF-ORD-23 the other platforms' order schemas are absent from their complete lists, so those two rows are `varies`, not Shopify's shape taken as the class's.
 - Extract rows of this record's identifiers: 1,681 (`domain_extract.py --show money --part-name OMM`, Order's share). 83 are cited here (after the review, seven more: Shopify's four state fields in DRF-ORD-20, Salla's `payment_actions`, and Zid's reseller flag and metadata in DRF-ORD-32; and three fewer: Zid's enum values `pending`, `paid` and `refunded`, since DRS-ORD-1, DRS-ORD-4 and DRS-ORD-6 now cite Zid's `payment_status`); 1,598 stay in `extract/` at their keys (the grain: fields of kind relation, money or state, and value fields a rule, state or actor row names).
 
 ## Readings, for the review
@@ -50,14 +52,34 @@ Not used here, left at their keys: `woocommerce_order_items`, `woocommerce_order
 - Salla's, Zid's and WooCommerce's order schemas name neither, at their commits (the absent cells of DRF-ORD-22 and DRF-ORD-23).
 - Salla states a partner area, "payments and selling on behalf (MoR)", for merchants selling in a target market abroad (DRA-MKS-1). It is stated on a partners' page, not on the order.
 - Zid's order states two cases where the order passes through another party: an order placed as part of a reseller transaction, with reseller metadata (DRF-ORD-32), and an order that came through a marketplace (DRF-ORD-25), whose commission the marketplace deducts (DRF-ORD-24, DRR-ORD-5). Neither field names a merchant of record.
-- The conditions under which the merchant of record is someone other than the store are stated by none of these rows. Shopify's field is nullable and says only that the app acts as merchant of record. Open rows: DRA-ORD-2, DRA-MKS-1, DRF-ORD-24, DRF-ORD-25, DRF-ORD-32.
+- Shopify's terms state that the merchant is "the seller or merchant of record for all sales through the Services", and that Shopify is not (DRR-ORD-7). Its markets page states that "most merchants act as their own merchant of record", unless another party such as Global-e is hired. So Shopify's own sources state two values for the same item, and DRR-ORD-7 is `disputed`, within Shopify.
+- The condition under which it is someone other than the store, as Shopify states it: the merchant uses Managed Markets, and Global-e becomes the merchant of record (DRA-MKS-1, with its plan, payments and country gates in DRT-MKS-1). Shopify's order field (DRF-ORD-22) is nullable and says only that an app acts as merchant of record; no row joins that field to Managed Markets.
+- BigCommerce's and WooCommerce's statements read in the added pass state nothing on an order's merchant of record. One WooCommerce statement names the company a merchant contracts with for its payments by country of residence, but it has no `cite_key` (below).
+- Rows whose status is open: DRA-ORD-2, DRF-ORD-24, DRF-ORD-25, DRF-ORD-32. DRA-MKS-1 is `varies` since the added pass.
 
 **Question 4, payouts, as far as the order reaches.** The order names no payout. It names the payment method (DRF-ORD-16), the transactions (DRF-ORD-18), and on Salla and Zid a bank account or bank for a bank transfer (DRF-ORD-26). A marketplace's commission is deducted on Zid's marketplace orders (DRF-ORD-24, DRR-ORD-5). Where payouts are paid to, and on what schedule, is not answered by these rows.
 
 ## What BigCommerce's and WooCommerce's cells reflect
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The first run read no BigCommerce statement and 4 of WooCommerce's. The added pass (part OMX-b) read every statement of `select/money-OMM-statements.tsv` selected by rule (b′): 269 in all, BigCommerce 30, WooCommerce 101 and Shopify 138. They serve this record, DR-STO-1 and DR-MKS-1 together.
+- What the pass did with them, across the three records (a statement is counted once, by what it did first):
+  - BigCommerce, 30: 5 filled a cell (2 here, 1 in DR-MKS-1, and 2 in DR-EXT-1 and DR-EXT-3, whose items are that part's), 2 added rows (DR-MKS-1), 23 left.
+  - WooCommerce, 101: 1 filled a cell (DR-STO-1), 4 added rows (1 here, 3 in DR-STO-1), 96 left.
+  - Shopify, 138: 7 filled a cell (DR-STO-1, DR-MKS-1), 32 added rows (in this record, DR-STO-1 and DR-MKS-1, and, where the item is EXT's, 7 in DR-EXT-1 to DR-EXT-3: the finance app topics, the platform's checkout, and the 60 days of orders an app reads), 99 left. A statement cited under two capabilities is two rows of the file, and is counted twice.
+- In this record: BigCommerce's order names its transactions on its orders API page (DRF-ORD-18) and its status-updated topic names the status Awaiting Payment (DRS-ORD-1). WooCommerce's bank transfer gateway puts the order on hold (DRR-ORD-6).
+- What BigCommerce's order holds beyond these, its fields and amounts, is still not held: its statements name the orders API's areas, not its fields, and no BigCommerce order schema is in the selection. A `not held` in BigCommerce's cells of the amount fields says that, not that the platform lacks them. WooCommerce's cells come from its order schema, read in the first run.
+- Left: the statements on checkout settings and pages, order storage (HPOS) and its options, the order post type's capabilities (WooCommerce's 17 `capability: …` statements gate all of the order's editing, not its money), the order statuses without a money meaning (Processing, Completed, Draft), and webhook topics already held in DR-EXT-1.
+
+## The added pass: readings, for the review
+
+- **DRF-ORD-18**, BigCommerce `role`: its orders API page says it can "Retrieve order transactions" (`BC-C-018/where/BC-S-0104`). Whether those are the platform's own transaction records or a provider's reference isn't stated; `meanings` stays `differ`.
+- **DRS-ORD-1**, BigCommerce `role`: the status Awaiting Payment is named only as an example in the description of the topic `store/order/statusUpdated` (`BC-C-018/boundary/BC-S-0108`), with no description of its own. `meanings` stays `same`, and the row stays established on the other four.
+- **DRR-ORD-6**, `role: shopify, woocommerce`, `differ`: Shopify marks orders with manual payments unpaid (`SH-C-079/boundary/SH-S-0386`); WooCommerce's bank transfer gateway gives the order the status on hold, through the filter `woocommerce_bacs_process_payment_order_status` (`WC-C-002/boundary/WC-S-5004`). That both show an order not yet paid is a reading. Shopify's schema puts orders using manual payment methods in `PENDING` (DRS-ORD-1); its help says unpaid. The two are a display label and an enum value, so they are not written as a conflict.
+- **DRR-ORD-7**, Shopify alone, `conflict`: its terms (`SH-C-047/responsible/SH-S-0011`, `SH-S-0013`, and `SH-C-054/responsible/SH-S-0012` for what the role covers) state the merchant is merchant of record "for all sales through the Services"; its markets page (`SH-C-106/responsible/SH-S-7275`) states "most merchants", unless another party is hired. Managed Markets, where Global-e becomes merchant of record, is DR-MKS-1's (DRA-MKS-1).
+- **Statements with no `cite_key`, not cited:**
+  - `WC-C-006/responsible/WC-S-0459`, "If you reside outside of the Designated Countries: WooCommerce, Inc.": who a merchant contracts with for WooPayments. It would sit beside BigCommerce's contracting entity (DRF-STO-9).
+  - `SH-C-110/responsible/SH-S-0127` and `SH-S-0128`: the Managed Markets terms are with Global-e, "the merchant of record service provider", and Shopify is not a party to them.
+- **Left to PAY:** `SH-C-068/decides/SH-S-0332` (a review can bring payout holds, reserves or payout delays) is a condition on payouts, PAY's record; it is also in PAY's statements.
 
 ## Records proposed
 

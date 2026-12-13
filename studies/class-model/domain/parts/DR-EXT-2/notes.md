@@ -56,17 +56,36 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
   - DRR-EXT-4 is `differ`: Zid states an exception (Tamara and Tabby), while Salla's statement names Tap alone.
 - **The exchange's states are recorded here, not in PAY.** The session states (DRS-EXT-1 to DRS-EXT-5) are the states of the exchange with the provider, which question 3 asks of this part. The order's transaction states stay PAY's. If the review moves the sessions to a record of their own (below), these rows move with them.
 
+## The added pass (part OMX-b): readings, for the review
+
+- **DRA-EXT-1**, Shopify joins: "Using mTLS in these scenarios allows payments apps to verify that the client initiating the request is Shopify" (`SH-C-076/boundary/SH-S-0450`). Basis `declared meaning: shopify, zid`, meanings `differ`: Zid's calls in both directions use Basic authentication with the provider's secret key; Shopify's statement covers the platform's calls to the app, by mutual TLS.
+- **DRA-EXT-2**, Shopify by `role`, `same`: the merchant activates or changes a payment provider in the admin (`SH-C-076/decides/SH-S-0374`). The action's text now says Salla and Zid enter credentials; Shopify's statement doesn't say how.
+- **DRA-EXT-19** (Shopify): the payments app's own scopes: `write_payment_sessions` for the session mutations, `write_payment_gateways` for configuring, their read scopes, "automatically granted through the payment extension" (`SH-S-6262`). The pages each line is on were read through the keys: `captureSessionReject`, `paymentsAppConfigure`, `CaptureSession`, `PaymentsAppConfiguration`.
+- **DRX-EXT-1**, BigCommerce by `role`, `same`: "The Payments API lets you process payments through the store’s connected payment gateways." (`BC-C-026/boundary/BC-S-0160`); the platform passes the payment to the gateway, as Zid Payments does. Only compatible gateways (DRR-EXT-17).
+- **DRX-EXT-5**, WooCommerce by `role`, `same`: a form gateway redirects the buyer "to the payment processor on the gateway's own website" (`WC-C-001/where/WC-S-0624`).
+- **DRX-EXT-8** (WooCommerce): gateways are classes added by plugins, loaded through the filter `woocommerce_payment_gateways` in `WC_Payment_Gateways::init`. Shopify's counterpart, the payments app, is this record's root (the record row); not joined here, since one is code loaded into the store and the other an app the platform calls.
+- **DRR-EXT-6**, now `declared meaning: zid, bigcommerce`, `same` (computes established): Zid's Paymob is offered to merchants in three countries; BigCommerce's PayPal Braintree requires a United States-based business (`BC-C-026/decides/BC-S-0157`).
+- **DRR-EXT-12**, `declared meaning: shopify, woocommerce`, `same` (computes established; neither Salla nor Zid holds it in these rows): a provider offered through the platform enters a separate agreement with it on payments revenue: Shopify's revenue share for every payments app (`SH-C-076/responsible/SH-S-0292`), WooCommerce's for a payments solution in its marketplace and for revenue on payments volume (`WC-C-005/responsible/WC-S-0578`, `WC-S-0579`). That a revenue share and an agreement "for any revenue collection related to Total Payments Volume" are the same is a reading. The same statements are in PAY's selection; PAY-b's notes leave the item to this row (DR-PAY-4's notes).
+- **DRR-EXT-15**, `role: shopify, bigcommerce`, `differ`: Shopify names five types of payments extensions (its list of the five is on the next lines, not in the statement); BigCommerce's gateway table has three sections, named in the cell. Their kinds aren't the same.
+- **DRR-EXT-16**, `role: woocommerce, bigcommerce`, `same`: the providers suggested depend on the store's country. WooCommerce's are seen in its providers answer per country (`WC-E-39d08e06`, YE; `WC-E-4708be16`, OM; `WC-E-6be25837`, SA; 42 statements in all list each country's providers and suggestions); BigCommerce lists providers by region (`BC-S-0151`). It is kept apart from DRR-EXT-6: a suggestion is not a condition.
+- **Shopify alone:** DRR-EXT-11 (payments apps approved by the platform), DRR-EXT-13 (a wind-down of at most six months), DRR-EXT-14 (sales go through the platform's checkout; no alternative payment processing without written authorization), DRT-EXT-3 (a custom payments extension on Shopify Plus only), DRQ-EXT-10 and DRQ-EXT-11 (retries in each direction).
+- **Statements with no `cite_key`, not cited:** BigCommerce's embedded payment provider list and its note that it may change (`BC-S-0142`, `BC-S-0155`); WooCommerce's that third-party services such as Stripe or PayPal may collect payment, that WooPayments is powered by Stripe, and that data passes to them under their own terms (`WC-S-0651`, `WC-S-0475`, `WC-S-0652`, `WC-S-0487`).
+- **Not citable by the check:** WooCommerce's gateway classes `WC_Payment_Gateway`, `WC_Payment_Gateway_CC` and `WC_Payment_Gateway_ECheck` (`WC-S-0434`, `WC-S-0436`, `WC-S-0437`) are cited at their class lines, which no function encloses; `domain_keys.py` resolves a code key only inside a function.
+- **Left to PAY:** WooCommerce's "The fees for each transaction are determined exclusively by Stripe themselves." (`WC-S-0901`), a charge.
+
 ## What the rows let a reader answer
 
 **Question 3: how a payment provider other than the platform connects.**
 
 **Shopify.**
 - *Setting up the connection:* the payments app configures its gateway on the merchant's store (DRX-EXT-4). The platform holds the merchant's account at the partner (DRF-EXT-2) and whether the provider is ready (DRF-EXT-4).
-- *What the platform sends the provider:* the rows hold only that Shopify "sends a POST request to the payments app" on confirmation (the description of `paymentSessionConfirm`, read, not a row). DRX-EXT-1 has no Shopify cell, and DRX-EXT-1 is open.
+- *What the platform sends the provider:* the rows hold only that Shopify "sends a POST request to the payments app" on confirmation (the description of `paymentSessionConfirm`, read, not a row). DRX-EXT-1 has no Shopify cell.
+- *Who may connect:* only approved partners build payments extensions, and every payments app is reviewed and approved (DRR-EXT-11); each enters a revenue share agreement (DRR-EXT-12), and a wind-down of at most six months follows if it stops supporting the app (DRR-EXT-13). The store's sales go through the platform's checkout (DRR-EXT-14). A custom payments extension is for Plus merchants only (DRT-EXT-3). The extensions are of five types (DRR-EXT-15).
 - *What the provider reports back:* the payments app resolves, rejects or pends the payment session (DRX-EXT-2). It answers refund, capture and void sessions the same way (DRX-EXT-3). It can redirect the buyer or raise a modal (DRX-EXT-5).
 - *States recorded:* DRS-EXT-1 to DRS-EXT-5.
 - *Rules:* DRR-EXT-1 and DRR-EXT-2, each open.
-- *Authority:* the rows name the payments app as the actor. No scope or credential for its calls is held in them.
+- *Authority:* the payments app's scopes, `write_payment_sessions` and `write_payment_gateways`, granted automatically through the payments extension (DRA-EXT-19); the platform's calls to the app use mTLS (DRA-EXT-1). The merchant activates or changes the provider in the admin (DRA-EXT-2).
+- *Retries:* the app retries up to 18 times over 24 hours when the platform is unavailable (DRQ-EXT-10); the platform retries when the app doesn't answer in time (DRQ-EXT-11).
 
 **Zid.**
 - *What the platform sends the provider:* Zid Payments sends the provider an execute request (DRX-EXT-1). It carries:
@@ -92,23 +111,24 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
 - *Not held in these rows:* what Salla sends a provider, what the provider reports back, and any state of that exchange.
 
 **WooCommerce.**
-- *What the rows hold:* a gateway's id, its enabled flag and its settings, which are written over REST (DRF-EXT-1, DRF-EXT-4, DRX-EXT-4).
-- *Not held in these rows:* the exchange with the provider.
+- *What the rows hold:* a gateway's id, its enabled flag and its settings, which are written over REST (DRF-EXT-1, DRF-EXT-4, DRX-EXT-4). A gateway is a class added by a plugin and loaded through a filter (DRX-EXT-8). A form gateway sends the buyer to the processor's own website (DRX-EXT-5). A payments solution offered in its marketplace needs a separate agreement with the platform (DRR-EXT-12). The providers suggested depend on the store's country (DRR-EXT-16).
+- *Not held in these rows:* what the platform sends the provider, what the provider reports back, and any state of that exchange.
 
 **BigCommerce.**
-- *What the rows hold:* a payment profile's provider, currency, channels and status, seen in one instance (DRF-EXT-1, DRF-EXT-4, DRF-EXT-8, DRF-EXT-9).
-- *Not held in these rows:* the exchange.
+- *What the rows hold:* a payment profile's provider, currency, channels and status, seen in one instance (DRF-EXT-1, DRF-EXT-4, DRF-EXT-8, DRF-EXT-9). Its Payments API processes payments through the store's connected gateways (DRX-EXT-1), compatible ones only (DRR-EXT-17). Its gateway table sorts providers into three sections (DRR-EXT-15). A gateway can be limited by the merchant's country (DRR-EXT-6), and providers are listed by region (DRR-EXT-16).
+- *Not held in these rows:* what the gateway reports back, and any state of the exchange.
 
 **Question 1 (where a provider's connection shows the path).**
 - *Zid:* the payment is executed at the provider at Zid Payments' request, and the outcome returns to Zid Payments (DRR-EXT-3, DRX-EXT-1, DRX-EXT-2). Whose account the money then reaches is not stated in these rows.
 - *Salla:* with an outside gateway, the money is collected by the gateway instead of Salla's own payments (DRR-EXT-3). For one provider, Al Rajhi Mokafaa, the payments are transferred by Mokafaa to the merchant's own account at Mokafaa (S01-SA-107, written in PAY's DRR-PAY-13 since the review; this record no longer carries it).
-- *Shopify:* a partner-managed gateway is configured on the store (DRR-EXT-3). Where its money goes is not stated in these rows.
+- *Shopify:* a partner-managed gateway is configured on the store (DRR-EXT-3). The store's sales go through the platform's checkout (DRR-EXT-14). Where a provider's money goes is not stated in these rows.
+- *BigCommerce:* the Payments API passes the payment to the store's connected gateway (DRX-EXT-1). Where the money goes is not stated in these rows.
 
-Rows whose status is open: DRX-EXT-1, DRX-EXT-5, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-5, DRR-EXT-6, DRR-EXT-7, DRA-EXT-1 (each held by one platform; capture would close them).
+Rows whose status is open: DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-5, DRR-EXT-7, DRR-EXT-11, DRR-EXT-13, DRR-EXT-14, DRR-EXT-17, DRX-EXT-8, DRT-EXT-3, DRA-EXT-19 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 
-6: DRX-EXT-5, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2. Zid alone holds DRX-EXT-1, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRR-EXT-6, DRR-EXT-7 and DRA-EXT-1.
+10, and 2 qualities: DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-11, DRR-EXT-13, DRR-EXT-14, DRT-EXT-3, DRA-EXT-19; DRQ-EXT-10, DRQ-EXT-11. DRX-EXT-5 is no longer Shopify's alone (WooCommerce holds it since the added pass). WooCommerce alone holds DRX-EXT-8; BigCommerce alone DRR-EXT-17. Zid alone holds DRX-EXT-1, DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRR-EXT-6, DRR-EXT-7 and DRA-EXT-1.
 
 ## The grain, and extract rows left at their keys
 
@@ -126,8 +146,12 @@ This record cites 54 extract rows. The rest stay at their keys:
 
 ## What BigCommerce's and WooCommerce's cells reflect
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The added pass read the 345 statements of `select/money-EXT-statements.tsv` selected by rule (b′); its counts across DR-EXT-1 to DR-EXT-3 are in DR-EXT-1's notes.
+- In this record:
+  - BigCommerce: 62 statements on providers (`CM-PAY-011`), 51 of them rows of its payment gateway table. 4 of the other 11 filled or added rows (DRX-EXT-1, DRR-EXT-6, DRR-EXT-16, DRR-EXT-17), and 3 rows of the table give DRR-EXT-15 its sections. The table's per-gateway features (manual capture, 3-D Secure, multicurrency, stored methods, recurring payments, multi-storefront) stay at their keys, as in the first run. A PayPal Braintree account application not guaranteeing approval (`BC-S-0156`) is the provider's own review of the merchant, and is left.
+  - WooCommerce: 76 statements on providers (`CM-PAY-011`). 8 were used (DRX-EXT-5, DRX-EXT-8, DRR-EXT-12, DRR-EXT-16). The rest are the per-country suggestion rows of the same kind as the three cited, marketplace names, the checkout block's extensibility links, and statements with no `cite_key` (above).
+  - Shopify: 27 statements on providers (`CM-PAY-011`). 16 were used in this record, and 2 statements of the OMM file on the platform's checkout (DRR-EXT-14).
+- So BigCommerce's and WooCommerce's cells here say what their statements hold within the selection. What either sends a provider and receives back is still not held: no statement read describes it.
 
 ## Records that a different party receives
 

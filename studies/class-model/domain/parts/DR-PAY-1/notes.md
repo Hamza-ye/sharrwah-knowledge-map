@@ -6,13 +6,14 @@
 - Salla, Merchant API: `GET /transactions`, `GET /transactions/{transaction_id}` and `PUT /transactions/{transaction_id}`, and the answer `GET api.salla.dev/admin/v2/transactions` (the public demo run of 9 October).
 - Zid: the answer `GET hermod.zid.sa/v1/managers/store/zidpay/transactions`.
 - WooCommerce 11.2.1: `WC_REST_Order_Refunds_Controller` and `WC_REST_Refunds_Controller`.
-- BigCommerce: nothing was selected for this record.
+- BigCommerce: nothing was selected for this record in the first run. The added pass (b′) cites its statements on the Transactions API and the Payments API, by key in each row's evidence.
 - The statements each row cites are named by their keys in its evidence column.
 - The tables `woocommerce_payment_tokens` and `woocommerce_payment_tokenmeta` were read and not used here (see the proposal below).
 
 ## cap_ids (a reading)
 
 - CM-PAY-002: payments the platform processes. CM-PAY-020: the transactions list and its refund action. CM-RET-002: refunds, an amount returned to the buyer.
+- CM-PAY-004 (added in the added pass): the processor the platform routes a payment to, and the platform's part beside it (DRA-PAY-13, DRA-PAY-14).
 - Each capability is read from the name in `select/money-parts.tsv` and from the statements tagged with it.
 - These PAY capabilities are served by no PAY record:
   - CM-PAY-001, CM-PAY-012, CM-PAY-013, CM-PAY-014 and CM-PAY-017, which concern payment methods, wallets and networks at checkout;
@@ -32,7 +33,7 @@
 
 ## Class items Shopify alone holds
 
-12 rows: DRF-PAY-6, DRF-PAY-7, DRF-PAY-10, DRF-PAY-11, DRF-PAY-12, DRF-PAY-15, DRS-PAY-4, DRS-PAY-5, DRS-PAY-6, DRS-PAY-7, DRR-PAY-3 and DRR-PAY-6.
+16 rows: DRF-PAY-6, DRF-PAY-7, DRF-PAY-10, DRF-PAY-11, DRF-PAY-12, DRF-PAY-15, DRS-PAY-4, DRS-PAY-5, DRS-PAY-6, DRS-PAY-7, DRR-PAY-3 and DRR-PAY-6; and, from the added pass, DRR-PAY-57, DRR-PAY-58, DRA-PAY-13 and DRA-PAY-14.
 
 ## Extract rows left at their keys
 
@@ -63,6 +64,20 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
 - DRS-PAY-2 (declared meaning: shopify, salla; same): pending.
 - DRS-PAY-9 (declared meaning: shopify, salla; differ): Salla's refunded and partially refunded are states of the payment, but Shopify's REFUND is a transaction of its own kind.
 
+## Readings of the added pass (b′)
+
+The pass changed no other run's cell. It filled empty cells and revised `basis` and `meanings` to take the new holders in.
+
+- DR-PAY-1 (role: shopify, salla, zid, woocommerce, bigcommerce; differ): BigCommerce's Transactions API creates transaction records for payments processed outside BigCommerce, so that capture, void and refund can be done on them. Whether the same record holds the payments BigCommerce's own Payments API takes is not stated in the statements read.
+- DRF-PAY-9 (declared meaning: shopify, salla, bigcommerce; role: zid; same): BigCommerce stores the payment provider's ID on the transaction when it is created.
+- DRT-PAY-3 (role: shopify, woocommerce, bigcommerce; same): BigCommerce's gateway configured for authorization only, captured later in the control panel or by the Capture API.
+- DRA-PAY-1 (role: salla, bigcommerce; same): BigCommerce's API performs captures, refunds and voids. The scope that allows it is the authority record's (DR-EXT-3).
+- DRA-PAY-12 (role: salla, zid, woocommerce; differ, changed in this pass from same): WooCommerce checks `edit_shop_orders`, the capability to edit orders, before it refunds line items. Salla's and Zid's permissions are for refunds alone, so the meanings differ.
+- DRR-PAY-57, DRR-PAY-58, DRA-PAY-13 and DRA-PAY-14 (Shopify alone): the authorization period, the capture sent to the acquirer, Shopify routing each payment to a processor as the merchant's agent, and Shopify as a registered payment facilitator acting for the acquirer.
+- DRR-PAY-59 (BigCommerce alone): a transaction recorded through the Transactions API names its provider only if the provider is configured, for the order's channel and currency, when it is created.
+- DRQ-PAY-5 (BigCommerce): BigCommerce states its responsibility for payment data ends at the payment processor.
+- Left, though the rows hold them: Shopify's manual capture statement (DRT-PAY-3 holds Shopify's cell), and Shopify's refund permission `REFUND_ORDERS`, already written in DRA-EXT-11. WooCommerce's refunded and partially refunded order statuses are the order's (DRS-ORD-6).
+
 ## Questions
 
 - Questions 1, 4 and 5 are answered in the notes of DR-PAY-2, DR-PAY-3 and DR-PAY-4.
@@ -71,7 +86,9 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
   - A refund is recorded as a kind (Shopify) or as the payment's state (Salla) (DRS-PAY-9).
   - Salla and Zid state that a refund needs enough balance to cover it (DRR-PAY-1). Shopify and WooCommerce hold nothing on it in these rows.
   - Zid's transaction names the deposit it is paid out in (DRF-PAY-69).
-- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRF-PAY-69, DRA-PAY-1, DRR-PAY-5 and DRR-PAY-7.
+  - BigCommerce records payments taken outside it as transactions, with their provider (DR-PAY-1, DRF-PAY-9, DRR-PAY-59), and an app can capture, refund or void them (DRA-PAY-1).
+  - Shopify routes each of its own payments to the processor most likely to authorize it, as the merchant's agent (DRA-PAY-13). A capture sends the transaction to the acquirer (DRR-PAY-58), and an authorization lapses after a period the provider sets (DRR-PAY-57). Shopify, BigCommerce and WooCommerce can capture later (DRT-PAY-3).
+- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRF-PAY-69, DRR-PAY-5, DRR-PAY-7, DRR-PAY-57, DRR-PAY-58, DRR-PAY-59, DRA-PAY-13 and DRA-PAY-14.
 
 ## What the evidence did not allow
 
@@ -79,11 +96,16 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
   - Salla's SA-E-cb0032a9 is now cited through its translations, and DRT-PAY-1 quotes the setting's own description.
   - A statement's verbatim phrase now counts as its platform's description, so DRR-PAY-1 is `declared meaning`.
 
-## What BigCommerce's and WooCommerce's cells reflect
+## What the added pass read and found
 
-- BigCommerce's and WooCommerce's cells in this record reflect the selection, not the platform. The selection took none of BigCommerce's 339 statements on the money capabilities and 4 of WooCommerce's 767 (`select/money-PAY-misses.tsv`, `money-OMM-misses.tsv`, `money-EXT-misses.tsv`).
-- So a `not held` in their cells, and any answer below that these rows hold nothing of them, says what the rows hold, not what BigCommerce or WooCommerce hold. Their statements were not read in this correction; a separate pass may read them.
+- The added pass read every (b′) statement of `select/money-PAY-statements.tsv`: 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
+- Across DR-PAY-1 to DR-PAY-5 it cited 106 statements: 30 fill a cell of an existing row (24 rows), and 76 support the 39 rows it added. The other 1,237 were left: most concern payment methods, wallets, providers' lists, point of sale, cards, credit, bill pay, accounting apps, the providers' connection, the money events and the scopes, which belong to other records or to none of this run.
+- A `not held` in a BigCommerce or WooCommerce cell now says that neither the extract rows nor the (b′) statements hold the item. It still says nothing of what those platforms hold beyond both.
+- For this record:
+  - BigCommerce: 7 statements cited, 4 in cells (DR-PAY-1, DRF-PAY-9, DRT-PAY-3, DRA-PAY-1) and 3 in new rows (DRR-PAY-59, DRQ-PAY-5). Its statements on refunds through the control panel or the Refunds API (BC-C-021/boundary/BC-S-0119) and on refunds against orders with settled payments (BC-C-021/boundary/BC-S-0120) have no cite key.
+  - WooCommerce: 1 statement cited, in DRA-PAY-12. Its order refunds and refunds API statements (WC-C-071/boundary/WC-S-0669, WC-C-071/boundary/WC-S-0680) have no cite key; the record's cell already holds the refund schema.
+  - Shopify: 8 statements cited, all in new rows (DRR-PAY-57, DRR-PAY-58, DRA-PAY-13, DRA-PAY-14).
 
 ## Proposed record
 
-- The buyer's saved payment method. WooCommerce stores it in its own table, `woocommerce_payment_tokens`, with a token id, the gateway, the user and a default flag, and `woocommerce_payment_tokenmeta` beside it. It is a payment item with its own identity, and it is not a transaction. Whether it belongs to the customer's hub or to the provider's connection is for the coordinator.
+- The buyer's saved payment method. The added pass found it at the other two platforms' statements too: BigCommerce's Stored Instruments API, and Shopify's customer payment methods and payment mandates. WooCommerce stores it in its own table, `woocommerce_payment_tokens`, with a token id, the gateway, the user and a default flag, and `woocommerce_payment_tokenmeta` beside it. It is a payment item with its own identity, and it is not a transaction. Whether it belongs to the customer's hub or to the provider's connection is for the coordinator.
