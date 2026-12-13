@@ -49,9 +49,9 @@ Readers beyond money's (the selections of 13 December for the seven other record
                admin-role-permissions, admin-assignable-permissions, collaborator-access-permissions (the choices, and
                the labels with the choice each holds), billing-plans, dev-store-plans, admin-settings-nav (with its
                children), return-reasons, tracking-carriers, inventory-adjustment-reasons, bulk-editor-columns (each
-               column under its heading), app-install-consent (each heading with the text after it), plan-feature-set
-               (each section and feature as first seen), product-taxonomy (its verticals, and each release file's JSON
-               paths as first seen), and the answers of shop-request-details, admin-api-state and
+               column under its heading), app-install-consent (each heading with the text after it),
+               account-organization (each link), plan-feature-set (each section and feature as first seen),
+               product-taxonomy (its verticals, and each release file's JSON paths as first seen), and the answers of shop-request-details, admin-api-state and
                webhook-subscription-answers (JSON paths as first seen, spelled from each row's `at`); Salla's
                com-plans-comparison; Zid's store-plan-policies; WooCommerce's options table (woocommerce/options, by
                line); BigCommerce's payment-gateways, contracting-entities, plan-comparison and settings-list.
@@ -61,6 +61,28 @@ Readers beyond money's (the selections of 13 December for the seven other record
                and args) and the schema classes they and their constructors name, by get_properties, as far as literal.
 An identifier no reader reads, or whose reader finds nothing, is printed `not read: <platform> <reader> <identifier>` on
 stderr (--show and the default mode).
+Compact readers (13 December: a reading agent reads a part's rows, and some parts were too large to read well). None
+loses an item: every value stays reachable by its row, or by the row's key, which domain_keys.check_key resolves, and a
+value cited inside a row is checked against the row's key (check_domain.py's evidence check):
+  path         a selection row may name part of an answer or of an OpenAPI page: `<source> within <path>`, with any
+               number of ` except <path>` (split_ident): an answer's JSON path (`$.user`) or an OpenAPI item's path after
+               its operation (`response:200.user`); only the rows at or under `within`, none at or under `except`; an
+               OpenAPI page keeps its operation, its scopes and every component a kept row names by `$ref`. Another row
+               naming the source whole gives it whole.
+  entries      Salla's features (ENTRY_MAPS): one row per feature, its value whole (its state, its plans and countries).
+  options      an `options` map (a member of that name holding an object of scalars): one row per map, at its own key,
+               typed `object (<n> entries)`.
+  aliases      a batched GraphQL answer (Shopify's webhook-subscription-answers: one field asked under many aliases, read
+               from the query file the view's row names): one row per alias, its answer at its own key; each path under
+               the aliases once, at the first alias, its description the example and the aliases it came under.
+  permissions  Shopify's admin-role-permissions one row per role (its permissions by access level, keyed at the role in
+               its answer); the admin permission tree one row per category (keyed by its lines); the Dev Dashboard's
+               scopes one row (the list the dialog shows); each entry cited at its row's key.
+  enums        an enum whose values state no meaning of their own: one row, `<type> enum (<n>): v1 | v2 | …` (GraphQL:
+               `ENUM (<n>): …`), its values in their order; an enum whose values state a meaning keeps a row per value,
+               so each value's own words stay quotable at its own key (a declared meaning). A value is cited at the
+               enum's row as `<item> = <value>` (GraphQL `<Enum>.<VALUE>`). The skeleton keeps a row per value.
+  account-organization  Shopify's account navigation, above its stores: each link with its address.
 Instances and deliveries give one row per endpoint (or topic) and JSON path, as first seen: its type as seen, an
 example, and the file and pointer. An instance is not a list: absence from an answer is not absence from the platform.
 """
@@ -163,9 +185,16 @@ def gql_rows(platform, surface, folder, names=None, skeleton=False):
         if skeleton and not (t["kind"] in ("OBJECT", "INTERFACE", "UNION") or n in state_enums):
             continue
         tkind = t["kind"] + (" (QueryRoot)" if skeleton and n in qfields else "")
+        whole = (not skeleton and t["kind"] == "ENUM" and t.get("enumValues")
+                 and not any(f.get("description") for f in t["enumValues"]))
+        if whole:                     # an enum none of whose values states a meaning: one row, its values in order
+            tkind += f" ({len(t['enumValues'])}): " + " | ".join(
+                f["name"] + (" (deprecated)" if f.get("isDeprecated") else "") for f in t["enumValues"])
         out.append(row(platform, surface, src, n, tkind, t.get("description"),
                        K.key("observed-sh", path, t["at"], sha=K.json_sha(t))))
         for member in ("fields", "inputFields", "enumValues"):
+            if whole and member == "enumValues":
+                continue
             for i, f in enumerate(t.get(member) or []):
                 if skeleton and member != "enumValues":
                     b = unwrap(base(f.get("type")), types)
@@ -262,6 +291,53 @@ def sh_permission_tree():
                           lambda r: [(r["id"], r.get("title"))], "permission")
 
 
+def sh_permission_tree_lists():
+    """The admin's permission tree as lists: one row per category, its permissions in the tree's order (each id with
+    its title), keyed by the run of the tree's lines (items.jsonl, L<a>-L<b>) that hold them, so every permission is
+    cited at its category's key."""
+    folder = sh_default_folder("shopify/admin-permission-tree")
+    path = f"{folder}/items.jsonl"
+    lines = K.text_lines(open(os.path.join(SH, path), "rb").read())
+    groups = []                                  # [category, first line, last line, [(id, title)]]
+    for n, l in enumerate(lines, start=1):
+        if not l.strip():
+            continue
+        r = json.loads(l)
+        if not groups or groups[-1][0] != r.get("category"):
+            groups.append([r.get("category"), n, n, []])
+        groups[-1][2] = n
+        groups[-1][3].append((r["id"], r.get("title") or ""))
+    out = []
+    for cat, a, b, perms in groups:
+        loc = f"L{a}" + (f"-L{b}" if b != a else "")
+        out.append(row("shopify", "permission list", folder.split("structures/", 1)[1], f"{os.path.basename(folder)} {cat}",
+                       f"permission category ({len(perms)} permissions)",
+                       ", ".join(f"{i} ({t})" if t else i for i, t in perms),
+                       K.key("observed-sh", path, loc, sha=K.lines_sha("\n".join(lines[a - 1:b])))))
+    return out
+
+
+SCOPES_LIST = "structures/shopify/dev-dashboard-scopes/dev-dashboard@select-scopes"
+
+
+def sh_scopes_list():
+    """The Dev Dashboard's scopes as a list: one row, the list the dialog shows (its lists.jsonl row, `Available
+    scopes`), its scopes in the page's order, keyed at the list's `at`, so every scope is cited at the list's key."""
+    path = f"{SCOPES_LIST}/lists.jsonl"
+    scopes = [r[3].split(" ", 1)[1] for r in sh_scopes()]
+    out = []
+    for l in open(os.path.join(SH, path), encoding="utf-8"):
+        if not l.strip():
+            continue
+        r = json.loads(l)
+        name = (r.get("attributes") or {}).get("aria-label") or r["at"]
+        held = [x for x in scopes if re.search(r"(?<![\w.-])" + re.escape(x) + r"(?![\w-])", r.get("textContent") or "")]
+        out.append(row("shopify", "permission list", SCOPES_LIST.split("structures/", 1)[1],
+                       f"{os.path.basename(SCOPES_LIST)} {name}", f"scope list ({len(held)} scopes)", ", ".join(held),
+                       K.key("observed-sh", path, r["at"], sha=K.json_sha(r))))
+    return out
+
+
 def sh_business_entity_types():
     return view_list_rows("shopify", "admin answer", "observed-sh", "structures/shopify/business-entity-types/fake-demo-sharrwah@types",
                           lambda r: [(r["attributes"]["data-listbox-option-value"], r["attributes"].get("aria-label"))]
@@ -324,9 +400,38 @@ def sh_list_rows(struct, folder):
     if struct == "admin-roles":                 # data.organization.accessRoles.nodes: each AccessRole
         return v(lambda r: [(r["name"], r.get("description") or "", f"access role ({r.get('category')}, {r.get('roleType')})")],
                  "access role", surface="permission list")
-    if struct == "admin-role-permissions":      # data.organization.accessRole.permissions, one answer per role
-        return v(lambda r: [(r["handle"], "", f"role permission ({r.get('accessLevel')})")], "role permission",
-                 surface="permission list")
+    if struct == "admin-role-permissions":
+        # data.organization.accessRole.permissions, one answer per role: one row per role, its permissions in the
+        # answer's order, grouped by access level, keyed at the role in its answer (source.<n>.json), so each
+        # permission is cited at its role's key
+        files = []
+        for l in open(os.path.join(SH, folder, "items.jsonl"), encoding="utf-8"):
+            if l.strip():
+                f_ = json.loads(l)["at"].split("#", 1)[0]
+                if f_ not in files:
+                    files.append(f_)
+        out = []
+        for f_ in files:
+            role = json.load(open(os.path.join(SH, folder, f_), encoding="utf-8"))["data"]["organization"]["accessRole"]
+            by = collections.OrderedDict()
+            for x in role.get("permissions") or []:
+                by.setdefault(x.get("accessLevel"), []).append(x["handle"])
+            out.append(row(S, "permission list", folder.split("structures/", 1)[1], f"{os.path.basename(folder)} {role['name']}",
+                           f"role permissions ({len(role.get('permissions') or [])}; {role.get('category')}, {role.get('roleType')})",
+                           "; ".join(f"{lv} ({len(hs)}): {', '.join(hs)}" for lv, hs in by.items()),
+                           K.key("observed-sh", f"{folder}/{f_}", "/data/organization/accessRole", sha=K.json_sha(role))))
+        return out
+    if struct == "account-organization":
+        # the Shopify account's navigation, above its stores and organizations: each link (its text, its address as
+        # its description) and button, and with them the text outside them, in the page's order
+        def nav(r):
+            if r.get("localName"):
+                t = dom_text(r.get("textContent"))
+                kind = "link" if r["localName"] == "a" else "button"
+                return [(t, attr(r, "href") or "", kind)] if t else []
+            t = dom_text(r.get("data"))
+            return [(t, "", "text")] if t else []
+        return v(nav, "link", surface="account page")
     if struct == "admin-assignable-permissions":
         return v(lambda r: [(r["value"], "")], "assignable permission", surface="permission list")
     if struct == "collaborator-access-permissions":
@@ -355,8 +460,24 @@ def sh_list_rows(struct, folder):
         if struct == "shop-request-details":
             return view_instance_rows(S, L, folder, "items.jsonl")
         out, seen = [], set()
+        queries = {}                             # each answer copy's query file, as the view's row names it
+        if os.path.isfile(os.path.join(SH, folder, "items.jsonl")):
+            for l in open(os.path.join(SH, folder, "items.jsonl"), encoding="utf-8"):
+                if l.strip():
+                    r = json.loads(l)
+                    if r.get("copy") and r.get("--query-file"):
+                        queries[r["copy"]] = r["--query-file"]
         for fp in sorted(glob.glob(os.path.join(SH, folder, "answers", "**", "*.json"), recursive=True)):
-            out += view_instance_rows(S, L, folder, os.path.relpath(fp, os.path.join(SH, folder)), seen)
+            file = os.path.relpath(fp, os.path.join(SH, folder))
+            qf = queries.get(file)
+            got = None
+            if qf and os.path.isfile(os.path.join(SH, qf)):
+                path = f"{folder}/{file}"
+                got = aliased_rows(S, L, folder.split("structures/shopify/", 1)[-1], f"{os.path.basename(folder)}/{file}",
+                                   json.load(open(fp, encoding="utf-8")),
+                                   lambda p, v, path=path: K.key("observed-sh", path, p, sha=K.json_sha(v)),
+                                   gql_aliases(open(os.path.join(SH, qf), encoding="utf-8").read()))
+            out += got if got is not None else view_instance_rows(S, L, folder, file, seen)
         return out
     if struct == "plan-feature-set":
         # each section and each feature as first seen: the same section or feature (all its members alike) answered
@@ -579,20 +700,213 @@ def json_walk(v, p=""):
             yield from json_walk(x, p + K.ptr(i))
 
 
-def instance_rows(platform, surface, source, endpoint, doc, keyf, seen, skip="", exclude=(), prefix=""):
+def is_options_map(p, v):
+    """An `options` map: a member named `options` whose value is an object of scalars (WooCommerce's settings' choices,
+    `{"AF": "Afghanistan", …}`). A rule on the platform's own member name and the value's shape, never a record's."""
+    return (p.rsplit("/", 1)[-1] == "options" and isinstance(v, dict) and bool(v)
+            and all(not isinstance(x, (dict, list)) for x in v.values()))
+
+
+# Answers whose maps hold one entry per thing the platform lists, read as a list (one row per entry, its value whole):
+# {endpoint: {the map's JSON path}}. Salla's features: one row per feature, with its name, its state (enabled,
+# released), its gate (plans, countries) and its type, as the answer states them.
+ENTRY_MAPS = {"GET api.salla.dev/admin/v2/user/features": {"$.features"}}
+
+
+def instance_rows(platform, surface, source, endpoint, doc, keyf, seen, skip="", exclude=(), prefix="", entries=()):
     """One row per JSON path not yet seen for the endpoint: its type as seen, an example, and its key. `prefix` is the
-    pointer of the document's own place in its source (a view row's `at`), which the JSON path is spelled from."""
-    out = []
+    pointer of the document's own place in its source (a view row's `at`), which the JSON path is spelled from.
+    Two shapes are read whole, at their own key, nothing under them given a row of its own:
+    - an entry of a map `entries` names (ENTRY_MAPS): one row per entry, its value written whole as its description;
+    - an `options` map (is_options_map): one row per map, its type `object (<n> entries)`, an example; each map at its
+      own place gets its row (several settings' options share one JSON path), a map with the same entries once."""
+    out, pruned = [], []
+    entries = set(entries or ())
     for p, v in json_walk(doc):
         if skip and not p.startswith(skip):
             continue
         if p in exclude or any(p.startswith(x + "/") for x in exclude if x):
             continue
-        jp = K.json_path(prefix + (p[len(skip):] if skip else p))
+        if pruned and any(p.startswith(x + "/") for x in pruned):
+            continue
+        rel = p[len(skip):] if skip else p
+        jp = K.json_path(prefix + rel)
+        if entries and "/" in rel and K.json_path(prefix + rel.rsplit("/", 1)[0]) in entries:
+            pruned.append(p)
+            if (endpoint, jp) in seen:
+                continue
+            seen.add((endpoint, jp))
+            out.append(row(platform, surface, source, f"{endpoint} {jp}", K.seen_type(v), compact(v), keyf(p, v)))
+            continue
+        if is_options_map(p, v):
+            pruned.append(p)
+            mk = ("options", endpoint, jp, K.json_sha(v))
+            if mk in seen:
+                continue
+            seen.add(mk)
+            seen.add((endpoint, jp))
+            out.append(row(platform, surface, source, f"{endpoint} {jp}", f"object ({len(v)} entries)", K.example(v),
+                           keyf(p, v)))
+            continue
         if (endpoint, jp) in seen:
             continue
         seen.add((endpoint, jp))
         out.append(row(platform, surface, source, f"{endpoint} {jp}", K.seen_type(v), K.example(v), keyf(p, v)))
+    return out
+
+
+# --- A GraphQL answer batched by aliases (one field asked many times, each under an alias the query gives) -----------
+
+def gql_aliases(text):
+    """{alias: field} of a GraphQL document's top selection (`alias: field(...)` at its first level), its comments
+    dropped."""
+    text = re.sub(r"#[^\n]*", "", text)
+    depth = paren = 0
+    top = []
+    for ch in text:
+        if ch == "{":
+            depth += 1
+            if depth == 2 and paren == 0:
+                top.append(" { ")
+            continue
+        if ch == "}":
+            depth -= 1
+            continue
+        if ch == "(":
+            paren += 1
+        elif ch == ")":
+            paren -= 1
+        elif depth == 1 and paren == 0:
+            top.append(ch)
+    return {a: f for a, f in re.findall(r"\b(\w+)\s*:\s*(\w+)", "".join(top))}
+
+
+def aliased_rows(platform, surface, source, endpoint, doc, keyf, aliases):
+    """A batched answer (two or more of its top members aliases of one field): each alias's member, one row each (its
+    value at its own key, so every alias's answer stays reachable), and each path under the aliases given once, at the
+    first alias it is seen under, its description the example then the aliases it came under (the capture's, from the
+    query). Members that are no alias are read as any answer is. None where the answer is not batched."""
+    if not isinstance(doc, dict):
+        return None
+    fields = collections.Counter(aliases[k] for k in doc if k in aliases)
+    if not fields or max(fields.values()) < 2:
+        return None
+    out, seen, under, first = [], set(), collections.defaultdict(list), {}
+    for k, v in doc.items():
+        if k not in aliases:
+            out += instance_rows(platform, surface, source, endpoint, {k: v}, lambda p, x: keyf(p, x), seen, exclude={""})
+            continue
+        field = aliases[k]
+        for p, x in json_walk(v, K.ptr(k)):
+            if p == K.ptr(k):
+                out.append(row(platform, surface, source, f"{endpoint} {K.json_path(p)}", K.seen_type(x), K.example(x),
+                               keyf(p, x)))
+                continue
+            stripped = (field, K.json_path(p[len(K.ptr(k)):]))
+            if k not in under[stripped]:
+                under[stripped].append(k)
+            if stripped not in first:
+                first[stripped] = len(out)
+                out.append(row(platform, surface, source, f"{endpoint} {K.json_path(p)}", K.seen_type(x), K.example(x),
+                               keyf(p, x)))
+    total = collections.Counter(aliases[k] for k in doc if k in aliases)
+    for stripped, i in first.items():
+        field, names = stripped[0], under[stripped]
+        n = total[field]
+        said = (f"under all {n} aliases of {field}" if len(names) == n else
+                f"under {len(names)} of {n} aliases of {field}: {', '.join(names)}")
+        out[i][5] = f"{out[i][5]} — {said}"
+    return out
+
+
+# --- A selection row that names part of an answer or a page, by its path ----------------------------------------------
+
+def split_ident(ident):
+    """(source, [within], [except]) of a selection row's identifier: `<source>`, or `<source> within <path>` with any
+    number of ` except <path>` after it. A path is an answer's JSON path (`$.user`) or an OpenAPI item's path after its
+    operation (`response:200.user`); `within` gives only the rows at or under it, `except` takes out those at or under
+    it."""
+    parts = re.split(r" (within|except) ", ident)
+    src, within, excepts = parts[0], [], []
+    for word, path in zip(parts[1::2], parts[2::2]):
+        (within if word == "within" else excepts).append(path.strip())
+    return src, within, excepts
+
+
+def path_under(path, prefix):
+    """The path is the prefix, or a member, element, combinator or enum value under it."""
+    return path == prefix or (path.startswith(prefix) and path[len(prefix)] in ".[{ ")
+
+
+def admits(path, within, excepts):
+    return (not within or any(path_under(path, w) for w in within)) and not any(path_under(path, x) for x in excepts)
+
+
+def openapi_selected(rows, specs):
+    """The OpenAPI rows a selection's `within`/`except` paths keep: per source (specs: {source: [(within, except)] or
+    None for the whole}), each operation and its scopes, the rows the paths admit, and every component a kept row names
+    by `$ref` (and the components those name), so that no type a kept row points to is left out."""
+    def spec_of(r):
+        op = " ".join(r[3].split(" ", 2)[:2])
+        page = r[2].split("/items/", 1)[-1]
+        for s in (r[2], page, op):
+            if s in specs:
+                return specs[s]
+        return None
+    out, comps = [], collections.defaultdict(set)
+    pending = []
+    for r in rows:
+        sp = spec_of(r)
+        parts = r[3].split(" ", 2)
+        if sp is None or any(x is None for x in sp) or len(parts) < 3 or parts[2].startswith("scope:"):
+            out.append(r)
+            continue
+        path = parts[2].split(" = ", 1)[0]
+        if path.startswith(("request", "response:")):
+            if any(admits(path, w, x) for w, x in sp):
+                out.append(r)
+            continue
+        pending.append(r)                                # a component's row: kept where a kept row names it
+    def refs(rs):
+        got = collections.defaultdict(set)
+        for r in rs:
+            for name in re.findall(r"\$ref:([^>\s|]+)", r[4]):
+                got[(r[2], " ".join(r[3].split(" ", 2)[:2]))].add(name)
+        return got
+    new = refs(out)
+    while new:
+        for k, names in new.items():
+            comps[k] |= names
+        kept, rest = [], []
+        for r in pending:
+            op = (r[2], " ".join(r[3].split(" ", 2)[:2]))
+            comp = re.match(rf"^(.+?)(?=\.|\[\]|{K.COMB}|$)", r[3].split(" ", 2)[2]).group(1)
+            (kept if comp in comps[op] else rest).append(r)
+        pending = rest
+        out += kept
+        new = {k: v - comps[k] for k, v in refs(kept).items() if v - comps[k]}
+    order = {id(r): i for i, r in enumerate(rows)}
+    return sorted(out, key=lambda r: order[id(r)])
+
+
+def answer_selected(rows, specs, match):
+    """The answer rows a selection's paths keep (specs: {endpoint as selected: [(within, except)] or None}); `match`
+    tells whether a row's endpoint is the one a selection row names."""
+    out = []
+    for r in rows:
+        ep, _, path = r[3].rpartition(" $")
+        sp = [s for e, ss in specs.items() if match(ep, e) for s in ss]
+        if not sp or any(s is None for s in sp) or any(admits("$" + path, w, x) for w, x in sp):
+            out.append(r)
+    return out
+
+
+def path_specs(sel_rows):
+    """{source: [(within, except)] or [None]}: a selection row without a path names its source whole (None)."""
+    out = collections.defaultdict(list)
+    for r in sel_rows:
+        src, w, x = split_ident(r["identifier"])
+        out[src].append((w, x) if (w or x) else None)
     return out
 
 
@@ -687,6 +1001,13 @@ def schema_type(s):
     return t
 
 
+def enum_type(values):
+    """An enum read as one row: ` enum (<n>): <its values, in their order, joined by ' | '>` after its type. Only an enum
+    whose values state no meaning of their own is read so (the extract, not the skeleton); one whose values state one
+    keeps a row per value, so each value's own words stay at its own key."""
+    return f" enum ({len(values)}): " + " | ".join(str(v) for v in values)
+
+
 def schema_rows(platform, surface, source, item, s, p, keyf, skeleton, top=False):
     out = []
     if not isinstance(s, dict):
@@ -695,11 +1016,13 @@ def schema_rows(platform, surface, source, item, s, p, keyf, skeleton, top=False
     rel = top or "object" in typ or "$ref" in typ
     is_enum = isinstance(s.get("enum"), list)
     state = is_enum and STATE.search(item.rsplit(".", 1)[-1])
+    meaning = {str(e.get("value")): e.get("description") or "" for e in s.get("x-apidog-enum") or [] if isinstance(e, dict)} \
+        if is_enum else {}
+    whole = is_enum and not skeleton and not any(meaning.get(str(v)) for v in s["enum"])
     if not skeleton or rel or state:
-        out.append(row(platform, surface, source, item, typ + (" enum" if is_enum else ""),
+        out.append(row(platform, surface, source, item, typ + (enum_type(s["enum"]) if whole else " enum" if is_enum else ""),
                        s.get("description") or s.get("title") or "", keyf(p, s)))
-    if is_enum and (not skeleton or state):
-        meaning = {str(e.get("value")): e.get("description") or "" for e in s.get("x-apidog-enum") or [] if isinstance(e, dict)}
+    if is_enum and (not skeleton or state) and not whole:
         for i, v in enumerate(s["enum"]):     # each value with its own meaning, where the document states one
             out.append(row(platform, surface, source, f"{item} = {v}", "enum value", meaning.get(str(v), ""),
                            keyf(p + K.ptr("enum", i), v)))
@@ -776,8 +1099,14 @@ def salla_answers(endpoints):
                 continue
             rel = f"{run}/{r['file']}"
             out += instance_rows("salla", "admin answer", run.split("/")[-1], ep, doc,
-                                 lambda p, v, rel=rel: K.key("observed-sa", rel, p, sha=K.json_sha(v)), seen, exclude={""})
+                                 lambda p, v, rel=rel: K.key("observed-sa", rel, p, sha=K.json_sha(v)), seen, exclude={""},
+                                 entries=ENTRY_MAPS.get(ep))
     return out
+
+
+def endpoint_matches(ep, e):
+    """An answered endpoint is the one a selection names: the same, or `* <METHOD> <tail>` (any host) ending it."""
+    return ep == e or (e.startswith("* ") and ep.split(" ", 1)[0] == e.split(" ")[1] and ep.endswith(e.split(" ", 2)[2]))
 
 
 def opc_answers(platform, endpoints):
@@ -789,8 +1118,7 @@ def opc_answers(platform, endpoints):
             if not r.get("file"):
                 continue
             ep = f"{r['method']} {r['host']}{K.opc_path(r)}"
-            if not any(ep == e or (e.startswith("* ") and ep.split(" ", 1)[0] == e.split(" ")[1] and ep.endswith(e.split(" ", 2)[2]))
-                       for e in endpoints):
+            if not any(endpoint_matches(ep, e) for e in endpoints):
                 continue
             try:
                 doc = json.load(open(os.path.join(OPC, run, r["file"]), encoding="utf-8"))
@@ -799,7 +1127,7 @@ def opc_answers(platform, endpoints):
             rel = f"{run}/{r['file']}"
             out += instance_rows(platform, "admin answer", run.split("/")[-1], ep, doc,
                                  lambda p, v, rel=rel: K.key("other-product-class", rel, p, sha=K.json_sha(v)), seen,
-                                 exclude={""})
+                                 exclude={""}, entries=ENTRY_MAPS.get(ep))
     return out
 
 
@@ -1152,12 +1480,18 @@ def woo_props_rows(props, prefix, fn, src, surface="merchant API", skeleton=Fals
             enum = s.get("enum")
             is_rel = "object" in typ
             state = enum is not None and STATE.search(name)
+            eln = s.lines.get("enum") if hasattr(s, "lines") else ln
+            efile = getattr(s, "file", file)
+            # a literal list of strings (no value states a meaning) in the property's own file, after its line: one
+            # row, keyed by the lines from the property to its last value
+            whole = (not skeleton and isinstance(enum, PList) and enum and efile == file and min(enum.lines) >= ln
+                     and all(isinstance(v, str) and not getattr(v, "call", None) for v in enum))
             if not skeleton or is_rel or state:
-                out.append(row("woocommerce", surface, src, f"{fn} {item}", typ + (" enum" if enum is not None else ""),
-                               s.get("description", "") if isinstance(s.get("description"), str) else "", woo_key(file, ln)))
-            if enum is not None and (not skeleton or state):
-                eln = s.lines.get("enum") if hasattr(s, "lines") else ln
-                efile = getattr(s, "file", file)
+                out.append(row("woocommerce", surface, src, f"{fn} {item}",
+                               typ + (enum_type(list(enum)) if whole else " enum" if enum is not None else ""),
+                               s.get("description", "") if isinstance(s.get("description"), str) else "",
+                               woo_key(file, ln, max(enum.lines)) if whole else woo_key(file, ln)))
+            if enum is not None and (not skeleton or state) and not whole:
                 if isinstance(enum, PList):
                     for v, vl in zip(enum, enum.lines):
                         if isinstance(v, str):
@@ -1526,6 +1860,7 @@ def extract(platform, sel, unread=None):
     (platform, reader, identifier) no reader reads, or whose reader finds nothing."""
     s = sel.get(platform, {})
     ids = lambda reader: [r["identifier"] for r in s.get(reader, [])]
+    src = lambda reader: [split_ident(r["identifier"])[0] for r in s.get(reader, [])]
     out = []
     miss = unread if unread is not None else []
     if platform == "shopify":
@@ -1545,12 +1880,12 @@ def extract(platform, sel, unread=None):
         if s.get("topics"):
             out += [r for r in sh_topics() if r[2] != "admin-graphql-schema/2026-10"]
         if s.get("scopes"):
-            out += sh_scopes() + sh_permission_tree()
+            out += sh_scopes_list() + sh_permission_tree_lists()
     elif platform == "salla":
         if s.get("openapi"):
-            out += salla_ops(select=set(ids("openapi")))
+            out += openapi_selected(salla_ops(select=set(src("openapi"))), path_specs(s["openapi"]))
         if s.get("answer"):
-            out += salla_answers(set(ids("answer")))
+            out += answer_selected(salla_answers(set(src("answer"))), path_specs(s["answer"]), lambda a, b: a == b)
         for r in s.get("structure-answer", []):
             out += salla_structure_answer(r["identifier"], r["identifier"].split("structures/salla/", 1)[1])
         if s.get("delivery"):
@@ -1561,9 +1896,9 @@ def extract(platform, sel, unread=None):
             out += salla_scopes()
     elif platform == "zid":
         if s.get("openapi"):
-            out += zid_ops(select=set(ids("openapi")))
+            out += openapi_selected(zid_ops(select=set(src("openapi"))), path_specs(s["openapi"]))
         if s.get("answer"):
-            out += opc_answers("zid", ids("answer"))
+            out += answer_selected(opc_answers("zid", src("answer")), path_specs(s["answer"]), endpoint_matches)
         if s.get("topics"):
             out += zid_topics()
         if s.get("scopes"):
@@ -1582,7 +1917,7 @@ def extract(platform, sel, unread=None):
         if s.get("table"):
             out += woo_tables(names=set(ids("table")))
         if s.get("answer"):
-            out += opc_answers("woocommerce", ids("answer"))
+            out += answer_selected(opc_answers("woocommerce", src("answer")), path_specs(s["answer"]), endpoint_matches)
         if s.get("scopes"):
             out += woo_scopes()
         for r in s.get("store-api", []):
@@ -1592,7 +1927,7 @@ def extract(platform, sel, unread=None):
                 miss.append((platform, "store-api", r["identifier"]))
     elif platform == "bigcommerce":
         if s.get("answer"):
-            out += opc_answers("bigcommerce", ids("answer"))
+            out += answer_selected(opc_answers("bigcommerce", src("answer")), path_specs(s["answer"]), endpoint_matches)
     for ident in ids("list"):
         got = list_rows(platform, ident)
         if not got:
@@ -1628,7 +1963,10 @@ def counts():
         by_kind = collections.Counter(t["kind"] for t in types)
         res.append((f"{folder}: types by kind (meta.json counts.by_kind)", dict(sorted(by_kind.items())), dict(sorted(meta["counts"]["by_kind"].items()))))
         members = sum(len(t.get(m) or []) for t in types for m in ("fields", "inputFields", "enumValues"))
-        res.append((f"{folder}: members (fields, input fields, enum values in items.jsonl)", sum(1 for r in rows_ if "." in r[3]), members))
+        # an enum read as one row (gql_rows: none of its values states a meaning) counts its values, `ENUM (<n>): …`
+        whole = sum(int(m.group(1)) for r in rows_ for m in [re.match(r"^ENUM \((\d+)\): ", r[4])] if m)
+        res.append((f"{folder}: members (fields, input fields, enum values in items.jsonl)",
+                    sum(1 for r in rows_ if "." in r[3]) + whole, members))
     ops = [json.loads(l) for l in open(os.path.join(SA, SALLA_OPS), encoding="utf-8")]
     meta = json.load(open(os.path.join(SA, os.path.dirname(SALLA_OPS), "meta.json"), encoding="utf-8"))
     sops = salla_ops()

@@ -310,6 +310,187 @@ def seven_records():
           any("bounded to one store" in x for x in C.check_absent("salla", "no_such_feature_xyz", fk, complete=True)), True)
 
 
+def compact_readers():
+    """The readers that make the extract smaller without losing an item (the fixing agent's, 13 December): each gives
+    its compact row on a made-up fixture, every value stays reachable by a row or by the row's key (domain_keys.check_key,
+    which check_domain.py runs on a cited item), and a cited value the row does not hold is refused."""
+    ok_key = lambda r: K.check_key(dict(zip(E.COLS, r)))
+    cite = lambda item, r: K.check_key({"item": item, "key": r[6]})[0]
+
+    # 1. part of an answer or a page, by its path: `<source> within <path> except <path>`
+    check("a selection row's path: its source, within and except",
+          E.split_ident("GET h/p within $.user except $.user.store.subscription except $.user.x"),
+          ("GET h/p", ["$.user"], ["$.user.store.subscription", "$.user.x"]))
+    check("a selection row without a path names its source whole", E.split_ident("GET h/p"), ("GET h/p", [], []))
+    doc = {"user": {"id": 1, "username": "u", "store": {"title": "s", "subscription": {"plan": "p"}}}, "sections": [1]}
+    rows = E.instance_rows("x", "admin answer", "run", "GET h/p", doc, lambda p, v: f"k {p}", set(), exclude={""})
+    kept = E.answer_selected(rows, E.path_specs([{"identifier": "GET h/p within $.user except $.user.store.subscription"}]),
+                             lambda a, b: a == b)
+    check("within $.user except $.user.store.subscription: the rows under user, not under subscription, not username's "
+          "neighbours outside it", [r[3].split(" ", 2)[2] for r in kept],
+          ["$.user", "$.user.id", "$.user.username", "$.user.store", "$.user.store.title"])
+    both = E.answer_selected(rows, E.path_specs([{"identifier": "GET h/p within $.user except $.user.store.subscription"},
+                                                 {"identifier": "GET h/p"}]), lambda a, b: a == b)
+    check("a source another selection row names whole is given whole", len(both), len(rows))
+    keyf = lambda p, v: f"fixture {p or '/'}"
+    orows = E.openapi_rows("x", "merchant API", "fixture", OPENAPI, keyf)
+    sel = E.openapi_selected(orows, E.path_specs([{"identifier": "POST /things/{id} within response:200.owner"}]))
+    post = [r[3] for r in sel if r[3].startswith("POST ")]
+    check("within an OpenAPI path: the operation, the rows under the path, and the component its $ref names",
+          post, ["POST /things/{id}", "POST /things/{id} Owner", "POST /things/{id} Owner.name",
+                 "POST /things/{id} response:200.owner"])
+    check("MUST FAIL: a component no kept row names is left out (Thing), and the operation's other paths",
+          [i for i in post if "Thing" in i or "request" in i or "status" in i], [])
+    check("the operations the row does not name are kept whole", sum(1 for r in sel if r[3].startswith("GET ")),
+          sum(1 for r in orows if r[3].startswith("GET ")))
+    # held: Zid's profile answer and page 027 as sto.tsv and cfg.tsv name them
+    prof = "GET hermod.zid.sa/v1/managers/account/profile"
+    zs = E.extract("zid", {"zid": {"answer": [{"identifier": f"{prof} within $.user except $.user.store.subscription"}],
+                                   "openapi": [{"identifier": "20261012T045101Z-q1-zid-sources/items/027-docs.zid.sa within "
+                                                              "response:200.user except response:200.user.store.subscription"}]}})
+    ans = [r for r in zs if r[1] == "admin answer"]
+    page = [r for r in zs if r[1] == "merchant API"]
+    check("STO's profile answer: rows, all under $.user", (len(ans) > 100, all(" $.user" in r[3] for r in ans)), (True, True))
+    check("MUST FAIL: no row of STO's profile answer or page under user.store.subscription",
+          [r[3] for r in zs if re.search(r"user\.store\.subscription(?![\w])", r[3])], [])
+    check("STO's page 027: the user's rows and the components they name (DefaultStoreLocationSerializer)",
+          (any(r[3].endswith("response:200.user.store.id") for r in page),
+           any(r[3].endswith(" DefaultStoreLocationSerializer.city") for r in page)), (True, True))
+    check("STO's profile rows: their keys resolve", [r[3] for r in ans[::25] + page[::25] if not ok_key(r)[0]], [])
+    zc = E.extract("zid", {"zid": {"answer": [{"identifier": f"{prof} within $.user.store.subscription except "
+                                                             "$.user.store.subscription.policies_v2"}]}})
+    check("CFG's profile answer: under the subscription, policies_v2 left to zid/store-plan-policies",
+          (len(zc) > 50, all("$.user.store.subscription" in r[3] for r in zc), any(".policies_v2" in r[3] for r in zc)),
+          (True, True, False))
+
+    # 2. Salla's features, one row per feature: its name, its state, its gate
+    doc = {"features": {"k525": {"defaultValue": {"enabled": False, "plans": ["plus", "pro"]}},
+                        "ajeek": {"defaultValue": {"enabled": True, "plans": []}}}}
+    rows = E.instance_rows("salla", "admin answer", "run", "GET f", doc, lambda p, v: f"k {p}", set(), exclude={""},
+                           entries={"$.features"})
+    check("a map read as a list: one row per entry, its value whole", [(r[3], r[5]) for r in rows],
+          [("GET f $.features", K.example(doc["features"])),
+           ("GET f $.features.k525", '{"defaultValue":{"enabled":false,"plans":["plus","pro"]}}'),
+           ("GET f $.features.ajeek", '{"defaultValue":{"enabled":true,"plans":[]}}')])
+    feats = E.salla_answers({"GET api.salla.dev/admin/v2/user/features"})
+    depth = lambda r: r[6].split(" ")[1].count("/")         # the key's pointer: /features/<name> is an entry
+    fr = [r for r in feats if "$.features." in r[3] and depth(r) == 2]
+    check("Salla's features: one row per feature, none under a feature",
+          (len(fr) > 600, [r[3] for r in feats if "$.features." in r[3] and depth(r) > 2][:3]), (True, []))
+    gated = next(r for r in fr if '"plans":["' in r[5])
+    check("a feature's row carries its state and its gate", ('"enabled"' in gated[5], '"released"' in gated[5]), (True, True))
+    check("each feature's key resolves", [r[3] for r in fr[::40] if not ok_key(r)[0]], [])
+    plan = gated[5].split('"plans":["', 1)[1].split('"', 1)[0]
+    check("a plan the feature's gate names, cited at the feature's key: passes", cite(plan, gated), True)
+    check("MUST FAIL: a plan the feature's gate does not name, at its key", cite("no-such-plan-zz", gated), False)
+
+    # 3. an `options` map, one row at its key, counted
+    doc = [{"id": "a", "options": {"AF": "Afghanistan", "AX": "Åland"}}, {"id": "b", "options": {"left": "Left"}},
+           {"id": "c", "options": {"AF": "Afghanistan", "AX": "Åland"}}]
+    rows = E.instance_rows("x", "admin answer", "run", "GET o", doc, lambda p, v: f"k {p}", set(), exclude={""})
+    check("an options map: one row per map, at its own place, a map alike once, nothing under it",
+          [(r[3], r[4], r[6]) for r in rows if "options" in r[3]],
+          [("GET o $[].options", "object (2 entries)", "k /0/options"), ("GET o $[].options", "object (1 entries)", "k /1/options")])
+    wo = E.opc_answers("woocommerce", ["* GET ?rest_route=/wc/v3/settings/general"])
+    opt = [r for r in wo if r[3].endswith("$[].options")]
+    check("WooCommerce's settings/general: its options maps, each one row, none of their entries",
+          (len(opt) >= 5, [r[3] for r in wo if ".options." in r[3]]), (True, []))
+    big = max(opt, key=lambda r: int(r[4].split("(")[1].split(" ")[0]))
+    check("each options row's key resolves, its count the map's", [r[3] for r in opt if not ok_key(r)[0]], [])
+    check("a country the map holds, cited at its key: passes", cite("Afghanistan", big), True)
+    check("MUST FAIL: a country the map does not hold, at its key", cite("Atlantis of the Sea", big), False)
+    check("MUST FAIL: an options row whose count is not the map's", ok_key([*big[:4], "object (3 entries)", *big[5:]])[0], False)
+
+    # 4. a batched GraphQL answer: its aliases stripped, each path once, the aliases it came under listed
+    q = "# c\nmutation M($u: String!) {\n  a_one: thingCreate(topic: A, x: {uri: $u}) { thing { id } errors { message } }\n" \
+        "  a_two: thingCreate(topic: B, x: {uri: $u}) { thing { id } errors { message } }\n}"
+    check("a query's top aliases", E.gql_aliases(q), {"a_one": "thingCreate", "a_two": "thingCreate"})
+    doc = {"a_one": {"thing": {"id": "1"}, "errors": []}, "a_two": {"thing": None, "errors": [{"message": "no"}]}}
+    rows = E.aliased_rows("shopify", "admin answer", "s", "f.json", doc, lambda p, v: f"k {p}", E.gql_aliases(q))
+    check("each alias one row, each path under them once, with the aliases it came under", [(r[3], r[5]) for r in rows],
+          [("f.json $.a_one", '{"thing":{"id":"1"},"errors":[]}'),
+           ("f.json $.a_one.thing", '{"id":"1"} — under all 2 aliases of thingCreate'),
+           ("f.json $.a_one.thing.id", '"1" — under 1 of 2 aliases of thingCreate: a_one'),
+           ("f.json $.a_one.errors", '[] — under all 2 aliases of thingCreate'),
+           ("f.json $.a_two", '{"thing":null,"errors":[{"message":"no"}]}'),
+           ("f.json $.a_two.errors[]", '{"message":"no"} — under 1 of 2 aliases of thingCreate: a_two'),
+           ("f.json $.a_two.errors[].message", '"no" — under 1 of 2 aliases of thingCreate: a_two')])
+    check("an answer with no two aliases of one field is not batched",
+          E.aliased_rows("shopify", "admin answer", "s", "f.json", {"a_one": {}}, lambda p, v: "k", E.gql_aliases(q)), None)
+    wh = E.list_rows("shopify", "webhook-subscription-answers/demo-fake-dev-store@2026-11-02")
+    f1 = [r for r in wh if "cli-webhook-subscriptions-create/subscriptions-1.json" in r[3]]
+    stripped = collections.Counter(".".join(r[3].split(" $.", 1)[1].split(".")[1:]) for r in f1 if r[3].count(".") > 2)
+    check("webhook subscriptions: each path under the aliases given once per answer", [p for p, n in stripped.items() if n > 1], [])
+    check("webhook subscriptions: every key resolves", [r[3] for r in wh if not ok_key(r)[0]][:3], [])
+    un = next(r for r in f1 if r[3].endswith(" $.app_uninstalled"))
+    check("a topic's answer, cited at its alias's key: passes", cite("APP_UNINSTALLED", un), True)
+    check("MUST FAIL: a topic the alias's answer does not hold, at its key", cite("APP_NEVER_HEARD_OF", un), False)
+
+    # 5. Shopify's permission lists, each at its key, counted
+    rp = E.list_rows("shopify", "admin-role-permissions/ctcbwa-r1")
+    check("admin-role-permissions: one row per role (15), 768 permissions in all",
+          (len(rp), sum(int(r[4].split("(")[1].split(";")[0]) for r in rp)), (15, 768))
+    check("each role's key resolves", [r[3] for r in rp if not ok_key(r)[0]], [])
+    cs = next(r for r in rp if r[3] == "ctcbwa-r1 Customer support")
+    adm = next(r for r in rp if r[3] == "ctcbwa-r1 Administrator")
+    held = cs[5].split(": ", 1)[1].split(", ")[0]
+    only_admin = next(h for h in re.findall(r"[A-Z_]{4,}", adm[5]) if h not in cs[5] and h not in ("ALLOW", "DENY"))
+    check("a permission the role holds, cited at the role's key: passes", cite(f"ctcbwa-r1 {held}", cs), True)
+    check("MUST FAIL: a permission only another role holds, at this role's key", cite(f"ctcbwa-r1 {only_admin}", cs), False)
+    tree = E.sh_permission_tree_lists()
+    check("the permission tree: one row per category, 143 permissions in all",
+          (len(tree) >= 20, sum(int(r[4].split("(")[1].split(" ")[0]) for r in tree)), (True, 143))
+    check("each category's key resolves", [r[3] for r in tree if not ok_key(r)[0]], [])
+    orders = next(r for r in tree if r[3].endswith(" ORDERS"))
+    label = orders[3].split(" ")[0]
+    check("a permission of the category, at its key: passes", cite(f"{label} EDIT_ORDERS", orders), True)
+    check("MUST FAIL: a permission of another category, at this one's key", cite(f"{label} VIEW_CUSTOMERS", orders), False)
+    sc = E.sh_scopes_list()
+    check("the Dev Dashboard's scopes: one list, its 174 scopes", [(r[3], r[4]) for r in sc],
+          [("dev-dashboard@select-scopes Available scopes", "scope list (174 scopes)")])
+    check("the list's key resolves", ok_key(sc[0])[0], True)
+    check("a scope the list holds, at its key: passes", cite("dev-dashboard@select-scopes read_orders", sc[0]), True)
+    check("MUST FAIL: a scope the list does not hold, at its key", cite("dev-dashboard@select-scopes read_moon_bases", sc[0]), False)
+
+    # 6. an enum as one row, where its values state no meaning of their own; per value where they do
+    st = {r[3]: r for r in orows}
+    check("an enum whose values state no meaning: one row, its values in order",
+          (st["POST /things/{id} response:200.status"][4], "POST /things/{id} response:200.status = paid" in st),
+          ("string enum (2): paid | pending", False))
+    check("an enum whose values state a meaning: a row per value, each with its own",
+          st["GET /things/{id} Thing.status = done"][5], "finished")
+    zrows = E.zid_ops(select={"20261012T045101Z-q1-zid-sources/items/014-docs.zid.sa"})
+    zst = next(r for r in zrows if r[3] == "POST /v1/managers/webhooks request.conditions.status")
+    check("Zid's order statuses (014): one row, every value", (zst[4].startswith("string enum ("), "preparing" in zst[4]), (True, True))
+    check("its key resolves", ok_key(zst)[0], True)
+    check("a value of the enum, cited at the property's key: passes", cite(zst[3] + " = preparing", zst), True)
+    check("MUST FAIL: a value not in the enum, at the property's key", cite(zst[3] + " = teleported", zst), False)
+    g = E.gql_rows("shopify", "merchant API", E.SH_ADMIN, names={"WebhookSubscriptionFormat", "OrderCancelReason"})
+    gf = next(r for r in g if r[3] == "WebhookSubscriptionFormat")
+    check("a GraphQL enum whose values state no meaning: one row", (gf[4], [r[3] for r in g if r[3].startswith("WebhookSubscriptionFormat.")]),
+          ("ENUM (2): JSON | XML", []))
+    check("a GraphQL enum whose values state a meaning keeps a row per value",
+          any(r[3].startswith("OrderCancelReason.") for r in g), True)
+    check("the enum's value, cited at the enum's key: passes", cite("WebhookSubscriptionFormat.JSON", gf), True)
+    check("MUST FAIL: a value the enum does not have, at its key", cite("WebhookSubscriptionFormat.YAML", gf), False)
+    w = E.woo_schema_rows("WC_REST_Product_Categories_Controller", resolve=False)
+    wd = next(r for r in w if r[3].endswith("get_item_schema display"))
+    check("a WooCommerce literal enum: one row, keyed from the property to its last value",
+          (wd[4], re.search(r" L\d+-L\d+ ", wd[6]) is not None), ("string enum (4): default | products | subcategories | both", True))
+    check("its key resolves", ok_key(wd)[0], True)
+    check("a value of the enum, at the property's lines: passes", cite(wd[3] + " = subcategories", wd), True)
+    check("MUST FAIL: a value not in the enum, at the property's lines", cite(wd[3] + " = carousel", wd), False)
+    check("MUST FAIL: a word of the property's other keys is no value of its enum", cite(wd[3] + " = description", wd), False)
+
+    # 7. Shopify's account-organization: the account above the stores
+    ao = E.list_rows("shopify", "account-organization/accounts.shopify.com@security")
+    check("account-organization: its navigation's links", [(r[3], r[4], r[5]) for r in ao],
+          [("accounts.shopify.com@security General", "link", "/accounts/345466725/personal"),
+           ("accounts.shopify.com@security Security", "link", "/accounts/345466725/security")])
+    check("their keys resolve", [r[3] for r in ao if not ok_key(r)[0]], [])
+    check("MUST FAIL: a link the page does not hold, at a link's key", cite("accounts.shopify.com@security Billing", ao[0]), False)
+
+
 def main():
     # OpenAPI, on a made-up document
     keyf = lambda p, v: f"fixture {p or '/'}"
@@ -335,7 +516,7 @@ def main():
     for it, want in [("POST /things/{id} request", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema"),
                      ("POST /things/{id} request.amount", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema/properties/amount"),
                      ("POST /things/{id} request.card.brand", "/paths/~1things~1{id}/post/requestBody/content/application~1json/schema/properties/card/properties/brand"),
-                     ("POST /things/{id} response:200.status = pending", "/paths/~1things~1{id}/post/responses/200/content/application~1json/schema/properties/status/enum/1"),
+                     ("POST /things/{id} response:200.status", "/paths/~1things~1{id}/post/responses/200/content/application~1json/schema/properties/status"),
                      ("POST /things/{id} response:200.owner", "/paths/~1things~1{id}/post/responses/200/content/application~1json/schema/properties/owner"),
                      ("POST /things/{id} response:x-401:Unauthorized.message.text", "/paths/~1things~1{id}/post/responses/x-401:Unauthorized/content/application~1json/schema/properties/message.text")]:
         check(f"the inline item {it} is extracted at its pointer", st.get(it, [""] * 7)[6], "fixture " + want)
@@ -467,6 +648,7 @@ def main():
               for r in sel), True)
 
     seven_records()
+    compact_readers()
 
     # Counts against the sources' own
     for what, got, want in E.counts():

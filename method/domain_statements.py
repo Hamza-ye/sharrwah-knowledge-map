@@ -33,7 +33,8 @@ of them (keys `SH-C-…/…` and `S0<n>-SH-…`), while Shopify's held-pass entr
 Its rows read `selected_by` `all platforms (b')`. Without the switch nothing changes.
 The design is studies/class-model/briefs/DR-domain-design.md, section 4, step 4.
 
-The identifiers come from the selection's rows, each reader its own (IDENTIFIER): a GraphQL type's name; an OpenAPI
+The identifiers come from the selection's rows (a row that names part of an answer or a page by path, `<source>
+within <path> except <path>`, by its source: domain_extract.split_ident), each reader its own (IDENTIFIER): a GraphQL type's name; an OpenAPI
 operation's path; an answered endpoint's path (a WordPress answer's rest_route); a Zid page's operation path, read from
 its OpenAPI document (the page named by its full path, `<run>/items/<page>`, or by its short name only where one held
 page has it); a delivery's topic, or a `topic` row's (one named topic of a held list); a WooCommerce controller's class
@@ -57,8 +58,10 @@ def identifiers(sel_rows):
     """({platform: {identifier}}, [(platform, reader, identifier) that give none])."""
     ids, none = collections.defaultdict(set), []
     zid = None
+    import domain_extract as E
     for r in sel_rows:
-        p, reader, ident = r["platform"], r["reader"], r["identifier"]
+        # a row naming part of an answer or a page by path (`<source> within <path> except <path>`) names its source
+        p, reader, ident = r["platform"], r["reader"], E.split_ident(r["identifier"])[0]
         got = None
         if reader == "gql":
             t = ident.rsplit(":", 1)[-1]
@@ -67,7 +70,6 @@ def identifiers(sel_rows):
             got = ident.split(" ", 1)[1]
         elif reader == "openapi" and p == "zid":
             if zid is None:
-                import domain_extract as E
                 pages = list(E.zid_pages())
                 # by full path, `<run>/items/<page>` (two runs hold pages of the same short name: 012-docs.zid.sa is
                 # Business in one, money in another); a short name only where one page has it

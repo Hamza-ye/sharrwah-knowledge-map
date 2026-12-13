@@ -24,18 +24,21 @@ three only), so that a key is one cell.
 check_key(row) resolves the key by structure, not by searching the source: the value at the locator must be the item
 the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quoted under type Order must fail):
   GraphQL (a schema view): the row at `at` is the type the item names, the member at --in has the item's member name,
-           and the description, where the row gives one, is the member's own;
+           and the description, where the row gives one, is the member's own; an enum's value cited at the enum's row
+           (no --in) is one of its values;
   OpenAPI: the document holds the item's method and path, and --in is the component and properties the item names, or
-           the operation's own request body (`request`) or response (`response:<code>`) and the properties it names;
-  an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's, and
-           the file is the one its run lists for the item's endpoint or topic; an observed-sh view row or answer copy
-           read as an instance (`<label>/<file> $.path`): the path is spelled from the row's `at` (its place in its
-           source) and --in, and the key's file is the one the item names;
+           the operation's own request body (`request`) or response (`response:<code>`) and the properties it names; an
+           enum value (`<item> = <value>`) at its place in the enum, or at its property, whose enum must hold it;
+  an answer or a delivery: the pointer resolves, the JSON path it spells is the item's, the type seen is the row's (an
+           options map's `object (<n> entries)`, its count the map's), and the file is the one its run lists for the
+           item's endpoint or topic; an observed-sh view row or answer copy read as an instance (`<label>/<file>
+           $.path`): the path is spelled from the row's `at` (its place in its source) and --in, and the key's file is
+           the one the item names;
   a page:  (a held page's raw.txt or text.txt, item `<folder> <trail>`) the page's own structure (page_items: its
            headings, field bullets, table rows and operation lines) states, at the key's lines, an item with that trail,
            and the description, where the row gives one, is that item's own;
   code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
-           item names;
+           item names (an enum's value cited at its property's lines: after its `'enum'`);
   a list or a statement: the whole item verbatim in the cited value, or, for an extract list row `<label> <name>` whose
            label is its list's folder, the whole name.
 """
@@ -566,6 +569,15 @@ def check_gql(k, item, desc, row):
     whole, _ = located(dict(k, inside=None))
     if whole.get("name") != tname:
         return False, f"the row at {k['loc']} is type {whole.get('name')}, not {tname}"
+    if member and not k["inside"] and whole.get("kind") == "ENUM":
+        # an enum's value cited at the enum's own row (an enum read as one row, its values in its type): the value is
+        # one of the enum's, and the description, where the row gives one, is the value's own
+        v = next((f for f in whole.get("enumValues") or [] if f.get("name") == member), None)
+        if v is None:
+            return False, f"the enum {tname} has no value {member}"
+        if desc and desc != (v.get("description") or ""):
+            return False, f"the description is not {item}'s own"
+        return True, "ok"
     if member:
         if not k["inside"] or not re.match(r"^/(fields|inputFields|enumValues)/\d+$", k["inside"]):
             return False, "a member is cited with --in /fields/<i>, /inputFields/<i> or /enumValues/<i>"
@@ -606,6 +618,16 @@ def check_openapi(k, item, desc, data):
         names = [s for d in (sec or []) for v in d.values() for s in v]
         return (True, "ok") if rest[6:] in names else (False, f"the security there has no scope {rest[6:]}")
     want, enum = openapi_pointer(rest, m.group("path"), m.group("method").lower(), doc)
+    if enum is not None and inside == want:
+        # an enum value cited at its property (an enum read as one row, its values in its type): one of its values
+        prop = pointer(doc, want)
+        vals = [str(x) for x in (prop.get("enum") or [])] if isinstance(prop, dict) else []
+        if enum not in vals:
+            return False, f"{want}'s enum has no value {enum}"
+        own = {str(e.get("value")): e.get("description") or "" for e in prop.get("x-apidog-enum") or [] if isinstance(e, dict)}
+        if desc and desc != own.get(enum, ""):
+            return False, f"the description is not {enum}'s own"
+        return True, "ok"
     if enum is not None:                 # an enum value: cited at its place in the property's enum
         m2 = re.match(r"^(.*)/enum/(\d+)$", inside)
         if not m2 or m2.group(1) != want:
@@ -649,7 +671,10 @@ def check_instance(k, item, row, value):
     spelled = json_path(inside)
     if spelled != path:
         return False, f"the pointer spells {spelled}, the item {path}"
-    if row.get("type") and row["type"] != seen_type(value):
+    # the type as seen, or as seen with what the extract counts in it (`object (2221 entries)`: an options map)
+    if row.get("type") and row["type"] != seen_type(value) and not (
+            row["type"].startswith(seen_type(value) + " (") and row["type"].endswith(" entries)")
+            and isinstance(value, dict) and row["type"] == f"{seen_type(value)} ({len(value)} entries)"):
         return False, f"the value seen is {seen_type(value)}, not {row['type']}"
     ok, why = endpoint_of(k, endpoint)
     return (True, "ok") if ok else (False, why)
@@ -726,6 +751,10 @@ def check_code(k, item, value):
     a, b = int(m.group(1)), int(m.group(2) or m.group(1))
     fn, _, rest = item.partition(" ")
     name = rest.split(" = ", 1)[1] if " = " in rest else rest
+    if " = " in rest and "'enum'" in value:
+        # an enum's value cited at its property's lines (an enum read as one row): the value is in the enum's array,
+        # after `'enum'`, not merely a word of the property's other keys
+        value = value[value.index("'enum'"):]
     if not rest:
         cands = ["title"]                  # a schema itself, cited at its title
     elif name.endswith(" enum"):
