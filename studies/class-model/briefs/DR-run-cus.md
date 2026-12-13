@@ -23,3 +23,14 @@ Read with `DR-domain.md`, which this sheet completes. Selection: `select/cus.tsv
 
 By part:
 - `CUS`: questions all.
+
+## Measures
+
+| Part | Records | Extract rows | Statements (by identifier / regional witness / rule (b′); without a cite key) | Estimate |
+| --- | --- | --- | --- | --- |
+| `CUS` | 2 | 3,862 | 561 (134 / 207 / 220; 14) | about 21 million tokens (15 to 28) |
+
+- The counts are from `method/domain_extract.py --show` and `select/<selection>-<part>-statements.tsv` at the commit that carries this table.
+- The estimate is *an assumption*, from money's measured parts (`STATE.md`): about 10 million tokens a part, plus about 10 thousand a statement and 1.5 thousand an extract row.
+- The coordinator counts each run with `method/count_tokens.py`. A first measured part past its range's top comes to the founder before the rest runs (`PLAN.md`, section 8).
+- A statement without a cite key is not cited: if it matters, its key is named in `notes.md`.
