@@ -651,6 +651,7 @@ def main():
     instance_descriptions()
     shared_type_names()
     restated_names()
+    several_paths()
     later_fixes()
 
     if failures:
@@ -859,6 +860,24 @@ def restated_names():
     ar = dict(fld, salla=f"{branch} | {S}", evidence=ev(("shopify", active), ("salla", branch)), shopify=f"{active} | {S}")
     check("MUST PASS: Salla's Arabic description beside its Latin event name under declared meaning",
           [x for x in C.check_row("fields", ar, {"DR-INV-3"}, None, False, idx, [], {}) if "restates" in x], [])
+
+
+def several_paths():
+    """A complete list's `path` may name several paths joined by " ; " (the sweep of 14 December: WooCommerce's REST
+    controllers list widened to the wc/v3 controllers registered from src/). An absence holds only where no path's file
+    names the item."""
+    first = "includes/rest-api/Controllers/Version3/class-wc-rest-orders-controller.php"
+    second = "src/Admin/Features/Fulfillments/OrderFulfillmentsRestController.php"
+    L = {"platform": "woocommerce", "list": "REST controllers", "repository": "woocommerce-11.2.1",
+         "path": f"{first} ; {second}", "locator": "", "commit": "", "bound": "surface: the WC REST API"}
+    key = f"woocommerce-11.2.1:{first} L1 sha256:" + "0" * 64
+    check("a list over several paths: an item no path names is absent", C.check_absent("woocommerce", "zzz_not_named", key, [L]), [])
+    got = C.check_absent("woocommerce", "fulfillment_id", key, [L])
+    check("MUST FAIL: an item only the second path's file names is not absent",
+          bool(got) and "names 'fulfillment_id'" in got[0], True)
+    one = dict(L, path=first)
+    check("the same item against the first path alone is absent (the defect the widening closes)",
+          C.check_absent("woocommerce", "fulfillment_id", key, [one]), [])
 
 
 if __name__ == "__main__":

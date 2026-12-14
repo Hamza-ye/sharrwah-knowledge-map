@@ -569,6 +569,12 @@ def gql_names(texts):
 
 
 GLOB = "*?["
+PATHS_SEP = " ; "   # a complete list's `path` may name several paths (globs or files), joined by " ; "
+
+
+def list_paths(path):
+    """The paths a complete list's `path` names: one, or several joined by " ; "."""
+    return [x.strip() for x in path.split(PATHS_SEP) if x.strip()]
 # Lists whose glob covers pages of which only those holding an OpenAPI document (a ```yaml block that starts
 # `openapi:`, as method/domain_extract.py's zid_pages() reads them) are the list's own files.
 OPENAPI_LISTS = {("zid", "OpenAPI set")}
@@ -582,7 +588,8 @@ def holds_openapi(data):
 def own_file(L, repo, commit, path, exact):
     """Whether a file the list's path matches is the list's own: not named exactly by another list of the platform, and,
     for an OpenAPI set, a page holding an OpenAPI document."""
-    if any(ch in L["path"] for ch in GLOB) and (L["platform"], L["repository"], path) in exact:
+    if any(ch in L["path"] for ch in GLOB) and (L["platform"], L["repository"], path) in exact \
+            and path not in list_paths(L["path"]):
         return False
     if (L["platform"], L["list"]) in OPENAPI_LISTS and not holds_openapi(K.show(repo, commit, path)):
         return False
@@ -594,6 +601,8 @@ def list_texts(repo, commit, glob_path, locator, keep=None):
     matches only its own files: own_file()); with a locator, only the view row at that `at` (observed-sh) or the value
     at that pointer."""
     import fnmatch, subprocess
+    if PATHS_SEP in glob_path:          # a list over several paths: the union of each path's files (DRE sweep)
+        return [t for g in list_paths(glob_path) for t in list_texts(repo, commit, g, locator, keep)]
     if repo == "woocommerce-11.2.1":
         import glob
         files = [os.path.relpath(f, K.REPOS[repo]) for f in glob.glob(os.path.join(K.REPOS[repo], glob_path))]
@@ -645,13 +654,15 @@ def check_absent(platform, looked_for, key, lists=None, complete=None):
         return ["an absent cell names the item looked for as its value"]
     every = [L for L in (lists if lists is not None else complete_lists())]
     # a list matches only its own files: a glob never takes a file another list of the platform names exactly
-    exact = {(L["platform"], L["repository"], L["path"]) for L in every if not any(ch in L["path"] for ch in GLOB)}
+    exact = {(L["platform"], L["repository"], g) for L in every for g in list_paths(L["path"])
+             if not any(ch in g for ch in GLOB)}
     cands = sorted(every, key=lambda L: (L.get("locator", "") != k["loc"],          # a list narrowed to the cited row,
                                          any(ch in L["path"] for ch in GLOB)))     # then one naming the file exactly
     for L in cands:
         if L.get("locator") and L["locator"] != k["loc"]:
             continue
-        if L["platform"] != platform or L["repository"] != k["repo"] or not fnmatch.fnmatch(k["path"], L["path"]):
+        if L["platform"] != platform or L["repository"] != k["repo"] or \
+                not any(fnmatch.fnmatch(k["path"], g) for g in list_paths(L["path"])):
             continue
         if not own_file(L, k["repo"], k["commit"], k["path"], exact):
             continue                      # the file is another list's, or no page of an OpenAPI set
