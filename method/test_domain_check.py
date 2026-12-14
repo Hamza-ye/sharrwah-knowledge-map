@@ -646,11 +646,44 @@ def main():
 
     code_descriptions()
     shared_type_names()
+    later_fixes()
 
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_merge and check_domain tests pass")
+
+
+def later_fixes():
+    """The fixes after the store, app-installation and markets parts (14 December)."""
+    S, A = "stated in a complete list", "absent from a complete list at its commit"
+    # 1. a capability id whose area holds a digit (CM-B2B-003), as merged/capabilities.tsv holds it
+    caps = {r["cap_id"] for r in C.rows_of(os.path.join(M.ROOT, "studies/class-model/merged/capabilities.tsv"))}
+    check("1: every capability id merged/capabilities.tsv holds matches the check's form",
+          sorted(c for c in caps if not C.CAP.match(c)), [])
+    rec = row("records", id="DR-STO-9", hub="STO", record="a B2B company", cap_ids="CM-B2B-003; CM-PAY-002")
+    check("1: MUST PASS: a record citing CM-B2B-003",
+          [x for x in C.check_row("records", rec, {"DR-STO-9"}, caps, False) if "cap_id" in x], [])
+    check("1: MUST FAIL: a capability id merged/capabilities.tsv does not hold",
+          has(C.check_row("records", dict(rec, cap_ids="CM-B2B-999"), {"DR-STO-9"}, caps, False),
+              "cap_id CM-B2B-999 is not a capability"), True)
+
+    # 3. an absence cites a row of a complete list: two parts may cite one row for two absences
+    list_key = ("observed-sa@ef100c5dc6274cbbdd3628d140e7c83de50257e6:structures/salla/portal-webhook-events/partner@en/"
+                "items.jsonl /13 sha256:4e33adbcbd54de3c7602ed0d0f9b053fa320c11b7b6c99874d751eb485d36982")
+    ev = lambda: row("events", record="x")
+    a = dict(ev(), id="DRE-EXT-1", part="DR-EXT-1", salla=f"transactions | {A}",
+             evidence=f"salla partner@en order.created <- {list_key}")
+    b = dict(ev(), id="DRE-STO-1", part="DR-STO-1", salla=f"store | {A}",
+             evidence=f"salla partner@en order.created <- {list_key}")
+    out = {f: [] for f in M.FILES}
+    out["events"] = [a, b]
+    check("3: MUST PASS: two parts citing one list row for two absences", M.written_twice(out), ([], []))
+    out["events"] = [dict(a, salla=f"order.created | {S}"), dict(b, salla=f"order.created | {S}")]
+    check("3: MUST FAIL: two parts writing one item as held",
+          any("is written in 2 parts" in x for x in M.written_twice(out)[0]), True)
+    out["events"] = [dict(a, salla=f"order.created | {S}"), b]
+    check("3: one part writing it held, another citing its row for an absence: one writing", M.written_twice(out), ([], []))
 
 
 def woo(path, a, b=None):

@@ -255,10 +255,41 @@ def main():
         check(f"{tname}: the value at the key is the key's schema's own row",
               K.located(K.parse_key(kb))[0].get("description"), rb.get("description"))
 
+    later_fixes()
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_keys tests pass")
+
+
+def later_fixes():
+    """The fixes after the store, app-installation and markets parts (14 December)."""
+    # 4. a release file that is not code (readme.txt, WC-S-0596) is read by line, as text
+    readme = "woocommerce-11.2.1:readme.txt L43 sha256:06d4f01e25a73abf008eaff1b0d82bc830914e0b51648150481bcb9c2fdd1162"
+    check("4: WC-S-0596's phrase resolves at readme.txt's line", ok({"item": "Our developers", "key": readme}), True)
+    check("4: readme.txt is read as text, not code", K.source_kind(K.parse_key(readme), "Our developers"), "release text")
+    check("4: MUST FAIL: a phrase the line does not hold", ok({"item": "Our developers vet nothing", "key": readme}), False)
+    check("4: MUST FAIL: a release text's line with another file's sha256",
+          ok({"item": "Our developers", "key": readme.replace("06d4f01e", "16d4f01e")}), False)
+    php = "woocommerce-11.2.1:includes/class-wc-webhook.php L1035"
+    check("4: a PHP file of the release is still code", K.source_kind(K.parse_key(php), "x"), "code")
+    # 5. a JSON statement's compact text, quoted from the statement (SH-S-7142), against the value written with spaces
+    router = ("observed-sh@e4984072995bf730a98292a1903de1a49390229a:structures/shopify/admin-router/items.jsonl /786 "
+              "sha256:44e7b2674b6ec6cd6121b41fcc53c173b91d80748d7b6eac0b321e097f50a047")
+    check("5: SH-S-7142's compact phrase resolves, whitespace normalised",
+          ok({"item": '"section":"Notifications","path":"webhooks/*","title":{"value":"Webhooks"}', "key": router}), True)
+    check("5: MUST FAIL: a compact phrase the value does not hold",
+          ok({"item": '"section":"Orders","path":"webhooks/*"', "key": router}), False)
+    check("5: MUST FAIL: whitespace inside a text value still counts (a plain string is not JSON)",
+          K.check_list("Notifi cations", "Notifications")[0], False)
+    # a map's member named by its key (Zid's feature flags: the member holds only its value)
+    flag = ("other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/raw/runs/20261028T144855Z-dashboard-routes-en/"
+            "answers/hermod.zid.sa/v1/managers/store/feature-flags/"
+            "e8462761738b04a05ac4dbb23d72d6a03fea65af48b988875daf38dcd85d2482.json /feature_flags/pv2_subscription_cn_jitter "
+            "sha256:fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa")
+    check("a flag cited at its member, by its own name", ok({"item": "pv2_subscription_cn_jitter", "key": flag}), True)
+    check("MUST FAIL: another flag's name at that member", ok({"item": "pv2_subscription", "key": flag}), False)
 
 
 if __name__ == "__main__":

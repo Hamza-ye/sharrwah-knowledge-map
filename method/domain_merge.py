@@ -18,7 +18,7 @@ across all its records (DRF-PAY-<n> unique in the hub), and each folder may hold
 platform item is written in one part only: the same platform and key in the evidence of rows of the same kind in two
 parts is a problem of both for fields, states, events, extensions, settings and actors, and a warning for rules,
 qualities and records, whose evidence is a statement that may support two records (written_twice; a key a notes.md
-cites is no writing).
+cites is no writing, nor is a key cited by an absent cell, which shows its item is not in a complete list).
 
 Decision links are not the domain's: traceability runs from a product's decisions to the domain, never the reverse, and
 the domain holds nothing of a product's choices (the coordinator's instruction of 13 December). They are written in
@@ -488,7 +488,9 @@ def written_twice(out):
     the kinds that write the item itself (WRITES_ITEM: fields, states, events, extensions, settings, actors), a problem,
     named in each part's terms so that each part's own check (--part) fails too; for rules, qualities and records, which
     cite a statement as evidence, a warning listing the rows, and the merge writes. A key cited in a notes.md is no
-    writing; rows of different kinds, or of one part, may cite the same key."""
+    writing; rows of different kinds, or of one part, may cite the same key. An absence is no writing either: an entry
+    of a platform whose cell is `absent from a complete list at its commit` cites a row of the list to show the item is
+    not in it (Salla's event list /13, Zid's L26, each cited by two parts for two absences), so it is not counted."""
     import domain_keys as K
 
     def same(key):
@@ -502,6 +504,9 @@ def written_twice(out):
     for f in ITEM_FILES:
         for r in out[f]:
             for platform, item, key in evidence_entries(r.get("evidence")):
+                c = cell(r.get(platform, ""))
+                if c and c[1] == ABSENT:     # an absence cites a row of its complete list: no writing of that row's item
+                    continue
                 where[(f, platform, same(key))].append((r["part"], r.get("id", ""), item, key))
     problems, warnings = [], []
     for (f, platform, key), hits in sorted(where.items()):

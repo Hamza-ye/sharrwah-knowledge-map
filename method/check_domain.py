@@ -14,7 +14,8 @@ Usage: python3 -I method/check_domain.py [--dir DOMAIN_DIR] [--cite] [--complete
 It checks:
 - ids and columns: every part file has the template's columns (no `status`); ids are unique across parts and of the
   form DR-<hub>-<n> and DR<F|S|E|X|T|R|A>-<hub>-<n>; every row's record exists; records' cap_ids name capabilities of
-  studies/class-model/merged/capabilities.tsv; the closed lists (kind, actor, setting scope, how held,
+  studies/class-model/merged/capabilities.tsv (CM-<area>-<nnn>, the area a capital and two capitals or digits:
+  CM-B2B-003); the closed lists (kind, actor, setting scope, how held,
   bases, closes_by, binding time; scope is `general` or `market:<name>`);
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
   computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
@@ -30,6 +31,8 @@ It checks:
   each platform one that holds the item, named once, and wherever two or more hold it, every holder named;
 - declared meaning: for each platform of a `declared meaning` group, its evidence item has a description of its own
   (its extract row's in the domain folder's extract/, else the value its key cites (its description, else its title;
+  a key of a whole row whose item is one of its members, the member's extract row's: a Salla staff permission cited at
+  its group's row takes its own label;
   one keyed by language, as Salla's help-centre articles give it, by its en, else ar, else first string), else, for
   WooCommerce's code
   (`<Class::function> <name>`), an extract row of the same item at lines of the same file that meet the key's, or
@@ -74,7 +77,7 @@ ROOT = M.ROOT
 csv.field_size_limit(10**9)
 OPEN_WORDS = re.compile(r"\b(open|unknown|unclear|undecided|not known)\b", re.I)
 ANY_ID = re.compile(r"\bDR[FSEXTRA]?-[A-Z]{3}-\d+\b")
-CAP = re.compile(r"^CM-[A-Z]{3}-\d{3}$")
+CAP = re.compile(r"^CM-[A-Z][A-Z0-9]{2}-\d{3}$")  # the area may hold a digit: CM-B2B-003
 
 
 def rows_of(path):
@@ -244,7 +247,17 @@ def extract_index(domain):
             out.setdefault((r["item"], r["key"]), K.unesc(r["description"]))
             if uncommitted(r["key"]) != r["key"]:      # the same value at another commit: by its sha256, not its commit
                 out.setdefault((r["item"], uncommitted(r["key"])), K.unesc(r["description"]))
+            k = K.parse_key(r["key"])
+            if k and k["inside"]:                      # a member of a row, by the row (member_of)
+                out.setdefault((r["item"], member_of(k)), K.unesc(r["description"]))
     return out
+
+
+def member_of(k):
+    """The index entry of a row a key cites without --in, under which its members' extract rows are found: a key of a
+    whole row (Salla's staff-permission group, keyed so before each permission had its own row) whose item names one of
+    its members takes that member's description (its label)."""
+    return ("row", k["repo"], k["path"], k["loc"])
 
 
 def uncommitted(key):
@@ -301,7 +314,7 @@ def description(item, key, extracts, statements=None):
     if (item, uncommitted(key)) in extracts:
         return extracts[(item, uncommitted(key))].strip()
     k = K.parse_key(key)
-    if k and k["repo"] == "woocommerce-11.2.1":
+    if k and K.woo_code(k):
         # code (`<Class::function> <name>`): its extract row's at lines of the same file that meet the key's, else the
         # setting's words, the label, or the function's docblock at its key (domain_keys.code_description)
         lm = K.LINES.match(k["loc"])
@@ -332,6 +345,8 @@ def description(item, key, extracts, statements=None):
     own = ((text_of(v.get("description")) or text_of(v.get("title"))) if isinstance(v, dict) else "").strip()
     if own:
         return own
+    if not k["inside"] and (item, member_of(k)) in extracts and K.check_key({"item": item, "key": key})[0]:
+        return extracts[(item, member_of(k))].strip()    # a member's own row, where the key cites its whole row
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
         return item.strip()
     return ""

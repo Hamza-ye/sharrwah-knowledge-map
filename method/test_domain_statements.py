@@ -244,9 +244,11 @@ def main():
              "label: How to deduct shipping label costs [orders/shipping-label-deduction#method.label]")
     key, note = D.translate(sc, "line 582", quote)
     keys = key.split(" ;; ")
-    check("a settings-center row is cited at the translations of each key it and its statement name, en then ar",
-          (note, [K.parse_key(x)["path"].split("/")[-2:] for x in keys][:2], len(keys)),
-          ("", [["en", "settings.json"], ["ar", "settings.json"]], 4))
+    check("a settings-center row is cited at what its statement renders of its own: its id at the row's member, its "
+          "label at the translations, en then ar; not its section's title",
+          (note, [K.parse_key(x)["path"].split("/")[-2:] for x in keys], [K.parse_key(x)["loc"] for x in keys]),
+          ("", [["demo@en", "items.jsonl"], ["en", "settings.json"], ["ar", "settings.json"]],
+           ["/581", "/orders~1shipping-label-deduction#method.label", "/orders~1shipping-label-deduction#method.label"]))
     check("the label's English words are held at the label's key",
           any(K.check_key({"item": "How to deduct shipping label costs", "key": x})[0] for x in keys), True)
     check("MUST FAIL: the label's words at the settings-center row itself (it holds only the key)",
@@ -341,10 +343,58 @@ def main():
           {"SA-E-b8c46b5e": ("/18", "watermark"), "SA-E-b8b9df9c": ("/0", "invoice-type")})
     check("the statement names the row its key holds", "name: watermark" in rs["SA-E-b8c46b5e"]["statement"], True)
 
+    own_text_keys(res)
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_statements tests pass")
+
+
+def own_text_keys(res):
+    """Each cite_key at the value that holds the statement's own text (the fixes after the store, app-installation and
+    markets parts, 14 December)."""
+    import domain_keys as K
+    vals = lambda key: [K.located(K.parse_key(x))[0] for x in key.split(" ;; ")]
+    # 2. Salla's settings center: SA-E-bb3b9128, the markets page's plan gate, renders the gate's plans; its key held
+    # only the section's title ("Market selection"), which no phrase of the plans is in
+    st = res["salla"]["SA-E-bb3b9128"]
+    key, note = D.cite_key("salla", st)
+    check("2: SA-E-bb3b9128 is cited at its plan gate's plans, in its section's answer, not at the section's title",
+          (note, vals(key), [K.parse_key(x)["path"].rsplit("/", 1)[-1] for x in key.split(" ;; ")]),
+          ("", [["team", "special", "pro"]], ["markets~browse_product_method.json"]))
+    check("2: a plan of the gate, quoted from the statement, resolves at its key",
+          all(K.check_key({"item": x, "key": key})[0] for x in ("team", "special", "pro")), True)
+    check("2: MUST FAIL: the section's title is not the gate's text", K.check_key({"item": "Market selection", "key": key})[0], False)
+    # an item that joins several entries: ` ;; `-joined keys, one per entry (its label and its description, en and ar)
+    key, _ = D.cite_key("salla", res["salla"]["SA-E-100b5b3d"])
+    check("2: a settings item's label and description, each in en and ar, and no section title",
+          [v for v in vals(key) if isinstance(v, str)][:4],
+          ["Dashboard default market", "السوق الرئيسي في لوحة التحكم",
+           "Set the market that is shown by default when opening the dashboard.", "حدِّد السوق الذي يظهر افتراضيًا عند فتح لوحة التحكم."])
+    check("2: MUST FAIL: the section's title (`/markets` holds just \"Markets\") is not among them", "Markets" in vals(key), False)
+    # 2. WooCommerce: WC-E-ad7246ea, an option, was counted by splitlines (its line 427, sed's 390, holds another option)
+    st = res["woocommerce"]["WC-E-ad7246ea"]
+    key, note = D.cite_key("woocommerce", st)
+    check("2: WC-E-ad7246ea is cited at the line that holds its option, as sed counts lines",
+          (note, K.parse_key(key)["loc"], vals(key)[0].split("\t")), ("", "L390", ["woocommerce_coming_soon", "auto", "yes"]))
+    check("2: its option's name resolves at its key", K.check_key({"item": "woocommerce_coming_soon", "key": key})[0], True)
+    # 2. WC-E-6a88b1c1, a feature flag cited by the line that opens its array: the array, which holds its name
+    key, _ = D.cite_key("woocommerce", res["woocommerce"]["WC-E-6a88b1c1"])
+    check("2: WC-E-6a88b1c1 is cited by its feature's array, which holds its name and description",
+          (K.parse_key(key)["loc"], "'Site visibility badge'" in vals(key)[0],
+           "Enable the site visibility badge in the WordPress admin bar" in vals(key)[0]), ("L396-L408", True, True))
+    kd, _ = D.translate("woocommerce-11.2.1:includes/wc-order-functions.php", "line 106")
+    check("2: a line that opens no group keeps its own line", K.parse_key(kd)["loc"], "L106")
+    # 6. a statement over several lines: S02-ZD-020's first citation is L146; the statement runs to L150
+    st = res["zid"]["S02-ZD-020"]
+    key, note = D.cite_key("zid", st)
+    text = " ".join(st["statement"].split())
+    check("6: S02-ZD-020 is cited by the run of lines that holds it whole",
+          (note, K.parse_key(key)["loc"], text in " ".join(vals(key)[0].split())), ("", "L146-L150", True))
+    check("6: its last line's words resolve at its key", K.check_key({"item": "سأقوم بإدخال السعر يدويًا", "key": key})[0], True)
+    k146 = D.whole_run(key.replace("L146-L150", "L146"), "حدد طريقة إعداد السعر")
+    check("6: a statement its first line holds whole keeps that line", K.parse_key(k146)["loc"], "L146")
 
 
 if __name__ == "__main__":

@@ -1181,8 +1181,12 @@ def salla_scopes():
             out.append(row("salla", "permission list", "salla/portal-app-scopes/partner@en",
                            f"partner@en {r['slug']}.{o['item']}", f"scope ({r['slug']})", r["name"].get("en"),
                            K.key("observed-sa", path, f"/{i}", inside=f"/options/{j}", sha=K.json_sha(o))))
+    # each staff permission its own row, with its label, cited at its own place in its group's row (--in
+    # /permissions/<n>), so that its key carries its label; a key of the group's row naming the permission still
+    # resolves (domain_keys.check_list), and check_domain.description reads its label from this row
     out += view_list_rows("salla", "permission list", "observed-sa", sa + "staff-permission-groups/demo@en",
-                          lambda r: [(p["name"], p.get("label")) for p in r.get("permissions") or []], "permission")
+                          lambda r: [(p["name"], p.get("label"), "", f"/permissions/{j}")
+                                     for j, p in enumerate(r.get("permissions") or [])], "permission")
     return out
 
 

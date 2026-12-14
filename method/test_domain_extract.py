@@ -491,6 +491,32 @@ def compact_readers():
     check("MUST FAIL: a link the page does not hold, at a link's key", cite("accounts.shopify.com@security Billing", ao[0]), False)
 
 
+def staff_permissions():
+    """7. Salla's staff permissions: each its own row and key, with its label (before, every permission of a group
+    shared the group's line as its key, and a member key carried no label); the group keys money's and STO's rows cite
+    still resolve, and still give each permission its label."""
+    import check_domain as C
+    rows_ = [r for r in E.salla_scopes() if r[4] == "permission"]
+    keys = [r[6] for r in rows_]
+    check("7: each staff permission its own key", len(set(keys)), len(rows_))
+    browse = next(r for r in rows_ if r[3] == "demo@en order_browse")
+    k = K.parse_key(browse[6])
+    member = K.located(k)[0]
+    check("7: order_browse at its own place in its group's row, with its label",
+          (k["inside"], member["name"], browse[5]), ("/permissions/5", "order_browse", member["label"]))
+    check("7: its key resolves by structure", K.check_key({"item": browse[3], "key": browse[6]})[0], True)
+    group = K.key("observed-sa", k["path"], k["loc"], sha=K.json_sha(K.located(dict(k, inside=None))[0]), commit=k["commit"])
+    check("7: the group's key, as money's and STO's rows cite it, still resolves", K.check_key({"item": browse[3], "key": group})[0], True)
+    idx = {(browse[3], browse[6]): browse[5]}
+    idx[(browse[3], C.member_of(k))] = browse[5]
+    check("7: ... and gives the permission its own label (declared meaning)", C.description(browse[3], group, idx), browse[5])
+    check("7: MUST FAIL: a permission its group does not hold, at the group's key",
+          K.check_key({"item": "demo@en product_browse_nothing", "key": group})[0], False)
+    other = next(r for r in rows_ if r[3] == "demo@en order_show")
+    check("7: MUST FAIL: a permission at another permission's own key",
+          K.check_key({"item": other[3], "key": browse[6]})[0], False)
+
+
 def main():
     # OpenAPI, on a made-up document
     keyf = lambda p, v: f"fixture {p or '/'}"
@@ -649,6 +675,7 @@ def main():
 
     seven_records()
     compact_readers()
+    staff_permissions()
 
     # Counts against the sources' own
     for what, got, want in E.counts():

@@ -13,16 +13,22 @@ Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM
   row of the record's capabilities (rule b: the regional witnesses, whose identifiers rarely appear in statements).
   `selected_by` says which rule. `cite_key` is the statement's own citation in its repository's form, which
   domain_keys.check_key reads (an agent cites the statement by it), translated from the concern map's citation or the
-  held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0; a statement that runs over
-  several lines of a text is cited by the run of lines that holds it whole (L<n>-L<m>); a statement in a file of one
+  held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0, and a text's line counted
+  as sed counts it (a held entry counted by splitlines(), which also breaks at a lone carriage return: sed_lines); a
+  statement that runs over several lines of a text is cited by the run of lines that holds it whole (L<n>-L<m>), also
+  where its first citation names only its first line (whole_run: S02-ZD-020, L146 to L150); a statement in a file of one
   line (a minified script or JSON answer: Zid's plan features, its app market's categories) by the characters of its
   own item, the innermost object around its quote (L1:C<a>-C<b>), where the quote is on the line once; an inventory
   entry cited by its list's statement at a held page's lines by the page's own item for it (its table row, else its one
   heading, field or row of that name: a BigCommerce webhook topic at its topic's row); a WooCommerce setting cited by
-  one line by its array's lines (id, title, description), inside its function (domain_keys.woo_setting_lines); a
-  translation key written
+  one line by its array's lines (id, title, description), inside its function (domain_keys.woo_setting_lines), and any
+  other release line that opens a group (a feature flag's or a webhook topic's keyed array, a call) by the group's lines
+  (domain_keys.woo_opened_lines), so that the name and description it renders are in them; a translation key written
   without its parents by the one place that holds it; a row of Salla's settings center, which holds only translation
-  keys, by each key it names in the settings translations (en, then ar), the keys joined by ` ;; `. `cite_note` says
+  keys, by each entry its statement renders of its own, where that entry's text is (settings_labels): a translation key
+  in the settings translations (en, then ar), else the row's member, else the member of its node in its section's
+  answer (a plan gate's plans), the keys joined by ` ;; `, one per entry; never its section's title but for the
+  section's own row (`/markets` holds just "Markets"). `cite_note` says
   why a statement has none (a web page, a commit the clone lacks). Each part writes its own files,
   select/RECORD-PART-statements.tsv and select/RECORD-PART-misses.tsv (inspection-DRB.md DRB-1). The misses: for each of
   the part's capabilities and each platform, its evidence rows, how many were selected and how many not (rule c; design, section 9: "with the misses
@@ -295,6 +301,34 @@ def quote_lines(lines, quote, width=40):
                   f"the quote is on {len(runs)} runs of lines of the file, not one")
 
 
+SPLITLINES = re.compile("[\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029]")
+
+
+def sed_lines(data, a, b, quote=""):
+    """(a, b): lines a to b of a text file, from 1, as sed counts them (by "\\n" alone, domain_keys.text_lines). A held
+    entry counted a file's lines as Python's splitlines() does, which also breaks at a lone carriage return and other
+    separators (WooCommerce's options.tsv, whose values hold 37 of them: its line 427 is sed's 390); where the file holds
+    such a separator, and the quote holds the cells of the line so counted but not of sed's line, the lines are sed's
+    lines that hold it."""
+    import domain_keys as K
+    text = data.decode("utf-8", "replace")
+    if not SPLITLINES.search(text.replace("\r\n", "\n")):
+        return a, b
+    q = " ".join((quote or "").split())
+    def holds(line):
+        cells = [" ".join(c.split()) for c in line.split("\t") if c.strip()]
+        return bool(cells) and all(c in q for c in cells)
+    sed, spl = K.text_lines(data), text.splitlines()
+    if not q or a > len(spl) or (a <= len(sed) and holds(sed[a - 1])) or not holds(spl[a - 1]):
+        return a, b
+    starts, at = [], 0
+    for piece in text.splitlines(keepends=True):
+        starts.append(at)
+        at += len(piece)
+    to_sed = lambda n: text.count("\n", 0, starts[n - 1]) + 1
+    return to_sed(a), to_sed(min(b, len(spl)))
+
+
 def line_key(repo, rel, data, a, b, commit=None):
     import domain_keys as K
     text = "\n".join(K.text_lines(data)[a - 1:b])
@@ -404,11 +438,55 @@ SETTINGS_CENTER = re.compile(r"^structures/salla/settings-center/[^/]+/items\.js
 SETTINGS_TRANSLATIONS = "structures/salla/dashboard-translations/{lang}/settings.json"
 
 
-def settings_labels(repo, commit, path, row_value, quote):
+def top_segments(text):
+    """[(name, value)] of a held entry's statement `name: value; name: value`, split only at its top level (a `;` inside
+    `[…]` or `{…}` is the nested value's own)."""
+    out, depth, cur = [], 0, ""
+    for ch in text or "":
+        depth += (ch in "[{") - (ch in "]}")
+        if ch == ";" and depth == 0:
+            out.append(cur)
+            cur = ""
+            continue
+        cur += ch
+    out.append(cur)
+    segs = []
+    for x in out:
+        m = re.match(r"^\s*([\w@.-]+): (.*)$", x, re.S)
+        if m:
+            segs.append((m.group(1), m.group(2).strip()))
+    return segs
+
+
+def section_nodes(doc):
+    """[(pointer segments, node)]: a settings section's s: nodes in document order (held_entries.settings_nodes' order,
+    the order the structure's items list them in)."""
+    seq = []
+    def walk(o, at):
+        if isinstance(o, dict):
+            if isinstance(o.get("_"), str) and o["_"].startswith("s:"):
+                seq.append((at, o))
+            for kk, v in o.items():
+                walk(v, at + (kk,))
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, at + (str(i),))
+    walk(doc, ())
+    return seq
+
+
+SETTINGS_FRAME = {"section", "kind", "parent", "position", "if", "else"}   # where a row sits, not what it states
+
+
+def settings_labels(repo, commit, path, row_value, quote, n=None):
     """(key, note) for a settings-center row, which holds only translation keys (observed-sa's REGISTER: every label and
-    description key resolves in the settings translations): each translation key the row holds, then each the
-    statement names in brackets, cited in dashboard-translations/en and /ar settings.json at the citation's commit,
-    joined by ` ;; `."""
+    description key resolves in the settings translations): each entry the statement renders, in its order, cited where
+    its own text is: a translation key it names (its label, description, the words it shows, a control's name) in
+    dashboard-translations/en and /ar settings.json; else the row's own member (`items.jsonl /<n-1> --in /<name>`: an
+    id, an action, a flag); else the member of the row's node in its section's answer (`<section with ~>.json`, the
+    node the row lists: a plan gate's plans, a sub-page's href), all at the citation's commit and joined by ` ;; `. The
+    section's title is cited only for the section's own row, or for a row that renders nothing of its own (a section
+    title is not an item's text: `/markets` holds just "Markets"). Its row's place (kind, parent) is not cited."""
     import domain_keys as K
     langs = {}
     for lang in ("en", "ar"):
@@ -419,16 +497,50 @@ def settings_labels(repo, commit, path, row_value, quote):
             continue
     if not langs:
         return "", "the settings translations are not held at the citation's commit"
-    named = [x for x in (row_value.values() if isinstance(row_value, dict) else []) if isinstance(x, str)]
-    named += re.findall(r"\[([^\[\]\s]+)\]", quote or "")
-    keys, seen = [], set()
-    for tkey in named:
-        if tkey in seen:
+    row = row_value if isinstance(row_value, dict) else {}
+
+    def tkeys(names):
+        out = []
+        for tkey in names:
+            for lang, (tp, doc) in langs.items():
+                if isinstance(doc, dict) and isinstance(doc.get(tkey), str):
+                    out.append(K.key(repo, tp, K.ptr(tkey), sha=K.json_sha(doc[tkey]), commit=commit))
+        return out
+
+    node, node_at, sec_path = None, None, None
+    sec = row.get("section")
+    if isinstance(sec, str) and n:
+        sec_path = os.path.dirname(path) + "/" + sec.replace("/", "~") + ".json"
+        try:
+            rows_ = K.jsonl_rows(repo, commit, path)
+            i = sum(1 for r in rows_[:n - 1] if isinstance(r, dict) and r.get("section") == sec)
+            seq = section_nodes(K.json_file(repo, commit, sec_path))
+            if i < len(seq) and seq[i][1].get("_") == row.get("kind"):
+                node_at, node = seq[i]
+        except Exception:  # noqa: BLE001 - no answer for the section at the commit: its members are not cited
+            node = None
+    segs = top_segments(quote) if quote else []
+    if not segs:      # no statement to read: every key the row names, as before
+        named = [x for x in row.values() if isinstance(x, str)] + re.findall(r"\[([^\[\]\s]+)\]", quote or "")
+        keys = list(dict.fromkeys(tkeys(list(dict.fromkeys(named)))))
+        return (" ;; ".join(keys), "") if keys else ("", "the settings-center row names no key of the settings translations")
+    own, title = [], []
+    for name, value in segs:
+        found = tkeys(list(dict.fromkeys(re.findall(r"\[([^\[\]\s]+)\]", value))))
+        if name == "section":
+            title = found
+            if row.get("kind") == "s:section":
+                own += found
             continue
-        seen.add(tkey)
-        for lang, (tp, doc) in langs.items():
-            if isinstance(doc, dict) and isinstance(doc.get(tkey), str):
-                keys.append(K.key(repo, tp, K.ptr(tkey), sha=K.json_sha(doc[tkey]), commit=commit))
+        if name in SETTINGS_FRAME:
+            continue
+        if found:
+            own += found
+        elif name in row and not isinstance(row[name], dict):
+            own.append(K.key(repo, path, f"/{n - 1}", inside=K.ptr(name), sha=K.json_sha(row[name]), commit=commit))
+        elif node is not None and name in node and not isinstance(node[name], dict):
+            own.append(K.key(repo, sec_path, K.ptr(*node_at, name), sha=K.json_sha(node[name]), commit=commit))
+    keys = list(dict.fromkeys(own or title))
     if not keys:
         return "", "the settings-center row names no key of the settings translations"
     return " ;; ".join(keys), ""
@@ -479,7 +591,7 @@ def translate(source, locator, quote=""):
                 tries.append((at, pointer))
         tries.append((f"/{n - 1}", pointer))       # line N, counted from 1, is the JSON Lines pointer's N-1
         if repo == "observed-sa" and SETTINGS_CENTER.match(path) and not pointer and n <= len(lines):
-            return settings_labels(repo, commit, path, __import__("json").loads(lines[n - 1]), quote)
+            return settings_labels(repo, commit, path, __import__("json").loads(lines[n - 1]), quote, n)
     elif path.endswith(".jsonl") and re.fullmatch(r"[\w-]+:\S+ \([\w-]+\)", (locator or "").strip()):
         # a locale row named `<namespace>:<key> (<language>)` (Zid's dashboard-locales): the one row with those three
         ns_key, lang = locator.strip()[:-1].split(" (")
@@ -505,11 +617,15 @@ def translate(source, locator, quote=""):
             pass
     elif ln and not path.endswith((".json", ".jsonl")):
         span = None
-        if repo == "woocommerce-11.2.1" and path.endswith(".php") and not ln.group(2):
-            data = K.show(repo, commit, path)        # a setting cited by one line: its whole array, in its function
-            span = K.woo_setting_lines(data, int(ln.group(1))) if data else None
-        tries.append((f"L{span[0]}-L{span[1]}", None) if span else
-                     (f"L{ln.group(1)}" + (f"-L{ln.group(2)}" if ln.group(2) else ""), None))
+        data = K.show(repo, commit, path)
+        a, b = int(ln.group(1)), int(ln.group(2) or ln.group(1))
+        if data:
+            a, b = sed_lines(data, a, b, quote)
+        if repo == "woocommerce-11.2.1" and path.endswith(".php") and a == b and data:
+            # a setting cited by one line: its whole array, in its function; else the group the line opens (a
+            # feature's or a topic's keyed array, a call), so that its name and description are in the lines cited
+            span = K.woo_setting_lines(data, a) or K.woo_opened_lines(data, a)
+        tries.append((f"L{span[0]}-L{span[1]}", None) if span else (f"L{a}" + (f"-L{b}" if b != a else ""), None))
     elif locator and not path.endswith((".json", ".jsonl")):
         lines = K.text_lines(K.show(repo, commit, path) or b"")
         hits = [i for i, l in enumerate(lines, start=1) if locator.strip() in l]
@@ -579,7 +695,9 @@ def escaped_pointer(doc, p):
     return K.ptr(*out)
 
 
-def cite_key(platform, st):
+def cite_key(platform, st, text=None):
+    """(key, note): the statement's own citation (its first cite id's, translated), an inventory entry by its own row,
+    and a statement whose text runs over several lines of a text by the run of lines that holds it whole (whole_run)."""
     cid = S.first_cite(st.get("cite_ids") or "")
     src = citations(platform).get(cid)
     if not src:
@@ -587,7 +705,33 @@ def cite_key(platform, st):
     k, note = translate(*src)
     if k and st.get("placement") == "inventory":
         k = entry_row(k, st.get("identifier") or "")
+    if k:
+        k = whole_run(k, text if text is not None else (st.get("statement") or st.get("text") or ""))
     return k, note
+
+
+def whole_run(key, text):
+    """A key of lines of a text (L<n>[-L<m>], no --in) whose value does not hold the statement's text whole, where the
+    text runs on over the lines after (S02-ZD-020: its first citation's line, L146, holds its first line only; the
+    statement joins L146 to L150): the one run of lines (quote_lines) that holds the text and begins within the cited
+    lines. Else the key as it is."""
+    import domain_keys as K
+    k = K.parse_key(key)
+    q = " ".join((text or "").split())
+    m = K.LINES.match(k["loc"]) if k else None
+    if not m or k["inside"] or not q:
+        return key
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    data = K.show(k["repo"], k["commit"], k["path"])
+    if data is None:
+        return key
+    lines = K.text_lines(data)
+    if q in " ".join(" ".join(lines[a - 1:b]).split()):
+        return key
+    span, _ = quote_lines(lines, q)
+    if not span or not (a <= span[0] <= b) or span[1] <= b:
+        return key
+    return line_key(k["repo"], k["path"], data, span[0], span[1], commit=k["commit"])
 
 
 def entry_row(key, entry):
@@ -631,7 +775,7 @@ def main(argv):
     notes = collections.Counter()
     for x in chosen:
         st = res.get(x["platform"], {}).get(x["key"]) or {}
-        x["cite_key"], x["cite_note"] = cite_key(x["platform"], st)
+        x["cite_key"], x["cite_note"] = cite_key(x["platform"], st, x.get("statement"))
         notes[(x["platform"], x["cite_note"].split(":")[0] if x["cite_note"] else "ok")] += 1
     outdir = argv[argv.index("--out") + 1] if "--out" in argv else SELECT
     os.makedirs(outdir, exist_ok=True)

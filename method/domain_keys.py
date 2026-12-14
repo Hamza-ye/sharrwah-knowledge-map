@@ -39,13 +39,17 @@ the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quot
   a page:  (a held page's raw.txt or text.txt, item `<folder> <trail>`) the page's own structure (page_items: its
            headings, field bullets, table rows and operation lines) states, at the key's lines, an item with that trail,
            and the description, where the row gives one, is that item's own;
-  code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
+  code:    (a PHP file of the release) the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
            item names (an enum's value cited at its property's lines: after its `'enum'`); code_description() gives
            such an item's own description at its key (a setting's desc_tip, desc or title where the name is its id, the
            name where the lines hold it as a string value, else the function's docblock), which check_domain.py's
            declared meaning reads;
-  a list or a statement: the whole item verbatim in the cited value, or, for an extract list row `<label> <name>` whose
-           label is its list's folder, the whole name.
+  release text: a file of the release that is not PHP (readme.txt), read by its lines as text: the file's sha256 is the
+           release's, and the whole item is verbatim in the cited lines, as for a statement;
+  a list or a statement: the whole item verbatim in the cited value (a JSON value also as its compact text, the
+           whitespace around its punctuation normalised on both sides: a statement quoting a row compactly), or, for
+           an extract list row `<label> <name>` whose label is its list's folder, the whole name; a member of a map by
+           its own name, the pointer's last segment (Zid's feature flags: the member holds only its value).
 """
 import csv, hashlib, json, os, re, subprocess, sys
 from functools import lru_cache
@@ -85,6 +89,11 @@ def dec(s):
 def ptr(*parts):
     """A JSON pointer (RFC 6901) from its segments."""
     return "".join("/" + str(p).replace("~", "~0").replace("/", "~1") for p in parts)
+
+
+def unptr(seg):
+    """A JSON pointer's segment (as parse_key gives it) as the key it names: RFC 6901's ~1 and ~0."""
+    return seg.replace("~1", "/").replace("~0", "~")
 
 
 def pointer(doc, p):
@@ -414,6 +423,8 @@ def check_key(row, cite=False):
             ok, why = check_code(k, item, value)
         elif kind == "page":
             ok, why = check_page(k, item, desc, data)
+        elif kind == "release text":
+            ok, why = check_release_text(k, item, value, data)
         else:
             ok, why = check_list(item, value, k)
     except (LookupError, KeyError, IndexError, ValueError, TypeError, AttributeError) as e:
@@ -423,9 +434,17 @@ def check_key(row, cite=False):
     return ok, why
 
 
+def woo_code(k):
+    """Whether a release key cites code (a PHP file); the release's other files (readme.txt, a JSON or Markdown file)
+    are read by line, as text."""
+    return k["repo"] == "woocommerce-11.2.1" and k["path"].endswith(".php")
+
+
 def source_kind(k, item):
-    if k["repo"] == "woocommerce-11.2.1":
+    if woo_code(k):
         return "code"
+    if k["repo"] == "woocommerce-11.2.1":
+        return "release text"
     if re.search(r"structures/shopify/[a-z-]*graphql-schema/", k["path"]) and k["path"].endswith("items.jsonl"):
         return "graphql"
     if OPENAPI_ITEM.match(item) and (k["path"].endswith("docs-operations/md-openapi/items.jsonl") or LINES.match(k["loc"])):
@@ -757,6 +776,19 @@ def normal(endpoint):
     return re.sub(r"/(\d+|[0-9a-f]{8}-[0-9a-f-]{27,}|[0-9a-f]{24,})(?=/|$)", "/{id}", endpoint)
 
 
+def check_release_text(k, item, value, data):
+    """A text file of the release that is not code (readme.txt): the file is the release's, the key cites lines, and the
+    item is found verbatim in them, as a statement's phrase is (check_list)."""
+    want = woo_sums().get(k["path"])
+    if not want:
+        return False, f"{k['path']} is not a file of the release (files.tsv)"
+    if hashlib.sha256(data).hexdigest() != want:
+        return False, f"{k['path']}'s sha256 is not the release's"
+    if not LINES.match(k["loc"]) or k["inside"] is not None:
+        return False, "a text file of the release is cited by its lines, L<n>[-L<m>]"
+    return check_list(item, value, k)
+
+
 def check_code(k, item, value):
     """Code: the file is the release's, and the lines name the item's last name inside the function the item names (or
     in the file that function includes)."""
@@ -811,10 +843,11 @@ def function_span(lines, name):
     return None
 
 
-def php_arrays(text):
+def php_arrays(text, groups=False):
     """[(first line, last line, has `'id' =>`)], lines from 1, of each array literal of a PHP text (`array( … )` or a
     `[ … ]` that is not an index), its brackets matched outside strings and comments; `has_id` where a key `'id'` (or
-    "id") is one of its own members."""
+    "id") is one of its own members. With `groups`, [(first line, last line, kind)] of every bracketed group, a call's
+    `( … )` and an index's `[ … ]` too (kind `array`, `(` or `[`)."""
     out, stack, i, n, line = [], [], 0, len(text), 1
     last = ""                                    # the last significant token: an index `[` follows a name, `]` or `)`
     while i < n:
@@ -859,7 +892,9 @@ def php_arrays(text):
         elif ch in ")]":
             if stack:
                 kind, first, has_id = stack.pop()
-                if kind == "array":
+                if groups:
+                    out.append((first, line, kind))
+                elif kind == "array":
                     out.append((first, line, has_id))
             last = ch
         elif re.match(r"[\w$]", ch):
@@ -890,6 +925,15 @@ def woo_setting_lines(data, n):
             span = function_span_at(lines, i)
             return (a, b) if span and span[0] <= a and b <= span[1] else None
     return None
+
+
+def woo_opened_lines(data, n):
+    """(n, b): a release line that opens a bracketed group it does not close (a keyed array `'site_visibility_badge' =>
+    array(`, a webhook topic's `'product.created' => array(`, a call `add_submenu_page(`), cited with the lines of the
+    widest such group, so that the statement read from it (its name, its description, the hooks it lists) is in the
+    lines its key cites; None where the line opens none."""
+    spans = [(a, b) for a, b, _ in php_arrays("\n".join(text_lines(data)), groups=True) if a == n and b > n]
+    return (n, max(b for _, b in spans)) if spans else None
 
 
 def function_span_at(lines, i):
@@ -976,7 +1020,8 @@ def code_description(k, item):
 
 def check_list(item, value, k=None):
     """An entry of a list, or a statement, cited by its key: the whole item is found verbatim in the cited value
-    (whitespace collapsed; a JSON value as written and as its strings). An extract list row's item is `<label> <name>`,
+    (whitespace collapsed; a JSON value as written and as its strings, and as its compact text with the whitespace
+    around its punctuation normalised on both sides; a map's member by its own name, the pointer's last segment). An extract list row's item is `<label> <name>`,
     the label its list's folder (the key path's parent folder's name): there, the whole name is found as a word.
     Nothing else passes: a paraphrase, or a word of the statement with others added, fails (inspection-DRB.md N-1)."""
     norm = lambda t: " ".join(str(t).split())
@@ -985,6 +1030,17 @@ def check_list(item, value, k=None):
     whole = norm(item)
     if any(whole in t for t in texts):
         return True, "ok"
+    if not isinstance(value, str):
+        # a JSON value: its compact text (as its file writes it, and as a statement quotes it: SH-S-7142's
+        # `"section":"Notifications","path":"webhooks/*"`) and the item compared with the whitespace around JSON's
+        # punctuation removed, on both sides
+        tight = lambda t: re.sub(r"\s*([:,{}\[\]])\s*", r"\1", norm(t))
+        if tight(whole) in tight(json.dumps(value, ensure_ascii=False, separators=(",", ":"))):
+            return True, "ok (JSON, whitespace normalised)"
+    last = (k.get("inside") or k.get("loc") or "").rsplit("/", 1)[-1] if k else ""
+    if last and not LINES.match(k["loc"]) and unptr(last) == whole and not last.isdigit():
+        # a member of a map, named by its key (Zid's feature flags: /feature_flags/<name> holds only its value)
+        return True, "ok (the member's own name)"
     label, _, name = whole.partition(" ")
     folder = os.path.basename(os.path.dirname(k["path"])) if k else ""
     if name and label == folder and k and k.get("inside") and isinstance(value, dict) and "item" in value:
