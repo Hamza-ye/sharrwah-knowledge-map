@@ -301,6 +301,16 @@ def quote_lines(lines, quote, width=40):
                   f"the quote is on {len(runs)} runs of lines of the file, not one")
 
 
+MD_LINK = re.compile(r"!?\[([^\]]*)\]\([^)\s]*(?:\s+\"[^\"]*\")?\)")
+
+
+def md_text(line):
+    """A Markdown line read as its rendered text: a link as its text, inline code without its backquotes, bold and
+    italic without their marks (a lone asterisk, as in a topic's `store/channel/*/…`, stays)."""
+    line = MD_LINK.sub(r"\1", line).replace("`", "")
+    line = re.sub(r"\*\*([^*]+)\*\*", r"\1", line)
+    return re.sub(r"(?<![\w*/])\*([^*\s/][^*]*?)\*(?![\w*/])", r"\1", line)
+
 SPLITLINES = re.compile("[\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029]")
 
 
@@ -410,6 +420,24 @@ def page_capture(url, quote):
                         return K.key("sharrwah-knowledge-map", rel, f"L1:C{chars[0]}-C{chars[1]}",
                                      sha=K.lines_sha(lines[0][chars[0] - 1:chars[1]])), ""
                     return line_key("sharrwah-knowledge-map", os.path.relpath(fp, ROOT), data, *span), ""
+    # a Markdown page (BigCommerce's docs): the quote is the rendered text, so a link's target, `[text](/path)`, inline
+    # code's backquotes or emphasis marks sit between its words on the line (inv-cus review, 14 December). The lines are found with the links read as their text;
+    # the key cites them as held, and the note says so: the agent cites a phrase that stands verbatim on them.
+    for d in dirs:
+        for name in ("text.txt", "raw.txt", "raw.md", "expanded.txt"):
+            fp = os.path.join(d, name)
+            if not os.path.isfile(fp):
+                continue
+            data = open(fp, "rb").read()
+            lines = K.text_lines(data)
+            bare_links = [md_text(l) for l in lines]
+            if bare_links == lines:
+                continue
+            span, _ = quote_lines(bare_links, q)
+            if span:
+                return line_key("sharrwah-knowledge-map", os.path.relpath(fp, ROOT), data, *span), (
+                    "the quote is on these lines with the page's Markdown read as its text (links, inline code, emphasis): "
+                    "cite a phrase of it that stands verbatim on them")
     # why (DRC-19): the quote's words joined without the whitespace the page puts between its elements (a quote taken
     # from an element's textContent, "StarterFree forever"), which no line holds verbatim; or words no capture holds
     flat = "".join(q.split())

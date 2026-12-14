@@ -217,6 +217,17 @@ def main():
           D.quote_lines(lines, "You can reach bank accounts via : Payments > Bank accounts")[0], (2, 4))
     check("MUST FAIL: a quote on two lines is no one line", D.quote_lines(["a b", "a b"], "a b"), (None, "the quote is on 2 lines of the file, not one"))
     check("MUST FAIL: a quote no line or run holds", D.quote_lines(lines, "Payments > Cards")[0], None)
+    # a Markdown page read as its rendered text (inv-cus review, 14 December): links, inline code, emphasis
+    check("a link is read as its text, inline code without its backquotes",
+          D.md_text("| `store/channel/*/inventory/product/stock_changed` | The endpoint is [Absolute adjustment](/x). |"),
+          "| store/channel/*/inventory/product/stock_changed | The endpoint is Absolute adjustment. |")
+    check("emphasis loses its marks; a topic's lone asterisk stays",
+          D.md_text("from *any* channel, **bold**, store/channel/*/cart"), "from any channel, bold, store/channel/*/cart")
+    check("MUST FAIL: a line without Markdown is unchanged, so the fallback adds no match", D.md_text("Payments > Bank"), "Payments > Bank")
+    md = ["| `store/inventory/location/created` | Fires when a location is created. The corresponding endpoint is [Create locations](/l). |"]
+    check("a quote over a Markdown line's rendered text is found on that line",
+          D.quote_lines([D.md_text(l) for l in md], "store/inventory/location/created | Fires when a location is created. The corresponding endpoint is Create locations.")[0], (1, 1))
+    check("MUST FAIL: the same quote on the raw Markdown line", D.quote_lines(md, "store/inventory/location/created | Fires when a location is created.")[0], None)
     key, note = D.translate("https://help.zid.sa/bank-accounts/", "intro",
                             "يمكنك الوصول الى الحسابات البنكية من خلال : إدارة طرق الدفع > الحسابات البنكية")
     k = K.parse_key(key)
