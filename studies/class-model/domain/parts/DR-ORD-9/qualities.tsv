@@ -1,0 +1,2 @@
+id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-ORD-504	DR-ORD-9	CM-SHP-001	shopify	product variants counted in a profile	DeliveryProductVariantsCount	bound	shopify DeliveryProductVariantsCount <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/1227 sha256:253a76f3aafa59272eba84fb3f364aae13619ba45b8d1d78cbb84c1acc7025bc

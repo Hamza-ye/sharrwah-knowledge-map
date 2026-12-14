@@ -1,0 +1,2 @@
+id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-ORD-5	DR-ORD-7	CM-ORD-005	shopify	how long an inactive draft order is kept	DraftOrder: Draft orders created on or after April 1, 2025 will be automatically purged after one year of inactivity.	data keeping	shopify DraftOrder <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/1446 sha256:92cceea81165fdfbfe4ac9346b2f494624c236bd8abfa716085e10925007d969
