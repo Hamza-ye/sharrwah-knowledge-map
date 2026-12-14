@@ -18,6 +18,7 @@ arch:first-3	DRF-PAY-50	reads
 arch:first-3	DRF-PAY-51	reads
 arch:first-3	DR-PAY-2	leaves open
 arch:first-3	DR-ORD-8	leaves open
+arch:first-3	DR-ORD-1	reads
 arch:first-4	DR-STO-1	reads
 arch:first-4	DRF-STO-9	reads
 arch:first-4	DRR-CFG-3	reads
@@ -25,6 +26,8 @@ arch:first-4	DRR-MKS-1	reads
 arch:first-4	DR-MKS-1	reads
 arch:first-4	DR-MKS-2	reads
 arch:first-4	DR-MKS-3	reads
+arch:first-4	DR-ORD-1	reads
+arch:first-4	DRF-ORD-23	reads
 arch:first-5	DR-EXT-1	reads
 arch:first-5	DR-EXT-2	reads
 arch:first-5	DR-EXT-3	reads
@@ -36,6 +39,8 @@ arch:first-5	DR-ORD-10	reads
 arch:first-5	DRT-EXT-1	reads
 arch:first-5	DRR-EXT-6	reads
 arch:first-5	DRR-EXT-16	reads
+arch:first-5	DR-ORD-5	reads
+arch:first-5	DR-ORD-9	reads
 arch:first-6	DR-CFG-1	reads
 arch:first-6	DR-CFG-2	reads
 arch:first-6	DR-CFG-3	reads
@@ -43,7 +48,31 @@ arch:first-6	DR-CHN-1	reads
 arch:ruling:Every amount carries its ISO 4217 code, decided now	DRF-PAY-50	binds
 arch:ruling:Every amount carries its ISO 4217 code, decided now	DRF-PAY-51	binds
 arch:ruling:Every amount carries its ISO 4217 code, decided now	DR-PAY-5	reads
+arch:ruling:Every amount carries its ISO 4217 code, decided now	DRR-PAY-88	reads
 arch:ruling:Each part of the platform owns its records	none	
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DR-PAY-2	binds
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DR-PAY-1	reads
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DR-PAY-3	reads
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DRR-PAY-1	reads
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DRR-PAY-8	reads
+arch:ruling:A holder's ledger is a separate part, empty where no platform-run payments service runs	DRR-PAY-12	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DR-EXT-2	binds
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DR-ORD-10	binds
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRA-STO-4	binds
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRA-STO-2	binds
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRF-STO-10	binds
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DR-STO-1	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-STO-1	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DR-ORD-5	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRT-EXT-1	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-6	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-16	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRS-EXT-2	reads
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRA-STO-3	leaves open
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-1	leaves open
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-2	leaves open
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-7	leaves open
+arch:ruling:Outside parties plug in behind ports the platform defines, and the records stay the platform's	DRR-EXT-13	leaves open
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-1	reads
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-2	reads
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-3	reads

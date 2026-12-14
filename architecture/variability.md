@@ -113,8 +113,9 @@ So a country is written as a country, a store's selling region is named so, and 
 ### V-PAY-5. Currency: one amount, or the store's and the buyer's
 
 - **Variants:**
-  - **Every platform:** a currency carried with each amount (DRF-PAY-50, established) and an ISO 4217 code (DRF-PAY-51, established).
-  - **The order:** keeps the buyer's and the store's currency, and the rate (DRF-ORD-12 to DRF-ORD-14, established). The payment side converts (DRR-PAY-52, established).
+  - **Every platform:** an ISO 4217 code for the currency (DRF-PAY-51, established).
+  - **Shopify, Salla and Zid:** a currency carried with each amount (DRF-PAY-50, established). WooCommerce keeps one base currency per store (DRR-PAY-88, open); BigCommerce's is not held in the rows.
+  - **The order:** keeps the currency it was placed in (DRF-ORD-12, established), the store's own currency (DRF-ORD-13, varies: Shopify, Salla and Zid; WooCommerce absent from its complete list) and the rate (DRF-ORD-14, varies: Salla and Zid; Shopify's `Order.exchangeRate` and WooCommerce absent from their complete lists). The payment side converts (DRR-PAY-52, established).
   - **Shopify:** gives every money field both amounts (DRF-PAY-52, open, Shopify) and pays out in several currencies (DRT-PAY-12, established: Shopify, WooCommerce).
   - **Zid:** charges prices shown in another currency in the store's currency (DRR-PAY-51).
   - **WooCommerce:** one base currency per store (DRR-PAY-88).
@@ -124,7 +125,7 @@ So a country is written as a country, a store's selling region is named so, and 
 - **Binds at:** a store's setting, and the buyer's location for what is shown (DRR-PAY-50, Salla).
 - **Realised as:** settings, with conversion done by the payment side.
 - **Couples:** every amount, the prices, the payouts and the reports.
-- `architecture/plan.md`, section 7, carries the ISO 4217 code with every amount, as all five do; section 4 keeps the currency record only as a product gap's option (`studies/class-model/product-gaps.tsv`, PG-2; the founder, 14 December).
+- `architecture/plan.md`, section 7, carries the ISO 4217 code with every amount, Shopify's shape, held by Shopify, Salla and Zid, with the code ISO 4217 on all five; section 4 keeps the currency record only as a product gap's option (`studies/class-model/product-gaps.tsv`, PG-2; the founder, 14 December).
 
 ### V-PAY-6. The merchant of record: the merchant, or a service that takes it over
 
