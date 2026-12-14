@@ -253,6 +253,155 @@ This completes V-PAY-4.
 - **Couples:** the order's lifecycle (V-ORD-1), tax, numbering and the events.
 - *A reading:* Zid's notes linked to an unchanged invoice are the practice that money is never changed in place. The invoice's submission to a tax authority is S-05's, on the model's path.
 
+## The store (DR-STO-2 to DR-STO-5), at `281fb501`
+
+Read after the store's review and its corrections. DR-STO-1, the business entity and its verification, is money's, read under V-PAY-6.
+
+**The shape the rows show,** before what varies:
+- A store record holds the store's identity and contact details, its staff, its business entities, and, at Shopify and BigCommerce, the account or organization above it (DRF-STO-11 to DRF-STO-14).
+- A staff member is an account with a role and permissions (DRF-STO-22, DRF-STO-23). The owner is a staff member with a mark, not a record of its own: a flag (Shopify), a role (Zid), an email on the store (BigCommerce) (DRF-STO-19, DRF-STO-11).
+- A permission is one action on one record, from the platform's list. Each of the 111 and more staff-permission rows names the record it acts on (DR-STO-4). No such row is `established`: the names agree, but no description joins them, so each is `role` (the review's finding, taken).
+- The store's states are few. The platform restricts, suspends or removes a store (DRS-STO-5, DRS-STO-6, DRR-STO-16). The merchant opens or closes the storefront (DRS-STO-8, DRS-STO-9).
+
+### V-STO-1. What stands above the store
+
+- **Variants:**
+  - **Shopify:** an organization. It holds the users and their roles (DRA-STO-10), gives collaborators access to its stores (DRA-STO-11), and manages its stores (DRA-STO-107) and business entities (DRR-STO-36).
+  - **BigCommerce:** an account. It holds the stores, the users and each store's users (DRF-STO-14, DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35). An app's account scopes reach the account's stores and users (DRA-EXT-62, DRA-EXT-65).
+  - **Salla:** no record above the store. A user holds the stores it can sign in to (DRF-STO-24), and the user's accounts are merged under one email (DRR-STO-34).
+  - **WooCommerce:** one store per WordPress site. Each site of a multisite network is an independent store (the tenancy row, `references.tsv`).
+  - **Zid:** not stated.
+- **Can a store differ?** No. The platform fixes this for all its stores.
+- **Couples:** sign-in, the staff and their permissions, the app scopes at account level, and the business entities.
+- *A reading:* what sits above the store holds people and their access across stores, and at Shopify the business entities. In these rows it holds none of a store's products, orders or customers. For a model where no store's choice reaches another store, the store stays the boundary of every commerce record, and the layer above it is identity and access.
+
+### V-STO-2. Roles and permissions: who composes them, and at what grain
+
+- **Variants:**
+  - **Shopify:** roles by scope (store, point of sale, organization, partner), the platform's or the merchant's (DRF-STO-30). Each permission has an access level: allow, deny, or approval required (DRF-STO-27, DRR-STO-25). Custom user groups depend on the plan (DRR-STO-23).
+  - **Salla:** roles with permissions and restrictions (DRF-STO-27 to DRF-STO-29). A role's view of orders can be limited by status, branch or warehouse, country, city, selling region or channel (DRR-STO-26), and a role can be kept to some products, to drafts only, or out of the control panel (DRR-STO-27 to DRR-STO-29). Creating roles needs a plan that has it (DRR-STO-22).
+  - **Zid:** permissions tied to the role (DRR-STO-24), some restricted to plans (DRF-STO-32). The store owner creates staff accounts and assigns their permissions (DRA-STO-104).
+  - **WooCommerce:** WordPress roles; the shop manager may edit only customers (DRR-STO-30).
+  - **BigCommerce:** permissions on each user, set by the owner or a user holding the permission to manage users (DRA-STO-104). Its guidance is permissions limited to each user's area (DRR-STO-31).
+  - The number of staff accounts is bounded by plan (DRR-STO-18).
+- **Can a store differ?** Yes. A store composes its own roles, where its plan allows, from the platform's list of permissions. The list itself is the platform's, the same for every store.
+- **Binding:**
+  - the permission list: for all stores;
+  - the roles: by the store's setting;
+  - creating roles and the number of staff: per plan.
+- **Couples:** every record's actions (each permission row names its record), the plan (DR-CFG-2), and the app scopes (V-EXT-2), which list the same kind of thing for apps.
+- *A reading:* the class holds one vocabulary of actions on records, the platform's. A store composes roles from it and never changes it. Salla's restrictions, which limit a role to some orders or some products, are the one place a permission also carries a scope of data.
+
+### V-STO-3. The store's states, and who moves them
+
+- **Variants:**
+  - **Shopify:** restricted access when the platform detects activity that might not be legitimate commerce (DRS-STO-5); suspension after fees go unpaid for 28 days (DRS-STO-6); cancellation by the merchant through support (DRS-STO-7).
+  - **Salla:** active, inactive and suspended. A violation not corrected within 24 hours stops the store (DRS-STO-6). The merchant puts the store in maintenance mode (DRS-STO-8).
+  - **Zid:** suspended and maintenance mode, both with what moves them not stated; closed for a time through the store's working times (DRS-STO-9); selling blocked (DRF-STO-17).
+  - **BigCommerce:** cancelled, from the topic that tells apps of a store's cancellation (DRS-STO-7).
+  - **WooCommerce:** not stated.
+- **Can a store differ?** Only in whether its storefront is open: maintenance mode, working times, and a new store hidden until launch (DRR-CFG-1). Restriction and suspension are the platform's acts, the same for all stores.
+- **Couples:** the plan's billing (DR-CFG-2), the business's verification (DR-STO-1), and the storefront.
+- *A reading:* the platform holds the store's operating state, and the merchant holds only whether the storefront is open to buyers. The two are kept apart on every platform that states both.
+
+## The app installation and the webhook (DR-EXT-4, DR-EXT-5), at `281fb501`
+
+Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
+
+**The shape the rows show,** before what varies:
+- **A subscription** names an event and a destination. An outside service gives a URL and is told of events there, on all five (DRX-EXT-10, DRF-EXT-11, DRF-EXT-12, each `established`). It is an integration point all five hold the same way.
+- **An app** is installed by the merchant, on all five (DRA-EXT-23). It gets the scopes the merchant grants (DRF-EXT-24), calls the API with a token, and keeps its settings per store. The platform tells it when it is installed and uninstalled (DRE-EXT-23, DRE-EXT-24).
+- **A store** can also connect its own system without an app from the store, on all five (DRA-EXT-25, DRA-EXT-26; V-EXT-4).
+
+### V-EXT-1. How an outside system is told of changes: the delivery
+
+- **Variants:**
+  - **Signing** (DRF-EXT-16):
+    - Zid: Basic authentication from a username and password;
+    - Salla: a token, or a signature with a secret, plus the headers the subscription names;
+    - WooCommerce: a signature header from a secret;
+    - Shopify: an HMAC (money's DRQ-EXT-7).
+  - **Failures:**
+    - Zid retries three times, after 1, 5 and 15 minutes (DRQ-EXT-12). It marks a webhook degraded at 10 failures in an hour and broken at 30, then drops its pending events (DRS-EXT-8 to DRS-EXT-10, DRQ-EXT-13).
+    - WooCommerce disables a webhook after more than 5 consecutive failures (DRS-EXT-8, DRQ-EXT-16).
+    - BigCommerce sends a separate hook to another destination (DRE-EXT-21), and blocklists a failing domain for three minutes (money's DRQ-EXT-9).
+    - Salla keeps failed events in a log (DRQ-EXT-18).
+  - **The version that shapes a delivery** (DRF-EXT-17): Shopify's comes from the app, Salla's is version 2 unless 1 is asked, and WooCommerce stores one.
+  - **Filters on which events are delivered:** Shopify, Salla and Zid (DRF-EXT-18).
+  - **An id on each delivery, so duplicates can be ignored:** WooCommerce and Shopify.
+  - **Ordering:** stated by none.
+- **Can a store differ?** Yes in which events go where, per subscription: an app's, or the merchant's own in the admin at Shopify, Salla and WooCommerce (DRA-EXT-21), at Salla only on some plans (DRT-EXT-5). No in how deliveries are made: signing, retries and health are the platform's, the same for every store.
+- **Couples:** every hub's events, the app scopes (at Shopify each topic needs its own, DRR-EXT-25), and the API's versions.
+- *A reading:*
+  - The subscription is settled across the class. The delivery's guarantees are what differs, and each platform fixes them for all its stores.
+  - No platform states ordering, so a consumer can rely on no order of arrival on any platform as held. What it can rely on is the record's own state, and, at WooCommerce and Shopify, the delivery's id.
+
+### V-EXT-2. An app's authority: scopes granted per store
+
+- **Variants:**
+  - **Shopify:**
+    - scopes required or optional;
+    - restricted scopes approved before an app may declare them (DRR-EXT-19), and protected customer data;
+    - each topic needs its scope.
+  - **Salla:** scope areas, read or read and write.
+  - **Zid:**
+    - a scope per operation, each approved with its justification (DRR-EXT-37);
+    - the partner's token beside the store's on every call.
+  - **BigCommerce:**
+    - scopes per API account;
+    - a store-level account's scopes fixed once created (DRR-EXT-20);
+    - account-level scopes reaching the account's stores and users (DRA-EXT-62, DRA-EXT-65).
+  - **WooCommerce:** no scopes. A REST API key has a permission level and acts for a user (DRF-EXT-34, DRF-EXT-35).
+- **Can a store differ?** Yes. Each store grants what an app asks, at install (DRF-EXT-24). The list of scopes is the platform's, the same for every store.
+- **Binding:**
+  - the scope list: for all stores;
+  - a grant: per installation;
+  - which scopes an app may ask: at the platform's review of the app (DRR-EXT-31).
+- **Couples:** every record's operations (each scope row names its record), the staff permissions (V-STO-2), and the app store's review.
+- *A reading:* the scope list and the staff-permission list are the same kind of thing: the platform's vocabulary of actions on records, held once and granted per store, to a person or to an app.
+
+### V-EXT-3. Where an extension runs, and what it can change
+
+- **Variants:**
+  - **Shopify:**
+    - apps call the APIs and receive webhooks;
+    - functions the platform runs inside the buyer's journey: payment methods, cart lines, checkout validation, delivery options and fulfilment (the extension rows DRX-EXT-6 and DRX-ORD-*);
+    - pages embedded in the admin (DRX-EXT-14).
+  - **Salla:**
+    - apps that act through the APIs;
+    - an app's page in the dashboard (DRX-EXT-14);
+    - the shipment app function (DRX-ORD-503).
+  - **Zid:**
+    - apps through the APIs;
+    - embedded pages;
+    - a script the app adds to the store's pages (DRX-EXT-15).
+  - **BigCommerce:** apps through the APIs, installed and opened through their own URLs (DRX-EXT-12).
+  - **WooCommerce:** a plugin installed into the store itself.
+  - The extension-locus rows (`references.tsv`) hold these as their lines state them, each `inferred`.
+- **Can a store differ?** Yes, by the apps it installs.
+- **Binding:** per installation.
+- **Realised as:** three kinds of extension point on the hosted four:
+  - the app calls in, and is called back by webhooks;
+  - the platform calls the app's function at a named point in a flow;
+  - the platform shows the app's page or script.
+
+  WooCommerce's plugin is code inside the store, the self-hosted case (the operating-model rows).
+- **Couples:** the checkout's and the fulfilment's flows (the order's extension rows), the payment methods (DRX-EXT-6), and the storefront.
+- *A reading:* the four hosted platforms keep the app's code outside the store, and run or show it only at named points. A store adds its own behaviour and its own outside systems there, and the core doesn't change. That is the third store-level change scenario of `architecture/plan.md`, section 5. No cited line states where an app's own code runs, so this stays a reading.
+
+### V-EXT-4. Access apart from an app in the app store
+
+- **Variants:**
+  - **WooCommerce:** a REST API key the merchant generates (money's DRA-EXT-20).
+  - **BigCommerce:** a store-level API account the merchant creates (DRA-EXT-25).
+  - **Shopify:** custom apps developed in the admin, on every plan, with limited data access on the first (DRA-EXT-25, DRT-EXT-6).
+  - **Zid:** a direct API integration page, and private apps on the Professional or Enterprise plan or with API Access (DRA-EXT-25, DRT-EXT-6).
+  - **Partners:** they build apps for specific stores on Shopify, Salla and Zid (DRA-EXT-26).
+- **Can a store differ?** Yes. A store makes its own credentials for its own systems. Shopify and Zid gate this by plan.
+- **Couples:** the scopes (V-EXT-2) and the plan (DR-CFG-2).
+- *A reading:* every platform lets a store connect its own system without listing an app, under the same scopes as an app.
+
 ## What the reading doesn't cover yet
 
-- **Each platform's reach** (the founder's axis, "market scope") is not yet recorded. The design's `references.tsv` holds a reference's place on the founder's four axes (decided 12 December), and it is empty. The store's, the market's and the extension contract's runs fill it (`DR-run-sto.md`, `DR-run-mks.md`, `DR-run-ext.md`). Until then, the lens above rests on the rows alone.
+- **Each platform's reach** (the founder's axis, "market scope") is now recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read at the points it bears on, beginning with the markets' section, after the markets' review.
+- **The markets, configuration, products, inventory and customers** are read here after each hub's review and its corrections.
