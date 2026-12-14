@@ -23,7 +23,7 @@ CM-ACC-001 (the store owner: DRF-STO-19, DRA-STO-7, DRR-STO-17, DRE-STO-2), CM-S
 ## Readings, for the review
 
 - **Root types:** Shopify `StaffMember`; Salla `GET /users` `Employees`; Zid the store manager's profile (`GET /v1/managers/account/profile`: "This operation is exclusively for users with the Manager role (Store Owner, Store Moderator)"); WooCommerce the WordPress user (`users/me`, its `id`, seen in an instance); BigCommerce the control panel user ("A user is an account that can sign in to the BigCommerce control panel for an account or store."). `declared meaning: shopify, zid, bigcommerce`, `role: salla, woocommerce` (Salla's `Employees` object and WooCommerce's instance carry no description of their own), meanings `same`.
-- **`declared meaning` groups:** DRF-STO-19 (`same`: Shopify "Whether the staff member is the shop owner."; Salla "`user` can be an admin, as a the owner of the store, while `team` can be referred to employees"; Zid by `role`, its `store.owner` slug seen in an instance); DRF-STO-21 (`same`: Shopify "Whether the staff member is active."; Salla "Value can either be `active` or `suspended`"; Zid by `role`); DRR-STO-21 (`same`: Shopify "You are responsible for keeping your password secure."; Zid ZD-S-0902, the account holder protects the account with a strong password).
+- **`declared meaning` groups:** DRF-STO-19 (`differ`: Shopify "Whether the staff member is the shop owner.", a flag on each staff member; Salla "`user` can be an admin, as a the owner of the store, while `team` can be referred to employees", the type of the user who authorized an app, which covers an admin and not only the owner; Zid by `role`, its `store.owner` slug seen in an instance); DRF-STO-21 (`same`: Shopify "Whether the staff member is active."; Salla "Value can either be `active` or `suspended`"; Zid by `role`); DRR-STO-21 (`same`: Shopify "You are responsible for keeping your password secure."; Zid ZD-S-0902, the account holder protects the account with a strong password).
 - **`role` groups:** DRF-STO-22 and DRF-STO-23 (`same`: a role and a set of permissions on the user, no shared description); DRF-STO-26 (`same`: Salla's `two_fa_status` and Zid's `has_authenticator`, instances); DRR-STO-18 (`differ`: Shopify and Zid bound staff accounts by plan, Salla sells more users for extra fees); DRR-STO-19 (`differ`: Shopify requires the second factor for its payments, Salla at every sign-in); DRA-STO-8 (`differ`: who sets a third party's access differs, below).
 - **Not paired by name:** the platform's support team's access (DRA-STO-9, Salla; its permission row DRA-STO-100) is kept apart from a partner's access (DRA-STO-8): a different party receives it.
 - Shopify's `AccountType` values `COLLABORATOR`, `COLLABORATOR_TEAM_MEMBER` and `SAML` are kinds of account, not states, and stay at their keys.
@@ -31,10 +31,11 @@ CM-ACC-001 (the store owner: DRF-STO-19, DRA-STO-7, DRR-STO-17, DRE-STO-2), CM-S
 ## The coordinator's questions
 
 **Question 2, the owner, and what the owner can do that other staff can't.**
-- Named as the owner: Shopify `StaffMember.isShopOwner`, and `Shop.accountOwner` on the store (DRF-STO-11); Salla the role `user`, an admin who is the store's owner (DRF-STO-19); Zid the role `store.owner` (DRF-STO-19, seen in an instance); BigCommerce the store's administrator or owner email (DRF-STO-11). WooCommerce: not stated (its roles are administrator, shop manager and customer, DR-STO-4).
+- Named as the owner: Shopify `StaffMember.isShopOwner`, and `Shop.accountOwner` on the store (DRF-STO-11); Salla the role `user` of the user who authorized an app, an admin such as the store's owner (DRF-STO-19, `differ`); Zid the role `store.owner` (DRF-STO-19, seen in an instance); BigCommerce the store's administrator or owner email (DRF-STO-11). WooCommerce: not stated (its roles are administrator, shop manager and customer, DR-STO-4).
 - Shopify: the person who signs up is the store owner (DRA-STO-7), who answers for the account and for the staff's actions (DRR-STO-17), and who sets staff permissions (DRA-STO-104). Changing the owner is an organization permission, `CHANGE_STORE_OWNER` (DRA-STO-95), and an invitation to become owner is an account state (DRS-STO-11).
 - BigCommerce: the store owner edits user permissions, as does a user holding Manage Users and Edit Users (DRA-STO-104); store owners stay in the Account Administrators group to keep account-level permissions (DRR-STO-35).
-- Salla: the owner changing is an event (DRE-STO-2). What a Salla or Zid owner can do that staff with every permission can't: not stated in these rows.
+- Zid: the store owner has the highest level of access, creates accounts for other staff and assigns their permissions, and other staff hold the permissions the owner grants them (page 003, L21 and L22; DRA-STO-104's Zid cell).
+- Salla: the owner changing is an event (DRE-STO-2). What a Salla owner can do that staff with every permission can't: not stated in these rows.
 
 **Question 3 (the staff member's part).** Staff accounts hold an account type and states (DRF-STO-20; DRS-STO-10 to DRS-STO-16), whether active (DRF-STO-21), a role (DRF-STO-22) and permissions (DRF-STO-23), the stores they can sign in to (DRF-STO-24, Salla), whether they count toward the user limit (DRF-STO-25, Zid), and a second sign-in factor (DRF-STO-26). The number of accounts is bounded by plan (DRR-STO-18). Roles and permissions are answered in DR-STO-4's notes.
 
@@ -42,7 +43,7 @@ Open rows: DRA-STO-7, DRA-STO-9, DRE-STO-2, DRF-STO-20, DRF-STO-24, DRF-STO-25, 
 
 ## Where "not stated" is written
 
-- What a Salla or Zid owner can do that other staff can't (question 2, above).
+- What a Salla owner can do that other staff can't (question 2, above). Zid's is stated on page 003 (DRA-STO-104).
 - WooCommerce's owner (question 2).
 - No state row names a move: none of the platforms states what moves a staff member from invited to active, or between active and suspended, so the states carry no `from → to`.
 
@@ -54,3 +55,9 @@ Open rows: DRA-STO-7, DRA-STO-9, DRE-STO-2, DRF-STO-20, DRF-STO-24, DRF-STO-25, 
 ## Statements without a cite key that matter
 
 `SH-C-011/decides/SH-S-0246` ("A collaborator may access stores they have been given access to by an organization admin or owner."; DRA-STO-11 rests on the roles list instead); `BC-C-063/decides/BC-S-0344` ("You must be a store owner to enable MCP on a store."); `ZD-C-077/where/ZD-S-0900` (account settings' place).
+
+## Corrections after review
+
+As `review/sto-ext-corrections.tsv` lists them:
+- DRF-STO-19's `meanings` is now `differ`: Salla's `user` is the type of the user who authorized an app and covers an admin, not a flag naming the owner on each staff member. Its shape says so.
+- Question 2 now answers Zid from its page 003: the store owner creates staff accounts and grants their permissions (DRA-STO-104).

@@ -118,3 +118,11 @@ This record cites 51 extract rows. The rest stay at their keys:
 
 - **A staff member's authority over money.** The staff permission rows DRA-EXT-11 to DRA-EXT-18 would move to it, beside the store's owner (OMM's DR-STO-1).
 - **The payment rule, or restriction.** Shopify's `PaymentCustomization`, Salla's payment restrictions (`/payments/rules`) and Zid's payment and shipping constraints (`settings/constraints/:type/:id`) are each stored with an identity. DRX-EXT-6, DRX-EXT-7, DRR-EXT-9, DRR-EXT-10 and DRT-EXT-2 would move to it.
+
+## Added by the coordinator after the store's and extension's review (14 December)
+
+The review's scope findings (`review/sto-ext.tsv`, findings 60 to 63) named scopes whose action is this part's rows; its corrections left them here, to this part. Added, each at its own line:
+- DRA-EXT-3: BigCommerce `store_payments_methods_read` (091 L241).
+- DRA-EXT-4: BigCommerce `store_v2_orders_read_only` (091 L236); Zid `orders.read`, at its List Orders page (039 L61).
+- DRA-EXT-8: Zid `third_customer_wallet_write`, at its Credit Customer Wallet page (021 L22). Zid's `third_customer_wallet_read` is stated only on the cashback rules' pages, which are not a balance, so it stays at its key.
+Each row's basis stays `role`, now naming the added platforms.

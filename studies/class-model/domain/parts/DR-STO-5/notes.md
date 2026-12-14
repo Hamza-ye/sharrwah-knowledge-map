@@ -29,7 +29,7 @@ CM-ACC-003 (several stores under one owner: every row).
 **Question 1, the organization above the store, where there is one.**
 - Shopify: an organization above the stores, managing their users and roles (DRA-STO-10), giving collaborators access to its stores (DRA-STO-11), managing and adding business entities (DRR-STO-36), and managing its stores (DRA-STO-107); free expansion stores depend on the plan (DRR-STO-33).
 - Salla: the user's accounts are merged under one email (DRR-STO-34); the stores a user can sign in to are DR-STO-3's (DRF-STO-24).
-- BigCommerce: a store belongs to an account (DRF-STO-14), which holds its stores and its users and each store's users (DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35).
+- BigCommerce: a store belongs to an account (DRF-STO-14), which holds its stores and its users and each store's users (DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35); an app's account scopes read the account and its stores (DRA-EXT-62) and read, add, update or remove its users (DRA-EXT-65), both of DR-EXT-5.
 - Zid: not stated. WooCommerce: a multisite network (record cell).
 - Open rows: DRA-STO-10, DRA-STO-11, DRF-STO-34, DRF-STO-35, DRR-STO-33, DRR-STO-34, DRR-STO-35, DRR-STO-36.
 
@@ -44,3 +44,7 @@ None.
 ## Statements without a cite key that matter
 
 `SH-C-003/decides/SH-S-0245` ("The organization administrator has full access to all organization settings and can manage all users and roles."; DRA-STO-10 rests on the roles list's own description); `BC-C-055/boundary/BC-S-0301` ("Account-level API credentials provide direct access to all the account's stores, not just the store that was signed in at the time of creation.").
+
+## Corrections after review
+
+No finding named this record's rows. The scope-list correction in DR-EXT-5 adds BigCommerce's account scopes, which question 1 now points to (DRA-EXT-62, DRA-EXT-65).

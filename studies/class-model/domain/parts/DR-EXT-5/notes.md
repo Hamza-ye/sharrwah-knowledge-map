@@ -57,15 +57,15 @@ The record row is `role` for all five, `differ`: Shopify's and Zid's are records
     - DRE-EXT-23, Salla and Zid: "an app is installed on a merchant store", "the installation of the application".
     - DRE-EXT-24, Shopify and Salla.
     - DRX-EXT-14, Salla and Zid: Salla's request.token is "The short-lived token from the URL when the Salla render your App in the dashboard"; Zid's policy says embedded apps are shown inside its Merchant Dashboard.
-    - DRR-EXT-31, Shopify, Salla, Zid and BigCommerce.
+    - DRR-EXT-31, Shopify, Salla, Zid and BigCommerce: each states a review before listing; only Shopify's and Salla's also state a rejection, so the rule says so.
     - DRR-EXT-32, all five.
     - DRR-EXT-33, Shopify and WooCommerce. Salla's statement is put in a `role` group only because check_domain.py fails on it in a `declared meaning` group (below).
-  - Every other multi-platform row is `role`: answers and deliveries carry no descriptions, and scopes are joined by the action they gate, never by their names.
+  - Every other multi-platform row is `role`: answers and deliveries carry no descriptions, and scopes are joined by the action they gate, never by their names. A scope's own description joins nothing here: BigCommerce's table describes each scope ("View and modify orders"), and some Zid pages do ("Full read & write access to orders"), but Shopify's list and Salla's give names only, and Zid's "Orders Read & Write" restates the key; no row holds two platforms' descriptions of the same action.
 - **Meanings.**
   - `same`:
-    - DRE-EXT-24. BigCommerce's topic is "Fires when a client store is cancelled and uninstalled from the platform"; these notes read it as the app's uninstall from that store.
+    - DRE-EXT-24, Shopify, Salla and Zid. BigCommerce's `store/app/uninstalled` (BC-S-0329) is not cited here: its own description, "Fires when a client store is cancelled and uninstalled from the platform", states the store's cancellation, and DR-STO-2's DRS-STO-7 holds it.
     - DRE-EXT-23, DRE-EXT-28, DRF-EXT-23 to DRF-EXT-25, DRF-EXT-27, DRF-EXT-31, DRS-EXT-11, DRX-EXT-12 to DRX-EXT-14, DRR-EXT-31, DRR-EXT-33, DRA-EXT-23 and DRA-EXT-26.
-    - The scope rows with more than one holder: DRA-EXT-28, DRA-EXT-30, DRA-EXT-31, DRA-EXT-33 and DRA-EXT-42.
+    - The scope rows with more than one holder: DRA-EXT-28, DRA-EXT-29, DRA-EXT-30, DRA-EXT-31, DRA-EXT-33, DRA-EXT-34, DRA-EXT-36, DRA-EXT-38, DRA-EXT-39, DRA-EXT-42, DRA-EXT-48 and DRA-EXT-50.
   - `differ`:
     - The record row.
     - DRF-EXT-29: a status name, booleans, a list of active plugins. DRF-EXT-30: Salla `private`, Zid `1`, BigCommerce `single_click`, each a type of its own platform.
@@ -74,18 +74,19 @@ The record row is `role` for all five, `differ`: Shopify's and Zid's are records
     - DRT-EXT-6.
     - DRA-EXT-25: a custom app developed in the admin; a direct API integration page; a store-level API account.
     - DRA-EXT-27: Shopify one token type with scopes; BigCommerce three kinds of token.
-    - DRA-EXT-49, DRA-EXT-52: different scope grains.
+    - DRA-EXT-40, DRA-EXT-41, DRA-EXT-49, DRA-EXT-52: different scope grains (DRA-EXT-40: Zid reads shipping methods only; DRA-EXT-41: Zid's scopes are on abandoned carts).
 - **States.** DRS-EXT-11 to DRS-EXT-16 are the filters of Salla's installed-apps list (one store, seen). Its elements are different things: `all` and `private` are not states, and `renewal` (a subscription ending soon) is a notice; these three are left.
 - **Zid's partner statuses** (071, section 9: Setup in progress, Connected, Service ready, Disconnected) are stated as "partner-facing meanings, not required Zid dashboard labels". They are the partner's service, not Zid's record, so no state row is written for them.
-- **The scope rows' actions** name the record by id where one is in this round's merged files (DR-ORD-1, DR-ORD-3 to DR-ORD-7, DR-ORD-9, DR-ORD-10, DR-PAY-1, DR-PAY-2, DR-MKS-1, DR-EXT-4). Elsewhere they name the thing by the platform's own name (Product, InventoryLevel, Location, Customer, Company, PaymentTerms, discounts, taxes, subscriptions), because no record of this round holds it in the files these rows can read.
+- **The scope rows' actions** name the record by id, as STO's permission rows do, from the run sheets' records (DR-CAT-, DR-INV-, DR-CUS-, DR-CFG-, DR-ORD-, DR-PAY-, DR-STO-, DR-MKS- and DR-EXT- ids). Where no record of this round holds the thing, they name it by the platform's own name (companies, discounts, payment terms, gift cards, store credit, taxes, subscriptions, the storefront's and the buyer's data).
+- **Readings in the scope rows:** Zid's `orders.read_write` on the operation that creates reverse orders is read as gating returns (DRA-EXT-39); Zid's `orders.read` on the credit notes list as reading credit notes (DRA-EXT-68); Zid's `inventories.*` sit on the location operations, so they gate locations (DRA-EXT-33); BigCommerce's Account Subscriptions are read as the account's plan subscriptions (DRA-EXT-64); Salla's area Shipping names no record, so its row names the three it could gate (DRA-EXT-59).
 
 ## The app-scope rows
 
-29 rows, DRA-EXT-28 to DRA-EXT-56, each an app scope or a group of them gating one action:
-- Shopify: 21 rows, 101 of the Dev Dashboard's 174 scopes. DR-EXT-3 holds 12 money scopes (DRA-EXT-4 to DRA-EXT-9). Left at the list's key: 61 scopes that gate the online store's content and theme, metaobjects, files, translations and locales, legal policies, marketing, analytics and reports, pixels and customer events, checkout branding and configurations, privacy settings, discovery, purchase options, packing slips, payment notifications, cash tracking, resource feedback, rollouts, the app proxy, audit events and the payments provider's sensitive accounts (a reading: none is a record of this round's merged files).
-- Salla: 9 rows. 10 scopes come from one private app's install delivery, and `customers` from the portal's scope areas (SA-S-1546). The delivery's `orders.read`, `transactions.read`, `settlements.read_write`, `customer-wallets.read` and `payments.read` are money's (DRA-EXT-3, DRA-EXT-4, DRA-EXT-6, DRA-EXT-8) and are left. `dns-records.read`, `marketing.read`, `reviews.read`, `metadata.read` and `exports.read_write` are left at the delivery's key. Salla's scope list (portal-app-scopes) is not in this selection.
-- BigCommerce: 9 rows, from 10 of the 11 scopes one app's install view requests (`store_v2_orders` is DRA-EXT-4's), the default scope (BC-S-0306) and `store_app_extensions_manage` (BC-S-0328).
-- Zid: 1 row (DRA-EXT-52), from three webhook scopes. Zid states its scopes per operation, and only the webhook operations are in this part's extract. ORD's DRA-ORD-12 names Zid's `third_create_order` as this part's row. It is stated on `POST /v1/managers/store/drafts`, whose key DRA-ORD-12 already cites, so it is not written again here.
+41 rows, DRA-EXT-28 to DRA-EXT-68, each an app scope or a group of them gating one action. After review, the four platforms' scope lists are read whole: each scope that gates an action on a record of this round (the run sheets' records, money's among them) is in a row, its record named by id; the rest stay at their keys, counted here.
+- Shopify: 23 rows, 109 of the Dev Dashboard's 174 scopes. DR-EXT-3 holds 12 money scopes (DRA-EXT-4 to DRA-EXT-9). Of the 61 the run left, 8 gate this round's records and are written: purchase options (selling plans, DRA-EXT-57), legal policies, locales and checkout and customer accounts configurations (the store's settings, DRA-EXT-58). 53 stay at the list's key: the online store's content and theme, metaobjects, files, translations, marketing, analytics and reports, pixels and customer events, checkout branding, privacy settings, discovery, packing slips, payment notifications, cash tracking, resource feedback, the app proxy; `read_audit_events` and `read_rollouts` (no record of this round holds audit events or rollouts); `read_shopify_payments_provider_accounts_sensitive` (its name alone does not say whose account it reads; DR-PAY-2's nearest row is DRA-EXT-7, money's).
+- Salla (the Partners portal's list, 24 areas, 48 scopes, `portal-app-scopes`, stated in a complete list): 22 scopes written, in DRA-EXT-28, DRA-EXT-29, DRA-EXT-33, DRA-EXT-34, DRA-EXT-41, DRA-EXT-42, DRA-EXT-48, DRA-EXT-49, DRA-EXT-52 and DRA-EXT-59; 6 are money's rows' (`orders.read`, `transactions.read`, `settlements.*`, `customer-wallets.*`); 20 stay at their keys: `payments.*` (money's area, whose name does not say which of its records), `taxes.*`, `specialoffers.*`, `countries.*`, `dns-records.*`, `marketing.*`, `reviews.*`, `metadata.*`, `exports.*` (no record of this round), and `subscriptions.*` (its name does not say whose subscriptions; DRA-EXT-51 keeps the delivery's `subscriptions.read`). The install delivery's scopes stay cited beside them.
+- BigCommerce (the OAuth scope tables, 091-docs.bigcommerce.com L196 to L271, 60 scopes): 11 were in rows; 23 written now, in DRA-EXT-28, DRA-EXT-31, DRA-EXT-33, DRA-EXT-38, DRA-EXT-41, DRA-EXT-42, DRA-EXT-48, DRA-EXT-49 and DRA-EXT-60 to DRA-EXT-65 (the account scopes on its users, stores, apps and subscriptions among them); `store_v2_default`, which BigCommerce describes only as the webhooks' scope, moved from DRA-EXT-49 to DRA-EXT-52. 26 stay at their keys: `store_v2_orders_read_only` (reading orders is DRA-EXT-4's action, money's) and `store_payments_methods_read` (DRA-EXT-3's action, money's), which belong in those rows; the storefront token scopes (no record of this round holds a token); the read-only channel scopes, checkout content, content, fulfilment methods (its description names no record of this round), marketing, metafields, stored payment instruments, translations, themes, B2B Edition and account checkouts. Writing orders is `store_v2_orders`, DRA-EXT-4's key, so DRA-EXT-34's BigCommerce cell stays `not held`. The account scopes are also on 001-docs.bigcommerce.com (L46 to L51), which DRF-STO-34 and DRF-STO-35 cite as fields.
+- Zid (no list: each API reference page states its operation's scopes; 37 distinct keys on the held pages): 3 were in DRA-EXT-52; 21 written now, each at one operation's page, in DRA-EXT-28, DRA-EXT-29, DRA-EXT-33, DRA-EXT-34, DRA-EXT-36, DRA-EXT-39 to DRA-EXT-42, DRA-EXT-49, DRA-EXT-50 and DRA-EXT-66 to DRA-EXT-68. The same key on other pages is not cited again. 13 stay at their keys: coupons and bundle offers (5, no record of this round), loyalty (3), push notifications, countries and cities, `third_payment_read` (DRA-EXT-3's action, money's), and the customer wallet scopes (DRA-EXT-8's action, money's). `orders.read` on the order list and view pages stays too: reading orders is DRA-EXT-4's action. `third_create_order` is written in DRA-EXT-36 at its scope lines; ORD's DRA-ORD-12 cites the drafts operation itself and names the scope as this part's row.
 - WooCommerce: none. It has no scopes. A REST API key has a permission (DRF-EXT-34) and acts for a user (DRF-EXT-35). The labels Read, Write and Read/Write (WC-S-0277 to WC-S-0279) sit in a view the key reader cannot resolve, as DR-EXT-3's notes say.
 
 How scopes are requested, granted, changed and revoked:
@@ -97,13 +98,13 @@ How scopes are requested, granted, changed and revoked:
 ## What the rows let a reader answer
 
 **Question 2. How an app is installed and authorized: the authority it gets, who grants it, and which events tell it of changes.**
-- *The app store.* An app is reviewed before it is listed, and can be rejected, on Shopify, Salla, Zid and BigCommerce (DRR-EXT-31, established). Every platform may suspend, disable or remove an app (DRR-EXT-32). Salla publishes an app only once its developer's identity is verified (DRR-EXT-44). Its developer supports it on Shopify, Salla and WooCommerce (DRR-EXT-33).
+- *The app store.* An app is reviewed before it is listed on Shopify, Salla, Zid and BigCommerce (DRR-EXT-31, established); Shopify and Salla state that it can be rejected there, and Zid states a rejection during review in DRR-EXT-32. Every platform may suspend, disable or remove an app (DRR-EXT-32). Salla publishes an app only once its developer's identity is verified (DRR-EXT-44). Its developer supports it on Shopify, Salla and WooCommerce (DRR-EXT-33).
 - *Installing.* The merchant installs or activates the app on all five (DRA-EXT-23); the staff permissions that gate it are STO's rows. At Zid, a paid plan is paid through Zid first (DRR-EXT-38), and Zid records the installation at the token exchange (DRR-EXT-39). Shopify and BigCommerce send the merchant to, or call, the app's own install and launch URLs (DRX-EXT-12). A WooCommerce plugin is installed into the store itself (the record row).
-- *Authority.* The app gets the scopes the merchant grants (DRF-EXT-24), each gating an action on a record (DRA-EXT-28 to DRA-EXT-56). It calls the API with a token: Salla a bearer token with an expiry and a refresh token (DRF-EXT-27, DRF-EXT-28); Zid the store's OAuth token beside the partner's token on every call (DRF-EXT-27, DRQ-EXT-27). An app never asks the merchant for the platform's tokens or passwords (DRR-EXT-40). Its settings are kept per store (DRF-EXT-31, DRX-EXT-13), and at Salla they are replaced whole (DRR-EXT-42). Its page can be shown inside the admin, where Salla's app verifies the merchant through a short-lived token (DRX-EXT-14, established; DRQ-EXT-25). A Zid app can add a script to the store's pages (DRX-EXT-15). After uninstall, Shopify's developer deletes the merchant's data within 30 days (DRQ-EXT-24).
+- *Authority.* The app gets the scopes the merchant grants (DRF-EXT-24), each gating an action on a record (DRA-EXT-28 to DRA-EXT-68). It calls the API with a token: Salla a bearer token with an expiry and a refresh token (DRF-EXT-27, DRF-EXT-28); Zid the store's OAuth token beside the partner's token on every call (DRF-EXT-27, DRQ-EXT-27). An app never asks the merchant for the platform's tokens or passwords (DRR-EXT-40). Its settings are kept per store (DRF-EXT-31, DRX-EXT-13), and at Salla they are replaced whole (DRR-EXT-42). Its page can be shown inside the admin, where Salla's app verifies the merchant through a short-lived token (DRX-EXT-14, established; DRQ-EXT-25). A Zid app can add a script to the store's pages (DRX-EXT-15). After uninstall, Shopify's developer deletes the merchant's data within 30 days (DRQ-EXT-24).
 - *Who grants it.* The merchant, at install. For BigCommerce and WooCommerce, who grants an app's scopes is not stated in these rows. For BigCommerce, a store-level API account's scopes are fixed once created (DRR-EXT-20).
 - *Events that tell the app of changes:*
   - installed (DRE-EXT-23, established; Shopify's topic enum names APP_UNINSTALLED and APP_SCOPES_UPDATE, and none for an install);
-  - uninstalled (DRE-EXT-24, established);
+  - uninstalled (DRE-EXT-24, established: Shopify, Salla, Zid);
   - scopes authorized or changed (DRE-EXT-18, money's);
   - settings updated, Salla (DRE-EXT-25);
   - trial started, Salla (DRE-EXT-26);
@@ -128,7 +129,7 @@ Rows whose status is open:
 - events: DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRE-EXT-30;
 - extensions: DRX-EXT-15;
 - rules: DRR-EXT-33 to DRR-EXT-45;
-- actors: DRA-EXT-24, DRA-EXT-29, DRA-EXT-32, DRA-EXT-34 to DRA-EXT-41, DRA-EXT-43 to DRA-EXT-48, DRA-EXT-50, DRA-EXT-51, DRA-EXT-53 to DRA-EXT-56.
+- actors: DRA-EXT-24, DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-51, DRA-EXT-53 to DRA-EXT-68.
 
 All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` group lacks Salla. Capture would close each.
 
@@ -139,7 +140,7 @@ All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` gro
 
 ## Class items Shopify alone holds
 
-22: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-34 to DRA-EXT-41, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55, DRA-EXT-56. Salla alone holds DRF-EXT-28, DRF-EXT-32, DRS-EXT-12 to DRS-EXT-16, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42 to DRR-EXT-44, DRA-EXT-24, DRA-EXT-29, DRA-EXT-50, DRA-EXT-51, DRA-EXT-54; Zid alone DRE-EXT-30, DRX-EXT-15, DRR-EXT-37 to DRR-EXT-41; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRR-EXT-45, DRA-EXT-48, DRA-EXT-53.
+18: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55 to DRA-EXT-58. Salla alone holds DRF-EXT-28, DRF-EXT-32, DRS-EXT-12 to DRS-EXT-16, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42 to DRR-EXT-44, DRA-EXT-24, DRA-EXT-51, DRA-EXT-54, DRA-EXT-59; Zid alone DRE-EXT-30, DRX-EXT-15, DRR-EXT-37 to DRR-EXT-41, DRA-EXT-66 to DRA-EXT-68; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRR-EXT-45, DRA-EXT-53, DRA-EXT-60 to DRA-EXT-65.
 
 ## Extract rows left at their keys
 
@@ -157,7 +158,7 @@ This record cites 69 extract rows (the two records 130 of 2,329); 2,199 stay at 
 - **A JSON statement's phrase**, verbatim in the statement's compact text, is compared with the cited value written with spaces: SH-S-7142 is cited by `webhooks/*` alone.
 - **Masked values in observed-sa.** Salla's app webhook secret (`partners/v1/api/app/{id}/webhooks`, `secret-regenerate`) and the authorization delivery's `access_token` and `refresh_token` are held as `"[hidden field]"`. Rule 2 of the evidence repository holds such values as captured; DRF-EXT-27 and DRF-EXT-28 state that the value is withheld.
 - **The selection.**
-  - Salla's portal-app-scopes and Zid's scope lists are not in `select/ext.tsv`; only Shopify has `scopes all`.
+  - Salla's portal-app-scopes and Zid's scope lists are not in `select/ext.tsv`; only Shopify has `scopes all`. After review, Salla's list is read from STO's extract and Zid's scopes from their pages (above).
   - BigCommerce's scope list and its webhook subscription resource are not selected.
   - WooCommerce's delivery code (`class-wc-webhook.php`) is not in the extract.
   - Zid's page bullets (failure thresholds' moves, 429 not counted as a failure) are not extracted as items.
@@ -172,3 +173,21 @@ This record cites 69 extract rows (the two records 130 of 2,329); 2,199 stay at 
   - WooCommerce's `woocommerce_api_keys` fields (DRF-EXT-34, DRF-EXT-35).
   These rows would move to it.
 - **The app (the listing), apart from its installation.** Shopify's `App` and the market answers of Salla, Zid and BigCommerce each carry an id, a developer, pricing and a review. DRF-EXT-25, DRF-EXT-30, DRX-EXT-12 and DRR-EXT-31 to DRR-EXT-35 rest on the app rather than on one store's installation.
+
+## The extension locus (references.tsv)
+
+Each value is written as its cited lines state it, status `inferred` for all five: a value is a reading of its quotes, as the other axes' rows are.
+- Shopify: apps that integrate through the APIs and can subscribe to webhook topics (`App`; 126-shopify.dev L14); functions Shopify invokes within the customer journey, on payment methods, cart lines, checkout validation, delivery options and fulfilment (the keys of DRX-EXT-6, DRX-ORD-2, DRX-ORD-3, DRX-ORD-504, DRX-ORD-501); apps embedded in the admin (`App.embedded`, DRX-EXT-14).
+- Salla: apps whose main and only interaction is through the APIs; an app's page rendered in the merchant dashboard (DRX-EXT-14's key).
+- Zid: partners' apps, through the APIs and linking tools Zid provides; embedded apps (DRX-EXT-14's key); an app installed as a script from the app market (DRX-EXT-15's keys, seen in an instance).
+- WooCommerce and BigCommerce: unchanged.
+- *A reading, beyond the lines:* on Shopify, Salla, Zid and BigCommerce the app's own code runs outside the store, at the developer's, except where the platform runs it (Shopify's functions) or shows it (embedded pages, Zid's storefront script); no cited line states where an app's code runs. Salla's shipment app function (DRX-ORD-503) is a further case of the platform calling an app inside a flow, not cited in the locus value.
+
+## Corrections after review
+
+As `review/sto-ext-corrections.tsv` lists them:
+- **Records by id:** the scope rows' actions name the run sheets' records by id (the CAT, INV, CUS and CFG records among them, as STO's rows do) instead of platform types; DRA-EXT-38 names DR-ORD-4 for the constraint rules, DRA-EXT-41 DR-ORD-2 for the cart transforms, and DRA-EXT-47 no longer names DR-PAY-2.
+- **Wording:** DRA-EXT-48 reads or writes order transactions (`store_v2_transactions` is the modify scope); DRA-EXT-51 reads subscriptions; DRA-EXT-55 reads or writes the storefront's data; DRR-EXT-31 states a review, with a rejection only where stated.
+- **Cells:** Zid's `third_vat_read` in DRA-EXT-50, and Salla's and Zid's scopes on writing orders in DRA-EXT-34; BigCommerce's `store_v2_default` moved to DRA-EXT-52; BigCommerce dropped from DRE-EXT-24.
+- **The scope lists:** read whole, with 12 new rows (DRA-EXT-57 to DRA-EXT-68) and cells added to 15 rows (above).
+- **The locus:** all five rows `inferred`, each value as its lines state it, widened by the class's own rows (above).
