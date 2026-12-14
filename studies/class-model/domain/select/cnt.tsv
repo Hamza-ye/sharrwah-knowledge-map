@@ -1,7 +1,7 @@
 # Custom data's selection (discovery.tsv SC-1, the founder's go of 14 December), for the records the coordinator proposes:
 # CNT (DR-CNT-1 the custom field: its definition and its value, on the records it is attached to; DR-CNT-2 the custom
-# record type and its entries, Shopify's metaobjects, where a platform holds one). A run sheet for CNT is not written yet:
-# its records, ids and names govern once it is.
+# record type and its entries, Shopify's metaobjects, where a platform holds one). Its run sheet, briefs/DR-run-cnt.md (written after this selection,
+# corrected after inspection DRE), governs: its records, ids and names over these lines'.
 # Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
 # with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
 # identifier serves is an assignment, a reading throughout, never a pairing across platforms.

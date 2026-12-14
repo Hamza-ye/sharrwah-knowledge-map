@@ -1,6 +1,6 @@
 # Discounts' selection (discovery.tsv SC-2, the founder's go of 14 December), for the records the coordinator proposes:
 # MKT (DR-MKT-1 the discount: its kind, value, conditions and the items it applies to, by code or automatic; DR-MKT-2 the
-# discount code or coupon). A run sheet for MKT is not written yet: its records, ids and names govern once it is.
+# discount code or coupon). Its run sheet, briefs/DR-run-mkt.md (written after this selection, corrected after inspection DRE), governs: its records, ids and names over these lines'.
 # Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
 # with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
 # identifier serves is an assignment, a reading throughout, never a pairing across platforms: on Salla, Zid, WooCommerce

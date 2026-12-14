@@ -1,6 +1,6 @@
 # The sales channel's selection (discovery.tsv SC-3, the founder's go of 14 December), for the records the coordinator
 # proposes: CHN (DR-CHN-1 the sales channel; DR-CHN-2 the publication: a product's or collection's availability on a
-# channel). A run sheet for CHN is not written yet: its records, ids and names govern once it is.
+# channel). Its run sheet, briefs/DR-run-chn.md (written after this selection, corrected after inspection DRE), governs: its records, ids and names over these lines'.
 # Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
 # with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
 # identifier serves is an assignment, a reading throughout, never a pairing across platforms.
