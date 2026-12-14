@@ -32,7 +32,7 @@ A veto reverses a decision as section 2 says.
 ## Words used below
 
 - **variation point:** a place in the design where markets, stores or plans can differ;
-- **binding time:** when that difference is set: at build, when a market is set up, or by a store's setting;
+- **binding time:** when that difference is set: at build, when a country is entered (at the boundary, section 3), or by a store's setting, its selling regions (the class's markets) among them. "Market" in this plan is Sharrwah's word for a country it serves (`PLAN.md`, section 1);
 - **indirection:** a reference that lets what it points to change without changing the records that use it;
 - **utility tree:** your qualities in your order, each broken into tests with a measure;
 - **sensitivity point:** a design choice that a quality depends on;

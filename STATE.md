@@ -63,7 +63,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder** (the founder may veto any ruling at any time). The founder raised these changes on 12 December. They are not decisions yet, and each is framed with its evidence and a recommendation:
+**Waiting on the founder: nothing, as of 14 December.** Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December** (`founder-decisions.tsv`):
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
