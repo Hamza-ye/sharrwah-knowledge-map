@@ -719,7 +719,115 @@ Read after customers' review, corrections and sweep.
 
   Removal is a platform mechanism a store or an app is told of.
 
+## Custom data (DR-CNT-1 and DR-CNT-2), at `dfd52f67`
+
+Read after custom data's review and corrections. It is read before GM because a store's own data on the core records is half of how stores differ while the core stays the same: the data half, beside the behaviour half of V-EXT-3 (`studies/class-model/discovery.tsv`, SC-1).
+
+**The shape the rows show,** before what varies: every platform lets a store put its own values on the platform's records, each under a key (DRF-CNT-1, established by the platforms that state it). Whether a value has a definition, with a type and an access level, is what varies.
+
+### V-CNT-1. The custom field: a value with or without a definition
+
+- **Variants:**
+  - **Shopify:**
+    - a definition with its own id (`MetafieldDefinition`): a namespace and key, a type, validations, access per API, capabilities (DRF-CNT-4, DRF-CNT-6, DRF-CNT-8; DRS-CNT-1 to DRS-CNT-3);
+    - a value (`Metafield`) on its owner, identified by owner, namespace and key (DRR-CNT-2), stored as a string (DRR-CNT-4), pointing to its definition if it has one (DRF-CNT-3).
+  - **Salla:** a group of typed fields for one kind of record (DRF-CNT-2, DRF-CNT-6), with at least one field (DRR-CNT-6). Its values: not stated.
+  - **Zid:** on the product, each field holds its definition and its value together (DR-CNT-1).
+  - **WooCommerce:** a key and a value on each item, with no definition (DRF-CNT-16, DRF-CNT-5).
+  - **BigCommerce:** a namespace, key and value, a permission set on each value, and the API account that owns it (DRF-CNT-16, DRF-CNT-18, DRF-CNT-19). No definition.
+  - **Which records carry it:** most at Shopify (DRF-CNT-2); orders and products at Salla; the product and variant at Zid; products, variations and orders at WooCommerce; the store, catalog, carts and locations at BigCommerce (DRF-CNT-1).
+- **Can a store differ?** Yes: that is its purpose. The store defines its fields, where the platform holds definitions (DRA-CNT-1), and on Salla and Zid only on some plans (DRR-CNT-1).
+- **Binding:** by the store, per field.
+- **Who reads and writes:**
+  - Shopify sets it per definition: the merchant alone, the merchant and other apps, or only the owning app (DRA-CNT-2, DRA-CNT-3, DRA-CNT-12), with storefront access set per definition (DRF-CNT-8);
+  - BigCommerce sets it per value, by its permission set and owning account.
+- **Couples:** every core record, the API and its scopes (DRA-EXT-70, DRA-EXT-71), the storefront, and the events (DRE-CNT-1 to DRE-CNT-6).
+- *A reading:* the class shares a key and a value on a record. The definition is the richer form: it carries the type, the validation and who may read or write, so a store's own data can be shown to apps and the storefront safely. For a model where stores differ without the core changing, every core record carries a place for the store's own values, governed by a definition the store owns.
+
+### V-CNT-2. A record type the store defines
+
+- **Variants:** Shopify alone: a metaobject definition and its entries, draft or active, with capabilities (DR-CNT-2; DRS-CNT-4, DRS-CNT-5). Salla and WooCommerce are `absent` from their complete lists. Zid and BigCommerce: `not held`.
+- **Can a store differ?** At Shopify, in record types of its own.
+- *A reading:* this is the furthest reach of a store's own data. It rests on the same definition as V-CNT-1, with the definition owning entries instead of attaching to a platform record. So a model with typed definitions can add it without a new mechanism.
+
+## Discounts (DR-MKT-1 and DR-MKT-2), at `dfd52f67`
+
+Read after discounts' review and corrections.
+
+**The shape the rows show,** before what varies: a discount is conditions and an effect, applied by a code or automatically. Conditions cover items, buyers, minimums, dates, usage limits, channels, payment methods and markets. The effect is an amount, a percentage, a free item or free shipping. A coupon is a discount with a code.
+
+### V-MKT-1. What a discount is, and how a code relates to it
+
+- **Variants:**
+  - **Shopify:** a discount node, code or automatic (DRF-MKT-1), of four kinds: amount off, buy X get Y, free shipping, an app's (DRF-MKT-2). Its codes are kept apart, several per discount (DR-MKT-2, DRF-MKT-28).
+  - **Salla:**
+    - coupons that carry their own terms and code (DRF-MKT-26);
+    - coupons in a counted group, and a parent coupon's child coupons, each a coupon of its own (DRF-MKT-34, DRF-MKT-35);
+    - special offers of seven types;
+    - bank offers (DRF-MKT-14).
+  - **Zid:** coupons with their own terms, by code or automatic; bundle offers with conditions and actions (DRF-MKT-3, DRF-MKT-4, DRF-MKT-6); bank discounts.
+  - **WooCommerce:** a coupon with its own terms, of three types (complete list).
+  - **BigCommerce:** a promotion, its condition and action (DRF-MKT-6), automatic (DRF-MKT-1), and a coupon for a code (DRF-MKT-26).
+  - **An app's discount logic** the platform runs: Shopify's discount functions and app discount types (DRX-MKT-1 to DRX-MKT-3), and its function that accepts or rejects a buyer's codes (DRX-MKT-5). WooCommerce's filter adds coupon types (DRX-MKT-4).
+- **Can a store differ?** Yes. Each store composes its own discounts from the platform's conditions and effects, and at Shopify from an app's logic.
+- **Binding:** per discount.
+- **Couples:**
+  - the order's line and its allocations (DRF-ORD-64);
+  - the checkout's pricing;
+  - customers' groups (V-CUS-3), markets (DRF-MKT-11) and channels (DRF-MKT-13).
+- *A reading:* the general form is BigCommerce's and Zid's bundles: conditions and an action. A coupon is that form with a code. Shopify's codes as a list beside the discount cover the platforms that put one code on the coupon, as the case of one. So one record of conditions and effects, with its codes beside it, holds every platform's discount.
+
+### V-MKT-2. How discounts combine
+
+- **Variants:**
+  - **Shopify:** combination classes on each discount (DRF-MKT-18); one product discount per cart line by default, and several codes per order (DRR-MKT-4).
+  - **Salla:**
+    - offers by priority, the most recent first;
+    - coupons before offers, except fixed-price offers (DRR-MKT-3, DRT-MKT-1);
+    - a coupon with an offer only where the offer allows it (DRR-MKT-6);
+    - 1 to 5 offers and 1 to 5 coupons per cart (DRR-MKT-4).
+  - **Zid:** conditions all, any or none (DRR-MKT-5), and several discounts by plan policy (DRT-MKT-2).
+  - **WooCommerce:** individual use (DRF-MKT-18) and sequential calculation.
+  - **BigCommerce:** not stated.
+- **Can a store differ?** Yes, per discount (Shopify's classes, WooCommerce's individual use) or store-wide (Salla's priority, settings).
+- **Couples:** the checkout's pricing step, tax and shipping.
+- *A reading:* every platform that states it evaluates a set of eligible discounts under rules of combination and order. So the checkout holds a pricing step whose order is fixed and whose rules are the discounts' own. Where in the step discounts fall, against tax and shipping, is not stated by these rows.
+- **States and events:**
+  - statuses (DRS-MKT-1 to DRS-MKT-12), with Shopify's moves (DRS-MKT-13, DRS-MKT-14);
+  - Salla contradicts itself on a coupon's and an offer's statuses (DRF-MKT-17, DRS-MKT-4);
+  - created, updated, deleted, restored, and a coupon applied (DRE-MKT-1 to DRE-MKT-5).
+
+## The sales channel (DR-CHN-1 and DR-CHN-2), at `dfd52f67`
+
+Read after the channel's review and corrections.
+
+**The shape the rows show,** before what varies: a channel is an outlet the store sells through. Many records carry a reference to it: the order, a location, the customer, a payment profile, a discount. Making products available on it varies most.
+
+### V-CHN-1. What a channel is, and who creates it
+
+- **Variants:**
+  - **Shopify:** a connection to an outside platform, bound to the merchant's account there and run by an app (DRF-CHN-3, DRF-CHN-4), created by a sales-channel app for a surface it owns or represents (DRA-CHN-1, DRR-CHN-3).
+  - **Salla:** five settings entries, each a channel: the store app, Mahally, Salla Point, Souq Eljomla, landing pages (DRF-CHN-1, DRF-CHN-8). One not open to the store shows disabled (DRR-CHN-4).
+  - **Zid:** an id, a name, an active flag, and a type, internal or external with a reference (DRF-CHN-1, DRF-CHN-3, DRF-CHN-5, DRF-CHN-8).
+  - **BigCommerce:** the channel is the market's record, a storefront per region, with types and statuses (DR-MKS-1, DRS-MKS-6 to DRS-MKS-10), created by the merchant (DRA-CHN-2).
+  - **WooCommerce:** marketing channels an extension registers (DRX-CHN-2).
+- **Can a store differ?** Yes, in the channels it connects, most through an app or an integration.
+- **Couples:** the order's source (DRF-ORD-38), locations (DRF-INV-18), the customer's access (DRF-CUS-41), payment profiles (DRF-EXT-9), discounts (DRF-MKT-13), and the market at BigCommerce.
+- *A reading:* a channel is held by reference on the records sold through it, not as a container around them. Most channels are an app's or an integration's, so a channel is where V-EXT-3's outside systems meet the catalog and the order. BigCommerce's use of the channel as its market shows the two can coincide, without either needing the other.
+
+### V-CHN-2. How products reach a channel: a publication, or a field on the product
+
+- **Variants:**
+  - **Shopify:** a publication with its own identity, tied to channels and to a catalog (DRF-CHN-10, DRF-CHN-11), holding its products and collections (DRF-CHN-12). Each resource's publication carries a date and whether it is published or staged (DRF-CHN-14 to DRF-CHN-16, DRS-CHN-5, DRS-CHN-6). A future publish date is possible where the channel supports it (DRR-CHN-8).
+  - **Salla:** a field on the product, the category and the brand (DRF-CAT-2, DRF-CAT-42, DRF-CAT-61).
+  - **BigCommerce:** a channel's listings (DRF-MKS-12), and products assigned or removed (DRE-CAT-6, DRE-CAT-7).
+  - **Zid:** not stated.
+  - **WooCommerce:** the product's own published event (DRE-CAT-5).
+- **Can a store differ?** Yes, in what each channel offers, and at Shopify when.
+- **Couples:** products' status (V-CAT-4), the market's catalog (V-MKS-3), and stock per channel (V-INV-1).
+- *A reading:* Shopify's publication keeps the set a channel offers apart from the product, so a product's record doesn't change as channels come and go, and a schedule or a catalog attaches to the set. A flag on the product is the same thing with the set held as one field per product.
+
 ## What the reading doesn't cover yet
 
-- **Each platform's reach** (the founder's axis, "market scope") is now recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read at the points it bears on, beginning with the markets' section, after the markets' review.
-- **Custom data, discounts and the sales channel** are read here after their review and corrections.
+- **Each platform's reach** (the founder's axis, "market scope") is recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read where it bears, in V-STO-1, V-EXT-3 and V-MKS-1.
+- **The hubs and the three discovered records are all read here.** What else discovery finds is routed in `studies/class-model/discovery.tsv`. A record read later gets its section here when its rows are reviewed and corrected.
