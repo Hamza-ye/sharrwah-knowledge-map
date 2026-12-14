@@ -19,7 +19,7 @@ CM-INV-001 (whether stock is tracked: DRF-INV-39; where stocked: DRF-INV-41), CM
 - **Root types:** Shopify `InventoryItem`; BigCommerce's inventory item, stated on its page ("All product variants whose inventories are tracked by variant are inventory items"). Salla, Zid and WooCommerce hold no separate inventory item: stock and cost sit on the product and variant (DR-INV-1's fields, DRF-INV-40).
 - **DR-INV-4** `declared meaning: shopify, bigcommerce`, `same`: both state an item that holds a variant's inventory.
 - **DRF-INV-39** `declared meaning: shopify, woocommerce`, `same`.
-- **DRF-INV-40** `declared meaning: shopify, salla, zid, woocommerce`, `same`. Shopify's description adds that once product granular permissions are on, the user needs the "View product costs" permission (STO's); WooCommerce's field sits behind the cost of goods sold feature, off by default (`WC-S-5445`; the feature is configuration's). Zid's variant cost (`ProductVariantObject.cost`) has no description and is left at its key.
+- **DRF-INV-40** `declared meaning: shopify, salla, zid; role: woocommerce`, `same` (corrected after review: WooCommerce's "Cost of Goods Sold data." restates its name). Shopify's description adds that once product granular permissions are on, the user needs the "View product costs" permission (STO's); WooCommerce's field sits behind the cost of goods sold feature, whose definition sets `'enabled_by_default' => false` (`WC-S-5445`, cited in the row at `CostOfGoodsSoldController.php` L57-L59; the feature is configuration's). Zid's variant cost (`ProductVariantObject.cost`) has no description and is left at its key.
 
 ## Questions
 
@@ -28,3 +28,11 @@ Question 1's per-item totals and question 4's tracking are answered in DR-INV-1'
 ## Records proposed
 
 None.
+
+## Corrections after review
+
+From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-cus-corrections.tsv`.
+- **DRF-INV-40:**
+  - WooCommerce moves to its own `role` group: its description only restates the field's name. The row stays established on Shopify, Salla and Zid.
+  - "Off by default" is now cited at the code item of statement `WC-S-5445`, `CostOfGoodsSoldController::add_feature_definition` L57-L59 (`'enabled_by_default' => false`).
+  - Zid's shape says "on the product" only. Its variant cost, `ProductVariantObject.cost`, has no description and stays at its key: page 056, `/components/schemas/ProductVariantObject/properties/cost`.
