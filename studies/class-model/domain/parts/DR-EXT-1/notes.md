@@ -76,3 +76,9 @@ Of the part's 5,591 extract rows (`domain_extract.py --show money --part-name EX
 ## Proposed records
 
 None for this record. Shopify's disputes (DRE-EXT-7) report a record that belongs to PAY, if PAY holds one.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRE-EXT-11: Zid `subscription.charge`, absent from its merchant event list (webhooks page, L26 cited): the list holds no subscription or recurring-payment event; its app subscription events (025) are the app's own billing. Status: established to varies.

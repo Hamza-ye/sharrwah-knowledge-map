@@ -61,3 +61,10 @@ Open rows: DRA-STO-7, DRA-STO-9, DRE-STO-2, DRF-STO-20, DRF-STO-24, DRF-STO-25, 
 As `review/sto-ext-corrections.tsv` lists them:
 - DRF-STO-19's `meanings` is now `differ`: Salla's `user` is the type of the user who authorized an app and covers an admin, not a flag naming the owner on each staff member. Its shape says so.
 - Question 2 now answers Zid from its page 003: the store owner creates staff accounts and grants their permissions (DRA-STO-104).
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRA-STO-125 (new): only the store owner enables MCP on a store (BigCommerce, BC-S-0344), which this record's notes named as uncited.
+- New rows whose status is open: DRA-STO-125.

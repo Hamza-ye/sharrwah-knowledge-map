@@ -74,3 +74,11 @@ As `review/sto-ext-corrections.tsv` lists them:
 - **Actions:** DRA-STO-81 names the customer accounts' record beside the checkout; DRA-STO-92 adds Salla's own settings item, which gates deleting the store (DR-STO-2) with this permission; DRA-STO-115 names Shopify's Balance account by Shopify's name, no record of this round.
 - **Zid:** the nine virtual permissions and three left ones are written (above); the store owner grants staff permissions (page 003, DRA-STO-104). Zid's `products.edit.delete` ("Edit/Delete Products") gates deleting products too: it is DRA-STO-49's, so Zid's cell in DRA-STO-50 stays `not held`.
 - **Question 3:** the count of Salla's roles and WooCommerce's customer role, which no row states, are dropped.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- The records added this round: DRA-STO-120 and DRA-STO-121 now name DR-MKT-1 (and DR-MKT-2 for coupons), DRA-STO-110 names DR-CHN-1. New: DRA-STO-126, custom fields (the custom field record of `DR-run-cnt.md`): Zid `metafields.view` and `metafields.manage`, Salla `custom_fields_management` and `register_fields_management` (the registration form's fields, the customer's custom fields of DRF-CUS-30), `role`, differ; DRA-STO-127, custom record types and entries (its custom record type record): Shopify's six metaobject permissions. Left at their keys from these: Zid `use.marketplace.connect` (a marketplace integration's use, not a channel's own record), Shopify's files permissions.
+- Counts now: Shopify's tree, 102 written; Salla 92; Zid 131.
+- New rows whose status is open: DRA-STO-127.

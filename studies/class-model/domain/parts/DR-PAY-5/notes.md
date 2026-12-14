@@ -88,3 +88,12 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 ## Proposed record
 
 None.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-PAY-53: Salla `settlement_currency`, absent; WooCommerce stays `not held` (WooPayments'). Shopify's description restates its name: `role` with BigCommerce. Established to varies.
+- DRF-PAY-49 and DRF-PAY-50: WooCommerce stays `not held`: its amounts are string fields of their records, and its currency the order's (DRF-ORD-12).
+- DRT-PAY-11: BigCommerce's description of a transactional currency (BC-S-0402) beside its instance. DRR-PAY-89 (new): a currency other than the default needs a multi-currency compatible gateway (BC-S-0404). BC-S-0399 (where currencies are added) is read and left.
+- New rows whose status is open: DRR-PAY-89.

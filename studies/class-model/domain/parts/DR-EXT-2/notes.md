@@ -156,3 +156,13 @@ This record cites 54 extract rows. The rest stay at their keys:
 ## Records that a different party receives
 
 - Salla's Al Rajhi Mokafaa statement is a payment to the merchant by an outside provider, not by the platform. It was written here and in PAY; since the review it is in PAY's DRR-PAY-13 only (the run sheet: one platform item in one part), not paired with any platform payout.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-EXT-1: Shopify `PaymentGateway`, absent from the admin schema (PaymentSettings cited): no store-level list of providers; `PaymentMethods` and `OrderTransaction.gateway` name what a transaction used. Established to varies.
+- DRF-EXT-2: Salla `provider_account` and WooCommerce `merchant_account`, absent (the payment methods operation; the gateways controller). No `src/` REST controller holds one either (WooCommerce's payments settings controller holds `account_connected`, whether an account is connected). Established to varies.
+- DRR-EXT-46 (new, BigCommerce alone): the payment access token is created by the platform, not the provider (BC-S-0128).
+- Statements read and left: BC-S-0122 (the Payments API's endpoint; DRX-EXT-1 holds it); WooPayments' per-method settings options (16 option rows: one store's values; DRF-EXT-1 and DRF-EXT-4 hold WooCommerce's method identifier and enabled flag).
+- New rows whose status is open: DRR-EXT-46.

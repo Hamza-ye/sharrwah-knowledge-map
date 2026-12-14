@@ -68,3 +68,10 @@ CM-SHP-001 (zones and rates), CM-SHP-013 (delivery customization: DRX-ORD-504), 
 - The setting of the countries a store ships to (WooCommerce's `woocommerce_ship_to_countries`) is removed: the check found the same item in MKS's DRT-MKS-15, written earlier.
 - DRR-ORD-515's statement is also cited by MKS's DRR-MKS-17 (the check warns; a statement may support rows of two records).
 - The re-read of ORD-B's long statements added DRT-ORD-529 (`SA-E-8a23f3c2`); Salla's free-shipping setting (`SA-E-5935bc04`) is left as the discount's, as above.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-ORD-550: BigCommerce's zones designate where the merchant ships (BC-S-0378), `declared meaning`. DRF-ORD-560: BigCommerce's shipping origin address (BC-S-0375), `role`. DRX-ORD-504: BigCommerce's custom checkout controls the shipping options in wallet interfaces (BC-S-0164), `role`, differ; varies now.
+- DRF-ORD-552: WooCommerce stays `not held`: a rate's cost is a member of a shipping method's own settings, defined outside the REST controllers (v3 and v4).

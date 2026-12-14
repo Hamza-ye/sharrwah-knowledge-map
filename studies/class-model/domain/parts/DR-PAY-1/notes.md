@@ -109,3 +109,13 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 ## Proposed record
 
 - The buyer's saved payment method. The added pass found it at the other two platforms' statements too: BigCommerce's Stored Instruments API, and Shopify's customer payment methods and payment mandates. WooCommerce stores it in its own table, `woocommerce_payment_tokens`, with a token id, the gateway, the user and a default flag, and `woocommerce_payment_tokenmeta` beside it. It is a payment item with its own identity, and it is not a transaction. Whether it belongs to the customer's hub or to the provider's connection is for the coordinator.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-PAY-2, DRF-PAY-13 and DRF-PAY-14: Salla absent (`refunded_amount`, `refund_line_items`, `refund_shipping_lines`): the Merchant API holds no refund record. Established to varies.
+- WooCommerce's cells of DRF-PAY-1, DRF-PAY-4, DRF-PAY-9, DRS-PAY-2 and DRS-PAY-3 stay `not held`: payment transactions are WooPayments', outside the REST controllers list.
+- Label rule: Salla moves to `role` in DRF-PAY-1 and DRF-PAY-4, established to inferred.
+- DRR-PAY-3: BigCommerce's refunds against orders with settled payments (BC-S-0120), `role` with Shopify; inferred now. DRA-PAY-17 (new): the merchant issues a refund in the control panel, the Refunds API or at the gateway (BC-S-0119). DRQ-PAY-7 (new quality): raw card data is handled on a separate PCI-compliant payments server (BC-S-0139).
+- New rows whose status is open: DRA-PAY-17.

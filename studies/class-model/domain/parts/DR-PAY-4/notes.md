@@ -128,3 +128,12 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 ## Proposed record
 
 None beyond those in the notes of DR-PAY-2 (the dispute).
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-PAY-74: Salla stays `not held`: the Merchant API's operations do not list the platform's fees to the merchant.
+- Label rule: Shopify moves to `role` in DRF-PAY-39 (established to inferred) and DRF-PAY-45.
+- DRR-PAY-90 (new): Unified Billing needs a partner with approved status (BC-S-0174).
+- New rows whose status is open: DRR-PAY-90.

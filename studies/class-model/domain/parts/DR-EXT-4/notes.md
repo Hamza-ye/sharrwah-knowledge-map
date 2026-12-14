@@ -91,3 +91,11 @@ None.
 As `review/sto-ext-corrections.tsv` lists them:
 - DRF-EXT-16 now holds Salla's `Webhook.headers` and `Webhook.headers.Authorization` (the subscribe operation's own headers, "Details included in webhook requests, such as authentication and content metadata"), part of how a delivery is verified.
 - Question 1 no longer answers Shopify's delivery format, which no row holds.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-EXT-18: WooCommerce `webhook_filter`, absent from the webhooks controller; no `src/` controller holds webhooks. Established to varies.
+- DRS-EXT-6 and DRS-EXT-8: Shopify `WebhookSubscription.status`, absent (WebhookSubscription has no status); DRS-EXT-8: Salla `deactivated`, absent from the webhook operations. Both established to varies.
+- DRS-EXT-8: BigCommerce's cell from BC-S-0318 (deactivated after the final retry), in `declared meaning` beside Zid; WooCommerce's `disabled` restates its name and moves to `role`. DRQ-EXT-29 (new quality): the 48-hour retry window and the email to the app's registered address.

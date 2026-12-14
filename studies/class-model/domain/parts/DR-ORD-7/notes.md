@@ -43,3 +43,10 @@ CM-ORD-005 (orders the merchant creates).
 
 - Question 2 no longer reads the draft status enum as a sequence; it names the one stated move (DRR-ORD-26).
 - DRA-ORD-15 added: Shopify's automation app sends a draft order's invoice (`SH-E-8e058f0b`), the review's missed item.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-ORD-87 and DRF-ORD-88: WooCommerce `draft_order`, absent, established to varies. Salla stays `not held`: its draft is the order in the Draft status, whose customer and lines are DRF-ORD-34's and DRF-ORD-33's keys.
+- Label rule: DRF-ORD-86 Shopify moves to `role`.

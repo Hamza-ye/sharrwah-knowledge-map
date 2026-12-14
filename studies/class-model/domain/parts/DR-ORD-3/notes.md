@@ -50,3 +50,13 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 - DR-ORD-3, DRF-ORD-76, DRF-ORD-77: the descriptions now in the extract put BigCommerce, Zid or WooCommerce in the `declared meaning` group (statuses unchanged). Salla stays in role on DR-ORD-3: one of its two items is described by its name only.
 - DRT-ORD-15: `declared meaning: salla, woocommerce`, now established.
 - DRR-ORD-37 added: Shopify's checkout address validation (`SH-E-c18fcaca`), the review's missed item.
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRE-ORD-21 and DRE-ORD-24: Shopify `CARTS_ABANDONED` and `CHECKOUTS_COMPLETED`, absent from WebhookSubscriptionTopic. DRF-ORD-83: Shopify `AbandonedCheckout.source`, absent. Each established to varies.
+- WooCommerce's cells of DRF-ORD-78, DRF-ORD-79, DRF-ORD-81 and DRF-ORD-83 stay `not held`: carts are the Store API's, outside the REST controllers list's bound.
+- DRF-ORD-81: Salla's description restates its name; the row is `role` for all three, established to inferred.
+- New: DRX-ORD-7, a partner's checkout extension that extends the shipping step (BigCommerce, BC-S-0101); DRR-ORD-38, the add-to-cart limit setting's recommended maximum from the store's sales history (Shopify, SH-S-7483).
+- New rows whose status is open: DRX-ORD-7, DRR-ORD-38.

@@ -79,3 +79,10 @@ CM-SHP-009 (the shipment), CM-SHP-002 (the label: DRF-ORD-525, DRS-ORD-525, DRT-
 - DRF-ORD-528: named "the shipment's cash-on-delivery amount"; who collects is not stated, here or in question 7.
 - WooCommerce's fulfilment statuses: named above as a gap of the extract.
 - The re-read of ORD-B's long statements added DRT-ORD-526 (`SA-E-c222f89b`), DRT-ORD-527 (`SA-E-ff919f15`), DRT-ORD-530 (`SA-E-75d03528`), DRT-ORD-531 (`SA-E-722226eb`) and DRR-ORD-528 (`ZD-C-060/boundary/ZD-S-0843`).
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- WooCommerce's fulfilments are in `src/` (OrderFulfillmentsRestController and the v4 fulfilments schema), outside the REST controllers list. Filled from them, `role`: DRF-ORD-516 (entity_type and entity_id, under the order's route), DRF-ORD-521 (shipping_provider) and DRF-ORD-523 (tracking_number, tracking_url), both from the controller's tracking-number lookup, read as the fulfilment's carrier and tracking (a reading). DRF-ORD-524 to DRF-ORD-526 stay `not held`: no `src/` controller holds them.
+- Label rule: Salla moves to `role` in DRF-ORD-524 and DRF-ORD-525, established to inferred.

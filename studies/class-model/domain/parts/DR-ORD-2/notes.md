@@ -48,3 +48,10 @@ CM-ORD-001 (the line, DRF-ORD-60 to DRF-ORD-72), CM-ORD-002 (editing lines, DRA-
 - DRF-ORD-68: Shopify's custom attributes taken out; Salla's options cited by `options[].name` and `options[].product_option_id`, whose descriptions name size and colour; `declared meaning: salla, zid`, `same` (still established).
 - DRF-ORD-61: Zid in role, the reason in `shape` (still established on Shopify, Salla and WooCommerce).
 - DRF-ORD-73, DRF-ORD-74: WooCommerce's descriptions put it in the `declared meaning` group (still open: Salla holds and is in role).
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-ORD-64: WooCommerce `line_discount`, absent (a line holds subtotal before and total after discounts). DRF-ORD-68: Shopify `LineItem.options` and WooCommerce `product_options`, absent; each holds the variant (DRF-ORD-60), Shopify also `variantTitle`, a reading for the review. Both established to varies. No `src/` controller holds them.
+- Label rule: Salla moves to `role` in DRF-ORD-62 to DRF-ORD-65.

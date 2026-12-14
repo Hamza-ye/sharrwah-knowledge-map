@@ -66,3 +66,10 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 - DR-ORD-6: Salla moves to role; the record's status stays `varies`.
 - DRT-ORD-509: BigCommerce's own phrase is its description, `declared meaning: bigcommerce; role: zid` (now open, not inferred). DRT-ORD-510: `declared meaning: bigcommerce; role: shopify`, `differ`.
 - The re-read of ORD-B's long statements added DRR-ORD-530 (`S02-BC-341`).
+
+## Sweep, 14 December
+
+A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+
+- DRF-ORD-533: Salla filled, `POST /shipments shipment_request_body.order_id` (a return is a shipment of type return), `declared meaning` beside Shopify; Zid's description restates its name and moves to `role`; WooCommerce `return.order_id` absent. DRF-ORD-536: Salla and WooCommerce `return_reason`, absent. DRF-ORD-538: WooCommerce `return_shipment`, absent. Each established to varies. No `src/` controller holds a return.
+- Label rule: DRF-ORD-537 Shopify moves to `role`.
