@@ -1,0 +1,12 @@
+# What each reference witnesses, for the status the merge computes. The founder's decision of 12 December
+# (founder-decisions.tsv: "the platforms witness by role, classified on the founder's four axes, with what Shopify and
+# Salla share always kept"), and the roles proposed in reports/domain-foundation.md, section 3. Which hubs and records
+# each role covers is the coordinator's ruling of 14 December, open to the founder's veto (the founder's go, 14 December).
+# A holder outside its role keeps its cell, and the row shows it; it is not counted toward "established".
+# The third role, the region's practice (Salla and Zid), is already in the status rule: an established group names
+# Salla or Zid wherever either holds the item.
+# Columns: role; applies_to (hubs, or record ids, joined by ";"); witnesses; except (the condition under which a
+# platform outside the witnesses counts).
+role	applies_to	witnesses	except
+commerce concepts	ORD;CAT;INV;CUS;MKS;CNT;MKT;CHN;DR-PAY-1;DR-PAY-5;DR-EXT-1;DR-EXT-2;DR-EXT-4	shopify;salla;zid;woocommerce;bigcommerce
+how a platform-operated service runs stores	STO;CFG;DR-PAY-2;DR-PAY-3;DR-PAY-4;DR-EXT-3;DR-EXT-5	shopify;salla;zid;bigcommerce	woocommerce, where its cell's evidence is from a service WooCommerce runs itself (WooPayments: its REST routes under /wc/v3/payments, its plugin code, its onboarding structures, and its own documentation pages on woocommerce.com)

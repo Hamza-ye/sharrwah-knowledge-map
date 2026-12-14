@@ -8,6 +8,11 @@ The table below is how the pilot ran. From Stage 4, the pilot's own changes appl
 
 Each step has a brief in `<subject>/briefs/`. A separate agent inspects every brief before it runs. `method/check_subject.py` checks the files after every step.
 
+From S-02, a subject's folder also holds:
+- `frame.md`: the coordinator's frame, written before any agent runs: the subject, its root decisions, the concerns it starts from, how it runs, and its budget;
+- `bullets.tsv`: the questions its phase A brief asks of each platform, with the root decision each serves, and their roles for the checker; and `limits.tsv`, where it sets a limit of its own, such as how many variation points phase B may make before it stops and reports;
+- `concerns.tsv` and `subjects-from.tsv`: what `method/seed_subject.py` copies into each platform's `recorded.tsv` and `recorded-citations.tsv`, the statements its phase A starts from.
+
 | Step | Brief | Who | Writes |
 | --- | --- | --- | --- |
 | 1A. What each platform states | `A-one-platform.md` | one agent per platform, each blind to the others | `<platform>/statements.tsv`, `terms.tsv`, `absences.tsv`, `gaps.tsv`, `citations.tsv`, `notes.md` |
@@ -23,7 +28,7 @@ Each step has a brief in `<subject>/briefs/`. A separate agent inspects every br
 | 4. Independent review | `F-review.md` | one agent that produced none of it | `review.md` |
 | 5. Method report | none | the coordinator | `method-report.md`: what broke and what changed |
 
-Step 2 needs Stage 1's `studies/yemen-cases/`. Q3, placing the existing rows, runs once at close-out (`PLAN.md` section 11), so no subject places them.
+Step 2 needs Stage 1's `studies/yemen-cases/`. Q3, placing the existing rows, runs at the end of the class's model's extent, and again at close-out only where the register has changed what it covers (`PLAN.md`, section 2), so no subject places them.
 
 ## Checking
 

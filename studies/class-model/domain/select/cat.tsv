@@ -1,0 +1,137 @@
+# Products and variants' selection (design, section 5, item 3, line 159), for the run sheet briefs/DR-run-cat.md, whose
+# records, ids and names govern: CAT (DR-CAT-1 the product, DR-CAT-2 the variant, DR-CAT-3 the option or attribute,
+# DR-CAT-4 the collection or category, DR-CAT-5 the selling plan, DR-CAT-6 the subscription contract, DR-CAT-7 the brand).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1), and Salla's Order Reservations came here from
+# ord.tsv with CM-SEL-004 (the coordinator's ruling). Each named_in cell begins with the record it is chosen for. A row
+# marked "reading" is the selecting or the fixing agent's, as it says, not the design's; the record each identifier serves
+# is an assignment, a reading throughout, never a pairing across platforms. A row another part also selects names, in
+# named_in, the run-sheet line that says who owns which of its items (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# CAT). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Product	0	CAT	DR-CAT-1: design:159 (products and variants); hops 0: Product has 83 fields
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ProductStatus	0	CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); the state enum of Product.status
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ProductVariant	1	CAT	DR-CAT-2: design:159; capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ProductOption	1	CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (options)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ProductOptionValue	1	CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (option values)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Collection	1	CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:TaxonomyCategory	1	CAT	DR-CAT-4: capabilities.tsv:58 CM-CAT-004 (Standard product taxonomy)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:SellingPlanGroup	1	CAT	DR-CAT-5: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:SellingPlan	1	CAT	DR-CAT-5: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:SubscriptionContract	1	CAT	DR-CAT-6: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments); the buyer's contract on a selling plan
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CombinedListing	1	CAT	DR-CAT-1: capabilities.tsv:62 CM-CAT-008 (Combined listings)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ProductBundleComponent	1	CAT	DR-CAT-1: capabilities.tsv:71 CM-SEL-006 (Product bundles)
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:Product	0	CAT	DR-CAT-1: design:37 (the other schemas): the storefront's view of the product
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:SellingPlanGroup	1	CAT	DR-CAT-5: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments); the storefront's view
+shopify	list	product-taxonomy/v2026-10		CAT	DR-CAT-4: capabilities.tsv:58 CM-CAT-004 (Standard product taxonomy); Shopify's standard taxonomy
+shopify	list	bulk-editor-columns/capture-plus@product_variant		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants); the variant's columns the bulk editor offers; reading (the selecting agent's, 13 December)
+shopify	delivery	products/update		CAT	DR-CAT-1: design:37 (deliveries)
+shopify	delivery	selling_plan_groups/create		CAT	DR-CAT-5: design:37 (deliveries)
+shopify	delivery	selling_plan_groups/delete		CAT	DR-CAT-5: design:37 (deliveries)
+shopify	delivery	subscription_contracts/create		CAT	DR-CAT-6: design:37 (deliveries)
+shopify	delivery	subscription_contracts/update		CAT	DR-CAT-6: design:37 (deliveries)
+shopify	delivery	subscription_contracts/activate		CAT	DR-CAT-6: design:37 (deliveries)
+shopify	delivery	subscription_contracts/pause		CAT	DR-CAT-6: design:37 (deliveries)
+shopify	delivery	subscription_contracts/cancel		CAT	DR-CAT-6: design:37 (deliveries)
+shopify	topic	products/create		CAT	DR-CAT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	products/delete		CAT	DR-CAT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	collections/create		CAT	DR-CAT-4: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	collections/update		CAT	DR-CAT-4: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	collections/delete		CAT	DR-CAT-4: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	selling_plan_groups/update		CAT	DR-CAT-5: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	subscription_contracts/expire		CAT	DR-CAT-6: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	subscription_contracts/fail		CAT	DR-CAT-6: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	product_listings/add		CAT	DR-CAT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	product_listings/update		CAT	DR-CAT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	product_listings/remove		CAT	DR-CAT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+salla	openapi	GET /products/{product}		CAT	DR-CAT-1: design:38 (ProductDetails with 56)
+salla	openapi	GET /products		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+salla	openapi	POST /products		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+salla	openapi	PUT /products/{product}		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+salla	openapi	POST /products/{product}/status		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products) (the product's status)
+salla	openapi	GET /products/sku/{sku}		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants); a product by its SKU
+salla	openapi	GET /products/{product}/variants		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	openapi	GET /products/variants/{variant}		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	openapi	PUT /products/variants/{variant}		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	openapi	POST /products/{product}/options		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (Product Options)
+salla	openapi	GET /products/options/{option}		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	openapi	GET /products/options/values/{value}		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (Option Values)
+salla	openapi	GET /products/options/templates		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants); option templates, each with its id
+salla	openapi	GET /categories		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	openapi	GET /categories/{category}		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	openapi	POST /categories		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	openapi	GET /categories/{id}/products		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	openapi	GET /brands/{brand}		CAT	DR-CAT-7: capabilities.tsv:59 CM-CAT-005 (Brands); the brand, with its own id; the product names it in a relation field
+salla	openapi	GET /products/tags		CAT	DR-CAT-1: capabilities.tsv:60 CM-CAT-006 (Product tags); reading (the selecting agent's, 13 December)
+salla	openapi	POST /products/{product}/digital-codes		CAT	DR-CAT-1: capabilities.tsv:67 CM-SEL-002 (Digital products)
+salla	openapi	POST /admin/v2/subscriptions/{subscription_id}/charge		CAT	DR-CAT-6: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments) (Salla Recurring Payments); reading (the selecting agent's, 13 December): its own page states a cart and an order are made from the subscription's items, so not an app charge; the order is DR-ORD's and the money DR-PAY's (DR-run-cat.md:15)
+salla	openapi	PUT /admin/v2/subscriptions/{subscription_id}		CAT	DR-CAT-6: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments) (Recurring Payments: Update Payment Method)
+salla	openapi	DELETE /admin/v2/subscriptions/{subscription_id}		CAT	DR-CAT-6: capabilities.tsv:66 CM-SEL-001 (Subscriptions and recurring payments) (Recurring Payments: Cancel Subscription)
+salla	openapi	GET /reservations		CAT	DR-CAT-1: capabilities.tsv:69 CM-SEL-004 (Bookings and reservations) (Order Reservations); moved from ord.tsv with CM-SEL-004 (the coordinator's ruling of 13 December): the capability's note reads Salla's booking as a kind of product, and its Order Reservations as bookings; reading (the selecting agent's, 13 December)
+salla	answer	GET api.salla.dev/admin/v2/products		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+salla	answer	GET api.salla.dev/admin/v2/products/{id}		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+salla	answer	GET api.salla.dev/admin/v2/products/{id}/variants		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	answer	GET api.salla.dev/admin/v2/products/types		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); the product types
+salla	answer	GET api.salla.dev/admin/v2/products/options/templates		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants)
+salla	answer	GET api.salla.dev/admin/v2/categories		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	answer	GET api.salla.dev/admin/v2/categories/{id}		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+salla	answer	GET api.salla.dev/admin/v2/brands		CAT	DR-CAT-7: capabilities.tsv:59 CM-CAT-005 (Brands)
+salla	delivery	product.created		CAT	DR-CAT-1: design:38 (app-webhook-deliveries)
+salla	delivery	product.updated		CAT	DR-CAT-1: design:38 (app-webhook-deliveries)
+salla	delivery	product.deleted		CAT	DR-CAT-1: design:38 (app-webhook-deliveries)
+salla	topic	product.status.updated		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	product.variant.updated		CAT	DR-CAT-2: design:38 (the event lists)
+salla	topic	product.option.updated		CAT	DR-CAT-3: design:38 (the event lists)
+salla	topic	product.category.updated		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	product.brand.updated		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	product.tags.updated		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	product.publish		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	product.unpublish		CAT	DR-CAT-1: design:38 (the event lists)
+salla	topic	category.created		CAT	DR-CAT-4: design:38 (the event lists)
+salla	topic	category.updated		CAT	DR-CAT-4: design:38 (the event lists)
+salla	topic	category.deleted		CAT	DR-CAT-4: design:38 (the event lists)
+salla	topic	subscription.created		CAT	DR-CAT-6: design:38 (the event lists)
+salla	topic	subscription.updated		CAT	DR-CAT-6: design:38 (the event lists)
+salla	topic	subscription.cancelled		CAT	DR-CAT-6: design:38 (the event lists)
+salla	topic	subscription.charge.succeeded		CAT	DR-CAT-6: design:38 (the event lists); the charge's order is DR-ORD's and its money DR-PAY's (DR-run-cat.md:15)
+salla	topic	subscription.charge.failed		CAT	DR-CAT-6: design:38 (the event lists); the charge's order is DR-ORD's and its money DR-PAY's (DR-run-cat.md:15)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/013-docs.zid.sa		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); Create Product
+zid	openapi	20261012T045101Z-q1-zid-sources/items/056-docs.zid.sa		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); List Products
+zid	openapi	20261012T045101Z-q1-zid-sources/items/059-docs.zid.sa		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings); Set Categories Nesting
+zid	answer	GET hermod.zid.sa/v1/products/		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+zid	answer	GET hermod.zid.sa/v1/attributes/		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants); reading (the selecting agent's, 13 December): Zid's attributes, each with its id
+zid	answer	GET hermod.zid.sa/v1/managers/store/categories		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+zid	answer	GET hermod.zid.sa/v2/products/brands/		CAT	DR-CAT-7: capabilities.tsv:59 CM-CAT-005 (Brands)
+zid	answer	GET hermod.zid.sa/v1/products/settings/		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); the products' settings
+zid	answer	GET hermod.zid.sa/v1/preorder-campaigns/		CAT	DR-CAT-5: capabilities.tsv:70 CM-SEL-005 (Pre-orders); reading (the selecting agent's, 13 December): a pre-order campaign, with its own id, a selling model of the product (question 3); whether it is a selling plan is for the reading agent
+zid	topic	product.create		CAT	DR-CAT-1: design:39 (its webhooks page)
+zid	topic	product.update		CAT	DR-CAT-1: design:39 (its webhooks page)
+zid	topic	product.publish		CAT	DR-CAT-1: design:39 (its webhooks page)
+zid	topic	product.delete		CAT	DR-CAT-1: design:39 (its webhooks page)
+zid	topic	category.create		CAT	DR-CAT-4: design:39 (its webhooks page)
+zid	topic	category.update		CAT	DR-CAT-4: design:39 (its webhooks page)
+zid	topic	category.delete		CAT	DR-CAT-4: design:39 (its webhooks page)
+woocommerce	schema	WC_REST_Products_Controller		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+woocommerce	schema	WC_REST_Product_Variations_Controller		CAT	DR-CAT-2: capabilities.tsv:56 CM-CAT-002 (Product options and variants); also in inv.tsv (INV): DR-run-cat.md:16, the variation's stock fields (stock quantity, stock status, managing stock, backorders) and its cost are DR-INV's; its identity, options, prices and media are CAT's
+woocommerce	schema	WC_REST_Product_Attributes_Controller		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (attributes)
+woocommerce	schema	WC_REST_Product_Attribute_Terms_Controller		CAT	DR-CAT-3: capabilities.tsv:56 CM-CAT-002 (Product options and variants) (attribute terms)
+woocommerce	schema	WC_REST_Product_Categories_Controller		CAT	DR-CAT-4: capabilities.tsv:57 CM-CAT-003 (Store product groupings)
+woocommerce	schema	WC_REST_Product_Tags_Controller		CAT	DR-CAT-4: capabilities.tsv:60 CM-CAT-006 (Product tags); reading (the selecting agent's, 13 December)
+woocommerce	schema	WC_REST_Product_Brands_Controller		CAT	DR-CAT-7: capabilities.tsv:59 CM-CAT-005 (Brands)
+woocommerce	table	woocommerce_attribute_taxonomies		CAT	DR-CAT-3: design:40 (the literal SQL)
+woocommerce	table	wc_category_lookup		CAT	DR-CAT-4: design:40 (the literal SQL)
+woocommerce	table	wc_product_meta_lookup		CAT	DR-CAT-1: design:40 (the literal SQL); also in inv.tsv (INV): DR-run-cat.md:16, its stock columns (stock_quantity, stock_status) are DR-INV's; its identity and price columns are CAT's
+woocommerce	function	wc_get_product_types		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products); the enum Products' type calls
+woocommerce	function	wc_get_product_visibility_options		CAT	DR-CAT-1: capabilities.tsv:55 CM-CAT-001 (Products)
+woocommerce	answer	* POST ?rest_route=/wc/v3/products		CAT	DR-CAT-1: the test store's answers (design:40)
+woocommerce	topic	product.created		CAT	DR-CAT-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	product.updated		CAT	DR-CAT-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	product.deleted		CAT	DR-CAT-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	product.restored		CAT	DR-CAT-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	product.published		CAT	DR-CAT-1: design:40 (the webhook topic-to-hook map)
+bigcommerce	page	rest/admin/catalog/products.md		CAT	DR-CAT-1: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/catalog/categories.md		CAT	DR-CAT-4: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/catalog/category-trees.md		CAT	DR-CAT-4: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/catalog/brands.md		CAT	DR-CAT-7: design:41 (76 API reference pages)

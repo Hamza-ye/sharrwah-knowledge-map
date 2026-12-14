@@ -1,0 +1,99 @@
+# The first record's selection (studies/class-model/briefs/DR-domain-design.md, section 5, item 1, lines 151-155): the
+# identifiers the design and its inspections name for money, with the money-bearing parts of the order, the owner and the
+# market, and the event and extension contract. A reader of method/domain_extract.py, the identifier it reads, the hops a
+# GraphQL root is followed (connections unwrapped), the part of the run that owns it (PAY, OMM or EXT, the coordinator's
+# split, read by `domain_extract.py --show` and `domain_statements.py`), and where the identifier is named, at the
+# design's and the inspections' current lines. A row marked "reading" is the coordinator's, not the design's. An input of
+# the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsAccount	1	PAY	design:152 (payments records); inspection-DR.md:162 (ShopifyPaymentsAccount)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsPayout	1	PAY	design:152 (payouts); inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopifyPaymentsBalanceTransaction	1	PAY	design:152 (balance records); inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:OrderTransaction	1	PAY	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MoneyV2	0	PAY	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MoneyBag	0	PAY	the type of Order's money fields (Order.totalPriceSet), as the schema states it
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CurrencyCode	0	PAY	inspection-DR.md:471
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Order	0	OMM	design:152 (the Order's money and merchant-of-record fields, merchantOfRecordApp)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:BusinessEntity	1	OMM	design:152
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Market	0	OMM	design:152 (what markets state about payments, if anything)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:WebhookSubscriptionTopic	0	EXT	design:151 (the event contract)
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:*	0	EXT	design:152 (the payments apps' sessions and states); design:37
+shopify	gql	structures/shopify/functions-graphql-schema/payment_customization/2026-10:*	0	EXT	design:151 (the extension contract): the payment customization function's schema
+shopify	topics	all		EXT	design:151 (the event contract)
+shopify	delivery	orders/paid		EXT	design:37 (762 deliveries of the order journey); the money-bearing parts of the order
+shopify	delivery	orders/create		EXT	design:37; the money-bearing parts of the order
+shopify	delivery	order_transactions/create		EXT	design:37
+shopify	delivery	tender_transactions/create		EXT	design:37
+shopify	delivery	refunds/create		EXT	design:37
+salla	openapi	GET /transactions		PAY	design:38 (Transaction); design:153
+salla	openapi	GET /transactions/{transaction_id}		PAY	design:153
+salla	openapi	PUT /transactions/{transaction_id}		PAY	design:153
+salla	openapi	GET /settlements/instant		PAY	design:38 (Settlement); design:153
+salla	openapi	POST /settlements/instant		PAY	design:153
+salla	openapi	GET /settlements/instant/{id}		PAY	design:153
+salla	openapi	PUT /settlements/instant/{id}		PAY	design:153
+salla	openapi	GET /orders/{order_id}		OMM	design:38 (Order); the money-bearing parts of the order
+salla	openapi	GET /payment/methods		EXT	inspection-DR.md:64 (/payment/methods)
+salla	openapi	GET /currencies		PAY	inspection-DR.md:64 (/currencies)
+salla	openapi	GET /currencies/available		PAY	inspection-DR.md:64 (/currencies)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/wallet/summary		PAY	design:38 (the store-wallet answers); design:153 (store_validation)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/transactions/by-source/wallet		PAY	design:153 (the store wallet)
+salla	answer	GET api.salla.dev/admin/v2/store-wallet/payment-method		PAY	design:153 (the store wallet)
+salla	answer	GET api.salla.dev/admin/v2/transactions		PAY	inspection-DR.md:73 (/admin/v2/transactions)
+salla	answer	GET api.salla.dev/merchant-reports/v1/wallets/transactions-list		PAY	inspection-DR.md:73
+salla	structure-answer	structures/salla/kyc-schema/demo@en		OMM	design:38 (kyc-schema); design:153 (the kyc-schema workflows)
+salla	delivery	order.updated		EXT	design:38 (app-webhook-deliveries); the money-bearing parts of the order
+salla	delivery	order.status.updated		EXT	design:38
+salla	topics	all		EXT	design:151 (the event contract)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/transactions		PAY	design:154 (ZidPay's transactions)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/deposits		PAY	design:154 (deposits)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/details		PAY	design:154 (ZidPay)
+zid	answer	GET hermod.zid.sa/v1/managers/store/zidpay/profile		PAY	design:154 (ZidPay)
+zid	answer	GET hermod.zid.sa/v1/managers/store/kyc-schema		OMM	design:154 (its kyc answer)
+zid	openapi	040-docs.zid.sa		EXT	inspection-DR.md:84 (040 list-of-payment-method)
+zid	openapi	029-docs.zid.sa		EXT	Get Payment Options (/v1/managers/store/payment-options), beside 040
+zid	openapi	067-docs.zid.sa		OMM	inspection-DR.md:82 (067 view-order, order_status and payment_status); the money-bearing parts of the order
+zid	openapi	028-docs.zid.sa		OMM	List Order Credit Notes: the money-bearing parts of the order
+zid	openapi	20261012T104936Z-s01-sources/items/012-docs.zid.sa		EXT	Payment Paid Event: the event contract (design:151)
+zid	openapi	20261019T003327Z-proposals-Q7-zid/items/001-docs.zid.sa		EXT	Execute Payment Request: how providers plug in, the extension contract (design:151)
+zid	topics	all		EXT	design:39 (its webhooks page); design:151
+woocommerce	schema	WC_REST_Refunds_Controller		PAY	design:155 (refunds)
+woocommerce	schema	WC_REST_Order_Refunds_Controller		PAY	design:155 (refunds)
+woocommerce	schema	WC_REST_Payment_Gateways_Controller		EXT	design:155 (payment gateways)
+woocommerce	schema	WC_REST_Orders_Controller		OMM	the money-bearing parts of the order (design:151)
+woocommerce	schema	WC_REST_Data_Currencies_Controller		PAY	inspection-DR.md:471 (data-currencies)
+woocommerce	topics	all		EXT	design:40 (the webhook topic-to-hook map); design:151
+woocommerce	table	woocommerce_payment_tokens		PAY	design:40 (the literal SQL): payment tokens
+woocommerce	table	woocommerce_payment_tokenmeta		PAY	design:40
+woocommerce	table	woocommerce_order_items		OMM	design:40; the money-bearing parts of the order
+woocommerce	table	woocommerce_order_itemmeta		OMM	design:40
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/accounts		PAY	design:155 (WooPayments); inspection-DR.md:100
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/deposits/overview-all		PAY	inspection-DR.md:100 (wc/v3/payments/deposits/overview-all)
+woocommerce	answer	* GET ?rest_route=/wc/v3/payments/settings		PAY	design:155 (WooPayments)
+woocommerce	answer	* POST ?rest_route=/wc/v3/payment_gateways/cod		EXT	design:155 (payment gateways)
+woocommerce	answer	* GET ?rest_route=/wc/v3/orders		OMM	the money-bearing parts of the order
+bigcommerce	list	payment-gateways		EXT	design:41 (payment-gateways)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v0/payments/profiles		EXT	inspection-DR.md:99 (/payments/profiles)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v2/currencies		PAY	inspection-DR.md:99 (/currencies)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/payments/providers		EXT	the payments providers' answer, beside payment-gateways
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AppSubscription	1	PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: Shopify's app subscription billing
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AppUsageRecord	1	PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: usage billing
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AppPurchaseOneTime	1	PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: one-time purchases
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Refund	1	PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): Refund (Order.refunds): a refund is a PAY record's kind
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:TenderTransaction	0	PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): TenderTransaction, whose delivery tender_transactions/create is selected
+shopify	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the scope and permission lists (dev-dashboard-scopes; admin-permission-tree, the default build latest captured)
+shopify	list	business-entity-types		OMM	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): business-entity-types (design:37), the owner's entity types
+salla	openapi	GET /apps/{app_id}/subscriptions		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: an app's subscriptions
+salla	openapi	POST /apps/subscriptions/{subscription_id}/renew		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: renewing a subscription
+salla	openapi	POST /apps/balance		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: an app's balance
+salla	answer	GET api.salla.dev/admin/v2/marketplace/merchant/subscriptions		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: the merchant's app subscriptions, as answered
+salla	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the scope and permission lists (portal-app-scopes, staff-permission-groups; design:38)
+zid	answer	GET hermod.zid.sa/v1/managers/market/apps/active		PAY	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): app charges: the store's active apps, as answered (whether it states charges is for the agent to read)
+zid	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the permission list (store-permissions; design:39)
+woocommerce	scopes	all		EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the capabilities (WC_Install::get_core_capabilities; design:40)
+bigcommerce	list	contracting-entities		OMM	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): contracting-entities (inspection-DRB.md DRB-11), the platform's contracting entity per merchant country
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:PaymentSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' PaymentSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:CaptureSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' CaptureSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:RefundSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' RefundSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:VoidSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' VoidSession, named so that the statements selector has its identifier
+shopify	gql	structures/shopify/payments-apps-graphql-schema/2026-10:VerificationSession	0	EXT	reading (the coordinator's ruling of 13 December, inspection-DRB.md DRB-11): the payments apps' VerificationSession, named so that the statements selector has its identifier

@@ -1,0 +1,70 @@
+# The store's selection (design, section 5, item 4, line 160), for the run sheet briefs/DR-run-sto.md, whose records, ids
+# and names govern: STO (DR-STO-1 the business entity, DR-STO-2 the store, DR-STO-3 the staff member, the owner among
+# them, DR-STO-4 the role and its permissions, DR-STO-5 the organization above the store).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1: the owner moved from DR-STO-1 to DR-STO-3), and two
+# Salla structures that repeat an answer selected here were dropped (DRC-16). Each named_in cell begins with the record it
+# is chosen for. A row marked "reading" is the selecting or the fixing agent's, as it says, not the design's; the record
+# each identifier serves is an assignment, a reading throughout, never a pairing across platforms. A row another part also
+# selects names, in named_in, the run-sheet line that says who owns which of its items (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit, and the function reader reads
+# create_roles (`--show` prints no `not read` line for STO). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Shop	0	STO	DR-STO-2: design:160 (the store); capabilities.tsv:7 CM-ACC-006 (Store details and general settings); hops 0: Shop has 82 fields; also in cfg.tsv (CFG): DR-run-sto.md:13: Shop's identity, addresses, owner and status are DR-STO-2's; its settings (currencies aside), its plan, its features and its resource limits are DR-CFG's
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopAddress	0	STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); Shop.billingAddress
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:BusinessEntity	1	STO	DR-STO-1: design:152 (BusinessEntity, which payouts go to); the business entity; also in money.tsv (OMM): DR-run-sto.md:9, DR-STO-1 holds money's rows, add to it and rewrite none
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:StaffMember	1	STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:StaffMemberPermission	0	STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); the permissions enum of the admin schema
+shopify	list	business-entity-types/fake-demo-sharrwah@types		STO	DR-STO-1: design:37 (business-entity-types)
+shopify	list	admin-roles/ctcbwa-r1		STO	DR-STO-4: design:37 (the permission lists); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach): AccessRole, each with its id
+shopify	list	admin-roles/org-239421532		STO	DR-STO-4: design:37 (the permission lists); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); an organization's roles: the organization above the store is DR-STO-5
+shopify	list	account-organization/accounts.shopify.com@security		STO	DR-STO-5: capabilities.tsv:4 CM-ACC-003 (Several stores under one owner); the Shopify account's own navigation (accounts.shopify.com), above its stores and organizations; reading (the extractor's fixing agent's, 13 December): the reader added for this structure, named so that DR-STO-5 has Shopify's items
+shopify	list	admin-role-permissions/ctcbwa-r1		STO	DR-STO-4: design:37 (admin-role-permissions, 768)
+shopify	list	admin-assignable-permissions/ctcbwa-r1		STO	DR-STO-4: design:37 (admin-assignable-permissions, 124)
+shopify	list	collaborator-access-permissions/org-239421532@request-access		STO	DR-STO-4: capabilities.tsv:14 CM-STF-005 (Third-party access to the merchant's admin, requested and granted per store)
+shopify	list	shop-request-details/capture-plus		STO	DR-STO-2: design:37 (shop-request-details)
+shopify	scopes	all		STO	DR-STO-4: design:37 (admin-permission-tree, through the scopes reader); reading (the selecting agent's, 13 December): the same row as money.tsv's EXT, so that this part's extract holds the permission tree; also in ext.tsv (EXT-B) and money.tsv (EXT): DR-run-sto.md:14: app scopes and an app's authority are DR-EXT-5's; roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's; here the admin permission tree is DR-STO-4's and the Dev Dashboard's scopes DR-EXT-5's. The scopes reader takes `all` only: the selection can't take the tree apart; DR-run-sto.md:15: the staff permissions on money that money's run wrote as actors stay where they are
+shopify	delivery	shop/update		STO	DR-STO-2: design:37 (deliveries)
+shopify	topic	shop/redact		STO	DR-STO-2: design:37 (cli-webhook-topics)
+shopify	topic	finance_app_staff_member/grant		STO	DR-STO-3: design:37 (cli-webhook-topics); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); reading (the selecting agent's, 13 December)
+shopify	topic	finance_app_staff_member/revoke		STO	DR-STO-3: design:37 (cli-webhook-topics); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); reading (the selecting agent's, 13 December)
+shopify	topic	finance_app_staff_member/update		STO	DR-STO-3: design:37 (cli-webhook-topics); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); reading (the selecting agent's, 13 December)
+shopify	topic	finance_app_staff_member/delete		STO	DR-STO-3: design:37 (cli-webhook-topics); capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); reading (the selecting agent's, 13 December)
+salla	openapi	GET /store/info		STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings) (Store Information)
+salla	openapi	GET /oauth2/user/info		STO	DR-STO-3: capabilities.tsv:2 CM-ACC-001 (Merchant account and store owner); the user who authorized the app, with its role
+salla	openapi	GET /users		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts) (List Employees)
+salla	answer	GET api.salla.dev/admin/v2/store/info		STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/general/store-information		STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/stores		STO	DR-STO-5: capabilities.tsv:4 CM-ACC-003 (Several stores under one owner); the owner's other stores, the organization above the store (DR-run-sto.md:9); reading (the selecting agent's, 13 December)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/profile		STO	DR-STO-3: capabilities.tsv:2 CM-ACC-001 (Merchant account and store owner) (Your profile); the owner is DR-STO-3's, the staff member the owner is among (DR-run-sto.md:9)
+salla	answer	GET api.salla.dev/admin/v2/users		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts)
+salla	answer	GET api.salla.dev/admin/v2/users/{id}		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts)
+salla	answer	GET api.salla.dev/admin/v2/staff		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts)
+salla	answer	GET api.salla.dev/admin/v2/users/invitations		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts)
+salla	answer	GET api.salla.dev/admin/v2/users/accounts		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); reading (the selecting agent's, 13 December)
+salla	answer	GET api.salla.dev/admin/v2/users/roles		STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); it holds every JSON path of structures/salla/dashboard-staff-roles/demo@en, one capture of it, which this selection no longer names
+salla	answer	GET api.salla.dev/admin/v2/users/roles/{id}		STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); a role, by its id
+salla	answer	GET api.salla.dev/admin/v2/users/permissions/groups		STO	DR-STO-4: design:38 (staff-permission-groups)
+salla	answer	GET api.salla.dev/admin/v2/users/restrictions		STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach) (Staff access restrictions); it holds every JSON path of structures/salla/dashboard-restrictions/demo@en, one capture of it, which this selection no longer names
+salla	scopes	all		STO	DR-STO-4: design:38 (staff-permission-groups, through the scopes reader); reading (the selecting agent's, 13 December): the same row as money.tsv's EXT; also in money.tsv (EXT): DR-run-sto.md:14: app scopes and an app's authority are DR-EXT-5's; roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's; here staff-permission-groups is DR-STO-4's and portal-app-scopes DR-EXT-5's. The scopes reader takes `all` only: the selection can't take the groups apart; DR-run-sto.md:15: the staff permissions on money that money's run wrote as actors stay where they are
+salla	topic	store.owner.changed		STO	DR-STO-3: design:38 (the event lists); the owner is DR-STO-3's (DR-run-sto.md:9); the store whose owner changed is DR-STO-2; reading (the fixing agent's, 13 December)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/027-docs.zid.sa within response:200.user except response:200.user.store.subscription		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); Retrieve Store Manager Profile (with its roles and permissions); the page documents the profile answer: DR-run-sto.md:13, `user` is DR-STO-3's and `user.store.subscription` and its plan policies are DR-CFG-2's (4,543 of the page's 4,926 extract rows); the row names `user` and leaves out `user.store.subscription` by path (the extractor's `within` and `except`; the components `user` names by $ref come with it)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/049-docs.zid.sa		STO	DR-STO-3: capabilities.tsv:2 CM-ACC-001 (Merchant account and store owner); Me
+zid	openapi	20261012T045101Z-q1-zid-sources/items/060-docs.zid.sa		STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); Store
+zid	openapi	20261012T045101Z-q1-zid-sources/items/012-docs.zid.sa		STO	DR-STO-1: capabilities.tsv:5 CM-ACC-004 (Business entity a store operates as); Business
+zid	answer	GET hermod.zid.sa/v1/managers/account/profile within $.user except $.user.store.subscription		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); also in cfg.tsv (CFG): DR-run-sto.md:13, `user` is DR-STO-3's; `user.store.subscription` and its plan policies are DR-CFG-2's (4,688 of the answer's 5,158 extract rows); the row names `user` and leaves out `user.store.subscription` by path (the extractor's `within` and `except`)
+zid	answer	GET hermod.zid.sa/v1/managers/moderators		STO	DR-STO-3: design:39 (its runs' answers: moderators)
+zid	answer	GET hermod.zid.sa/v1/managers/permission-groups		STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach); capabilities.tsv:12 CM-STF-003 (User groups)
+zid	answer	GET hermod.zid.sa/v1/managers/permissions-grouped		STO	DR-STO-4: capabilities.tsv:11 CM-STF-002 (Roles and permissions of staff, and the records each may reach)
+zid	answer	GET hermod.zid.sa/v1/managers/store/business-place		STO	DR-STO-1: capabilities.tsv:5 CM-ACC-004 (Business entity a store operates as); reading (the selecting agent's, 13 December)
+zid	answer	GET hermod.zid.sa/v1/managers/pos-cashier-users/list		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); reading (the selecting agent's, 13 December): the point of sale's cashiers
+zid	scopes	all		STO	DR-STO-4: design:39 (store-permissions, through the scopes reader); reading (the selecting agent's, 13 December): the same row as money.tsv's EXT; also in money.tsv (EXT): DR-run-sto.md:14: app scopes and an app's authority are DR-EXT-5's; roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's; DR-run-sto.md:15: the staff permissions on money that money's run wrote as actors stay where they are
+woocommerce	answer	* GET ?rest_route=/wp/v2/users/me		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); the signed-in user, with its roles and capabilities
+woocommerce	scopes	all		STO	DR-STO-4: design:40 (capabilities); reading (the selecting agent's, 13 December): the same row as money.tsv's EXT; also in money.tsv (EXT): DR-run-sto.md:14: app scopes and an app's authority are DR-EXT-5's; roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's; get_core_capabilities lists the administrator's and shop manager's capabilities; DR-run-sto.md:15: the staff permissions on money that money's run wrote as actors stay where they are
+woocommerce	function	create_roles		STO	DR-STO-4: design:40 (the literal functions: roles); reading (the selecting agent's, 13 December): read by the function reader at this commit: each role its add_role calls make, and each capability they and its add_cap calls grant
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/internalapi/v1/auth/user		STO	DR-STO-3: capabilities.tsv:10 CM-STF-001 (Staff accounts); the signed-in user, as answered
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v3/settings/store/profile		STO	DR-STO-2: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+bigcommerce	page	rest/admin/management/store-information/v2/get-store-information.md		STO	DR-STO-2: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/management/settings/store-profile/get-settings-store-profile.md		STO	DR-STO-2: design:41
+bigcommerce	page	graphql/account/overview.md		STO	DR-STO-5: capabilities.tsv:347 CM-API-013 (Account-level API) (the account above the stores, and its control panel users, DR-STO-3); reading (the fixing agent's, 13 December)

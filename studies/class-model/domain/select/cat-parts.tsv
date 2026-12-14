@@ -1,0 +1,17 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+CAT	CM-CAT-001	products: DR-CAT-1
+CAT	CM-CAT-002	options and variants: DR-CAT-2 and DR-CAT-3
+CAT	CM-CAT-003	collections and categories: DR-CAT-4
+CAT	CM-CAT-004	standard taxonomy: DR-CAT-4's standard list
+CAT	CM-CAT-005	brands: DR-CAT-7
+CAT	CM-CAT-006	product tags: fields of DR-CAT-1, a way products are grouped (question 2)
+CAT	CM-CAT-007	product media: fields of DR-CAT-1 and DR-CAT-2
+CAT	CM-CAT-008	combined listings: products grouped as one, a relation of DR-CAT-1
+CAT	CM-CAT-009	product restrictions: rules on DR-CAT-1
+CAT	CM-CAT-013	product pricing: DR-CAT-1's and DR-CAT-2's prices
+CAT	CM-SEL-001	subscriptions: DR-CAT-5, the selling plan, and DR-CAT-6, the subscription contract
+CAT	CM-SEL-002	digital products: a kind of DR-CAT-1
+CAT	CM-SEL-005	pre-orders: a selling model (question 3), DR-CAT-5 where a platform keeps it as a plan
+CAT	CM-SEL-006	bundles: DR-CAT-1 made of products
+CAT	CM-CHN-001	the coordinator's ruling of 13 December: publishing a product to a channel is CAT's, as DR-CAT-1's fields and states (DR-run-cat.md:17; question 4)
+CAT	CM-SEL-004	the coordinator's ruling of 13 December: moved from ORD-A; Salla's booking is a kind of product, and its Order Reservations are bookings (the capability's note): DR-CAT-1

@@ -1,0 +1,10 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+MKS	CM-MKS-001	markets: DR-MKS-1
+MKS	CM-MKS-004	local domains and geolocation: DR-MKS-3, the market's web presence
+MKS	CM-MKS-005	store currency: the store's currencies are DR-PAY-5's settings (DR-run-mks.md:16): point to them; a market's own currency is a settings row (DR-run-mks.md:11)
+MKS	CM-MKS-006	prices in the buyer's currency: DR-MKS-2's prices; the currencies themselves are DR-PAY-5's
+MKS	CM-MKS-008	languages and translation: DR-MKS-3's languages
+MKS	CM-MKS-009	countries, cities and districts: what DR-MKS-1's conditions are made of
+MKS	CM-B2B-003	catalogs assigned to markets: DR-MKS-2
+MKS	CM-ONB-001	the merchant's country: the store's value a market's settings row relates to (DR-run-mks.md:11, question 2)
+MKS	CM-CHN-007	several storefronts: BigCommerce's channels and sites (DR-MKS-1, DR-MKS-3), named for the reading agent, not paired; a reading

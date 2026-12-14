@@ -1,0 +1,9 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+CFG	CM-ACC-006	store details and general settings: DR-CFG-1. the coordinator's ruling of 13 December gives it to one part, STO or CFG; CFG is chosen, as its note defines it as the store's own general settings page and its API, and DR-run-cfg.md:13 says CFG holds the store's general settings; the store's identity, addresses, owner and status stay DR-STO-2's (DR-run-sto.md:13) through STO's own capabilities and rows
+CFG	CM-EVO-001	feature settings: features the merchant enables or disables, DR-CFG-3
+CFG	CM-PLN-001	subscription plans: DR-CFG-2
+CFG	CM-PLN-002	plan term and renewal: DR-CFG-2
+CFG	CM-ACC-009	site visibility before launch: a setting, DR-CFG-1
+CFG	CM-ACC-010	connecting the store to the platform company's account: WooCommerce's plan stand-in, DR-CFG-2 and DR-CFG-3; a reading
+CFG	CM-ACC-008	the coordinator's ruling of 13 December: the countries where the platform offers its service, a country gate (question 3): DR-CFG-3
+CFG	CM-API-005	the coordinator's ruling of 13 December: API rate limits, which the platforms vary by plan (question 2): DR-CFG-2's limits

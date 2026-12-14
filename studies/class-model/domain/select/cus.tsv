@@ -1,0 +1,89 @@
+# Customers' selection (design, section 5, item 4, line 160), for the run sheet briefs/DR-run-cus.md, whose records, ids
+# and names govern: CUS (DR-CUS-1 the customer, with the customer's account and sign-in as its fields and states, and the
+# store's sign-in settings as rows of its settings.tsv; DR-CUS-2 the customer group or segment).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1: the rows the old split gave a third record, the
+# account and sign-in, are DR-CUS-1's). Each named_in cell begins with the record it is chosen for. A row marked
+# "reading" is the selecting agent's, not the design's; the record each identifier serves is an assignment, a reading
+# throughout, never a pairing across platforms. No other part selects these identifiers.
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# CUS). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Customer	1	CUS	DR-CUS-1: design:160 (customers); capabilities.tsv:186 CM-CUS-001 (Customer records)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CustomerState	0	CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records); the state enum of Customer.state
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MailingAddress	0	CUS	DR-CUS-1: capabilities.tsv:193 CM-CUS-008 (Customer addresses)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Segment	1	CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CustomerSegmentMember	1	CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CustomerMergeRequest	1	CUS	DR-CUS-1: capabilities.tsv:189 CM-CUS-004 (Merging customer records)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:CustomerAccountsV2	1	CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts); the store's customer-accounts setting; the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+shopify	gql	structures/shopify/customer-account-graphql-schema/2026-10:Customer	1	CUS	DR-CUS-1: design:37 (customer-account-graphql-schema); capabilities.tsv:195 CM-CUS-010 (Customer accounts)
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:CustomerAccessToken	0	CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts); the storefront's sign-in token
+shopify	gql	structures/shopify/storefront-graphql-schema/2026-10:Customer	0	CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts); the storefront's view of the signed-in customer
+shopify	delivery	customers/create		CUS	DR-CUS-1: design:37 (deliveries)
+shopify	delivery	customers/update		CUS	DR-CUS-1: design:37 (deliveries)
+shopify	delivery	customers/enable		CUS	DR-CUS-1: design:37 (deliveries)
+shopify	delivery	customers/purchasing_summary		CUS	DR-CUS-1: design:37 (deliveries)
+shopify	delivery	customers_email_marketing_consent/update		CUS	DR-CUS-1: design:37 (deliveries)
+shopify	topic	customers/delete		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers/disable		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers/merge		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers/data_request		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers/redact		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers_marketing_consent/update		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customers_whats_app_marketing_consent/update		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer.tags_added		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer.tags_removed		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer.joined_segment		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer.left_segment		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	segments/create		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	segments/update		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	segments/delete		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer_groups/create		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer_groups/update		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer_groups/delete		CUS	DR-CUS-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	customer_account_settings/update		CUS	DR-CUS-1: design:37 (cli-webhook-topics); a topic no delivery holds; the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+salla	openapi	GET /customers/{customer}		CUS	DR-CUS-1: design:160; capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	openapi	GET /customers		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	openapi	POST /customers		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	openapi	PUT /customers/{customer}		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	openapi	PUT /customers/blacklist/{customer}		CUS	DR-CUS-1: capabilities.tsv:190 CM-CUS-005 (Blocking customers)
+salla	openapi	GET /customers/groups		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups) (Customer groups)
+salla	openapi	POST /customers/groups		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	openapi	PUT /customers/groups/{group}		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	openapi	POST /customers/groups/add_customers		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	openapi	POST /customers/groups/default		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	answer	GET api.salla.dev/admin/v2/customers		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	answer	GET api.salla.dev/admin/v2/customers/{id}/		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+salla	answer	GET api.salla.dev/admin/v2/customers/groups		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	answer	GET api.salla.dev/admin/v2/customers/groups/{id}/		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/customers/login_methods		CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts) (Login & registration options); the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/customers/whatsapp_otp		CUS	DR-CUS-1: capabilities.tsv:198 CM-CUS-013 (WhatsApp verification codes for buyers); the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/customers/recaptcha		CUS	DR-CUS-1: capabilities.tsv:197 CM-CUS-012 (reCAPTCHA verification at buyers' sign-in and registration); the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+salla	answer	POST s.salla.sa/settings/customers/login_methods		CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts); the store's sign-in settings: a row of DR-CUS-1's settings.tsv (DR-run-cus.md:13)
+salla	topic	customer.created		CUS	DR-CUS-1: design:38 (the event lists)
+salla	topic	customer.updated		CUS	DR-CUS-1: design:38 (the event lists)
+salla	topic	customer.login		CUS	DR-CUS-1: design:38 (the event lists)
+salla	topic	customer.otp.request		CUS	DR-CUS-1: design:38 (the event lists)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/038-docs.zid.sa		CUS	DR-CUS-1: design:39 (customers); List Customers
+zid	openapi	20261012T045101Z-q1-zid-sources/items/005-docs.zid.sa		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups); Add Customer Tag; reading (the selecting agent's, 13 December)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/037-docs.zid.sa		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups); List Customer Tags; reading (the selecting agent's, 13 December)
+zid	answer	GET hermod.zid.sa/v1/managers/store/customers		CUS	DR-CUS-1: design:39 (its runs' answers: customers)
+zid	answer	GET hermod.zid.sa/v1/managers/store/customer-tags		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups)
+zid	answer	GET hermod.zid.sa/v1/managers/store/groups/		CUS	DR-CUS-2: capabilities.tsv:187 CM-CUS-002 (Customer segments and customer groups); reading (the selecting agent's, 13 December): whose groups the answer lists is for the reading agent
+zid	answer	GET gx4idm.zid.store/api/v1/account		CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts); the storefront's account, as answered
+zid	answer	GET gx4idm.zid.store/api/v1/auth/login-status		CUS	DR-CUS-1: capabilities.tsv:195 CM-CUS-010 (Customer accounts)
+zid	topic	customer.create		CUS	DR-CUS-1: design:39 (its webhooks page)
+zid	topic	customer.update		CUS	DR-CUS-1: design:39 (its webhooks page)
+zid	topic	customer.merchant.update		CUS	DR-CUS-1: design:39 (its webhooks page)
+zid	topic	customer.login		CUS	DR-CUS-1: design:39 (its webhooks page)
+woocommerce	schema	WC_REST_Customers_Controller		CUS	DR-CUS-1: capabilities.tsv:186 CM-CUS-001 (Customer records)
+woocommerce	table	wc_customer_lookup		CUS	DR-CUS-1: design:40 (the literal SQL)
+woocommerce	topic	customer.created		CUS	DR-CUS-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	customer.updated		CUS	DR-CUS-1: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	customer.deleted		CUS	DR-CUS-1: design:40 (the webhook topic-to-hook map)
+bigcommerce	page	rest/admin/management/customers/v3.md		CUS	DR-CUS-1: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/management/customer-segmentation.md		CUS	DR-CUS-2: design:41 (76 API reference pages)
+bigcommerce	page	rest/storefront/customers.md		CUS	DR-CUS-1: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/authentication-apis/customer-login-api/overview.md		CUS	DR-CUS-1: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/authentication-apis/current-customer/overview.md		CUS	DR-CUS-1: design:41 (76 API reference pages)

@@ -1,0 +1,14 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+STO	CM-ACC-001	merchant account and store owner: DR-STO-3, the staff member the owner is among
+STO	CM-ACC-003	several stores under one owner: DR-STO-5, the organization above the store
+STO	CM-ACC-004	the business entity: DR-STO-1
+STO	CM-ACC-005	several entities in one store: DR-STO-1's relation to DR-STO-2
+STO	CM-ACC-007	maintenance mode: a state of DR-STO-2
+STO	CM-ONB-002	the store's lifecycle status: DR-STO-2's states
+STO	CM-STF-001	staff accounts: DR-STO-3
+STO	CM-STF-002	roles and permissions: DR-STO-4
+STO	CM-STF-003	user groups: how DR-STO-4's permissions are grouped and granted (DR-run-sto.md:14); a reading
+STO	CM-STF-005	collaborator access: DR-STO-3 and DR-STO-4
+STO	CM-STF-006	sales credited to staff: a relation to DR-STO-3
+STO	CM-TRU-001	admin sign-in security: DR-STO-3's sign-in
+STO	CM-TRU-003	audit log of admin activity: actors on DR-STO-3

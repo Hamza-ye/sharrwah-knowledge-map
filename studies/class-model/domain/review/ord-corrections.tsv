@@ -1,0 +1,67 @@
+row_id	check	taken	what changed	why
+DRF-ORD-33	basis	yes	Zid moved to role: basis declared meaning: shopify, woocommerce; role: salla, zid (established to open). shape states that Zid's View Order describes the array as the draft order's products; DR-ORD-1 notes say so as a reading. The same treatment for DRF-ORD-61 (Zid's quantity "in the draft order"), which stays established on Shopify, Salla and WooCommerce.	
+DRF-ORD-50	basis	yes	basis declared meaning: shopify; role: salla, zid, woocommerce (established to open); shape states Zid's description names the draft order.	
+DRF-ORD-96	basis	yes	basis declared meaning: salla; role: zid (established to open); shape states Zid's description names the draft order.	
+DRF-ORD-68	meanings	yes	The review's second option: Shopify's LineItem.customAttributes taken out (left at its key, named in DR-ORD-2 notes); Salla's cell cites OrderItem.options[].name and options[].product_option_id (OrderItem.options has no description); basis declared meaning: salla, zid; same (stays established).	
+DRF-ORD-519	meanings	partly	DRF-ORD-519 cites Salla's 19-value Shipment.status and is meanings conflict (established to disputed); Salla moved to role, as neither list is described. DRS-ORD-517, DRS-ORD-519 to DRS-ORD-523 now cite each value in both lists.	The states keep their meanings: every value they hold is in both of Salla's lists, so the two documents do not state different values for those states; the conflict is the field's value set, held on DRF-ORD-519.
+DR-ORD-5	meanings	yes	meanings differ (established to varies); BigCommerce's pickup item stays in role; DR-ORD-5 notes say why.	
+DR-ORD-6	basis	yes	basis declared meaning: shopify; role: salla, zid, bigcommerce (status stays varies).	
+DRT-ORD-501	basis	yes	Salla's description (stock_quantity.priority.text, SA-E-07e296e8) cited; Zid's own description cited from its plan-feature statement ZD-C-085/decides/ZD-S-0919 ("Set inventory withdrawal priority..."); group declared meaning: salla, zid; same (stays established). Shopify's routing statement moved to the new DRT-ORD-521 (declared meaning: shopify, salla; differ). Zid's help-page line 98 is cited in the new rule DRR-ORD-524: it is a page line outside any statement or extract row, which the check cannot read as a description.	
+DRT-ORD-20	basis	yes	Salla's cell (DRF-ORD-100's field) removed; Zid alone (varies to open, capture).	
+DRT-ORD-504	meanings	yes	Zid's plan-policy key taken out; Salla alone (stays open). The key is named in DR-ORD-5 notes.	
+DRR-ORD-517	basis	yes	Zid's cell (a dashboard route) taken out; Salla alone (stays open). DR-ORD-10 notes name the page and say the rule is not stated for Zid.	
+DRT-ORD-519	basis	yes	Zid's plan-policy key taken out; Salla alone (stays open); named in DR-ORD-10 notes.	
+DRT-ORD-515	basis	yes	The review's first option: the setting's text states, as a reading, that both cells are names joined by role (stays inferred); DR-ORD-9 notes say so. Settings have no shape column, so the reading is in the setting's own text.	
+DRA-ORD-3	basis	yes	basis declared meaning: zid; role: bigcommerce (established to open).	
+DRA-ORD-4	basis	yes	basis declared meaning: zid; role: bigcommerce (established to open).	
+DRA-ORD-6	basis	yes	Shopify's automation action moved to the new app actor row DRA-ORD-13 (DR-ORD-1); DRA-ORD-6 is WooCommerce's alone, basis declared meaning: woocommerce (inferred to open).	
+DRE-ORD-522	basis	yes	WooCommerce's email taken out of the event; named in DR-ORD-5 notes as a message tied to the fulfilment. Stays disputed (Salla's own conflict).	
+DRE-ORD-523	basis	yes	WooCommerce's email taken out; Salla alone, meanings conflict within Salla (stays disputed).	
+DRE-ORD-526	basis	yes	WooCommerce's email taken out; basis declared meaning: salla; role: shopify (stays open).	
+DRS-ORD-521	meanings	yes	Salla's in_progress taken out; Salla's cell holds delivering only (both lists cited).	
+DRA-ORD-5	basis	yes	basis declared meaning: salla, woocommerce; same (open to established).	
+DRX-ORD-506	basis	yes	basis declared meaning: shopify, woocommerce, bigcommerce; same (open to established).	
+DRT-ORD-15	basis	yes	basis declared meaning: salla, woocommerce; same (open to established).	
+DRF-ORD-569	basis	yes	basis declared meaning: salla; role: zid (inferred to open). The field is renamed "whether cash on delivery is offered with the carrier, and where": no source states that the carrier collects.	
+DRF-ORD-95	basis	yes	basis declared meaning: salla; role: zid (inferred to open).	
+DRT-ORD-509	basis	yes	basis declared meaning: bigcommerce; role: zid (inferred to open).	
+DRF-ORD-51	basis	yes	basis declared meaning: zid, woocommerce; role: salla; differ (stays varies).	
+DRF-ORD-52	basis	yes	basis declared meaning: shopify, salla; differ (stays varies). Salla's GET /orders/assignment/{order_id} OrderAssignedEmployees has no description, so Salla's cell now cites the operation GET /orders/assignment/{order_id} ("Order Assigned Employees Details") beside request.employees.	
+DRF-ORD-502	basis	yes	basis declared meaning: shopify, salla, zid; differ (stays varies), with Zid's inventory_address and Salla's order_branches added (finding 44).	
+DRF-ORD-73	basis	yes	basis declared meaning: shopify, woocommerce; role: salla (stays open).	
+DRF-ORD-74	basis	yes	basis declared meaning: shopify, woocommerce; role: salla (stays open).	
+DRF-ORD-76	basis	yes	basis declared meaning: shopify, woocommerce; role: salla (stays open).	
+DRF-ORD-77	basis	yes	basis declared meaning: shopify, salla, zid, woocommerce; differ (stays varies).	
+DRF-ORD-550	basis	yes	basis declared meaning: shopify, woocommerce; role: salla, zid; differ (stays varies).	
+DRF-ORD-551	basis	yes	basis declared meaning: shopify, bigcommerce; role: salla, zid, woocommerce (stays open).	
+DRF-ORD-554	basis	yes	basis declared meaning: shopify, woocommerce; role: zid (stays open).	
+DRF-ORD-560	basis	yes	basis declared meaning: shopify, woocommerce; differ (stays varies).	
+DRT-ORD-510	basis	yes	basis declared meaning: bigcommerce; role: shopify; differ (stays varies).	
+DRX-ORD-2	basis	yes	basis declared meaning: shopify, woocommerce; differ (stays varies).	
+DR-ORD-3	basis	partly	basis declared meaning: shopify, zid, bigcommerce; role: salla, woocommerce; differ (stays varies).	Salla stays in role: its cell holds two items, and AbandonedCartDetails is described only by its own name ("AbandonedCartDetails"); only the Checkout API's Cart carries a description.
+DR-ORD-9	basis	yes	basis declared meaning: shopify, bigcommerce; role: salla, zid, woocommerce; differ (stays varies).	
+DR-ORD-10	basis	yes	basis declared meaning: shopify, salla, bigcommerce; role: zid, woocommerce; differ (stays varies).	
+DRF-ORD-43	held	yes	Zid's marketplace_cancellation_reason added to DRF-ORD-43 (declared meaning: shopify, zid; differ: open to varies), and the rule DRR-ORD-36 for its condition.	
+DRF-ORD-502	held	yes	Zid's DefaultOrderSerializer.inventory_address and Salla's OrderDetails.order_branches added to DRF-ORD-502; meanings differ overall (Shopify's place is per fulfilment order, Zid's and Salla's on the order, Salla's relocation a request input); DR-ORD-4 notes' answer updated.	
+DRF-ORD-40	held	yes	Shopify's Order.displayFulfillmentStatus removed from DRF-ORD-40, which keeps Salla's shipping status (varies to open); DR-ORD-1 notes point to money's DRF-ORD-20.	
+DRF-ORD-41	held	yes	The row (Shopify's Order.returnStatus, Shopify alone) removed; DR-ORD-1 notes point to money's DRF-ORD-20. The return enum's states (DRS-ORD-21, DRS-ORD-22, DRS-ORD-24 to DRS-ORD-27) stay.	
+DRS-ORD-20	held	yes	Shopify's Order.cancelledAt removed from DRS-ORD-20 (basis declared meaning: woocommerce; role: salla, zid; stays open); Order.closed removed from DRS-ORD-18, which keeps Order.closedAt. DRR-ORD-8 keeps Order.closed's description as the rule it states, not as a second field.	
+DRQ-ORD-4	held	yes	DRQ-ORD-4 removed; DR-ORD-1 notes point to EXT's DRR-EXT-18.	
+DRF-ORD-528	value	yes	Field renamed "the shipment's cash-on-delivery amount (who collects it is not stated)"; DR-ORD-5 notes no longer read it as the carrier's collection.	
+DRT-ORD-513	value	yes	Salla's cell cites SA-E-394853c8's description "Set rules that control what shipping options appear to customers."; the setting's text follows it.	
+DR-ORD-1 notes, question 3	answer	yes	Question 3 says what Salla's update request changes is not answered by these rows; question 6 names the one required-field rule held (DRR-ORD-36) and says Salla's conditional required fields are not answered by these rows.	
+DR-ORD-1 notes, question 2	answer	yes	State row DRS-ORD-48 (Zid's is_reactivated: out of cancelled or paused, the state it moves to not stated); question 2 says no other move is stated in these rows.	
+DR-ORD-4 notes, question 5	answer	yes	Rule DRR-ORD-524 cites line 98; question 5 answers how Zid applies the priority.	
+DR-ORD-5 notes, question 7	answer	yes	Question 7 says the shipment's cash-on-delivery amount; who collects it: not stated.	
+DR-ORD-10 notes, question 7	answer	yes	Question 7 says who collects it: not stated.	
+DR-ORD-7 notes, question 2	answer	yes	Question 2 states only the move DRR-ORD-26 states; the enum is not read as a sequence.	
+DR-ORD-4	missed	yes	Setting DRT-ORD-521 holds Salla's three options and its description; DRT-ORD-501 cites the priority option's text.	
+DR-ORD-1	missed	yes	Field DRF-ORD-107 (Zid's display_status); question 2 names both of Zid's statuses.	
+DR-ORD-1	missed	yes	Extension point DRX-ORD-6 (the wc_order_statuses filter, wc-order-functions.php L114) rather than a rule, since it states what an extension can change; question 2 cites it.	
+DR-ORD-1	missed	yes	DRF-ORD-55 adds Salla's GET answer cod.is_available false and the pickup branch's is_cod_available and cod_cost; rule DRR-ORD-35 states the unavailability without shipping data, citing the answer's message.	
+DRF-ORD-103	missed	yes	DRF-ORD-103 cites both documents (Invoice.cod_cost and Invoice.cod_cost.amount beside InvoiceDetails.cod_cost.amount), is renamed the cash-on-delivery cost, and shape and DR-ORD-8 notes say one document says fees and the other amount.	
+DR-ORD-5	missed	yes	Named in DR-ORD-5 notes as a gap of the extract, with the file, its lines and the filters (the review's first option); no row written.	
+DR-ORD-10	missed	yes	Actor DRA-ORD-511 (the merchant assigns the shipping method where Zid's order states it must) and field DRF-ORD-573 (Salla's supports_salla_awb and activate_kyc_policy).	
+DR-ORD-3	missed	yes	Rule DRR-ORD-37 on DR-ORD-3.	
+DR-ORD-1	missed	yes	Actor DRA-ORD-13 (DR-ORD-1: cancel, archive, unarchive, add or remove tags, replace the note), DRA-ORD-15 (DR-ORD-7: send a draft order's invoice) and DRA-ORD-14 (DR-ORD-1: the merchant overwrites the customer's phone through orderUpdate).	
+DR-ORD-8	missed	yes	Setting DRT-ORD-23 on DR-ORD-8.	

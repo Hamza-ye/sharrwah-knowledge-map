@@ -1,0 +1,96 @@
+# Inventory and locations' selection (design, section 5, item 3, line 159), for the run sheet briefs/DR-run-inv.md, whose
+# records, ids and names govern: INV (DR-INV-1 the stock of an item at a place, DR-INV-2 the location, DR-INV-3 the stock
+# movement, DR-INV-4 the inventory item, DR-INV-5 the purchase order).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1), and Salla's order stock relocation and its
+# withdrawal strategy went to ord.tsv (ORD-B) with CM-INV-009 (the coordinator's ruling; DR-run-inv.md:15). Each named_in
+# cell begins with the record it is chosen for. A row marked "reading" is the selecting or the fixing agent's, as it says,
+# not the design's; the record each identifier serves is an assignment, a reading throughout, never a pairing across
+# platforms. A row another part also selects names, in named_in, the run-sheet line that says who owns which of its items
+# (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# INV). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryItem	1	INV	DR-INV-4: design:159 (inventory and locations); capabilities.tsv:73 CM-INV-001 (Inventory tracking); the item stock is held for, with its cost (CM-CAT-012, moved here by the coordinator's ruling of 13 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryLevel	1	INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); an item's stock at a location, with its own id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryQuantity	1	INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryScheduledChange	0	INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Location	1	INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryTransfer	1	INV	DR-INV-3: capabilities.tsv:78 CM-INV-006 (Inventory transfers and shipments)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryShipment	1	INV	DR-INV-3: capabilities.tsv:78 CM-INV-006 (Inventory transfers and shipments)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryAdjustmentGroup	1	INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history); an adjustment, with its own id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryChange	0	INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:InventoryPurchaseOrder	1	INV	DR-INV-5: capabilities.tsv:79 CM-INV-007 (Purchase orders and suppliers); the purchase order, with its own id
+shopify	list	inventory-adjustment-reasons/capture-plus@adjust-available		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history); the reasons an adjustment offers
+shopify	delivery	inventory_levels/update		INV	DR-INV-1: design:37 (deliveries)
+shopify	delivery	inventory_levels/connect		INV	DR-INV-1: design:37 (deliveries)
+shopify	delivery	inventory_items/update		INV	DR-INV-4: design:37 (deliveries)
+shopify	delivery	variants/in_stock		INV	DR-INV-1: design:37 (deliveries)
+shopify	delivery	variants/out_of_stock		INV	DR-INV-1: design:37 (deliveries)
+shopify	delivery	locations/create		INV	DR-INV-2: design:37 (deliveries)
+shopify	delivery	locations/update		INV	DR-INV-2: design:37 (deliveries)
+shopify	delivery	locations/delete		INV	DR-INV-2: design:37 (deliveries)
+shopify	topic	inventory_items/create		INV	DR-INV-4: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_items/delete		INV	DR-INV-4: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_levels/disconnect		INV	DR-INV-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/add_items		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/create		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/delete		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/mark_in_transit		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/receive_items		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/remove_items		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/update_item_quantities		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_shipments/update_tracking		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/add_items		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/cancel		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/complete		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/ready_to_ship		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/remove_items		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/update_item_quantities		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	inventory_transfers/updated		INV	DR-INV-3: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	locations/activate		INV	DR-INV-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	locations/deactivate		INV	DR-INV-2: design:37 (cli-webhook-topics); a topic no delivery holds
+salla	openapi	GET /products/quantities		INV	DR-INV-1: design:38 (inventory quantities)
+salla	openapi	POST /products/quantities/bulk		INV	DR-INV-1: design:38 (inventory quantities)
+salla	openapi	PUT /products/quantities/variant/{variant}		INV	DR-INV-1: design:38 (inventory quantities)
+salla	openapi	GET /products/quantities/audit		INV	DR-INV-3: design:38 (audit); capabilities.tsv:74 CM-INV-002 (Inventory history)
+salla	openapi	GET /products/quantities/quantity-change-reason		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history); the reasons a change carries
+salla	openapi	GET /branches		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations) (Branches)
+salla	openapi	GET /branches/{branch}		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+salla	openapi	POST /branches		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+salla	openapi	GET /branches/allocation		INV	DR-INV-2: design:38 (branch allocation); reading (the selecting agent's, 13 December): its own page says couriers and coverage areas per branch
+salla	openapi	GET /branches/allocation/{Id}		INV	DR-INV-2: design:38 (branch allocation)
+salla	openapi	POST /branches/allocation/settings		INV	DR-INV-2: design:38 (branch allocation)
+salla	answer	GET api.salla.dev/admin/v2/inventory		INV	DR-INV-1: design:38 (/admin/v2/inventory answers)
+salla	answer	GET api.salla.dev/admin/v2/products/quantities		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking)
+salla	answer	GET api.salla.dev/admin/v2/products/quantities/audit		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history)
+salla	answer	GET api.salla.dev/admin/v2/products/quantities/quantity-change-reason		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history)
+salla	answer	GET api.salla.dev/admin/v2/branches		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+salla	answer	GET api.salla.dev/admin/v2/branches/{id}/		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/multi_warehouses.stock_quantity		INV	DR-INV-1: capabilities.tsv:77 CM-INV-005 (Inventory locations); a setting of stock across warehouses
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/inventory		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); the inventory settings
+salla	topic	product.quantity.updated		INV	DR-INV-1: design:38 (the event lists)
+salla	topic	product.quantity.low		INV	DR-INV-1: design:38 (the event lists)
+salla	topic	product.available		INV	DR-INV-1: design:38 (the event lists)
+salla	topic	store.branch.created		INV	DR-INV-2: design:38 (the event lists)
+salla	topic	store.branch.updated		INV	DR-INV-2: design:38 (the event lists)
+salla	topic	store.branch.deleted		INV	DR-INV-2: design:38 (the event lists)
+salla	topic	store.branch.activated		INV	DR-INV-2: design:38 (the event lists)
+salla	topic	store.branch.setDefault		INV	DR-INV-2: design:38 (the event lists)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/004-docs.zid.sa		INV	DR-INV-2: design:39 (locations); Create Location
+zid	openapi	20261012T045101Z-q1-zid-sources/items/043-docs.zid.sa		INV	DR-INV-2: design:39 (locations); List Locations
+zid	answer	GET hermod.zid.sa/v1/locations		INV	DR-INV-2: design:39 (its runs' answers: locations)
+zid	answer	GET hermod.zid.sa/v1/locations/settings		INV	DR-INV-2: capabilities.tsv:77 CM-INV-005 (Inventory locations)
+zid	answer	GET hermod.zid.sa/v2/products/stock/		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking)
+zid	answer	GET hermod.zid.sa/v2/stock-history		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history)
+zid	answer	GET hermod.zid.sa/v2/stocks/adjustment-reasons		INV	DR-INV-3: capabilities.tsv:74 CM-INV-002 (Inventory history)
+zid	answer	GET hermod.zid.sa/v1/stocks-transfers		INV	DR-INV-3: capabilities.tsv:78 CM-INV-006 (Inventory transfers and shipments)
+zid	answer	GET hermod.zid.sa/v1/stocktakings		INV	DR-INV-3: capabilities.tsv:75 CM-INV-003 (Inventory counts and stocktakes)
+zid	answer	GET hermod.zid.sa/v1/auto-restock/rules		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); reading (the selecting agent's, 13 December)
+woocommerce	table	wc_reserved_stock		INV	DR-INV-1: design:40 (the literal SQL); capabilities.tsv:82 CM-INV-008 (Stock held for unpaid orders)
+woocommerce	table	wc_product_meta_lookup		INV	DR-INV-1: design:40 (the literal SQL): stock_quantity and stock_status per product; also in cat.tsv (CAT): DR-run-inv.md:16, its stock columns (stock_quantity, stock_status) are INV's; its identity and price columns are DR-CAT's
+woocommerce	function	wc_get_product_stock_status_options		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); the enum the products' stock_status calls
+woocommerce	function	wc_get_product_backorder_options		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); the enum the products' backorders calls
+woocommerce	schema	WC_REST_Product_Variations_Controller		INV	DR-INV-1: capabilities.tsv:73 CM-INV-001 (Inventory tracking); reading (the selecting agent's, 13 December): stock is a field of the product and the variation; also in cat.tsv (CAT): DR-run-inv.md:16, the variation's stock fields (stock quantity, stock status, managing stock, backorders) and its cost are INV's; its identity, options, prices and media are DR-CAT's
+bigcommerce	page	rest/admin/management/inventory.md		INV	DR-INV-1: design:41 (76 API reference pages); inventory and locations

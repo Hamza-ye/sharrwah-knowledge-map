@@ -1,0 +1,6 @@
+part	cap_id	why (the selecting agent's reading of 14 December, from the capability's own name and note, with the records the coordinator proposes; for the coordinator's review)
+MKT	CM-MKT-001	discounts, the store's price reductions: DR-MKT-1; Salla's offer priority, a row of DR-MKT-1's settings.tsv
+MKT	CM-MKT-002	discount codes and coupons, a code the buyer enters: DR-MKT-2, and DR-MKT-1 where a coupon carries its own discount terms (for the reading agent)
+MKT	CM-MKT-003	automatic discounts and special offers, applied without a code: DR-MKT-1
+MKT	CM-MKT-004	discount functions, apps' discount logic the platform runs: DR-MKT-1's extension points (extensions.tsv)
+MKT	CM-MKT-018	bank offers, a discount when the buyer pays with a given bank's card: a kind of DR-MKT-1 (its parent is CM-MKT-003)

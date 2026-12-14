@@ -1,0 +1,15 @@
+part	cap_id	why (the selecting agent's reading, from the capability's own name and note, with the run sheet's records; rows moved or added by the coordinator's ruling say so)
+EXT-B	CM-API-008	webhooks: DR-EXT-4
+EXT-B	CM-API-009	webhooks set up in the admin: DR-EXT-4 made by the merchant
+EXT-B	CM-API-010	conditional webhooks: DR-EXT-4's condition
+EXT-B	CM-API-011	privacy compliance webhooks: DR-EXT-4's mandatory topics
+EXT-B	CM-API-001	the developer API: the surface DR-EXT-5's authority reaches
+EXT-B	CM-API-002	app authorization: DR-EXT-5
+EXT-B	CM-API-003	access scopes: DR-EXT-5's grant (DR-run-ext.md:14)
+EXT-B	CM-API-004	protected customer data: DR-EXT-5's bound
+EXT-B	CM-APP-001	apps a store installs: DR-EXT-5
+EXT-B	CM-APP-004	app lifecycle events: DR-EXT-5's events
+EXT-B	CM-APP-010	app settings: held per installation, DR-EXT-5
+EXT-B	CM-APP-009	custom apps: authorization apart from the app store, DR-EXT-5 (question 3)
+EXT-B	CM-API-006	the coordinator's ruling of 13 December: API versioning, which names a subscription's API version (question 1): DR-EXT-4
+EXT-B	CM-APP-002	the coordinator's ruling of 13 December: the app store and its review of the apps it lists, before an install (question 2): DR-EXT-5

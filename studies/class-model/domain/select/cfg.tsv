@@ -1,0 +1,57 @@
+# Configuration and plan limits' selection (design, section 5, item 6, line 162), for the run sheet briefs/DR-run-cfg.md,
+# whose records, ids and names govern: CFG (DR-CFG-1 the store's setting, with its scope, DR-CFG-2 the plan and its limits,
+# DR-CFG-3 the feature and its gate).
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1), the custom-data rows went with CM-CNT-002 to no
+# part (the coordinator's ruling), and two Salla structures that repeat an answer selected here were dropped (DRC-16).
+# Each named_in cell begins with the record it is chosen for. A row marked "reading" is the selecting agent's, not the
+# design's; the record each identifier serves is an assignment, a reading throughout, never a pairing across platforms. A
+# row another part also selects names, in named_in, the run-sheet line that says who owns which of its items (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# CFG). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopPlan	1	CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans); Shop.plan
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopFeatures	1	CFG	DR-CFG-3: design:162 (configuration and plan limits); Shop.features: the features open to the store
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopResourceLimits	1	CFG	DR-CFG-2: design:162 (plan limits); Shop.resourceLimits
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Shop	0	CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); the store's settings are Shop's fields; reading (the selecting agent's, 13 December); also in sto.tsv (STO): DR-run-cfg.md:14: Shop's identity, addresses, owner and status are DR-STO-2's; its settings (currencies aside), its plan, its features and its resource limits are CFG's
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ShopPolicy	1	CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); reading (the selecting agent's, 13 December)
+shopify	list	plan-feature-set/admin.shopify.com@2026-09-21_2026-10-27		CFG	DR-CFG-2: design:37 (plan-feature-set)
+shopify	list	billing-plans/2jiwxs-gr		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans)
+shopify	list	dev-store-plans/org-239421532@store-create		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans)
+shopify	list	shop-request-details/capture-grow		CFG	DR-CFG-2: design:37 (shop-request-details: ShopPlan and resourceLimits as answered, per plan)
+shopify	list	shop-request-details/capture-advanced		CFG	DR-CFG-2: design:37 (shop-request-details)
+shopify	list	admin-settings-nav/fake-demo-sharrwah		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); the settings' sections
+salla	openapi	GET /settings		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings) (Settings List: to enable, disable, show or hide store features)
+salla	openapi	GET /settings/fields/{slug}		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings) (Setting Details)
+salla	openapi	PUT /settings/fields/{slug}		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings) (Update Setting Slug)
+salla	answer	GET api.salla.dev/admin/v2/settings		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/		CFG	DR-CFG-1: design:38 (settings-center)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/general		CFG	DR-CFG-1: design:38 (settings-center)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/plan		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans) (Store plan)
+salla	answer	GET api.salla.dev/admin/v2/settings/basic		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+salla	answer	GET api.salla.dev/admin/v2/user/features		CFG	DR-CFG-3: capabilities.tsv:15 CM-PLN-001 (Subscription plans); the features open to the store, each with the plans and countries it is open to; reading (the selecting agent's, 13 December); it holds every JSON path of structures/salla/dashboard-features/demo@en, one capture of it, which this selection no longer names (DRC-16)
+salla	answer	GET api.salla.dev/admin/v2/marketplace/plans		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans); it holds every JSON path of structures/salla/merchant-plans/merchant@en, one capture of it, which this selection no longer names (DRC-16); a plan's price and type are DR-PAY-4's (DR-run-cfg.md:15)
+salla	list	com-plans-comparison		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans); the public plan comparison
+zid	answer	GET hermod.zid.sa/v1/managers/store/settings/		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+zid	answer	POST hermod.zid.sa/v1/managers/store/settings/		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)
+zid	answer	GET hermod.zid.sa/v1/managers/account/settings		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); reading (the selecting agent's, 13 December)
+zid	answer	GET hermod.zid.sa/v1/managers/store/feature-flags		CFG	DR-CFG-3: design:39 (store-feature-flags); also in mks.tsv (MKS): DR-run-cfg.md:16, Zid's flag must_use_markets_pricing is DR-MKS's; Zid's other flags are CFG's. The extractor reads an answer whole: the selection can't leave the one flag out
+zid	answer	GET hermod.zid.sa/v1/managers/purchasables/core-packages/packages		CFG	DR-CFG-2: design:39 (plans-offered)
+zid	answer	GET hermod.zid.sa/v1/managers/store/license		CFG	DR-CFG-2: capabilities.tsv:15 CM-PLN-001 (Subscription plans); reading (the selecting agent's, 13 December)
+zid	answer	GET hermod.zid.sa/v1/managers/account/profile within $.user.store.subscription except $.user.store.subscription.policies_v2		CFG	DR-CFG-2: design:39 (store-plan-policies, which this answer carries); also in sto.tsv (STO): DR-run-cfg.md:14, `user.store.subscription` and its plan policies are DR-CFG-2's; `user` is DR-STO-3's (470 of the answer's 5,158 extract rows). The row names `user.store.subscription` by path (the extractor's `within`), and leaves out its policies_v2 (4,040 rows), which zid/store-plan-policies below reads, one row per policy
+zid	list	zid/store-plan-policies		CFG	DR-CFG-2: design:39 (store-plan-policies); the plan policies (policies_v2) of the profile answer above, one row each, with whether each is enabled
+zid	openapi	20261012T045101Z-q1-zid-sources/items/051-docs.zid.sa		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); OneSignal Store Settings; reading (the selecting agent's, 13 December)
+woocommerce	schema	WC_REST_Settings_Controller		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); the setting groups
+woocommerce	schema	WC_REST_Setting_Options_Controller		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); each setting, with its group
+woocommerce	answer	* GET ?rest_route=/wc/v3/settings/general		CFG	DR-CFG-1: the test store's answers (design:40)
+woocommerce	answer	* GET ?rest_route=/wc-admin/options		CFG	DR-CFG-1: design:40 (options)
+woocommerce	answer	* GET ?rest_route=/wp/v2/settings		CFG	DR-CFG-1: design:200 (a held answer shows WordPress returning the route's schema, wp/v2/settings)
+woocommerce	list	woocommerce/options		CFG	DR-CFG-1: design:40 (options.tsv): the register row woocommerce/options, held at woocommerce/raw/runs/20261029T023745Z-db-after-country-change/options.tsv
+woocommerce	answer	GET public-api.wordpress.com/rest/v1.1/sites/258291858/features		CFG	DR-CFG-3: capabilities.tsv:46 CM-ACC-010 (Connecting the store to the platform company's account for its services); reading (the selecting agent's, 13 December): the WordPress.com site's features, not WooCommerce's; the features of the site's plan (question 3)
+bigcommerce	list	plan-comparison		CFG	DR-CFG-2: design:41 (plan-comparison)
+bigcommerce	list	settings-list		CFG	DR-CFG-1: design:41 (settings-list)
+bigcommerce	page	rest/admin/management/settings.md		CFG	DR-CFG-1: design:41 (76 API reference pages)
+bigcommerce	page	rest/admin/management/store-information/v2.md		CFG	DR-CFG-2: design:41; the store's plan as the API states it
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/internalapi/v1/controlpanel/config		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings); reading (the selecting agent's, 13 December)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v3/settings/storefront/status		CFG	DR-CFG-1: capabilities.tsv:7 CM-ACC-006 (Store details and general settings)

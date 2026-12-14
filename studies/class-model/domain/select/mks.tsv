@@ -1,0 +1,55 @@
+# The market-parameter mechanism's selection (design, section 5, item 5, line 161), for the run sheet briefs/DR-run-mks.md,
+# whose records, ids and names govern: MKS (DR-MKS-1 the market, DR-MKS-2 the catalog or price list of a market, DR-MKS-3
+# the market's web presence). A value the records let each market set is a row of settings.tsv, setting_scope market and
+# scope general, in the record the setting belongs to (DR-run-mks.md:11), not a record of its own.
+# Written by a selecting agent on 13 December, in money.tsv's form, for the coordinator's review; on the same day its record
+# prefixes were rewritten to the run sheet's (inspection-DRC.md, DRC-1). Each named_in cell begins with the record it is
+# chosen for. A row marked "reading" is the selecting or the fixing agent's, as it says, not the design's; the record each
+# identifier serves is an assignment, a reading throughout, never a pairing across platforms. A row another part also
+# selects names, in named_in, the run-sheet line that says who owns which of its items (DRC-4).
+# Readers beyond money.tsv's: `topic` (one topic of a held event list, no delivery held) and `page` (a held API reference
+# page with no OpenAPI block); method/domain_extract.py reads both at this commit (`--show` prints no `not read` line for
+# MKS). An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Market	1	MKS	DR-MKS-1: design:161 (the market-parameter mechanism); the market beyond payments; also in money.tsv (OMM): DR-run-mks.md:9 and :15, what markets state about payments is DR-MKS-1's already: add to it, rewrite none
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketConditions	1	MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); what a market applies to
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketsResolvedValues	1	MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); the values resolved for a buyer's context; a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketCurrencySettings	1	MKS	DR-MKS-1: capabilities.tsv:293 CM-MKS-006 (Prices in the buyer's currency); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11); the store's currencies, their rates and their enabled state are DR-PAY-5's settings (DR-run-mks.md:16)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketPriceInclusions	1	MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a market's tax and duty inclusion in prices; a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketWebPresence	1	MKS	DR-MKS-3: capabilities.tsv:291 CM-MKS-004 (Local domains and visitor geolocation)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketCatalog	1	MKS	DR-MKS-2: capabilities.tsv:248 CM-B2B-003 (Catalogs) (catalogs assigned to markets)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:PriceList	1	MKS	DR-MKS-2: capabilities.tsv:248 CM-B2B-003 (Catalogs); a catalog's prices
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketLocalization	1	MKS	DR-MKS-3: capabilities.tsv:295 CM-MKS-008 (Store languages and translation); a field's value for one market; the languages a market's presence serves (question 3); a per-market value of another record's field is a settings row of that record (DR-run-mks.md:11); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MarketLocalizableResource	1	MKS	DR-MKS-3: capabilities.tsv:295 CM-MKS-008 (Store languages and translation); the languages a market's presence serves (question 3); reading (the fixing agent's, 13 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Translation	0	MKS	DR-MKS-3: capabilities.tsv:295 CM-MKS-008 (Store languages and translation); a translation, which may name a market; the languages a market's presence serves (question 3); reading (the fixing agent's, 13 December)
+shopify	delivery	markets/update		MKS	DR-MKS-1: design:37 (deliveries)
+shopify	topic	markets/create		MKS	DR-MKS-1: design:37 (cli-webhook-topics)
+shopify	topic	markets/delete		MKS	DR-MKS-1: design:37 (cli-webhook-topics)
+shopify	topic	markets_backup_region/update		MKS	DR-MKS-1: design:37 (cli-webhook-topics)
+shopify	list	admin-api-state/capture-plus@2026-12-01-market-kept		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); reading (the selecting agent's, 13 December): the admin's answers on a market kept
+salla	openapi	GET /scopes		MKS	DR-MKS-1: design:38 (settings-center, Markets); the Salla cell of DR-MKS-1
+salla	openapi	GET /scopes/{scope}		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets) (Store Scopes)
+salla	answer	GET api.salla.dev/admin/v2/scopes		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets)
+salla	answer	GET api.salla.dev/admin/v2/scopes/{id}		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/markets		MKS	DR-MKS-1: design:38 (settings-center, Markets)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/markets/browse_product_method		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/scopes.product_prices		MKS	DR-MKS-1: capabilities.tsv:293 CM-MKS-006 (Prices in the buyer's currency); reading (the selecting agent's, 13 December): prices per store scope; a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/scopes.browse_product_method		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/scopes.auto_attach_scopes		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/scopes.active_mobile_scopes		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11)
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/loyalty-program/markets-activation		MKS	DR-MKS-1: capabilities.tsv:224 CM-LOY-004 (Loyalty programmes and rewards); a feature's activation per market; reading (the selecting agent's, 13 December); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11); the loyalty programme is no record of this run: notes.md
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/gift-system/selected-markets		MKS	DR-MKS-1: capabilities.tsv:226 CM-LOY-006 (Gifting); a feature's markets; reading (the selecting agent's, 13 December); a value a market sets: a row of settings.tsv, setting_scope market and scope general, in the record the setting belongs to (DR-run-mks.md:11); gifting is no record of this run: notes.md
+zid	answer	GET hermod.zid.sa/v1/markets		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); Zid's markets, each with its id
+zid	answer	GET hermod.zid.sa/v1/markets/01a18374-7fac-7a83-9b1d-17c5c5977a2e		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); one market, by its id
+zid	answer	GET hermod.zid.sa/v1/markets/01a1837c-5185-7952-9a9c-c3f7c2c4dce9		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); another market, by its id
+zid	answer	POST hermod.zid.sa/v1/markets		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a market created
+zid	answer	PUT hermod.zid.sa/v1/markets/01a1837c-5185-7952-9a9c-c3f7c2c4dce9		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); a market's values changed
+zid	answer	GET hermod.zid.sa/v1/markets/countries-usage		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets)
+zid	answer	GET hermod.zid.sa/v1/managers/store/feature-flags		MKS	DR-MKS-1: design:39 (store-feature-flags: must_use_markets_pricing); reading (the selecting agent's, 13 December); also in cfg.tsv (CFG): DR-run-mks.md:17, the flag must_use_markets_pricing is MKS's; Zid's other flags are DR-CFG-3's. The extractor reads an answer whole: the selection can't take the one flag apart
+zid	openapi	20261012T045101Z-q1-zid-sources/items/058-docs.zid.sa		MKS	DR-MKS-1: capabilities.tsv:288 CM-MKS-001 (Markets); List Store Operating Countries; reading (the selecting agent's, 13 December)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/045-docs.zid.sa		MKS	DR-MKS-3: capabilities.tsv:295 CM-MKS-008 (Store languages and translation); Localization; reading (the selecting agent's, 13 December); the store's languages, which a market's presence serves (question 3); reading (the fixing agent's, 13 December)
+bigcommerce	page	rest/admin/management/channels.md		MKS	DR-MKS-1: capabilities.tsv:299 CM-CHN-007 (Several storefronts in one store); reading (the selecting agent's, 13 December): BigCommerce's per-storefront selling, named for the reading agent, not paired; a channel is named by its platform's own type in a relation field (DR-run-mks.md:18)
+bigcommerce	page	rest/admin/management/sites.md		MKS	DR-MKS-3: capabilities.tsv:299 CM-CHN-007 (Several storefronts in one store); reading (the selecting agent's, 13 December); a site, a storefront's web presence; reading (the fixing agent's, 13 December)
+bigcommerce	page	rest/admin/management/price-lists.md		MKS	DR-MKS-2: capabilities.tsv:248 CM-B2B-003 (Catalogs); reading (the selecting agent's, 13 December)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v3/channels		MKS	DR-MKS-1: capabilities.tsv:299 CM-CHN-007 (Several storefronts in one store); reading (the selecting agent's, 13 December)
+bigcommerce	answer	GET store-w5pamplexj.mybigcommerce.com/admin/services/public/stores/w5pamplexj/v3/sites		MKS	DR-MKS-3: capabilities.tsv:299 CM-CHN-007 (Several storefronts in one store); reading (the selecting agent's, 13 December); a site, a storefront's web presence; reading (the fixing agent's, 13 December)
