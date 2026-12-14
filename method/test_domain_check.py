@@ -644,10 +644,68 @@ def main():
           M.read_tsv(os.path.join(M.ROOT, M.DEPENDS))[0], M.DEPENDS_COLUMNS)
     check("MUST FAIL: the domain's folder holds no merged depends.tsv", os.path.exists(os.path.join(M.DOMAIN, "depends.tsv")), False)
 
+    code_descriptions()
+    shared_type_names()
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_merge and check_domain tests pass")
+
+
+def woo(path, a, b=None):
+    data = K.show("woocommerce-11.2.1", None, path)
+    text = "\n".join(K.text_lines(data)[a - 1:b or a])
+    return K.key("woocommerce-11.2.1", path, f"L{a}" + (f"-L{b}" if b else ""), sha=K.lines_sha(text))
+
+
+def code_descriptions():
+    """A WooCommerce code item (`<Class::function> <name>`, the form check_key reads) carries declared meaning by its own
+    description at its key (DR-ORD's run: WC-S-0599 was accepted only in this form, and then had no description)."""
+    gen, acc = "includes/admin/settings/class-wc-settings-general.php", "includes/admin/settings/class-wc-settings-accounts.php"
+    phrase = "This is where your business is located. Tax rates and shipping rates will use this address."
+    item = f"WC_Settings_General::get_settings_for_default_section {phrase}"
+    k599 = woo(gen, 129)
+    check("WC-S-0599's item resolves by structure at its line", K.check_key({"item": item, "key": k599})[0], True)
+    got = C.description(item, k599, {}, {})
+    check("MUST PASS: a code item's label at its key is its own description (WC-S-0599)", got, phrase)
+    check("... and quote_check.py finds it at its source",
+          C.quote_sources([("w", "woocommerce", [k599], got, "not found")]), [])
+    sid = "WC_Settings_Accounts::get_settings_for_default_section woocommerce_trash_pending_orders"
+    check("a setting cited by its id: the setting's own words, never the id",
+          C.description(sid, woo(acc, 229, 237), {}, {}),
+          "Pending orders are unpaid and may have been abandoned by the customer. They will be trashed after the specified duration.")
+    check("a code item's extract row at lines that meet the key's",
+          C.description(sid, woo(acc, 232), {(sid, woo(acc, 229, 237)): "from the extract"}, {}), "from the extract")
+    draft = "src/Blocks/Domain/Services/DraftOrders.php"
+    lines = K.text_lines(K.show("woocommerce-11.2.1", None, draft))
+    check("a function's docblock, its prose lines before the tags",
+          K.docblock(lines, 98), ["Register custom order status for orders created via the API during checkout.",
+                                  "Draft order status is used before payment is attempted, during checkout, when a cart is converted to an order."])
+    dep = "includes/wc-deprecated-functions.php"
+    bad = "woocommerce_get_product_terms fields"
+    check("its key resolves (the name quoted in its function)", K.check_key({"item": bad, "key": woo(dep, 909)})[0], True)
+    check("MUST FAIL: a code item with no description at its key (an array's key, a docblock of tags only)",
+          C.description(bad, woo(dep, 909), {}, {}), "")
+
+
+
+def shared_type_names():
+    """A type name several Shopify schemas share (Cart in the Storefront API and in each Function's schema): the
+    description is taken at the key's source, never by the name alone."""
+    def type_key(view, tname):
+        r = next(r for r in K.view_index("observed-sh", K.head("observed-sh"), view).values() if r.get("name") == tname)
+        return K.key("observed-sh", view, r["at"], sha=K.json_sha(r)), r
+    ka, ra = type_key("structures/shopify/storefront-graphql-schema/2026-10/items.jsonl", "Cart")
+    kb, rb = type_key("structures/shopify/functions-graphql-schema/cart_transform/2026-10/items.jsonl", "Cart")
+    check("the two schemas' Cart differ", ra["description"] != rb["description"], True)
+    check("MUST FAIL: Cart's description is not the other schema's extract row, by the name alone",
+          C.description("Cart", kb, {("Cart", ka): ra["description"]}, {}), rb["description"].strip())
+    check("Cart's extract row at its own key", C.description("Cart", ka, {("Cart", ka): "the row's"}, {}), "the row's")
+    idx = C.extract_index(M.DOMAIN)
+    got = tuple((idx.get(("Cart", C.uncommitted(k))) or "").strip() for k in (ka, kb))
+    check("the extract holds Cart under both schemas' keys, each its own",
+          got, (ra["description"].strip(), rb["description"].strip()))
 
 
 if __name__ == "__main__":

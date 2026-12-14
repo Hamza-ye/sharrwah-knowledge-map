@@ -26,9 +26,12 @@ It checks:
 - the basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each basis from the closed list,
   each platform one that holds the item, named once, and wherever two or more hold it, every holder named;
 - declared meaning: for each platform of a `declared meaning` group, its evidence item has a description of its own
-  (its extract row's in the domain folder's extract/, else the value its key cites, else, where the key is a
+  (its extract row's in the domain folder's extract/, else the value its key cites, else, for WooCommerce's code
+  (`<Class::function> <name>`), an extract row of the same item at lines of the same file that meet the key's, or
+  domain_keys.code_description at its key: the setting's own words where the name is its id, the name where the lines
+  hold it as a string value (a label, a description), else the function's docblock; else, where the key is a
   statement's cite_key of select/*-statements.tsv and the item a verbatim phrase of the value it cites, the item
-  itself), and quote_check.py --batch finds it at the key's source;
+  itself), and quote_check.py --batch finds it at the key's source (a docblock line by line);
 - quoted text: text in quotation marks in a platform cell or a rule, beyond the evidence items, is found verbatim by
   quote_check.py in a source the row cites (a cell's: its platform's);
 - nothing from outside the reference platforms (OUTSIDE): no row's own text and no notes.md names Sharrwah as a subject,
@@ -279,6 +282,25 @@ def description(item, key, extracts, statements=None):
     if (item, uncommitted(key)) in extracts:
         return extracts[(item, uncommitted(key))].strip()
     k = K.parse_key(key)
+    if k and k["repo"] == "woocommerce-11.2.1":
+        # code (`<Class::function> <name>`): its extract row's at lines of the same file that meet the key's, else the
+        # setting's words, the label, or the function's docblock at its key (domain_keys.code_description)
+        lm = K.LINES.match(k["loc"])
+        if lm:
+            a, b = int(lm.group(1)), int(lm.group(2) or lm.group(1))
+            for (it, ek), d in extracts.items():
+                if it != item or not d.strip():
+                    continue
+                e = K.parse_key(ek)
+                em = e and e["repo"] == k["repo"] and e["path"] == k["path"] and K.LINES.match(e["loc"])
+                if em and int(em.group(1)) <= b and a <= int(em.group(2) or em.group(1)):
+                    return d.strip()
+        try:
+            got = K.code_description(k, item)
+        except Exception:  # noqa: BLE001 - the key's own check names why it does not resolve
+            got = ""
+        if got:
+            return got
     try:
         v, _ = K.located(k)
         m = re.match(r"^(.*)/enum/(\d+)$", k["inside"] or "")
@@ -671,8 +693,9 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
             if not desc:
                 p.append(f"{where}: basis declared meaning, but {pl} {item} has no description of its own (extract, "
                          f"source, or a statement's cite_key whose value holds it verbatim)")
-            else:
-                quotes.append((where, f"{pl} {item}", [key], desc, "its description is not found at its source"))
+            else:       # a description over several source lines (a docblock) is found line by line
+                for part in [x for x in desc.split("\n") if x.strip()] or [desc]:
+                    quotes.append((where, f"{pl} {item}", [key], part, "its description is not found at its source"))
     return p
 
 

@@ -234,6 +234,27 @@ def main():
         check("MUST FAIL: an answer named for a call the run does not list for it",
               ok({"item": "GET hermod.zid.sa/v1/managers/store/orders $.customers", "type": "array", "key": ck}), False)
 
+    # a type name several schemas share (Cart, CartLine, Operation): the source is the key's, never the name's
+    sf = "structures/shopify/storefront-graphql-schema/2026-10/items.jsonl"
+    ct = "structures/shopify/functions-graphql-schema/cart_transform/2026-10/items.jsonl"
+    def type_key(view, tname):
+        r = next(r for r in K.view_index("observed-sh", K.head("observed-sh"), view).values() if r.get("name") == tname)
+        return K.key("observed-sh", view, r["at"], sha=K.json_sha(r)), r
+    for tname in ("Cart", "CartLine", "Operation"):
+        try:
+            (ka, ra), (kb, rb) = type_key(sf, tname), type_key(ct, tname)
+        except StopIteration:
+            (ka, ra), (kb, rb) = type_key(ct, tname), type_key(
+                "structures/shopify/functions-graphql-schema/payment_customization/2026-10/items.jsonl", tname)
+        check(f"{tname} in two schemas: each key resolves with its own schema's description",
+              (ok({"item": tname, "description": ra.get("description") or "", "key": ka}),
+               ok({"item": tname, "description": rb.get("description") or "", "key": kb})), (True, True))
+        if (ra.get("description") or "") != (rb.get("description") or ""):
+            check(f"MUST FAIL: {tname}'s description from the other schema, at this schema's key",
+                  ok({"item": tname, "description": ra.get("description") or "", "key": kb}), False)
+        check(f"{tname}: the value at the key is the key's schema's own row",
+              K.located(K.parse_key(kb))[0].get("description"), rb.get("description"))
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)

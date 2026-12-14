@@ -14,7 +14,13 @@ Usage: python3 -I method/domain_statements.py RECORD --part-name PART [--caps CM
   `selected_by` says which rule. `cite_key` is the statement's own citation in its repository's form, which
   domain_keys.check_key reads (an agent cites the statement by it), translated from the concern map's citation or the
   held pass's entry, a line counted from 1 there becoming the JSON Lines pointer's line from 0; a statement that runs over
-  several lines of a text is cited by the run of lines that holds it whole (L<n>-L<m>); a translation key written
+  several lines of a text is cited by the run of lines that holds it whole (L<n>-L<m>); a statement in a file of one
+  line (a minified script or JSON answer: Zid's plan features, its app market's categories) by the characters of its
+  own item, the innermost object around its quote (L1:C<a>-C<b>), where the quote is on the line once; an inventory
+  entry cited by its list's statement at a held page's lines by the page's own item for it (its table row, else its one
+  heading, field or row of that name: a BigCommerce webhook topic at its topic's row); a WooCommerce setting cited by
+  one line by its array's lines (id, title, description), inside its function (domain_keys.woo_setting_lines); a
+  translation key written
   without its parents by the one place that holds it; a row of Salla's settings center, which holds only translation
   keys, by each key it names in the settings translations (en, then ar), the keys joined by ` ;; `. `cite_note` says
   why a statement has none (a web page, a commit the clone lacks). Each part writes its own files,
@@ -295,6 +301,46 @@ def line_key(repo, rel, data, a, b, commit=None):
     return K.key(repo, rel, f"L{a}" + (f"-L{b}" if b != a else ""), sha=K.lines_sha(text), commit=commit)
 
 
+def enclosing_object(text, a, b):
+    """(s, e), from 0, end excluded: the innermost `{…}` of a script or JSON text that holds text[a:b] whole, its
+    braces matched outside quoted strings; or None where none does."""
+    stack, spans, quote, i = [], [], None, 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        elif ch in "\"'`":
+            quote = ch
+        elif ch == "{":
+            stack.append(i)
+        elif ch == "}" and stack:
+            s_ = stack.pop()
+            if s_ <= a and b <= i + 1:
+                spans.append((s_, i + 1))
+                break                  # the first to close around the quote is the innermost
+        i += 1
+    return spans[0] if spans else None
+
+
+def one_line_item(lines, q):
+    """(a, b), characters from 1, both included: in a file of one line (a minified script or JSON answer, many items on
+    one line), the item that holds the quote: the innermost object around its one occurrence, else the quote itself.
+    None where the file is not one line, or the quote is not on it exactly once."""
+    if len(lines) != 1 or not q:
+        return None
+    line = lines[0]
+    at = line.find(q)
+    if at < 0 or line.find(q, at + 1) >= 0:
+        return None
+    obj = enclosing_object(line, at, at + len(q))
+    s_, e = obj if obj else (at, at + len(q))
+    return s_ + 1, e
+
+
 def page_capture(url, quote):
     """(key, note) of a web page this repository captured (evidence/product-class/runs/*/manifest.tsv): the line of its
     text that holds the quote, or the run of lines a quote over several lines takes (L<n>-L<m>), else the one line
@@ -324,6 +370,11 @@ def page_capture(url, quote):
                     hits = [i for i, l in enumerate(lines, start=1) if needle in " ".join(l.split())]
                     span = (hits[0], hits[0]) if len(hits) == 1 else None
                 if span:
+                    chars = one_line_item(lines, q) if needle is q else None
+                    if chars:              # one line holding many items (DR-ORD: Zid's plan features): its own item
+                        rel = os.path.relpath(fp, ROOT)
+                        return K.key("sharrwah-knowledge-map", rel, f"L1:C{chars[0]}-C{chars[1]}",
+                                     sha=K.lines_sha(lines[0][chars[0] - 1:chars[1]])), ""
                     return line_key("sharrwah-knowledge-map", os.path.relpath(fp, ROOT), data, *span), ""
     # why (DRC-19): the quote's words joined without the whitespace the page puts between its elements (a quote taken
     # from an element's textContent, "StarterFree forever"), which no line holds verbatim; or words no capture holds
@@ -453,7 +504,12 @@ def translate(source, locator, quote=""):
         except Exception:  # noqa: BLE001 - the tries above name why nothing resolves
             pass
     elif ln and not path.endswith((".json", ".jsonl")):
-        tries.append((f"L{ln.group(1)}" + (f"-L{ln.group(2)}" if ln.group(2) else ""), None))
+        span = None
+        if repo == "woocommerce-11.2.1" and path.endswith(".php") and not ln.group(2):
+            data = K.show(repo, commit, path)        # a setting cited by one line: its whole array, in its function
+            span = K.woo_setting_lines(data, int(ln.group(1))) if data else None
+        tries.append((f"L{span[0]}-L{span[1]}", None) if span else
+                     (f"L{ln.group(1)}" + (f"-L{ln.group(2)}" if ln.group(2) else ""), None))
     elif locator and not path.endswith((".json", ".jsonl")):
         lines = K.text_lines(K.show(repo, commit, path) or b"")
         hits = [i for i, l in enumerate(lines, start=1) if locator.strip() in l]
@@ -494,7 +550,7 @@ def translate(source, locator, quote=""):
             why = f"does not resolve: {type(e).__name__} {e}"[:160]
     else:
         return "", why
-    sha = K.lines_sha(value) if isinstance(value, str) and K.LINES.match(k["loc"]) and k["inside"] is None else K.json_sha(value)
+    sha = K.lines_sha(value) if isinstance(value, str) and K.text_value(k) else K.json_sha(value)
     return K.key(repo, k["path"], k["loc"], inside=k["inside"], sha=sha, commit=commit), ""
 
 
@@ -528,7 +584,32 @@ def cite_key(platform, st):
     src = citations(platform).get(cid)
     if not src:
         return "", f"no citation for {cid}"
-    return translate(*src)
+    k, note = translate(*src)
+    if k and st.get("placement") == "inventory":
+        k = entry_row(k, st.get("identifier") or "")
+    return k, note
+
+
+def entry_row(key, entry):
+    """An inventory entry (one entry of a list Q1 read, cited by its list's statement): where that statement's key is
+    a held page's lines, the page's own item for the entry (domain_keys.page_items), by its name: the one table row
+    whose first cell is the entry (a webhook topic's row in the topics' table), else the one heading, field or row
+    that is. Else the list's key, as before."""
+    import domain_keys as K
+    k = K.parse_key(key)
+    if not k or not K.PAGE_PATH.match(k["path"]) or not K.LINES.match(k["loc"]) or k["inside"] or not entry.strip():
+        return key
+    data = K.show(k["repo"], k["commit"], k["path"])
+    if data is None:
+        return key
+    lines = K.text_lines(data)
+    name = K.page_norm(entry)
+    hits = [x for x in K.page_items(lines) if x["trail"] and x["trail"][-1] == name]
+    rows_ = [x for x in hits if x["type"].startswith("table row")]
+    one = rows_ if len(rows_) == 1 else hits if len(hits) == 1 else []
+    if not one:
+        return key
+    return line_key(k["repo"], k["path"], data, one[0]["a"], one[0]["b"], commit=k["commit"])
 
 
 def main(argv):

@@ -278,6 +278,69 @@ def main():
                             "يمكنك التعديل على إعدادات الحساب ك البريد الالكتروني والرقم السري من خلال : لوحة التحكم > الإعدادات > إعدادات الحساب")
     check("MUST FAIL: a quote dropping the page's kashida gets no key, and its note says why", (key, "kashida" in note), ("", True))
 
+    # a file of one line holding many items (Zid's plan features, a minified script): each statement is cited by its
+    # own item, the object around its quote, so that two features get two keys (DR-ORD's run: ZD-I-0208 and ZD-S-0919
+    # both resolved to `185-zid.sa text.txt L1`)
+    import domain_keys as K
+    js = "https://zid.sa/_next/static/chunks/2501-f29c20b24ab64821.js"
+    ka, _ = D.translate(js, "compare-plans group Shipping", 'name:{ar:"اختيار شركة شحن الاسترجاع",en:"Choose Return Carriers"}')
+    kb, _ = D.translate(js, "compare-plans", 'name:{ar:"أولوية السحب من المخزون",en:"Inventory Withdrawal Priority"}')
+    va = K.located(K.parse_key(ka))[0] if ka else ""
+    vb = K.located(K.parse_key(kb))[0] if kb else ""
+    check("two plan features on one line get two keys, each its own item by its characters",
+          (bool(ka and kb) and ka != kb, bool(K.CHARS.match(K.parse_key(ka)["loc"])) if ka else False,
+           va.startswith("{name:") and "Choose Return Carriers" in va and "plans:{" in va and "Inventory" not in va,
+           "Inventory Withdrawal Priority" in vb and "Choose Return Carriers" not in vb),
+          (True, True, True, True))
+    check("each such key resolves by structure, its item verbatim in its characters",
+          (K.check_key({"item": "Choose Return Carriers", "key": ka})[0],
+           K.check_key({"item": "Inventory Withdrawal Priority", "key": kb})[0]), (True, True))
+    check("MUST FAIL: the other feature is not at the first feature's key",
+          K.check_key({"item": "Inventory Withdrawal Priority", "key": ka})[0], False)
+    check("the object around a quote, braces in strings aside", D.enclosing_object('[{a:"}",b:{c:1}},{d:2}]', 8, 13), (1, 16))
+    check("a quote on the one line twice gets no item of its own", D.one_line_item(['{a:{x:1},b:{x:1}}'], "x:1"), None)
+
+    # an inventory entry cited by its list's statement (a page's first lines) is cited at its own row of the page: a
+    # BigCommerce webhook topic at its row of the topics' table (DR-ORD's run: BC-I-0166 at L9, its row L592)
+    res = D.resolver()
+    keys = {i: D.cite_key("bigcommerce", res["bigcommerce"][i])[0] for i in ("BC-I-0166", "BC-I-0168", "BC-I-0202")}
+    check("a webhook topic's statement is cited at its topic's row",
+          {i: K.parse_key(k)["loc"] for i, k in keys.items()}, {"BC-I-0166": "L592", "BC-I-0168": "L594", "BC-I-0202": "L1193"})
+    check("the topic's row resolves for the topic", K.check_key({"item": "store/order/archived", "key": keys["BC-I-0166"]})[0], True)
+    check("MUST FAIL: another topic is not at that row", K.check_key({"item": "store/shipment/updated", "key": keys["BC-I-0166"]})[0], False)
+    page = keys["BC-I-0166"].split(" ")[0]
+    check("an entry the page has no row for keeps its list's key",
+          D.entry_row(page + " L9", "store/no/such/topic"), page + " L9")
+
+    # a WooCommerce setting cited by one line (its id, or its description) is cited by its whole array (id, title and
+    # description), inside its function (DR-ORD's run: WC-E-cc9ecc11 at L232, its id line only)
+    ka, _ = D.translate("woocommerce-11.2.1:includes/admin/settings/class-wc-settings-accounts.php", "line 232")
+    kb, _ = D.translate("woocommerce-11.2.1:includes/admin/settings/class-wc-settings-accounts.php", "line 241")
+    check("a setting's line is cited by its array's lines", (K.parse_key(ka)["loc"], K.parse_key(kb)["loc"]),
+          ("L229-L237", "L238-L246"))
+    va = K.located(K.parse_key(ka))[0]
+    check("the array holds its id, title and description",
+          all(x in va for x in ("woocommerce_trash_pending_orders", "Retain pending orders", "Pending orders are unpaid")), True)
+    item = "WC_Settings_Accounts::get_settings_for_default_section woocommerce_trash_pending_orders"
+    check("the array resolves inside its function", K.check_key({"item": item, "key": ka})[0], True)
+    check("MUST FAIL: the next setting is not in that array",
+          K.check_key({"item": "WC_Settings_Accounts::get_settings_for_default_section woocommerce_trash_failed_orders", "key": ka})[0], False)
+    kc, _ = D.translate("woocommerce-11.2.1:includes/wc-order-functions.php", "line 106")
+    check("a line of no setting's array (a status of the statuses' map) keeps its own line", K.parse_key(kc)["loc"], "L106")
+    check("PHP arrays: brackets in strings and comments aside, an index is no array",
+          K.php_arrays("$a = array(\n 'id' => 'x)', // )\n 'b' => $c['k'],\n [ 'id' => 1 ]\n);"),
+          [(4, 4, True), (1, 5, True)])
+
+    # Salla's invoice settings (DR-ORD's run read SA-E-b8c46b5e as the invoice type): each held entry is cited at its own
+    # row, its line N the pointer's N-1: SA-E-b8c46b5e is the watermark (line 19, /18), SA-E-b8b9df9c the invoice type
+    # (line 1, /0); not a settings-center row, so no translation is involved
+    rs = res["salla"]
+    got = {i: D.cite_key("salla", rs[i])[0] for i in ("SA-E-b8c46b5e", "SA-E-b8b9df9c")}
+    check("each invoice setting at its own row",
+          {i: (K.parse_key(k)["loc"], K.located(K.parse_key(k))[0].get("name")) for i, k in got.items()},
+          {"SA-E-b8c46b5e": ("/18", "watermark"), "SA-E-b8b9df9c": ("/0", "invoice-type")})
+    check("the statement names the row its key holds", "name: watermark" in rs["SA-E-b8c46b5e"]["statement"], True)
+
     if failures:
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)

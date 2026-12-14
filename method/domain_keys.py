@@ -14,7 +14,9 @@ A key names where a value is held, in its repository's citation form (PLAN.md, s
                commit-pinned, as each repository's guide gives it (other-product-class README, "Citing":
                <repo>@<commit>:<path>[:<line>]): the locator is a JSON pointer into a JSON file, a pointer whose first
                segment is the line (from 0) into a JSON Lines file, or L<n>[-L<m>] into a text file; --in a place inside
-               the value at the locator (a YAML block's parsed document, a row's member).
+               the value at the locator (a YAML block's parsed document, a row's member). A text file of one line (a
+               minified script or JSON answer, which holds many items on its one line) is cited by a run of its
+               characters, L1:C<a>-C<b> (from 1, both included, counted in characters), the sha256 of those characters.
   woocommerce  woocommerce-11.2.1:<path> L<n>[-L<m>] sha256:<hex>
                the release 11.2.1, fixed by the checksum of each file in evidence/product-class/woocommerce-11.2.1/
                files.tsv; the sha256 is of the cited lines joined by newlines.
@@ -38,7 +40,10 @@ the row names (DR-6 of studies/class-model/inspection-DR.md: a payout field quot
            headings, field bullets, table rows and operation lines) states, at the key's lines, an item with that trail,
            and the description, where the row gives one, is that item's own;
   code:    the file's sha256 is the release's, and the lines hold the item's last name, quoted, inside the function the
-           item names (an enum's value cited at its property's lines: after its `'enum'`);
+           item names (an enum's value cited at its property's lines: after its `'enum'`); code_description() gives
+           such an item's own description at its key (a setting's desc_tip, desc or title where the name is its id, the
+           name where the lines hold it as a string value, else the function's docblock), which check_domain.py's
+           declared meaning reads;
   a list or a statement: the whole item verbatim in the cited value, or, for an extract list row `<label> <name>` whose
            label is its list's folder, the whole name.
 """
@@ -177,6 +182,12 @@ def text_lines(data):
 
 
 LINES = re.compile(r"^L(\d+)(?:-L(\d+))?$")
+CHARS = re.compile(r"^L(\d+):C(\d+)-C(\d+)$")      # characters a to b (from 1, both included) of line n
+
+
+def text_value(k):
+    """Whether the key's value is text read by lines or characters (its sha256 is of that text)."""
+    return bool(LINES.match(k["loc"]) or CHARS.match(k["loc"])) and k["inside"] is None
 
 
 def located(k):
@@ -185,6 +196,15 @@ def located(k):
     if data is None:
         raise LookupError(f"no file {k['path']} at {k['commit'] or 'the release'}")
     loc, m = k["loc"], LINES.match(k["loc"])
+    c = CHARS.match(loc)
+    if c:
+        n, a, b = (int(x) for x in c.groups())
+        ls = text_lines(data)
+        if n > len(ls) or n < 1 or a < 1 or b < a or b > len(ls[n - 1]):
+            raise LookupError(f"line {n} has no characters {a} to {b}")
+        if k["inside"] is not None:
+            raise LookupError("a run of characters takes no --in")
+        return ls[n - 1][a - 1:b], data
     if m:
         a, b = int(m.group(1)), int(m.group(2) or m.group(1))
         ls = text_lines(data)
@@ -379,8 +399,7 @@ def check_key(row, cite=False):
     except (LookupError, KeyError, IndexError, ValueError, TypeError) as e:
         return False, f"the locator resolves to nothing: {e}"
     if k["sha"]:
-        got = lines_sha(value) if isinstance(value, str) and LINES.match(k["loc"]) and k["inside"] is None \
-            else json_sha(value)
+        got = lines_sha(value) if isinstance(value, str) and text_value(k) else json_sha(value)
         if got != k["sha"]:
             return False, f"the value's sha256 is {got}, not the key's"
     kind = source_kind(k, item)
@@ -790,6 +809,169 @@ def function_span(lines, name):
                 if started and depth <= 0:
                     return i + 1, j + 1
     return None
+
+
+def php_arrays(text):
+    """[(first line, last line, has `'id' =>`)], lines from 1, of each array literal of a PHP text (`array( … )` or a
+    `[ … ]` that is not an index), its brackets matched outside strings and comments; `has_id` where a key `'id'` (or
+    "id") is one of its own members."""
+    out, stack, i, n, line = [], [], 0, len(text), 1
+    last = ""                                    # the last significant token: an index `[` follows a name, `]` or `)`
+    while i < n:
+        ch = text[i]
+        if ch == "\n":
+            line += 1
+            i += 1
+            continue
+        if ch in " \t\r":
+            i += 1
+            continue
+        if text.startswith("//", i) or ch == "#" and not text.startswith("#[", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            line += text.count("\n", i, j)
+            i = j
+            continue
+        if ch in "'\"":
+            j = i + 1
+            while j < n and text[j] != ch:
+                j += 2 if text[j] == "\\" else 1
+            tok = text[i + 1:j]
+            line += text.count("\n", i, j)
+            i = j + 1
+            rest = text[i:i + 40].lstrip()
+            if tok == "id" and rest.startswith("=>") and stack and stack[-1][0] == "array":
+                stack[-1][2] = True
+            last = "string"
+            continue
+        if ch == "(":
+            is_array = re.search(r"(?<![\w$>:])array\s*$", text[max(0, i - 40):i], re.I) is not None
+            stack.append(["array" if is_array else "(", line, False])
+            last = "("
+        elif ch == "[":
+            index = last in ("name", "]", ")", "string")
+            stack.append(["array" if not index else "[", line, False])
+            last = "["
+        elif ch in ")]":
+            if stack:
+                kind, first, has_id = stack.pop()
+                if kind == "array":
+                    out.append((first, line, has_id))
+            last = ch
+        elif re.match(r"[\w$]", ch):
+            m = re.match(r"[\w$]+", text[i:])
+            word = m.group(0)
+            i += len(word)
+            last = "name" if word.lower() not in ("return", "array", "yield", "echo", "print", "and", "or") else "keyword"
+            continue
+        else:
+            last = ch
+        i += 1
+    return out
+
+
+def woo_setting_lines(data, n):
+    """(a, b): a WooCommerce setting cited by one of its lines (its id, its title, its description): the lines of the
+    setting's own array (the innermost array literal around the line that has an `'id' =>` member: id, title and
+    description together), where that array is inside a function; else None (a line of no setting's array)."""
+    lines = text_lines(data)
+    text = "\n".join(lines)
+    arrays = [(a, b) for a, b, has_id in php_arrays(text) if has_id and a <= n <= b and a != b]
+    if not arrays:
+        return None
+    a, b = min(arrays, key=lambda x: x[1] - x[0])
+    for i in range(a, 0, -1):                  # the function it is in: the nearest function above whose body holds it
+        m = re.search(r"\bfunction\s+(\w+)\s*\(", lines[i - 1])
+        if m:
+            span = function_span_at(lines, i)
+            return (a, b) if span and span[0] <= a and b <= span[1] else None
+    return None
+
+
+def function_span_at(lines, i):
+    """The lines (from 1) of the function declared at line i, by its braces (function_span, from a line)."""
+    depth, started = 0, False
+    for j in range(i - 1, len(lines)):
+        depth += lines[j].count("{") - lines[j].count("}")
+        started = started or "{" in lines[j]
+        if started and depth <= 0:
+            return i, j + 1
+    return None
+
+
+def php_strings(text, key):
+    """The string values of `'<key>' => '…'` or `'<key>' => __( '…', … )` (any translation call) in a PHP text, as written."""
+    q = r"'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\""
+    pat = re.compile(r"['\"]" + re.escape(key) + r"['\"]\s*=>\s*(?:\w+\(\s*)?(?:" + q + ")")
+    return [m.group(1) if m.group(1) is not None else m.group(2) for m in pat.finditer(text)]
+
+
+def docblock(lines, i):
+    """The prose of the docblock right above line i (from 1; a function's declaration), its summary and description
+    before the first @tag, one source line each, the `*` margins taken off; [] where there is none."""
+    j = i - 2
+    while j >= 0 and (not lines[j].strip() or lines[j].strip().startswith("#[")):     # blank lines and attributes
+        j -= 1
+    if j < 0 or not lines[j].strip().endswith("*/"):
+        return []
+    end = j
+    while j >= 0 and not lines[j].strip().startswith("/**"):
+        j -= 1
+    if j < 0:
+        return []
+    out = []
+    for l in lines[j:end + 1]:
+        t = re.sub(r"^\s*(/\*\*|\*/|\*)?\s?", "", l).rstrip()
+        t = re.sub(r"\s*\*/\s*$", "", t)
+        if t.lstrip().startswith("@"):
+            break
+        if t.strip():
+            out.append(t.strip())
+    return out
+
+
+def code_description(k, item):
+    """A code item's own description at its key (`<Class::function> <name>`, lines of the release): the item's name
+    itself where the cited lines hold it as a string literal (a label or a description, as the release writes it);
+    else, where the name is a setting's id and the cited lines are in its array (woo_setting_lines), the setting's own
+    words: its desc_tip, else its desc, else its title; else the docblock of the function whose body holds the lines.
+    Lines of source text joined by newlines, each verbatim in the file; "" where none is found."""
+    m = LINES.match(k["loc"])
+    data = show(k["repo"], None, k["path"])
+    if not m or data is None or k["inside"]:
+        return ""
+    a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+    lines = text_lines(data)
+    cited = "\n".join(lines[a - 1:b])
+    fn, _, name = item.partition(" ")
+    name = name.strip()
+    if name:
+        span = woo_setting_lines(data, a)
+        if span and span[0] <= a and b <= span[1]:
+            arr = "\n".join(lines[span[0] - 1:span[1]])
+            if name in php_strings(arr, "id"):
+                for key_ in ("desc_tip", "desc", "title"):
+                    got = [x for x in php_strings(arr, key_) if x.strip()]
+                    if got:
+                        return got[0].strip()
+        # the name as a string literal the lines hold as a value (a label, a description): not a key, nor an id
+        lit = re.compile(r"(['\"])" + re.escape(name) + r"\1(?!\s*=>)")
+        idv = re.compile(r"['\"]id['\"]\s*=>\s*(['\"])" + re.escape(name) + r"\1")
+        if lit.search(cited) and not idv.search(cited):
+            return name
+    fname = fn.split("::")[-1]
+    for i in range(a, 0, -1):
+        mm = re.search(r"\bfunction\s+(\w+)\s*\(", lines[i - 1])
+        if mm:
+            sp = function_span_at(lines, i)
+            if mm.group(1) == fname and sp and sp[0] <= a and b <= sp[1]:
+                return "\n".join(docblock(lines, i))
+            return ""
+    return ""
 
 
 def check_list(item, value, k=None):
