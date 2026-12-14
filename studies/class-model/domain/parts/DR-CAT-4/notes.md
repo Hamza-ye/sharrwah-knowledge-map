@@ -55,3 +55,9 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 
 - **Absent from a complete list:** DRF-CAT-37, Shopify (`Collection` has no parent; the standard taxonomy's parent is DRF-CAT-43). The row now varies.
 - **The record:** BigCommerce's cell adds its category trees as the counterparts of the deprecated categories endpoints (009 L11).
+
+## Corrections after review: a statement passed on (custom data, discounts and the sales channel)
+
+One statement was passed to this record; its outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+
+- **BC-S-0027** (`BC-C-003/where/BC-S-0027`, 009 L11), read whole: "Our Catalog category trees and their categories endpoints are the more modern and performant counterparts to the categories (deprecated) endpoints." The record's BigCommerce cell already held its words, two phrases cited (the sweep of 14 December). The one thing it states that no item cited was that the categories endpoints are deprecated: "categories (deprecated)", verbatim on L11, is now cited beside them. The rest of L11 (the trees' multi-storefront design, batch requests, the advice to use the trees' endpoints) is not the statement's, and stays at its key.

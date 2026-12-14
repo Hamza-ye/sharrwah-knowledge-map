@@ -83,3 +83,10 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 
 - **Regrouped by the check's new rule:** DRR-CFG-1, WooCommerce to `role` (its items are option names only).
 - Statements left as they were: Storefront Status (040 L32) is DRT-CFG-4's already. Store Profile (040 L25) is the store's identity, DR-STO-2's.
+
+## Corrections after review: statements passed on (custom data, discounts and the sales channel)
+
+Two statements were passed to this record; each outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+
+- **BC-S-0099** (`BC-C-016/boundary/BC-S-0099`, 087 L494), the checkout area's topic, `store/channel/{channel_id}/settings/checkout/updated`: "Fires when checkout settings that affect a specified channel are updated. The corresponding endpoint is Update channel cart settings." No row held it; DRE-CFG-2's delivery terms named its area only. It is now cited in DRE-CFG-2's BigCommerce cell (the topic, its description and its endpoint's name), and the delivery terms say so.
+- **BC-S-0407** (`BC-C-074/boundary/BC-S-0407`, 087 L486), the currency area's topic: DRE-MKS-14 (DR-MKS-1) already holds it whole, the topic and its description, at the same key. Citing it in DRE-CFG-2 would write one platform item in two parts, which the merge refuses. DRE-CFG-2's delivery terms point to DRE-MKS-14.
