@@ -44,7 +44,12 @@ It checks:
   description of its own, neither its extract row's (the value first seen) nor the value it cites: it is not read,
   and each holder of the group needs at least one item described in its platform's own words, so a holder held there
   only in instances or deliveries fails (DR-domain.md: "A holder seen only in an instance or a delivery has no
-  description. It goes in a group of its own.");
+  description. It goes in a group of its own."); a description that only restates its item's name is none either
+  (restates_name: after normalising, no word beyond the item's own words, its name with its namespace or prefix;
+  normalising is case, separators and camelCase, and the function words of FUNCTION_WORDS; the platform's prose cited
+  as the item itself, a statement's phrase or a code label holding a space, restates nothing), so a holder whose every
+  described item restates its name fails, naming each item and its description (DR-domain.md: "A label that only
+  repeats a name is not a description, so that holder goes in a `role` group.");
 - quoted text: text in quotation marks in a platform cell or a rule, beyond the evidence items, is found verbatim by
   quote_check.py in a source the row cites (a cell's: its platform's);
 - nothing from outside the reference platforms (OUTSIDE): no row's own text and no notes.md names Sharrwah as a subject,
@@ -367,6 +372,54 @@ def description(item, key, extracts, statements=None):
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
         return item.strip()
     return ""
+
+
+# --- a description that only restates the item's name is no description ---------------------------------------------
+# DR-domain.md: "A label that only repeats a name is not a description, so that holder goes in a `role` group." Defined
+# narrowly, by words, never by meaning: a description restates the name when, after normalising, it holds no word beyond
+# the item's own words. Normalising: case; separators (`_`, `-`, `.`, `/`, `:`, `@`, spaces, any non-word character)
+# and a camelCase or digit boundary split words; the item's namespace or prefix, as the evidence item writes it and its
+# key resolves it (a GraphQL type, an OpenAPI operation and component, a list's label, a code item's class and
+# function, a page's folder and trail), counts as the name's own words; and the function words below are dropped. A
+# description that adds one other word passes, in any script: an Arabic description beside a Latin name adds words.
+
+FUNCTION_WORDS = frozenset("a an the of for to in on at by with from and or its s".split())
+WORD = re.compile(r"[^\W_]+")
+CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+|[^\W\d_A-Za-z]+")
+
+
+def words(text):
+    """The words of a text, normalised: split at separators and at camelCase and digit boundaries, lower-cased, the
+    function words dropped (FUNCTION_WORDS)."""
+    out = []
+    for w in WORD.findall(text or ""):
+        parts = CAMEL.findall(w) if w.isascii() else [w]
+        out += [x.casefold() for x in parts if x.casefold() not in FUNCTION_WORDS]
+    return out
+
+
+def own_words_cited(item, key, desc):
+    """Whether the description is the platform's prose cited as the item itself, so it restates no name: a statement's
+    phrase (description() gives the item itself) or a code item whose name is a label quoted in the code (`<function>
+    <label>`, domain_keys.code_description gives the label). Prose holds a space; a cited identifier holds none
+    (`untrashed_post`, `store/order/created`, `disabled`): it is a name, and is tested as one."""
+    d = desc.strip()
+    if not re.search(r"\s", d):
+        return False
+    if d == item.strip():
+        return True
+    k = K.parse_key(key or "")
+    return bool(k) and K.woo_code(k) and item.strip().endswith(" " + d)
+
+
+def restates_name(item, key, desc):
+    """Whether a description only restates the item's name: no word of it, normalised (words()), is beyond the item's
+    own words (its name with its namespace or prefix). The item's own words cited as its name restate nothing
+    (own_words_cited)."""
+    if not desc.strip() or own_words_cited(item, key, desc):
+        return False
+    name = set(words(item))
+    return bool(name) and not (set(words(desc)) - name)
 
 
 def quote_sources(quotes):
@@ -729,6 +782,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
             p.append(f"{where}: {pl}'s cell is {c[1]} with no evidence entry for {pl}")
     declared = {pl for b, ps in (M.basis_groups(r["basis"]) or []) if b == "declared meaning" for pl in ps}
     described, instances, undescribed = set(), collections.defaultdict(list), set()
+    restated = collections.defaultdict(list)
     p += check_outside(where, r, f)
     quoted_text(where, f, r, cells, ents, quotes)
     for pl, item, key in ents:
@@ -753,13 +807,23 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
                 undescribed.add(pl)
                 p.append(f"{where}: basis declared meaning, but {pl} {item} has no description of its own (extract, "
                          f"source, or a statement's cite_key whose value holds it verbatim)")
+            elif restates_name(item, key, desc):    # a label that only repeats its name: it neither fails nor counts
+                restated[pl].append(f"{item} {desc!r}")
             else:       # a description over several source lines (a docblock) is found line by line
                 described.add(pl)
                 for part in [x for x in desc.split("\n") if x.strip()] or [desc]:
                     quotes.append((where, f"{pl} {item}", [key], part, "its description is not found at its source"))
     # a holder of a declared meaning group needs one item described in its platform's own words; one seen only in an
     # instance or a delivery has no description, and goes in a group of its own (DR-domain.md, "The bases")
-    for pl in sorted(set(instances) - described - undescribed):
+    # one whose every described item only restates its name has none either (DR-domain.md: "A label that only repeats a
+    # name is not a description, so that holder goes in a `role` group"; restates_name)
+    for pl in sorted(set(restated) - described - undescribed):
+        p.append(f"{where}: basis declared meaning, but {pl}'s description only restates its item's name, adding no "
+                 f"word beyond the name and its namespace ({'; '.join(restated[pl])})"
+                 + (f", and it is otherwise held there only in an instance or a delivery ({'; '.join(instances[pl])})"
+                    if instances.get(pl) else "")
+                 + ": it has no description of its own, and goes in a group of its own (role)")
+    for pl in sorted(set(instances) - set(restated) - described - undescribed):
         p.append(f"{where}: basis declared meaning, but {pl} is held there only in an instance or a delivery "
                  f"({'; '.join(instances[pl])}), which has no description of its own: it goes in a group of its own "
                  f"(standard, link or role)")

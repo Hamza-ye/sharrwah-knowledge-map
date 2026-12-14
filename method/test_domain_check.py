@@ -57,7 +57,9 @@ def write_part(domain, part, files):
 def fixture(domain):
     payout = sh_key("ShopifyPaymentsPayout")
     settle = sa_key("Settlement")
-    status_sh, status_sa = sh_key("ShopifyPaymentsPayout", "status"), sa_key("Settlement", "status")
+    # Salla's settled status by its enum value's own description: the property's own, "The settlement status", only
+    # restates its name (tool fix 4), so it is no description
+    status_sh, status_sa = sh_key("ShopifyPaymentsPayout", "status"), sa_key("Settlement", "status/enum/2")
     ev = lambda *e: " ;; ".join(f"{p} {i} <- {k}" for p, i, k in e)
     files = {
         "records": [row("records", id="DR-PAY-1", hub="PAY", record="Payout", cap_ids="CM-PAY-002",
@@ -68,10 +70,10 @@ def fixture(domain):
         "fields": [
             row("fields", id="DRF-PAY-1", record="DR-PAY-1", field="status", kind="state",
                 shopify="ShopifyPaymentsPayout.status | stated in a complete list",
-                salla="GET /settlements/instant Settlement.status | stated in a complete list", basis="declared meaning: shopify, salla",
+                salla="GET /settlements/instant Settlement.status = settled | stated in a complete list", basis="declared meaning: shopify, salla",
                 meanings="same",
                 evidence=ev(("shopify", "ShopifyPaymentsPayout.status", status_sh),
-                            ("salla", "GET /settlements/instant Settlement.status", status_sa))),
+                            ("salla", "GET /settlements/instant Settlement.status = settled", status_sa))),
             row("fields", id="DRF-PAY-2", record="DR-PAY-1", field="the payout itself", kind="relation",
                 shopify="ShopifyPaymentsPayout | stated in a complete list",
                 salla="GET /settlements/instant Settlement | stated in a complete list", basis="role: shopify, salla", meanings="same",
@@ -373,7 +375,7 @@ def main():
         os.makedirs(os.path.join(d, "extract"), exist_ok=True)
         with open(os.path.join(d, "extract", "salla.tsv"), "w", encoding="utf-8") as f:
             f.write("platform\tsurface\tsource\titem\ttype\tdescription\tkey\n")
-            f.write(f"salla\tmerchant API\tdocs-operations\tGET /settlements/instant Settlement.status\tstring enum\t"
+            f.write(f"salla\tmerchant API\tdocs-operations\tGET /settlements/instant Settlement.status = settled\tstring enum\t"
                     f"The status a payout was settled under, as no page says\t{sk}\n")
         mp, problems = run(d)
         check("MUST FAIL: a declared meaning's description not found at its source (quote_check.py --batch)",
@@ -455,7 +457,7 @@ def main():
 
         # qualities (inspection-DRB.md DRB-6)
         q = {"id": "DRQ-PAY-1", "record": "DR-PAY-1", "cap_id": "CM-PAY-002", "platform": "salla",
-             "quality": "settlement status", "value": "GET /settlements/instant Settlement.status",
+             "quality": "settlement status", "value": "GET /settlements/instant Settlement.status = settled",
              "kind": "attestation", "evidence": files["fields"][0]["evidence"].split(" ;; ")[1]}
         write_part(d, "DR-PAY-1", {"qualities": [q]})
         mp, problems = run(d)
@@ -624,7 +626,8 @@ def main():
             for part, rs in by.items():
                 write_part(d, part, {f: rs})
         for part in M.part_dirs(d):
-            check(f"EXAMPLE.md's rows of {part} pass check_domain.py --part", C.check(d, only=[part], merged_files=False)[0], [])
+            got = C.check(d, only=[part], merged_files=False)[0]
+            check(f"EXAMPLE.md's rows of {part} pass check_domain.py --part", got, [])
         st = {r["id"]: r["status"] for f in M.ROW_FILES for r in M.merge(d)[0][f]}
         check("EXAMPLE.md's event names its transition by the platform's own value (N-5)",
               ex["events"][0]["transition"], "OrderTransaction.status: SUCCESS")
@@ -647,6 +650,7 @@ def main():
     code_descriptions()
     instance_descriptions()
     shared_type_names()
+    restated_names()
     later_fixes()
 
     if failures:
@@ -747,7 +751,7 @@ def instance_descriptions():
             f.write("platform\tsurface\tsource\titem\ttype\tdescription\tkey\n")
             f.write(f"salla\tadmin answer\t20261008T122729Z-sweep-merchant-menus-ar\t{item}\t{K.seen_type(v)}\t"
                     f"{K.esc(K.example(v))}\t{akey}\n")
-        beside = dict(good, salla=f"GET /settlements/instant Settlement.status; {item} | stated in a complete list",
+        beside = dict(good, salla=f"GET /settlements/instant Settlement.status = settled; {item} | stated in a complete list",
                       evidence=f"{sh_ev} ;; {sa_ev} ;; salla {item} <- {akey}")
         write_part(d, "DR-PAY-1", {"fields": [beside] + files["fields"][1:]})
         mp, problems = run(d)
@@ -784,6 +788,77 @@ def shared_type_names():
     got = tuple((idx.get(("Cart", C.uncommitted(k))) or "").strip() for k in (ka, kb))
     check("the extract holds Cart under both schemas' keys, each its own",
           got, (ra["description"].strip(), rb["description"].strip()))
+
+
+def restated_names():
+    """A description that only restates its item's name is no description (DR-domain.md: "A label that only repeats a
+    name is not a description, so that holder goes in a `role` group"; tool fix 4): after normalising case, separators,
+    the item's namespace or prefix and the function words, it holds no word beyond the item's own words. Meaning is not
+    judged: a description that adds one word passes, in any script."""
+    idx = C.extract_index(M.DOMAIN)
+
+    def ext(item):          # the item's key and description, as the domain's extract holds them
+        k, d = next((k, d) for (i, k), d in idx.items() if i == item and K.parse_key(k) and K.parse_key(k)["commit"])
+        return k, d
+
+    browse, products, active = "demo@en product_browse", "StaffMemberPermission.PRODUCTS", "StaffMember.active"
+    corr, branch, status = "capture-plus@adjust-available correction", "demo@en store.branch.activated", "GET /branches Branch.status"
+    keys = {i: ext(i) for i in (browse, products, active, corr, branch, status)}
+    check("Salla's product_browse is described 'product browse' in the extract", keys[browse][1], "product browse")
+    check("Shopify's correction is described 'Correction' in the extract", keys[corr][1], "Correction")
+    check("words: case, separators and camelCase normalised, function words dropped",
+          (C.words("demo@en product_browse"), C.words("The quantity of the lineItem's SKU_code")),
+          (["demo", "en", "product", "browse"], ["quantity", "line", "item", "sku", "code"]))
+    check("MUST FAIL: Salla's product_browse described 'product browse' restates its name",
+          C.restates_name(browse, keys[browse][0], keys[browse][1]), True)
+    check("MUST FAIL: a list item correction described 'Correction' restates its name",
+          C.restates_name(corr, keys[corr][0], keys[corr][1]), True)
+    check("MUST FAIL: a description made only of the name and its namespace (Customer.defaultEmailAddress)",
+          C.restates_name("Customer.defaultEmailAddress", "", "The customer's default email address."), True)
+    check("MUST PASS: a description that adds a word (StaffMember.active, 'Whether the staff member is active.')",
+          C.restates_name(active, keys[active][0], keys[active][1]), False)
+    check("MUST PASS: an Arabic description beside a Latin name is no restatement",
+          (C.restates_name(branch, keys[branch][0], keys[branch][1]),
+           C.restates_name(browse, keys[browse][0], "تصفح المنتجات")), (False, False))
+    k599 = woo("includes/admin/settings/class-wc-settings-general.php", 129)
+    phrase = "This is where your business is located. Tax rates and shipping rates will use this address."
+    check("MUST PASS: a statement's phrase or a code label, the platform's prose cited as the item itself",
+          (C.restates_name(phrase, "", phrase),
+           C.restates_name(f"WC_Settings_General::get_settings_for_default_section {phrase}", k599, phrase)), (False, False))
+    dk = woo("includes/class-wc-webhook.php", 598)
+    check("MUST FAIL: a code item whose description is its own identifier (WC_Webhook::failed_delivery disabled)",
+          C.restates_name("WC_Webhook::failed_delivery disabled", dk, C.description("WC_Webhook::failed_delivery disabled", dk, {}, {})),
+          True)
+    check("MUST FAIL: a statement's phrase that is only an identifier (store/order/created)",
+          C.restates_name("store/order/created", "", "store/order/created"), True)
+
+    ev = lambda *e: " ;; ".join(f"{p} {i} <- {keys[i][0]}" for p, i in e)
+    S = "stated in a complete list"
+    perm = row("actors", id="DRA-STO-900", record="DR-STO-4", actor="staff", action="views products",
+               authority="the staff permission named", shopify=f"{products} | {S}", salla=f"{browse} | {S}",
+               basis="declared meaning: shopify, salla", meanings="same", evidence=ev(("shopify", products), ("salla", browse)))
+    restated = lambda r: [x for x in C.check_row("actors", r, {"DR-STO-4"}, None, False, idx, [], {}) if "restates" in x]
+    got = restated(perm)
+    check("MUST FAIL: Salla's product_browse alone under declared meaning: the holder has no description",
+          (len(got), has(got, "salla's description only restates its item's name"), has(got, "demo@en product_browse 'product browse'"),
+           has(got, "shopify")), (1, True, True, False))
+    check("MUST PASS: Salla's product_browse in a group of its own (role)",
+          restated(dict(perm, basis="declared meaning: shopify; role: salla")), [])
+    beside = dict(perm, salla=f"{browse}; {status} | {S}",
+                  evidence=ev(("shopify", products), ("salla", browse), ("salla", status)))
+    check("MUST PASS: a restated item beside an item the holder describes in its own words", restated(beside), [])
+    fld = row("fields", id="DRF-INV-900", record="DR-INV-3", field="the adjustment's reason", kind="state",
+              shopify=f"{corr} | {S}", salla=f"{status} | {S}", basis="declared meaning: shopify, salla", meanings="same",
+              evidence=ev(("shopify", corr), ("salla", status)))
+    got = [x for x in C.check_row("fields", fld, {"DR-INV-3"}, None, False, idx, [], {}) if "restates" in x]
+    check("MUST FAIL: a list item correction described 'Correction', alone under declared meaning",
+          (len(got), has(got, "shopify's description only restates"), has(got, "correction 'Correction'")), (1, True, True))
+    ok = dict(fld, shopify=f"{active} | {S}", evidence=ev(("shopify", active), ("salla", status)))
+    check("MUST PASS: 'Whether the staff member is active.' under declared meaning",
+          [x for x in C.check_row("fields", ok, {"DR-INV-3"}, None, False, idx, [], {}) if "restates" in x], [])
+    ar = dict(fld, salla=f"{branch} | {S}", evidence=ev(("shopify", active), ("salla", branch)), shopify=f"{active} | {S}")
+    check("MUST PASS: Salla's Arabic description beside its Latin event name under declared meaning",
+          [x for x in C.check_row("fields", ar, {"DR-INV-3"}, None, False, idx, [], {}) if "restates" in x], [])
 
 
 if __name__ == "__main__":
