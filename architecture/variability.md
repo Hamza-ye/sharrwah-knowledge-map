@@ -523,7 +523,203 @@ Read after configuration's review, corrections and sweep.
 
   Keeping the two apart lets the platform roll a feature out without a store's setting changing, and a store switch it without the platform's.
 
+## Products (DR-CAT-1 to DR-CAT-7), at `8ac3bf0b`
+
+Read after products' review, corrections and sweep.
+
+**The shape the rows show,** before what varies:
+- A product has options, and its variants are combinations of their values (DRR-CAT-20).
+- It sits in categories or collections, names a brand and tags, holds media and prices, and has a status.
+- What a product is for (a physical good, a download, a booking, a subscription) varies most: V-CAT-1.
+
+### V-CAT-1. What a product is sold as: a kind on the product, or a selling plan beside it
+
+- **Variants:**
+  - **A closed list of kinds on the product** (DRF-CAT-4):
+    - Salla's eight (among them service, digital, codes, food, donating, booking, group);
+    - Zid's classes (voucher, downloadable, grouped, dynamic bundle, crowdfunding, donation);
+    - WooCommerce's four.
+
+    A kind can restrict the product's other fields (DRR-CAT-15, Zid), and some kinds are open only on some plans (DRR-CAT-2, DRR-CAT-3).
+  - **Shopify:** no kind field. Selling plans sit beside the product, each in a category: subscriptions, pre-orders, try before you buy, or another by a request the platform reviews (DRF-CAT-45, DRR-CAT-29). Each has billing, delivery, pricing and inventory policies (DRF-CAT-47 to DRF-CAT-49). A subscription contract is a record of its own, with states and moves (DR-CAT-6: DRS-CAT-11 to DRS-CAT-18).
+  - **BigCommerce:** pre-order fields on the product (DR-CAT-1's notes).
+  - What a kind adds to the order (a booking, a download, a pre-order): not stated by any platform.
+- **Can a store differ?** In which kinds or plans it uses on each product. The platform fixes the list of kinds. At Shopify, a selling plan outside its listed categories needs a request the platform reviews (DRR-CAT-29).
+- **Binding:** per product. A kind's availability is per plan.
+- **Couples:** the order and its fulfilment, stock (unlimited stock, DRF-INV-5), money (a subscription's recurring payment) and the plan.
+- *A reading:*
+  - Salla, Zid and WooCommerce fix each selling model's behaviour in the core, keyed by the product's kind.
+  - Shopify keeps the product stable and attaches selling models to it, in categories it lists and reviews.
+  - For a model where stores differ without the core changing, the attached selling plan is the shape that grows without changing the product's record.
+
+### V-CAT-2. Variants and options
+
+- **Variants:**
+  - **Shopify** states that a product's option values combine to create its variants (DRR-CAT-20). Salla and WooCommerce hold the same link by role.
+  - **Store-level attributes** whose values products draw on: Salla, Zid and WooCommerce (DRF-CAT-33).
+  - **Bounds:** Shopify's are the shop's resource limits (DRR-CAT-19, DRR-CAT-21); the others are not stated.
+- **Can a store differ?** Per product, in its options and variants. The attribute layer is the store's own where held.
+- *A reading:* the class shares one shape, product to options to variants. A store-level attribute set is an optional layer above it.
+
+### V-CAT-3. Grouping: categories the product names, or collections by rule
+
+- **Variants:**
+  - **Salla, Zid and WooCommerce:** the product names its categories (DRF-CAT-7), in a tree (DRF-CAT-37; Zid at most three levels, DRR-CAT-24).
+  - **Shopify:** collections, filled by hand or by a rule set (DRF-CAT-39), with no parent. A standard taxonomy is beside them (DRF-CAT-10, DRF-CAT-43).
+  - **Brands** (DRF-CAT-8) and **tags** (DRF-CAT-9) on the product.
+  - Rule-based membership is stated only by Shopify.
+- **Can a store differ?** Yes, in its own grouping.
+- *A reading:* two mechanisms:
+  - membership the product carries;
+  - membership a rule computes.
+
+  Shopify's rule form serves the storefront's dynamic groupings. The tree serves navigation.
+
+### V-CAT-4. A product's status, apart from its availability and its stock
+
+- **Variants:**
+  - **The statuses:**
+    - active (DRS-CAT-1), draft (DRS-CAT-2), archived (Shopify, DRS-CAT-3);
+    - hidden (Salla, DRS-CAT-5);
+    - published, pending, private (WooCommerce, DRS-CAT-19 to DRS-CAT-21);
+    - deleted and restored (DRS-CAT-7, DRS-CAT-8).
+  - **Salla also holds `out` (DRS-CAT-6), which is stock's state.**
+  - **Availability on a channel is a publication** (DRF-CAT-2, V-CHN).
+  - **Who sets a status:** an app or staff at Shopify; the author at WooCommerce, with WordPress setting the trash status; the merchant at Salla (DR-CAT-1's notes).
+- **Can a store differ?** Not in the list of statuses: it is the platform's.
+- *A reading:* Shopify keeps three things apart:
+  - a product's lifecycle (its status);
+  - where it is offered (its publications);
+  - whether it can be bought (its stock).
+
+  Salla folds stock's state into the status. Keeping the three apart lets each change without the others.
+
+## Inventory (DR-INV-1 to DR-INV-5), at `8ac3bf0b`
+
+Read after inventory's review, corrections and sweep.
+
+**The shape the rows show,** before what varies:
+- Stock is a quantity of an item at a place.
+- A place is a record of its own, with flags that tie it to selling and fulfilling.
+- Stock changes through movements, each with a reason and an actor.
+- WooCommerce holds stock per item only, with no place.
+
+### V-INV-1. Where stock lives, and which quantities
+
+- **Variants:**
+  - **Per item and place:**
+    - Shopify (an `InventoryLevel` per item and location: DRF-INV-1, DRF-INV-2);
+    - Zid (a stock record per product or variant and location);
+    - Salla (a quantity per branch, DRF-INV-2);
+    - BigCommerce (per location: safety stock, in-stock flag, warning level: DRF-INV-21, DRF-INV-6, DRF-INV-8).
+  - **Per item only:** WooCommerce (DRF-INV-4).
+  - **Named quantities** (DRF-INV-3):
+    - Shopify: available, on hand, committed, reserved, incoming, damaged, quality control, safety stock;
+    - Salla: total, available, committed, inbound, outbound, reserved, unavailable, standby;
+    - Zid: available only.
+  - **Unlimited stock:** Salla and Zid (DRF-INV-5). **Whether stock is tracked:** Shopify and WooCommerce (DRF-INV-39).
+  - **Selling past zero:** a choice per item at Shopify and WooCommerce (DRF-INV-7); absent at Zid.
+- **Can a store differ?**
+  - In its places (bounded by plan, DRR-CFG-10);
+  - in tracking and selling past zero per item;
+  - at BigCommerce, whether the storefront counts one location or all (DRT-INV-9).
+- **Couples:** the order's fulfilment place (V-ORD-3), the market's branches (DRF-MKS-7), a place's channels (DRF-INV-18) and the plan.
+- *A reading:* the class converges on stock per item and place, with named quantities. WooCommerce's stock per item is that model with a single place. What happens to selling when tracking is off is stated by no record.
+
+### V-INV-2. What moves stock, and the record of each move
+
+- **Variants:**
+  - **Adjustments:**
+    - Shopify's adjustment group, with a reason and a reference to what caused it, an order among them (DRF-INV-23, DRF-INV-27);
+    - Salla's quantity change, with a mode and a reason, and a reason required to lower stock (DRF-INV-28, DRR-INV-6);
+    - Zid's stock history;
+    - BigCommerce's absolute or relative adjustments.
+  - **Who made each move** is recorded (DRF-INV-26, DRA-INV-4).
+  - **Transfers:** Shopify and Zid (DRF-INV-29 to DRF-INV-34). **Counts:** Zid (DRF-INV-35 to DRF-INV-37). **Purchase orders:** Shopify (DR-INV-5).
+  - **On a sale:** BigCommerce moves stock when an order is placed, or completed or shipped, by the store's setting. Reservations before payment are the order's (DRR-ORD-13, DRR-ORD-21, DRR-ORD-28). Return to stock is by order status (DRT-ORD-9).
+- **Can a store differ?** In when a sale or a return moves stock: BigCommerce's setting, and the order statuses that return stock.
+- **Couples:** the order's lifecycle (V-ORD-1), returns, and the permissions on each kind of move (STO's).
+- *A reading:* the class keeps a movement as a record with a reason, an actor and what caused it. The quantity is what the movements leave. A model that holds the movements and derives the quantity matches every platform that states either.
+
+### V-INV-3. The place, shared by stock and fulfilment
+
+- **Variants:** a place has:
+  - a kind (DRF-INV-11);
+  - whether it is active (DRF-INV-12);
+  - an address (DRF-INV-13);
+  - whether it is the default (DRF-INV-14);
+  - whether it fulfils orders that ship (DRF-INV-15), offers pickup (DRF-INV-16), or sells in person (DRF-INV-17, Salla);
+  - its channels (DRF-INV-18, Zid);
+  - the fulfilment service behind it (DRF-INV-19).
+
+  At BigCommerce, its enabled flag also decides whether it takes orders and counts toward what the storefront can sell.
+- **Can a store differ?** Yes, in its places and their flags.
+- **Couples:** fulfilment routing (V-ORD-3), pickup (V-ORD-4), the market's branches, and the channel.
+- *A reading:* the place is one record that inventory and fulfilment share. Its flags decide which flows use it, so adding a flow (a pickup point, a store's counter) is a flag on the place, not a record of its own.
+
+## Customers (DR-CUS-1 and DR-CUS-2), at `8ac3bf0b`
+
+Read after customers' review, corrections and sweep.
+
+**The shape the rows show,** before what varies:
+- A customer holds contact details, addresses and their orders, with tags or groups.
+- How a buyer signs in is the store's setting.
+- A customer belongs to one store wherever the rows state it.
+
+### V-CUS-1. How a buyer signs in
+
+- **Variants:**
+  - **Salla:** SMS, WhatsApp, email and social accounts, each a store setting (DRT-CUS-1 to DRT-CUS-4), with at least one on (DRR-CUS-5); reCAPTCHA (DRT-CUS-7, DRT-CUS-8).
+  - **Shopify:** a one-time code by email, with no password (DRR-CUS-16), and the store's own identity provider on a plan (DRT-CUS-5).
+  - **WooCommerce:** a login name and password (DRF-CUS-12).
+  - **BigCommerce:** an app's single sign-on (DRX-CUS-2).
+  - **Guards:** sign-in before browsing or before checkout (DRT-CUS-9, DRT-CUS-10). The countries a code serves (DRT-CUS-6). Sign-in per market at Salla (DRT-MKS-8).
+- **Can a store differ?** Yes, in its methods and guards, from the platform's list.
+- **Binding:** by the store's setting, at Salla per market.
+- *A reading:* sign-in is a store's choice from the platform's methods, and identity can come from outside (an identity provider, an app's sign-on). A model with the method as a setting, and the identity source as an extension point, covers the class.
+
+### V-CUS-2. Which stores a buyer's account reaches
+
+- **Variants:**
+  - **Salla:** a record of the customer per store, with its own id and an approval status (DRF-CUS-10); a flag the platform sets from customers' data across its stores (DRS-CUS-12, DRA-CUS-2).
+  - **BigCommerce:** the store's channels a customer can access (DRF-CUS-41), and an event when that access changes (DRE-CUS-19).
+  - **WooCommerce:** a WordPress user account with a role (DRF-CUS-11, DRF-CUS-13).
+  - **Shopify and Zid:** not stated.
+- **Can a store differ?** BigCommerce lets a store set a customer's access by channel.
+- *A reading:* the customer stays inside the store's boundary, as the store's records do (V-STO-1). The only cross-store element is the platform's own flag at Salla.
+
+### V-CUS-3. Grouping buyers: by rule, or by membership
+
+- **Variants:**
+  - **Shopify:** a segment defined by a query on facts about customers (DRF-CUS-34), with its events (DRE-CUS-16 to DRE-CUS-18).
+  - **Salla:** groups whose members are added by hand or by conditions (DRF-CUS-34 to DRF-CUS-36). Every new customer goes into the default group (DRR-CUS-12). A group carries its own payment and shipping methods (DRF-CUS-37).
+  - **BigCommerce:** segments whose members are added explicitly (DRF-CUS-35), and one customer may be in one or more (page 025).
+  - **Tags:** Shopify and Zid (DRF-CUS-27).
+- **Can a store differ?** Yes.
+- **Couples:** at Salla, the checkout's payment and shipping methods. Elsewhere, discounts (V-MKT) and marketing.
+- *A reading:* two mechanisms:
+  - membership the store maintains;
+  - a segment a rule computes.
+
+  Salla alone binds checkout behaviour to a group. Elsewhere a group is a target other records point to.
+
+### V-CUS-4. Consent, and removing a customer's data
+
+- **Variants:**
+  - **Marketing consent per channel**, as the customer's fields with states and events: Shopify (DRF-CUS-22 to DRF-CUS-24, DRS-CUS-6 to DRS-CUS-11).
+  - **Cookie consent as a storefront setting:** Salla and BigCommerce (DRT-CUS-16), Shopify by country and region (DRT-CUS-17). WooCommerce's privacy text (DRT-CUS-18).
+  - **Removal:**
+    - Shopify's redaction topics (DRE-EXT-22);
+    - WooCommerce's exporters and erasers (DRA-CUS-5, DRT-CUS-23);
+    - Salla's Merchant API's customer export and delete (named at their keys).
+- **Can a store differ?** In its consent settings, by country at Shopify.
+- *A reading:* consent is held two ways:
+  - Shopify's, as a fact of the customer per channel;
+  - the others', as a setting of the storefront.
+
+  Removal is a platform mechanism a store or an app is told of.
+
 ## What the reading doesn't cover yet
 
 - **Each platform's reach** (the founder's axis, "market scope") is now recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read at the points it bears on, beginning with the markets' section, after the markets' review.
-- **Products, inventory, customers, custom data, discounts and the sales channel** are read here after each hub's review and its corrections.
+- **Custom data, discounts and the sales channel** are read here after their review and corrections.
