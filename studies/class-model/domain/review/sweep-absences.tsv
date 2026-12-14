@@ -1,0 +1,121 @@
+file	id	record	platform	lists	item (the row's own words)
+events	DRE-CAT-6	DR-CAT-1	zid	webhooks page	a product is published to a sales channel
+events	DRE-CAT-7	DR-CAT-1	zid	webhooks page	a product is unpublished from a sales channel
+events	DRE-CAT-25	DR-CAT-6	zid	webhooks page	a subscription contract is created
+events	DRE-CAT-26	DR-CAT-6	zid	webhooks page	a subscription contract is updated
+events	DRE-CAT-29	DR-CAT-6	zid	webhooks page	a subscription contract is cancelled
+events	DRE-EXT-11	DR-EXT-1	zid	webhooks page	a subscription charge succeeds or fails (Shopify also: challenged by 3D Secure)
+events	DRE-EXT-23	DR-EXT-5	shopify	WebhookSubscriptionTopic; admin-webhook-topics	the app is installed on a store
+events	DRE-ORD-21	DR-ORD-3	shopify	WebhookSubscriptionTopic; admin-webhook-topics	a cart is abandoned
+events	DRE-ORD-24	DR-ORD-3	shopify	WebhookSubscriptionTopic; admin-webhook-topics	an abandoned cart is purchased or completed
+fields	DRF-CAT-16	DR-CAT-1	shopify	admin schema types	the product's sale price
+fields	DRF-CAT-17	DR-CAT-1	shopify	admin schema types	whether the product needs shipping
+fields	DRF-CAT-25	DR-CAT-2	shopify	admin schema types	the variant's regular price
+fields	DRF-CAT-26	DR-CAT-2	shopify	admin schema types	the variant's sale price
+fields	DRF-CAT-37	DR-CAT-4	shopify	admin schema types	the category's parent
+fields	DRF-CAT-52	DR-CAT-6	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the orders the contract creates
+fields	DRF-CUS-3	DR-CUS-1	shopify	admin schema types	the customer's city
+fields	DRF-CUS-3	DR-CUS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the customer's city
+fields	DRF-CUS-5	DR-CUS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the customer's mobile or phone number
+fields	DRF-CUS-15	DR-CUS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the amount the customer has spent on orders
+fields	DRF-CUS-16	DR-CUS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the number of orders the customer has made
+fields	DRF-CUS-18	DR-CUS-1	shopify	admin schema types	the customer's loyalty points
+fields	DRF-CUS-18	DR-CUS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the customer's loyalty points
+fields	DRF-CUS-33	DR-CUS-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the group's or segment's name
+fields	DRF-CUS-34	DR-CUS-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the segment's query, or the group's conditions
+fields	DRF-EXT-1	DR-EXT-2	shopify	admin schema types	the payment method's or provider's identifier
+fields	DRF-EXT-2	DR-EXT-2	salla	docs-operations	the merchant's account at the provider
+fields	DRF-EXT-2	DR-EXT-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the merchant's account at the provider
+fields	DRF-EXT-18	DR-EXT-4	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the condition that filters which events are delivered
+fields	DRF-INV-5	DR-INV-1	shopify	admin schema types	whether the item's stock is unlimited
+fields	DRF-INV-5	DR-INV-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether the item's stock is unlimited
+fields	DRF-INV-12	DR-INV-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether the place is active
+fields	DRF-INV-13	DR-INV-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the place's address and position
+fields	DRF-INV-15	DR-INV-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether the place fulfils orders that ship
+fields	DRF-INV-16	DR-INV-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether buyers can collect orders at the place
+fields	DRF-INV-23	DR-INV-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the reason for a change
+fields	DRF-INV-25	DR-INV-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the quantity changed, and the quantity before or after
+fields	DRF-INV-26	DR-INV-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	who made a change
+fields	DRF-INV-39	DR-INV-4	salla	docs-operations	whether stock is tracked
+fields	DRF-MKS-1	DR-MKS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the countries, regions or cities that make up the market
+fields	DRF-MKS-3	DR-MKS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the market's status
+fields	DRF-MKS-4	DR-MKS-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether the market is the store's primary (default) market
+fields	DRF-MKS-12	DR-MKS-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the products a market offers
+fields	DRF-MKS-13	DR-MKS-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	a product's price in a market
+fields	DRF-MKS-15	DR-MKS-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the market's domain
+fields	DRF-ORD-8	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the amount received from the buyer
+fields	DRF-ORD-13	DR-ORD-1	salla	docs-operations	the store's own currency, kept on the order
+fields	DRF-ORD-13	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the store's own currency, kept on the order
+fields	DRF-ORD-14	DR-ORD-1	shopify	admin schema types	the exchange rate applied to the order
+fields	DRF-ORD-14	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the exchange rate applied to the order
+fields	DRF-ORD-35	DR-ORD-1	shopify	admin schema types	the person who receives the order, where not the customer
+fields	DRF-ORD-35	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the person who receives the order, where not the customer
+fields	DRF-ORD-37	DR-ORD-1	salla	docs-operations	the order's billing address
+fields	DRF-ORD-45	DR-ORD-1	salla	docs-operations	whether the order can be edited
+fields	DRF-ORD-48	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the order's tags
+fields	DRF-ORD-53	DR-ORD-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the checkout or cart the order came from
+fields	DRF-ORD-64	DR-ORD-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the discount on the line
+fields	DRF-ORD-68	DR-ORD-2	shopify	admin schema types	the product options chosen for the line
+fields	DRF-ORD-68	DR-ORD-2	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the product options chosen for the line
+fields	DRF-ORD-78	DR-ORD-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the buyer the cart belongs to
+fields	DRF-ORD-79	DR-ORD-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the link that resumes an abandoned cart or checkout
+fields	DRF-ORD-81	DR-ORD-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	whether the abandoned cart or checkout was completed into an order
+fields	DRF-ORD-83	DR-ORD-3	shopify	admin schema types	where the cart was created
+fields	DRF-ORD-83	DR-ORD-3	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	where the cart was created
+fields	DRF-ORD-516	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the order it belongs to
+fields	DRF-ORD-521	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the carrier
+fields	DRF-ORD-523	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the tracking number and link
+fields	DRF-ORD-524	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the tracking history
+fields	DRF-ORD-525	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the shipping label
+fields	DRF-ORD-526	DR-ORD-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the place it ships from
+fields	DRF-ORD-533	DR-ORD-6	salla	docs-operations	the order it belongs to
+fields	DRF-ORD-533	DR-ORD-6	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the order it belongs to
+fields	DRF-ORD-536	DR-ORD-6	salla	docs-operations	why the items are returned
+fields	DRF-ORD-536	DR-ORD-6	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	why the items are returned
+fields	DRF-ORD-538	DR-ORD-6	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the shipment back to the merchant
+fields	DRF-ORD-87	DR-ORD-7	salla	docs-operations	the customer the draft is for
+fields	DRF-ORD-87	DR-ORD-7	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the customer the draft is for
+fields	DRF-ORD-88	DR-ORD-7	salla	docs-operations	the draft's lines
+fields	DRF-ORD-88	DR-ORD-7	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the draft's lines
+fields	DRF-ORD-552	DR-ORD-9	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the rate's amount
+fields	DRF-PAY-1	DR-PAY-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the transaction's amount
+fields	DRF-PAY-2	DR-PAY-1	salla	docs-operations	the refund's amount
+fields	DRF-PAY-4	DR-PAY-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the transaction's status
+fields	DRF-PAY-9	DR-PAY-1	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the provider that processed the transaction
+fields	DRF-PAY-13	DR-PAY-1	salla	docs-operations	the refund's line items
+fields	DRF-PAY-14	DR-PAY-1	salla	docs-operations	the refund's shipping lines
+fields	DRF-PAY-74	DR-PAY-4	salla	docs-operations	the platform's fee on sales paid through an outside payment provider
+fields	DRF-PAY-49	DR-PAY-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the amount's value
+fields	DRF-PAY-50	DR-PAY-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the amount's currency, carried with the amount
+fields	DRF-PAY-53	DR-PAY-5	salla	docs-operations	the currency a payment is settled in
+fields	DRF-PAY-53	DR-PAY-5	woocommerce	REST controllers (surface: the WC REST API); literal SQL tables	the currency a payment is settled in
+states	DRS-CAT-1	DR-CAT-1	woocommerce	REST controllers (surface); product stock status options	active, ready to sell
+states	DRS-CAT-2	DR-CAT-1	salla	docs-operations	draft
+states	DRS-CAT-13	DR-CAT-6	woocommerce	REST controllers (surface); product stock status options	cancelled
+states	DRS-CUS-5	DR-CUS-1	shopify	admin schema types	blocked (banned): the customer cannot create new orders
+states	DRS-CUS-5	DR-CUS-1	woocommerce	REST controllers (surface); product stock status options	blocked (banned): the customer cannot create new orders
+states	DRS-EXT-6	DR-EXT-4	shopify	admin schema types	active: the subscription delivers
+states	DRS-EXT-8	DR-EXT-4	shopify	admin schema types	suspended after failed deliveries: Zid broken (30 or more failures in the past hour); WooCommerce disabled (active → disabled once its failures pass woocommerce_max_webhook_delivery_failures, 5 by def
+states	DRS-EXT-8	DR-EXT-4	salla	docs-operations	suspended after failed deliveries: Zid broken (30 or more failures in the past hour); WooCommerce disabled (active → disabled once its failures pass woocommerce_max_webhook_delivery_failures, 5 by def
+states	DRS-INV-5	DR-INV-2	woocommerce	REST controllers (surface); product stock status options	inactive or deactivated
+states	DRS-MKS-1	DR-MKS-1	woocommerce	REST controllers (surface); product stock status options	active (Zid: published)
+states	DRS-ORD-4	DR-ORD-1	salla	docs-operations	paid
+states	DRS-ORD-4	DR-ORD-1	woocommerce	REST controllers (surface); product stock status options	paid
+states	DRS-ORD-6	DR-ORD-1	salla	docs-operations	refunded
+states	DRS-PAY-2	DR-PAY-1	woocommerce	REST controllers (surface); product stock status options	pending
+states	DRS-PAY-3	DR-PAY-1	woocommerce	REST controllers (surface); product stock status options	succeeded (paid)
+actors	DRA-ORD-5	DR-ORD-1	shopify	admin-permission-tree; dev-dashboard-scopes	cancels an order
+actors	DRA-ORD-5	DR-ORD-1	zid	store-permissions	cancels an order
+actors	DRA-ORD-8	DR-ORD-1	shopify	admin-permission-tree; dev-dashboard-scopes	moves the order's status as the shipment moves
+actors	DRA-ORD-510	DR-ORD-10	salla	staff-permission-groups; portal-app-scopes	stores the merchant's stock and fulfils orders (a fulfilment network's logistics providers, or fulfilment services the platform names)
+actors	DRA-PAY-2	DR-PAY-1	salla	staff-permission-groups; portal-app-scopes	creates a refund, which records who created it
+actors	DRA-PAY-2	DR-PAY-1	zid	store-permissions	creates a refund, which records who created it
+actors	DRA-PAY-15	DR-PAY-4	salla	staff-permission-groups; portal-app-scopes	collects the merchant's app charges and pays the app's partner its share
+actors	DRA-PAY-15	DR-PAY-4	zid	store-permissions	collects the merchant's app charges and pays the app's partner its share
+actors	DRA-STO-4	DR-STO-1	salla	staff-permission-groups; portal-app-scopes	a payment processor or its partner verifies the merchant's identity and business information before the platform's payments are activated
+actors	DRA-STO-4	DR-STO-1	zid	store-permissions	a payment processor or its partner verifies the merchant's identity and business information before the platform's payments are activated
+named by the inv-cus corrections	DR-INV-4		salla or zid		the review named it as not examined for absence
+named by the inv-cus corrections	DRF-INV-15		salla or zid		the review named it as not examined for absence
+named by the inv-cus corrections	DRF-INV-39		salla or zid		the review named it as not examined for absence
+named by the inv-cus corrections	DRS-INV-5		salla or zid		the review named it as not examined for absence
+named by the inv-cus corrections	DRS-CUS-5		salla or zid		the review named it as not examined for absence
