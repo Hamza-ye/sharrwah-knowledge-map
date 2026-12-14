@@ -645,6 +645,7 @@ def main():
     check("MUST FAIL: the domain's folder holds no merged depends.tsv", os.path.exists(os.path.join(M.DOMAIN, "depends.tsv")), False)
 
     code_descriptions()
+    instance_descriptions()
     shared_type_names()
     later_fixes()
 
@@ -721,6 +722,50 @@ def code_descriptions():
     check("MUST FAIL: a code item with no description at its key (an array's key, a docblock of tags only)",
           C.description(bad, woo(dep, 909), {}, {}), "")
 
+
+
+def instance_descriptions():
+    """An item read as an instance (an answer, a delivery) has no description of its own: the extract's description of
+    an answer is the value first seen (domain_extract.py writes domain_keys.example()), never the platform's words. A
+    holder of a declared meaning group needs one item described in its own words (DR-domain.md, "The bases": "A holder
+    seen only in an instance or a delivery has no description. It goes in a group of its own.")."""
+    ans = "raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/1722.json"
+    v = K.json_file("observed-sa", K.head("observed-sa"), ans)["data"]["total_balance"]
+    akey = K.key("observed-sa", ans, "/data/total_balance", sha=K.json_sha(v))
+    item = "GET api.salla.dev/admin/v2/store-wallet/wallet/summary $.data.total_balance"
+    check("the answer's item is read as an instance", C.is_instance(item, akey), True)
+    check("MUST FAIL: an instance's extract row (its example value) is not its description",
+          C.description(item, akey, {(item, akey): K.example(v)}, {}), "")
+    with tempfile.TemporaryDirectory() as d:
+        M.write_template(d)
+        files = fixture(d)
+        good = files["fields"][0]
+        sh_ev, sa_ev = good["evidence"].split(" ;; ")
+        # the extract, as domain_extract.py writes an answer's row: its description is the value first seen
+        os.makedirs(os.path.join(d, "extract"), exist_ok=True)
+        with open(os.path.join(d, "extract", "salla.tsv"), "w", encoding="utf-8") as f:
+            f.write("platform\tsurface\tsource\titem\ttype\tdescription\tkey\n")
+            f.write(f"salla\tadmin answer\t20261008T122729Z-sweep-merchant-menus-ar\t{item}\t{K.seen_type(v)}\t"
+                    f"{K.esc(K.example(v))}\t{akey}\n")
+        beside = dict(good, salla=f"GET /settlements/instant Settlement.status; {item} | stated in a complete list",
+                      evidence=f"{sh_ev} ;; {sa_ev} ;; salla {item} <- {akey}")
+        write_part(d, "DR-PAY-1", {"fields": [beside] + files["fields"][1:]})
+        mp, problems = run(d)
+        check("MUST PASS: an instance beside an item described in the platform's own words, under declared meaning",
+              (mp, problems), ([], []))
+        only = dict(good, salla=f"{item} | seen in an instance", evidence=f"{sh_ev} ;; salla {item} <- {akey}")
+        write_part(d, "DR-PAY-1", {"fields": [only] + files["fields"][1:]})
+        mp, problems = run(d)
+        check("MUST FAIL: a holder with only an instance item under declared meaning, its extract row giving the "
+              "value seen as a description",
+              has(problems, "DRF-PAY-1 (DR-PAY-1): basis declared meaning, but salla is held there only in an instance"),
+              True)
+        check("... and no description of the value seen is quote-checked as the platform's words",
+              has(problems, "its description is not found at its source"), False)
+        moved = dict(only, basis="declared meaning: shopify; role: salla", closes_by="capture")   # inferred: open
+        write_part(d, "DR-PAY-1", {"fields": [moved] + files["fields"][1:]})
+        mp, problems = run(d)
+        check("MUST PASS: the instance's holder in a group of its own (role)", (mp, problems), ([], []))
 
 
 def shared_type_names():

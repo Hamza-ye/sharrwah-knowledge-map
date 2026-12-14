@@ -39,7 +39,12 @@ It checks:
   domain_keys.code_description at its key: the setting's own words where the name is its id, the name where the lines
   hold it as a string value (a label, a description), else the function's docblock; else, where the key is a
   statement's cite_key of select/*-statements.tsv and the item a verbatim phrase of the value it cites, the item
-  itself), and quote_check.py --batch finds it at the key's source (a docblock line by line);
+  itself), and quote_check.py --batch finds it at the key's source (a docblock line by line); an item read as an
+  instance (domain_keys.source_kind: an answer, a delivery, an observed-sh view row or answer copy read as one) has no
+  description of its own, neither its extract row's (the value first seen) nor the value it cites: it is not read,
+  and each holder of the group needs at least one item described in its platform's own words, so a holder held there
+  only in instances or deliveries fails (DR-domain.md: "A holder seen only in an instance or a delivery has no
+  description. It goes in a group of its own.");
 - quoted text: text in quotation marks in a platform cell or a rule, beyond the evidence items, is found verbatim by
   quote_check.py in a source the row cites (a cell's: its platform's);
 - nothing from outside the reference platforms (OUTSIDE): no row's own text and no notes.md names Sharrwah as a subject,
@@ -305,10 +310,22 @@ def text_of(x):
     return ""
 
 
+def is_instance(item, key):
+    """Whether an evidence item is read as an instance (domain_keys.source_kind): an answer or a delivery seen at a store,
+    an observed-sh view row or answer copy read as one, a Zid or Salla dashboard answer (`<endpoint> $.path`)."""
+    k = K.parse_key(key or "")
+    return bool(k) and K.source_kind(k, item) == "instance"
+
+
 def description(item, key, extracts, statements=None):
     """The item's own description: its extract row's, else the value the key cites (a member's or a property's), else,
     for an item cited by a statement's cite_key and found verbatim in the value it cites, the item itself: a verbatim
-    phrase of the platform's own statement is its own description."""
+    phrase of the platform's own statement is its own description. An item read as an instance has none (DR-domain.md:
+    "A holder seen only in an instance or a delivery has no description"): its extract row's description is the value
+    first seen (domain_extract.py writes domain_keys.example()), and the value it cites is the store's, never the
+    platform's words, so neither is read."""
+    if is_instance(item, key):
+        return ""
     if (item, key) in extracts:
         return extracts[(item, key)].strip()
     if (item, uncommitted(key)) in extracts:
@@ -711,6 +728,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         if c and c[1] != "not held" and not any(e[0] == pl for e in ents):
             p.append(f"{where}: {pl}'s cell is {c[1]} with no evidence entry for {pl}")
     declared = {pl for b, ps in (M.basis_groups(r["basis"]) or []) if b == "declared meaning" for pl in ps}
+    described, instances, undescribed = set(), collections.defaultdict(list), set()
     p += check_outside(where, r, f)
     quoted_text(where, f, r, cells, ents, quotes)
     for pl, item, key in ents:
@@ -725,14 +743,26 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         ok, why = K.check_key({"item": item, "key": key}, cite=cite)
         if not ok:
             p.append(f"{where}: {pl} {item}: its key does not resolve by structure: {why}")
+            undescribed.add(pl)          # its own failure: not counted as held only in an instance
         elif pl in declared and cells.get(pl) and cells[pl][1] in M.PRESENT:
+            if is_instance(item, key):  # no description of its own: it neither fails nor counts (below)
+                instances[pl].append(item)
+                continue
             desc = description(item, key, extracts, statements)
             if not desc:
+                undescribed.add(pl)
                 p.append(f"{where}: basis declared meaning, but {pl} {item} has no description of its own (extract, "
                          f"source, or a statement's cite_key whose value holds it verbatim)")
             else:       # a description over several source lines (a docblock) is found line by line
+                described.add(pl)
                 for part in [x for x in desc.split("\n") if x.strip()] or [desc]:
                     quotes.append((where, f"{pl} {item}", [key], part, "its description is not found at its source"))
+    # a holder of a declared meaning group needs one item described in its platform's own words; one seen only in an
+    # instance or a delivery has no description, and goes in a group of its own (DR-domain.md, "The bases")
+    for pl in sorted(set(instances) - described - undescribed):
+        p.append(f"{where}: basis declared meaning, but {pl} is held there only in an instance or a delivery "
+                 f"({'; '.join(instances[pl])}), which has no description of its own: it goes in a group of its own "
+                 f"(standard, link or role)")
     return p
 
 
