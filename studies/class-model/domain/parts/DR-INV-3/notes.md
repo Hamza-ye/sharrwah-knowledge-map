@@ -57,3 +57,9 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
   - A sale: Shopify (DRF-INV-27, DRF-INV-3, DRA-INV-1) and BigCommerce (DRE-INV-3, DRE-INV-4; 089 L63) now answer it.
   - Events: BigCommerce's stock events are named; Zid's are absent from its webhooks page.
   - A refund that restocks: WooCommerce's `api_restock`. Its row would be DR-ORD's, as the refund's field; no part writes it.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-INV-23, DRF-INV-25 and DRF-INV-26, WooCommerce (no stock movement record; `inventory_delta` is a request parameter in no item schema). These rows now vary.

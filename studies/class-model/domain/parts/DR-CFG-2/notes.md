@@ -67,3 +67,9 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 - **DRS-CFG-1:** Salla's cell adds its `plan-free-trial` feature flag (SA-S-3452: neither on nor released in that store). Shopify's plan names "Trial" and "Plus Trial" are not added. `ShopPlan.publicDisplayName`'s key is DRS-CFG-2's, and the merge takes a state's key once. The trial's start (S02-SH-775) is in the notes, with `fired_by` left empty.
 - **DRR-CFG-10 (notes):** BigCommerce's numbers corrected to 4, 5, 8 and 50 (items.jsonl /16). The 4, 5, 8 and 15 are the storefronts row (/1). Zid's limit of 6 is no longer called Elite's: the store is on the Professional package, and nothing held describes `available_in`.
 - **Question 2:** BigCommerce's who-may answer names DRA-EXT-64. DRR-CFG-5's answer names Zid as holding the terms only.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **New row:** DRS-CFG-6, a change of the store's plan, from BigCommerce's Powered By (beta) operation "Create Store Plan Change" (096 L1013); who changes it is not stated.

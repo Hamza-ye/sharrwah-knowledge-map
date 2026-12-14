@@ -76,3 +76,10 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 - **DRF-CFG-2:** the shape no longer says "null in every setting seen". It names the nine products settings that name their feature in 0316.json, each cited at its `feature`, and the first feature's entry in the features map, with its plans. A reading: the setting's `feature` is the same key as the feature map's member name (`product-show-sku` in both). No source describes the member.
 - **DR-CFG-1 (missed): BigCommerce's channel settings events.** The channel webhook page the rows already cite (087-docs.bigcommerce.com) lists settings events per channel at L485-L504. Two rows are added: DRE-CFG-2 (`store/channel/{channel_id}/settings/*`, L485) and DRE-CFG-3 (`.../settings/profile/updated`, L487). L487 also gives DRR-CFG-2 a second BigCommerce source, the global defaults a channel inherits. The locale events (L488-L490) are DR-MKS-3's (DRE-MKS-11 to DRE-MKS-13). The other per-area events (currency, logo, logo and favicon images, checkout, SEO, search, inventory, robots, category, product, catalog, security, search context filters, customer: L486 and L491-L504) stay at their lines, named in DRE-CFG-2's delivery terms. The review gave these lines as L481-L500; at the cited commit they are L485-L504.
 - **Question 1, WooCommerce:** who may change a setting is answered from DRA-STO-79 and the release, as above.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Regrouped by the check's new rule:** DRR-CFG-1, WooCommerce to `role` (its items are option names only).
+- Statements left as they were: Storefront Status (040 L32) is DRT-CFG-4's already. Store Profile (040 L25) is the store's identity, DR-STO-2's.

@@ -48,3 +48,9 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 - **DRS-CAT-17** now reads "paused or failed → active". It cites `Mutation.subscriptionContractActivate` beside the delivery, which states the failed → active move as well. The mutation is written in this row only.
 - **DRF-CAT-55, Salla.** The cell names the operation "Updates payment method for an active subscription", in `role`. The checkout URL it answers with is not the payment method, and it is named only in the shape.
 - **The answer** on who pauses or resumes a Shopify contract is corrected above. The review's line numbers for it (/702, /696, /1627, /1624) are one line too high: /702 is `subscriptionContractProductChange` and /696 `subscriptionContractAtomicCreate`.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** Zid's webhooks page lists no subscription event (DRE-CAT-25, DRE-CAT-26, DRE-CAT-29); the WC REST controllers name no subscription (DRF-CAT-52, DRS-CAT-13), within their bound: subscriptions come from an extension. These rows now vary.

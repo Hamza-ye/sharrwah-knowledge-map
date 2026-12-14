@@ -147,3 +147,11 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`. M
 - **DRF-MKS-3 and DRS-MKS-2 (missed):** BigCommerce's storefront statuses (022-docs.bigcommerce.com L70) and its note on deletion (L75-L76). `prelaunch` joins DRS-MKS-2 by role. New rows: DRS-MKS-6 inactive, DRS-MKS-7 archived, DRS-MKS-8 deleted, DRS-MKS-9 terminated, and DRS-MKS-10, the stated move deleted → terminated after the 90-day grace period. A restore within it is by contacting support. DRS-MKS-6 to DRS-MKS-10 are BigCommerce only, and open. Each status is cited at its own characters of L70, since DRS-MKS-1 cites the whole line. DRF-MKS-3 already cites the Status section (L64-L66) and is unchanged.
 - **DRT-MKS-15:** renamed by WooCommerce's own terms, "the countries the store sells to … and ships to …", without the market it lacks.
 - **Questions 1, 2 and 4:** WooCommerce's answer no longer says it holds no market: no market record is held in what this run read, and no list is cited for an absence. Salla's redirection is stated with its condition (DRR-MKS-19). BigCommerce's storefronts per plan are named under question 4.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** WooCommerce in DRF-MKS-1, DRF-MKS-3, DRF-MKS-4 and DRS-MKS-1 (no market in the WC REST controllers). These rows now vary.
+- **New rows:** DRR-MKS-23, Shopify: selling in local currencies needs a country selector (037 help L10); DRE-MKS-14, BigCommerce: a channel's currency updated (087 L486), the channel read as the market by role as in DRE-MKS-11.
+- BigCommerce's channel statements (022 L9, L13, L17; 087 L50) are the sales channel's, DR-CHN-1's: not written here. DRE-MKS-1 already cites 087 L50; BigCommerce stays in role there (its description speaks of a channel).

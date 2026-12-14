@@ -64,3 +64,11 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 - **DRR-CUS-13 (not changed):** the review asks that BigCommerce's sentence be cited at 025 raw.txt L20 (sharrwah-knowledge-map@7b7cc6cf, sha256:3fc6f5749e01ca3ac13d2caecf6869e4fa6064095b1ff8c88a11b170de99c9bc), where it is. The row's BigCommerce key stays the Segments section heading (L13-L15). That key is the item through which BigCommerce sits in the row's `declared meaning` group, and the check credits a page sentence as a description only through an extract row or a statement's cite key; L20 has neither. Citing L20 in the row would move BigCommerce to `role` and lower DRR-CUS-13's computed status from established. The rule's quotation of L20 is checked verbatim against page 025.
 - **DRR-CUS-14:** cited at the lines that hold its two sentences, 025 raw.txt L24 and L28.
 - **The group's draft state row, removed** (its id is in `review/inv-cus-corrections.tsv`): the state rested on one feature's name (`customer-groups-draft-status`, observed-sa@145f1378 `structures/salla/dashboard-features/merchant@en/items.jsonl` /215). No field, enum or statement names the state.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-CUS-33 and DRF-CUS-34, WooCommerce (no customer group or segment in the WC REST controllers). Both now vary.
+- **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-33 and DRF-CUS-35.
+- **New row:** DRA-CUS-7, an app reads and changes BigCommerce's segments under the Customers scope (025 L51); the scope's own row is EXT-B's.

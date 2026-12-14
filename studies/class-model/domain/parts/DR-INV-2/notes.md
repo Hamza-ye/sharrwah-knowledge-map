@@ -57,3 +57,12 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 - **DRF-INV-22:**
   - Meanings are `same`. Shopify's connection against Zid's boolean is a difference of shape, now in the shape.
   - Salla's `Branch.is_stock` is added by `role`. Its description, "it checks if the branch is default return true else check manage-products-by-branches feature is activated to store or not", says when the flag is true, not what it means.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-INV-15, Zid (Create Location's own document holds no shipping flag). The row now varies.
+- **Not changed:** WooCommerce's cells in DRF-INV-12, DRF-INV-13, DRF-INV-15, DRF-INV-16 and DRS-INV-5. The WC REST controllers hold no inventory location, but WooCommerce registers wc/v3/pickup-locations outside the list's files (src/Blocks/Shipping/PickupLocationsRestController.php), each with a name, an address and an enabled flag; whether these are this record's places is a reading for the INV run. Zid's DRS-INV-5: its only form is `is_enabled` false, which DRF-INV-12 writes.
+- **Regrouped:** DRE-INV-6, BigCommerce joins `declared meaning` (statement BC-S-0042, 089 L99). DRF-INV-16, Shopify to `role` by the check's new rule.
+- **How held, the same error:** the Salla cell of DRR-INV-5, DRT-INV-10 and DRT-INV-11 cites dashboard translations only; set to stated on a page.

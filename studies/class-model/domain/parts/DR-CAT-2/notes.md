@@ -49,3 +49,10 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 - **DRR-CAT-19.** Rewritten from `ShopResourceLimits.maxProductVariants` ("The maximum number of variants allowed per product."), with the features page beside it, and no `conflict`. The 2048 fetch bound is its own item, the quality DRQ-CAT-4.
 - **DRR-CAT-20.** Reworded to Shopify's own statement. Salla and WooCommerce move to `role`: their descriptions state a link to options ("An array for the related options to this variant."; "Define if the attribute can be used as variation."), not a combination.
 - **The answers** to questions 1 and 4, and the "not stated" line, are corrected above.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-CAT-25 and DRF-CAT-26, Shopify (`ProductVariant` holds `price` and `compareAtPrice`, no regular or sale price). Both now vary.
+- **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid, so it is no longer established; its `closes_by` is `capture`.

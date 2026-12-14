@@ -45,3 +45,9 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 - **DRR-MKS-20:** the rule says only what the page holds. "Required for markets" (`/domains#link.multi-market`) and "Nameserver (Recommended)" (`/domains#link.method-nameserver`) are separate keys, beside "CNAME" (`/domains#link.method-cname`). No key ties the first to the nameserver method. "By its nameservers" is dropped.
 - **Questions 1 and 4:** both answers state the condition and the label as above.
 - **Missed (from DR-CFG-1's finding):** BigCommerce's channel locale events (087-docs.bigcommerce.com L488-L490) are written here, DRE-MKS-11 to DRE-MKS-13, beside DRT-MKS-22. DRE-MKS-11 to DRE-MKS-13 are BigCommerce only, and open.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** WooCommerce in DRF-MKS-15. The row now varies.

@@ -50,3 +50,10 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 - **DRF-MKS-13:** Salla's cell cites its merchant API's field, `GET /products/{product} ProductDetails.scoped_prices.price`, with its own description, beside the dashboard's option. No other part holds `scoped_prices` (searched in `domain/*.tsv` and `parts/*/*.tsv`). The status stays established.
 - **DR-MKS-2 (missed): BigCommerce's price list events.** Six rows are added from the webhook page DRE-CFG-1 already cites (088-docs.bigcommerce.com): created (L752), updated (L753), activated (L754), deactivated (L755), deleted (`store/priceLists/deleted`, L783) and assignment updated (L889), DRE-MKS-5 to DRE-MKS-10. The price list record events (`store/priceList/record/*`, L818-L820, and the batch `store/priceList/records/*`, L849-L851) are a price list's prices, not the list itself; they stay at their lines. The other platforms' cells are `not held`. Shopify's Admin API 2026-10 `WebhookSubscriptionTopic` enum, read at `b22c71ed`, names no catalog or price list topic. That is not written as an absence: the row would need the list searched under every name Shopify uses, and this correction did not do so.
 - **DRS-MKS-3:** BigCommerce's active price list ("If an active Price List does not contain prices for a variant", 034-docs.bigcommerce.com L17) joins Shopify's active catalog by role. The row is inferred now. A deactivated price list is named only by its event (DRE-MKS-8), and no state row is written for it.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** WooCommerce in DRF-MKS-12 and DRF-MKS-13. Both now vary.
+- **New row:** DRA-MKS-3, an app manages BigCommerce's price lists under the Products scope (002 L17-L19, sources-2); the scope's own row is EXT-B's.

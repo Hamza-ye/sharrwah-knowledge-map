@@ -48,3 +48,10 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 - **DRR-CAT-25** is no longer a join. Shopify's line gates one mutation, so the row states that alone. Zid's line ("هذه الميزة غير متاحة في الباقة المجانية") is the note under the category page's search-engine fields (heading "تحسين محركات البحث", 101-help.zid.sa L114 to L129). It is now its own row, DRR-CAT-37. Zid's categories themselves are on Starter (`products.product_categories`: `other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/store-plan-policies/items.jsonl /384`). The policy `seo_enhancements.categories` is on Growth (same file, /418). It is not joined to DRR-CAT-37: nothing held states that Growth is the plan the help page's "free plan" note excludes.
 - **DRF-CAT-41, Zid.** Zid's arrangement of a category's products is held only as a dashboard route (`other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/dashboard-route-manifest/items.jsonl /188`, `catalog/categories/:id/arrange`) and a plan policy (`products.products_arrangment`, Rise, `store-plan-policies/items.jsonl /386`). A record's fields come from its API reference, so it is named here, not written as a cell.
 - **The answer** on who may change a category's membership is corrected above.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-CAT-37, Shopify (`Collection` has no parent; the standard taxonomy's parent is DRF-CAT-43). The row now varies.
+- **The record:** BigCommerce's cell adds its category trees as the counterparts of the deprecated categories endpoints (009 L11).

@@ -36,3 +36,11 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
   - WooCommerce moves to its own `role` group: its description only restates the field's name. The row stays established on Shopify, Salla and Zid.
   - "Off by default" is now cited at the code item of statement `WC-S-5445`, `CostOfGoodsSoldController::add_feature_definition` L57-L59 (`'enabled_by_default' => false`).
   - Zid's shape says "on the product" only. Its variant cost, `ProductVariantObject.cost`, has no description and stays at its key: page 056, `/components/schemas/ProductVariantObject/properties/cost`.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** the record, Salla (no inventory item among its operations); DRF-INV-39, Salla and Zid (no tracking flag; each holds an unlimited flag, DRF-INV-5, kept apart). Both now vary. Zid's record cell is unchanged: its per-file list cannot show a record absent.
+- **BigCommerce:** "Inventory Tracking" in DRF-INV-39 and "Cost Price" in DRF-INV-40 (088 L1004, L1025), by role.
+- **How held:** DRF-INV-40's WooCommerce cell (src/Internal, no complete list) is stated on a page.

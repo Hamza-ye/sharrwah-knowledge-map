@@ -85,3 +85,13 @@ From `review/inv-cus.tsv` (corrections in `review/inv-cus-corrections.tsv`). Eac
 - **DRR-INV-3:** the rule no longer reads a ban from the flag's name.
 - **DRR-INV-9, new:** BigCommerce's default-location rule (066 L12).
 - **Question 4's wording on unlimited stock** no longer pairs it with tracking.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-INV-5, Shopify and WooCommerce (no unlimited-stock flag). A reading for the review: switching tracking off (DRF-INV-39) may serve the same end; the descriptions differ, so the rows stay apart. The row now varies.
+- **Regrouped:** DRE-INV-1, statement BC-S-0035 credits BigCommerce's description: declared meaning: shopify, bigcommerce; role: salla. Its causes (a merchant's manual adjustment among them) are added to delivery_terms.
+- **BigCommerce:** DRF-INV-4 takes "Inventory Level" (088 L1005), by role.
+- **How held:** DRT-INV-3's Salla cell (dashboard translations, no complete list) is stated on a page.
+- **How held, the same error:** the Salla cell of DRT-INV-8 cites dashboard translations only; set to stated on a page.

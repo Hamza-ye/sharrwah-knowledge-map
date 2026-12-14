@@ -82,3 +82,14 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 - **Questions 2 and 4:** the answers name the BigCommerce, Zid, Salla and WooCommerce items above.
   - Salla's Merchant API holds customer export and delete. They are operations, so no row writes them here, and they are named at their keys.
   - Zid's WhatsApp opt-out is a dashboard route only.
+
+## Sweep, 14 December
+
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+
+- **Absent from a complete list:** DRF-CUS-18 (Shopify, WooCommerce: no loyalty points); DRS-CUS-5 (Shopify's `CustomerState` and the WC REST controllers hold no blocked customer). Both now vary.
+- **Filled:** DRF-CUS-15 and DRF-CUS-16, WooCommerce's `total_spent` and `orders_count`, in the wc/v2 customer schema (`WC_REST_Customers_V2_Controller`), which wc/v3's overrides and leaves out; by role.
+- **Not changed, noted in shape:** DRF-CUS-3 (Shopify, WooCommerce) and DRF-CUS-5 (WooCommerce) hold the city or phone only inside the customer's addresses, DRF-CUS-2.
+- **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-4 and DRF-CUS-5.
+- **Added:** DRA-CUS-6, the shopper's cookie consent set through BigCommerce's REST Storefront API with no scope (064 L11); DRX-CUS-5, BigCommerce's server-side sign-in with a private token (020 L25, sources-2), by role beside Shopify's.
+- DRE-CUS-19 is cited by statement BC-S-0204 now; BigCommerce stays its only holder.
