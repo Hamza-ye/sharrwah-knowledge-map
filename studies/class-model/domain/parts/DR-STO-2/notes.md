@@ -1,0 +1,63 @@
+# DR-STO-2, the store (part STO, run sheet `DR-run-sto.md`)
+
+## Identifiers used
+
+From `select/sto.tsv`, part STO, the rows whose `named_in` begins with DR-STO-2:
+- Shopify `admin-graphql-schema/2026-10:Shop` and `:ShopAddress`; the list `shop-request-details/capture-plus`; the delivery `shop/update`; the topic `shop/redact` (not written: DR-EXT-4's DRE-EXT-22 holds it).
+- Salla `GET /store/info` (OpenAPI), and the answers `GET api.salla.dev/admin/v2/store/info` and `.../settings-center/settings/general/store-information`.
+- Zid `060-docs.zid.sa` (Store), and the store part of `027-docs.zid.sa` and of the profile answer (`user.store`, the run sheet's split: DR-STO-2's).
+- BigCommerce the pages `get-store-information.md` and `get-settings-store-profile.md`, and the store-profile answer.
+- One hop: Shopify `QueryRoot.businessEntities` (skeleton), for DRF-STO-12.
+- Statements of `select/sto-STO-statements.tsv` on CM-ACC-007 and CM-ONB-002, and SH-S-0238 (CM-ACC-001).
+
+## cap_ids (a reading)
+
+CM-ACC-005 (several entities in one store: DRF-STO-12), CM-ACC-007 (maintenance mode: DRS-STO-8, DRS-STO-9), CM-ONB-002 (the store's lifecycle: DRF-STO-15 to DRF-STO-18, DRS-STO-3 to DRS-STO-7, DRR-STO-16). CM-ACC-006 (store details) is not among the part's capabilities (`select/sto-parts.tsv`), so it is not listed, though the record serves it.
+
+## Counts
+
+- Rows: 1 record, 8 fields, 7 states, 1 event, 2 rules; 10 references rows (the two axes, below).
+- Class items Shopify alone holds: 4 (DRE-STO-1, DRF-STO-18, DRR-STO-15, DRS-STO-5).
+- Extract rows of this record's identifiers: 1,356, of which 20 are cited; 1,336 stay in `extract/` at their keys. Most are Zid's profile answer and page under `user.store` (settings flags, theme, subscriptions), Salla's settings-form markup, Shopify's `shop-request-details` (plan, entitlements and resource limits: DR-CFG's by the run sheet) and the `shop/update` delivery's values. The grain kept only relation and state fields, and value fields a row names.
+
+## Readings, for the review
+
+- **Root types:** Shopify `Shop`; Salla `GET /store/info` (the store's information); Zid `GET /v1/managers/account/store` (`StoreCorePresenter`); BigCommerce `GET /v2/store`. `declared meaning: shopify, salla, zid` (each states the store's own details), `role: bigcommerce` (its operation line has no description of its own), meanings `same`.
+- **`declared meaning` groups:** DRF-STO-11 (`differ`: Shopify "Account owner information." is a StaffMember; BigCommerce's "Email address of the store administrator/owner." is an address only); DRF-STO-13 (`same`: Shopify "The paginated list of the shop's staff members."; Salla "fetch a list of your store employees").
+- **`role` groups:** DRF-STO-12 (`differ`: Shopify's list of entities against Zid's one embedded object); DRF-STO-15 (`same`: both a store status, Salla's values listed, BigCommerce's not); DRF-STO-16 (`same`: Salla "Whether ot not the Store is verified" and Zid `is_kyc_completed`, no description); DRS-STO-3 (`same`); DRS-STO-6 and DRS-STO-7 (`differ`, as their names say: what is suspended or cancelled, and by whom, differs); DRS-STO-8 (`same`); DRR-STO-16 (`differ`: Shopify restricts or suspends, BigCommerce removes).
+- **Not paired by name:** Shopify's restricted access (DRS-STO-5) is kept apart from suspension (DRS-STO-6): Shopify states both, and in restricted access the merchant keeps limited access to the admin.
+- **Store-wide settings left to CFG:** Zid's `maintenance_mode` is read as the state DRS-STO-8 (the run sheet: maintenance mode is a state of DR-STO-2), not as a setting.
+
+## The references' place on the two axes (references.tsv)
+
+Each value is a reading of the cited evidence, written as the evidence states it; none ranks a platform.
+- **Operating model:** Shopify, Salla, Zid and BigCommerce each state that the platform itself restricts, stops, suspends or removes a running store (Shopify SH-S-0660 with `Shop.myshopifyDomain`; Salla SA-S-0115; Zid the suspended-store route; BigCommerce `infrastructure_region` and BC-S-0470). WooCommerce's evidence is its install routine (`WC_Install::get_core_capabilities`), software the site's operator installs. Status `inferred` for all five.
+- **Tenancy relation:** Shopify, one owner per store and several stores per owner, with an organization above (SH-S-0238; the organization's roles list); Salla, a user with a role in each of several stores, accounts merged under one email (`users/accounts`; SA-S-5150); BigCommerce, a store belongs to an account (`account_uuid`); WooCommerce, a multisite network's super admin above the sites (RestApi.php). Zid: not stated beyond a stores route (its status in references.tsv says so).
+
+## The coordinator's questions
+
+**Question 1, what a store holds and its relation fields.**
+- Each platform's store record holds its identity and contact details, among which the grain kept: its owner (DRF-STO-11: Shopify a StaffMember, BigCommerce an email only; Salla and Zid: no owner field on the store in the items held), its staff (DRF-STO-13: Shopify, Salla), its business entities (DRF-STO-12: Shopify a list, one primary (DRR-STO-8); Zid an embedded object; Salla and BigCommerce: not stated in the store's items), and the account above it (DRF-STO-14: BigCommerce only; Shopify's `Shop` names no organization).
+- An owner has one store or several (DRR-STO-15, Shopify; the tenancy references for the others).
+
+**Question 4, the store's states and what moves it between them.**
+- States: active (DRS-STO-3: Salla, Zid), inactive (DRS-STO-4: Salla), restricted access (DRS-STO-5: Shopify), suspended (DRS-STO-6: Shopify, Salla, Zid), cancelled or deleted (DRS-STO-7: Shopify, Salla, BigCommerce), in maintenance mode (DRS-STO-8: Salla, Zid), closed for a time (DRS-STO-9: Zid). Flags beside them: DRF-STO-16 (verification complete), DRF-STO-17 (selling blocked, Zid), DRF-STO-18 (setup outstanding, Shopify).
+- Moves stated: into restricted access when Shopify detects activity that might not be legitimate commerce (DRS-STO-5), without prior communication (DRR-STO-16); into suspension after fees go unpaid for 28 days (Shopify) or a violation is not corrected within 24 hours (Salla) (DRS-STO-6); cancellation by the merchant through Shopify's support (DRS-STO-7); maintenance mode enabled by the merchant (Salla, DRS-STO-8); closing for a time through the working times (Zid, DRS-STO-9).
+- Not stated: what moves a Salla store between active and inactive; what suspends a Zid store; who cancels a BigCommerce store; how a Shopify store leaves restricted access (the admin holds a `reactivation` path and an appeal form, SH-S-5085 and SH-S-0661, not cited here as moves).
+- Open rows: DRE-STO-1, DRF-STO-14, DRF-STO-17, DRF-STO-18, DRR-STO-15, DRS-STO-4, DRS-STO-5, DRS-STO-9.
+
+## Where "not stated" is written
+
+- DRS-STO-6 `fired_by`: Zid "not stated" (only a route for a suspended store is held).
+- DRS-STO-7 `fired_by`: BigCommerce "not stated".
+- DRS-STO-8 `fired_by`: Zid "not stated".
+- The tenancy relation of Zid (references.tsv).
+
+## Records proposed
+
+None for the store. See DR-STO-1's notes for the verification workflow.
+
+## Notes for the coordinator
+
+- `shop/redact` and the finance staff topics were selected for this part, but DR-EXT-4 (DRE-EXT-22) and DR-EXT-1 (DRE-EXT-20) already cite them; the check refuses a second writing, so they are left to those rows.
+- Shopify's statements were selected only in part (rule b′: `sto-STO-misses.tsv`, e.g. CM-ONB-002 17 of 27); a Shopify cell `not held` here reflects that selection.
