@@ -401,7 +401,129 @@ Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
 - **Couples:** the scopes (V-EXT-2) and the plan (DR-CFG-2).
 - *A reading:* every platform lets a store connect its own system without listing an app, under the same scopes as an app.
 
+## The markets (DR-MKS-1 to DR-MKS-3), at `8ac3bf0b`
+
+Read after the markets' review, corrections and sweep. DR-MKS-1's money rows are read under V-PAY-5.
+
+**The shape the rows show,** before what varies:
+- **A market is a store's own selling region:** a group of buyers by where they are. It sets the values a buyer meets there: currency, languages, prices, shipping and a domain.
+- **Each value falls back** to the store's, or to a parent's, until the market sets its own.
+- **It is the store's, not the platform's.** The platform's countries, the ones it serves, are configuration's (DRR-CFG-11). The two are kept apart throughout.
+
+### V-MKS-1. What a market is, and what matches a buyer to one
+
+- **Variants:**
+  - **Shopify:** buyers grouped by conditions: regions (DRF-MKS-1), and sales channels, retail locations or company locations (DRF-MKS-2). A buyer is in a market when its conditions match (DRR-MKS-6).
+  - **Salla:** a scope made for a country, region or city (DRR-MKS-9). The store sets how a buyer comes to a market: a top bar, a pop-up, or the buyer's address with no switching (DRT-MKS-10, DRA-MKS-2).
+  - **Zid:** a market with its countries (DRF-MKS-1) and its currency (DRT-MKS-2). What matches a buyer: not stated.
+  - **BigCommerce:** a storefront channel per country or region (DR-MKS-1). Its market and its channel are one record.
+  - **WooCommerce:** no market. It holds store-wide countries it sells and ships to (DRT-MKS-15), and is `absent` from its REST list (DRF-MKS-1, DRS-MKS-1).
+- **Can a store differ?** Yes. Each store defines its own markets. How many it may have is bounded by plan (DRR-MKS-10, DRT-MKS-14).
+- **Binding:** by the store's setting.
+- **Couples:** currency (V-PAY-5), prices and catalogs (V-MKS-3), domains, languages, tax, shipping (V-ORD-4) and the sales channel (V-CHN).
+- *A reading:* the class's market is an overlay of buyer-facing values, keyed by where the buyer is, that a store draws for itself. It is no country of the platform's. Entering a country is the platform's act at its boundary (`architecture/plan.md`, section 3). A market is the store's own, set without the platform's involvement.
+
+### V-MKS-2. How a market's value relates to the store's
+
+- **Variants:**
+  - **Salla:** a market inherits the store's sign-in defaults until its own are saved (DRT-MKS-8).
+  - **Shopify:**
+    - a market inherits its parent market's shipping where it sets none (DRR-MKS-14);
+    - a translation with no market applies in every market (DRR-MKS-22);
+    - a field may hold its own value for one market (DRT-MKS-23).
+  - **Prices** are copied from the main market, converted, or entered by hand at Zid, and fixed or relative at Shopify (DRT-MKS-19).
+  - **BigCommerce:**
+    - falls back to the catalog price (DRR-MKS-17);
+    - a channel's own settings override the store's global defaults (DRR-CFG-2).
+- **Can a store differ?** Yes, value by value, market by market.
+- **Binding:** per market, by the store's setting.
+- **Couples:** configuration's settings (V-CFG-1), and every value a market can set.
+- *A reading:* the class resolves a value in two levels: the store's default, then the market's (at BigCommerce, the channel's) override. One resolution, used by every value that can vary by market, covers what each platform does, with no case for each feature.
+
+### V-MKS-3. A market's products and prices
+
+- **Variants:**
+  - **Shopify and BigCommerce:** a catalog or price list, with its own id, assigned to markets (DR-MKS-2, DRF-MKS-11). Shopify's catalog is active, draft or archived (DRS-MKS-3 to DRS-MKS-5). BigCommerce reports a price list's changes and assignments (DRE-MKS-5 to DRE-MKS-10).
+  - **Salla and Zid:** a market's products and prices are values of the product or the market.
+  - **WooCommerce:** not stated.
+  - A market's products (DRF-MKS-12) and its prices (DRF-MKS-13) are each established by the platforms that hold them. Each is `varies` once WooCommerce's absence is written.
+- **Can a store differ?** Yes, in what each market offers and at what price.
+- **Couples:** products (V-CAT), the order's prices, the sales channel (V-CHN), and the catalogs for business buyers (`studies/class-model/discovery.tsv`, SC-7).
+- *A reading:* two shapes:
+  - a catalog record assigned to markets;
+  - values carried on the product.
+
+  The record form also serves Shopify's catalogs for companies, so it covers more of the class.
+
+## Configuration (DR-CFG-1 to DR-CFG-3), at `8ac3bf0b`
+
+Read after configuration's review, corrections and sweep.
+
+**The shape the rows show,** before what varies:
+- The store keeps settings, each a keyed value with a scope.
+- A plan sets limits as numbers or switches, and lists its features.
+- A feature is on or off.
+- A setting may name the feature it depends on, and the feature its plans, at Salla (DRF-CFG-2, DRF-CFG-9).
+
+### V-CFG-1. Settings and their scope
+
+- **Variants:** each platform keeps the store's settings in its own shape (DR-CFG-1):
+  - **Shopify:** fields of one store object, grouped into sections;
+  - **Salla:** keyed settings with types;
+  - **Zid:** settings under a namespace;
+  - **WooCommerce:** settings in groups;
+  - **BigCommerce:** resources per area.
+- **Scopes:**
+  - the store, for every setting read here;
+  - a market at Salla (DRT-MKS-8);
+  - a channel at BigCommerce, whose settings override the store's global defaults (DRR-CFG-2, DRE-CFG-2, DRE-CFG-3).
+- **Can a store differ?** Yes: that is what a setting is. Who may change one is a staff permission at each platform (named in DR-CFG-1's notes; their rows are STO's).
+- **Binding:** by the store's setting, at its scope.
+- **Couples:** the markets (V-MKS-2) and the sales channel (V-CHN), which are the scopes besides the store.
+- *A reading:* the class's settings are keyed values with a scope chain: store, then market or channel. The scope chain is the same mechanism as V-MKS-2.
+
+### V-CFG-2. The plan: limits, features, and the subscription's states
+
+- **Variants:**
+  - **A limit is held three ways** (DRF-CFG-7):
+    - as a number: Shopify's resource limits, Zid's `config.limit`, Salla's feature `limit`, BigCommerce's comparison;
+    - as a switch: Shopify's entitlements, Zid's policies, Salla's feature `enabled`;
+    - as a list of features per plan.
+  - **What a plan bounds:**
+    - API rate (DRR-CFG-6);
+    - locations (DRR-CFG-10);
+    - staff accounts (DRR-STO-18);
+    - markets (DRT-MKS-14);
+    - payment providers and webhooks (DRT-EXT-1, DRT-EXT-5);
+    - BigCommerce's yearly sales, with an upgrade past them (DRR-CFG-8).
+  - **The subscription:**
+    - on a free trial (DRS-CFG-1), paused (DRS-CFG-2), suspended and expired (DRS-CFG-3, DRS-CFG-4);
+    - a price per plan and term (DRF-CFG-4);
+    - monthly or longer terms (DRR-CFG-5).
+- **Can a store differ?** By the plan it chooses. The platform fixes the plans and what each holds.
+- **Binding:** per plan.
+- **Couples:** every hub's gate. Each gate is written as a rule of the gated record (as DRR-CAT-35), and the plan holds the gate's value.
+- *A reading:* across the class, a plan is a bundle of switches and numbers read where they apply. The hubs name a gate, never a plan. So one lookup of the store's entitlements, called by each hub at the point of use, matches every platform. Plan names then never enter a hub.
+
+### V-CFG-3. A feature and who turns it on
+
+- **Variants:**
+  - **Every platform holds whether a feature is on** (DRF-CFG-8).
+  - **Salla's features** carry the plans and countries they are open to (DRF-CFG-9, DRF-CFG-10), and may belong to an app (DRF-CFG-11).
+  - **Not released (Salla) and experimental (WooCommerce)** differ (DRS-CFG-5).
+  - **Who turns one on:**
+    - WooCommerce's admin users;
+    - at Salla, the merchant in settings, or for markets the platform's account manager (a reading, DR-CFG-3's notes);
+    - Shopify and Zid: not stated.
+- **Can a store differ?** In the switches the platform lets it turn. The platform keeps release, plan and country.
+- **Couples:** the plan (V-CFG-2) and the settings tied to features (DRF-CFG-2).
+- *A reading:* a feature has two owners:
+  - the platform: whether the feature is released, on which plans, in which countries;
+  - the store: whether it is on.
+
+  Keeping the two apart lets the platform roll a feature out without a store's setting changing, and a store switch it without the platform's.
+
 ## What the reading doesn't cover yet
 
 - **Each platform's reach** (the founder's axis, "market scope") is now recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read at the points it bears on, beginning with the markets' section, after the markets' review.
-- **The markets, configuration, products, inventory and customers** are read here after each hub's review and its corrections.
+- **Products, inventory, customers, custom data, discounts and the sales channel** are read here after each hub's review and its corrections.
