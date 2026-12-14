@@ -1,0 +1,2 @@
+id	hub	record	cap_ids	shopify	salla	zid	woocommerce	bigcommerce	basis	meanings	scope	vp_id	binding_time	closes_by	settled_when	evidence
+DR-INV-5	INV	the purchase order	CM-INV-007	InventoryPurchaseOrder | stated in a complete list	- | not held	- | not held	- | not held	- | not held			general			capture		shopify InventoryPurchaseOrder <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/1771 sha256:e798da0bc438a50292171b208b87c2d96b4dbfb534ab0ed464d52af68232a94e
