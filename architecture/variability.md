@@ -5,7 +5,8 @@
 **What each variation point gives** (Pohl, Böckle & van der Linden 2005, variation points and variants; Svahnberg, van Gurp & Bosch 2005, how variability is realised and when it is bound):
 - **What varies,** and **the rows** it rests on.
 - **Each platform's variant,** as its rows hold it. "Not stated" where they hold nothing.
-- **Where each platform binds it:** for all stores, per plan, per market or country, by a store's setting, or per order.
+- **Can a store differ here, and how?** This is the first question, for stores in any country. Does the platform fix it for all its stores, or let each store differ: by a setting, by an extension point, or by a service the store switches on?
+- **Where each platform binds it:** for all stores, per plan, per country, per selling region a store sets up, by a store's setting, or per order.
 - **How each platform realises it, as the rows show:**
   - a stated rule, with no setting behind it;
   - a setting, with its scope;
@@ -13,7 +14,7 @@
   - a separate platform service;
   - or nothing on the platform, where the merchant handles it outside.
 - **What it couples:** the models one choice here would shape together (the records' data, their states, the permissions, the events, the money's path).
-- **Each platform's market scope,** where the point turns on it.
+- **The platform's reach,** where the point turns on it: a platform built for one country may fix that country's common case in its core.
 
 **How it is used.** It is a source for `architecture/plan.md`:
 - section 1, "what varies";
@@ -22,7 +23,14 @@
 
 The choice among variants is made there, on the decision side, never here.
 
-**What it is not.** It is not a verdict on which platform is better. One lens is that a platform built for one market may build that market's needs into its core, where one built for many absorbs them through settings and extension points. That lens is tested at each point against what the rows show; it is not assumed. Each point says which way the rows go, and where they don't say.
+**What it is not, and what it reads for.** It is not a verdict on which platform is better. It reads for the property that `architecture/plan.md`, section 5, sets as change scenarios. Stores, in any country, differ in their order workflow, their money's path and their integrations. Through all of that, the core stays the same, and no store's choice reaches another store. The platform's reach is a second, weaker signal. Both are tested against the rows at each point, never assumed. Each point says what the rows show, and where they don't say.
+
+**Words.** This file avoids "market", because the word means three things here:
+- the plan's sense: a country Sharrwah serves (`PLAN.md`, section 1);
+- Shopify's sense: a selling region inside a store;
+- the founder's axis: a platform's reach.
+
+So a country is written as a country, a store's selling region is named so, and a platform's reach is its reach.
 
 **When.** It is written after each hub's rows are merged and checked. The hub's runs don't wait for it. Each judgement is *a reading*, citing the rows and their status at the commit given. The independent review of the architecture plan before GM checks it.
 
@@ -41,6 +49,10 @@ The choice among variants is made there, on the decision side, never here.
   - a store's setting, which payment service and gateways are on;
   - the plan, for an outside gateway at Salla and Zid (DRT-EXT-1, inferred);
   - the merchant's country, for availability and timing (DRR-EXT-6, DRR-PAY-65, both established).
+- **Can a store differ?** Yes:
+  - each store turns its payment service, its gateways and its offline methods on or off, within what its plan and its country allow (DRT-EXT-1);
+  - it sets restrictions on its payment methods (DRT-EXT-2, inferred: Salla, Zid);
+  - at Shopify, an app can hide a method in checkout (DRT-EXT-4, open).
 - **Realised as:** a separate platform service (the payments service and its balance), an extension point for providers (DR-EXT-2), and nothing on the platform for offline methods.
 - **Couples:**
   - the order's payment status (DRS-ORD-1, DRS-ORD-4, DRS-ORD-6);
@@ -60,10 +72,15 @@ The choice among variants is made there, on the decision side, never here.
     - a payout cycle by plan (DRR-PAY-19).
   - **Zid:** stated days that contradict each other (DRR-PAY-20, disputed), and a Kuwaiti minimum (DRR-PAY-56).
   - **Holds and reserves on several platforms:** DRR-PAY-14, DRR-PAY-15 and DRR-PAY-62; DRR-STO-9 at Shopify, while its partners verify the business.
-- **Binds at:** country or market, plan, and a store's setting.
-- **Realised as:** at Salla and Zid, help-page rules stated market by market. At Shopify and WooCommerce, a setting plus rules by country.
+- **Can a store differ?** Only in its schedule (DRT-PAY-4). On every platform, the terms around the schedule and the holds are the platform's, by country and plan.
+- **Binds at:** country, plan, and a store's setting (its schedule).
+- **Realised as:** at Salla and Zid, help-page rules stated country by country. At Shopify and WooCommerce, a setting plus rules by country.
 - **Couples:** the payout record, the balance, the business entity (each entity has its own payments account and bank account at Shopify, DRR-STO-14), and verification.
-- *A reading, on the lens:* the rows lean towards it here. The regional platforms state their payout terms market by market, as rules. The global ones keep one setting, varied by country. The contradictions within Salla's and Zid's own pages show the cost of rules stated one market at a time. Their pages can't say how either platform holds these terms inside.
+- *A reading:* a store can't differ here, beyond its schedule. On the second signal, the rows lean one way:
+  - Salla and Zid state their terms country by country, as rules, and their own pages contradict each other;
+  - Shopify and WooCommerce keep one setting, varied by country.
+
+  The pages can't say how either platform holds these terms internally.
 
 ### V-PAY-3. Instalments: whose money until the merchant is paid
 
@@ -71,6 +88,7 @@ The choice among variants is made there, on the decision side, never here.
   - **Salla:** the provider collects and pays the merchant itself, outside the balance (DRR-PAY-13, established; DRR-PAY-32).
   - **Shopify and BigCommerce:** the payment is paid to the merchant in full with the platform's payouts, while the buyer owes the lender (DRR-PAY-69, established).
   - **Zid:** Tamara and Tabby are the exception to its gateway rule (DRR-EXT-4).
+- **Can a store differ?** In which providers it offers, but not in the money's path. Each provider's path is fixed by the platform's arrangement with it, not by the store.
 - **Binds at:** the provider, and where it is offered.
 - **Realised as:** an extension point for providers.
 - **Couples:** the transaction, the balance, the payout, and the refund, which is taken from the provider at Salla (DRR-PAY-5).
@@ -84,10 +102,13 @@ The choice among variants is made there, on the decision side, never here.
     - Zid's `cod_confirmed`.
   - **Under the merchant's own carrier,** settled outside the platform (DRR-PAY-10, Salla).
   - **Shopify and WooCommerce:** a manual payment method. The order starts not yet paid (DRR-ORD-6, varies) and is marked paid later (DRR-ORD-1). The rows hold no service, balance, schedule or fee.
+- **Can a store differ?**
+  - **Salla and Zid:** a store switches the platform's service on. At Salla it is a store setting and per shipping zone; at Zid it goes by plan, through its plan policies. At Salla, a store also raises or lowers the fee its buyers pay (DRT-PAY-7). The transfer schedule and the platform's own fee stay the platform's.
+  - **Shopify and WooCommerce:** a store turns an offline method on. Any further step is the merchant's own or an app's, and outside the rows: a confirmation call, or tracking what the courier collected.
 - **Binds at:** a store's setting, the shipping zone (Salla), and the plan (Zid's plan policies, CFG's).
 - **Realised as:** a separate platform service at Salla and Zid; nothing on the platform at Shopify and WooCommerce.
 - **Couples:** the order's payment status, the shipment and the carrier (ORD-B), the balance and the payout.
-- *A reading, on the lens:* this is the clearest case. The regional platforms built a whole flow for a market need; the global ones leave it outside. Neither is the class's default. The flow's own states are not yet held; the order's run reads them (`DR-run-ord.md`, question 7).
+- *A reading:* this is where stores most need to differ, and where the platforms differ most. At Salla and Zid, a store can switch on a whole platform-run flow; at Shopify and WooCommerce, it gets an offline method and nothing more. Neither is the class's default. For a model that lets each store differ, the order and the payment need a cash-on-delivery path that assumes neither. The flow's own states are not yet held; the order's run reads them (`DR-run-ord.md`, question 7).
 
 ### V-PAY-5. Currency: one amount, or the store's and the buyer's
 
@@ -97,7 +118,10 @@ The choice among variants is made there, on the decision side, never here.
   - **Shopify:** gives every money field both amounts (DRF-PAY-52, open, Shopify) and pays out in several currencies (DRT-PAY-12, established: Shopify, WooCommerce).
   - **Zid:** charges prices shown in another currency in the store's currency (DRR-PAY-51).
   - **WooCommerce:** one base currency per store (DRR-PAY-88).
-- **Binds at:** a store's setting (DRT-PAY-8 to DRT-PAY-10, established) and the market.
+- **Can a store differ?** Yes:
+  - each store sets its currencies, its default and its rates (DRT-PAY-8 to DRT-PAY-10, established);
+  - its base currency is fixed: one per store at WooCommerce (DRR-PAY-88), and changed after the first sale only through support at Shopify (DRR-PAY-87).
+- **Binds at:** a store's setting, and the buyer's location for what is shown (DRR-PAY-50, Salla).
 - **Realised as:** settings, with conversion done by the payment side.
 - **Couples:** every amount, the prices, the payouts and the reports.
 - `architecture/plan.md`, section 4, already keeps the currency record as an option.
@@ -107,19 +131,20 @@ The choice among variants is made there, on the decision side, never here.
 - **Variants:**
   - **Shopify:**
     - its terms make the merchant the merchant of record for all sales, and its markets page says "most merchants" are (DRR-ORD-7, disputed);
-    - under its market service, Global-e becomes the merchant of record and holds the money (DRR-MKS-4), gated by a setting (DRT-MKS-1), with a disclaimer the merchant can't hide (DRR-MKS-5).
+    - under its Managed Markets service, Global-e becomes the merchant of record and holds the money (DRR-MKS-4), gated by a setting (DRT-MKS-1), with a disclaimer the merchant can't hide (DRR-MKS-5).
   - **Salla:** states a service that acts as merchant of record for merchants selling abroad (DRA-MKS-1, varies: Shopify, Salla).
   - **Zid, WooCommerce and BigCommerce:** not stated in the rows.
-- **Binds at:** the market (selling abroad), the plan and the store's setting.
+- **Can a store differ?** A store can opt into the service (DRT-MKS-1, Shopify), gated by its plan and its country. Otherwise the merchant is the merchant of record.
+- **Binds at:** selling to other countries, the plan and the store's setting.
 - **Realised as:** a separate service, by a partner.
 - **Couples:**
   - the order's merchant of record and business entity (DRF-ORD-22, DRF-ORD-23);
   - the money's path (V-PAY-1);
   - the business entity;
   - tax, which is not read before GM.
-- *A reading:* a global and a regional platform both state this. Selling across borders moves who the seller is, and with it the order's attribution and where the money sits.
+- *A reading:* a global and a regional platform both state this. A store selling to other countries can hand the seller's role to a service, and with it the order's attribution and where the money sits.
 
 ### What money's reading doesn't cover yet
 
 - **The order's own workflow:** who defines its statuses, and what a status carries. ORD-A and ORD-B read this (`DR-run-ord.md`, question 2), and the order's section here follows their merge.
-- **Each platform's market scope** is not yet recorded. The design's `references.tsv` holds a reference's place on the founder's four axes (decided 12 December), and it is empty. The store's, the market's and the extension contract's runs fill it (`DR-run-sto.md`, `DR-run-mks.md`, `DR-run-ext.md`). Until then, the lens above rests on the rows alone.
+- **Each platform's reach** (the founder's axis, "market scope") is not yet recorded. The design's `references.tsv` holds a reference's place on the founder's four axes (decided 12 December), and it is empty. The store's, the market's and the extension contract's runs fill it (`DR-run-sto.md`, `DR-run-mks.md`, `DR-run-ext.md`). Until then, the lens above rests on the rows alone.
