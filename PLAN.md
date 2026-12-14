@@ -60,7 +60,7 @@ Nothing reaches the founder without a decision attached. Each item comes with it
 - causes, coexistence and generality (the test form);
 - what follows from a result by engineering rule;
 - sequencing, briefs, and fixes to the method within this plan;
-- what the domain's reading covers, and when: the coordinator tracks what discovery finds (a run's proposed record, a review's missed finding, an area of the capability map), weighs it by the filter (does it change a record's shape or states, a module, or a binding time) and routes it before GM, after GM or to application engineering, in `studies/class-model/discovery.tsv`, as understanding grows. The founder is not asked to guard these calls (the founder, 14 December). Cost still reaches the founder as section 8 sets;
+- what the domain's reading covers, and when: the coordinator tracks what discovery finds (a run's proposed record, a review's missed finding, an area of the capability map), weighs it by the filter (does it change a record's shape or states, a module, or a binding time) and routes it before GM, after GM or to application engineering, in `studies/class-model/discovery.tsv`, as understanding grows; `method/check_discovery.py` fails where a capability is in no part and no row. The founder is not asked to guard these calls (the founder, 14 December). Cost still reaches the founder as section 8 sets;
 - by the founder's intent, everything not on the founder's list:
   - the class's model and its architecture;
   - which shape is better where the references differ;
