@@ -165,11 +165,12 @@ Each first decision keeps open what a subject not yet run will decide in the mod
 | 6. Configuration | S-11 | nothing: plans and their limits as configuration are read in the domain's records (DR-CFG-2) | what Sharrwah charges, and how it is collected (plans and prices are yours) |
 
 **Entering a country** (the founder, 14 December; `founder-decisions.tsv`). A country is entered the way the class's global references enter one: by adding its adapters and settings at the platform's boundary. No store, order or payout in another country notices it, and at most the team at that boundary makes the links.
+- **A property of the architecture, not a gate.** Each part is designed once, for stores in any country, and no part is researched or reviewed country by country before it is built. The platform works for stores wherever it is offered. A capability offered only where an arrangement allows it, a payments service for example, is switched on per country, and the rest of the platform doesn't wait for it.
 - **The established practice behind it:**
   - each country's slot is a port in the core, and the country's provider, courier, tax authority or verifier is an adapter behind it (Cockburn 2005, ports and adapters);
   - what a country decides is hidden behind its own module (Parnas 1972);
   - a country is set up by settings bound when it is entered, not by a release (section 4).
-- **Its check:** a dependency rule that no core module depends on a country's adapter, as Shopify enforces boundaries between its own components (its engineering writing, section 1). Until code exists, this is a review rule; from the first code, it is a test (section 4, condition 5).
+- **Its check:** one automated dependency rule, from the first code: no core module depends on a country's adapter, as Shopify enforces boundaries between its own components (its engineering writing, section 1). Before code exists, nothing is checked per part for countries.
 - **What follows for the subjects:** only where a subject's answer changes a record's shape or states, a module, or a binding time does it stay on the model's path: S-08, then S-05. What fills a slot in a country is an arrangement made when the country is entered, the last of the work's concerns. S-06 (licences) is such an arrangement.
 
 **Then the parts,** in the order of their dependencies, the coordinator's own rule: those whose data the others refer to come first. A part waits for the subjects that cover its open questions. The order is set when the candidate parts are known, and it comes to you in the first report. By the model's areas:
