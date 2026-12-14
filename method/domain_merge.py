@@ -106,7 +106,8 @@ ALIGNING = {"standard", "link", "declared meaning"}
 MEANINGS = ["same", "differ", "conflict"]
 HUBS = {"PAY": "money", "ORD": "the order", "CAT": "products and variants", "INV": "inventory and locations",
         "CUS": "customers", "STO": "the store, its owner and staff", "EXT": "the event and extension contract",
-        "MKS": "the market-parameter mechanism", "CFG": "configuration and plan limits"}
+        "MKS": "the market-parameter mechanism", "CFG": "configuration and plan limits",
+        "CNT": "custom data", "MKT": "discounts", "CHN": "the sales channel"}
 BASES = ["standard", "link", "declared meaning", "role"]
 CLOSES_BY = ["capture", "law", "market practice"]
 BINDING_TIMES = ["build", "market setup", "store setting"]
