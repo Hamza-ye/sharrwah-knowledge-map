@@ -30,7 +30,7 @@ CM-SEL-001.
 
 **4. States.** Shopify active, paused, cancelled, expired, failed (DRS-CAT-11 to DRS-CAT-15); Salla active and cancelled (DRS-CAT-11, DRS-CAT-13). Moves: active → paused (DRS-CAT-16), paused or failed → active (DRS-CAT-17), active → cancelled (DRS-CAT-18).
 
-**Who pauses or resumes a Shopify contract.** An app with the scope `write_own_subscription_contracts`, for a user with the permission `manage_orders_information`: `subscriptionContractPause` and `subscriptionContractActivate` each "Requires `write_own_subscription_contracts` access scope. Also: The user must have manage\_orders\_information permission." (`observed-sh@e4984072995bf730a98292a1903de1a49390229a:structures/shopify/dev-access-lines/shopify.dev_md/items.jsonl` /701 and /695). The customer, through the Customer Account API, which offers the same mutations with "Requires the `write_own_subscription_contracts` scope." (/1626 and /1623). The scope's row is EXT-B's, and no EXT-B row holds it yet; the permission is STO's (DRA-STO-16 names it for orders). These lines are outside the CAT selection.
+**Who pauses or resumes a Shopify contract.** An app with the scope `write_own_subscription_contracts`, for a user with the permission `manage_orders_information`: `subscriptionContractPause` and `subscriptionContractActivate` each "Requires `write_own_subscription_contracts` access scope. Also: The user must have manage\_orders\_information permission." (`observed-sh@e4984072995bf730a98292a1903de1a49390229a:structures/shopify/dev-access-lines/shopify.dev_md/items.jsonl` /701 and /695). The customer, through the Customer Account API, which offers the same mutations with "Requires the `write_own_subscription_contracts` scope." (/1626 and /1623). The scope's row is EXT-B's, DRA-EXT-69 (DR-EXT-5); the permission is STO's (DRA-STO-16 names it for orders). These lines are outside the CAT selection.
 
 **"Not stated":** Salla's subscription fields (customer, lines, schedule); a subscription contract on Zid and BigCommerce.
 
@@ -54,3 +54,7 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
 
 - **Absent from a complete list:** Zid's webhooks page lists no subscription event (DRE-CAT-25, DRE-CAT-26, DRE-CAT-29); the WC REST controllers name no subscription (DRF-CAT-52, DRS-CAT-13), within their bound: subscriptions come from an extension. These rows now vary.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- The pointer to the scope `write_own_subscription_contracts` is now DRA-EXT-69 (DR-EXT-5), which holds it.

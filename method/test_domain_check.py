@@ -158,7 +158,7 @@ def first_run_fixes():
     check("MUST FAIL (DRC-15): closes_by naming Sharrwah's decision fails the steering check",
           bool(out(r(rule="x", closes_by="Sharrwah's decision"))), True)
     check("MUST FAIL (DRC-15): Sharrwah's decision is no closes_by value",
-          ("Sharrwah's decision" in M.CLOSES_BY, M.CLOSES_BY), (False, ["capture", "law", "market practice"]))
+          ("Sharrwah's decision" in M.CLOSES_BY, M.CLOSES_BY), (False, ["capture", "law"]))
     check("closes_by capture passes the steering check", out(r(rule="x", closes_by="capture")), [])
     check("MUST FAIL: settled_when naming Sharrwah", bool(out(r(rule="x", settled_when="when Sharrwah picks"))), True)
     check("an evidence item in a platform's cell is the platform's words (a list's country)",

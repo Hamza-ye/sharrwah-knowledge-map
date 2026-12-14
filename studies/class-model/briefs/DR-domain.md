@@ -82,7 +82,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 - **Don't pair records by name.** A platform's record that a different party receives isn't the same record as one the merchant receives. Salla's settlement to a dropshipping partner is one example; Shopify's payout to the merchant is another. Keep each in its own place, and say in `notes.md` where they differ.
   - Join only items of the same kind (a record with a record, a field with a field, a permission with a permission) whose own descriptions state the same purpose and the same party. A balance that a platform states is for its own services is not a balance of the merchant's sales. A permission that gates an action is not the field that records who took it.
 - **Nothing from outside the platforms.** No row's text and no `notes.md` names Sharrwah's choices or anything decided for it: Yemen, the founder, a decision by number, the plan's gates, or the subject ids. You state what the platforms hold, and nothing else. The check enforces it.
-- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by` as `capture`, `law` or `market practice`.
+- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by` as `capture` or `law`.
 
 ## What your rows should let a reader answer
 

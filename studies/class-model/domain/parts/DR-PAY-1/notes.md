@@ -50,11 +50,11 @@ The basis names each holder's group (re-based on 13 December). `declared meaning
   - Shopify, Salla and Zid hold a payment transaction, but WooCommerce holds only the refund.
   - Salla records a refund as the payment's status, Shopify as a transaction of its own kind.
   - Salla's `Transaction` and WooCommerce's refund schema have no description of their own, so the row stays role.
-- DRF-PAY-1, DRF-PAY-4, DRF-PAY-9 and DRS-PAY-3 (declared meaning: shopify, salla; role: zid; same): Shopify and Salla describe these items, and Zid is seen only in an instance. DRS-PAY-3 reads Shopify's SUCCESS and Salla's paid as the same state of a payment.
+- DRF-PAY-1, DRF-PAY-4 and DRF-PAY-9 (declared meaning: shopify, salla; role: zid; same): Shopify and Salla describe these items, and Zid is seen only in an instance. DRS-PAY-3 reads Shopify's SUCCESS and Salla's paid as the same state of a payment, by role since the whole review (below).
 - DRF-PAY-3 (role: shopify, zid; same): Shopify's kind and Zid's type, Purchase seen. Only Shopify describes it.
 - DRA-PAY-2 and DRA-PAY-12 (split after the review: a refund that records who created it is not a permission that gates refunds):
   - DRA-PAY-2 (declared meaning: shopify, woocommerce; same): Shopify's refund names "The staff member who created the refund", WooCommerce's the user who created it. WooCommerce does not state that the user is staff.
-  - DRA-PAY-12 (role: salla, zid; same): Salla's staff permission `order_refund_payment`, labeled order refund payment, and Zid's `refund.zidpay.transactions`, Refund transactions. A permission's label names it and declares no meaning to join on, as DR-EXT-3 reads its permission rows, so the join is by role. Salla's `order_refund_payment` is written here only; DRA-EXT-11 no longer cites it.
+  - DRA-PAY-12 (role: salla, zid; same): Salla's staff permission `order_refund_payment`, labeled order refund payment, and Zid's `refund.zidpay.transactions`, Refund transactions. A permission's label names it and declares no meaning to join on, as DR-EXT-3 reads its permission rows, so the join is by role. Salla's `order_refund_payment` is written here only. Since the whole review the row also holds Shopify and Zid's second permission (below).
 - DRF-PAY-69 to DRF-PAY-71 (Zid alone, seen in an instance): Zid's transaction names the deposit it is paid out in (`depositNumber`, Shopify's counterpart being on the balance movement, DRF-PAY-26), a refund status of its own, and a suspicion flag. All three were null or false on the one transaction seen.
 - DRT-PAY-3 (role: shopify, woocommerce; same): Shopify's manual setting is a statement, but WooCommerce's flag is seen only in an instance.
 - DRR-PAY-1 (declared meaning: salla, zid; same): both state that a refund needs enough balance in the merchant's account.
@@ -76,7 +76,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 - DRR-PAY-57, DRR-PAY-58, DRA-PAY-13 and DRA-PAY-14 (Shopify alone): the authorization period, the capture sent to the acquirer, Shopify routing each payment to a processor as the merchant's agent, and Shopify as a registered payment facilitator acting for the acquirer.
 - DRR-PAY-59 (BigCommerce alone): a transaction recorded through the Transactions API names its provider only if the provider is configured, for the order's channel and currency, when it is created.
 - DRQ-PAY-5 (BigCommerce): BigCommerce states its responsibility for payment data ends at the payment processor.
-- Left, though the rows hold them: Shopify's manual capture statement (DRT-PAY-3 holds Shopify's cell), and Shopify's refund permission `REFUND_ORDERS`, already written in DRA-EXT-11. WooCommerce's refunded and partially refunded order statuses are the order's (DRS-ORD-6).
+- Left, though the rows hold them: Shopify's manual capture statement (DRT-PAY-3 holds Shopify's cell), and Shopify's refund permission `REFUND_ORDERS`, then written in DR-EXT-3 (now in DRA-PAY-12, below). WooCommerce's refunded and partially refunded order statuses are the order's (DRS-ORD-6).
 
 ## Questions
 
@@ -119,3 +119,9 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - Label rule: Salla moves to `role` in DRF-PAY-1 and DRF-PAY-4, established to inferred.
 - DRR-PAY-3: BigCommerce's refunds against orders with settled payments (BC-S-0120), `role` with Shopify; inferred now. DRA-PAY-17 (new): the merchant issues a refund in the control panel, the Refunds API or at the gateway (BC-S-0119). DRQ-PAY-7 (new quality): raw card data is handled on a separate PCI-compliant payments server (BC-S-0139).
 - New rows whose status is open: DRA-PAY-17.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRA-PAY-12** is now the one row for refunding an order under a staff permission: Shopify's `REFUND_ORDERS` ("Refund to original payment") and Zid's `zidpay.request.refunds` ("Request a Refund", from the dashboard's store-permissions list) moved here from DR-EXT-3, whose refund row is removed. `role: shopify, salla, zid, woocommerce`, `differ`. Zid's cell cites two items from two of its own lists: `zidpay.request.refunds` (store-permissions, "Request a Refund") and `refund.zidpay.transactions` (docs.zid.sa's permission table, "Refund transactions"). No source states whether they are one permission or two; read as two (a reading), since their keys and labels differ, one requesting a refund and one refunding transactions.
+- **DRS-PAY-3:** Salla's `paid` is described only as "Payment is paid.", which repeats the value's name. No other Salla description of the value is held, so Salla joins by `role`; with Shopify alone described, the row is `role: shopify, salla, zid`.
+- **DRS-PAY-2** (the coordinator, after the whole review): Shopify's `PENDING` is described only as "The transaction is pending." and Salla's `pending` as "Payment is pending.", each repeating the value's name, as DRS-PAY-3's `paid` does. Neither is a description to join on, so the row is `role: shopify, salla`. The template's example in `method/domain_merge.py` makes the same join, and is moved to `role` with it.

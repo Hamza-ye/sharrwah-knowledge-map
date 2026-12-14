@@ -97,3 +97,7 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - DRF-PAY-49 and DRF-PAY-50: WooCommerce stays `not held`: its amounts are string fields of their records, and its currency the order's (DRF-ORD-12).
 - DRT-PAY-11: BigCommerce's description of a transactional currency (BC-S-0402) beside its instance. DRR-PAY-89 (new): a currency other than the default needs a multi-currency compatible gateway (BC-S-0404). BC-S-0399 (where currencies are added) is read and left.
 - New rows whose status is open: DRR-PAY-89.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRR-PAY-50** now holds Zid beside Salla: Zid's "Automatically adjust currencies based on customer location for a smooth and professional buying experience.", with the plans its entry names, moved from DR-MKS-1, whose setting row for it is removed. Salla states that the store's currency shown to the customer depends on the customer's location, not on the default currency in the store's settings; Zid states that currencies adjust to the customer's location. `declared meaning: salla, zid`, `same` (a reading: both state the currency shown follows the buyer's location; Zid's is a plan-gated feature, Salla's a statement of how the store behaves). Shopify's local currencies by region (DR-MKS-1's DRT-MKS-4) are a market's setting and are not joined.

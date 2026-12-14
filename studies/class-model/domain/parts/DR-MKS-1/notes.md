@@ -55,7 +55,7 @@ This run asks only what the platforms' markets state about payments. Later runs 
 
 # The market beyond payments (part MKS, run sheet `DR-run-mks.md`)
 
-This run adds the market at large. It rewrites no earlier row: DR-MKS-1's record row, DRR-MKS-1 to DRR-MKS-5, DRA-MKS-1 and DRT-MKS-1 stand as the earlier runs wrote them, with their ids. New rows: DRF-MKS-1 to DRF-MKS-10, DRS-MKS-1 and DRS-MKS-2, DRE-MKS-1 to DRE-MKS-4, DRT-MKS-2 to DRT-MKS-18, DRR-MKS-6 to DRR-MKS-15, DRA-MKS-2, DRQ-MKS-1, and the five rows of `references.tsv` (the axis "market scope").
+This run adds the market at large. It rewrites no earlier row: DR-MKS-1's record row, DRR-MKS-1 to DRR-MKS-5, DRA-MKS-1 and DRT-MKS-1 stand as the earlier runs wrote them, with their ids. New rows: DRF-MKS-1 to DRF-MKS-10, DRS-MKS-1 and DRS-MKS-2, DRE-MKS-1 to DRE-MKS-4, DRT-MKS-2 to DRT-MKS-17 (and one more, since moved to DR-PAY-5: see the corrections after the whole review), DRR-MKS-6 to DRR-MKS-15, DRA-MKS-2, DRQ-MKS-1, and the five rows of `references.tsv` (the axis "market scope").
 
 ## Identifiers used (`select/mks.tsv`)
 
@@ -67,7 +67,7 @@ This run adds the market at large. It rewrites no earlier row: DR-MKS-1's record
 
 ## cap_ids (a reading)
 
-This run's rows serve, beyond `CM-MKS-001` and `CM-MKS-003`: `CM-MKS-005` and `CM-MKS-006` (the market's currency, DRT-MKS-2 to DRT-MKS-5), `CM-MKS-009` (the countries and cities a market names, DRF-MKS-1; the store's countries, DRT-MKS-15, DRT-MKS-16), `CM-ONB-001` (the store's home country, DRR-MKS-11), `CM-MKS-004` (the buyer's location, DRT-MKS-10, DRT-MKS-17, DRT-MKS-18) and `CM-CHN-007` (BigCommerce's storefront channel, by role). The record row's `cap_ids` are left as the earlier run wrote them (no rewrite); the coordinator may add these at the merge.
+This run's rows serve, beyond `CM-MKS-001` and `CM-MKS-003`: `CM-MKS-005` and `CM-MKS-006` (the market's currency, DRT-MKS-2 to DRT-MKS-5), `CM-MKS-009` (the countries and cities a market names, DRF-MKS-1; the store's countries, DRT-MKS-15, DRT-MKS-16), `CM-ONB-001` (the store's home country, DRR-MKS-11), `CM-MKS-004` (the buyer's location, DRT-MKS-10, DRT-MKS-17; Zid's currency by the buyer's location, now DR-PAY-5's DRR-PAY-50) and `CM-CHN-007` (BigCommerce's storefront channel, by role). Since the whole review the record row's `cap_ids` name them.
 
 ## Counts
 
@@ -116,13 +116,13 @@ This run's rows serve, beyond `CM-MKS-001` and `CM-MKS-003`: `CM-MKS-005` and `C
 - DRF-MKS-1 is established (Shopify and Salla declare it; Zid by role).
 
 **2. The values a market sets, and how they relate to the store's.**
-- Currency: established (DRT-MKS-2); Salla's other currencies per market (DRT-MKS-3); Shopify's local currencies, rounding and tax and duty inclusion (DRT-MKS-4 to DRT-MKS-6). Shipping: established (DRT-MKS-7). Languages: established (DRT-MKS-22). Prices: DRT-MKS-19 (varies). Salla: sign-in options (DRT-MKS-8), the markets a feature is offered in (DRT-MKS-9), the theme (DRT-MKS-24), the tax profile (DRF-MKS-8). Shopify: the return policy (DRF-MKS-9), a field's value per market (DRT-MKS-23). Each platform's own list of what a market sets apart: DRR-MKS-8 (varies).
+- Currency: DRT-MKS-2 (varies since the whole review: WooCommerce holds no market); Salla's other currencies per market (DRT-MKS-3); Shopify's local currencies, rounding and tax and duty inclusion (DRT-MKS-4 to DRT-MKS-6). Shipping: DRT-MKS-7 (varies, as DRT-MKS-2). Languages: DRT-MKS-22 (varies, as DRT-MKS-2). Prices: DRT-MKS-19 (varies). Salla: sign-in options (DRT-MKS-8), the markets a feature is offered in (DRT-MKS-9), the theme (DRT-MKS-24), the tax profile (DRF-MKS-8). Shopify: the return policy (DRF-MKS-9), a field's value per market (DRT-MKS-23). Each platform's own list of what a market sets apart: DRR-MKS-8 (varies).
 - How a market's value relates to the store's: Salla's market inherits the store's sign-in defaults until its own are saved (DRT-MKS-8); Shopify's market inherits its parent market's shipping where it sets none (DRR-MKS-14); a Shopify translation with no market applies in every market (DRR-MKS-22); a Zid market's prices are copied from the main market, converted at the exchange rate, or entered by hand, and Shopify's are fixed or relative (DRT-MKS-19); BigCommerce falls back to the catalog price (DRR-MKS-17); Shopify's backup region starts as the store's home country (DRR-MKS-11). For WooCommerce, where no market record is held in what this run read: not stated.
 
 **3. What a market holds of its own.** Its products (DRF-MKS-12, established) and prices (DRF-MKS-13, established); a catalog applying to markets (DRF-MKS-11, inferred; Shopify and BigCommerce); a domain (DRF-MKS-15, established; Zid not stated); a web presence of its own (DR-MKS-3, inferred; Shopify and BigCommerce); languages (DRT-MKS-22, established; Zid not stated); Salla's branches (DRF-MKS-7) and tax profile (DRF-MKS-8).
 
 **4. States and bounds.** Active (DRS-MKS-1, established) and draft (DRS-MKS-2, inferred: Shopify, Zid, and BigCommerce's prelaunch by role), on DRF-MKS-3 (established); BigCommerce's storefront channel is also inactive, archived, deleted or terminated, and moves from deleted to terminated after a 90-day grace period (DRS-MKS-6 to DRS-MKS-10, BigCommerce only). How many markets a store may have: DRR-MKS-10 (varies: Salla a limit of 10 in one store's feature entry, Zid by plan, up to five on the professional plan); BigCommerce's storefronts per plan, its market by role: 4, 5, 8 and 15 can be added on Core, Growth, Scale and Performance, at $30, $50, $100 and $100 each (DRT-MKS-14; plan-comparison items.jsonl /1 and /2); Shopify's: not stated in what this run holds, though two development stores' markets entitlements differ by plan (DRT-MKS-14). The plan gates: DRT-MKS-14 (varies). Salla bounds a market's places (DRR-MKS-9) and, with tax by market country, gives each market one country (DRR-MKS-15); BigCommerce bounds a storefront to 5 locales (DRR-MKS-21).
-- Open rows among those named here: DRF-MKS-2, DRF-MKS-6 to DRF-MKS-9, DRS-MKS-6 to DRS-MKS-10, DRR-MKS-6, DRR-MKS-7, DRR-MKS-9, DRR-MKS-11 to DRR-MKS-15, DRT-MKS-3 to DRT-MKS-6, DRT-MKS-8 to DRT-MKS-13, DRT-MKS-15 to DRT-MKS-18, DRA-MKS-2.
+- Open rows among those named here: DRF-MKS-2, DRF-MKS-6 to DRF-MKS-9, DRS-MKS-6 to DRS-MKS-10, DRR-MKS-6, DRR-MKS-7, DRR-MKS-9, DRR-MKS-11 to DRR-MKS-15, DRT-MKS-3 to DRT-MKS-6, DRT-MKS-8 to DRT-MKS-13, DRT-MKS-15 to DRT-MKS-17, DRA-MKS-2.
 
 ## Statements read (this run, `select/mks-MKS-statements.tsv`, 382 rows)
 
@@ -155,3 +155,10 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Absent from a complete list:** WooCommerce in DRF-MKS-1, DRF-MKS-3, DRF-MKS-4 and DRS-MKS-1 (no market in the WC REST controllers). These rows now vary.
 - **New rows:** DRR-MKS-23, Shopify: selling in local currencies needs a country selector (037 help L10); DRE-MKS-14, BigCommerce: a channel's currency updated (087 L486), the channel read as the market by role as in DRE-MKS-11.
 - BigCommerce's channel statements (022 L9, L13, L17; 087 L50) are the sales channel's, DR-CHN-1's: not written here. DRE-MKS-1 already cites 087 L50; BigCommerce stays in role there (its description speaks of a channel).
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **WooCommerce absent from the market's settings.** WooCommerce's cells of DRF-MKS-1, DRF-MKS-3, DRF-MKS-4, DRF-MKS-12, DRF-MKS-13 and DRS-MKS-1 are `market | absent from a complete list at its commit`, against WC_REST_Setting_Options_Controller's schema (L169), which names no market. DRT-MKS-2 (the market's currency) and DRT-MKS-7 (the market's own shipping settings) left WooCommerce `not held`; they now cite the same list, and compute varies. Zid's cell of DRT-MKS-7 stays `not held`: Zid's OpenAPI set is complete per page only, and no held docs.zid.sa page documents a market operation (Zid's markets are seen in instances), so no list supports an absence.
+- **Zid's currency by the buyer's location moved.** Zid's "Automatically adjust currencies based on customer location" is now in DR-PAY-5's DRR-PAY-50, beside Salla's statement that the currency shown follows the buyer's location (the run sheet gives the store's currencies to DR-PAY-5). Shopify's `MarketCurrencySettings.localCurrencies` (DRT-MKS-4) is a market's setting, by region, and stays apart: its description states conversion for each buyer by region, not a store-wide rule.
+- **DRS-MKS-7 and DRS-MKS-8** stay the storefront channel's, the record's BigCommerce root. BigCommerce's page 022 also lets marketing, marketplace and pos channels be archived or deleted (L71): those are now DR-CHN-1's DRS-CHN-7 and DRS-CHN-8.
+- **cap_ids:** the record now names CM-MKS-004, CM-MKS-005, CM-MKS-006, CM-MKS-009, CM-ONB-001 and CM-CHN-007, which this file says its rows serve, each among MKS's (`select/mks-parts.tsv`).

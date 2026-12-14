@@ -68,3 +68,8 @@ None for the store. See DR-STO-1's notes for the verification workflow.
 The review's findings (`review/sto-ext.tsv`) on this record were applied as `review/sto-ext-corrections.tsv` lists them:
 - DRS-STO-7 keeps BC-S-0329, the one statement the two parts read two ways: its own description states the store's cancellation. Its text now says the source is an app webhook topic; DR-EXT-5's DRE-EXT-24 drops it.
 - The axes: WooCommerce's operating model and tenancy relation are rewritten to what newly cited lines state (the install routine and the Blueprint import check no longer cited); BigCommerce's tenancy relation cites the Account Stores and Account Users rows beside `account_uuid`.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRE-STO-1** names DR-CFG-1's DRE-CFG-1 (BigCommerce's `store/information/updated`, on the store's settings) in its text, and DRE-CFG-1 names it. They are not joined: Shopify's topic has no description held, and a join of the two is the coordinator's ruling.
+- **cap_ids:** CM-ACC-006 stays out: it is CFG's in `select/cfg-parts.tsv`, not among STO's.

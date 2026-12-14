@@ -6,7 +6,7 @@ From `select/cat.tsv`, part CAT:
 - Shopify: `admin-graphql-schema/2026-10:Product` and `ProductStatus` (hops 0), with `Publication`, `ResourcePublicationV2`, `CombinedListing`, `ProductBundleComponent` and `TaxonomyCategory` one hop away; the delivery `products/update`; the topics `products/create`, `products/delete`, `product_listings/add|update|remove` (cli-webhook-topics).
 - Salla: `GET /products/{product}` (component `ProductDetails`, cited at that operation throughout), `GET /products/tags` (`ProductTag`), `GET /reservations` (`Reservation`), `POST /products/{product}/status`; the answers `GET api.salla.dev/admin/v2/products` and `/products/types`; the deliveries `product.created|updated|deleted`; the topics of `partner@en`.
 - Zid: `056-docs.zid.sa` (`GET /v1/products/`, `ProductItemObject`, cited throughout), `013-docs.zid.sa` (`POST /v1/products/`, its request and its operation text); the answer `GET hermod.zid.sa/v1/products/`; the webhooks page `070-docs.zid.sa`.
-- WooCommerce: `WC_REST_Products_Controller` (its item schema), `wc_get_product_types`, `wc_get_product_visibility_options`, `WC_REST_Product_Tags_Controller`, the topic map `WC_Webhook::get_default_topic_hooks` (cited as a stated list, never for absence).
+- WooCommerce: `WC_REST_Products_Controller` (its item schema), `wc_get_product_types`, `wc_get_product_visibility_options`, `WC_REST_Product_Tags_Controller`, the topic map `WC_Webhook::get_default_topic_hooks` (cited as stated on a page, never for absence: it is not a complete list).
 - BigCommerce: the page `rest/admin/catalog/products.md` (headings only; its fields are not held).
 - Statements of `select/cat-CAT-statements.tsv`, cited by their cite_key in the rows.
 
@@ -104,3 +104,9 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **BigCommerce's product fields** (088 L986-L1046, the fields whose change fires `store/product/updated`, listed by name only), by role: Visibility (DRF-CAT-1, a reading: a visibility flag beside Zid's published flag), Product Type (DRF-CAT-4), Categories (DRF-CAT-7), Brand ID (DRF-CAT-8), Price (DRF-CAT-14), Sale Price (DRF-CAT-16), Order Quantity Minimum and Maximum (DRR-CAT-4). Stock and cost are DR-INV's (DRF-INV-4, DRF-INV-39, DRF-INV-40). Left at their keys, with no row of their own: Retail Price, Related Products, Tax Class ID, Fixed Cost Shipping Price, Is Free Shipping, Is Preorder Only, Preorder Message and the value fields no row names.
 - **New row:** DRA-CAT-4, the storefront gets product pricing through BigCommerce's REST Storefront API with no scope (035 L11).
 - Statements left as they were: BigCommerce's Catalog and Storefront Product settings (040 L16, L27) name a settings resource and none of its settings.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRT-CAT-1** is the one row for WooCommerce's `woocommerce_downloads_grant_access_after_payment`; DR-ORD-1's row for the same setting, at overlapping lines, is removed and DR-ORD-1's notes point here.
+- **WooCommerce's topic map** is not a complete list (`select/complete-lists.tsv`): DRE-CAT-1 to DRE-CAT-5 now read `stated on a page`. None rested on an absence.
+- **DRF-CAT-11:** Zid's `group_products` is described as "Grouped-product data or identifier associated with this product; otherwise, null.", which does not state that the product is made of the products it names. Zid joins by `role`; with Shopify alone described, the row is `role: shopify, salla, zid, woocommerce`.

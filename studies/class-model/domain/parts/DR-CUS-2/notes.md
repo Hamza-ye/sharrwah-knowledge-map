@@ -72,3 +72,7 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Absent from a complete list:** DRF-CUS-33 and DRF-CUS-34, WooCommerce (no customer group or segment in the WC REST controllers). Both now vary.
 - **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-33 and DRF-CUS-35.
 - **New row:** DRA-CUS-7, an app reads and changes BigCommerce's segments under the Customers scope (025 L51); the scope's own row is EXT-B's.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRR-CUS-13:** WooCommerce's cell is `customer group | absent from a complete list at its commit`, at WC_REST_Customers_Controller's schema (L48), as in DRF-CUS-33 and DRF-CUS-34 of this record. The row computes varies.

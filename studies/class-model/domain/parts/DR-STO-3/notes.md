@@ -68,3 +68,7 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 
 - DRA-STO-125 (new): only the store owner enables MCP on a store (BigCommerce, BC-S-0344), which this record's notes named as uncited.
 - New rows whose status is open: DRA-STO-125.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **cap_ids:** unchanged. The review counts CM-STF-006 among the capabilities this file says the record serves; this file says the record does not serve it (sales credited to staff are a field of the order).

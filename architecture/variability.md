@@ -168,7 +168,7 @@ Read after the order's review and its corrections. The statuses are the merge's,
 - **What a status carries, at the regional platforms:**
   - the buyer's cancel and edit windows (DRT-ORD-5, DRT-ORD-6; DRR-ORD-16, DRR-ORD-17);
   - stock returned at chosen statuses (DRT-ORD-9);
-  - downloads (DRT-ORD-12, WooCommerce);
+  - downloads (DRT-CAT-1, WooCommerce);
   - the invoice, created at completed or restored (DRR-ORD-31);
   - notifications (DRT-ORD-8);
   - the carrier moving the order's status from the shipment's (DRT-ORD-10, DRT-ORD-506, DRA-ORD-8);
