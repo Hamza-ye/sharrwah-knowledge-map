@@ -153,16 +153,24 @@ The held pass's second stage, the qualities pass, the omission review and the fi
 5. events and extension points: how apps and providers plug into the class's slots;
 6. configuration: how a setting is held for a store, varied per market and limited per plan (S-02's D6; plans and prices are the founder's).
 
-Each first decision keeps open what a subject not yet run will decide (`studies/subjects/subjects.tsv` gives each subject's question; which subjects each decision meets is a reading of those questions):
+Each first decision keeps open what a subject not yet run will decide in the model, and leaves to a country's boundary what is filled when the country is entered (the founder, 14 December; `studies/subjects/subjects.tsv` gives each subject's question; which subjects each decision meets is a reading of those questions):
 
-| First decision | Subjects it meets | Kept open until they run |
-| --- | --- | --- |
-| 1. How stores are kept apart, and where their data lives | S-08 | where data lives and is processed, and under which law |
-| 2. Identity and permissions | S-07 | who verifies sellers, and how |
-| 3. Money records and currency | S-04, S-05, S-09, S-11 | what identifies a currency (unless section 7's first decision stands); the payment, tax and charge records' own fields |
-| 4. Markets and the seller's country | S-03, S-07 | the contracting company in each market; which countries are served |
-| 5. Events and extension points | S-04, S-10 | how a payment provider or a courier connects, and what happens when one fails |
-| 6. Configuration | S-11 | what Sharrwah charges, and each plan's limits (plans and prices are yours) |
+| First decision | Subjects it meets | What the subject still decides in the model, kept open until it runs | What is filled at a country's boundary when the country is entered |
+| --- | --- | --- | --- |
+| 1. How stores are kept apart, and where their data lives | S-08 | where each store's data is placed and processed, bound when the store is created | which region a country's stores use, under its law |
+| 2. Identity and permissions | S-07 | nothing: the verification record and its states are read in the domain's records (DR-STO-1, and the store's run) | who verifies sellers, and screens them, in that country |
+| 3. Money records and currency | S-04, S-05, S-09, S-11 | the invoice record and its submission states, as tax authorities require (S-05). The payment and charge records are read in the domain's records; the currency record is section 7's | the country's payment providers, its tax authority's adapter, its currencies, and how Sharrwah's charges are collected there |
+| 4. Markets and the seller's country | S-03, S-07 | nothing: the business entity on the store and the order is read in the domain's records | the contracting company, and whether the country is served |
+| 5. Events and extension points | S-04, S-10 | nothing: the provider's and the courier's ports, and what happens when one fails, are read in the domain's records (DR-EXT-2; the order's ORD-B) | which providers and couriers plug into those ports |
+| 6. Configuration | S-11 | nothing: plans and their limits as configuration are read in the domain's records (DR-CFG-2) | what Sharrwah charges, and how it is collected (plans and prices are yours) |
+
+**Entering a country** (the founder, 14 December; `founder-decisions.tsv`). A country is entered the way the class's global references enter one: by adding its adapters and settings at the platform's boundary. No store, order or payout in another country notices it, and at most the team at that boundary makes the links.
+- **The established practice behind it:**
+  - each country's slot is a port in the core, and the country's provider, courier, tax authority or verifier is an adapter behind it (Cockburn 2005, ports and adapters);
+  - what a country decides is hidden behind its own module (Parnas 1972);
+  - a country is set up by settings bound when it is entered, not by a release (section 4).
+- **Its check:** a dependency rule that no core module depends on a country's adapter, as Shopify enforces boundaries between its own components (its engineering writing, section 1). Until code exists, this is a review rule; from the first code, it is a test (section 4, condition 5).
+- **What follows for the subjects:** only where a subject's answer changes a record's shape or states, a module, or a binding time does it stay on the model's path: S-08, then S-05. What fills a slot in a country is an arrangement made when the country is entered, the last of the work's concerns. S-06 (licences) is such an arrangement.
 
 **Then the parts,** in the order of their dependencies, the coordinator's own rule: those whose data the others refer to come first. A part waits for the subjects that cover its open questions. The order is set when the candidate parts are known, and it comes to you in the first report. By the model's areas:
 - the parts that hold payments (PAY) after S-04;
@@ -207,7 +215,7 @@ This guards both failures: an option closed by a default nobody examined, and on
 
 - **Quality scenarios.** Your order (trustworthiness; then coherence and user experience; then performance; then completeness, read as what each release delivers, never what the model covers) is a ranking. Architecture needs measurable scenarios. Each quality gets scenarios with a stimulus, the conditions it comes in, a response and a measure, in a utility tree (Kazman, Klein & Clements 2000). Each leaf is rated twice: how much it matters, by your order, and how hard it is to meet, by engineering's estimate. The design and the evaluation start with the leaves high on both. The tree is written before the first decision, and comes to you with the first report. Each measure is engineering's assumption, marked as one, like the bands. A measure that would become a promise to merchants, such as an uptime, comes to you.
 - **Scale bands.** Until the founder gives numbers, engineering states its bands (stores, orders a day, catalogue size, markets per store), each an assumption, marked, with the decisions it touches.
-- **Evaluation at milestones.** After the cross-cutting decisions, and after each group of parts, the architecture as a whole is walked through the scenarios. The walk is made by an agent that made none of the architecture. It records risks, non-risks, sensitivity points and trade-offs. The plan's change scenarios are walked too: a second market, the company based elsewhere, the first market dropped (`PLAN.md`, section 6, step 7), and regional fit's: a market's local payment provider or courier plugs into its slot with no change to the core. Three more come from what the domain's records show varying across the class (`architecture/variability.md`). Each is about stores differing from each other, in any country:
+- **Evaluation at milestones.** After the cross-cutting decisions, and after each group of parts, the architecture as a whole is walked through the scenarios. The walk is made by an agent that made none of the architecture. It records risks, non-risks, sensitivity points and trade-offs. The plan's change scenarios are walked too: a second market, entered by adding its adapters and settings at the boundary, with no store, order or payout in another country noticing it (section 3, "Entering a country"); the company based elsewhere; the first market dropped (`PLAN.md`, section 6, step 7), and regional fit's: a market's local payment provider or courier plugs into its slot with no change to the core. Three more come from what the domain's records show varying across the class (`architecture/variability.md`). Each is about stores differing from each other, in any country:
   - a store whose order workflow differs from the next store's sets it up itself: its own statuses, or a step such as a confirmation before shipping. The core lifecycle doesn't change, and no other store is affected;
   - a store whose money takes another path is set up with no change to the order or the transaction: cash on delivery through its own carrier, or a provider that pays it directly;
   - a store connects an outside system, such as its accounting, a courier or its own warehouse, through the platform's events and extension points, with no change to the core.
