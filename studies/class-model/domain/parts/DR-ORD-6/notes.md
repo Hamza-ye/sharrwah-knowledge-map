@@ -14,16 +14,16 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 
 ## Counts
 
-- Rows: 1 record, 17 fields, 5 states, 12 events, 4 settings, 4 rules, 3 actors, 3 qualities.
+- Rows: 1 record, 17 fields, 5 states, 12 events, 4 settings, 5 rules, 3 actors, 3 qualities (DRR-ORD-530 added after review).
 - Class items Shopify alone holds: 23 rows (DRF-ORD-543 to DRF-ORD-548, DRS-ORD-527 to DRS-ORD-531, DRE-ORD-532 to DRE-ORD-540, DRA-ORD-508, DRA-ORD-509, and the record's Shopify reverse types within DRF-ORD-538).
 - Extract rows cited here: 61. Left at their keys: Zid's product, order product, inventory and consignee city sub-objects (about 150 rows), the response envelopes; Shopify's `ExchangeLineItem`, `ExchangeV2Additions`, `ExchangeV2Returns` amounts, `SuggestedReturnRefund` (deprecated) and `SuggestedReturnFinancialOutcome` members, `ReturnLineItemType` (the interface repeating `ReturnLineItem`), `ReverseFulfillmentOrderLineItem` and `ReverseDeliveryLineItem` dispositions, the deprecated `ReturnReason` enum, `ReturnShippingFee.finalizedTaxAmountSet`; every delivery payload field below its root.
 
 ## Readings, for the review
 
-- **Root types:** Shopify `Return`, "the intent of a buyer to ship one or more items from an order back to a merchant"; Salla a shipment of type `return`, "The shipment is of return type." (the return shipment is the record; no return request record is in Salla's selection); Zid `OrderReversePresenter`, the answer of Create Reverse Orders; BigCommerce returns, enabled per store, stated on a help page. Basis `declared meaning: shopify, salla; role: zid, bigcommerce`, meanings `differ`: Shopify's return is the buyer's intent; Salla's is the carriage back; Zid's reverse order is a request carrying a consignee, a waybill and a refund.
+- **Root types:** Shopify `Return`, "the intent of a buyer to ship one or more items from an order back to a merchant"; Salla a shipment of type `return`, "The shipment is of return type." (the return shipment is the record; no return request record is in Salla's selection); Zid `OrderReversePresenter`, the answer of Create Reverse Orders; BigCommerce returns, enabled per store, stated on a help page. Basis, after review, `declared meaning: shopify; role: salla, zid, bigcommerce`, meanings `differ` (Salla's item is a value of the shipment's field, not a record's own description): Shopify's return is the buyer's intent; Salla's is the carriage back; Zid's reverse order is a request carrying a consignee, a waybill and a refund.
 - **DRF-ORD-533** (`declared meaning: shopify, zid`, `same`), **DRF-ORD-536** (`declared meaning: shopify, zid; role: bigcommerce`, `same`; Shopify's reason is per line, from the platform's library; Zid's per reverse order), **DRF-ORD-538** (`declared meaning: shopify, salla; role: zid`, `same`).
 - **DRF-ORD-537**, `differ`: Zid's `shipment_status` is the reverse shipment's status, not a status of the request.
-- **DRT-ORD-510**, `role: shopify, bigcommerce`, `differ`: Shopify's reasons are definitions of the platform's taxonomy (one store's form shows 10, e.g. Changed my mind); BigCommerce's are the store's, with defaults it can reset.
+- **DRT-ORD-510**, after review `declared meaning: bigcommerce; role: shopify`, `differ`: Shopify's reasons are definitions of the platform's taxonomy (one store's form shows 10, e.g. Changed my mind); BigCommerce's are the store's, with defaults it can reset.
 - **DRA-ORD-507**, `role: shopify, woocommerce`, `differ`: a buyer's return (Shopify) and a buyer's withdrawal request (WooCommerce) are not the same request.
 - **Not paired by name:** Salla's order statuses `restored` and `restoring` (مسترجع, قيد الإسترجاع; `SA-C-041/boundary/SA-S-2680`, `SA-S-2681`) are the order's custom statuses, DR-ORD-1's (ORD-A), not the return's.
 
@@ -45,7 +45,7 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 
 **Question 5.** The place returned items go to: Zid's inventory location (DRF-ORD-539); Zid lets the merchant choose a return carrier (a plan feature, `ZD-I-0208`, not written: its `cite_key` is the same line as DRT-ORD-501's Zid key, and the merge refuses one key in two parts' settings). Only some carriers support returns on Zid (DRR-ORD-511).
 
-**Question 6, rules and bounds.** DRR-ORD-510 to DRR-ORD-513; text limits on Shopify's return notes (DRQ-ORD-501 to DRQ-ORD-503). Zid's 30-day limit on refunds (`ZD-C-002/decides/ZD-S-0539`) and its rule that the refund method follows the order's payment method (DRR-PAY-4) are money's. Numbering (Shopify's `Return.name`) is left at its key; how long returns are kept: not stated.
+**Question 6, rules and bounds.** DRR-ORD-510 to DRR-ORD-513, DRR-ORD-530 (BigCommerce translates its default return reasons and actions per storefront, not customised ones); text limits on Shopify's return notes (DRQ-ORD-501 to DRQ-ORD-503). Zid's 30-day limit on refunds (`ZD-C-002/decides/ZD-S-0539`) and its rule that the refund method follows the order's payment method (DRR-PAY-4) are money's. Numbering (Shopify's `Return.name`) is left at its key; how long returns are kept: not stated.
 
 **Question 7, cash on delivery.** The return holds nothing of it in any platform's selected sources: not stated.
 
@@ -60,3 +60,9 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 - **The reverse fulfilment order and the reverse delivery** (Shopify `ReverseFulfillmentOrder`, `ReverseDelivery`, each with its own id and states CANCELED, CLOSED and in progress): held here within DRF-ORD-538.
 - **The exchange** (Shopify `ExchangeV2`, with its own id): held here within DRF-ORD-546.
 - **The return reason definition** (Shopify's taxonomy, each with an id and handle): held here as DRF-ORD-536 and DRT-ORD-510.
+
+## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+
+- DR-ORD-6: Salla moves to role; the record's status stays `varies`.
+- DRT-ORD-509: BigCommerce's own phrase is its description, `declared meaning: bigcommerce; role: zid` (now open, not inferred). DRT-ORD-510: `declared meaning: bigcommerce; role: shopify`, `differ`.
+- The re-read of ORD-B's long statements added DRR-ORD-530 (`S02-BC-341`).

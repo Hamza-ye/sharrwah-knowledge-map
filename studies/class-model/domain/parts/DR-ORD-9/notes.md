@@ -16,30 +16,32 @@ CM-SHP-001 (zones and rates), CM-SHP-013 (delivery customization: DRX-ORD-504), 
 
 ## Counts
 
-- Rows: 1 record, 16 fields, 4 events, 2 extension points, 5 settings, 3 rules, 1 quality.
+- Rows: 1 record, 16 fields, 4 events, 2 extension points, 5 settings, 3 rules, 1 quality (after the corrections: one setting removed as written twice, DRT-ORD-529 added).
 - Class items Shopify alone holds: 6 (DRF-ORD-559, DRE-ORD-546, DRE-ORD-547, DRX-ORD-504, DRX-ORD-505, DRR-ORD-514).
 - Extract rows cited here: 55. Left at their keys: Salla's zone country and city sub-fields, fee type and weight unit, routes' list, pagination and error components, branded route pricing, condition operators and values, the delivery promise's location, status, lock and dates; Zid's city fields; WooCommerce's method title, description, order, instance id and settings' sub-fields, and the three tables' columns; Shopify's profile counts and version, `DeliveryProfileItem`, `DeliveryProfileLocationGroup`, `SellingPlanGroup` and the Functions' cart types.
 
 ## Readings, for the review
 
-- **Root types:** Shopify `DeliveryProfile` with `DeliveryZone`; Salla `ShippingZone`; Zid `LegacyDeliveryOptionPresenter`; WooCommerce the zones controller and table; BigCommerce Shipping V2's zones. Basis `declared meaning: shopify; role: salla, zid, woocommerce, bigcommerce`, meanings `differ`: Shopify's zone is a group of countries inside a profile's location group, with rates as method definitions; Salla's zone belongs to one shipping company and holds its fees and cash-on-delivery terms (its events say a zone is created "for a custom shipping company", DRE-ORD-544); Zid's unit is a delivery option with its cities; WooCommerce's a zone with typed locations and methods.
+- **Root types:** Shopify `DeliveryProfile` with `DeliveryZone`; Salla `ShippingZone`; Zid `LegacyDeliveryOptionPresenter`; WooCommerce the zones controller and table; BigCommerce Shipping V2's zones. Basis, after review, `declared meaning: shopify, bigcommerce; role: salla, zid, woocommerce`, meanings `differ` (BigCommerce's page: "The Shipping Zone object and endpoints manage shipping zones within countries."; Salla's `ShippingZone` is described only by its name): Shopify's zone is a group of countries inside a profile's location group, with rates as method definitions; Salla's zone belongs to one shipping company and holds its fees and cash-on-delivery terms (its events say a zone is created "for a custom shipping company", DRE-ORD-544); Zid's unit is a delivery option with its cities; WooCommerce's a zone with typed locations and methods.
 - **DRF-ORD-550**, **DRF-ORD-553**, **DRF-ORD-560**: `differ` (granularity of places; Shopify's conditions apply a rate to an order, Salla's activate a route; a profile's location groups against one store address).
-- **DRF-ORD-551**, `declared meaning: shopify; role: salla, zid, woocommerce, bigcommerce`, `same`. WooCommerce's and BigCommerce's items carry no description the check finds, so they are role.
+- **DRF-ORD-551**, after review `declared meaning: shopify, bigcommerce; role: salla, zid, woocommerce`, `same`: BigCommerce's page describes its methods as managing "shipping rules within Shipping Zones"; WooCommerce's "Shipping method ID." only restates the name.
+- **DRF-ORD-550**, after review `declared meaning: shopify, woocommerce; role: salla, zid`; **DRF-ORD-554**, `declared meaning: shopify, woocommerce; role: zid`; **DRF-ORD-560**, `declared meaning: shopify, woocommerce`, `differ`: WooCommerce's descriptions ("Shipping zone location code.", "Shipping method enabled status.", the store address that "Tax rates and shipping rates will use").
 - **DRF-ORD-552**, `declared meaning: shopify, salla`, `same`: Shopify's rate provider and Salla's "Amount due for shipping services".
 - **DRE-ORD-544, DRE-ORD-545**, `differ`: a Shopify profile against a Salla zone of a custom carrier.
-- **DRT-ORD-515**, `role: salla, zid`, `same`: Salla's delivery promises (plans Pro and Special) and Zid's estimated delivery configuration (the store answered: Professional).
+- **DRT-ORD-515**, `role: salla, zid`, `same`, a reading: both cells are names, Salla's plan feature-list entry and Zid's plan policy key; the setting's own text says so.
+- **DRT-ORD-513** cites, after review, Salla's own description: "Set rules that control what shipping options appear to customers." Zid's shipping-settings statement (`ZD-C-062/where/ZD-S-0855`) also names restrictions per product or region and free-shipping conditions; its one key is cited once, in DR-ORD-10's DRT-ORD-532 (the carriers' priority), because one key is written in one part only.
 
 ## The coordinator's questions
 
 **Question 2.** Zones and rates have no lifecycle states in the records held; whether a rate or method is active is a field (DRF-ORD-554). Events: DRE-ORD-544 to DRE-ORD-547.
 
-**Question 4.** A checkout uses the zones' rates: Shopify's delivery customization function acts on the delivery options offered at checkout (DRX-ORD-504); Salla's routes decide when and how shipping options show at checkout (DRT-ORD-514, DRF-ORD-562, DRF-ORD-564). The option chosen is kept on Shopify's fulfilment order (DRF-ORD-510) and Salla's shipment (DRF-ORD-531).
+**Question 4.** A checkout uses the zones' rates (Salla can hide the express delivery tag there without changing the carrier, DRT-ORD-529): Shopify's delivery customization function acts on the delivery options offered at checkout (DRX-ORD-504); Salla's routes decide when and how shipping options show at checkout (DRT-ORD-514, DRF-ORD-562, DRF-ORD-564). The option chosen is kept on Shopify's fulfilment order (DRF-ORD-510) and Salla's shipment (DRF-ORD-531).
 
 **Question 5, zones, rates and carriers.**
 - Shopify: profiles hold products (DRF-ORD-559) and location groups (DRF-ORD-560); zones are groups of countries (DRF-ORD-550); rates are method definitions with conditions (DRF-ORD-551, DRF-ORD-552, DRF-ORD-553). A buyer can order only to a destination inside a zone (DRR-ORD-514).
 - Salla: a zone is a carrier's coverage with fees, duration and cash-on-delivery terms (DRF-ORD-550, DRF-ORD-552, DRF-ORD-555 to DRF-ORD-558); routes choose which carriers show, by type, priority, conditions and ranking strategy (DRF-ORD-553, DRF-ORD-561 to DRF-ORD-564, DRR-ORD-516).
 - Zid: delivery options with their cities and status (DRF-ORD-550, DRF-ORD-551, DRF-ORD-554); activating a country's currency activates shipping to it (DRR-ORD-515).
-- WooCommerce: zones in order, locations typed postcode, state, country or continent, and methods with settings (DRF-ORD-550, DRF-ORD-551, DRF-ORD-561); the countries shipped to (DRT-ORD-516).
+- WooCommerce: zones in order, locations typed postcode, state, country or continent, and methods with settings (DRF-ORD-550, DRF-ORD-551, DRF-ORD-561); the countries shipped to are MKS's DRT-MKS-15.
 - BigCommerce: zones and methods named on its API page (DR-ORD-9, DRF-ORD-551); their fields are not held in its selected sources.
 
 **Question 6, rules and bounds.** DRR-ORD-514 to DRR-ORD-516; Shopify counts a profile's variants up to 500 (DRQ-ORD-504). Salla's ranking strategies quota and ratio are on the Special plan only (DRF-ORD-564's shape). Zid's shipping and payment restrictions by plan are DRT-EXT-2's (EXT), not written again.
@@ -58,3 +60,11 @@ CM-SHP-001 (zones and rates), CM-SHP-013 (delivery customization: DRX-ORD-504), 
 - **Salla's delivery promise** (`GET /delivery-promises`, each with its own id): held here as DRF-ORD-565.
 - **Shopify's method definition** (`DeliveryMethodDefinition`, with its own id): held here within DRF-ORD-551 to DRF-ORD-554.
 - **The discount** (free shipping rules of Salla, Zid and WooCommerce): no record of this run; no row here.
+
+## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+
+- DR-ORD-9, DRF-ORD-550, DRF-ORD-551, DRF-ORD-554, DRF-ORD-560: the descriptions now in the extract put BigCommerce or WooCommerce in the `declared meaning` group; statuses unchanged.
+- DRT-ORD-513 cites its own description (SA-E-394853c8), not only the page's address.
+- The setting of the countries a store ships to (WooCommerce's `woocommerce_ship_to_countries`) is removed: the check found the same item in MKS's DRT-MKS-15, written earlier.
+- DRR-ORD-515's statement is also cited by MKS's DRR-MKS-17 (the check warns; a statement may support rows of two records).
+- The re-read of ORD-B's long statements added DRT-ORD-529 (`SA-E-8a23f3c2`); Salla's free-shipping setting (`SA-E-5935bc04`) is left as the discount's, as above.

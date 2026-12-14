@@ -18,15 +18,17 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 ## Counts
 
 - Rows: 1 record, 9 fields (DRF-ORD-76 to DRF-ORD-84), 3 states (DRS-ORD-42 to DRS-ORD-44), 9 events (DRE-ORD-16 to DRE-ORD-24), 6 rules (DRR-ORD-20 to DRR-ORD-25), 5 settings (DRT-ORD-15 to DRT-ORD-19), 3 extension points (DRX-ORD-3 to DRX-ORD-5).
-- Class items Shopify alone holds: 9 (DRS-ORD-43, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-20, DRR-ORD-22, DRR-ORD-23, DRT-ORD-17, DRX-ORD-3).
+- Class items Shopify alone holds: 10 (DRS-ORD-43, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-20, DRR-ORD-22, DRR-ORD-23, DRR-ORD-37, DRT-ORD-17, DRX-ORD-3).
 - Extract rows: by source (a reading) about 1,787; 63 are cited; about 1,724 stay at their keys: the Checkout API's cart components repeated by each of its six operations, the delivery rows of checkouts and carts, the functions' shop and localization inputs, Zid's notification-message validator (065), the storefront answers of Salla's and Zid's carts, and the Store API's address and image schemas.
 
 ## Readings, for the review
 
 - The records under the grouping, kept apart: Shopify's `AbandonedCheckout` (a checkout the buyer left, with contact information), `Abandonment` (a customer's abandoned browse, cart or checkout, with its emails) and the Storefront API's `Cart` (a live cart); Salla's abandoned cart and the Checkout API's cart; Zid's abandoned cart; WooCommerce's session row and the Store API's cart; BigCommerce's carts (pages only). Basis `role`, meanings `differ`.
 - `declared meaning`, `same`: DRF-ORD-78, DRF-ORD-79, DRF-ORD-81 (Zid's order id, joined by role), DRF-ORD-83, DRE-ORD-21, DRE-ORD-24.
-- `differ`: DRF-ORD-77 (Shopify's abandoned checkout total includes shipping, taxes and tips; Salla's is the items' prices), DRF-ORD-80 (Shopify: browse, cart or checkout; Zid: the checkout step), DRF-ORD-82 (an email state against a count), DRS-ORD-42 (Salla's active abandoned cart, Shopify's abandonment types, BigCommerce's hour without change).
-- Mixed or `role`: DRF-ORD-76 (Salla's and WooCommerce's carry no description), DRS-ORD-44 (Zid's completed phase is seen only in a count), DRE-ORD-19, DRT-ORD-15.
+- The grouping's basis, after review: `declared meaning: shopify, zid, bigcommerce; role: salla, woocommerce`, `differ`. Salla's `AbandonedCartDetails` is described only by its name, so Salla stays in role though its Checkout API cart is described.
+- `differ`: DRF-ORD-77 (Shopify's abandoned checkout total includes shipping, taxes and tips; Salla's is the items' prices; after review all four described), DRF-ORD-80 (Shopify: browse, cart or checkout; Zid: the checkout step), DRF-ORD-82 (an email state against a count), DRS-ORD-42 (Salla's active abandoned cart, Shopify's abandonment types, BigCommerce's hour without change).
+- Mixed or `role`: DRF-ORD-76 (after review `declared meaning: shopify, woocommerce; role: salla`), DRS-ORD-44 (Zid's completed phase is seen only in a count), DRE-ORD-19.
+- DRT-ORD-15, after review `declared meaning: salla, woocommerce`, `same`: both let a buyer check out without an account.
 
 ## Records proposed
 
@@ -38,7 +40,13 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 - **Question 1:** the order names the checkout it came from (DRF-ORD-53, Shopify and Salla); an abandoned cart names the order it became (DRF-ORD-81, Zid) or whether it was purchased (Salla) or completed (Shopify).
 - **Question 2:** abandoned DRS-ORD-42 and purchased DRS-ORD-44; Shopify's browse abandonment DRS-ORD-43; the step reached DRF-ORD-80. The only stated move is BigCommerce's: abandoned an hour after the last change (DRS-ORD-42, DRR-ORD-20). Events DRE-ORD-16 to DRE-ORD-24.
 - **Question 3:** not stated for a cart.
-- **Question 6:** DRR-ORD-20 to DRR-ORD-25, DRT-ORD-16, DRT-ORD-17.
+- **Question 6:** DRR-ORD-20 to DRR-ORD-25, DRR-ORD-37 (Shopify validates and corrects checkout addresses where it can), DRT-ORD-16, DRT-ORD-17.
 - **Question 7:** whether cash on delivery is offered at checkout is held only as plan policies and payment settings (DR-CFG's and money's): not stated on these records.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-76, DRF-ORD-84, DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-22, DRE-ORD-23, DRR-ORD-20, DRR-ORD-21, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-25, DRT-ORD-15, DRT-ORD-16, DRT-ORD-17, DRT-ORD-18, DRT-ORD-19, DRX-ORD-3, DRX-ORD-4, DRX-ORD-5.
+- Rows of these answers, rows whose status is open: DRF-ORD-76, DRF-ORD-84, DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-22, DRE-ORD-23, DRR-ORD-20, DRR-ORD-21, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-25, DRR-ORD-37, DRT-ORD-16, DRT-ORD-17, DRT-ORD-18, DRT-ORD-19, DRX-ORD-3, DRX-ORD-4, DRX-ORD-5.
+
+## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+
+- DR-ORD-3, DRF-ORD-76, DRF-ORD-77: the descriptions now in the extract put BigCommerce, Zid or WooCommerce in the `declared meaning` group (statuses unchanged). Salla stays in role on DR-ORD-3: one of its two items is described by its name only.
+- DRT-ORD-15: `declared meaning: salla, woocommerce`, now established.
+- DRR-ORD-37 added: Shopify's checkout address validation (`SH-E-c18fcaca`), the review's missed item.
