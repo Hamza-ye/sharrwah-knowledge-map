@@ -134,6 +134,8 @@ The Yemen row found these needs, written without the market's name. Each was che
 
 ### D8. A seller's area within a country
 
+*14 December 2026: re-ruled to a product gap, isolated and assessed on its own, by the founder's decision "The baseline (frame), re-based on the class" (`founder-decisions.tsv`): `studies/class-model/product-gaps.tsv`, PG-1. No reference supports the need, so it does not reshape the baseline: the business record holds the country, and S-02's E2 entry point takes no area. The ruling below is kept as it was passed on 30 October.*
+
 **The need** (`yemen-row.tsv`, lines 13 and 14): the areas of one country can answer to different rules for payment services, the currency and the exchange rate. A rule tied to the seller's country then gives one answer where the areas differ. And a seller moving between such areas keeps its country, so a move's checks wouldn't run.
 
 **What the platforms do:** for payment services, they count an area only where it has a country code of its own. For tax, Shopify and WooCommerce tie a seller's rules to a province or a state. Shopify also ties one feature to where the seller's fulfilment locations are. None ties payment services, the currency or the rate to such an area, or runs a move's checks when it changes.
@@ -151,6 +153,8 @@ The Yemen row found these needs, written without the market's name. Each was che
 **Veto:** none (the founder, 30 October)
 
 ### D9. Two currency areas under one currency code
+
+*14 December 2026: re-ruled to a product gap, isolated and assessed on its own, by the founder's decision "The baseline (frame), re-based on the class" (`founder-decisions.tsv`): `studies/class-model/product-gaps.tsv`, PG-2. No reference supports the need, so it does not reshape the baseline: every amount carries its ISO 4217 code, as all five references do (DRF-PAY-50, DRF-PAY-51; `architecture/plan.md`, section 7), and the currency record below is not taken. The ruling below is kept as it was passed on 30 October.*
 
 **The need** (`yemen-row.tsv`, line 35): one currency code can cover two currency areas of one country, with different notes and exchange rates. Under D7, D4 and D5, two markets for the two areas can already sell at two rates under the one code, and each order keeps its market and rate. What a currency held by its code alone can't do is tell the areas apart in prices, stored amounts and reports, except through the market: totals by currency mix them.
 
