@@ -144,7 +144,115 @@ So a country is written as a country, a store's selling region is named so, and 
   - tax, which is not read before GM.
 - *A reading:* a global and a regional platform both state this. A store selling to other countries can hand the seller's role to a service, and with it the order's attribution and where the money sits.
 
-### What money's reading doesn't cover yet
+## The order (DR-ORD-1 to DR-ORD-10), at `a65cff18`
 
-- **The order's own workflow:** who defines its statuses, and what a status carries. ORD-A and ORD-B read this (`DR-run-ord.md`, question 2), and the order's section here follows their merge.
+Read after the order's review and its corrections. The statuses are the merge's, before the role rule (`domain/roles.tsv`), which doesn't touch the order's rows.
+
+### V-ORD-1. The order's lifecycle: one status a store can extend, or separate tracks
+
+- **Variants:**
+  - **Salla:** one status, with the platform's own statuses and the store's custom ones nested under them (`status.customized`; each status's `original` and `parent`). The statuses run from under review (DRS-ORD-11), through in progress (DRS-ORD-12), to completed (DRS-ORD-17). Completed is the parent of shipped (DRS-ORD-14), in delivery (DRS-ORD-15) and delivered (DRS-ORD-16). It also has a closed of its own (DRS-ORD-19), cancelled (DRS-ORD-20), restoring and restored (DRS-ORD-21, DRS-ORD-22), a price quote (DRS-ORD-28) and deleted (DRS-ORD-29).
+  - **Zid:** one status, with predefined codes and a custom one. The statuses run from new (DRS-ORD-10) and preparing, to ready for the carrier (DRS-ORD-13), in delivery and delivered. It also has cancelled, reversed and partly reversed (DRS-ORD-21, DRS-ORD-23), and reactivated (DRS-ORD-48).
+  - **WooCommerce:** one status list: on hold, processing, completed, cancelled, and a checkout draft (DRS-ORD-11, DRS-ORD-12, DRS-ORD-17, DRS-ORD-20, DRS-ORD-30).
+  - **Shopify:** no single status. It keeps separate tracks, and what is specific to a store goes into tags, notes and automation (DRA-ORD-13). The tracks:
+    - payment (money's DRS-ORD-1 to DRS-ORD-9);
+    - fulfilment (DRS-ORD-31 to DRS-ORD-38);
+    - return (DRS-ORD-21 to DRS-ORD-27);
+    - the buyer's requested edits (DRS-ORD-39 to DRS-ORD-41);
+    - closed (DRS-ORD-18), when every line is fulfilled or cancelled and every transaction is settled (DRR-ORD-8).
+  - **BigCommerce:** its statuses are not stated in the rows.
+- **Can a store differ?**
+  - At Salla and Zid, yes, in the status itself: a store adds statuses, mapped to the platform's own.
+  - At Shopify, not in the status. A store differs through tags, notes and automation beside the platform's tracks.
+  - WooCommerce: not stated.
+- **What a status carries, at the regional platforms:**
+  - the buyer's cancel and edit windows (DRT-ORD-5, DRT-ORD-6; DRR-ORD-16, DRR-ORD-17);
+  - stock returned at chosen statuses (DRT-ORD-9);
+  - downloads (DRT-ORD-12, WooCommerce);
+  - the invoice, created at completed or restored (DRR-ORD-31);
+  - notifications (DRT-ORD-8);
+  - the carrier moving the order's status from the shipment's (DRT-ORD-10, DRT-ORD-506, DRA-ORD-8);
+  - cash-on-delivery orders placed under review (DRR-ORD-15).
+- **Couples:** the order's data, its events (each platform's status topic), the permissions to move it, stock, invoices, notifications and the carrier's integration.
+- *A reading:*
+  - **Salla and Zid** load one status with many behaviours, and let a store extend it.
+  - **Shopify** keeps each concern on its own track, so the tracks stay stable, and leaves a store's own workflow outside them.
+  - **For a model where stores differ** without the core changing, the class shows both halves: Shopify's tracks as the core, and Salla's mapped layer as the store's own stages. Each custom status names the core state it sits under. Behaviour that must hold for every store (stock, invoice, payment) then binds to the core tracks' moves, never to a store's custom status.
+
+### V-ORD-2. Who moves an order, and through what
+
+- **Variants:**
+  - **Carriers:**
+    - at Salla and Zid, a carrier moves the order's status from the shipment's (DRA-ORD-8; DRT-ORD-10 and DRT-ORD-506 at Salla);
+    - at Shopify, a fulfilment service works on its own record, the fulfilment order, and never on the order's status (DRA-ORD-501, DRS-ORD-508 to DRS-ORD-515).
+  - **The buyer:**
+    - cancels or edits within a window the store sets, at Salla (DRT-ORD-5, DRT-ORD-6);
+    - asks for edits the merchant acts on, at Shopify (DRS-ORD-39 to DRS-ORD-41, DRA-ORD-7).
+  - **Automation:**
+    - Shopify's automation cancels, archives, tags, holds and requests (DRA-ORD-13, DRA-ORD-504, DRA-ORD-506, DRA-ORD-509);
+    - Salla assigns orders to staff by rules (DRT-ORD-14).
+  - **The platform:** WooCommerce cancels an unpaid order when the stock-holding time ends (DRA-ORD-9, DRR-ORD-13).
+- **Can a store differ?** Yes: by settings at Salla, and through automation, an extension, at Shopify.
+- **Couples:** the permissions (STO's rows), the events, and the order's lifecycle (V-ORD-1).
+- *A reading:* where an outside party moves a record matters for integration. Shopify gives the outside party its own record. Salla and Zid let it move the order itself.
+
+### V-ORD-3. Where an order is fulfilled from
+
+- **Variants:**
+  - **Shopify:**
+    - a fulfilment order per place (DRR-ORD-502);
+    - a routing rule function and a constraints function (DRX-ORD-502, DRX-ORD-501);
+    - holds (DRS-ORD-504, DRR-ORD-501), and a request lifecycle with fulfilment services.
+  - **Salla:**
+    - a warehouse priority (DRT-ORD-501) and how a split order ships (DRT-ORD-502);
+    - assignment by the buyer's city (DRT-ORD-503, DRR-ORD-504), and the buyer's own choice of branch (DRT-ORD-522);
+    - a default warehouse (DRR-ORD-526).
+  - **Zid:** a withdrawal priority, warehouse by warehouse (DRT-ORD-501, DRR-ORD-524).
+- **Can a store differ?** Yes: by settings at Salla and Zid, and by functions, extension points, at Shopify.
+- **Couples:** the stock (DR-INV), the shipment, the fulfilment services, and the events.
+
+### V-ORD-4. Shipping: zones and rates, or carriers and routes
+
+- **Variants:**
+  - **Shopify:** an order only to a destination inside the store's zones (DRR-ORD-514), and rates by a carrier's service (DRX-ORD-506: Shopify, WooCommerce, BigCommerce). The delivery options are a function (DRX-ORD-504, DRX-ORD-505).
+  - **Salla:**
+    - shipping rules and routes (DRT-ORD-513, DRT-ORD-514, DRR-ORD-516);
+    - carriers activated by the platform, with the store adjusting the prices its buyers see (DRR-ORD-525);
+    - the merchant's own carrier contract (DRR-ORD-522).
+  - **Zid:**
+    - a carrier priority (DRT-ORD-532, also Salla);
+    - the platform's shipping service, whose fees come out of the settlement (DRR-ORD-527);
+    - a fee per shipment where the merchant links its own contract (DRR-ORD-523).
+- **Can a store differ?** Yes, in all its parts, through settings and its own contracts.
+- **Couples:** the checkout, the shipment, cash on delivery, and the money's path (the platform's shipping fees, V-PAY-1).
+
+### V-ORD-5. Cash on delivery, on the order and the shipment
+
+This completes V-PAY-4.
+- **Variants:**
+  - **Salla:**
+    - the order is placed under review (DRR-ORD-15);
+    - cash on delivery is unavailable without shipping data (DRR-ORD-35);
+    - a limit on cash-on-delivery orders per customer and per day (DRT-ORD-4);
+    - the shipment carries an amount (DRF-ORD-528), and the zone says whether cash on delivery is offered and at what fee.
+  - **Zid:** the order carries its confirmation (`cod_confirmed`).
+  - **Shopify and WooCommerce:** a manual method's name only.
+  - **Every platform:** no state of the collection or the remittance is stated.
+- **Can a store differ?** At Salla and Zid, by settings, zones and plan. At Shopify and WooCommerce, only outside the platform.
+- *A reading:* at the regional platforms, cash on delivery runs through the order's review, the zones, the shipment and the settlement. A model where stores differ gives it a path of its own beside the order's payment track: confirmation, collection by the carrier, remittance and settlement. The states the platforms don't state are Sharrwah's to design, from the decision side, not evidence.
+
+### V-ORD-6. The invoice: issued as a record tied to the order's status, or not held
+
+- **Variants:**
+  - **Salla:** an invoice created when the order reaches completed or restored (DRR-ORD-31), sent automatically (DRT-ORD-21), with the store's prefix (DRT-ORD-22).
+  - **Zid:**
+    - credit and debit notes issued when an order is cancelled or changed, linked to an original invoice that stays unchanged (DRR-ORD-32, DRR-ORD-33);
+    - a setting for whether the platform or another system issues the store's invoices (DRT-ORD-20).
+  - **Shopify, WooCommerce and BigCommerce:** not stated in the rows.
+- **Can a store differ?** In who issues them (Zid), and when and how they're sent (Salla).
+- **Couples:** the order's lifecycle (V-ORD-1), tax, numbering and the events.
+- *A reading:* Zid's notes linked to an unchanged invoice are the practice that money is never changed in place. The invoice's submission to a tax authority is S-05's, on the model's path.
+
+## What the reading doesn't cover yet
+
 - **Each platform's reach** (the founder's axis, "market scope") is not yet recorded. The design's `references.tsv` holds a reference's place on the founder's four axes (decided 12 December), and it is empty. The store's, the market's and the extension contract's runs fill it (`DR-run-sto.md`, `DR-run-mks.md`, `DR-run-ext.md`). Until then, the lens above rests on the rows alone.
