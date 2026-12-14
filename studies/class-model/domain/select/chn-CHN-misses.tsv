@@ -1,0 +1,8 @@
+cap_id	platform	evidence_rows	selected	not_selected
+CM-CHN-001	bigcommerce	13	13	0
+CM-CHN-001	salla	28	28	0
+CM-CHN-001	shopify	177	17	160
+CM-CHN-001	woocommerce	1	1	0
+CM-CHN-001	zid	6	6	0
+CM-CHN-007	bigcommerce	7	7	0
+CM-CHN-007	shopify	9	1	8

@@ -1,0 +1,48 @@
+# Custom data's selection (discovery.tsv SC-1, the founder's go of 14 December), for the records the coordinator proposes:
+# CNT (DR-CNT-1 the custom field: its definition and its value, on the records it is attached to; DR-CNT-2 the custom
+# record type and its entries, Shopify's metaobjects, where a platform holds one). A run sheet for CNT is not written yet:
+# its records, ids and names govern once it is.
+# Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
+# with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
+# identifier serves is an assignment, a reading throughout, never a pairing across platforms.
+# Left out, by name (a reading, the selecting agent's): Salla's product, brand and category `metadata` (docs-operations
+# ProductDetails.metadata, Brand.metadata, Category.metadata) is the page's SEO title and description, not custom data;
+# Zid's ProductItemObject `meta` is a location and hierarchy, not custom data (discovery.tsv SC-1, notes). Custom fields
+# already written on a record stay with it: DRF-CUS-30 (the customer's), DRF-CAT-34 (the option's linked metafield), and
+# the order's custom fields (ord-parts.tsv: CM-CHK-009, ORD-A; Zid's order lines' custom_fields, Salla's GET /orders/options).
+# Zid's metafield (ProductMetaFieldObject: id, name, slug, data_type, display_order, value) is held only inside the
+# product pages 013 and 056, which cat.tsv selects whole (CAT); the OpenAPI reader keeps a component only through a kept
+# request or response row, so it cannot be selected alone without the product's 284 rows again: the reading agent cites
+# it at CAT's extract rows (a reading, the selecting agent's, 14 December).
+# Not read by any reader at this commit (named, not selected): Shopify's admin-metafield-types/capture-plus@product (an
+# ARIA list the list reader does not know); BigCommerce's guide docs/admin/store-configuration/metafields/store-metafields.md
+# (the page reader reads only api-reference paths for BigCommerce); WooCommerce's WC_REST_Product_Custom_Fields_Controller
+# (no get_item_schema: it answers meta key names only; the schema reader then gives no row and prints no `not read` line).
+# WooCommerce holds no definition: its custom fields are each REST item's meta_data (id, key, value), read in each record's
+# part (WC_REST_Products_Controller: CAT; WC_REST_Orders_Controller: ORD-A; WC_REST_Customers_Controller: CUS, DRF-CUS-30;
+# WC_REST_Coupons_Controller: mkt.tsv), so no WooCommerce row here (a reading, the selecting agent's, 14 December).
+# Readers: as cus.tsv's. An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Metafield	1	CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); the value, with its owner and owner type
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetafieldDefinition	1	CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); the definition, with its type, access, capabilities and validations
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Metaobject	0	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); the entry; hops 0: one hop reaches App (36 fields) and StaffMember through createdBy
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectField	0	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); Metaobject.fields
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectCapabilityData	1	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); Metaobject.capabilities, where the entry's publishable status is held (MetaobjectStatus); reading (the selecting agent's, 14 December)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectStatus	0	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); the state enum of an entry's publishable capability (MetaobjectCapabilityDataPublishable.status), two hops from Metaobject
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectDefinition	0	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); the custom record type; hops 0: one hop reaches App and StaffMember through createdByApp and createdByStaff
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectFieldDefinition	1	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); MetaobjectDefinition.fieldDefinitions
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectCapabilities	1	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); MetaobjectDefinition.capabilities
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:MetaobjectAccess	0	CNT	DR-CNT-2: capabilities.tsv:271 CM-CNT-002 (Custom data: metafields and metaobjects); MetaobjectDefinition.access
+shopify	topic	metafield_definitions/create		CNT	DR-CNT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	metafield_definitions/update		CNT	DR-CNT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	metafield_definitions/delete		CNT	DR-CNT-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	metaobjects/create		CNT	DR-CNT-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	metaobjects/update		CNT	DR-CNT-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	metaobjects/delete		CNT	DR-CNT-2: design:37 (cli-webhook-topics); a topic no delivery holds
+salla	answer	GET api.salla.dev/admin/v2/metadata/		CNT	DR-CNT-1: design:38 (its runs' answers); capabilities.tsv:271 CM-CNT-002; reading (the selecting agent's, 14 December): the store's custom-field groups, each with its id, the entity it is for (order) and its fields, each with its own id and type, as the run 20261008T154940Z-journey-custom-fields-demo answered; not the products' SEO `metadata`
+salla	answer	POST api.salla.dev/admin/v2/metadata/ except $.data		CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002; a custom-field group refused (422), with the reasons Salla states; the group created ($.data) is the same object GET .../metadata/{id} answers, so it is cut here; reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/metadata/{id}		CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002; one custom-field group, by its id; reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/metadata/values/order/{id}		CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002; the values on one order, as answered (empty in every run held); reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/metadata/values/product/{id}		CNT	DR-CNT-1: capabilities.tsv:271 CM-CNT-002; the values on one product, as answered (empty in every run held); reading (the selecting agent's, 14 December)
+zid	answer	GET hermod.zid.sa/v1/managers/metafields/		CNT	DR-CNT-1: design:39 (its runs' answers); capabilities.tsv:271 CM-CNT-002; the store's metafields, as answered (an empty list); reading (the selecting agent's, 14 December)
+bigcommerce	page	rest/admin/management/store-information/v3.md		CNT	DR-CNT-1: design:41 (76 API reference pages); capabilities.tsv:271 CM-CNT-002 (the cell's where: store-information/v3, store metafields)

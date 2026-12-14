@@ -1,0 +1,42 @@
+# The sales channel's selection (discovery.tsv SC-3, the founder's go of 14 December), for the records the coordinator
+# proposes: CHN (DR-CHN-1 the sales channel; DR-CHN-2 the publication: a product's or collection's availability on a
+# channel). A run sheet for CHN is not written yet: its records, ids and names govern once it is.
+# Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
+# with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
+# identifier serves is an assignment, a reading throughout, never a pairing across platforms.
+# What is already read stays where it is (named, not selected): BigCommerce's channels, read as the market by role
+# (mks.tsv: rest/admin/management/channels.md and the answer GET .../v3/channels, DR-MKS-1 to DR-MKS-3; the answer
+# GET .../v0/channels holds the same channel in the same shape); the product's and collection's channels and their
+# publish events (DR-CAT-1: DRF-CAT-2, DRE-CAT-5 to DRE-CAT-8; DR-CAT-4: DRF-CAT-42, DRE-CAT-21; Salla's product.publish,
+# product.unpublish, product.channels.changed, category.channels.changed; Zid's product.publish; WooCommerce's
+# product.published; Shopify's product_listings/*, cat.tsv); the order's channel (DRF-ORD-38: Order.publication); a
+# location's channels (DRF-INV-18: Zid's Create Location `channels`); the customer's channels (DRF-CUS-41); a payment
+# profile's channels (DRF-EXT-9); the market's channel conditions (DRF-MKS-2); the scopes (DR-EXT-5, DRA-EXT-30, through
+# the `scopes all` rows) and the staff permissions (DR-STO-4, DRA-STO-110). Shopify's Catalog and AppCatalog, which a
+# Publication names, are the catalog's (mks.tsv, DR-MKS-2).
+# Left for a later part (discovery.tsv SC-3, notes: services built on the channel, after GM): Shopify's collection_listings/*
+# and scheduled_product_listings/* topics and Listings (CM-CHN-004); Salla's Mahally, Salla Point and mobile app answers;
+# Zid's Mazeed answers.
+# Not read by any reader at this commit (named, not selected): BigCommerce's channel-catalog structure (19 entries; no
+# list reader) and its guide docs/integrations/webhooks/event-reference/channel-events.md (the page reader reads only
+# api-reference paths for BigCommerce). WooCommerce holds no core sales channel or publication (its cell for CM-CHN-001:
+# a Marketplace category only), so no WooCommerce row.
+# Readers: as cus.tsv's. An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Channel	0	CHN	DR-CHN-1: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); hops 0: one hop reaches App (36 fields), Product, Collection and Market
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ChannelDefinition	0	CHN	DR-CHN-1: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); the kind of channel a channel is made from
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ChannelInformation	0	CHN	DR-CHN-1: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); a channel as an order or a resource names it
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Publication	0	CHN	DR-CHN-2: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); the group of products and collections published to channels; hops 0: one hop reaches Product, Collection, App and Catalog; also reached from Product in cat.tsv (CAT), whose relation DRF-CAT-2 stays DR-CAT-1's
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ResourcePublicationV2	0	CHN	DR-CHN-2: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); a resource's publication, with its date; also reached from Product in cat.tsv (CAT)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:ResourcePublication	0	CHN	DR-CHN-2: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); the earlier form, which can be unpublished
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:Publishable	0	CHN	DR-CHN-2: capabilities.tsv:278 CM-CHN-001 (Sales channels and publishing to them); what a published resource answers about its publications
+shopify	topic	channels/delete		CHN	DR-CHN-1: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	product_publications/create		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds; DRE-CAT-6 already states it as the product's event (DR-CAT-1)
+shopify	topic	product_publications/update		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	product_publications/delete		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds; DRE-CAT-7 already states it as the product's event (DR-CAT-1)
+shopify	topic	collection_publications/create		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds; DRE-CAT-21 already states a collection's channels change (DR-CAT-4)
+shopify	topic	collection_publications/update		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	collection_publications/delete		CHN	DR-CHN-2: design:37 (cli-webhook-topics); a topic no delivery holds
+salla	answer	GET api.salla.dev/admin/v2/settings-center/settings/channels within $.data.$[].$[]		CHN	DR-CHN-1: design:38 (settings-center); capabilities.tsv:278 CM-CHN-001 (Sales channels); reading (the selecting agent's, 14 December): the settings center's channels section, each channel an entry with its own id (mobile, mahally, sallapoint, vendors, landing-pages), only the entries kept (the section's wrapper is the settings center's own); Salla's Merchant API holds no channel resource, and a product's channels are DR-CAT-1's (ProductDetails.channels: app, web)
+zid	answer	GET hermod.zid.sa/v1/managers/sales-channels		CHN	DR-CHN-1: design:39 (its runs' answers); capabilities.tsv:278 CM-CHN-001 (Sales channels: منصات البيع); the store's sales channels, each with its id, type (internal, external) and the reference of an external one, as answered
+bigcommerce	page	rest/admin/management/channels/create-channel.md		CHN	DR-CHN-1: design:41 (API reference pages); capabilities.tsv:278 CM-CHN-001, capabilities.tsv:299 CM-CHN-007 (Several storefronts in one store); the channel's create operation, its type and platform; reading (the selecting agent's, 14 December): the channels page and answer are mks.tsv's

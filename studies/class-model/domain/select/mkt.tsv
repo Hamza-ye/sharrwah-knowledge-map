@@ -1,0 +1,88 @@
+# Discounts' selection (discovery.tsv SC-2, the founder's go of 14 December), for the records the coordinator proposes:
+# MKT (DR-MKT-1 the discount: its kind, value, conditions and the items it applies to, by code or automatic; DR-MKT-2 the
+# discount code or coupon). A run sheet for MKT is not written yet: its records, ids and names govern once it is.
+# Written by a selecting agent on 14 December, in cus.tsv's form, for the coordinator's review. Each named_in cell begins
+# with the record it is chosen for. A row marked "reading" is the selecting agent's, not the design's; the record each
+# identifier serves is an assignment, a reading throughout, never a pairing across platforms: on Salla, Zid, WooCommerce
+# and BigCommerce's Marketing API a coupon carries its own discount terms, and which of DR-MKT-1 and DR-MKT-2 each serves
+# is for the reading agent.
+# What is already read stays where it is (named, not selected): the order's and the line's discounts (DRF-ORD-6,
+# DRF-ORD-64: Shopify's DiscountAllocation and DiscountApplication types, WooCommerce's coupon lines in
+# woocommerce_order_items) and the order's coupon event (DRE-ORD-10, Salla's order.coupon.updated); the market's discounts
+# (DRF-MKS-10, Market.discounts); the scopes (DR-EXT-5, through the `scopes all` rows of money.tsv, ext.tsv and sto.tsv) and
+# the staff permissions on discounts and coupons (DR-STO-4: DRA-STO-24, DRA-STO-120, DRA-STO-121); free shipping as a
+# shipping rule (DR-ORD-9's notes leave it to the discount). Left for a later part (a reading, the selecting agent's):
+# Salla's cashback offers (GET api.salla.dev/admin/v2/cashback-offers, capabilities.tsv:223 CM-LOY-003); Zid's cashback
+# rules (pages Create and List Cashback Rules); Salla's and Zid's coupon reports (analytics); Salla's cart coupon
+# operations POST and DELETE /{id}/coupon (the cart's, DR-ORD-3).
+# Not read by any reader at this commit (named, not selected): Shopify's discounts_allocator function schema (held only
+# at `unstable`); BigCommerce's guide docs/admin/catalog-and-inventory/promotions/overview.md (the page reader reads only
+# api-reference paths for BigCommerce).
+# Readers: as cus.tsv's. An input of the extraction, not a domain row.
+platform	reader	identifier	hops	part	named_in
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountNode	0	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); the discount, by code or automatic, with its id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCodeNode	0	MKT	DR-MKT-1: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); a code discount, with its id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountAutomaticNode	0	MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); an automatic discount, with its id
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCodeBasic	1	MKT	DR-MKT-1: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); amount off, by code
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCodeBxgy	1	MKT	DR-MKT-1: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); buy X get Y, by code
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCodeFreeShipping	1	MKT	DR-MKT-1: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); free shipping, by code
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCodeApp	1	MKT	DR-MKT-1: capabilities.tsv:203 CM-MKT-004 (Discount functions); an app's discount, by code
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountAutomaticBasic	1	MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); amount off, automatic
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountAutomaticBxgy	1	MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); buy X get Y, automatic
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountAutomaticFreeShipping	1	MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); free shipping, automatic
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountAutomaticApp	1	MKT	DR-MKT-1: capabilities.tsv:203 CM-MKT-004 (Discount functions); an app's discount, automatic
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCustomerGets	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); the value and the items it applies to (a union one hop beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCustomerBuys	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); buy X get Y's condition (a union one hop beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountItems	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); the items a discount applies to: all, collections or products (a union two hops beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCustomerGetsValue	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); the value: an amount, a percentage or a quantity (a union two hops beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountCustomerBuysValue	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); buy X get Y's threshold: a quantity or an amount (a union two hops beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountMinimumRequirement	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); the minimum quantity or subtotal (a union one hop beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountContext	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); who and which markets it applies to (a union one hop beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountShippingDestinationSelection	1	MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts); free shipping's destinations (a union one hop beyond the kinds)
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountRedeemCode	0	MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); the code a buyer enters, with its own id, apart from its discount
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:DiscountRedeemCodeBulkCreation	0	MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); codes added in bulk to a discount
+shopify	gql	structures/shopify/admin-graphql-schema/2026-10:AppDiscountType	0	MKT	DR-MKT-1: capabilities.tsv:203 CM-MKT-004 (Discount functions); the app discount type an app's discount names
+shopify	gql	structures/shopify/functions-graphql-schema/discount/2026-10:Discount	1	MKT	DR-MKT-1: design:37 (functions-graphql-schema); capabilities.tsv:203 CM-MKT-004 (Discount functions); the discount the function runs for, as its input names it
+shopify	gql	structures/shopify/functions-graphql-schema/discount/2026-10:CartLinesDiscountsGenerateRunResult	0	MKT	DR-MKT-1: design:37 (functions-graphql-schema); capabilities.tsv:203 CM-MKT-004 (Discount functions); the result of the lines target
+shopify	gql	structures/shopify/functions-graphql-schema/discount/2026-10:CartOperation	1	MKT	DR-MKT-1: design:37 (functions-graphql-schema); capabilities.tsv:203 CM-MKT-004 (Discount functions); the operations the lines result may hold
+shopify	gql	structures/shopify/functions-graphql-schema/discount/2026-10:CartDeliveryOptionsDiscountsGenerateRunResult	0	MKT	DR-MKT-1: design:37 (functions-graphql-schema); capabilities.tsv:203 CM-MKT-004 (Discount functions); the result of the delivery target
+shopify	gql	structures/shopify/functions-graphql-schema/discount/2026-10:DeliveryOperation	1	MKT	DR-MKT-1: design:37 (functions-graphql-schema); capabilities.tsv:203 CM-MKT-004 (Discount functions); the operations the delivery result may hold
+shopify	delivery	discounts/create		MKT	DR-MKT-1: design:37 (deliveries)
+shopify	delivery	discounts/update		MKT	DR-MKT-1: design:37 (deliveries)
+shopify	delivery	discounts/delete		MKT	DR-MKT-1: design:37 (deliveries)
+shopify	topic	discounts/redeemcode_added		MKT	DR-MKT-2: design:37 (cli-webhook-topics); a topic no delivery holds
+shopify	topic	discounts/redeemcode_removed		MKT	DR-MKT-2: design:37 (cli-webhook-topics); a topic no delivery holds
+salla	openapi	GET /specialoffers/{specialoffer}		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers) (Special Offers)
+salla	openapi	POST /specialoffers within request		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers) (Create Special Offer); its request only: its response is the SpecialOffer GET /specialoffers/{specialoffer} gives
+salla	openapi	PUT /specialoffers/{offer}/status within request		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); the offer's status, its request only
+salla	openapi	GET /specialoffers/priorities		MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts) (Offer priority); the offers' limit and order: a setting, a row of settings.tsv; reading (the selecting agent's, 14 December)
+salla	openapi	GET /coupons/{coupon_id}		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons) (Coupons)
+salla	openapi	POST /coupons within request		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons) (Create Coupon: a single coupon or a group); its request only: its response is the Coupon GET /coupons/{coupon_id} gives
+salla	openapi	GET /coupons/codes		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons) (List Coupon Codes: the child coupons of a group coupon)
+salla	answer	GET api.salla.dev/admin/v2/coupons/{id}		MKT	DR-MKT-2: design:38 (its runs' answers); capabilities.tsv:201 CM-MKT-002; a coupon as answered (runs 20261008T183647Z-journey-coupons-demo and -bulk-demo)
+salla	answer	GET api.salla.dev/admin/v2/coupons/codes		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002; a group coupon's child codes, each with its own id, as answered
+salla	answer	GET api.salla.dev/admin/v2/specialoffers		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003; the special offers as answered, one made in run 20261008T184942Z-journey-offers-demo
+salla	answer	GET api.salla.dev/admin/v2/specialoffers/{id}/states		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003; an offer's use counts and sales, as answered
+salla	answer	GET api.salla.dev/admin/v2/bank-offers/banks/LOCAL		MKT	DR-MKT-1: capabilities.tsv:217 CM-MKT-018 (Bank offers); the banks a bank offer can name, each with its id, as answered; reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/bank-offers		MKT	DR-MKT-1: capabilities.tsv:217 CM-MKT-018 (Bank offers); the bank offers, an address of their own, as answered (an empty list); reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/conditional-offers		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); the conditional offers, an address of their own, as answered (an empty list); reading (the selecting agent's, 14 December)
+salla	answer	GET api.salla.dev/admin/v2/settings/fields/marketing_settings.offers_settings_rules		MKT	DR-MKT-1: capabilities.tsv:200 CM-MKT-001 (Discounts) (Offer priority); the store's offer rules as answered: a setting, a row of settings.tsv
+salla	topic	coupon.applied		MKT	DR-MKT-2: design:38 (the event lists)
+salla	topic	specialoffer.created		MKT	DR-MKT-1: design:38 (the event lists)
+salla	topic	specialoffer.updated		MKT	DR-MKT-1: design:38 (the event lists)
+zid	openapi	20261012T045101Z-q1-zid-sources/items/017-docs.zid.sa within request		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); Create Coupon, its request only: its response is the DefaultCouponSerializer page 036 gives, with the orders it names
+zid	openapi	20261012T045101Z-q1-zid-sources/items/036-docs.zid.sa		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); List Coupons
+zid	openapi	20261012T045101Z-q1-zid-sources/items/015-docs.zid.sa within request		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); Create Bundle Offer, its request only (page 057 gives the offer, DiscountRuleSerializer); reading (the selecting agent's, 14 December): an offer with its own id under /discounts
+zid	openapi	20261012T045101Z-q1-zid-sources/items/057-docs.zid.sa		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003 (Automatic discounts and special offers); List Bundle Offers; reading (the selecting agent's, 14 December)
+zid	answer	GET hermod.zid.sa/v1/managers/store/coupons		MKT	DR-MKT-2: design:39 (its runs' answers); capabilities.tsv:201 CM-MKT-002; the coupons as answered, one with applying_method AUTOMATIC
+zid	answer	GET hermod.zid.sa/v1/managers/store/discounts/bundle-offers/		MKT	DR-MKT-1: capabilities.tsv:202 CM-MKT-003; the bundle offers as answered (an empty list)
+zid	answer	GET hermod.zid.sa/v1/managers/store/bank-discounts		MKT	DR-MKT-1: capabilities.tsv:217 CM-MKT-018 (Bank offers); the bank discounts as answered (an empty list, under the member `coupons`); reading (the selecting agent's, 14 December)
+woocommerce	schema	WC_REST_Coupons_Controller		MKT	DR-MKT-2: capabilities.tsv:201 CM-MKT-002 (Discount codes and coupons); its discount_type enum reads wc_get_coupon_types, so no function row is needed
+woocommerce	table	wc_order_coupon_lookup		MKT	DR-MKT-2: design:40 (the literal SQL); the coupons each order used, and the discount each gave; reading (the selecting agent's, 14 December): a lookup beside the order's coupon lines, which stay DR-ORD-2's
+woocommerce	topic	coupon.created		MKT	DR-MKT-2: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	coupon.updated		MKT	DR-MKT-2: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	coupon.deleted		MKT	DR-MKT-2: design:40 (the webhook topic-to-hook map)
+woocommerce	topic	coupon.restored		MKT	DR-MKT-2: design:40 (the webhook topic-to-hook map)
+bigcommerce	page	rest/admin/management/promotions.md		MKT	DR-MKT-1: design:41 (76 API reference pages); capabilities.tsv:200 CM-MKT-001 (Promotions API)
+bigcommerce	page	rest/admin/management/promotion-settings.md		MKT	DR-MKT-1: design:41 (76 API reference pages); capabilities.tsv:200 CM-MKT-001 (Promotion Settings API): a setting, a row of settings.tsv
+bigcommerce	page	rest/admin/content/marketing.md		MKT	DR-MKT-2: design:41 (76 API reference pages); capabilities.tsv:201 CM-MKT-002 (Marketing APIs: coupons; the page also names banners and gift certificates, not this hub's)

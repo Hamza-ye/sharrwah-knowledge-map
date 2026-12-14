@@ -1,0 +1,6 @@
+cap_id	platform	evidence_rows	selected	not_selected
+CM-CNT-002	bigcommerce	5	5	0
+CM-CNT-002	salla	6	6	0
+CM-CNT-002	shopify	310	50	260
+CM-CNT-002	woocommerce	1	1	0
+CM-CNT-002	zid	9	9	0
