@@ -24,8 +24,16 @@ CM-SEL-001 (the selling plan behind subscriptions), CM-SEL-005 (pre-orders).
 
 **3. Selling models.** Shopify: subscriptions, pre-orders, try before you buy, and other models by request (DRF-CAT-45, DRR-CAT-29), each plan with billing, delivery, pricing and inventory policies (DRF-CAT-47 to DRF-CAT-49), applied to products and variants (DRF-CAT-46; DRF-CAT-13 on the product); a product can require a plan (DRR-CAT-17). Salla and Zid: pre-order campaigns (the record's cells); Salla offers them on its pro and special plans (DRR-CAT-30). What a pre-order adds to the order is not answered by these rows.
 
-**"Not stated":** the fields of Salla's and Zid's pre-order campaigns; a selling plan on WooCommerce's core and on BigCommerce.
+**Pre-orders on BigCommerce.** Its product holds pre-order fields, "Pre-order: Is Preorder Only, Preorder Message", among the fields whose change fires `store/product/updated` (088 L1020 to L1022). They are stated on a page and written in no row: they are the product's fields, and no field schema of BigCommerce's product is held (DR-CAT-1's notes).
+
+**"Not stated":** the fields of Salla's and Zid's pre-order campaigns; a selling plan on WooCommerce's core and on BigCommerce, beyond BigCommerce's pre-order fields on the product.
 
 ## Records proposed
 
 None.
+
+## Corrections after review
+
+From the independent review (`review/cat.tsv`); each finding's outcome is in `review/cat-corrections.tsv`.
+
+- **BigCommerce's pre-order fields** are named above, at `sharrwah-knowledge-map@7b7cc6cf86694e37ea917bc175c2eaf123456eb4:evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/``088-docs.bigcommerce.com/text.txt L1020-L1022`. No row changes.

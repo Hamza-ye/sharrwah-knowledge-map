@@ -1,1 +1,2 @@
 id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-CAT-4	DR-CAT-2	CM-CAT-002	shopify	a query of a single product at the root fetches up to 2048 variants	Product.variants	bound	shopify Product.variants <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/2594 --in /fields/78 sha256:3d653c8713f5d563faa7207a71f961b20163051a1afcff260f41adcf804ddc9d

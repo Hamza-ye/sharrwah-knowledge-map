@@ -10,24 +10,26 @@ CM-CAT-003 (collections and categories), CM-CAT-004 (the standard taxonomy: DRF-
 
 ## Counts
 
-- Rows: 1 record, 7 fields, 2 states, 4 events, 4 rules.
-- Class items Shopify alone holds: 2 (DRF-CAT-39, DRF-CAT-43).
+- Rows: 1 record, 7 fields, 2 states, 4 events, 5 rules (after the corrections below).
+- Class items Shopify alone holds: 3 (DRF-CAT-39, DRF-CAT-43, DRR-CAT-25).
 - Extract rows: 38 cited here; the part leaves 7,112 distinct keys (DR-CAT-1's notes), among them the taxonomy's 706 rows.
 
 ## Readings, for the review
 
 - **A grouping:** Shopify's collection (a group of products, filled by hand or by sources and rules), Salla's, Zid's and WooCommerce's categories (a tree), BigCommerce's categories and category trees. The record's meanings are `differ`. Shopify's standard taxonomy (`TaxonomyCategory`) is a list the platform holds, not the merchant's; it stays apart, in the same record as the run sheet sets it.
-- **`declared meaning`, `same`:** DRF-CAT-37 (Salla "the parent category of a subcategory", WooCommerce "The ID for the parent"), DRE-CAT-18, DRE-CAT-19.
-- **`differ`:** DRF-CAT-41 (Shopify sorts a collection by one of nine orders; Salla's sort type is unified or scoped by market), DRF-CAT-42 (Shopify publications; Salla two flags), DRR-CAT-25 (Shopify: not on Starter or Retail; Zid: not on its free plan).
-- **`role`:** Zid's answer values (DRF-CAT-37, DRF-CAT-40); Salla's products of a category (DRF-CAT-38); Shopify's and Salla's topics without descriptions (DRE-CAT-18, DRE-CAT-20, DRE-CAT-21).
+- **`declared meaning`, `same`:** DRF-CAT-37 (Salla "the parent category of a subcategory", WooCommerce "The ID for the parent"), DRE-CAT-18, DRE-CAT-19, DRE-CAT-20 (Shopify by its schema's topic description, Zid).
+- **`differ`:** DRF-CAT-41 (Shopify sorts a collection by one of nine orders; Salla's sort type is unified or scoped by market), DRF-CAT-42 (Shopify publications; Salla two flags).
+- **`role`:** Zid's answer values (DRF-CAT-37, DRF-CAT-40); Salla's products of a category (DRF-CAT-38); Shopify's and Salla's topics without descriptions (DRE-CAT-18, DRE-CAT-20, DRE-CAT-21); BigCommerce's `store/category/updated` and `store/category/deleted` (DRE-CAT-19, DRE-CAT-20), whose lines no extract row or selected statement holds.
 
 ## The coordinator's questions
 
-**2. What decides a product's membership.** Shopify: a collection's sources, "such as conditions and rules", or products added by hand; a rule set matched by any or all of its rules (DRF-CAT-39). Salla, Zid, WooCommerce: a product names its categories (DRF-CAT-7), and Zid sets them only after the product is created (DRR-CAT-15). For Salla, Zid, WooCommerce and BigCommerce a rule-based membership is not stated. Hierarchy: Salla, Zid and WooCommerce hold a parent (DRF-CAT-37); Zid nests at most three levels (DRR-CAT-24); a depth limit for the others is not stated. Shopify's collections hold no parent; its taxonomy does (DRF-CAT-43). The order of products: DRF-CAT-41, DRR-CAT-26 (Salla sets it on the category).
+**2. What decides a product's membership.** Shopify: a collection's sources, "such as conditions and rules", or products added by hand; a rule set matched by any or all of its rules (DRF-CAT-39). Salla, Zid, WooCommerce: a product names its categories (DRF-CAT-7), and Zid sets them only after the product is created (DRR-CAT-15). For Salla, Zid, WooCommerce and BigCommerce a rule-based membership is not stated. Hierarchy: Salla, Zid and WooCommerce hold a parent (DRF-CAT-37); Zid nests at most three levels (DRR-CAT-24); a depth limit for the others is not stated. Shopify's collections hold no parent; its taxonomy does (DRF-CAT-43). The order of products: DRF-CAT-41, DRR-CAT-26 (Salla sets it on the category). Zid's dashboard has a page that arranges a category's products (`catalog/categories/:id/arrange`), and its plan policy `products.products_arrangment` is on Rise (Corrections after review).
 
-**4. States and bounds.** Salla's active and hidden (DRS-CAT-9, DRS-CAT-10), Zid's published flag (DRF-CAT-40); plan gates (DRR-CAT-25, DRR-CAT-27).
+**4. States and bounds.** Salla's active and hidden (DRS-CAT-9, DRS-CAT-10), Zid's published flag (DRF-CAT-40); plan gates: Shopify's `collectionAddProducts` is not open to a store on the Starter or Retail plans (DRR-CAT-25), Zid's category page search-engine fields are not on the free plan (DRR-CAT-37), and Salla's standard taxonomy is on a plan (DRR-CAT-27).
 
-**"Not stated":** who may change a category's membership; a cardinality of product to category (every platform holds a list, none states a bound).
+**Who may change a category's membership.** The staff permissions are STO's (DRA-STO-56: Salla `categories_management`, Zid `products.categories.manage`, WooCommerce's product-term capabilities); the app scopes are EXT-B's (DRA-EXT-28, DRA-EXT-29). Shopify's `collectionAddProducts` "Requires `write_products` access scope. Also: The store must not be on the Starter or Retail plans and user must have a permission to add products to a collection." (DRR-CAT-25).
+
+**"Not stated":** a cardinality of product to category (every platform holds a list, none states a bound).
 
 ## Statements without a cite_key that matter
 
@@ -36,3 +38,13 @@ CM-CAT-003 (collections and categories), CM-CAT-004 (the standard taxonomy: DRF-
 ## Records proposed
 
 None.
+
+## Corrections after review
+
+From the independent review (`review/cat.tsv`); each finding's outcome is in `review/cat-corrections.tsv`.
+
+- **DRE-CAT-19.** BigCommerce's `store/category/updated` (088 L254), in `role`.
+- **DRE-CAT-20.** Shopify by its schema's `WebhookSubscriptionTopic.COLLECTIONS_DELETE` ("Occurs whenever a collection is deleted."), in the declared meaning group with Zid. Its command-line list entry (`app-webhook-trigger@2026-10 collections/delete`, lines 1595-1613) stays at its key. The review cited the dev-access line /126, which is `collections/update` (DRE-CAT-19's). The delete line is /125, and the schema holds the same words. BigCommerce's `store/category/deleted` (088 L255) is in `role`.
+- **DRR-CAT-25** is no longer a join. Shopify's line gates one mutation, so the row states that alone. Zid's line ("هذه الميزة غير متاحة في الباقة المجانية") is the note under the category page's search-engine fields (heading "تحسين محركات البحث", 101-help.zid.sa L114 to L129). It is now its own row, DRR-CAT-37. Zid's categories themselves are on Starter (`products.product_categories`: `other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/store-plan-policies/items.jsonl /384`). The policy `seo_enhancements.categories` is on Growth (same file, /418). It is not joined to DRR-CAT-37: nothing held states that Growth is the plan the help page's "free plan" note excludes.
+- **DRF-CAT-41, Zid.** Zid's arrangement of a category's products is held only as a dashboard route (`other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/dashboard-route-manifest/items.jsonl /188`, `catalog/categories/:id/arrange`) and a plan policy (`products.products_arrangment`, Rise, `store-plan-policies/items.jsonl /386`). A record's fields come from its API reference, so it is named here, not written as a cell.
+- **The answer** on who may change a category's membership is corrected above.
