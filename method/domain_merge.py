@@ -50,10 +50,10 @@ December), computed by compute_status() from the cells, the basis and `meanings`
   disputed      meanings `conflict`;
   varies        meanings `differ`, or one platform holds the item and another is absent from its complete list;
   inferred      every group of the basis is `role`;
-  established   one group whose basis is standard, link or declared meaning names two or more of the holders (any how
-                held but `not held` and `absent from a complete list at its commit`), meanings `same`, and that group
-                names Salla or Zid wherever either holds the item. Holders in other groups count as holding; the basis
-                lists them;
+  established   one group whose basis is standard, link or declared meaning names two or more of the holders counted
+                within their role (a holder is any how held but `not held` and `absent from a complete list at its
+                commit`; its role, below), meanings `same`, and that group names Salla or Zid wherever either holds the
+                item. Holders in other groups count as holding; the basis lists them;
   absent        no platform holds it, and one or more is absent from its complete list: known, so no closes_by;
   open          otherwise (check_domain.py requires its closes_by).
 `meanings` (`same`, `differ` or `conflict`) is the agent's reading, required wherever two or more platforms hold the
@@ -61,10 +61,35 @@ item, and refused where fewer than two hold it, but for `conflict` on one holder
 keys: a platform whose own sources state different values (inspection-DRC.md DRC-14), so the row is disputed; meaning comes only from it and the basis, never from how a cell is held.
 A malformed cell gives undecided:cells, a basis not in groups undecided:basis.
 
+The roles (the domain folder's roles.tsv: the founder's decisions of 12 and 14 December, with the coordinator's ruling of
+14 December on which hubs and records each role covers). Its `#` lines are comments; its columns are ROLES_COLUMNS: a
+role, the hubs or record ids it applies to (`;`-separated), its witnesses (`;`-separated platforms), and an exception
+(`<platform>, where …`, or empty). A row's role is the one listing its record id (a record row's own id, any other row's
+`record`), else the one listing its hub (the id's second part: DRF-STO-3 -> STO); a row no role covers counts every
+holder, as before. Toward `established` a holder counts only where it is among its role's witnesses or meets the role's
+exception; a holder outside its role keeps its cell, `varies` still reads it, and the row shows it, but it is not
+counted. A domain folder with no roles.tsv (the tests' own) has no roles.
+The one exception, EXCEPTIONS["woocommerce"], is woopayments(): WooCommerce counts in a role whose exception names it
+where every WooCommerce evidence entry of the row (at least one) is from WooPayments, a service WooCommerce runs itself,
+read from the entry's key (with its item where the key alone cannot name the route):
+  - its REST routes: a key to an admin answer (`other-product-class@<commit>:woocommerce/raw/runs/<run>/answers/…`)
+    whose item, as the extract writes an answer's item, is `<METHOD> <host>?rest_route=/wc/v3/payments[/…] $…`;
+  - its onboarding structures: a key into `other-product-class@<commit>:woocommerce/structures/woopayments-<name>/`;
+  - its plugin's code: a key into the WooPayments plugin, the slug `woocommerce-payments` (a release pinned as
+    `woocommerce-payments-<version>:<path>`, or a path under `…/woocommerce-payments/`). None is held today; WooCommerce
+    core's own code (`woocommerce-11.2.1:`), its WooPayments provider classes included, is not the plugin's;
+  - its own documentation pages (the coordinator's ruling of 14 December): a key into a captured page
+    (`…/items/<n>-<host>/<file>`, a statement's cite_key included) whose folder's fetch.json, read at the key's commit,
+    gives a URL (final_url, else url) on woocommerce.com or a subdomain with a path segment `woopayments` or
+    `woocommerce-payments` (/document/woopayments/…). Decided by the page's own URL, never by the row's text; a
+    woocommerce.com page elsewhere (/document/stripe/) is not WooPayments'.
+The merge prints a ROLE line for each row whose status the role rule changed (its id, the status without the roles and
+with them, and each holder not counted); check_domain.py gives the same list as NOTEs.
+
 The merge writes only when every part passes method/check_domain.py on its own (`check_domain.py --part <folder>`):
 a status the merge computes (a row with no basis is computed open) never lands unless the check has passed its part.
 """
-import collections, csv, os, re, sys
+import collections, csv, json, os, re, sys, urllib.parse
 
 csv.field_size_limit(10**9)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,6 +188,128 @@ def presence(row):
     return how, [p for p in PLATFORMS if how[p] in PRESENT], [p for p in PLATFORMS if how[p] == ABSENT]
 
 
+ROLES = "roles.tsv"                         # in the domain folder (module docstring, "The roles")
+ROLES_COLUMNS = ["role", "applies_to", "witnesses", "except"]
+WOO_ANSWER = re.compile(r"^other-product-class@[0-9a-f]+:woocommerce/raw/runs/[^/\s]+/answers/")
+WOOPAYMENTS_ROUTE = re.compile(r"^[A-Z]+ \S+\?rest_route=/wc/v3/payments(?:/\S*)? ")
+WOOPAYMENTS_STRUCTURE = re.compile(r"^other-product-class@[0-9a-f]+:woocommerce/structures/woopayments-[^/\s]+/")
+WOOPAYMENTS_PLUGIN = re.compile(r"^woocommerce-payments(?:-[0-9][\w.]*)?:|/woocommerce-payments/")
+
+
+HELD_PAGE = re.compile(r"^(?P<dir>.*/items/\d+-[^/]+)/[^/]+$")   # a captured page's folder: its fetch.json beside it
+WOOPAYMENTS_DOC = re.compile(r"/(?:woopayments|woocommerce-payments)(?:/|$)")
+
+
+def held_page_url(key):
+    """The URL a key's held page was fetched from (its folder's fetch.json at the key's commit: final_url, else url), or
+    "" where the key is no captured page's."""
+    import domain_keys as K
+    k = K.parse_key((key or "").strip())
+    m = k and k.get("repo") in K.REPOS and HELD_PAGE.match(k.get("path") or "")
+    if not m:
+        return ""
+    try:
+        data = K.show(k["repo"], k["commit"], m.group("dir") + "/fetch.json")
+        fetch = json.loads(data) if data else {}
+    except Exception:  # noqa: BLE001 - an unreadable record names no page
+        return ""
+    return str(fetch.get("final_url") or fetch.get("url") or "") if isinstance(fetch, dict) else ""
+
+
+def woopayments_doc(key):
+    """Whether a key cites a held woocommerce.com page (or a subdomain's) of WooPayments' own documentation: its URL's
+    path has a segment `woopayments` or `woocommerce-payments` (/document/woopayments/…, /products/woocommerce-payments/).
+    Read from the key's own page record, never from the row's text."""
+    u = urllib.parse.urlsplit(held_page_url(key))
+    host = (u.hostname or "").lower()
+    return (host == "woocommerce.com" or host.endswith(".woocommerce.com")) and bool(WOOPAYMENTS_DOC.search(u.path))
+
+
+def woopayments_entry(item, key):
+    """Whether one WooCommerce evidence entry is from WooPayments: a REST answer under /wc/v3/payments, its onboarding
+    structures (woopayments-*), its plugin's code, or its own documentation pages on woocommerce.com (module docstring,
+    "The roles")."""
+    key = (key or "").strip()
+    if WOO_ANSWER.match(key) and WOOPAYMENTS_ROUTE.match((item or "").strip() + " "):
+        return True
+    return bool(WOOPAYMENTS_STRUCTURE.match(key) or WOOPAYMENTS_PLUGIN.search(key.split(" ", 1)[0])
+                or woopayments_doc(key))
+
+
+def woopayments(row):
+    """Whether the row's WooCommerce evidence is from WooPayments: every WooCommerce entry, and at least one."""
+    ents = [(item, key) for p, item, key in evidence_entries(row.get("evidence")) if p == "woocommerce"]
+    return bool(ents) and all(woopayments_entry(item, key) for item, key in ents)
+
+
+EXCEPTIONS = {"woocommerce": woopayments}   # a role's exception, by the platform it names first
+
+
+def read_roles(domain):
+    """([role], problems) of the domain folder's roles.tsv; no file, no roles. A role is {role, applies (set), witnesses
+    (set), except (a platform of EXCEPTIONS, or None), except_text}."""
+    path = os.path.join(domain, ROLES)
+    if not os.path.isfile(path):
+        return [], []
+    with open(path, encoding="utf-8") as f:
+        lines = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
+    if not lines or lines[0].split("\t") != ROLES_COLUMNS:
+        return [], [f"{ROLES}: its columns are not {ROLES_COLUMNS}"]
+    roles, problems, where = [], [], {}
+    for n, ln in enumerate(lines[1:], start=2):
+        vals = ln.split("\t")
+        vals += [""] * (len(ROLES_COLUMNS) - len(vals))
+        if len(vals) != len(ROLES_COLUMNS):
+            problems.append(f"{ROLES}: row {n}: {len(vals)} cells, not {len(ROLES_COLUMNS)}")
+            continue
+        r = dict(zip(ROLES_COLUMNS, [v.strip() for v in vals]))
+        applies = [x.strip() for x in r["applies_to"].split(";") if x.strip()]
+        witnesses = {x.strip() for x in r["witnesses"].split(";") if x.strip()}
+        for a in applies:
+            if a not in HUBS and not RECORD_ID.match(a):
+                problems.append(f"{ROLES}: {r['role']}: {a!r} is neither a hub ({', '.join(HUBS)}) nor a record id")
+            if a in where:
+                problems.append(f"{ROLES}: {a} is in two roles ({where[a]!r} and {r['role']!r})")
+            where.setdefault(a, r["role"])
+        for w in sorted(witnesses - set(PLATFORMS)):
+            problems.append(f"{ROLES}: {r['role']}: witness {w!r} is not one of {PLATFORMS}")
+        exc = r["except"].split(",", 1)[0].strip() or None
+        if exc and (exc not in EXCEPTIONS or exc in witnesses):
+            problems.append(f"{ROLES}: {r['role']}: its exception names {exc!r}, which has no test here "
+                            f"({', '.join(EXCEPTIONS)}) or is already a witness")
+            exc = None
+        roles.append({"role": r["role"], "applies": set(applies), "witnesses": witnesses, "except": exc,
+                      "except_text": r["except"]})
+    return roles, problems
+
+
+def role_of(row, roles):
+    """The role covering the row: the one listing its record id, else the one listing its hub; None where none does."""
+    rid = (row.get("id") or "").strip()
+    rec = rid if RECORD_ID.match(rid) else (row.get("record") or "").strip()
+    bits = rid.split("-")
+    hub = bits[1] if len(bits) >= 3 else ""
+    for want in (rec, hub):
+        for r in roles or []:
+            if want and want in r["applies"]:
+                return r
+    return None
+
+
+def counted_holders(row, holders, roles):
+    """(the holders counted toward established, those not: outside the row's role and not meeting its exception)."""
+    role = role_of(row, roles)
+    if role is None:
+        return list(holders), []
+    counted, outside = [], []
+    for p in holders:
+        if p in role["witnesses"] or (p == role["except"] and EXCEPTIONS[p](row)):
+            counted.append(p)
+        else:
+            outside.append(p)
+    return counted, outside
+
+
 def establishing_group(groups, holders):
     """The first group of the basis that establishes the row: its basis standard, link or declared meaning, two or more
     of the holders in it, and Salla or Zid in it wherever either holds the item; else None."""
@@ -174,13 +321,14 @@ def establishing_group(groups, holders):
     return None
 
 
-def compute_status(row):
+def compute_status(row, roles=None):
     """The row's status (design, section 3, with the coordinator's rulings of 13 December and the basis per holder group
     of 14 December), first rule that holds: disputed (meanings conflict); varies (meanings differ, or one platform holds
     it and another is absent from its complete list); inferred (every group of the basis is role); established (one
-    group of standard, link or declared meaning names two or more holders, Salla or Zid among them wherever either holds
-    it, and meanings same); absent (no holder, one or more absent from its list); open (otherwise). A malformed cell
-    gives undecided:cells, a basis not in groups undecided:basis, which check_domain.py names."""
+    group of standard, link or declared meaning names two or more holders counted within their role (`roles`, from
+    read_roles(); none given, every holder counts), Salla or Zid among them wherever either holds it, and meanings
+    same); absent (no holder, one or more absent from its list); open (otherwise). A malformed cell gives
+    undecided:cells, a basis not in groups undecided:basis, which check_domain.py names."""
     how, holders, absent = presence(row)
     if how is None:
         return "undecided:cells"
@@ -194,11 +342,27 @@ def compute_status(row):
         return "varies"
     if groups and all(b == "role" for b, _ in groups):
         return "inferred"
-    if meanings == "same" and establishing_group(groups, holders):
+    if meanings == "same" and establishing_group(groups, counted_holders(row, holders, roles)[0]):
         return "established"
     if not holders and absent:
         return "absent"                   # known: no platform holds it, and a complete list shows it absent
     return "open"
+
+
+def role_change(row, roles):
+    """(status without the roles, status with them, [holder not counted]) where the role rule changes the row's status;
+    else None."""
+    old, new = compute_status(row), compute_status(row, roles)
+    if old == new:
+        return None
+    _, holders, _ = presence(row)
+    return old, new, counted_holders(row, holders, roles)[1]
+
+
+def role_lines(changes):
+    """One line per changed row: `<id>\t<old> -> <new>\tnot counted: <platform> (role <role>)`."""
+    return [f"{c['id']}\t{c['old']} -> {c['new']}\tnot counted: {', '.join(c['outside'])} (role: {c['role']})"
+            for c in changes]
 
 
 def read_tsv(path):
@@ -228,10 +392,13 @@ def own_id(f, r):
     return r.get("id") if f in ITEM_FILES else None
 
 
-def merge(domain, only=None, warnings=None):
+def merge(domain, only=None, warnings=None, role_changes=None):
     """({file: [rows]}, problems), of every part or of the parts named in `only`. A part's `depends.tsv` is never
-    merged: `warnings`, a list, gets a line for each one found."""
-    problems, out = [], {f: [] for f in FILES}
+    merged: `warnings`, a list, gets a line for each one found. Each status is computed with the domain folder's roles
+    (read_roles()); `role_changes`, a list, gets {id, file, part, old, new, outside, role} for each row whose status
+    they change."""
+    roles, problems = read_roles(domain)
+    out = {f: [] for f in FILES}
     warnings = warnings if warnings is not None else []
     owner = {}                              # id -> part
     for part in part_dirs(domain, only):
@@ -281,7 +448,11 @@ def merge(domain, only=None, warnings=None):
                         continue
                     owner[rid] = part
                 if f in ROW_FILES:
-                    r["status"] = compute_status(r)
+                    r["status"] = compute_status(r, roles)
+                    ch = role_change(r, roles) if role_changes is not None else None
+                    if ch:
+                        role_changes.append({"id": rid, "file": f, "part": part, "old": ch[0], "new": ch[1],
+                                             "outside": ch[2], "role": role_of(r, roles)["role"]})
                 r["part"] = part
                 out[f].append(r)
     twice_p, twice_w = written_twice(out)
@@ -362,10 +533,15 @@ def main(argv):
         write_example(domain)
         print(f"wrote {len(FILES)} header-only files and EXAMPLE.md to {os.path.relpath(os.path.join(domain, 'parts', '_template'), ROOT)}")
         return 0
-    warnings = []
-    out, problems = merge(domain, warnings=warnings)
+    warnings, changes = [], []
+    out, problems = merge(domain, warnings=warnings, role_changes=changes)
     for w in warnings:
         print("WARNING\t" + w)
+    for line in role_lines(changes):      # the rows whose status the role rule changed (roles.tsv)
+        print("ROLE\t" + line)
+    if changes:
+        print(f"{len(changes)} row(s) changed by the role rule: " + ", ".join(
+            f"{k} {v}" for k, v in sorted(collections.Counter(f"{c['old']} -> {c['new']}" for c in changes).items())))
     import check_domain                   # each part must pass its own check before anything lands
     for part in part_dirs(domain):
         problems += [f"{part}: {p}" for p in check_domain.check(domain, only=[part], merged_files=False)[0]]
@@ -493,8 +669,13 @@ def write_example(domain=DOMAIN, to=None):
              "- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` "
              "(groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or "
              "more hold it, each holder is in exactly one group. The row is established when one group of `standard`, "
-             "`link` or `declared meaning` names two or more holders, Salla or Zid among them wherever either holds it, "
-             "and `meanings` is `same`; inferred when every group is `role`.",
+             "`link` or `declared meaning` names two or more holders counted within their role, Salla or Zid among them "
+             "wherever either holds it, and `meanings` is `same`; inferred when every group is `role`.",
+             "- **Roles** (`roles.tsv`): a row's role is the one listing its record, else its hub. Toward `established` "
+             "a holder counts only where it is one of its role's witnesses, or meets the role's exception (WooCommerce "
+             "on a platform-operated service's row: every WooCommerce evidence entry from WooPayments, its REST routes "
+             "under `/wc/v3/payments`, its plugin's code, its `woopayments-*` onboarding structures, or its own documentation pages on woocommerce.com, by the page's URL). A holder outside "
+             "its role keeps its cell and its place in the basis; it just isn't counted.",
              "- **`declared meaning`** needs, for each platform of its group, the holder's own description: its extract "
              "row's (or the source's), or, for an item cited by a statement's `cite_key`, the item itself, a verbatim "
              "phrase of the platform's statement. `quote_check.py` finds it at the source.",

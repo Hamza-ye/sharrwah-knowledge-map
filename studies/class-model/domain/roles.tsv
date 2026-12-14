@@ -9,4 +9,4 @@
 # platform outside the witnesses counts).
 role	applies_to	witnesses	except
 commerce concepts	ORD;CAT;INV;CUS;MKS;DR-PAY-1;DR-PAY-5;DR-EXT-1;DR-EXT-2;DR-EXT-4	shopify;salla;zid;woocommerce;bigcommerce
-how a platform-operated service runs stores	STO;CFG;DR-PAY-2;DR-PAY-3;DR-PAY-4;DR-EXT-3;DR-EXT-5	shopify;salla;zid;bigcommerce	woocommerce, where its cell's evidence is from a service WooCommerce runs itself (WooPayments: its REST routes under /wc/v3/payments, its plugin code, its onboarding structures)
+how a platform-operated service runs stores	STO;CFG;DR-PAY-2;DR-PAY-3;DR-PAY-4;DR-EXT-3;DR-EXT-5	shopify;salla;zid;bigcommerce	woocommerce, where its cell's evidence is from a service WooCommerce runs itself (WooPayments: its REST routes under /wc/v3/payments, its plugin code, its onboarding structures, and its own documentation pages on woocommerce.com)

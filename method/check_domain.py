@@ -18,7 +18,10 @@ It checks:
   bases, closes_by, binding time; scope is `general` or `market:<name>`);
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
   computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
-  more holders, Salla or Zid among them wherever either holds it, none absent from its list, and meanings `same`; a
+  more holders counted within their role (the domain folder's roles.tsv, read by domain_merge.read_roles(): a holder
+  outside its role's witnesses, and not meeting its exception, is not counted), Salla or Zid among them wherever either
+  holds it, none absent from its list, and meanings `same`; each row whose status the role rule changes is a NOTE (its
+  id, the status without the roles and with them, the holder not counted), as the merge prints it; a
   basis of `role` groups alone never established; `meanings` required, and a basis given, wherever two or more platforms
   hold it, and refused where fewer than two do, but for `conflict` on one holder whose evidence cites two or more of its
   keys (a platform contradicting itself, DRC-14: the row is disputed within one reference); an open row has `closes_by` (an absent row, known, needs none); a
@@ -26,7 +29,9 @@ It checks:
 - the basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each basis from the closed list,
   each platform one that holds the item, named once, and wherever two or more hold it, every holder named;
 - declared meaning: for each platform of a `declared meaning` group, its evidence item has a description of its own
-  (its extract row's in the domain folder's extract/, else the value its key cites, else, for WooCommerce's code
+  (its extract row's in the domain folder's extract/, else the value its key cites (its description, else its title;
+  one keyed by language, as Salla's help-centre articles give it, by its en, else ar, else first string), else, for
+  WooCommerce's code
   (`<Class::function> <name>`), an extract row of the same item at lines of the same file that meet the key's, or
   domain_keys.code_description at its key: the setting's own words where the name is its id, the name where the lines
   hold it as a string value (a label, a description), else the function's docblock; else, where the key is a
@@ -90,15 +95,16 @@ def evidence_entries(v):
     return out
 
 
-def established_ok(r):
+def established_ok(r, roles=None):
     """The condition for `established`, checked apart from compute_status(): one group of the basis, of standard, link
-    or declared meaning, names two or more holders, Salla or Zid among them wherever either holds the item; none is
-    absent from its list; meanings same."""
+    or declared meaning, names two or more holders counted within their role (domain_merge.counted_holders), Salla or Zid
+    among them wherever either holds the item; none is absent from its list; meanings same."""
     how, holders, absent = M.presence(r)
     groups = M.basis_groups(r.get("basis"))
     if how is None or groups is None or absent or r.get("meanings") != "same":
         return False
-    regional = {p for p in ("salla", "zid") if how[p] in M.PRESENT}
+    holders = M.counted_holders(r, holders, roles)[0]
+    regional = {p for p in ("salla", "zid") if p in holders}
     for b, ps in groups:
         named = {p for p in ps if p in holders}
         if b in M.ALIGNING and len(named) >= 2 and (not regional or named & regional):
@@ -273,6 +279,19 @@ def is_statement_key(key, statements):
         or (k["repo"] == "woocommerce-11.2.1" and bool(commits))
 
 
+def text_of(x):
+    """A cited value's text: a string as it is; an object keyed by language (Salla's help-centre articles give `title`
+    as one), its `en`, else its `ar`, else its first string value; anything else, or an object with no string, ""."""
+    if isinstance(x, str):
+        return x
+    if isinstance(x, dict):
+        for lang in ("en", "ar"):
+            if isinstance(x.get(lang), str) and x[lang].strip():
+                return x[lang]
+        return next((s for s in x.values() if isinstance(s, str) and s.strip()), "")
+    return ""
+
+
 def description(item, key, extracts, statements=None):
     """The item's own description: its extract row's, else the value the key cites (a member's or a property's), else,
     for an item cited by a statement's cite_key and found verbatim in the value it cites, the item itself: a verbatim
@@ -310,7 +329,7 @@ def description(item, key, extracts, statements=None):
                          if isinstance(e, dict) and str(e.get("value")) == str(v)), "").strip()
     except Exception:          # noqa: BLE001 - the key's own check names why it does not resolve
         return ""
-    own = ((v.get("description") or v.get("title") or "") if isinstance(v, dict) else "").strip()
+    own = ((text_of(v.get("description")) or text_of(v.get("title"))) if isinstance(v, dict) else "").strip()
     if own:
         return own
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
@@ -607,7 +626,7 @@ def check_quality(r, records, caps, cite):
 
 # --- rows ------------------------------------------------------------------------------------------------------------
 
-def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=None):
+def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=None, roles=None):
     extracts = extracts if extracts is not None else {}
     quotes = quotes if quotes is not None else []
     p = []
@@ -640,7 +659,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         p.append(f"{where}: vp_id and binding_time go together")
     if r["closes_by"] and r["closes_by"] not in M.CLOSES_BY:
         p.append(f"{where}: closes_by {r['closes_by']!r} is not one of {M.CLOSES_BY}")
-    want = M.compute_status(r)
+    want = M.compute_status(r, roles)
     if r.get("status") != want:
         p.append(f"{where}: status {r.get('status')!r} is not the one computed from its cells, basis and meanings ({want})")
     _, holders, _ = M.presence(r)
@@ -659,13 +678,16 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         p.append(f"{where}: two or more platforms hold it ({', '.join(holders)}): meanings (same, differ, conflict) is required")
     if len(holders) >= 2 and not M.bases(r["basis"]):
         p.append(f"{where}: two or more platforms hold it, and it gives no basis")
-    if r.get("status") == "established" and not established_ok(r):
-        p.append(f"{where}: established, but no group of standard, link or declared meaning names two or more holders, "
-                 f"Salla or Zid among them where either holds it")
+    if r.get("status") == "established" and not established_ok(r, roles):
+        p.append(f"{where}: established, but no group of standard, link or declared meaning names two or more holders "
+                 f"counted within their role (roles.tsv), Salla or Zid among them where either holds it")
     if M.bases(r["basis"]) and set(M.bases(r["basis"])) == {"role"} and r.get("status") == "established":
         p.append(f"{where}: a row whose only basis is role is never established")
     if (r.get("status") == "open" or want == "open") and not r["closes_by"]:
-        p.append(f"{where}: an open row names what would close it (closes_by)")
+        ch = M.role_change(r, roles) if roles else None
+        p.append(f"{where}: an open row names what would close it (closes_by)" +
+                 (f"; it is open by the role rule ({ch[0]} without it; not counted: {', '.join(ch[2])}, roles.tsv)"
+                  if ch and ch[1] == "open" else ""))
     try:
         ents = evidence_entries(r["evidence"])
     except ValueError as e:
@@ -705,8 +727,9 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     other part folder, so a collision fails before the merge), and with merged_files False, of their rows as the merge
     would compute them, before any merged file is written. The decision links are read from `depends` (default: root's
     architecture/depends.tsv) on the whole domain's check; a part folder's depends.tsv is a note, never checked."""
-    warnings = []
-    every, all_problems = M.merge(domain, warnings=warnings)
+    warnings, changes = [], []
+    every, all_problems = M.merge(domain, warnings=warnings, role_changes=changes)
+    roles = M.read_roles(domain)[0]
     if only is None:
         out, problems = every, list(all_problems)
     else:
@@ -717,6 +740,11 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
             ids = {r.get("id") for r in out[f]}
             out[f] += [r for r in own[f] if r.get("id") not in ids or not r.get("id")]
     notes = [w for w in warnings if only is None or any(f"parts/{o}/" in w for o in only)]
+    mine = [c for c in changes if only is None or c["part"] in only]
+    if mine:      # the rows whose status the role rule changed, as the merge prints them
+        notes.append(f"{M.ROLES}: the role rule changes {len(mine)} row(s)' status (id, without the roles -> with them, "
+                     f"the holder not counted):")
+        notes += [f"{M.ROLES}: " + line for line in M.role_lines(mine)]
     for f in (M.FILES if merged_files else []):
         merged = rows_of(os.path.join(domain, f + ".tsv"))
         want = [{h: r.get(h, "") for h in M.merged_head(f)} for r in out[f]]
@@ -739,7 +767,7 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     complete_mode = complete
     for f in M.ROW_FILES:
         for r in (rows_of(os.path.join(domain, f + ".tsv")) if merged_files else None) or out[f]:
-            problems += check_row(f, r, records, caps, cite, extracts, quotes, statements)
+            problems += check_row(f, r, records, caps, cite, extracts, quotes, statements, roles)
     for r in (rows_of(os.path.join(domain, "qualities.tsv")) if merged_files else None) or out["qualities"]:
         problems += check_quality(r, records, caps, cite)
         problems += check_outside(f"qualities.tsv {r.get('id')} ({r.get('part', '')})", r, "qualities")
