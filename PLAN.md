@@ -60,6 +60,7 @@ Nothing reaches the founder without a decision attached. Each item comes with it
 - causes, coexistence and generality (the test form);
 - what follows from a result by engineering rule;
 - sequencing, briefs, and fixes to the method within this plan;
+- what the domain's reading covers, and when: the coordinator tracks what discovery finds (a run's proposed record, a review's missed finding, an area of the capability map), weighs it by the filter (does it change a record's shape or states, a module, or a binding time) and routes it before GM, after GM or to application engineering, in `studies/class-model/discovery.tsv`, as understanding grows. The founder is not asked to guard these calls (the founder, 14 December). Cost still reaches the founder as section 8 sets;
 - by the founder's intent, everything not on the founder's list:
   - the class's model and its architecture;
   - which shape is better where the references differ;
@@ -233,6 +234,7 @@ The founder's intent puts the class's model before architecture. The subjects co
 - **The domain's records, before GM** (the founder, 12 December). The model states *what* the class does and who does it. It holds almost none of *how*: the records, their states, the rules on them and the actors with their authority (`architecture/fitness-test.md`: E3 and E4 fail for decisions 2, 3 and 5). These are domain analysis's information and behavioural models (Kang et al. 1990), the domain-engineering half of product line engineering (Pohl, Böckle & van der Linden 2005). The model's capabilities beside them are a product map, for scoping (Schmid 2002), not a feature model: they hold no variability types and no dependencies. They are read before GM for the records most of the class refers to, and the mechanisms every area runs through:
   - **the hub records:** the store, its owner and its staff; products and variants; customers; the order, from checkout through fulfilment to return and refund; inventory and locations; money: payments, payouts and every amount's currency;
   - **the mechanisms:** the event and extension contract; the market-parameter mechanism, whose first part is S-02's rulings; configuration and plan limits.
+  - **what discovery adds** (the founder, 14 December): custom data, discounts and the sales channel, read before GM beside the hubs. The reading's first list is no boundary: each candidate discovery surfaces is routed in `studies/class-model/discovery.tsv`.
 
   For each: its fields and relations; its states and transitions; the rules and bounds that hold on it (a bound is a quality, so these records' qualities are read here); and the actors who act on it, with their authority.
   - **Status and evidence.** Each item states whether it is established by the references that hold it, inferred, disputed between references, or open, with its evidence keys at their commits.
@@ -758,3 +760,6 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
   - **What this removes or weakens:** G2's "each runs on the evidence, in the list's order" for S-03, S-04, S-06, S-07, S-09, S-10 and S-11 as whole subjects; Decision 1's launch default as a rule for every market.
   - **Its risk:** a filler arranged at the boundary later needs a shape the core lacks.
   - **Where that risk goes:** to the domain's records, which read each slot's shape from the five platforms, and to architecture's ports, each checked by its country-entry scenario (`architecture/plan.md`, section 5).
+- **14 December 2026,** the founder's go on custom data, discounts and the sales channel, and on who guards the domain's scope (`founder-decisions.tsv`). Three records are read before GM beside the hubs, in two parts with one paired review. Each candidate discovery surfaces is tracked and routed by the coordinator in `studies/class-model/discovery.tsv`, by the filter, before GM, after GM or to application engineering; the founder is not its guard. Custom data had fallen out through the coordinator's ruling of 13 December, which took CM-CNT-002 from configuration's part to no part.
+  - **What this removes or weakens:** the hub list of 12 December as the whole of what is read before GM.
+  - **Its risk:** reading grows without end. **Where that risk goes:** to the filter, applied to each row of `discovery.tsv`, and to section 8's cost reporting.
