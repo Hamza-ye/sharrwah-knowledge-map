@@ -52,3 +52,86 @@ This run asks only what the platforms' markets state about payments. Later runs 
   - BigCommerce: 4 statements on markets (`CM-MKS-001`). 3 were used: one filled the record row, two added DRR-MKS-2. The fourth needs a channel per country set up (`S02-BC-177`), and states nothing on payments.
   - WooCommerce: 16 statements on markets, all on selling and shipping locations; none states anything on payments, so WooCommerce's cells stay `not held`. It holds no market record in these statements.
   - Shopify: 34 statements on markets and the merchant of record (`CM-MKS-001`, `CM-MKS-003`). 8 were used: 3 filled DRA-MKS-1, 4 added rows here, and 1 is in DR-ORD-1 (DRR-ORD-7). Two statements on business entities filled DRR-MKS-1 (`SH-S-0257`) and added DRR-MKS-3 (`SH-S-0252`). The rest are the markets' pages, permissions, scopes, webhooks and plan rows, and the backup region.
+
+# The market beyond payments (part MKS, run sheet `DR-run-mks.md`)
+
+This run adds the market at large. It rewrites no earlier row: DR-MKS-1's record row, DRR-MKS-1 to DRR-MKS-5, DRA-MKS-1 and DRT-MKS-1 stand as the earlier runs wrote them, with their ids. New rows: DRF-MKS-1 to DRF-MKS-10, DRS-MKS-1 and DRS-MKS-2, DRE-MKS-1 to DRE-MKS-4, DRT-MKS-2 to DRT-MKS-18, DRR-MKS-6 to DRR-MKS-15, DRA-MKS-2, DRQ-MKS-1, and the five rows of `references.tsv` (the axis "market scope").
+
+## Identifiers used (`select/mks.tsv`)
+
+- Shopify: `Market`, `MarketConditions`, `MarketsResolvedValues`, `MarketCurrencySettings`, `MarketPriceInclusions` (hops 1); the delivery `markets/update`; the topics `markets/create`, `markets/delete`, `markets_backup_region/update`. The list `admin-api-state/capture-plus@2026-12-01-market-kept` was read: its answers hold the store's menus, products and collections, and no market's field, so nothing here cites it.
+- Salla: `GET /scopes` and `GET /scopes/{scope}` (docs-operations); the answers `settings/fields/scopes.browse_product_method`, `settings-center/settings/markets/browse_product_method`, `settings-center/settings/loyalty-program/markets-activation` and `settings-center/settings/gift-system/selected-markets`. The answers `GET api.salla.dev/admin/v2/scopes` and `.../scopes/{id}` hold the documented fields of one scope (Saudi Arabia, SAR, Arabic): the rows cite the documented fields, not the instance. `scopes.active_mobile_scopes` (an empty list) is left at its key.
+- Zid: the markets answers (`GET hermod.zid.sa/v1/markets`, the two markets by id, `POST`, `PUT`), `GET /v1/managers/countries` (058-docs.zid.sa). `GET hermod.zid.sa/v1/markets/countries-usage` maps each country to one market's id in the instance (SA to the main market, KW to Kuwait); no row cites it, since only an instance shows the mapping and no source states that a country can belong to one market only. `POST` without credentials (settings-gaps run) answered "Authentication credentials were not provided.": left.
+- BigCommerce: `rest/admin/management/channels.md` and the channels answer, read for the storefront channel the record row already takes by role.
+- The Salla settings' own words come from the dashboard translations (`structures/salla/dashboard-translations/en/settings.json` at `b0bd0b16`), cited at each entry's own key. The statements `SA-E-…` that render those settings cite the section's title (`/markets` = "Markets"), which does not hold the description; the rows cite the description's own entry instead (DRT-MKS-8 to DRT-MKS-13, DRA-MKS-2, DRR-MKS-15).
+
+## cap_ids (a reading)
+
+This run's rows serve, beyond `CM-MKS-001` and `CM-MKS-003`: `CM-MKS-005` and `CM-MKS-006` (the market's currency, DRT-MKS-2 to DRT-MKS-5), `CM-MKS-009` (the countries and cities a market names, DRF-MKS-1; the store's countries, DRT-MKS-15, DRT-MKS-16), `CM-ONB-001` (the store's home country, DRR-MKS-11), `CM-MKS-004` (the buyer's location, DRT-MKS-10, DRT-MKS-17, DRT-MKS-18) and `CM-CHN-007` (BigCommerce's storefront channel, by role). The record row's `cap_ids` are left as the earlier run wrote them (no rewrite); the coordinator may add these at the merge.
+
+## Counts
+
+- New rows: 10 fields, 2 states, 4 events, 17 settings, 10 rules, 1 actor, 1 quality, 5 references.
+- Class items Shopify alone holds (new rows): 16 (DRF-MKS-2, DRF-MKS-6, DRF-MKS-9, DRR-MKS-6, DRR-MKS-7, DRR-MKS-11 to DRR-MKS-14, DRT-MKS-4 to DRT-MKS-6, and the events DRE-MKS-1 to DRE-MKS-4, where Salla and Zid are absent from their event lists). With the earlier run's 5, 21. Salla alone holds 12 new rows, Zid 2, WooCommerce 2.
+- Extract rows: the part's extract has 2,279 rows for its three records; 88 are cited (DR-MKS-1 56, DR-MKS-2 16, DR-MKS-3 16) and 2,191 stay at their keys. Most of those left are: Shopify's `CurrencyCode` enum (163), `Metafield` and `MetafieldDefinition` (38), `ResourceOperation`, `QuantityRule`, `Publication` and `DiscountNode` members; the market-kept list's 123 rows; Salla's settings-center answers (907 rows of interface structure, of which 3 are cited); Zid's 80 feature flags (DRT-MKS-21 cites one) and the localization page (store-level); BigCommerce's channel platform/type table and site routes. None of Shopify's `CurrencyCode` values is a market's own: the market's currency is DRT-MKS-2.
+
+## Readings, for the review
+
+- **Root types** are as the earlier run read them (DR-MKS-1's record row). Salla's scope is described in its own API as a "store" (`Display name of the store.`, `Parent store identifier associated with this record.`); the help calls the feature "الأسواق المتعددة" and says it creates customized copies of the store for each country, region or city (`SA-S-0157`, DRR-MKS-9). A scope is read as Salla's market.
+- **DRF-MKS-1**, `declared meaning: shopify, salla; role: zid`, `same`: Shopify's "The regions that comprise the market." and Salla's "List of countries where the store operates or is available." (with the scope's cities); Zid's countries are seen only in an instance. Shapes differ (regions against countries and cities).
+- **DRF-MKS-3**, **DRS-MKS-1**: Shopify `MarketStatus`, Salla's status ("Indicates whether the store is active."), Zid's `is_published` and BigCommerce's storefront channel status, `same`; Zid and BigCommerce by `role` (an instance; the channel is BigCommerce's market only by role). **DRS-MKS-2**, `role: shopify, zid`, `same`: Shopify's draft and Zid's market created unpublished (`POST` answered `is_published: false`; the run's `PUT` then answered `true`). No move is written: no source states draft → active.
+- **DRF-MKS-4**, `same`: Shopify's `primary` (deprecated), Salla's `is_default`, Zid's `is_primary` (instance).
+- **DRF-MKS-5**, `role: salla, zid`, `same`.
+- **DRF-MKS-10**, `declared meaning: shopify, salla`, `differ`: Shopify's market holds the discounts available in it; Salla's release notes state offers prioritized per market and applied in each market's currency. Not the same statement of purpose.
+- **DRT-MKS-2**, `declared meaning: shopify, salla, zid; role: bigcommerce`, `same`: each names the currency the market's prices are shown in (Shopify adds that transactions are performed in it). BigCommerce's statement is of a storefront per country, by role.
+- **DRT-MKS-7**, `declared meaning: shopify, salla`, `same`: Shopify's market delivery settings and Salla's scope settings ("Store shipping and inventory settings."). Salla's scope settings also hold stock settings; the store-level shipment strategy is DRT-ORD-502's, under another key.
+- **DRT-MKS-14**, `declared meaning: shopify, salla, zid; role: bigcommerce`, `differ`: Shopify includes markets on every plan of its public comparison; Salla's help says the feature is available on the Special plan while its feature list gives special and pro; Zid's plan policy gives a limit of 5 under Elite; BigCommerce adds storefronts by plan. The Salla help and feature list are read as compatible (the help does not say "only"), so no conflict is written there.
+- **DRR-MKS-8**, `declared meaning` of all four holders, `differ`: each platform's own list of what a market sets apart differs.
+- **DRR-MKS-10**, `conflict`: Zid's help gives five markets on the professional plan (الباقة الاحترافية), and one store's plan policy gives the five-market limit as available in Elite (برنامج النخبة). Both are cited. Salla's limit of 10 is one store's feature entry.
+- **DRE-MKS-1 to DRE-MKS-4**: Salla's partners-portal event list and Zid's webhooks page (complete lists, the coordinator's ruling) name no market or scope event (searched for "scope", "market" and "countr"; Zid's page names "market" only in "Zid App Market Support"). Their cells are absent at those lists.
+- **DRF-MKS-7** (Salla's branches) is not joined with Shopify's retail-location condition (DRF-MKS-2): one is where a scope's orders are fulfilled from, by priority; the other is a condition a buyer is matched on.
+- **DRT-MKS-15** (WooCommerce's selling and shipping locations) and **DRT-MKS-16** (Zid's list of the store's operating countries) are kept apart: one is a setting, the other a list the API returns; neither's description states the other's purpose.
+- **DRQ-MKS-1**: Shopify states the market hierarchy is eventually consistent after a change; written as data keeping.
+
+## Left, and where they are held
+
+- Two rules read here are already written: Salla's currency shown by the buyer's location (`SA-S-0154`) is DRR-PAY-50, and Zid's "enabling a country's currency enables shipping to it" (`ZD-S-0745`) is DRR-ORD-515. Prices shown in another currency and charged in the store's base currency (Shopify `SH-S-0546`, Zid `ZD-S-0808`) are DRR-PAY-51; payment in a buyer's local currency needing a gateway (`SH-S-0545`, BigCommerce's statements) is DRR-PAY-85. The store's currencies, rates and enabled state are DRT-PAY-8 to DRT-PAY-11; BigCommerce's transactional currency is DRT-PAY-11. WooCommerce's shipping locations (`woocommerce_ship_to_countries`) were written in DR-ORD-9 when this run began and are no longer there at its end; they are written here, in DRT-MKS-15, beside the selling locations they follow.
+- Permissions: Shopify's markets permissions are DRA-STO-73 to DRA-STO-76; Zid's `markets.view`, `markets.edit`, `markets.create`, `markets.delete`, `markets.products.edit` and Salla's `branches_management` are STO's to write; app scopes (`read_markets`, `write_markets`, `customer_read_markets`) are DRA-EXT-45 and DRA-EXT-56. Who may manage a market is answered from those rows; no permission row is written here.
+- The store's own country (CM-ONB-001: Salla `SA-S-0141`, Shopify `SH-S-0038` and `SH-S-0304`, WooCommerce's onboarding, Zid `ZD-S-0747`) is a value of the store, not of a market; it is not written here. DRR-MKS-11 is where a market's value starts from it.
+- Salla's order filter by market (`scope_id`, `SA-E-09712965`) is DR-STO-4's (DRR-STO-26).
+- Statements without a cite key that would have mattered: `SH-S-7288` (a country selector is needed to sell in local currencies), `BC-S-0228` (storefronts' monthly prices and maxima), `BC-S-0402` (a transactional currency is seen and charged in associated countries), `ZD-I-0140`.
+
+## Proposed record
+
+- The country, region and city reference lists (`CM-MKS-009`): Salla's Countries, Cities and Districts folders, Zid's countries, WooCommerce's data countries and BigCommerce's geography endpoints each hold countries with their own ids. A market names its countries from them (DRF-MKS-1). Proposed for the coordinator; not created.
+
+## The coordinator's questions (all three records; DR-MKS-2's and DR-MKS-3's notes add their parts)
+
+**1. What a market is, and what matches a buyer to one.**
+- Shopify: a group of buyers by conditions: regions (DRF-MKS-1), and sales channels, retail locations or company locations (DRF-MKS-2). A buyer is in a market when its conditions match (DRR-MKS-6); a buyer's signal resolves its catalogs, web presences, currency and price inclusivity (DRR-MKS-7). Every store has a backup region, set at first to the home country (DRR-MKS-11), in which a buyer can't complete a purchase (DRR-MKS-12); an inactive market's regions can't be chosen (DRR-MKS-13).
+- Salla: a scope made for a country, region or city (DRR-MKS-9), naming its countries and cities (DRF-MKS-1). The store sets how a buyer comes to a market: a top bar, a pop-up, or the buyer's IP address with no switching (DRT-MKS-10, DRA-MKS-2); it may restrict purchases to the market matching the buyer's country (DRT-MKS-11); a visitor is sent to the domain of the visitor's country's market (DRR-MKS-19).
+- Zid: a market with its countries (DRF-MKS-1, an instance) and its currency (DRT-MKS-2). What matches a buyer to a Zid market: not stated in what this run holds.
+- BigCommerce: a storefront channel per country or region (the record row by role; DRR-MKS-2, DRR-MKS-8). What matches a buyer to a storefront, beyond its domain (DRF-MKS-15, DRR-MKS-18): not stated in what this run holds.
+- WooCommerce: no market; one store sells to the countries it names (DRT-MKS-15) and sets a buyer's default location from its address or by geolocation (DRT-MKS-17).
+- DRF-MKS-1 is established (Shopify and Salla declare it; Zid by role).
+
+**2. The values a market sets, and how they relate to the store's.**
+- Currency: established (DRT-MKS-2); Salla's other currencies per market (DRT-MKS-3); Shopify's local currencies, rounding and tax and duty inclusion (DRT-MKS-4 to DRT-MKS-6). Shipping: established (DRT-MKS-7). Languages: established (DRT-MKS-22). Prices: DRT-MKS-19 (varies). Salla: sign-in options (DRT-MKS-8), the markets a feature is offered in (DRT-MKS-9), the theme (DRT-MKS-24), the tax profile (DRF-MKS-8). Shopify: the return policy (DRF-MKS-9), a field's value per market (DRT-MKS-23). Each platform's own list of what a market sets apart: DRR-MKS-8 (varies).
+- How a market's value relates to the store's: Salla's market inherits the store's sign-in defaults until its own are saved (DRT-MKS-8); Shopify's market inherits its parent market's shipping where it sets none (DRR-MKS-14); a Shopify translation with no market applies in every market (DRR-MKS-22); a Zid market's prices are copied from the main market, converted at the exchange rate, or entered by hand, and Shopify's are fixed or relative (DRT-MKS-19); BigCommerce falls back to the catalog price (DRR-MKS-17); Shopify's backup region starts as the store's home country (DRR-MKS-11). For WooCommerce, which holds no market: not stated.
+
+**3. What a market holds of its own.** Its products (DRF-MKS-12, established) and prices (DRF-MKS-13, established); a catalog applying to markets (DRF-MKS-11, inferred; Shopify and BigCommerce); a domain (DRF-MKS-15, established; Zid not stated); a web presence of its own (DR-MKS-3, inferred; Shopify and BigCommerce); languages (DRT-MKS-22, established; Zid not stated); Salla's branches (DRF-MKS-7) and tax profile (DRF-MKS-8).
+
+**4. States and bounds.** Active (DRS-MKS-1, established) and draft (DRS-MKS-2, inferred), on DRF-MKS-3 (established). How many markets a store may have: DRR-MKS-10, disputed within Zid; Shopify's: not stated in what this run holds. The plan gates: DRT-MKS-14 (varies). Salla bounds a market's places (DRR-MKS-9) and, with tax by market country, gives each market one country (DRR-MKS-15); BigCommerce bounds a storefront to 5 locales (DRR-MKS-21).
+- Open rows among those named here: DRF-MKS-2, DRF-MKS-6 to DRF-MKS-9, DRR-MKS-6, DRR-MKS-7, DRR-MKS-9, DRR-MKS-11 to DRR-MKS-15, DRT-MKS-3 to DRT-MKS-6, DRT-MKS-8 to DRT-MKS-13, DRT-MKS-15 to DRT-MKS-18, DRA-MKS-2.
+
+## Statements read (this run, `select/mks-MKS-statements.tsv`, 382 rows)
+
+| Platform | Read | Changed a cell | Added a row (cited) | Left |
+| --- | --- | --- | --- | --- |
+| Salla | 159 | 0 | 33 | 126 |
+| Shopify | 59 | 0 | 9 | 50 |
+| Zid | 52 | 0 | 9 | 43 |
+| WooCommerce | 70 | 0 | 6 | 64 |
+| BigCommerce | 42 | 0 | 9 | 33 |
+
+Counts are of the file's rows (a statement selected under two capabilities counts twice), across the three records. No earlier cell was changed: the run sheet says to rewrite none. Left: navigation entries, API folders, permission and feature-flag entries already held elsewhere, the currency and language pages of the store (PAY-5's), plan rows that name no market, and the rules already written by other parts (above).

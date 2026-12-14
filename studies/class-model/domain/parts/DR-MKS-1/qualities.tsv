@@ -1,1 +1,2 @@
 id	record	cap_id	platform	quality	value	kind	evidence
+DRQ-MKS-1	DR-MKS-1	CM-MKS-001	shopify	the market hierarchy's consistency	Market.parentMarkets: Eventually consistent following a change in market hierarchy.	data keeping	shopify Market.parentMarkets <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/1950 --in /fields/17 sha256:6b0cdb69f9e5ef235a7a8f02d3b7c6f4b1b6d996dc06566f67dcb883ad77be6d
