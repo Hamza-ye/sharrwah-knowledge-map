@@ -22,15 +22,15 @@ The accuracy probe measured the model on a sample of 100 cells and 70 ruling lin
 
 Read each cell's condition before relying on it.
 
-**The domain's records** (`studies/class-model/domain/`, merged at `06fe4449` and after the links below): 51 records in 12 hubs, with every row's status computed by the merge from its platforms' cells. That is 1,959 rows with a status, plus 67 qualities:
+**The domain's records** (`studies/class-model/domain/`, merged after the corrections of 15 December below): 51 records in 12 hubs, with every row's status computed by the merge from its platforms' cells. That is 1,960 rows with a status, plus 67 qualities:
 
 | Status | Rows | What it means |
 | --- | --- | --- |
-| established | 150 | two or more platforms hold it, joined on a standard, a link or a declared meaning |
-| varies | 296 | the platforms hold it differently, or a complete list shows one lacks it |
+| established | 149 | two or more platforms hold it, joined on a standard, a link or a declared meaning |
+| varies | 297 | the platforms hold it differently, or a complete list shows one lacks it |
 | inferred | 193 | two or more platforms hold it, joined only by its role |
 | disputed | 25 | the platforms' meanings conflict |
-| open | 1,294 | one platform holds it, or nothing shows the holders mean the same |
+| open | 1,295 | one platform holds it, or nothing shows the holders mean the same |
 | absent | 1 | a complete list lacks it |
 
 - **How it was checked.** Each hub was read from two or more platforms' held schemas, reviewed by an agent that made none of it, and corrected. Then the whole was reviewed (`review/whole.tsv`, 33 findings) and corrected.
@@ -41,6 +41,8 @@ Read each cell's condition before relying on it.
   - the contracting company as a table by region;
   - onboarding requirements by country;
   - a list of countries served or refused.
+
+**A correction made after this report first went to you (15 December).** You asked why the Shopify refunds in the capture stores named no balance. The row "a refund needs enough balance to cover it" was established on Salla and Zid alone. Shopify's own help says otherwise: a refund the balance can't cover is debited from the bank account or later payouts, and past a negative-balance limit it is held as "refund pending". WooPayments and BigCommerce Payments differ again. The row now varies (DRR-PAY-1), and Shopify's pending refund is a state (DRS-PAY-29). The capture stores ran no platform payments service, so no balance applied. `method/domain_impact.py` listed the five decisions resting on the row; the three texts that quoted it are corrected, and no ruling changes.
 
 ## What isn't read, and what that means
 
@@ -93,7 +95,7 @@ Read each cell's condition before relying on it.
 *Each is the coordinator's reading.* The live register is `STATE.md`'s.
 
 - **The detail behind the decisions is thin where no platform states it.** Where data lives, and how stores are kept apart, rest on Shopify's engineering writing and practice, not on rows. The decision says so, and S-08 binds the home region.
-- **One platform's shape becomes the baseline.** 1,294 rows are open. 1,217 of them are held by one platform only: Shopify 578, Salla 327, Zid 137, BigCommerce 95, WooCommerce 80. Each design weighs where the class differs, Shopify first, and says why.
+- **One platform's shape becomes the baseline.** 1,295 rows are open. 1,218 of them are held by one platform only: Shopify 579, Salla 327, Zid 137, BigCommerce 95, WooCommerce 80. Each design weighs where the class differs, Shopify first, and says why.
 - **The invoice takes one shape and must be redone.** Its states are not held. S-05 runs before the invoice's part.
 - **The work stops at an unexamined default.** The veto list and the links make each binding ruling visible, and a change to a domain item lists the decisions it reaches.
 
