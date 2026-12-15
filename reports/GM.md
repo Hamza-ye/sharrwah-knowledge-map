@@ -9,7 +9,7 @@
 
 Decision 1 and its defaults are open until launch planning (your decision of 15 December). No design rests on them.
 
-**One decision came up on the night of 15 December, before your go:** whether the method changes to read a row's need before its item, and whether Shopify's 813 "not held" cells are checked under it, before GM. The coordinator recommends yes, with your go waiting for it ("A measured error", below).
+**Decided on the night of 15 December:** the need-first method, and the check of Shopify's 813 "not held" cells under it, come first after GM, kept to one method with nothing left behind ("A measured error", below). Your go doesn't wait for them; the counts below are read with that error stated.
 
 ## What is read
 
@@ -29,10 +29,10 @@ Read each cell's condition before relying on it.
 | Status | Rows | What it means |
 | --- | --- | --- |
 | established | 149 | two or more platforms hold it, joined on a standard, a link or a declared meaning |
-| varies | 297 | the platforms hold it differently, or a complete list shows one lacks it |
+| varies | 299 | the platforms hold it differently, or a complete list shows one lacks it |
 | inferred | 193 | two or more platforms hold it, joined only by its role |
 | disputed | 25 | the platforms' meanings conflict |
-| open | 1,295 | one platform holds it, or nothing shows the holders mean the same |
+| open | 1,293 | one platform holds it, or nothing shows the holders mean the same |
 | absent | 1 | a complete list lacks it |
 
 - **How it was checked.** Each hub was read from two or more platforms' held schemas, reviewed by an agent that made none of it, and corrected. Then the whole was reviewed (`review/whole.tsv`, 33 findings) and corrected.
@@ -48,7 +48,7 @@ Read each cell's condition before relying on it.
 
 **A measured error found the same night: Shopify's "not held" cells.** You noticed that Shopify's stock status was marked not held. Shopify keeps named quantities and derives availability from them (`ProductVariant.availableForSale`, `Product.hasOutOfStockVariants`), and the four stock-status rows are corrected. A sample then measured the pattern: of the 813 rows where Shopify is "not held" while another platform holds the item, 41 of 50 sampled have a Shopify counterpart (82%; 95% interval 69% to 90%). 12 are held directly. 29 are held differently: on another record or status axis, derived, through a setting or template, by Shopify's own service, or through apps or Flow (`studies/class-model/domain/review/shopify-not-held-sample.md`). *A reading:* the method compared items with items, and no check read a need against a platform's way of serving it, so a vocabulary absence read as a capability absence. The counts in this report understate Shopify accordingly, by an estimated 660 rows.
 
-The proposed fix waits for your decision (about 170 to 270 million tokens):
+The fix comes first after GM (your decision of 15 December; about 170 to 270 million tokens):
 - **a reading guide for observed-sh,** written from its own documents (its README, `docs/READING.md`, `docs/GAPS.md`, `index/structures.tsv` and its notes), its history (the rewrite of 9 November, archives in releases, re-captures in label folders) and how Shopify organizes itself there (the help center's manual tree, the admin's navigation and routes, the schema versions, the journeys). Every agent reads it first and works need-first through that organization, with a search only as a last check. 8 of the sample's 12 direct misses are in the help center alone;
 - **a method change:** a row's need is read before its item, a cell may say the need is served another way and name the way, and how each platform serves a need is counted as a measure of variability, not a decision;
 - **a sweep of the 813 rows** under it;
@@ -105,7 +105,7 @@ The proposed fix waits for your decision (about 170 to 270 million tokens):
 *Each is the coordinator's reading.* The live register is `STATE.md`'s.
 
 - **The detail behind the decisions is thin where no platform states it.** Where data lives, and how stores are kept apart, rest on Shopify's engineering writing and practice, not on rows. The decision says so, and S-08 binds the home region.
-- **One platform's shape becomes the baseline.** 1,295 rows are open. 1,218 of them are held by one platform only: Shopify 579, Salla 327, Zid 137, BigCommerce 95, WooCommerce 80. Each design weighs where the class differs, Shopify first, and says why.
+- **One platform's shape becomes the baseline.** 1,293 rows are open. 1,217 of them are held by one platform only: Shopify 579, Salla 326, Zid 137, BigCommerce 95, WooCommerce 80. Shopify's "not held" cells are measured as understated (below), so these shares will move. Each design weighs where the class differs, Shopify first, and says why.
 - **The invoice takes one shape and must be redone.** Its states are not held. S-05 runs before the invoice's part.
 - **The work stops at an unexamined default.** The veto list and the links make each binding ruling visible, and a change to a domain item lists the decisions it reaches.
 
