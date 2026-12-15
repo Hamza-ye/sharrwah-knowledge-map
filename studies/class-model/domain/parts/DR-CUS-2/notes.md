@@ -76,3 +76,8 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **DRR-CUS-13:** WooCommerce's cell is `customer group | absent from a complete list at its commit`, at WC_REST_Customers_Controller's schema (L48), as in DRF-CUS-33 and DRF-CUS-34 of this record. The row computes varies.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-AUT-001`: held by DRX-CUS-6 (Q3 rows AUT-01).

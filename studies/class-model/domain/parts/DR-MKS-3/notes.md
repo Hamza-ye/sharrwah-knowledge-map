@@ -55,3 +55,8 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **DRT-MKS-22:** WooCommerce's cell is `market | absent from a complete list at its commit`, at WC_REST_Setting_Options_Controller's schema (L169), as in DRF-MKS-15 and DR-MKS-1's field rows. The row computes varies. The store's own languages (not a market's) are DR-CFG-1's DRT-CFG-6.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-SFR-001`: held by DRT-MKS-24 (Q3 rows SFR-01).

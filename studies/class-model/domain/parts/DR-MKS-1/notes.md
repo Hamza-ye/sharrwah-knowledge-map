@@ -162,3 +162,12 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Zid's currency by the buyer's location moved.** Zid's "Automatically adjust currencies based on customer location" is now in DR-PAY-5's DRR-PAY-50, beside Salla's statement that the currency shown follows the buyer's location (the run sheet gives the store's currencies to DR-PAY-5). Shopify's `MarketCurrencySettings.localCurrencies` (DRT-MKS-4) is a market's setting, by region, and stays apart: its description states conversion for each buyer by region, not a store-wide rule.
 - **DRS-MKS-7 and DRS-MKS-8** stay the storefront channel's, the record's BigCommerce root. BigCommerce's page 022 also lets marketing, marketplace and pos channels be archived or deleted (L71): those are now DR-CHN-1's DRS-CHN-7 and DRS-CHN-8.
 - **cap_ids:** the record now names CM-MKS-004, CM-MKS-005, CM-MKS-006, CM-MKS-009, CM-ONB-001 and CM-CHN-007, which this file says its rows serve, each among MKS's (`select/mks-parts.tsv`).
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-TAX-001`: held by DRT-MKS-6, DRT-MKS-12 (Q3 rows TAX-01).
+- `CM-TAX-003`: held by DRF-MKS-8 (Q3 rows TAX-01).
+- `CM-LOY-006`: held by DRT-MKS-9 (Q3 rows LOY-01).
+- `CM-NTF-004`: held by DRT-MKS-9 (Q3 rows NTF-03).
+- `CM-CNT-008`: held by DRF-MKS-9 (Q3 rows CNT-04).

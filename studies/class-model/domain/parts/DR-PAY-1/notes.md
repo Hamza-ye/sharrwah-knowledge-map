@@ -125,3 +125,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - **DRA-PAY-12** is now the one row for refunding an order under a staff permission: Shopify's `REFUND_ORDERS` ("Refund to original payment") and Zid's `zidpay.request.refunds` ("Request a Refund", from the dashboard's store-permissions list) moved here from DR-EXT-3, whose refund row is removed. `role: shopify, salla, zid, woocommerce`, `differ`. Zid's cell cites two items from two of its own lists: `zidpay.request.refunds` (store-permissions, "Request a Refund") and `refund.zidpay.transactions` (docs.zid.sa's permission table, "Refund transactions"). No source states whether they are one permission or two; read as two (a reading), since their keys and labels differ, one requesting a refund and one refunding transactions.
 - **DRS-PAY-3:** Salla's `paid` is described only as "Payment is paid.", which repeats the value's name. No other Salla description of the value is held, so Salla joins by `role`; with Shopify alone described, the row is `role: shopify, salla, zid`.
 - **DRS-PAY-2** (the coordinator, after the whole review): Shopify's `PENDING` is described only as "The transaction is pending." and Salla's `pending` as "Payment is pending.", each repeating the value's name, as DRS-PAY-3's `paid` does. Neither is a description to join on, so the row is `role: shopify, salla`. The template's example in `method/domain_merge.py` makes the same join, and is moved to `role` with it.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-PAY-016`: held by DRR-PAY-59 (Q3 rows pay PAY-80).

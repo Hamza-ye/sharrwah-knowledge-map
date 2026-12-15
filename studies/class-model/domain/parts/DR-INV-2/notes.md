@@ -66,3 +66,8 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Not changed:** WooCommerce's cells in DRF-INV-12, DRF-INV-13, DRF-INV-15, DRF-INV-16 and DRS-INV-5. The WC REST controllers hold no inventory location, but WooCommerce registers wc/v3/pickup-locations outside the list's files (src/Blocks/Shipping/PickupLocationsRestController.php), each with a name, an address and an enabled flag; whether these are this record's places is a reading for the INV run. Zid's DRS-INV-5: its only form is `is_enabled` false, which DRF-INV-12 writes.
 - **Regrouped:** DRE-INV-6, BigCommerce joins `declared meaning` (statement BC-S-0042, 089 L99). DRF-INV-16, Shopify to `role` by the check's new rule.
 - **How held, the same error:** the Salla cell of DRR-INV-5, DRT-INV-10 and DRT-INV-11 cites dashboard translations only; set to stated on a page.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-POS-001`: held by DRF-INV-17 (Q3 rows POS-01).

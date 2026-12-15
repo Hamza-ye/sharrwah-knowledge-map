@@ -86,3 +86,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **DRE-EXT-2:** BigCommerce's `store/order/statusUpdated` is described as firing "only if the order status has changed", any status. It now sits in DR-ORD-1's DRE-ORD-2 (the order's status changes), where its description joins Zid's `order.status.update`. The merge lets a key be written once in events, so DRE-EXT-2 no longer cites it and leaves BigCommerce `not held`; a payment change at BigCommerce arrives as one value of the order's status (DRS-ORD-1). DRE-EXT-2 keeps Shopify and Zid declared, Salla and WooCommerce by role, `differ`.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-001`: held by DRE-EXT-12 (Q3 rows SEL-02).

@@ -89,3 +89,9 @@ The review's findings (`review/sto-ext.tsv`) on this record were applied as `rev
   - BigCommerce: the store information page (`012-docs.bigcommerce.com`) and the store profile settings pages list no licence, registration or tax number; its extract holds a `license` only on an app's install answer.
   - WooCommerce: the release's general settings and its options table hold no registration or licence; WooPayments' onboarding structures hold business types, structures and categories, no registration number.
 - **Counts:** 9 fields; class items Shopify alone holds: unchanged, 4. DRF-STO-39 computes `inferred`.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-ONB-004`: held by DRF-STO-18 (Q3 rows ONB-02).
+- `CM-TAX-003`: held by DRF-STO-39 (Q3 rows TAX-01).

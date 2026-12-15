@@ -97,3 +97,8 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 - **DRF-MKT-11:** the shape no longer says DRF-MKS-10 holds the market's side for Salla: Salla's scope ids are held on the offer only, and DRF-MKS-10's Salla cell is a release note on offers in the market's currency.
 
 - **DRF-MKT-10, the coordinator's reading:** `same` stands. Salla joins through `include_customer_group_ids` and `SpecialOffer.customer_groups`, whose descriptions agree with the others'. The contradiction between `include_customer_ids`'s name and its description is inside Salla's own source, so it is stated in Salla's cell. `conflict` is kept for platforms whose meanings conflict with each other.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-MKT-014`: held by DRF-MKT-24 (Q3 rows MKT-03).

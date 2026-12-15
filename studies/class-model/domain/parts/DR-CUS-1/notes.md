@@ -97,3 +97,12 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **DRF-CUS-17:** the shape no longer says the wallet's movements are DRE-EXT-12. DRE-EXT-12 is one event, a customer wallet transaction initiated (Salla only); the movements themselves are not held in these rows.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-001`: held by DRF-CUS-17 (Q3 rows SEL-02).
+- `CM-MKT-007`: held by DRF-CUS-22, DRF-CUS-23, DRF-CUS-24, DRE-CUS-12, DRE-CUS-13 (Q3 rows MKT-02).
+- `CM-LOY-004`: held by DRF-CUS-18, DRR-CUS-18 (Q3 rows LOY-01).
+- `CM-NTF-004`: held by DRR-CUS-6, DRR-CUS-7 (Q3 rows NTF-03).
+- `CM-CNT-008`: held by DRT-CUS-18, DRT-CUS-18, DRR-CUS-8 (Q3 rows CNT-02, CNT-04).

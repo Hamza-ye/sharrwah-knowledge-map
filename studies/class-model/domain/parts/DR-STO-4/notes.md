@@ -88,3 +88,16 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - **DRA-STO-78** no longer says no record holds the domain: Shopify's `Domain` is held as the market's domain, DRF-MKS-15 (DR-MKS-3, `MarketWebPresence.domain`); no record holds the domain as its own.
 - **DRA-STO-71** points to what holds the store credit or wallet: the customer's relation DRF-CUS-17, the app scopes DRA-EXT-8 and the wallet transaction event DRE-EXT-12.
 - Money's permission rows moved within money (the line above): refunds in DRA-PAY-12, marking paid in DRA-ORD-1, payouts in DRA-PAY-7; DR-EXT-3's three rows for them are removed.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-TRU-003`: held by DRA-STO-103 (Q3 rows TRU-02).
+- `CM-MIG-001`: held by DRA-STO-53, DRA-STO-53, DRA-STO-67, DRA-STO-21, DRA-STO-53, DRA-STO-67 (Q3 rows CAT-04, MIG-01, MIG-02).
+- `CM-LOY-001`: held by DRA-STO-71, DRA-STO-30 (Q3 rows SEL-02).
+- `CM-LOY-002`: held by DRA-STO-122 (Q3 rows SEL-02).
+- `CM-TAX-001`: held by DRA-STO-85 (Q3 rows TAX-01).
+- `CM-NTF-002`: held by DRA-STO-27, DRA-STO-101 (Q3 rows NTF-01).
+- `CM-NTF-001`: held by DRA-STO-40, DRA-STO-18 (Q3 rows NTF-01, NTF-02).
+- `CM-CNT-008`: held by DRA-STO-84 (Q3 rows CNT-02, CNT-04).
+- `CM-POS-001`: held by DRA-STO-102, DRA-STO-45 (Q3 rows POS-01).

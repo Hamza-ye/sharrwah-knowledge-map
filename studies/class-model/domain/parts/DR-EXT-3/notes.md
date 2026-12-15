@@ -133,3 +133,8 @@ One action was held in two hubs three times, after money's corrections took one 
 - **Marking an order paid:** Shopify's `MARK_ORDERS_AS_PAID` is now in DRA-ORD-1 (DR-ORD-1), beside Zid's `orders.manage.payment.status`.
 - **Viewing payouts:** Shopify's `VIEW_PAYOUTS` is now in DRA-PAY-7 (DR-PAY-3), beside Zid's `zidpay.view.deposits` and `list.zidpay.deposits`.
 Each kept row joins its holders by `role` (permission labels declare no meaning). The three removed ids are not reused.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-001`: held by DRA-EXT-8 (Q3 rows SEL-02).

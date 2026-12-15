@@ -55,3 +55,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 
 - DRF-ORD-64: WooCommerce `line_discount`, absent (a line holds subtotal before and total after discounts). DRF-ORD-68: Shopify `LineItem.options` and WooCommerce `product_options`, absent; each holds the variant (DRF-ORD-60), Shopify also `variantTitle`, a reading for the review. Both established to varies. No `src/` controller holds them.
 - Label rule: Salla moves to `role` in DRF-ORD-62 to DRF-ORD-65.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-TAX-001`: held by DRF-ORD-65 (Q3 rows TAX-01).

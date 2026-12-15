@@ -95,3 +95,8 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **BigCommerce:** DRF-INV-4 takes "Inventory Level" (088 L1005), by role.
 - **How held:** DRT-INV-3's Salla cell (dashboard translations, no complete list) is stated on a page.
 - **How held, the same error:** the Salla cell of DRT-INV-8 cites dashboard translations only; set to stated on a page.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-NTF-001`: held by DRT-INV-3, DRT-INV-13, DRT-INV-2, DRT-INV-7, DRT-INV-3 (Q3 rows NTF-01, NTF-02).

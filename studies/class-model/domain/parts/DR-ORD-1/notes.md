@@ -231,3 +231,10 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - **DRE-ORD-1** now holds BigCommerce's `store/order/updated`, "Fires when an already created order is updated." (088-docs.bigcommerce.com L591): a change to a placed order, by role beside the others. It is the row that holds BigCommerce's change of a placed order; no row holds the Orders V2 update operation itself, whose reference page is not among the held pages.
 - **DRS-ORD-4, DRS-ORD-6, DRS-ORD-1:** Zid's `payment_status` description names `pending`, `paid` and `refunded` only as a list of values, so Zid joins by `role`. DRS-ORD-4 and DRS-ORD-6, with no other described holder beside Shopify, are `role` throughout; DRS-ORD-1 keeps `declared meaning: shopify, salla, woocommerce`. The reading under "Readings, for the review" that counts Zid's description in these rows is superseded.
 - **cap_ids:** the record now names the capabilities this file says its rows serve: CM-ORD-002, CM-ORD-004, CM-ORD-006, CM-ORD-007, CM-ORD-010 to CM-ORD-014 and CM-CHK-012, each among ORD-A's (`select/ord-parts.tsv`).
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-TAX-001`: held by DRF-ORD-5 (Q3 rows TAX-01).
+- `CM-PAY-020`: held by DRF-ORD-17 (Q3 rows pay PAY-10).
+- `CM-PAY-016`: held by DRR-ORD-6 (Q3 rows pay PAY-80).
