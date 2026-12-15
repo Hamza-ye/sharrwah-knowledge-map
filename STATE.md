@@ -67,7 +67,13 @@
 **After GM: the one queue, in order** (configuration management, `PLAN.md` section 9: open work lives here alone; its item 1 runs before GM, by the founder's correction of 15 December). Each item names its source of truth, and nothing else is open:
 1. **The domain's comparison corrected, before GM** (`PLAN.md`, Stage 4A; its timing is the founder's correction of 15 December): features compared, each platform's realization recorded, in established terms.
    - **The access to observed-sh, built once, so no agent pays to find its own way** (the founder's concern of 15 December: orientation cost without quality).
-     - Shopify's help center (its manual tree, in Shopify's own section order) goes into the domain's extract by script, beside the APIs, deliveries, answers, taxonomy, permissions and plans it holds now (`method/domain_extract.py`). 8 of the sample's 12 direct misses were help-only.
+     - **The extract is generated from observed-sh's own registry, not from a fixed list.**
+       - It covers every structure `index/structures.tsv` lists, at its default folder: today 198 distinct structures for Shopify, of which the extract (`method/domain_extract.py`) covers about 30. The rest include the route manifests and route titles, the admin and storefront menus, the App Store's built-in features, the UI extension targets, Editions, the changelog, legal documents and the help center's manual tree, in Shopify's own order.
+       - It covers the journeys and interactions, through `index/runs.tsv`, its run notes and visits.
+       - A structure left out is listed with its reason, as observed-sh reports its own gaps, and a coverage check fails when a registry entry is neither in the extract nor listed.
+       - A new capture or a new API version enters by the registry, and the newer-capture check below lists what it reaches.
+       - 8 of the sample's 12 direct misses were help-only.
+     - Any file a pointer leads to stays open to an agent. The layer finds things, and fences nothing.
      - Agents look up by question through the extract and its tools, which return pointers and quoted lines. No agent loads observed-sh's ledgers or indexes.
      - Each brief carries only the short part of a reading guide its question needs. The guide is built from observed-sh's `README.md`, its `docs/READING.md` ("Names that look alike", "One fact, several forms", contracts, how to cite) and its `AGENTS.md` rules (a judgement pinned to the capture it names).
      - The first part is measured for its tokens spent finding versus reading, against the sample's 5.8 million for 50 rows, before the rest runs.
