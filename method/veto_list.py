@@ -51,6 +51,25 @@ def register_rows(root=M.ROOT):
     return out
 
 
+def register_words(k, row):
+    """(heading, {part: text}) for a register row, from its own columns as they are, in the plan's four parts.
+
+    Decides: its answer, else its recommendation, with its status. Why: its trade-off and what it closes. Risks: its
+    cost later and when it reopens. Its alternative: its alternatives. The evidence and the keys it answers stay in
+    the register, which the source line names."""
+    def cols(*names):
+        parts = [f"{label}{row[c].strip()}" for c, label in names if row.get(c, "").strip()]
+        return " ".join(p if p[-1] in ".!?)" else p + "." for p in parts)
+    head = f"{k}: {row['question']}" if row.get("question") else k
+    words = {
+        "Decides": cols(("answer", ""), ("recommendation", "")) + (f" (Status: {row['status']}.)" if row.get("status") else ""),
+        "Why": cols(("trade_off", ""), ("closes", "It closes: ")),
+        "Risks": cols(("cost_later", "Cost to change later: "), ("reopens_when", "Reopens when: ")),
+        "Instead": row.get("alternatives", ""),
+    }
+    return head, words
+
+
 def describe(i, every):
     r = every[i]
     what = r.get(WORDS.get(r["_file"], ""), "")
@@ -83,10 +102,8 @@ def build(root=M.ROOT, domain=M.DOMAIN, depends=None):
             words, source = rulings[head], "`architecture/plan.md`, section 7"
         elif k in registers:
             reg, row = registers[k]
-            head = k
-            words = {p: "" for p in PARTS}
-            words["Decides"] = "; ".join(f"{c}: {v}" for c, v in row.items() if v and c != "id")
-            source = f"`{reg}`, row {k}"
+            head, words = register_words(k, row)
+            source = f"`{reg}`, row {k}" + (f"; its rationale: {row['rationale_at']}" if row.get("rationale_at") else "")
         else:
             problems.append(f"{k}: only section 7's rulings and the registers' rows are read for the list")
             continue

@@ -76,3 +76,182 @@ arch:ruling:Outside parties plug in behind ports the platform defines, and the r
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-1	reads
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-2	reads
 founder:2026-10-25 Decision 1: who holds sellers' money between the buyer's payment and the seller's payout?	DR-PAY-3	reads
+S01-R1	none	
+S01-R2	none	
+S01-R3	none	
+S01-R4	none	
+S01-R5	none	
+S01-R6	none	
+S01-R7	none	
+S01-D1	DRR-PAY-8	reads
+S01-D1	DRR-PAY-12	reads
+S01-D1	DRR-PAY-13	reads
+S01-D1	DRR-PAY-10	reads
+S01-D1	DRF-EXT-2	reads
+S01-D1.1	DRF-EXT-2	reads
+S01-D1.1	DRR-EXT-12	reads
+S01-D1.1	DRR-PAY-49	reads
+S01-D1.2	DRF-PAY-74	reads
+S01-D1.2	DRR-PAY-40	reads
+S01-D1.2	DRR-PAY-48	reads
+S01-D1.3	DRF-PAY-19	reads
+S01-D1.3	DRR-PAY-45	reads
+S01-D2	DRR-PAY-60	reads
+S01-D2	DRR-PAY-10	reads
+S01-D3	DR-PAY-3	reads
+S01-D4	DRR-PAY-12	reads
+S01-D4	DRR-PAY-13	reads
+S01-D4	DRR-PAY-10	reads
+S01-D5	DRA-PAY-13	reads
+S01-D6	DRR-PAY-40	reads
+S01-D6	DRR-PAY-79	reads
+S01-D7	DRF-EXT-2	reads
+S01-D7	DRF-STO-6	reads
+S01-D8	DRR-PAY-65	reads
+S01-D9	DRF-PAY-74	reads
+S01-D9	DRR-PAY-40	reads
+S01-D10	DRR-PAY-71	reads
+S01-D11	none	
+S01-D12	DRR-PAY-61	reads
+S01-D13	DRR-PAY-69	leaves open
+S01-D13	DRR-PAY-32	reads
+S01-D14	DR-PAY-5	reads
+S01-VP-05	DRR-PAY-12	assumes
+S01-VP-07	DRR-PAY-14	leaves open
+S01-VP-08	DRR-PAY-15	leaves open
+S01-VP-12	DRA-PAY-14	reads
+S01-VP-13	DRR-PAY-31	leaves open
+S01-VP-14	DRT-PAY-4	leaves open
+S01-VP-16	DRR-PAY-21	leaves open
+S01-VP-17	DRR-PAY-14	reads
+S01-VP-18	DR-PAY-2	reads
+S01-E1	none	
+S01-E2	DR-PAY-1	reads
+S01-E2	DR-PAY-2	reads
+S01-E2	DR-PAY-3	reads
+S01-E3	DRF-PAY-74	reads
+S01-E3	DRR-PAY-40	reads
+S01-E4	DRR-PAY-7	reads
+S01-E4	DRF-PAY-8	reads
+S01-E4	DRR-PAY-5	reads
+S01-E4	DRA-STO-30	reads
+S01-E4	DRF-ORD-10	reads
+S02-R1	none	
+S02-R2	none	
+S02-R3	none	
+S02-R4	none	
+S02-R5	none	
+S02-R6	none	
+S02-R7	none	
+S02-R8	none	
+S02-R9	none	
+S02-R10	none	
+S02-R11	none	
+S02-D1	DRF-STO-12	binds
+S02-D1	DRF-STO-2	reads
+S02-D1	DRR-STO-8	reads
+S02-D1	DRR-STO-13	reads
+S02-D1	DRT-STO-1	leaves open
+S02-D1	DRR-MKS-1	leaves open
+S02-D2	DRF-STO-2	binds
+S02-D2	DRF-STO-8	binds
+S02-D2	DRF-STO-36	binds
+S02-D2	DRR-STO-12	reads
+S02-D2	DRR-CFG-3	reads
+S02-D2	DRR-STO-8	reads
+S02-D3	DRF-STO-2	binds
+S02-D3	DRR-STO-13	reads
+S02-D3	DRR-STO-2	reads
+S02-D3	DRR-EXT-6	reads
+S02-D3	DRF-STO-9	reads
+S02-D4	DRF-MKS-1	binds
+S02-D4	DRF-MKS-2	binds
+S02-D4	DRF-MKS-6	binds
+S02-D4	DRR-MKS-6	reads
+S02-D4	DRR-MKS-9	reads
+S02-D4	DR-CUS-2	reads
+S02-D5	DRF-MKS-1	binds
+S02-D5	DRF-MKS-6	binds
+S02-D5	DRR-MKS-15	reads
+S02-D5	DRT-MKS-12	reads
+S02-D6	DRR-MKS-8	binds
+S02-D6	DR-CFG-1	reads
+S02-D6	DRT-MKS-8	reads
+S02-D6	DRR-CFG-2	reads
+S02-D7	DRT-MKS-2	binds
+S02-D7	DRT-MKS-19	binds
+S02-D7	DRF-ORD-13	binds
+S02-D7	DRF-ORD-14	binds
+S02-D7	DRF-PAY-52	binds
+S02-D7	DRF-ORD-12	reads
+S02-D7	DRF-ORD-15	reads
+S02-D7	DRT-PAY-10	reads
+S02-D7	DRR-PAY-52	reads
+S02-D8	DRF-STO-2	reads
+S02-D8	DR-INV-2	reads
+S02-D9	DRF-PAY-50	reads
+S02-D9	DRF-PAY-51	reads
+S02-M1	DRF-STO-9	leaves open
+S02-M1	DRT-MKS-1	leaves open
+S02-M1	DRR-STO-16	leaves open
+S02-M2	DRR-EXT-6	reads
+S02-M2	DRA-STO-4	leaves open
+S02-M2	DRR-PAY-52	leaves open
+S02-M2	DRR-PAY-65	leaves open
+S02-M3	DRF-PAY-41	leaves open
+S02-M4	DRR-CFG-11	leaves open
+S02-M4	DRR-STO-10	leaves open
+S02-M4	DRR-STO-2	leaves open
+S02-M5	none	
+S02-M6	DRF-PAY-50	reads
+S02-M6	DRF-PAY-51	reads
+S02-M7	DR-ORD-10	leaves open
+S02-M7	DRR-ORD-518	leaves open
+S02-M8	DRF-CFG-4	leaves open
+S02-M9	DRR-MKS-10	reads
+S02-M9	DRT-MKS-14	reads
+S02-F1	DRR-EXT-6	assumes
+S02-F1	DRF-STO-2	reads
+S02-F1	DRR-CFG-11	reads
+S02-F1	DRF-STO-9	reads
+S02-F1	DRF-CFG-10	reads
+S02-F2	DRF-STO-9	reads
+S02-F2	DRR-PAY-65	reads
+S02-F3	DRR-CFG-11	leaves open
+S02-F3	DRR-CFG-3	leaves open
+S02-F3	DRF-STO-9	leaves open
+S02-F4	none	
+S02-F5	DRF-MKS-4	reads
+S02-F6	none	
+S02-F7	DRR-PAY-50	assumes
+S02-F7	DRT-PAY-9	assumes
+S02-F7	DRT-CFG-2	reads
+S02-F8	DRT-CFG-6	reads
+S02-F8	DRR-EXT-6	reads
+S02-F9	DRR-MKS-1	leaves open
+S02-F9	DRF-MKS-9	leaves open
+S02-F9	DRT-CUS-17	leaves open
+S02-F10	none	
+S02-E1	DRR-MKS-7	binds
+S02-E1	DRR-MKS-14	reads
+S02-E1	DRR-MKS-22	reads
+S02-E1	DRR-MKS-17	reads
+S02-E1	DR-CUS-2	reads
+S02-E2	DRF-ORD-23	binds
+S02-E2	DRF-STO-2	reads
+S02-E2	DRF-STO-8	reads
+S02-E2	DRF-STO-9	reads
+S02-E2	DRR-STO-2	reads
+S02-E2	DRR-EXT-6	reads
+S02-E2	DRF-CFG-10	reads
+S02-E2	DRR-MKS-1	leaves open
+S02-E3	DRF-MKS-4	binds
+S02-E3	DRR-MKS-11	reads
+S02-E4	DRT-PAY-9	binds
+S02-E4	DRR-PAY-88	reads
+S02-E4	DRR-PAY-87	reads
+S02-E4	DRR-PAY-53	reads
+S02-E4	DRF-ORD-13	reads
+S02-E5	DRR-STO-14	reads
+S02-E5	DRR-EXT-6	reads
+S02-E5	DRR-MKS-1	leaves open
