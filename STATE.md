@@ -64,7 +64,7 @@
 | The architecture plan finished, and reviewed by an agent that made none of it | Re-based on the class (`eeabab64`), reviewed (26 findings) and the review taken (`a0f5e86a`). Decision 1 is open until launch planning (the founder, 15 December; APG-11) |
 | GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `architecture/depends.tsv` (only the rulings that bind a domain item); the orientation page | |
 
-**After GM: the one queue, in order** (the founder, 15 December: one method, no parallel artifacts, nothing left behind). Each item names its source of truth, and nothing else is open:
+**After GM: the one queue, in order** (configuration management, `PLAN.md` section 9: open work lives here alone; its item 1 runs before GM, by the founder's correction of 15 December). Each item names its source of truth, and nothing else is open:
 1. **The domain's comparison corrected, before GM** (`PLAN.md`, Stage 4A; its timing is the founder's correction of 15 December): features compared, each platform's realization recorded, in established terms.
    - A reading guide for observed-sh, written from its own documents and structure.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
