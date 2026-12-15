@@ -110,3 +110,10 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **DRT-CAT-1** is the one row for WooCommerce's `woocommerce_downloads_grant_access_after_payment`; DR-ORD-1's row for the same setting, at overlapping lines, is removed and DR-ORD-1's notes point here.
 - **WooCommerce's topic map** is not a complete list (`select/complete-lists.tsv`): DRE-CAT-1 to DRE-CAT-5 now read `stated on a page`. None rested on an absence.
 - **DRF-CAT-11:** Zid's `group_products` is described as "Grouped-product data or identifier associated with this product; otherwise, null.", which does not state that the product is made of the products it names. Zid joins by `role`; with Shopify alone described, the row is `role: shopify, salla, zid, woocommerce`.
+
+## Corrections after the reader's question (stock status)
+
+A reader asked why Shopify's cell was `not held` on DRS-CAT-6, out of stock as a status the merchant sets.
+
+- **DRS-CAT-6, Shopify's cell:** `ProductStatus.OUT_OF_STOCK`, absent from a complete list at its commit. The list is the Admin API 2026-10's types (`select/complete-lists.tsv`, the coordinator's ruling), cited at the enum `ProductStatus` ("The possible product statuses."), whose values are ACTIVE, ARCHIVED, DRAFT and UNLISTED. The status a merchant or an app sets on a Shopify product (`productChangeStatus`, under "Who sets a product's status" above) has no out-of-stock value. The schema's enums were searched for stock, sold out and availability: only fulfillment hold and rejection reasons (`INVENTORY_OUT_OF_STOCK`) and the webhook topics name out of stock, and none of them is a status of the product or the variant. The row now varies.
+- **Not a missing concept:** Shopify holds no value of out of stock; its help derives it from tracking and the inventory level (DRF-INV-6, DR-INV-1's notes; its topics DRE-INV-4 and DRE-INV-5). The absence is of a status the merchant sets, not of out of stock itself.
