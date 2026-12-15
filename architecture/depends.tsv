@@ -129,13 +129,22 @@ S01-E1	none
 S01-E2	DR-PAY-1	reads
 S01-E2	DR-PAY-2	reads
 S01-E2	DR-PAY-3	reads
+S01-E3	DR-PAY-4	binds
 S01-E3	DRF-PAY-74	reads
+S01-E3	DRR-PAY-73	reads
+S01-E3	DRR-PAY-74	reads
 S01-E3	DRR-PAY-40	reads
-S01-E4	DRR-PAY-7	reads
+S01-E3	DRR-PAY-45	reads
+S01-E3	DRF-CFG-4	reads
+S01-E4	DRF-ORD-10	binds
+S01-E4	DRX-EXT-3	binds
+S01-E4	DRR-PAY-7	binds
 S01-E4	DRF-PAY-8	reads
 S01-E4	DRR-PAY-5	reads
+S01-E4	DRR-PAY-1	reads
+S01-E4	DRR-PAY-4	reads
+S01-E4	DRS-EXT-5	reads
 S01-E4	DRA-STO-30	reads
-S01-E4	DRF-ORD-10	reads
 S02-R1	none	
 S02-R2	none	
 S02-R3	none	
