@@ -5,7 +5,7 @@
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
 **Resume here (15 December 2026, paused for the founder's weekly usage limit, which resets in two to three days).** Everything is committed and pushed on `capability-map` (draft PR #10), with nothing in flight.
-1. **First, before GM** (the founder, 15 December, "Stage 4A: the method, before GM"): the need-first method, item 1 of the queue under "After GM", which now runs before GM. It starts with a reading guide for observed-sh, written from that repository's own documents. Then GM's counts are measured again, and `reports/GM.md`, the veto list and both pages are regenerated.
+1. **First, before GM** (the founder, 15 December, "Stage 4A: the method, before GM"): the domain's comparison corrected, item 1 of the queue under "After GM", which now runs before GM. It starts with a reading guide for observed-sh, written from that repository's own documents. Then GM's counts are measured again, and `reports/GM.md`, the veto list and both pages are regenerated.
 2. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
    - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
    - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
@@ -65,9 +65,9 @@
 | GM: the report, stating what is read and what isn't with the accuracy probe's rates; the Knowledge Map's page; the veto list, generated from `architecture/depends.tsv` (only the rulings that bind a domain item); the orientation page | |
 
 **After GM: the one queue, in order** (the founder, 15 December: one method, no parallel artifacts, nothing left behind). Each item names its source of truth, and nothing else is open:
-1. **The need-first method, before GM** (the founder's correction of 15 December).
+1. **The domain's comparison corrected, before GM** (`PLAN.md`, Stage 4A; its timing is the founder's correction of 15 December): features compared, each platform's realization recorded, in established terms.
    - A reading guide for observed-sh, written from its own documents and structure.
-   - The domain's brief (`briefs/DR-domain.md`), template and checker changed together: a row's need is read before its item, and a cell may say the need is served another way and name the way.
+   - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - Every existing row migrated under it, so no row stays under the old rule: Shopify's 813 "not held" cells first (`domain/review/shopify-not-held-sample.md`, 82% measured held), then the other platforms' "not held" cells, sampled first.
    - Then GM's counts measured again, and the variability readings' "how served" counted as a measure.
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
@@ -83,7 +83,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 15 December:** nothing until the need-first method has run before GM (the founder, 15 December). Then GM: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 15 December:** nothing until the domain's comparison is corrected before GM (the founder, 15 December). Then GM: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
