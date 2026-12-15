@@ -9,7 +9,7 @@
 
 Decision 1 and its defaults are open until launch planning (your decision of 15 December). No design rests on them.
 
-**Decided on the night of 15 December:** the need-first method, and the check of Shopify's 813 "not held" cells under it, come first after GM, kept to one method with nothing left behind ("A measured error", below). Your go doesn't wait for them; the counts below are read with that error stated.
+**Decided on the night of 15 December:** the need-first method, and the check of Shopify's 813 "not held" cells under it, run before GM, kept to one method with nothing left behind ("A measured error", below). Your go waits for them, and this report is regenerated with the counts measured again.
 
 ## What is read
 
@@ -48,7 +48,7 @@ Read each cell's condition before relying on it.
 
 **A measured error found the same night: Shopify's "not held" cells.** You noticed that Shopify's stock status was marked not held. Shopify keeps named quantities and derives availability from them (`ProductVariant.availableForSale`, `Product.hasOutOfStockVariants`), and the four stock-status rows are corrected. A sample then measured the pattern: of the 813 rows where Shopify is "not held" while another platform holds the item, 41 of 50 sampled have a Shopify counterpart (82%; 95% interval 69% to 90%). 12 are held directly. 29 are held differently: on another record or status axis, derived, through a setting or template, by Shopify's own service, or through apps or Flow (`studies/class-model/domain/review/shopify-not-held-sample.md`). *A reading:* the method compared items with items, and no check read a need against a platform's way of serving it, so a vocabulary absence read as a capability absence. The counts in this report understate Shopify accordingly, by an estimated 660 rows.
 
-The fix comes first after GM (your decision of 15 December; about 170 to 270 million tokens):
+The fix runs before GM (your decision of 15 December; about 170 to 270 million tokens):
 - **a reading guide for observed-sh,** written from its own documents (its README, `docs/READING.md`, `docs/GAPS.md`, `index/structures.tsv` and its notes), its history (the rewrite of 9 November, archives in releases, re-captures in label folders) and how Shopify organizes itself there (the help center's manual tree, the admin's navigation and routes, the schema versions, the journeys). Every agent reads it first and works need-first through that organization, with a search only as a last check. 8 of the sample's 12 direct misses are in the help center alone;
 - **a method change:** a row's need is read before its item, a cell may say the need is served another way and name the way, and how each platform serves a need is counted as a measure of variability, not a decision;
 - **a sweep of the 813 rows** under it;
