@@ -4,6 +4,14 @@
 
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
+**Resume here (15 December 2026, paused for the founder's weekly usage limit, which resets in two to three days).** Everything is committed and pushed on `capability-map` (draft PR #10), with nothing in flight.
+1. **Waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
+   - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
+   - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
+   Both are pinned to `29aaf8ac`.
+2. **On the go:** architecture starts as `architecture/plan.md` page one orders it, and the one queue below ("After GM") starts with the need-first method. Its first step is a reading guide for observed-sh, written from that repository's own documents.
+3. **Nothing else is open.** The queue and its sources of truth are listed under "After GM".
+
 **Where the work is:**
 - Stages 0 to 3 are done (`PLAN.md`, section 4).
 - **G1 is closed.** The founder answered Decision 1 on 25 October 2026 (C, with the three defaults, in every market at launch), and its two follow-ons on 26 October: E1 and E2 are kept, so the design keeps room for A and B; and default 2's "never" holds at launch (`founder-decisions.tsv`). Since 14 December the design rests on neither: the founder's re-basing row makes which money path a store uses the store's, among the services open in its country, and whether and where Sharrwah's own company runs a payments or balances service the founder's (`PLAN.md`, section 3). On 15 December the founder decided that Decision 1, its three defaults, the pilot's Decisions 2 to 12 it settled and default 2's scope are open until launch planning: they came from the earlier frame, and no design rests on them (`architecture/variability.md`, V-PAY-1).
