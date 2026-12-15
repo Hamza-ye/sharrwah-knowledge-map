@@ -74,6 +74,11 @@
        - A new capture or a new API version enters by the registry, and the newer-capture check below lists what it reaches.
        - 8 of the sample's 12 direct misses were help-only.
      - Any file a pointer leads to stays open to an agent. The layer finds things, and fences nothing.
+     - **The layer is assessed before anything relies on it** (the founder, 15 December: the risk of what it hides). It decides what agents see, so it is tested, not trusted:
+       - **Coverage:** every registry entry is in the layer, or listed out with its reason (the coverage check above).
+       - **Recall, against a known-answer set fixed before the run:** the sample's 41 rows with a Shopify counterpart (`domain/review/shopify-not-held-sample.tsv`), and the refund and stock-status corrections. The layer must lead to each one's evidence. Each miss is traced to its cause, a source not extracted, an item split wrongly, or a term the lookup doesn't reach, and fixed before the layer is used.
+       - **Fidelity:** a sample of extracted items is checked against the source line its key names, as observed-sh checks its own views against their sources (its `capture/fidelity.py`).
+       - **Independence:** the layer and its tests are inspected by an agent that made none of them. The measured recall and fidelity rates are stated with the GM report, as the probe's rates are.
      - Agents look up by question through the extract and its tools, which return pointers and quoted lines. No agent loads observed-sh's ledgers or indexes.
      - Each brief carries only the short part of a reading guide its question needs. The guide is built from observed-sh's `README.md`, its `docs/READING.md` ("Names that look alike", "One fact, several forms", contracts, how to cite) and its `AGENTS.md` rules (a judgement pinned to the capture it names).
      - The first part is measured for its tokens spent finding versus reading, against the sample's 5.8 million for 50 rows, before the rest runs.
