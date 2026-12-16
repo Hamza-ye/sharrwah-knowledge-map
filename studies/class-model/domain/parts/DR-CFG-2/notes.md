@@ -50,7 +50,7 @@ CM-PLN-001 (the plans: DR-CFG-2, DRF-CFG-3, DRF-CFG-4, DRF-CFG-7, DRS-CFG-1, DRS
 
 - `fired_by` of DRS-CFG-1 to DRS-CFG-4: empty, not stated on any platform. Shopify states the trial begins when the merchant opens the store (S02-SH-775); a reading, not an actor written in `fired_by`. Checked after review: the cfg statements on pause, freeze, suspension, expiry, trial, cancellation and upgrade state no other actor.
 - Who may change the plan on BigCommerce: not stated; an app's scopes to read or cancel the account's subscriptions are DRA-EXT-64.
-- `not held` cells, after searching this part's extract and each skeleton (plan, subscription, package, trial, renew, limit): Shopify's term end date and automatic renewal; WooCommerce throughout (no plan of its own); BigCommerce's renewal fields; Zid's rate-limit statement (none selected or held).
+- `not held` cells, after searching this part's extract and each skeleton (plan, subscription, package, trial, renew, limit): Shopify's term end date and automatic renewal; WooCommerce throughout (no plan of its own); BigCommerce's renewal fields; Zid's rate-limit statement (none selected or held). WooCommerce's Store API rate limit is DRR-CFG-13 since the whole review.
 
 ## Records proposed
 
@@ -73,3 +73,7 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
 
 - **New row:** DRS-CFG-6, a change of the store's plan, from BigCommerce's Powered By (beta) operation "Create Store Plan Change" (096 L1013); who changes it is not stated.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRR-CFG-13** (added, for CM-API-005): WooCommerce's Store API rate limiting "is available for Store API endpoints. This is optional and disabled by default." (`WC-C-031/where/WC-S-5358`). It is not set by a plan, so WooCommerce stays `not held` in DRR-CFG-6 and DRR-CFG-7. WooCommerce alone; the page's default numbers (25 requests in 10 seconds, L22) were not selected as statements and are left at their key.

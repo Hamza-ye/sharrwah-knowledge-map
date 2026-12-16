@@ -29,7 +29,7 @@ Rows: DR-MKS-3 (record), DRF-MKS-15 and DRF-MKS-16, DRT-MKS-22 to DRT-MKS-25, DR
 
 ## The coordinator's questions
 
-**3. What a market holds of its own (domain and languages).** A domain: Shopify, Salla, and BigCommerce's storefront by role (DRF-MKS-15, established); Zid: not stated in what this run holds. Languages: Shopify, Salla, and BigCommerce's channel by role (DRT-MKS-22, established); Zid: not stated. BigCommerce reports a channel's locale added, updated or deleted (DRE-MKS-11 to DRE-MKS-13). Shopify also holds a field's own value or translation for one market (DRT-MKS-23), and Salla a theme per market (DRT-MKS-24).
+**3. What a market holds of its own (domain and languages).** A domain: Shopify, Salla, and BigCommerce's storefront by role (DRF-MKS-15, established); Zid: not stated in what this run holds. Languages: Shopify, Salla, and BigCommerce's channel by role (DRT-MKS-22, varies since the whole review: WooCommerce holds no market); Zid: not stated. BigCommerce reports a channel's locale added, updated or deleted (DRE-MKS-11 to DRE-MKS-13). Shopify also holds a field's own value or translation for one market (DRT-MKS-23), and Salla a theme per market (DRT-MKS-24).
 
 **1. What matches a buyer to a market (the web presence's part).** Where the market has its own domain and the redirection setting is on, Salla sends a visitor from the market's country to the market's domain; where the market has no domain of its own or the setting is off, to the store's main domain (DRR-MKS-19). Salla also redirects to the main domain where a subdomain can't be browsed (DRT-MKS-25). Shopify's market without a web presence is reached through country selectors (DRR-MKS-18).
 
@@ -51,3 +51,12 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
 
 - **Absent from a complete list:** WooCommerce in DRF-MKS-15. The row now varies.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRT-MKS-22:** WooCommerce's cell is `market | absent from a complete list at its commit`, at WC_REST_Setting_Options_Controller's schema (L169), as in DRF-MKS-15 and DR-MKS-1's field rows. The row computes varies. The store's own languages (not a market's) are DR-CFG-1's DRT-CFG-6.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-SFR-001`: held by DRT-MKS-24 (Q3 rows SFR-01).

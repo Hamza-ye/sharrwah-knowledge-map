@@ -86,3 +86,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 
 - WooCommerce's fulfilments are in `src/` (OrderFulfillmentsRestController and the v4 fulfilments schema), outside the REST controllers list. Filled from them, `role`: DRF-ORD-516 (entity_type and entity_id, under the order's route), DRF-ORD-521 (shipping_provider) and DRF-ORD-523 (tracking_number, tracking_url), both from the controller's tracking-number lookup, read as the fulfilment's carrier and tracking (a reading). DRF-ORD-524 to DRF-ORD-526 stay `not held`: no `src/` controller holds them.
 - Label rule: Salla moves to `role` in DRF-ORD-524 and DRF-ORD-525, established to inferred.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-NTF-001`: held by DRT-ORD-507 (Q3 rows NTF-01).

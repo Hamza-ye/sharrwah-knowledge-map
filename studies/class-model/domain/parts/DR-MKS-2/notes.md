@@ -11,7 +11,7 @@ A grouping: each platform's records under it stay apart, joined only on a basis.
 
 ## cap_ids (a reading)
 
-`CM-MKS-006` (prices in the buyer's currency: a market's prices). The run sheet's parts file also gives `CM-B2B-003` (catalogs) to this record; `method/check_domain.py` refuses it, since its capability pattern (`CM-[A-Z]{3}-\d{3}`) does not take an area with a digit (`B2B`). It is left out of `cap_ids` for the check to pass, and named here.
+`CM-MKS-006` (prices in the buyer's currency: a market's prices). The run sheet's parts file also gives `CM-B2B-003` (catalogs) to this record; `method/check_domain.py` refuses it, since its capability pattern (`CM-[A-Z]{3}-\d{3}`) does not take an area with a digit (`B2B`). It was left out of `cap_ids` then; the check now takes it, and since the whole review the record names it.
 
 ## Counts
 
@@ -57,3 +57,7 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 
 - **Absent from a complete list:** WooCommerce in DRF-MKS-12 and DRF-MKS-13. Both now vary.
 - **New row:** DRA-MKS-3, an app manages BigCommerce's price lists under the Products scope (002 L17-L19, sources-2); the scope's own row is EXT-B's.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **cap_ids:** CM-B2B-003 (catalogs assigned to markets) added, as this file names it and `select/mks-parts.tsv` gives it to MKS.

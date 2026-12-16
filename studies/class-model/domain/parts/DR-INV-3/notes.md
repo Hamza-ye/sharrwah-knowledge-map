@@ -63,3 +63,8 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
 
 - **Absent from a complete list:** DRF-INV-23, DRF-INV-25 and DRF-INV-26, WooCommerce (no stock movement record; `inventory_delta` is a request parameter in no item schema). These rows now vary.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-INV-001`: held by DRR-INV-7 (Q3 rows CHK-06).

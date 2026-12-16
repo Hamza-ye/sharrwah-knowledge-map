@@ -25,7 +25,7 @@ Views, not the record: Shopify's Customer Account API `Customer` (DRX-CUS-4) and
 
 - Staff permissions over customers: DRA-STO-64 (view), DRA-STO-65 (create, edit), DRA-STO-66 (delete), DRA-STO-67 (export, import), DRA-STO-68 (Salla's customer_block and customer_approve), DRA-STO-69 (merge), DRA-STO-70 (erase or request personal data), DRA-STO-81 (identity providers). Salla's settings pages state the permission store_setting_edit_setting; its row is STO's.
 - App scopes: DRA-EXT-42 (read_customers, write_customers, the data-erasure and merge scopes; Salla customers.read and customers.read_write; Zid third_customers_read and third_customers_write; BigCommerce store_v2_customers), DRA-EXT-55 (unauthenticated customer scopes), DRA-EXT-56 (customer_ scopes of the Customer Account API), DRA-EXT-60 (store_v2_customers_login).
-- The privacy topics customers/data_request and customers/redact: DRE-EXT-22. The wallet's events: DRE-EXT-12. Saved payment methods' events: DRE-EXT-16.
+- The privacy topics customers/data_request and customers/redact: DRE-EXT-22. A wallet transaction's initiation: DRE-EXT-12. Saved payment methods' events: DRE-EXT-16.
 - The sign-in options per market, and the market picker of the login methods: DRT-MKS-8; the markets of WhatsApp verification (Salla's whatsapp_otp scopes): DRT-MKS-9.
 - Checking out as a guest: DRT-ORD-15 (Salla, WooCommerce); merging the guest's cart at sign-in: DRT-ORD-18. The order's customer: DRF-ORD-34. A subscription contract's customer: DRF-CAT-50.
 
@@ -93,3 +93,16 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-4 and DRF-CUS-5.
 - **Added:** DRA-CUS-6, the shopper's cookie consent set through BigCommerce's REST Storefront API with no scope (064 L11); DRX-CUS-5, BigCommerce's server-side sign-in with a private token (020 L25, sources-2), by role beside Shopify's.
 - DRE-CUS-19 is cited by statement BC-S-0204 now; BigCommerce stays its only holder.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRF-CUS-17:** the shape no longer says the wallet's movements are DRE-EXT-12. DRE-EXT-12 is one event, a customer wallet transaction initiated (Salla only); the movements themselves are not held in these rows.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-001`: held by DRF-CUS-17 (Q3 rows SEL-02).
+- `CM-MKT-007`: held by DRF-CUS-22, DRF-CUS-23, DRF-CUS-24, DRE-CUS-12, DRE-CUS-13 (Q3 rows MKT-02).
+- `CM-LOY-004`: held by DRF-CUS-18, DRR-CUS-18 (Q3 rows LOY-01).
+- `CM-NTF-004`: held by DRR-CUS-6, DRR-CUS-7 (Q3 rows NTF-03).
+- `CM-CNT-008`: held by DRT-CUS-18, DRT-CUS-18, DRR-CUS-8 (Q3 rows CNT-02, CNT-04).

@@ -129,3 +129,7 @@ None beyond those in the notes of DR-PAY-2 (among them, from the added pass, the
 A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - Label rule: DRF-PAY-33 Shopify moves to `role`, established to inferred.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRA-PAY-7** is now the one row for viewing payouts under a staff permission: Shopify's `VIEW_PAYOUTS` ("View payouts") moved here from DR-EXT-3, whose payout row is removed, beside Zid's `zidpay.view.deposits` and `list.zidpay.deposits`. `role: shopify, zid`, `same` (a reading: permission labels declare no meaning to join on).

@@ -54,15 +54,14 @@ Statements cited:
   - DRA-EXT-3 is `differ`: Salla lists all available methods; Zid's two operations list payment methods and the enabled payment options.
   - DRA-EXT-4 is `same`.
   - DRA-EXT-8 is `differ`: Shopify's store credit and gift card transactions against Salla's customer wallet.
-  - DRA-EXT-11 is `differ`: Zid's permission requests a refund, while Shopify's makes one. Salla's `order_refund_payment` is written in PAY's DRA-PAY-12 since the review (the run sheet: one platform item in one part).
-  - DRA-EXT-13 and DRA-EXT-15 are Shopify's alone since the review. Zid's `orders.manage.payment.status` is OMM's (DRA-ORD-1, the order's payment status), and its `zidpay.view.deposits` PAY's (DRA-PAY-7, the payout).
+  - The refund, marking-paid and payout permissions are no longer on this record (the whole review): refunds are DRA-PAY-12, marking an order paid DRA-ORD-1, viewing payouts DRA-PAY-7.
   - DRA-EXT-14 and DRA-EXT-16 to DRA-EXT-18 are `same`.
   - DRE-EXT-18 is `differ`: Shopify fires when the scopes of an installation change; Salla when a scope is authorized; Zid when the merchant authorizes before installing.
   - DRR-EXT-9 is `differ`: an app's function in Shopify, a merchant's restriction in Salla.
   - DRT-EXT-2 is `same`.
   - The record row is `differ`.
 - **Payouts and settlements are kept apart.** Shopify's payout scope (DRA-EXT-5) and Salla's settlements scope area (DRA-EXT-6) are separate rows. The operations that require Salla's settlements scopes state what they are, and DRA-EXT-6 cites them since the review: instant settlements, amounts a dropshipping app holds from the merchant's wallet for settlement, allowed only for dropshipping applications. They are a partner's holds, not the merchant's payouts, so they are not paired.
-- **The staff rows** (DRA-EXT-11 to DRA-EXT-18) are on this record because the selection put the staff permission lists in EXT. They are a staff member's authority, not an app's.
+- **The staff rows** (DRA-EXT-12, DRA-EXT-14, DRA-EXT-16 to DRA-EXT-18) are on this record because the selection put the staff permission lists in EXT. They are a staff member's authority, not an app's.
 
 ## The added pass (part OMX-b): readings, for the review
 
@@ -86,11 +85,11 @@ Statements cited:
 
 **Question 1:** not answered by these rows.
 
-Rows whose status is open: DRA-EXT-5, DRA-EXT-6, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRA-EXT-13, DRA-EXT-15, DRA-EXT-20, DRX-EXT-7, DRX-EXT-9, DRR-EXT-10, DRR-EXT-18, DRR-EXT-19, DRR-EXT-20, DRR-EXT-21, DRT-EXT-4 (each held by one platform; capture would close them).
+Rows whose status is open: DRA-EXT-5, DRA-EXT-6, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRA-EXT-20, DRX-EXT-7, DRX-EXT-9, DRR-EXT-10, DRR-EXT-18, DRR-EXT-19, DRR-EXT-20, DRR-EXT-21, DRT-EXT-4 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 
-11: DRA-EXT-5, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRA-EXT-13, DRA-EXT-15, DRX-EXT-7, DRR-EXT-18, DRR-EXT-19, DRR-EXT-21, DRT-EXT-4. DRX-EXT-6 is no longer Shopify's alone. BigCommerce alone holds DRX-EXT-9 and DRR-EXT-20; WooCommerce alone DRA-EXT-20.
+9: DRA-EXT-5, DRA-EXT-7, DRA-EXT-9, DRA-EXT-12, DRX-EXT-7, DRR-EXT-18, DRR-EXT-19, DRR-EXT-21, DRT-EXT-4. DRX-EXT-6 is no longer Shopify's alone. BigCommerce alone holds DRX-EXT-9 and DRR-EXT-20; WooCommerce alone DRA-EXT-20.
 
 ## Extract rows left at their keys
 
@@ -116,7 +115,7 @@ This record cites 51 extract rows. The rest stay at their keys:
 
 - **The API credential** (added pass): WooCommerce's REST API key, which the merchant generates with a permission level (DRA-EXT-20), and BigCommerce's API accounts, store-level, app-level and account-level, whose store-level token and scopes can't be changed (DRR-EXT-20). Each is stored with its own identity; DRA-EXT-20 and DRR-EXT-20 would move to it.
 
-- **A staff member's authority over money.** The staff permission rows DRA-EXT-11 to DRA-EXT-18 would move to it, beside the store's owner (OMM's DR-STO-1).
+- **A staff member's authority over money.** The staff permission rows still here (DRA-EXT-12, DRA-EXT-14, DRA-EXT-16 to DRA-EXT-18) would move to it, with DRA-PAY-7, DRA-PAY-12 and DRA-ORD-1, beside the store's owner (OMM's DR-STO-1).
 - **The payment rule, or restriction.** Shopify's `PaymentCustomization`, Salla's payment restrictions (`/payments/rules`) and Zid's payment and shipping constraints (`settings/constraints/:type/:id`) are each stored with an identity. DRX-EXT-6, DRX-EXT-7, DRR-EXT-9, DRR-EXT-10 and DRT-EXT-2 would move to it.
 
 ## Added by the coordinator after the store's and extension's review (14 December)
@@ -126,3 +125,16 @@ The review's scope findings (`review/sto-ext.tsv`, findings 60 to 63) named scop
 - DRA-EXT-4: BigCommerce `store_v2_orders_read_only` (091 L236); Zid `orders.read`, at its List Orders page (039 L61).
 - DRA-EXT-8: Zid `third_customer_wallet_write`, at its Credit Customer Wallet page (021 L22). Zid's `third_customer_wallet_read` is stated only on the cashback rules' pages, which are not a balance, so it stays at its key.
 Each row's basis stays `role`, now naming the added platforms.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+One action was held in two hubs three times, after money's corrections took one platform out of each shared row. Each action is now one row, the one its run sheet gives it to (`DR-run-money.md`: a refund is PAY's kind, the payout is PAY's, the order's payment status is OMM's), and the rows here are removed:
+- **Refunds:** Shopify's `REFUND_ORDERS` and Zid's `zidpay.request.refunds` are now in DRA-PAY-12 (DR-PAY-1), beside Salla's `order_refund_payment`, Zid's `refund.zidpay.transactions` and WooCommerce's `edit_shop_orders`.
+- **Marking an order paid:** Shopify's `MARK_ORDERS_AS_PAID` is now in DRA-ORD-1 (DR-ORD-1), beside Zid's `orders.manage.payment.status`.
+- **Viewing payouts:** Shopify's `VIEW_PAYOUTS` is now in DRA-PAY-7 (DR-PAY-3), beside Zid's `zidpay.view.deposits` and `list.zidpay.deposits`.
+Each kept row joins its holders by `role` (permission labels declare no meaning). The three removed ids are not reused.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-001`: held by DRA-EXT-8 (Q3 rows SEL-02).

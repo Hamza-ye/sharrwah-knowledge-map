@@ -38,8 +38,8 @@ The columns. Every row of the first eight files ends with the shared columns:
   meanings       the agent's reading of the holders' meanings: same, differ or conflict
   scope          `general`, or `market:<name>` for a market's
   vp_id          the subject's variation point that lands on the row, where one does
-  binding_time   with a vp_id: build, market setup or store setting (architecture/plan.md, "binding time")
-  closes_by      what would close an open row: capture, law or market practice (the domain holds nothing of a
+  binding_time   with a vp_id: build, per-country data or store setting (architecture/plan.md, "binding time")
+  closes_by      what would close an open row: capture or law (the domain holds nothing of a
                  product's choices: design, section 6; DRC-15)
   settled_when   when it is settled, in words
   evidence       ` ;; `-separated entries `<platform> <item> <- <key>`: the item as the platform's extract or source
@@ -109,8 +109,8 @@ HUBS = {"PAY": "money", "ORD": "the order", "CAT": "products and variants", "INV
         "MKS": "the store's markets: its selling regions and their values", "CFG": "configuration and plan limits",
         "CNT": "custom data", "MKT": "discounts", "CHN": "the sales channel"}
 BASES = ["standard", "link", "declared meaning", "role"]
-CLOSES_BY = ["capture", "law", "market practice"]
-BINDING_TIMES = ["build", "market setup", "store setting"]
+CLOSES_BY = ["capture", "law"]
+BINDING_TIMES = ["build", "per-country data", "store setting"]
 STATUSES = ["established", "varies", "inferred", "disputed", "open"]        # the design's five (references.tsv)
 ROW_STATUSES = STATUSES + ["absent"]        # a row's, with the coordinator's sixth of 13 December
 SHARED = PLATFORMS + ["basis", "meanings", "scope", "vp_id", "binding_time", "closes_by", "settled_when", "evidence"]
@@ -629,7 +629,7 @@ def example_rows(domain=DOMAIN):
                         basis="declared meaning: shopify, salla", meanings="same", evidence=ev("amount", "amount_sa", "currency_sa"))],
         "states": [dict(base, id="DRS-PAY-1", record="DR-PAY-1", state="pending", fired_by="",
                         shopify=f"{it('pending')} | stated in a complete list", salla=f"{it('pending_sa')} | stated in a complete list",
-                        basis="declared meaning: shopify, salla", meanings="same", evidence=ev("pending", "pending_sa"))],
+                        basis="role: shopify, salla", meanings="same", evidence=ev("pending", "pending_sa"))],
         "events": [dict(base, id="DRE-EXT-1", record="DR-EXT-1", transition="OrderTransaction.status: SUCCESS", delivery_terms="",
                         shopify=f"{it('topic')} | stated in a complete list",
                         zid="order_transactions/create | absent from a complete list at its commit",
@@ -693,7 +693,7 @@ def write_example(domain=DOMAIN, to=None):
              "found verbatim in a source the row cites (for a cell, its platform's).",
              "- **Nothing from outside the reference platforms** in a row's own text or `notes.md`: not Sharrwah as a "
              "subject, its market, the founder, its decisions, the plan's gates or the subjects' ids (`check_domain.py`, "
-             "OUTSIDE). `closes_by` is `capture`, `law` or `market practice`, never a product's choice.",
+             "OUTSIDE). `closes_by` is `capture` or `law`, never a product's choice.",
              "- **Ids** run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` … whichever PAY record they are on.",
              "- **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, "
              "undecided or not known names only rows whose status is open.", "",

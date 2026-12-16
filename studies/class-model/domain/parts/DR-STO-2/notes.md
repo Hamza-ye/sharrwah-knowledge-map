@@ -68,3 +68,30 @@ None for the store. See DR-STO-1's notes for the verification workflow.
 The review's findings (`review/sto-ext.tsv`) on this record were applied as `review/sto-ext-corrections.tsv` lists them:
 - DRS-STO-7 keeps BC-S-0329, the one statement the two parts read two ways: its own description states the store's cancellation. Its text now says the source is an app webhook topic; DR-EXT-5's DRE-EXT-24 drops it.
 - The axes: WooCommerce's operating model and tenancy relation are rewritten to what newly cited lines state (the install routine and the Blueprint import check no longer cited); BigCommerce's tenancy relation cites the Account Stores and Account Users rows beside `account_uuid`.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRE-STO-1** names DR-CFG-1's DRE-CFG-1 (BigCommerce's `store/information/updated`, on the store's settings) in its text, and DRE-CFG-1 names it. They are not joined: Shopify's topic has no description held, and a join of the two is the coordinator's ruling.
+- **cap_ids:** CM-ACC-006 stays out: it is CFG's in `select/cfg-parts.tsv`, not among STO's.
+
+## Corrections after the architecture plan's review (APG-24, APG-25)
+
+**DRF-STO-39, the store's licences (APG-25).** Two platforms hold the merchant's licences on the store, and the earlier rows did not read them.
+- **Salla:** `GET /store/info` lists `licenses` among the store's properties: an object of three nullable strings, `tax_number` ("License "), a commercial number ("License Cالمحمديةercial Number") and `freelance_number` ("License Freelance Number"). The cell cites the object and the two members whose name its reference and its answer agree on.
+  - The commercial member is named `cالمحمديةercial_number` in the reference (observed-sa at `ef100c5d`, `structures/salla/docs-operations/md-openapi/items.jsonl` item 218) and `commercial_number` in the store's answer (`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/0830.json`, `/data/licenses`, all three null). *A reading:* the reference's name looks like a text substitution inside "commercial"; the two sources name one member two ways, and neither name is cited in the cell, so the row takes no side.
+  - Salla's OAuth user information also states the merchant's numbers, `UserInformation.merchant.tax_number` ("Merchant tax number.") and `UserInformation.merchant.commercial_number` ("Merchant commercial number"), on an object that holds the store's plan, status and domain. They are left at their keys.
+  - Its verification form holds the business's registration (DR-STO-1: DRF-STO-3), and asks a licence number and an official licence file of a government entity (`government_documents.license_number`, `official_license_file`, left at their keys). Those are the business's, given at verification; `licenses` on the store is the store's own property.
+- **Zid:** the answer of `GET hermod.zid.sa/v1/managers/store/license` (other-product-class at `0d79b794`, run `20261028T150740Z-settings-gaps-en`) holds `{"status":"object","payload":[],...}`: an empty array in the one store seen, so what a licence holds is not seen. The dashboard places it with the store's legal pages, beside its policies: the route `channels/online-store/pages/legal/licenses` (`zid/structures/dashboard-route-manifest/items.jsonl` line 80), the page "Licenses", "Add licenses information for your store", and the setting "Show license on the footer of the website" (`zid/structures/dashboard-locales/items.jsonl`, lines 5974, 5975 and 2909). The plan policy `terms_&_conditions.license` gates it (`store-plan-policies`). Zid's KYC holds the business's commercial registration apart (DR-STO-1: DRF-STO-3).
+- **Which record:** both platforms hold these licences as the store's, on the store's own operations, so the row is on this record, not DR-STO-1. The business's registration given at verification stays DR-STO-1's (DRF-STO-3, and Shopify's government identifiers, DRF-STO-38).
+- **Basis `role: salla, zid`, meanings `same`** (a reading): both are the store's licences, held on the store. Salla states no description of the object itself, and Zid's answer is an instance with no description, so no `declared meaning` group can be checked. Salla names three numbers; Zid's members are not seen. The row computes `inferred`.
+- **Looked for, not found, on the store or the business:**
+  - Shopify: no licence or registration field on `Shop`, `BusinessEntity` or `BusinessEntityAddress` in the admin schema `2026-10`; the business entity form's government identifiers are DR-STO-1's DRF-STO-38.
+  - BigCommerce: the store information page (`012-docs.bigcommerce.com`) and the store profile settings pages list no licence, registration or tax number; its extract holds a `license` only on an app's install answer.
+  - WooCommerce: the release's general settings and its options table hold no registration or licence; WooPayments' onboarding structures hold business types, structures and categories, no registration number.
+- **Counts:** 9 fields; class items Shopify alone holds: unchanged, 4. DRF-STO-39 computes `inferred`.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-ONB-004`: held by DRF-STO-18 (Q3 rows ONB-02).
+- `CM-TAX-003`: held by DRF-STO-39 (Q3 rows TAX-01).

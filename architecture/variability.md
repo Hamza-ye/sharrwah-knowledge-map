@@ -113,8 +113,9 @@ So a country is written as a country, a store's selling region is named so, and 
 ### V-PAY-5. Currency: one amount, or the store's and the buyer's
 
 - **Variants:**
-  - **Every platform:** a currency carried with each amount (DRF-PAY-50, established) and an ISO 4217 code (DRF-PAY-51, established).
-  - **The order:** keeps the buyer's and the store's currency, and the rate (DRF-ORD-12 to DRF-ORD-14, established). The payment side converts (DRR-PAY-52, established).
+  - **Every platform:** an ISO 4217 code for the currency (DRF-PAY-51, established).
+  - **Shopify, Salla and Zid:** a currency carried with each amount (DRF-PAY-50, established). WooCommerce keeps one base currency per store (DRR-PAY-88, open); BigCommerce's is not held in the rows.
+  - **The order:** keeps the currency it was placed in (DRF-ORD-12, established), the store's own currency (DRF-ORD-13, varies: Shopify, Salla and Zid; WooCommerce absent from its complete list) and the rate (DRF-ORD-14, varies: Salla and Zid; Shopify's `Order.exchangeRate` and WooCommerce absent from their complete lists). The payment side converts (DRR-PAY-52, established).
   - **Shopify:** gives every money field both amounts (DRF-PAY-52, open, Shopify) and pays out in several currencies (DRT-PAY-12, established: Shopify, WooCommerce).
   - **Zid:** charges prices shown in another currency in the store's currency (DRR-PAY-51).
   - **WooCommerce:** one base currency per store (DRR-PAY-88).
@@ -124,7 +125,7 @@ So a country is written as a country, a store's selling region is named so, and 
 - **Binds at:** a store's setting, and the buyer's location for what is shown (DRR-PAY-50, Salla).
 - **Realised as:** settings, with conversion done by the payment side.
 - **Couples:** every amount, the prices, the payouts and the reports.
-- `architecture/plan.md`, section 4, already keeps the currency record as an option.
+- `architecture/plan.md`, section 7, carries the ISO 4217 code with every amount, Shopify's shape, held by Shopify, Salla and Zid, with the code ISO 4217 on all five; section 4 keeps the currency record only as a product gap's option (`studies/class-model/product-gaps.tsv`, PG-2; the founder, 14 December).
 
 ### V-PAY-6. The merchant of record: the merchant, or a service that takes it over
 
@@ -168,7 +169,7 @@ Read after the order's review and its corrections. The statuses are the merge's,
 - **What a status carries, at the regional platforms:**
   - the buyer's cancel and edit windows (DRT-ORD-5, DRT-ORD-6; DRR-ORD-16, DRR-ORD-17);
   - stock returned at chosen statuses (DRT-ORD-9);
-  - downloads (DRT-ORD-12, WooCommerce);
+  - downloads (DRT-CAT-1, WooCommerce);
   - the invoice, created at completed or restored (DRR-ORD-31);
   - notifications (DRT-ORD-8);
   - the carrier moving the order's status from the shipment's (DRT-ORD-10, DRT-ORD-506, DRA-ORD-8);
@@ -421,7 +422,7 @@ Read after the markets' review, corrections and sweep. DR-MKS-1's money rows are
 - **Can a store differ?** Yes. Each store defines its own markets. How many it may have is bounded by plan (DRR-MKS-10, DRT-MKS-14).
 - **Binding:** by the store's setting.
 - **Couples:** currency (V-PAY-5), prices and catalogs (V-MKS-3), domains, languages, tax, shipping (V-ORD-4) and the sales channel (V-CHN).
-- *A reading:* the class's market is an overlay of buyer-facing values, keyed by where the buyer is, that a store draws for itself. It is no country of the platform's. Entering a country is the platform's act at its boundary (`architecture/plan.md`, section 3). A market is the store's own, set without the platform's involvement.
+- *A reading:* the class's market is an overlay of buyer-facing values, keyed by where the buyer is, that a store draws for itself. It is no country of the platform's. The platform holds its countries apart from it: the store's country on its business entity, each platform-run service's list of the countries it is open to, and a short list of countries refused, read as data by the platform's services (`studies/class-model/country/reading.md`, sections 1 and 3, and "What a country is in the class"; `architecture/plan.md`, section 3). A market is the store's own, set without the platform's involvement.
 
 ### V-MKS-2. How a market's value relates to the store's
 

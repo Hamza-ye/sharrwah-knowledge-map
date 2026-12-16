@@ -73,3 +73,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 
 - DRF-ORD-533: Salla filled, `POST /shipments shipment_request_body.order_id` (a return is a shipment of type return), `declared meaning` beside Shopify; Zid's description restates its name and moves to `role`; WooCommerce `return.order_id` absent. DRF-ORD-536: Salla and WooCommerce `return_reason`, absent. DRF-ORD-538: WooCommerce `return_shipment`, absent. Each established to varies. No `src/` controller holds a return.
 - Label rule: DRF-ORD-537 Shopify moves to `role`.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-CNT-008`: held by DRT-ORD-511 (Q3 rows CNT-02, CNT-04).

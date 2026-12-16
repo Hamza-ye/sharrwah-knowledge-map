@@ -2,6 +2,16 @@
 
 **Status:** a test by an agent that made none of the model or the architecture plan, 31 October 2026. It changes nothing: it reads, measures and proposes. It read this repository at `d0fb7f82` (the model's files at `f6e80c4a`; S2-ZD-1 checked but not landed), observed-sh at `07c5d8131`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`.
 
+**Superseded in part, 14 December 2026.** The founder's decision re-basing the baseline on the class (`founder-decisions.tsv`, "The baseline (frame), re-based on the class") and the class's handling of a country (`studies/class-model/country/reading.md`) supersede these parts of this test. The rest stands as the test of 31 October.
+- **Every "by market" level** in a "What varies" list (D1 to D6) reads as the class holds a country: per-country data the platform keeps and reads for the store's country (a platform-run service's country list, the contracting company's table by region, onboarding requirements by country, the countries refused), or the store's own selling regions. It is no level of Sharrwah's own between the platform and the store (`architecture/plan.md`, section 3, "A country, as the class holds it").
+- **"The law" in each needs list** is a set of readings, not requirements. A need that only a country's law would raise, and that no reference supports, is a product gap, isolated and assessed on its own (`studies/class-model/product-gaps.tsv`): data held in a country by its law is PG-3.
+- **Licences (D5's needs list; S-06's row below)** gate nothing: no class row holds one, and they are the founder's (`PLAN.md`, section 3).
+- **Decision 1's launch default** ("under C", D3, and every "under C" below) is open until launch planning (the founder, 15 December), and no default the design rests on: which money path a store uses is the store's, among the services open in its country, and whether and where Sharrwah's own company runs a payments or balances service is the founder's (`PLAN.md`, section 3). The money records keep one shape either way (`architecture/variability.md`, V-PAY-1).
+- **"North Africa and the Levant" as a gap** (D4; the page above) measures the model against Sharrwah's target countries. The model's extent comes from the references, which serve the countries they serve (DRR-CFG-11); a need a target country shows that no reference supports is a product gap.
+- **"The currency entry"** (D3's needs, its rules and its section on what follows; S-09's row below) is re-ruled: every amount carries its ISO 4217 code, as all five references do (DRF-PAY-50, DRF-PAY-51; `architecture/plan.md`, section 7). Two currency areas under one code is a product gap (PG-2).
+- **The subjects' order proposed below** was overtaken on 14 December by the filter: a subject stays on the model's path only where its answer changes a record's shape or states, a module or a binding time (`architecture/plan.md`, section 3).
+- **Lines rewritten for this**, each because it would now mislead: D2's verdict on the page and below, and its seller-verification line; D1's Yemen assumption and its verdict's "setting per market"; D4's contracting company, its "setting up a market" flow and its "by market" line; D6's levels.
+
 **How to read the claims.** Counts are facts, by script over the model's files at `f6e80c4a`, unless marked otherwise. Quotes and file paths are facts at the commit named. Anything marked *a reading* is my interpretation; *an assumption* is a stand-in until something better exists. Every "what it needs" list is a reading of established practice (attribute-driven design: the requirements, quality scenarios and constraints a decision serves), not evidence. Every law named is a reading, to be confirmed by its subject from the instrument and its date.
 
 **Words used:**
@@ -21,7 +31,7 @@
 | Decision | Verdict |
 | --- | --- |
 | 1. How stores are kept apart, and where their data lives | Can be decided now with named gaps kept open, but from practice and Shopify's engineering writing, not from the model. Each store's home region stays open until S-08 has run. |
-| 2. Identity and permissions | Can be decided now with named gaps kept open: who verifies sellers in each market (S-07). |
+| 2. Identity and permissions | Can be decided now with named gaps kept open: the onboarding requirements set for each country, inside the platform's verification (S-07). |
 | 3. Money records and currency | **Can't be decided yet.** The model names the records but holds almost none of their shapes or states. Reading what is held, and S-05's e-invoicing rules, would let it. |
 | 4. Markets and the seller's country | Can be decided now with named gaps kept open (S-03, S-07). S-02 has done most of it. |
 | 5. Events and extension points | Can be decided now with named gaps kept open: the payment and courier contracts (S-04, S-10). |
@@ -104,7 +114,7 @@ Whole model, for comparison: 574 of 1,215 cells holding statements have no data 
   - Jordan's law of 2023;
   - the card schemes' PCI DSS wherever card data is touched.
 
-  That Yemen has no comprehensive data protection law is an assumption to check.
+  Since 14 December, data held in a country by its law is a product gap, isolated and assessed on its own (`studies/class-model/product-gaps.tsv`, PG-3), not a requirement of this decision; the assumption about one country's law that stood here is withdrawn with it.
 
 **What the model holds:**
 - **No capability for keeping stores apart.** The qualities pass's design says so: "nothing on how stores are kept apart, and no capability for it" (`studies/class-model/briefs/QL-qualities-design.md`, section 2). There are three statements, all in CM-OPS-001:
@@ -143,7 +153,7 @@ Whole model, for comparison: 574 of 1,215 cells holding statements have no data 
 | Each market's law on where data lives and how it may leave | No platform can tell | Law | S-08 |
 | Scale: stores, orders a day, peaks | No platform can tell | Yours, later; engineering's bands meanwhile (plan, section 5) | No subject |
 
-**Verdict: can be decided now with named gaps kept open,** from practice and Shopify's engineering writing, not from the model, which holds that these capabilities exist and almost nothing of what decides them. Keep personal data divided by store, and keep each store's home region as a variation point, fixed when the store is created. S-08's answer then becomes a setting per market, not a redesign. Don't pay for a second region before S-08 has run.
+**Verdict: can be decided now with named gaps kept open,** from practice and Shopify's engineering writing, not from the model, which holds that these capabilities exist and almost nothing of what decides them. Keep personal data divided by store, and keep each store's home region as a variation point, fixed when the store is created. S-08's answer then becomes a value per store, not a redesign. Don't pay for a second region before S-08 has run.
 
 **The regional test:**
 - **Whose shape:**
@@ -226,7 +236,7 @@ Whole model, for comparison: 574 of 1,215 cells holding statements have no data 
 | Business buyers on Salla and Zid (CM-B2B-002) | Searched, nothing placed | | The second stage |
 | One identity across regions | Sharrwah's choice | It follows D1 | D1, after S-08 |
 
-**Verdict: can be decided now with named gaps kept open.** Seller verification is a slot per market (S-07), and the region that identities live in follows D1. The permission catalogues are deep enough for roles; practice supplies the rest.
+**Verdict: can be decided now with named gaps kept open.** Seller verification is the platform's own record, with requirements set per country inside it (DRR-STO-1; `studies/class-model/country/reading.md`, section 2; S-07), and the region that identities live in follows D1. The permission catalogues are deep enough for roles; practice supplies the rest.
 
 **The regional test:**
 - **Whose shape:**
@@ -241,7 +251,7 @@ Whole model, for comparison: 574 of 1,215 cells holding statements have no data 
 - **What it would change:**
   - a phone number must be a first-class sign-in, beside email;
   - the code's channel and sender must be slots per market. CM-NTF-004's slot fillers include the communications regulator *(a reading)*;
-  - verifying the owner must be a slot that each market's state identity provider fills;
+  - verifying the owner follows the requirements set for the store's country, inside the platform's own verification; where they name a state identity service, the platform integrates it, as Zid does Nafath (DRR-STO-1);
   - dates in identity records must carry their calendar.
 
   An identity built on Shopify's shape (email first, the platform's own assessment) would need rework for Saudi Arabia.
@@ -352,7 +362,7 @@ Three rulings already stand and needn't wait:
 **What it needs** (practice; each item a reading):
 - **Entities:**
   - the business entity behind a store: its country, its legal form, and its registrations (commercial register, VAT number, freelance document). One per store at launch, with more allowed (S02-D1);
-  - the contracting company in each market (S-03);
+  - the contracting company, a table by region (`studies/class-model/country/reading.md`, section 2; S-03);
   - markets as typed sets of conditions (places, channels, points of sale, business buyers), which may nest (S02-D4, S02-D5);
   - the store's default market (S02-E3);
   - reference data: countries, cities and districts (CM-MKS-009), address forms (CM-CUS-008), languages and their direction, and currencies;
@@ -360,13 +370,13 @@ Three rulings already stand and needn't wait:
 - **Flows:**
   - sign-up with a country (CM-ONB-001);
   - a seller's move to another country, which adds a new entity rather than changing one (S02-D2);
-  - Sharrwah setting up a market: its providers, its law and its defaults.
+  - a platform-run service opening in a country, by a change to its country list (`studies/class-model/country/reading.md`, section 3).
 - **Rules:**
   - every rule keyed on the seller's country reads the business entity's country, through one interface (S02-E2);
   - the buyer's market is matched from their context (S02-D4).
 - **Qualities** (an assumption): a new market is set up by settings and slot fillers, with no change to the core. This is the regional-fit scenario of the plan's section 5.
 - **What varies:**
-  - by market: all of the above;
+  - by the store's country: the contracting company's row, the services open to it and the onboarding requirements, as data the platform reads;
   - by plan: how many markets a store may have (S02-M9, yours);
   - by store: its own markets.
 - **The law** *(readings, for S-03 and S-07):* each market's company, consumer, e-commerce and tax law, and who may contract with sellers there.
@@ -484,8 +494,8 @@ Three rulings already stand and needn't wait:
   - each setting declared once, with:
     - its key and its type;
     - one value or a set (S02-E1);
-    - its levels: the platform's default, Sharrwah's setup of a market, the store, the store's market, a group of customers;
-    - when it is fixed: at build, at a market's setup, or by the store;
+    - its levels: the platform's default, the store, the store's market or channel, a group of customers (V-CFG-1), beside the platform's own per-country data a setting may depend on, such as a feature's countries (V-CFG-3);
+    - when it is fixed: at build, by the platform's per-country data, or by the store;
     - its default, and who may change it;
   - entitlements per store (a feature, on or off, with a limit), from its plan, add-ons, trials and exceptions;
   - feature switches and staged rollouts (CM-EVO-001, CM-MKS-002);

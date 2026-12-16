@@ -11,7 +11,7 @@ The platform's bill to the merchant is not this record. Each platform's records 
 
 ## cap_ids (a reading)
 
-CM-ORD-008 (invoices issued for an order), CM-ORD-009 (printed order documents: the invoice is the one held; the packing slip and prep list are left).
+CM-ORD-008 (invoices issued for an order), CM-ORD-009 (printed order documents: the invoice, and since the whole review Shopify's packing slip template, DRT-ORD-24; the prep list is left).
 
 ## Counts
 
@@ -47,3 +47,7 @@ None beyond the grouping's own.
 - DRT-ORD-20: Salla's cell taken out, a field joined with a setting (varies to open).
 - DRF-ORD-103: both of Salla's invoice documents cited; see "Readings".
 - DRT-ORD-23 added: Salla's invoice watermark opacity (`SA-E-4b949451`), the review's missed item.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRT-ORD-24, the packing slip's template** (added, for CM-ORD-009): Shopify's admin route `packing_slip_template`, "Edit packing slip template", in its Shipping section (`SH-C-061/where/SH-S-7100`). No record of any platform holds a packing slip with its own identity in what is held; the template is the store's, so it is a setting of this grouping (a reading: a packing slip goes to the buyer with the shipment). Shopify's app scopes `read_packing_slip_templates` and `write_packing_slip_templates` (`SH-C-061/boundary/SH-S-1036`) are EXT-B's, left at their key; Zid's feature flag on order documents (`ZD-E-6b3131f1`) is DR-CFG-3's.

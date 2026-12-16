@@ -60,3 +60,10 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 - **DRA-CNT-6.** `MetaobjectAdminAccess.PRIVATE` is "The merchant and other apps have no access." It no longer stands in the merchant's cell; it is in DRA-CNT-5, beside the owning app's full access. The cells now quote each value's own description.
 - **DRT-CNT-4 to DRT-CNT-7.** Each setting's text names the type it is set on.
 - **The answer** to question 4 and the record's opening line say what is held: only Shopify's held evidence shows a custom record type; Salla, Zid and BigCommerce are not held; WooCommerce is absent from its REST controllers.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-SFR-001`: held by DRX-CNT-3 (Q3 rows SFR-01).
+- `CM-CNT-007`: held by DRT-CNT-6 (Q3 rows CNT-03).
+- `CM-AUT-001`: held by DRX-CNT-1 (Q3 rows AUT-01).

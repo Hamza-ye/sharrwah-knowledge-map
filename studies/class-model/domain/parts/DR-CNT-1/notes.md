@@ -35,7 +35,7 @@ A grouping: each platform's records stay apart, joined only on a basis. Rows: DR
 ## Where the items of other records stay
 
 - The customer's custom fields stay DRF-CUS-30 (Shopify `Customer.metafields`, Salla `custom_fields`, WooCommerce the customer's `meta_data`); the option's linked metafield stays DRF-CAT-34.
-- BigCommerce's order-level metafields line (030 L9) is cited by DRF-ORD-18, so DRF-CNT-1 does not cite it.
+- BigCommerce's order-level metafields line (030 L9): its key is cited by DRF-ORD-18 for another phrase of the line ("Retrieve order transactions"), so DRF-CNT-1 cannot cite it, and no field row holds BigCommerce's order metafields.
 - The order's custom fields the buyer fills in at checkout are the order's: Zid's order line `custom_fields` (`ProductCustomFieldsSerializer`, pages 019, 028, 039, 062, 067) and Salla's `GET /orders/options` are not written here.
 - Staff permissions: DRA-STO-126 (Zid `metafields.view`, `metafields.manage`; Salla `custom_fields_management`, `register_fields_management`). App scopes: DRA-EXT-70 (BigCommerce `store_metafield_write`, `store_metafield_write_all`, `store_metafield_change_owner`). Shopify's definition topics require `read_content`, an app scope (EXT-B's), named in DRE-CNT-1 to DRE-CNT-3's delivery terms.
 
@@ -62,7 +62,7 @@ Searched: the part's extract, `extract/zid.tsv` and `extract/woocommerce.tsv` fo
 - Salla: groups for an entity, `order` in the one held; values answered for orders and products (DRF-CNT-1, DRF-CNT-2); the customer's are DRF-CUS-30.
 - Zid: the product (DRF-CNT-1) and the variant (`ProductVariantObject.metafields`, above); its plan card names "products or orders" (DRR-CNT-1's statement, ZD-S-0963).
 - WooCommerce: products, variations and orders (DRF-CNT-1); customers (DRF-CUS-30); the order's lines and refunds also hold `meta_data` (left at their keys).
-- BigCommerce: the store, variants, products, categories, brands, carts and locations (DRF-CNT-1); orders (DRA-CNT-10, DRA-CNT-11; and 030 L9, "manage order-level metafields", whose key DRF-ORD-18 already cites: see the corrections below); customers and channels in its webhook events (left at their keys); "any object" (DRE-CNT-4).
+- BigCommerce: the store, variants, products, categories, brands, carts and locations (DRF-CNT-1); orders (DRA-CNT-10, DRA-CNT-11; and 030 L9, "manage order-level metafields", written in no field row: see the corrections after the whole review); customers and channels in its webhook events (left at their keys); "any object" (DRE-CNT-4).
 
 **3. Who defines, writes and reads.**
 - Defines: the merchant, in the admin or dashboard (DRA-CNT-1: Shopify, Salla, Zid). A definition is not held for WooCommerce or BigCommerce.
@@ -97,3 +97,7 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 ## Added by the coordinator after the corrections (14 December)
 
 BigCommerce's order metafield topics, which the corrections named as in no event row, are added to BigCommerce's cells of the value events, each at its own line of the webhooks page: `store/order/metafield/created` to DRE-CNT-4 (088 L598), `/updated` to DRE-CNT-5 (L599), `/deleted` to DRE-CNT-6 (L600). DRA-CNT-10 and DRA-CNT-11 cite L598 for who creates an order's value; these rows cite it for the event.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **BigCommerce's order metafields.** Page 030 L9 states "manage order-level metafields". DRF-ORD-18 cites the same line for "Retrieve order transactions" (the order's transactions), not for metafields, so BigCommerce's order-level custom fields are written in no field row. The cause is the merge's key test: a key is the file, the line and its sha256, so two items on one line cannot both be cited in fields. Who creates an order metafield is held (DRA-CNT-10, DRA-CNT-11, from the webhook statement); the order as an owner of custom fields is not, at BigCommerce. Reported to the coordinator as a tool limit: two items on one line need distinct keys (a character range, for example).

@@ -56,3 +56,7 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 
 - **Absent from a complete list:** DRF-CAT-25 and DRF-CAT-26, Shopify (`ProductVariant` holds `price` and `compareAtPrice`, no regular or sale price). Both now vary.
 - **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid, so it is no longer established; its `closes_by` is `capture`.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **WooCommerce's topic map** is not a complete list (`select/complete-lists.tsv`): DRE-CAT-15 and DRE-CAT-16 now read `stated on a page`. Neither rested on an absence.
