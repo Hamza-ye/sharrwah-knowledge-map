@@ -102,6 +102,10 @@
      - **Decisions:** architecture decision records in Nygard's form (context, decision, status, consequences), each with its links to the evidence and the domain rows it rests on (`architecture/depends.tsv`).
      - **The architecture description:** what ISO/IEC/IEEE 42010:2022 requires, which is the stakeholders and their concerns, viewpoints, views, correspondences and rationale. The stakeholders are those `architecture/plan.md` section 2 names, the founder among them. Its notation, if one is used, is stated as a choice.
      - **Validity:** traceability, the checks and citations to origins stay in every document. Readability comes from following these forms, not from documents written apart from them.
+1c. **A clean-room re-derivation, then a back-to-back comparison, before GM** (the founder, 16 December).
+   - An agent that has read none of the work's documents (no `PLAN.md`, `STATE.md`, architecture plan, reports or reviews) derives the first decisions' structure from the corrected domain rows and the evidence alone. It gets the sources, never our conclusions (blind review).
+   - Its result is compared with item 1b's, and each difference is traced to its cause: one of the founder's decisions (legitimate), or nothing in the domain or the founder's decisions (a leak, corrected).
+   - A statement found wrong goes into the retraction register (`PLAN.md`, section 9).
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
 3. **The rest of the qualities pass.**
 4. **The omission review.**

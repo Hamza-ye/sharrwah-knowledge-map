@@ -473,6 +473,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
   - **One method in force.** A change of method carries, in the same change, the migration of everything made under the old method, or it isn't in force. No exception keeps old data under an old rule.
   - **Supersession is marked where it stands.** A document or ruling replaced says so at its top and names its successor. A row that gives way stays, and a later row holds.
   - **Open work lives in one place:** `STATE.md`'s queue, each item naming its source of truth. Nothing open is kept anywhere else.
+  - **A retraction register.** A statement found wrong is listed with its replacement and where it was found, as journals keep errata. A check fails when a retracted statement reappears in a working file, so a fixed error can't return through an agent re-reading old text (the founder's concern, 16 December).
   - **An audit at each milestone.** Before a report goes to the founder, the coordinator checks that every working file is listed or marked superseded, and every open item is in the queue.
 - **`STATE.md` says where the work is:** the stage, the subject, what is done, the next step and the open gate. It is updated and committed at every checkpoint.
 - **Every subject ends with a commit.** Every step can resume from the repository alone.
