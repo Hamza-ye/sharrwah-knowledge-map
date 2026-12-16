@@ -86,6 +86,16 @@
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - Every existing row migrated under it, so no row stays under the old rule: Shopify's 813 "not held" cells first (`domain/review/shopify-not-held-sample.md`, 82% measured held), then the other platforms' "not held" cells, sampled first.
    - Then GM's counts measured again, and the variability readings' "how served" counted as a measure.
+1b. **The architecture plan's weight on country, before GM** (the founder's note of 16 December, measured).
+   - **The measure.** In `architecture/plan.md`, "country" and "countries" occur 120 times, "store" 97, "order" 34, "payment" 16, "extension" 9, "app" 3 and "channel" 0. Section 3 gives country a column in every first decision, a section of its own, and the scenario walk.
+   - **What it is, in established terms.** The tyranny of the dominant decomposition (Tarr, P. et al. 1999, "N degrees of separation: multi-dimensional separation of concerns", ICSE): one concern organizes the design, and the others scatter. The class's own reading (`studies/class-model/country/reading.md`, last section) makes a country a key into lists and per-country data read by the platform's services, and a record only where a legal or financial presence is held. The re-basing corrected what the plan says of country, but kept its weight.
+   - **The correction.**
+     - Country becomes one variation driver among the class's: the store, its plan, its selling regions, its channels, its apps and its country, each as `architecture/variability.md` reads it.
+     - The first-decisions table's country column becomes the variation drivers each decision meets.
+     - Section 3's country section shrinks to its part of the variability view.
+     - The scenario walk covers the drivers, not countries alone.
+     - Extension and integration get the weight the class and the plan's own rulings give them: first decision 5, and the ruling on ports.
+   - **Then, independently:** an agent that made none of it checks the change against the class, and the word count is measured again as one sign, not a target.
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
 3. **The rest of the qualities pass.**
 4. **The omission review.**
