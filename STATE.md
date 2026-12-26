@@ -4,7 +4,7 @@
 
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
-**Resume here (15 December 2026, paused for the founder's weekly usage limit, which resets in two to three days).** Everything is committed and pushed on `capability-map` (draft PR #10), with nothing in flight.
+**Resume here (26 December 2026).** The work is on `capability-map` (draft PR #10).
 0. **Done on 26 December: the configuration audit** (`PLAN.md`, section 9).
    - The main checkout is on `main`, so the 3 November line's instructions no longer load. That line stays on GitHub as `attempt/5-reset-of-3-november`.
    - `CLAUDE.md` is brought up to date.
@@ -12,7 +12,11 @@
    - This file's history is moved to `STATE-history.md`, a record.
    - Risk F2 is restated.
    - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
-1. **First, before GM** (the founder, 15 December, "Stage 4A: the method, before GM"): the domain's comparison corrected, item 1 of the queue under "After GM", which now runs before GM. It starts with a reading guide for observed-sh, written from that repository's own documents. Then GM's counts are measured again, and `reports/GM.md`, the veto list and both pages are regenerated.
+1. **First, before GM:** the queue's items 1 to 1e, under "After GM".
+   - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
+   - Item 1d, beside it: the founder's brief of 26 December, framed with the founder before item 1b starts, so that 1b is done in the forms the framing settles.
+   - Then items 1b, 1c and 1e.
+   - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
 2. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
    - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
    - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
@@ -57,7 +61,7 @@
 | F7 | **The costliest decision rests on almost nothing: how stores are kept apart, and where data lives.** | Red | The only evidence on isolation is two Shopify statements and one from BigCommerce, and the model has no capability for it. Salla's data-location cell is empty, though Salla's own answers place store files in AWS Frankfurt (observed-sa, `docs/LOG.md`). Data held in a country by its law is a product gap (PG-3), not a requirement (14 December). | It is decided from practice and Shopify's engineering writing, with each store's home region kept open, set when the store is created, until S-08 has run. The qualities pass reads it first. |
 | F8 | **The invoice record takes Shopify's shape and must be redone.** | Amber | Sending invoices to the tax authority (ZATCA) is held only through Salla and Zid, and S-05 hasn't run. Shopify prints an invoice from an order rather than issuing one as a record of its own (a reading). | Money records (decision 3) aren't accepted before S-05 has run and the decision pack has read the held shapes. |
 | F4 | **The work never reaches building.** | Amber, controlled by a test | 26 days in, architecture hasn't started. | 'Enough to start architecture' is now a test of eight checks per decision, E1 to E8 (`architecture/fitness-test.md`, last section). What waits until after GM is the founder's decision of 12 December (`PLAN.md`, Stage 4A). Architecture starts on the founder's go on its plan (the founder, 30 October). The test isn't proposed as a gate: as written, it can't pass at GM, since E2 needs the second stage, which now runs after GM. Its checks are reported at GM as measures. |
-| F5 | **Nobody can steer, and the work drifts.** | Amber, being fixed | The founder's messages tonight. | The orientation page carries only these risks and what needs the founder. Each risk's sign is a measure. |
+| F5 | **Nobody can steer, and the work drifts.** | Amber, being fixed | The founder's messages of 31 October. On 26 December: findings and standing points lost in prose spread across documents, and a cold agent unable to see where to go. | The orientation page carries only these risks and what needs the founder. Each risk's sign is a measure. The configuration audit of 26 December: the decisions in force and the retraction register, each checked by script; STATE's history moved out. The documentation converged before GM (queue item 1e). |
 | F6 | **One wrong ruling spreads to hundreds of placements.** | Amber | Fourteen rulings each place 100 or more held lines (the accuracy probe's count, `probe/rulings.tsv`); in the probe's sample of their lines, none fails. | The final review samples each such ruling's lines, weighted to the six decisions' 146 capabilities. Its inspection's 25 findings (`inspection-R2.md`) are taken with that re-pointing. |
 
 **The path to GM** (the founder's decision of 12 December). Each step's brief states its cost factors and the routes it weighed, and is measured on its first part (`PLAN.md`, section 8):
@@ -92,6 +96,10 @@
    - The newer-capture check that `briefs/DR-domain-design.md` section 6 specifies, written but never built. It lists the domain rows citing a folder that observed-sh's `index/structures.tsv` marks superseded (a newer API version, a re-capture in a label folder) and feeds their keys to `method/domain_impact.py`.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - Every existing row migrated under it, so no row stays under the old rule: Shopify's 813 "not held" cells first (`domain/review/shopify-not-held-sample.md`, 82% measured held), then the other platforms' "not held" cells, sampled first.
+   - **Citations of this repository's own captures moved to their home repository, in the same migration** (the founder's brief of 26 December), so it is not a second migration.
+     - 777 domain rows cite runs in this repository's `evidence/product-class/runs/` (19 runs, from this work's own fetches of October).
+     - Where observed-sh, observed-sa or other-product-class holds the same source, the row cites it there. A source none of them holds stays cited here, and is listed.
+     - The scripts that write or check cite keys, `method/domain_keys.py` and `method/domain_extract.py` among them, are reviewed so a new key names the home repository first.
    - Then GM's counts measured again, and the variability readings' "how served" counted as a measure.
 1b. **The architecture plan re-derived from the domain's knowledge, before GM** (the founder, 14 and 16 December: leaks from before the domain identified, and the domain's knowledge as what organizes the work).
    - **What was missed.** The inspection of 14 December (`studies/class-model/inspection-country.md`) checked the plan's claims against the class, and the re-basing fixed them. It never asked what organizes the plan, and that structure predates the domain:
@@ -100,6 +108,11 @@
      - the scenario walk;
      - the fitness test's needs lists (31 October).
    - **The sign.** In `architecture/plan.md`, "country" and "countries" occur 120 times, "store" 97, "extension" 9, "app" 3 and "channel" 0, and country has a column in every first decision. In established terms this is the tyranny of the dominant decomposition (Tarr, P. et al. 1999, ICSE): one concern organizes the design, and the others scatter.
+   - **Beyond country: money and the product gaps** (the founder, 26 December: the plan and GM were built at their core around the earlier country and money frame, and around product gaps). The same inspection traces:
+     - the money rulings: a holder's ledger as a separate part, and every amount carrying its ISO 4217 code, which replaced a ruling made for S-02's D9;
+     - Decision 1's frame, open until launch planning since 15 December, and where the plan's structure still follows it;
+     - section 4's worked example, D9, a product gap since 14 December (PG-2);
+     - the structure of `reports/GM.md` and its veto list.
    - **The inspection, structural this time.** Each organizing element of the plan, the fitness test and the subjects' list is traced to its origin: the domain's records, or something earlier (general knowledge, the subjects, the earlier frame). What the domain's records and `architecture/variability.md` support stays. What came only from before the domain is re-derived from them: the 12 hubs and their records, the variation points that cut across hubs, and the extension contract. Country keeps the weight the class gives it: a key into per-country data, and a record only where a legal or financial presence is held (`studies/class-model/country/reading.md`).
    - **The change is engineering's, for the founder's veto at GM.** It is listed with what each first decision became and why, then checked by an agent that made none of it.
    - **Inputs** (`founder-decisions.tsv`, "Scope and release order"):
@@ -113,6 +126,18 @@
    - An agent that has read none of the work's documents (no `PLAN.md`, `STATE.md`, architecture plan, reports or reviews) derives the first decisions' structure from the corrected domain rows and the evidence alone. It gets the sources, never our conclusions (blind review).
    - Its result is compared with item 1b's, and each difference is traced to its cause: one of the founder's decisions (legitimate), or nothing in the domain or the founder's decisions (a leak, corrected).
    - A statement found wrong goes into the retraction register (`PLAN.md`, section 9).
+1d. **The founder's brief of 26 December, framed with the founder: beside item 1, and before item 1b starts** (`founder-messages/2026-12-26-lifecycle-and-documentation-brief.md`; a draft, and nothing in it is adopted until the framing is agreed).
+   - The framing proposes, for the founder's review:
+     - which of the standards the brief points to apply now, which at a later phase, and how each is tailored;
+     - where each piece sits in this queue;
+     - one short lifecycle document, in an established form, stating the phases, what each produces, and which phase the work is in.
+   - Each of the brief's findings and standing points is accounted for in the framing: taken, placed later, or declined with its reason. None is lost.
+   - A decision it needs goes in `founder-decisions.tsv`. The rest is engineering's, routed into this queue.
+1e. **The documentation and instructions converged, after item 1c and before GM** (the founder's brief of 26 December, as item 1d frames it).
+   - Every citation can be followed by a click: a relative link within this repository, a link pinned to a commit across repositories.
+   - The instruction files follow one convention, so every agent reads the same rules.
+   - Documents are organized by what each is for, where an established scheme applies.
+   - Then housekeeping: what is stale, redundant, misleading or too long is removed or shortened, under the retraction register and with supersession marked (`PLAN.md`, section 9).
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
 3. **The rest of the qualities pass.**
 4. **The omission review.**
@@ -126,7 +151,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 15 December:** nothing until the domain's comparison is corrected before GM (the founder, 15 December). Then GM: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d), for discussion. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
