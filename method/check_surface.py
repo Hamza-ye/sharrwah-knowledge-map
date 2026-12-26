@@ -80,6 +80,8 @@ ALLOWED = {
     ("studies/class-model/held/", "the milestone reports"): "a carrier's name in Shopify's list of tracking carriers (\"M3 Logistics\"), held as the held pass's entry, not the history's milestone reports",
     ("studies/class-model/held-vs-read.tsv", "the glossary"): "the address of Salla's community glossary page, counted among the pages held, not the history's glossary",
     ("STATE.md", "the Knowledge Map"): "the founder's decisions of 30 October: the architecture plan's sources graded by its source types, and its page rebuilt from the model at GM",
+    ("STATE-history.md", "the Knowledge Map"): "STATE.md's history to 16 December, moved unchanged on 26 December (configuration management)",
+    ("decisions-in-force.tsv", "the Knowledge Map"): "the status accounting of the founder's row of 30 October on source types and the page at GM",
     ("studies/class-model/inspection-R.md", "the obligation model"): "the inspection's name for its test model directory, `model/`, in the inspector's scratchpad",
     ("studies/class-model/inspection-B.md", "the obligation model"): "the re-inspection's name for its test model directory, `model/`, in the inspector's scratchpad",
     ("studies/subjects/S-02/notes-register.md", "the re-frame"): "the register's note that decisions.md was recast under the founder's intent of 29 October",

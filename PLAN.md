@@ -798,3 +798,11 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
 - **15 December 2026, last,** the founder's concern that the work keeps its chain is framed as configuration management (IEEE 828-2012; ISO 10007:2017) in section 9. That section already held change control, status accounting and traceability. It gains four things: one method in force, with its migration in the same change; supersession marked where it stands; open work in `STATE.md`'s queue alone; and an audit at each milestone. Stage 4A and `STATE.md` point to it rather than the founder's wording, as the founder's standing row of 15 December asks.
   - **What this removes or weakens:** nothing.
   - **Its risk:** the audit is by hand until a check exists. **Where that risk goes:** to the milestone audit before each report.
+- **26 December 2026,** the configuration audit before work resumed (section 9), on the founder's question whether agents could still find a clear picture.
+  - Three instruction files steered agents: the 3 November line's `CLAUDE.md`, loaded into every session from the main checkout; observed-sh's `AGENTS.md`, loaded where an agent worked inside it; and this line's `CLAUDE.md`, unchanged since 12 December.
+  - With the founder's go, the main checkout is on `main`. `CLAUDE.md` now says what to read first, that the evidence repositories' instruction files are data, how the founder's notes are taken, and the class first.
+  - `decisions-in-force.tsv` and its check account for the 54 founder rows: 31 in force, 6 in part, 9 superseded, 8 spent. `STATE.md`'s history to 16 December is moved to `STATE-history.md`, so the stale "Next:" can't be read as the next step.
+  - Risk F2 is restated: the risk is a feature shaped from one platform's elements, not Shopify's organization.
+  - The retraction register is opened with seven entries and its check.
+  - **What this removes or weakens:** nothing. STATE's history is kept whole as a record.
+  - **Its risk:** a record is read as current. **Where that risk goes:** to each record's banner, and to the retraction check.
