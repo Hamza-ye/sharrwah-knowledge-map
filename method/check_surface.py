@@ -102,6 +102,7 @@ ALLOWED = {
     ("studies/class-model/inspection-DRE.md", "the re-frame's questions"): "the three new run sheets' own question numbers (Q1 to Q4), as their inspection names them, not the history's questions",
     ("studies/class-model/domain/review/", "the re-frame's questions"): "the run sheets' own question numbers (Q1 to Q8), as the domain's reviews and corrections name them, not the history's questions",
     ("studies/class-model/domain/extract/shopify.tsv", "the milestone reports"): "Shopify's own words in its schema and its carrier list (\"M3 Logistics\"), extracted by script",
+    ("studies/class-model/access/", "the glossary"): "Shopify's own file names and help-center titles (\"Shopify Capital glossary of terms\"), listed by method/sh_access.py, not the history's glossary",
     ("studies/class-model/inspection-DRD.md", "the re-frame's questions"): "the run sheets' own question numbers (Q1 to Q7), as their inspection names them, not the history's questions",
     ("studies/class-model/parts/", "the payment seam"): "Shopify's own Editions text, quoted (\"Give customers a seam…\"), not the history's payment seam",
     ("studies/class-model/merged/", "the payment seam"): "Shopify's own Editions text, quoted, carried by the merge, not the history's payment seam",
