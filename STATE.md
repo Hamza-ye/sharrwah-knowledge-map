@@ -122,6 +122,7 @@
      - The scale bands (`architecture/plan.md`, section 5) assume a launch peak, not a ramp.
      - The candidate parts come with a release order set by engineering. Scope is the whole class.
    - **What the architecture phase produces, as the standards establish it, nothing invented beyond them** (the founder, 16 December):
+     - **Requirements, for the first decisions** (`founder-decisions.tsv`, 26 December; `PLAN.md`, Stage 4A). Each first decision names the requirements it rests on, in ISO/IEC/IEEE 29148's form: the statement, its source and how it is verified. They are drawn from the class's capabilities and the founder's decisions, and traced to capability and domain ids. The full specification comes at the start of architecture. Item 1b's brief estimates this cost before it runs.
      - **Decisions:** architecture decision records in Nygard's form (context, decision, status, consequences), each with its links to the evidence and the domain rows it rests on (`architecture/depends.tsv`).
      - **The architecture description:** what ISO/IEC/IEEE 42010:2022 requires, which is the stakeholders and their concerns, viewpoints, views, correspondences and rationale. The stakeholders are those `architecture/plan.md` section 2 names, the founder among them. Its notation, if one is used, is stated as a choice.
      - **Validity:** traceability, the checks and citations to origins stay in every document. Readability comes from following these forms, not from documents written apart from them.
@@ -137,6 +138,7 @@
    - Each of the brief's findings and standing points is accounted for in the framing: taken, placed later, or declined with its reason. None is lost.
    - A decision it needs goes in `founder-decisions.tsv`. The rest is engineering's, routed into this queue.
    - **The framing, for the founder's review:** `reports/lifecycle-framing.md` (26 December).
+   - **Decided:** its section 5, point 2, requirements for the first decisions in item 1b (`founder-decisions.tsv`, 26 December). Points 1 and 3 wait.
 1e. **The documentation and instructions converged, after item 1c and before GM** (the founder's brief of 26 December, as item 1d frames it).
    - Every citation can be followed by a click: a relative link within this repository, a link pinned to a commit across repositories.
    - The instruction files follow one convention, so every agent reads the same rules.
@@ -155,7 +157,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d, `reports/lifecycle-framing.md`), with its three points in section 5. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d, `reports/lifecycle-framing.md`), its section 5's points 1 and 3; point 2 is decided. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
