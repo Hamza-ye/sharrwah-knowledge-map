@@ -12,9 +12,10 @@
    - This file's history is moved to `STATE-history.md`, a record.
    - Risk F2 is restated.
    - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
-1. **First, before GM:** the queue's items 1 to 1e, under "After GM".
+1. **First, before GM:** the queue's items 1 to 1f, under "After GM".
    - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
-   - Item 1d, beside it: the founder's brief of 26 December, framed with the founder before item 1b starts, so that 1b is done in the forms the framing settles.
+   - Item 1f, beside it and before item 1b starts: what governs, and on what basis, with its cold read first.
+   - Item 1d is done: the framing agreed (the founder, 26 December). Its point 3, continuous integration for the configuration checks, waits on the founder.
    - Then items 1b, 1c and 1e.
    - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
 2. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
@@ -130,7 +131,7 @@
    - An agent that has read none of the work's documents (no `PLAN.md`, `STATE.md`, architecture plan, reports or reviews) derives the first decisions' structure from the corrected domain rows and the evidence alone. It gets the sources, never our conclusions (blind review).
    - Its result is compared with item 1b's, and each difference is traced to its cause: one of the founder's decisions (legitimate), or nothing in the domain or the founder's decisions (a leak, corrected).
    - A statement found wrong goes into the retraction register (`PLAN.md`, section 9).
-1d. **The founder's brief of 26 December, framed with the founder: beside item 1, and before item 1b starts** (`founder-messages/2026-12-26-lifecycle-and-documentation-brief.md`; a draft, and nothing in it is adopted until the framing is agreed).
+1d. **Done on 26 December: the founder's brief of 26 December, framed with the founder** (`founder-messages/2026-12-26-lifecycle-and-documentation-brief.md`). The framing is agreed (`founder-decisions.tsv`, 26 December), and its lifecycle is in `PLAN.md`, section 4. What it placed now is in items 1, 1b and 1e; what it placed later waits for its phase. Its point 3 waits on the founder.
    - The framing proposes, for the founder's review:
      - which of the standards the brief points to apply now, which at a later phase, and how each is tailored;
      - where each piece sits in this queue;
@@ -138,12 +139,29 @@
    - Each of the brief's findings and standing points is accounted for in the framing: taken, placed later, or declined with its reason. None is lost.
    - A decision it needs goes in `founder-decisions.tsv`. The rest is engineering's, routed into this queue.
    - **The framing, for the founder's review:** `reports/lifecycle-framing.md` (26 December).
-   - **Decided:** its section 5, point 2, requirements for the first decisions in item 1b (`founder-decisions.tsv`, 26 December). Points 1 and 3 wait.
+   - **Decided:** its section 5, point 2, requirements for the first decisions in item 1b; point 1, the framing agreed (`founder-decisions.tsv`, 26 December). Point 3 waits.
 1e. **The documentation and instructions converged, after item 1c and before GM** (the founder's brief of 26 December, as item 1d frames it).
+   - Engineering records follow ISO/IEC/IEEE 15289 and guides follow Diátaxis (`reports/lifecycle-framing.md`, section 4, rows 1 and 41).
    - Every citation can be followed by a click: a relative link within this repository, a link pinned to a commit across repositories.
+   - Every generated file says in its header that it is generated, and by what (row 10).
    - The instruction files follow one convention, so every agent reads the same rules.
    - Documents are organized by what each is for, where an established scheme applies.
    - Then housekeeping: what is stale, redundant, misleading or too long is removed or shortened, under the retraction register and with supersession marked (`PLAN.md`, section 9).
+1f. **What governs, and on what basis: beside item 1, before item 1b starts** (the founder, 26 December, verbatim in `founder-messages/2026-12-26-framing-agreed-and-note-on-rows.md`: their rows reworded properly or retired where their wording narrows or contradicts the domain's knowledge, and no stale surface left to pull a later agent, or a session after compaction, the other way).
+   - **The measure first: a cold read** (`PLAN.md`, section 9, "A rule rests on a measure").
+     - An agent that made none of the work, given only this repository and the evidence, answers fixed questions: what governs; where the work is and its next step; how the class, country and regional fit are read; which risks are watch items; what the findings of 26 December changed.
+     - Its answers are scored against a key written before it runs.
+     - It runs before the changes below, and again after item 1e. Each wrong answer is traced to the surface that caused it.
+   - **The founder's rows, analysed as stakeholder needs** (ISO/IEC/IEEE 29148: a stakeholder's statement is kept as stated, and what governs is the requirement analysed from it, checked for conflicts and validated with the stakeholder).
+     - Each row in force or in part (38 today) is classed: a need about what Sharrwah is, analysed into requirements and checked against the domain's knowledge; how the work is done, which is engineering's (the rows of 25 October, 14 December and 15 December), kept in `PLAN.md` on its own basis or dropped; or a go already spent.
+     - A row narrower than the class, or contradicting what the domain shows, goes back to the founder with the evidence, to reword or retire.
+     - Measured signs: the row of 28 October's "regional fit" was read as a reason to weigh another reference's shape (R-10). The founder's four axes (the row of 12 December, which calls them "not a requirement") became the merge's role rule, which moves 3 rows (DRF-CFG-1, DRT-CFG-4, DRR-PAY-79) from established to open.
+     - The list, reviewed by an agent that made none of it, comes to the founder as one decision. After it, governing text cites the requirement, never a row's wording. These are the requirements item 1b's first decisions draw on (`founder-decisions.tsv`, 26 December).
+   - **Every rule on a governing surface, with its basis** (document control: ISO 9001:2015, 7.5.3, where current documents are identified and obsolete ones kept from use; configuration identification, IEEE 828-2012).
+     - The surfaces are `CLAUDE.md`, `PLAN.md` (about 21,400 words), `STATE.md` (about 7,200), the briefs in use, and the scripts and checks that enforce a rule. `architecture/plan.md` and the fitness test are re-derived in item 1b. Everything else is a record and governs nothing (`CLAUDE.md`). The work's own documents outside `evidence/` are 674 Markdown files, about 2.16 million words (measured 26 December).
+     - Each rule they state or enforce is listed with its basis: a requirement from the founder's rows, a standard, or a measure on this work's evidence. A rule with none is removed with its migration, or marked a hypothesis that steers nothing. Findings in the domain's method go into item 1's design change.
+     - Where a check can be written, it keeps the result.
+   - Each pass's brief estimates its cost before it runs (`PLAN.md`, section 8).
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
 3. **The rest of the qualities pass.**
 4. **The omission review.**
@@ -157,7 +175,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d, `reports/lifecycle-framing.md`), its section 5's points 1 and 3; point 2 is decided. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 26 December:** continuous integration for the configuration checks (`reports/lifecycle-framing.md`, section 5, point 3). Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).

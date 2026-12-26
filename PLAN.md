@@ -94,6 +94,20 @@ It never takes the founder's decisions, and never treats the founder's words as 
 
 ## 4. The sequence
 
+**The lifecycle** (ISO/IEC/IEEE 12207:2017, tailored; `founder-decisions.tsv`, 26 December; the tailoring and its reasons: [`reports/lifecycle-framing.md`](reports/lifecycle-framing.md), sections 3 and 4). Each standard comes in at the phase that needs it (section 9, "A rule rests on a measure").
+
+| 12207 process | This work's form |
+| --- | --- |
+| Business or mission analysis | The class's model and the domain's records (Stage 4A) |
+| Stakeholder needs and requirements | The requirements the first decisions rest on, in ISO/IEC/IEEE 29148's form (Stage 4A); the full specification at the start of architecture |
+| System requirements, qualities | ISO/IEC 25010's characteristics as quality-attribute scenarios with measures (Kazman et al. 2000), at the start of architecture |
+| Architecture definition | The 42010 description and Nygard decision records (Stage 4A), evaluated at milestones by the scenario walk |
+| Design to validation; operation | At building and operation, later phases |
+| Decision management | The founder's rows and the gates (section 5) |
+| Risk management | The live register (`STATE.md`, "Risks now"); a premortem of the architecture plan at GM (Klein 2007) |
+| Configuration and information management | Section 9; the documents organized in `STATE.md`'s queue item 1e (ISO/IEC/IEEE 15289 for records, Diátaxis for guides) |
+| Measurement and quality assurance | Measured cost and rates; independent review and inspection |
+
 Gate G0 comes first: the founder's go on this plan. Stages 0 and 1 don't depend on each other and run side by side.
 
 ### Stage 0. Repair and freeze
@@ -510,18 +524,22 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
 - Gotel, O., Finkelstein, A. (1994). An analysis of the requirements traceability problem. *First International Conference on Requirements Engineering.* Tracing each result to its source.
 - IEEE 1012, Standard for System, Software, and Hardware Verification and Validation. Independent review.
 - ISO/IEC 25010:2023, Systems and software engineering, Systems and software Quality Requirements and Evaluation (SQuaRE), Product quality model. The characteristics of a product's quality, which the qualities pass reads the class's statements by.
+- ISO/IEC/IEEE 12207:2017, Systems and software engineering, Software life cycle processes. The processes this work tailors (section 4, "The lifecycle").
+- ISO/IEC/IEEE 15289:2019, Systems and software engineering, Content of life-cycle information items (documentation). What each engineering record contains.
 - ISO/IEC/IEEE 15026-2:2022, Systems and software engineering, Assurance case. Claims, arguments and evidence: every claim a fact, a reading or an assumption.
 - ISO/IEC/IEEE 29148:2018, Systems and software engineering, Life cycle processes, Requirements engineering. A requirement's statement, its attributes and how it is verified.
 - ISO/IEC/IEEE 42010:2022, Software, systems and enterprise, Architecture description. Stakeholders, concerns, viewpoints and views, and decisions with their rationale.
 - ISO/IEC/IEEE 42020:2019, Software, systems and enterprise, Architecture processes. Architecture governance, management, conceptualization, evaluation and elaboration.
 - Kang, K., Cohen, S., Hess, J., Novak, W., Peterson, A. (1990). *Feature-Oriented Domain Analysis (FODA) Feasibility Study.* CMU/SEI-90-TR-21. Domain analysis from existing systems, which is what Q1 is.
 - Kazman, R., Klein, M., Clements, P. (2000). *ATAM: Method for Architecture Evaluation.* CMU/SEI-2000-TR-004, Software Engineering Institute. Change scenarios that test whether an architecture's decisions hold as conditions change.
+- Klein, G. (2007). Performing a project premortem. *Harvard Business Review* 85(9). Imagining the plan has failed, to find why before it does.
 - Mill, J. S. (1843). *A System of Logic.* The methods of agreement and difference.
 - Nygard, M. (2011). Documenting architecture decisions. Cognitect blog. The form of a decision item.
 - OSHA, 29 CFR 1910.119(l), Management of change ([Cornell's Legal Information Institute](https://www.law.cornell.edu/cfr/text/29/1910.119), read 25 October 2026). Procedures to manage changes address "The technical basis for the proposed change" and its "Impact of change on safety and health" before any change. Applying it to a design method is the coordinator's reading.
 - Parnas, D. (1972). On the criteria to be used in decomposing systems into modules. *Communications of the ACM* 15(12). Each decision likely to change behind its own module.
 - Pohl, K., Böckle, G., van der Linden, F. (2005). *Software Product Line Engineering.* Springer. One platform, many products.
 - Poppendieck, M., Poppendieck, T. (2003). *Lean Software Development: An Agile Toolkit.* Addison-Wesley. Deciding at the last responsible moment.
+- Procida, D. Diátaxis, a systematic approach to technical documentation ([diataxis.fr](https://diataxis.fr)). Guides split by purpose: tutorials, how-to guides, reference and explanation.
 - Rahm, E., Bernstein, P. (2001). A survey of approaches to automatic schema matching. *VLDB Journal* 10(4). Why matching on names alone fails.
 - Schmid, K. (2002). A comprehensive product line scoping approach and its validation. *ICSE 2002.* Scoping by what will be built.
 - Sullivan, K., Griswold, W., Cai, Y., Hallen, B. (2001). The structure and value of modularity in software design. *ESEC/FSE 2001.* Real options applied to Parnas's modules.
@@ -820,3 +838,7 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
   - Changed in Stage 4A, what the architecture plan states: each first decision names the requirements it rests on, in ISO/IEC/IEEE 29148's form, written in `STATE.md`'s queue item 1b before GM. The full specification comes at the start of architecture.
   - **Migration:** the first decisions in `architecture/plan.md` name no requirements. Item 1b re-derives them before GM, each with its requirements. The plan stays a draft until then.
   - **What this removes or weakens:** nothing. **Its risk:** item 1b's cost grows. **Where that risk goes:** to 1b's brief, which estimates it before it runs (section 8).
+- **26 December 2026, the lifecycle,** on the founder's agreement to the framing of their brief (`founder-decisions.tsv`, 26 December; `reports/lifecycle-framing.md`).
+  - Section 4 gains the lifecycle: 12207's processes, each mapped to this work's form, with the phase each standard enters. Section 10 cites 12207, 15289, Klein 2007 and Diátaxis.
+  - **Migration:** none needed now. The forms it names for later phases are applied when those phases start; item 1e applies 15289 and Diátaxis to the existing documents.
+  - **What this removes or weakens:** nothing. **Its risk:** a standard is applied because it is listed. **Where that risk goes:** to section 9's rule that a rule rests on a measure.
