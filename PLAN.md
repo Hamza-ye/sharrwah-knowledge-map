@@ -105,7 +105,7 @@ It never takes the founder's decisions, and never treats the founder's words as 
 | Design to validation; operation | At building and operation, later phases |
 | Decision management | The founder's rows and the gates (section 5) |
 | Risk management | The live register (`STATE.md`, "Risks now"); a premortem of the architecture plan at GM (Klein 2007) |
-| Configuration and information management | Section 9; the documents organized in `STATE.md`'s queue item 1e (ISO/IEC/IEEE 15289 for records, Diátaxis for guides) |
+| Configuration and information management | Section 9, its checks run on every push; the documents organized in `STATE.md`'s queue item 1e (ISO/IEC/IEEE 15289 for records, Diátaxis for guides) |
 | Measurement and quality assurance | Measured cost and rates; independent review and inspection |
 
 Gate G0 comes first: the founder's go on this plan. Stages 0 and 1 don't depend on each other and run side by side.
@@ -490,6 +490,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
   - **Open work lives in one place:** `STATE.md`'s queue, each item naming its source of truth. Nothing open is kept anywhere else.
   - **A retraction register.** A statement found wrong is listed with its replacement and where it was found, as journals keep errata. A check fails when a retracted statement reappears in a working file, so a fixed error can't return through an agent re-reading old text (the founder's concern, 16 December).
   - **A rule rests on a measure** (evidence-based software engineering: Kitchenham, B., Dybå, T. & Jørgensen, M. 2004, ICSE). A method rule that changes where agents look, what counts as held, or how an item is named, and a risk that would set one, states the measure on this work's evidence that shows it applies. Without one it is a hypothesis to measure, and it steers nothing. A risk names what would show it, and is watched; it is never a rule by itself. (On the founder's note of 26 December: this plan's risk F2 of 31 October became three method rules with no measure behind them.)
+  - **The checks run on every push,** in continuous integration (`.github/workflows/checks.yml`; `founder-decisions.tsv`, 26 December), as well as before each commit: `check_decisions`, `check_retractions`, `check_discovery` and `check_surface`. Merging doesn't wait on them; a failure is fixed at the next step.
   - **An audit at each milestone.** Before a report goes to the founder, the coordinator checks that every working file is listed or marked superseded, and every open item is in the queue.
 - **`STATE.md` says where the work is:** the stage, the subject, what is done, the next step and the open gate. It is updated and committed at every checkpoint.
 - **Every subject ends with a commit.** Every step can resume from the repository alone.
@@ -842,3 +843,8 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
   - Section 4 gains the lifecycle: 12207's processes, each mapped to this work's form, with the phase each standard enters. Section 10 cites 12207, 15289, Klein 2007 and Diátaxis.
   - **Migration:** none needed now. The forms it names for later phases are applied when those phases start; item 1e applies 15289 and Diátaxis to the existing documents.
   - **What this removes or weakens:** nothing. **Its risk:** a standard is applied because it is listed. **Where that risk goes:** to section 9's rule that a rule rests on a measure.
+- **26 December 2026, continuous integration for the configuration checks,** on the founder's go (`founder-decisions.tsv`, 26 December; `reports/lifecycle-framing.md`, section 5, point 3).
+  - Section 9 gains the line: the four checks run on every push, in `.github/workflows/checks.yml`, on GitHub's standard runners, free for a public repository.
+  - Measured: `check_surface` takes 58 seconds, and the other three under a second each. Two commits of 26 December went up without `check_surface`; it passes at their head.
+  - **Migration:** none. The checks are unchanged.
+  - **What this removes or weakens:** nothing. **Its risk:** a red run left unattended. **Where that risk goes:** to the next step's start, where the coordinator reads the latest run.

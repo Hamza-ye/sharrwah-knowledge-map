@@ -94,4 +94,4 @@
 
 1. **Agree or correct this framing.** On agreement, section 3's table goes into `PLAN.md` as its lifecycle, and rows 1, 2, 5, 6, 10 and 15 shape item 1e's brief.
 2. **Requirements before GM, for the first decisions only** (section 3). It widens item 1b. Its cost is estimated in 1b's brief, before it runs. **Decided 26 December:** yes (`founder-decisions.tsv`, row 55; `PLAN.md`, Stage 4A).
-3. **Continuous integration for the configuration checks.** One GitHub Actions workflow running `check_surface`, `check_discovery`, `check_decisions` and `check_retractions` on every push. None of them needs an evidence clone. It adds something to the repository, so it waits for the founder's go (`PLAN.md`, section 8).
+3. **Continuous integration for the configuration checks.** One GitHub Actions workflow running `check_surface`, `check_discovery`, `check_decisions` and `check_retractions` on every push. None of them needs an evidence clone. It adds something to the repository, so it waits for the founder's go (`PLAN.md`, section 8). **Decided 26 December:** yes (`founder-decisions.tsv`; `.github/workflows/checks.yml`).

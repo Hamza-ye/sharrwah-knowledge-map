@@ -55,3 +55,4 @@ row	date	gate	standing	by	note
 54	2026-12-16	Scope and release order (standing)	in force		scope is the class; release order is engineering's
 55	2026-12-26	Stage 4A: requirements before GM	in force		item 1b defines the requirements the first decisions rest on (ISO/IEC/IEEE 29148); the full specification at architecture
 56	2026-12-26	Stage 4A: the lifecycle (the framing of 26 December)	in force		the framing agreed; the lifecycle in PLAN.md; CI waits
+57	2026-12-26	Configuration management: continuous integration	in force		the four checks run on every push; merging doesn't wait on them
