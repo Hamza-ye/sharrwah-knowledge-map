@@ -1,7 +1,8 @@
 # The founder's message, 26 December 2026: the framing agreed, and a note on their rows and the governing surfaces
 
 Saved verbatim as the basis of the row of 26 December that agrees the framing (`founder-decisions.tsv`). Its note is
-a stakeholder's note, routed by engineering (`STATE.md`'s queue, item 1f). The founder's words are bases, never
+a stakeholder's note, routed by engineering: the rows to item 1b's requirements, the stale surfaces to
+item 1e's housekeeping (`STATE.md`'s queue). The founder's words are bases, never
 evidence of what a platform does.
 
 The message, in reply to the coordinator's question "Do you agree the framing, or do you have corrections?" about

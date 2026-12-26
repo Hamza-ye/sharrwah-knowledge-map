@@ -12,9 +12,8 @@
    - This file's history is moved to `STATE-history.md`, a record.
    - Risk F2 is restated.
    - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
-1. **First, before GM:** the queue's items 1 to 1f, under "After GM".
+1. **First, before GM:** the queue's items 1 to 1e, under "After GM".
    - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
-   - Item 1f, beside it and before item 1b starts: what governs, and on what basis, with its cold read first.
    - Item 1d is done: the framing agreed (the founder, 26 December). Its point 3, continuous integration for the configuration checks, waits on the founder.
    - Then items 1b, 1c and 1e.
    - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
@@ -124,6 +123,7 @@
      - The candidate parts come with a release order set by engineering. Scope is the whole class.
    - **What the architecture phase produces, as the standards establish it, nothing invented beyond them** (the founder, 16 December):
      - **Requirements, for the first decisions** (`founder-decisions.tsv`, 26 December; `PLAN.md`, Stage 4A). Each first decision names the requirements it rests on, in ISO/IEC/IEEE 29148's form: the statement, its source and how it is verified. They are drawn from the class's capabilities and the founder's decisions, and traced to capability and domain ids. The full specification comes at the start of architecture. Item 1b's brief estimates this cost before it runs.
+       - **The founder's rows are the stakeholder statements it analyses** (the founder, 26 December: rows whose wording narrows or contradicts the domain's knowledge are reworded or retired). Each row in force or in part (38) that says what Sharrwah is becomes requirements, checked against the domain. A row narrower than the class, or contradicting it, goes back to the founder with the evidence. After the founder's answer, governing text cites the requirement, not the row's wording. Measured signs: the row of 28 October's "regional fit" was read as a reason to weigh another reference's shape (R-10); the four axes (the row of 12 December, which calls them "not a requirement") became the merge's role rule, which holds 3 rows at open (DRF-CFG-1, DRT-CFG-4, DRR-PAY-79).
      - **Decisions:** architecture decision records in Nygard's form (context, decision, status, consequences), each with its links to the evidence and the domain rows it rests on (`architecture/depends.tsv`).
      - **The architecture description:** what ISO/IEC/IEEE 42010:2022 requires, which is the stakeholders and their concerns, viewpoints, views, correspondences and rationale. The stakeholders are those `architecture/plan.md` section 2 names, the founder among them. Its notation, if one is used, is stated as a choice.
      - **Validity:** traceability, the checks and citations to origins stay in every document. Readability comes from following these forms, not from documents written apart from them.
@@ -146,22 +146,7 @@
    - Every generated file says in its header that it is generated, and by what (row 10).
    - The instruction files follow one convention, so every agent reads the same rules.
    - Documents are organized by what each is for, where an established scheme applies.
-   - Then housekeeping: what is stale, redundant, misleading or too long is removed or shortened, under the retraction register and with supersession marked (`PLAN.md`, section 9).
-1f. **What governs, and on what basis: beside item 1, before item 1b starts** (the founder, 26 December, verbatim in `founder-messages/2026-12-26-framing-agreed-and-note-on-rows.md`: their rows reworded properly or retired where their wording narrows or contradicts the domain's knowledge, and no stale surface left to pull a later agent, or a session after compaction, the other way).
-   - **The measure first: a cold read** (`PLAN.md`, section 9, "A rule rests on a measure").
-     - An agent that made none of the work, given only this repository and the evidence, answers fixed questions: what governs; where the work is and its next step; how the class, country and regional fit are read; which risks are watch items; what the findings of 26 December changed.
-     - Its answers are scored against a key written before it runs.
-     - It runs before the changes below, and again after item 1e. Each wrong answer is traced to the surface that caused it.
-   - **The founder's rows, analysed as stakeholder needs** (ISO/IEC/IEEE 29148: a stakeholder's statement is kept as stated, and what governs is the requirement analysed from it, checked for conflicts and validated with the stakeholder).
-     - Each row in force or in part (38 today) is classed: a need about what Sharrwah is, analysed into requirements and checked against the domain's knowledge; how the work is done, which is engineering's (the rows of 25 October, 14 December and 15 December), kept in `PLAN.md` on its own basis or dropped; or a go already spent.
-     - A row narrower than the class, or contradicting what the domain shows, goes back to the founder with the evidence, to reword or retire.
-     - Measured signs: the row of 28 October's "regional fit" was read as a reason to weigh another reference's shape (R-10). The founder's four axes (the row of 12 December, which calls them "not a requirement") became the merge's role rule, which moves 3 rows (DRF-CFG-1, DRT-CFG-4, DRR-PAY-79) from established to open.
-     - The list, reviewed by an agent that made none of it, comes to the founder as one decision. After it, governing text cites the requirement, never a row's wording. These are the requirements item 1b's first decisions draw on (`founder-decisions.tsv`, 26 December).
-   - **Every rule on a governing surface, with its basis** (document control: ISO 9001:2015, 7.5.3, where current documents are identified and obsolete ones kept from use; configuration identification, IEEE 828-2012).
-     - The surfaces are `CLAUDE.md`, `PLAN.md` (about 21,400 words), `STATE.md` (about 7,200), the briefs in use, and the scripts and checks that enforce a rule. `architecture/plan.md` and the fitness test are re-derived in item 1b. Everything else is a record and governs nothing (`CLAUDE.md`). The work's own documents outside `evidence/` are 674 Markdown files, about 2.16 million words (measured 26 December).
-     - Each rule they state or enforce is listed with its basis: a requirement from the founder's rows, a standard, or a measure on this work's evidence. A rule with none is removed with its migration, or marked a hypothesis that steers nothing. Findings in the domain's method go into item 1's design change.
-     - Where a check can be written, it keeps the result.
-   - Each pass's brief estimates its cost before it runs (`PLAN.md`, section 8).
+   - Then housekeeping: what is stale, redundant, misleading or too long is removed or shortened, under the retraction register and with supersession marked (`PLAN.md`, section 9). It starts from a measure, not a sweep (the founder, 26 December: rules scattered everywhere are no rules). An agent that made none of the work reads only the repository and answers fixed questions on what governs, where the work is and how its frame reads, against a key written first. Each wrong answer is traced to the surface that caused it, and only those surfaces are fixed. The same read after the fixes shows whether they held.
 2. **The held pass's second stage,** under the same method: the cells still holding nothing (620 in `merged/cells.tsv`; Zid's first part measured at 59.3 million, about two and a half times its estimate's top), with the three cells the domain shows held (`domain/review/cells-held-in-domain.tsv`) and Q3's seven capability links left as readings (`q3/domain-rescore.md`).
 3. **The rest of the qualities pass.**
 4. **The omission review.**
