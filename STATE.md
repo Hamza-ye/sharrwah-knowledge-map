@@ -104,6 +104,12 @@
    - The newer-capture check that `briefs/DR-domain-design.md` section 6 specifies, written but never built. It lists the domain rows citing a folder that observed-sh's `index/structures.tsv` marks superseded (a newer API version, a re-capture in a label folder) and feeds their keys to `method/domain_impact.py`.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - The same change removes the three rules that this register's F2 of 31 October put into the method (risk F2): the reading rule's Salla-or-Zid clause, the naming rule and the status guard (9 rows). A rule is kept only on a measure on this work's evidence (`PLAN.md`, section 9).
+     - **Where they stand (26 December):**
+       - the reading rule: `PLAN.md`, Stage 4A;
+       - the naming rule, and its count of the items Shopify alone holds: `briefs/DR-domain-design.md` (section 1, section 3's "Naming the class's items", section 11's F2 row) and `briefs/DR-domain.md` (its naming and reporting lines);
+       - the status guard: `method/domain_merge.py` (`establishing_group`) and `method/check_domain.py`;
+       - the fitness test's E3, "one of them Salla or Zid where held", which item 1b re-derives.
+     - **The measure for how a cell records a realization:** the sample's 29 "held differently" rows (`domain/review/shopify-not-held-sample.tsv`, column `shopify_way`). *The coordinator's reading of that column:* another field or record, derived from other items, a setting or a template, a plan, an app or extension (Shopify's own or a partner's), an outside party, a different bound or a separate status axis, or stated in help with no field. The design's list is drawn from it, and from the held-out inspection's misses.
    - Every existing row migrated under it, so no row stays under the old rule: Shopify's 813 "not held" cells first (`domain/review/shopify-not-held-sample.md`, 82% measured held), then the other platforms' "not held" cells, sampled first.
    - **Citations of this repository's own captures moved to their home repository, in the same migration** (the founder's brief of 26 December), so it is not a second migration.
      - 777 domain rows cite runs in this repository's `evidence/product-class/runs/` (19 runs, from this work's own fetches of October).
