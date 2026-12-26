@@ -78,6 +78,7 @@
 **After GM: the one queue, in order** (configuration management, `PLAN.md` section 9: open work lives here alone; its item 1 runs before GM, by the founder's correction of 15 December). Each item names its source of truth, and nothing else is open:
 1. **The domain's comparison corrected, before GM** (`PLAN.md`, Stage 4A; its timing is the founder's correction of 15 December): features compared, each platform's realization recorded, in established terms.
    - **The access to observed-sh, built once, so no agent pays to find its own way** (the founder's concern of 15 December: orientation cost without quality).
+     - **Its brief:** `studies/class-model/briefs/DR-access.md` (26 December; estimate 30 to 50 million tokens). Its known answers are fixed before the run in `studies/class-model/access/known-answers.tsv`: 47 rows, 27 for development and 20 held out for the inspection (seed 20261226).
      - **The extract is generated from observed-sh's own registry, not from a fixed list.**
        - It covers every structure `index/structures.tsv` lists, at its default folder: today 198 distinct structures for Shopify, of which the extract (`method/domain_extract.py`) covers about 30. The rest include the route manifests and route titles, the admin and storefront menus, the App Store's built-in features, the UI extension targets, Editions, the changelog, legal documents and the help center's manual tree, in Shopify's own order.
        - It covers the journeys and interactions, through `index/runs.tsv`, its run notes and visits.
