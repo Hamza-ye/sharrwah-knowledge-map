@@ -136,6 +136,7 @@
      - one short lifecycle document, in an established form, stating the phases, what each produces, and which phase the work is in.
    - Each of the brief's findings and standing points is accounted for in the framing: taken, placed later, or declined with its reason. None is lost.
    - A decision it needs goes in `founder-decisions.tsv`. The rest is engineering's, routed into this queue.
+   - **The framing, for the founder's review:** `reports/lifecycle-framing.md` (26 December).
 1e. **The documentation and instructions converged, after item 1c and before GM** (the founder's brief of 26 December, as item 1d frames it).
    - Every citation can be followed by a click: a relative link within this repository, a link pinned to a commit across repositories.
    - The instruction files follow one convention, so every agent reads the same rules.
@@ -154,7 +155,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d), for discussion. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 26 December:** the framing of the brief (queue item 1d, `reports/lifecycle-framing.md`), with its three points in section 5. Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
