@@ -165,3 +165,110 @@ What this would change:
 **RF-14 (minor): The claim that Shopify's words differed in every counterpart is false.**
 - *Evidence:* DRS-STO-3 and DRS-ORD-16, with 20 more overlapping.
 - *Fix:* restate it as the 27 rows of the first part, or drop it.
+
+## Re-check (the revision at `6c43b7b1`)
+
+This re-check covers the revised `reports/frame-reference-model.md` at `6c43b7b1`, where the revision came in with `95e31e23`. It takes each of RF-1 to RF-14 in turn, then reads the proposal's section 3 against `founder-decisions.tsv` lines 3, 26, 36, 42 and 50 and `decisions-in-force.tsv` rows 35, 41 and 49 (all three `in force`). 6 tool calls. The line numbers (L) are the revised proposal's unless another file is named.
+
+**Verdict.** 9 findings are taken and 5 are taken in part. None is left untaken. The revision brings 5 new blocking defects and 6 minor ones. Two of the blocking defects (RF-16 and RF-19) come from fixes this review proposed, and are mine as much as the revision's.
+
+### RF-1 to RF-14
+
+| Id | Verdict | The line that shows it |
+| --- | --- | --- |
+| RF-1 | taken | L25: which platforms hold a need is "recorded as evidence, never computed into a status". L26 uses FODA's terms. Its replacement, scoping, brings RF-16. |
+| RF-2 | taken | L26: a variant "only with a market cause … otherwise it is a design alternative for architecture to weigh". |
+| RF-3 | taken in part | L16 and L24 make Shopify the benchmark, and L42 gives the control a measure. The measure needs the exemplars' placements, which L28 doesn't record (RF-18). |
+| RF-4 | taken | L28: "No maturity measure is claimed". See RF-23. |
+| RF-5 | taken in part | L19 requires the extension to be named for this need, and L21 and L45 make "buildable" a slot, not a fit. But L18 puts custom data and Flow under configuration, with no such condition (RF-19). |
+| RF-6 | taken | L28: generality is counted on the restated needs, and the 91 rows are classified. |
+| RF-7 | taken | L15 gives a stopping rule, and L44 a second reader before the migration. The attribution is RF-21. |
+| RF-8 | taken in part | L8, L27 and L38 ("the plan's cause step, restated without agreement"). The second reader's search is required only for a gap verdict (L22). A fit or a partial fit can be under-read the same way the 227 rows found only by the lookup were, and nothing requires that route for them. The checker and its test are not on the list (RF-24). |
+| RF-9 | taken in part | L20 and L43 add the partial fit, and L7 states the caveat. L7 still leads with "Shopify meets 585 (72%)", which isn't restated until the migration (L38). The partial fit is a sibling of the layers (RF-22). |
+| RF-10 | taken | L22. |
+| RF-11 | taken in part | L32 to L34 name rows 35, 41 and 49, the intent and G0. Three of the readings are wrong (RF-15, RF-16, RF-17). |
+| RF-12 | taken | L18 and L21. My fix led to RF-19. |
+| RF-13 | taken | L15: needs have ids of their own, with the old rows kept as linked evidence. |
+| RF-14 | taken | L7, with retraction R-13: 534 differ, 23 share a word and 28 give none, which sums to 585. My own count found 22 sharing a word (2 equal, 20 as substrings): it agrees within one row. |
+
+G0 (line 3: "None taken: let it come from the evidence") is read correctly at L34.
+
+### New defects
+
+**RF-15 (blocking): the benchmark's gap and the product gap are one list.**
+- *Evidence:*
+  - L21 and L22 define the gap against Shopify alone: the need "stays on the gap list".
+  - Row 49 (line 50), restated at L33, defines a product gap as "A need no reference supports … isolated … it never reshapes the baseline". Its basis says the same: "Only genuinely divergent concerns that have no support in the reference class".
+  - So a need that Salla or Zid meets and Shopify doesn't would land on the gap list. Those are the regional needs L25 says the exemplars reveal. Once isolated, they never reshape the baseline: the regional loss returns, and row 49 is misread.
+  - L34 also reads the "buildable" needs as the class's slots, which belong to the platform (line 26), while L21 keeps the same needs on the gap list.
+- *Fix:* keep three outcomes apart:
+  - a misfit at Shopify that an exemplar meets: a need the class serves, held in the model with the exemplar's evidence;
+  - a product gap: no reference meets it after a second reader's search, isolated as row 49 says;
+  - "buildable": a layer, not a list.
+
+**RF-16 (blocking): no owner decides what is common, and scoping as written can exclude.**
+- *Evidence:*
+  - L26 makes common, optional or alternative "Sharrwah's scoping decision … as product line scoping decides it (Schmid 2002)". L34 reads the class's extent as "scoped by Sharrwah".
+  - Line 26 (the intent) says: "Engineering establishes from the references' evidence what is common"; "Sharrwah rules out nothing the class shows"; "narrowing what the class establishes needs a decision of mine or an engineering reason with evidence".
+  - `STATE.md` L234, quoting the founder's row "Scope and release order", says: "Scope is the whole class". I didn't read that row itself.
+  - *A reading, from my knowledge:* Schmid's scoping includes or excludes features by economic benefit.
+  - The Schmid citation came from this review's RF-1 fix, and that fix was wrong here.
+- *Fix:*
+  - the classification is engineering's, from the evidence, under the founder's veto (line 26);
+  - optional and alternative mean "varies by store, plan or market", never "out";
+  - leaving out a need the class serves goes through the narrowing test;
+  - Schmid is cited only for ordering and asset scoping.
+
+**RF-17 (blocking): row 35 is misread, and part of it is dropped.**
+- *Evidence:* L32 says "The clause … needs no rule: anything Shopify fits is in scope, whatever the others hold." This has four problems:
+  - it contradicts L26, where scope is a scoping decision;
+  - it answers a guard on what Shopify and Salla share by making Shopify alone the test of scope. That is the risk of Shopify's shape becoming Sharrwah's, at the level of scope, and it is silent on what Salla meets and Shopify doesn't;
+  - row 35 (line 36) also classifies the references "on the founder's four axes", which its note calls "re-viewable … not a requirement, or a statement that sharrwah leave what's specifically shopify, and salla have in common". Superseding the whole row drops the four-axes lens (`domain/references.tsv`) without saying so;
+  - row 35 "replaces the architecture plan's ruling that counts the five alike", and L32 doesn't say whether that ruling stays gone.
+- *Fix:*
+  - supersede only "witness by role";
+  - keep the clause as a guard on RF-16's classification: nothing Shopify meets, or Shopify and Salla share, is classified out without the narrowing test;
+  - ask the founder whether the four-axes lens stays;
+  - state that the equal count does not return.
+
+**RF-18 (blocking): the control on Shopify's placement can't run.**
+- *Evidence:* L42 lists each copy of Shopify's placement "beside any exemplar's different placement", but L28 reads the fit class "for Shopify only".
+- *Fix:* record the exemplars' placement for every need whose design copies Shopify's placement (a bounded set), and state the cost.
+
+**RF-19 (blocking): the configuration layer has no bound.**
+- *Evidence:*
+  - L18 lists "a setting, Flow, custom data, a theme". Custom data can hold any field and Flow can run on any trigger, so "fits by configuration" takes in nearly every need.
+  - The naming condition stands only at L19.
+  - My RF-12 fix moved these two under configuration without carrying RF-5's bound with them.
+- *Fix:* the condition of L19 applies to every fit class: Shopify's own pages, or a capture, show that mechanism serving this need. A generic custom-data field, or Flow, with nothing that names this need is "buildable only".
+
+**RF-20 (minor): Soh et al. are misdescribed.**
+- *Evidence:*
+  - L13 says they name "the region's misfits as what other exemplars expose".
+  - *A reading, from my knowledge* (the ACM's copy returned 403): Soh et al. studied one ERP package as implemented in Singapore's hospitals. They classed its misfits (data, functional, output) by their cause in local organizational and national practice. They didn't use other exemplars to expose them.
+  - Exemplars as the detectors of misfits is this work's reading, and was mine in check 5.
+- *Fix:* cite Soh et al. for the types of misfit and their regional cause, and mark the exemplars' role as a reading.
+
+**RF-21 (minor): the stopping rule is attributed to van Lamsweerde.**
+- *Evidence:* L15 puts "goal refinement, van Lamsweerde 2001" after the stopping rule. The WHY questions are his; the stop is this work's rule, from my RF-7 fix.
+- *Fix:* mark the stop as this work's rule, measured by the second reader (L44).
+
+**RF-22 (minor): a partial fit loses its layer.**
+- *Evidence:* L17 to L22 make the partial fit a sibling of the layers, so a partial fit no longer records where Shopify places the part it meets.
+- *Fix:* two fields: the layer, and the degree (full, or partial with the part not met).
+
+**RF-23 (minor): the founder is not told what replaces a maturity measure.**
+- *Evidence:*
+  - L28 claims no maturity measure, while L34 keeps "the class's full maturity" with nothing that measures it.
+  - *A reading* of the founder's message as the coordinator's background relays it (not a founder row): they asked that mechanisms not be compared "without maturity measurement".
+- *Fix:* say plainly in section 1 or 5 that no established maturity measure was found. The fit layer and the generality count stand in as evidence of where a mature platform places a need. They are readings, and only their reliability is measured.
+
+**RF-24 (minor): the clean path's inventory leaves out the code and data.**
+- *Evidence:*
+  - `reports/agent-path-inventory.tsv` lists no file under `method/` or `studies/class-model/domain/`: none of `domain_merge.py`, `check_domain.py`, `test_domain_check.py`, `roles.tsv` or `references.tsv`.
+  - L38 names `domain_merge.py` and `roles.tsv` in prose, but not the checker or its test, and both enforce `established`.
+- *Fix:* add them to the inventory and to L38.
+
+**RF-25 (minor): L8 states as a fact what was found for most rows, not all.**
+- *Evidence:* L8 says "An absence was shown for a mechanism … and read as the need's" as a fact. This review found it for most of the 71 ("mostly"), and not every row was read.
+- *Fix:* mark it as a reading until L27's re-read of the 71.

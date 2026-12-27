@@ -75,3 +75,8 @@ reports/intent-review.md	4503	GM material	0	0	0	0	0	check under the new frame
 reports/lifecycle-framing.md	2011	GM material	0	0	0	0	0	check under the new frame
 reports/plan-change-check.md	6428	GM material	0	0	0	0	0	check under the new frame
 reports/reset.md	1685	GM material	0	0	0	0	0	check under the new frame
+method/domain_merge.py	5818	code or data the method runs on						rewrite under the new frame (review-frame.md, RF-24)
+method/check_domain.py	8735	code or data the method runs on						rewrite under the new frame (review-frame.md, RF-24)
+method/test_domain_check.py	8882	code or data the method runs on						rewrite under the new frame (review-frame.md, RF-24)
+studies/class-model/domain/roles.tsv	192	code or data the method runs on						rewrite under the new frame (review-frame.md, RF-24)
+studies/class-model/domain/references.tsv	1303	code or data the method runs on						rewrite under the new frame (review-frame.md, RF-24)
