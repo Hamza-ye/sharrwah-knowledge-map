@@ -14,7 +14,7 @@
   - `studies/yemen-cases/`: Stage 1, a reference read only where a product gap needs a fact, with its `corrections.md`;
   - `studies/subjects/S-01/`: the pilot;
   - `studies/subjects/S-02/`: what a market is, the second subject;
-  - `studies/class-model/`: the class's model, with its seed and briefs (`PLAN.md`, Stage 4A); the domain's records (`domain/`); how the class holds a country (`country/`); the product gaps, needs no reference supports, isolated (`product-gaps.tsv`);
+  - `studies/class-model/`: the class's model, with its seed and briefs (`PLAN.md`, Stage 4A); the domain's records (`domain/`); how the class holds a country (`country/`); the product gaps, needs no platform meets, isolated (`product-gaps.tsv`);
   - `questions/`: Q1 to Q3.
 - **`architecture/`:** the architecture plan (`PLAN.md`, Stage 4A), a draft until the founder's go at GM, and after it the architecture's records.
 - **`method/`:** the scripts the plan uses, listed in `method/README.md`.
@@ -34,7 +34,7 @@
 - At the top of each reply to the founder, state your reading of their message, so they can correct it.
 - Only decisions go in `founder-decisions.tsv`: what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves (`PLAN.md` section 11, `STATE.md` and the commit), not as a row.
 - Change the plan only as its section 9 says, under configuration management: one method in force, its migration in the same change; supersession marked where it stands; open work only in `STATE.md`'s queue; the retraction register (`retractions.tsv`, checked by `method/check_retractions.py`); an audit at each milestone.
-- Take the founder's notes as a stakeholder's notes to an engineering team: find where each belongs, frame it in established practice, check what is already addressed, and route the rest. Never adopt the founder's wording as the method's vocabulary (`founder-decisions.tsv`, 15 December).
+- Take the founder's notes as a stakeholder's input to an engineering team, never as specifications: find the concern behind each, frame it in established practice, and check it against the measured findings. Where the work seems to address it already, a reader who wrote none of that text confirms it with a quote; existing text carries no weight for being there (`reports/method-assessment.md`, failure N). Never adopt the founder's wording as the method's vocabulary (`founder-decisions.tsv`, 15 December).
 
 **An agent working from a brief:** read only your brief and what it names.
 
@@ -42,7 +42,7 @@
 - `observed-sh`, `observed-sa` and `other-product-class` are read-only here. Never commit or push to them.
 - Run Python that reads evidence with `python3 -I`.
 - The founder's words are never evidence of what a platform does.
-- The class first: a decision is read against what the reference class establishes, Shopify first. *Under change (27 December): no platform votes; each need is read first as how Shopify meets it (`STATE.md`, "Resume here", item 0).* A need no reference supports is a possible product gap, isolated, and it never reshapes the baseline (`PLAN.md`, section 1).
+- The needs the class serves, each fitted against Shopify first: a decision is read against them. A need is stated free of any one platform's mechanism; Shopify, the benchmark, is read first for how and at which layer it meets each; and no platform is counted as a vote. A need no platform meets is a possible product gap, isolated, and it never reshapes the baseline (`PLAN.md`, section 1).
 - Every claim is one of three (`PLAN.md`, section 6):
   - a fact traced to its source at a commit;
   - a reading, marked as one;
