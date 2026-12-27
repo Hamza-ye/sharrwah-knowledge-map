@@ -17,7 +17,7 @@
   - `architecture/plan.md` was first committed on 30 October (`4d32c086`), and `architecture/fitness-test.md` on 31 October (`0aad59ad`);
   - the domain's records began on 12 December (`8b3174e3`).
 - **Fact,** as written: `PLAN.md` had no step that defines requirements, until section 5's point 2 was decided. "Requirement" appears only in a citation (Chen et al. 2013) used to rank subjects.
-- **Fact:** risk F2 of 31 October became three method rules with no measure behind them. One of them holds 9 of 1,961 rows at "open" ([`STATE.md`](../STATE.md), risk F2).
+- **Fact:** risk F2 of 31 October became three method rules with no measure behind them. One of them holds 9 of 1,960 rows at "open" ([`STATE.md`](../STATE.md), risk F2).
 - ***A reading:*** the plan is organized by what had been studied when it was written: money and country. The later re-basings corrected its claims, not its structure. In 12207's terms, the work went from mission analysis (the class's model) to architecture definition without defining requirements. With no requirements baseline, nothing outside the subjects decided what the architecture must serve.
 - **What follows:** item 1b re-derives the structure from the domain (queued). This framing adds the missing step: requirements, between the class's model and the decisions (section 3).
 
