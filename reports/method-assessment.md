@@ -1,52 +1,68 @@
-# The method, assessed: how the work guards itself, so the founder decides and does not guard
+# The method, assessed: why the controls in force let the failures through, and what replaces them
 
-**For the founder's go**, after an independent review (`STATE.md`, "Resume here", item 0). It would replace `PLAN.md` section 9's scattered rules with one set of mechanisms, each from an established practice and each with its test. Written 27 December 2026.
+**For the founder's go**, after review (`STATE.md`, "Resume here", item 0). Its first version (`6c43b7b1`) drew 16 blocking findings and 4 minor (`studies/class-model/review-method.md`, RM-1 to RM-20): it restated controls already in force without asking why they had failed. This version starts there, and takes the founder's restatement of what their notes are (`founder-messages/2026-12-27-frame-method-and-memory.md`, section 6). Written 27 December 2026.
 
-## 1. What failed, as the record shows it
+## 1. Each failure, the control that should have caught it, and why it didn't
 
-| # | Failure | Where it shows | What caught it |
+| # | Failure, as the record shows it | The control in force | Why it didn't catch it (the cause) |
 | --- | --- | --- | --- |
-| A | A founder's note was built in another frame, and marked done | The brief of 12 December asked for no "equal voting"; it was built as a vote by role (rows 35 and 41 of `decisions-in-force.tsv`). The framing of 26 December marked "the evidence is the reference" "in place" (`reports/lifecycle-framing.md`, rows 20 and 34) | The founder, 15 days later |
-| B | Rules with no measure became method | F2 of 31 October became three rules (R-4, R-8); "one item, one part" and "that an app could do it is not enough" were applied by step 6's agents as written | Step 6's measure: 81% of Shopify's "not held" cells wrong |
-| C | Stale documents steered agents | 76 documents, about 296,000 words, on the agents' path; the old frame in all 3 governing files and 7 briefs (`reports/agent-path-inventory.tsv`) | The founder |
-| D | Work ran in the plan's order, not the risk's | The agents' path clean-up sat in item 1e, after the measured risk was known | The founder |
-| E | Numbers in governing files were asserted, not reproduced | "In every counterpart found", "all 27", "all 39" (R-13 to R-15) | An independent review |
-| F | Briefs named wrong paths and tools | Step 7's sheet: two wrong paths; readers' notes on tools | The coordinator's run of each, before dispatch |
-| G | Steps passed their estimates | Part 1 (10.0 against 8), part 2 (11.8 against 10.5), the access inspection (31.3 against 8 to 15) | The stop rule, each time |
-| H | Findings lived in conversation | The founder's fear, and the measure: `STATE.md` 12,294 words, `PLAN.md` 22,571; findings spread across reports | Nothing mechanical |
+| A | The count of platforms survived the founder's note against "equal voting" (`founder-messages/2026-12-12-domain-foundation.md`, point 3), as row 35, a "yes" to a question that offered only two ways of counting (`founder-decisions.tsv` line 36), then row 41 (line 42); four inspections then hardened it (DR2-4, DR3-3, DR3-6, RS1-2) | "No row is applied blindly" (`CLAUDE.md`); inspection of briefs (`PLAN.md`, section 3) | The question presupposed counting and offered no "neither" (RM-2). The rule ran on all 1,960 rows with no sample of its effect first. Each inspection's scope was set by the coordinator and checked the rule's consistency, never whether it served the need (RM-9) |
+| B | Rules with no measure became method (R-4, R-8; "one item, one part" and "that an app could do it is not enough", applied as written by step 6's agents) | "A rule rests on a measure" (`PLAN.md`, section 9) | Nothing lists the rules in force with their measures, so nothing can fail one that has none (RM-5) |
+| C | Stale documents steered agents (76 documents on the agents' path, the old frame in all three governing files and 7 briefs: `reports/agent-path-inventory.tsv`) | Supersession marked where it stands; the retraction register; the milestone audit (`PLAN.md`, section 9) | Marks and impact lists are written by hand: the first list had no code (RM-6, RF-24); `PLAN.md`'s "witnesses by role" and `domain_merge.py` had no mark while `STATE.md` said the rule was marked (RM-7). The audit checks the inventory, not the frame |
+| D | Work ran in the plan's order, not the risk's (the clean-up sat in item 1e after its risk was measured) | The risk register | No queue item states the risk it removes, and nothing tests the order (RM-8) |
+| E | Numbers and universal claims asserted (R-13 to R-15; "81%" with no script, RM-17) | The standing "measure every number" | No number names the script that produces it, and nothing checks "every" or "all" (RM-5) |
+| F | Briefs named wrong paths and tools | None | Caught only because the coordinator ran each by hand |
+| G | Steps passed their estimates: part 1 (10.0 million against 8), part 2 (11.8 against 10.5), the access inspection (31.3 against 8 to 15) and the closing pass (27.2 against 18 to 23), among others (RM-17) | The stop rule | Detected each time; nothing calibrates the next estimate on the error (RM-18) |
+| H | Findings lived in conversation; the founder's messages of 27 December were saved only after the founder asked (RM-4) | Messages saved when a decision cites them (`CLAUDE.md`) | Saving waits on a decision; findings have no register, only the inspections' own taken files |
+| I | Absence claimed past what the search can find: the review reads the lookup's recall at 10 as 6 of 27 and 5 of 20; R-9 and R-12 were wrong absences (RM-11) | "Absent" only from a complete list | "Not held" carries no recall, and a list ruled complete was not (R-12) |
+| J | Status words asserted, not checked: "in place" (`reports/lifecycle-framing.md`, rows 20 and 34), "marked" (above), a finding taken "partly" with no queue item (RS1-7) (RM-12) | None | Nothing ties a status word to a passed check |
+| K | A retraction's replacement later found wrong (R-5's, now R-16) (RM-13) | The retraction register | It has no chain: a replacement is never re-examined |
+| L | A check refused more than its rule: this repository's `evidence/` (RM-19) | Must-fail tests | Written by the coordinator, who wrote the check |
+| M | The checks don't gate: continuous integration reports and "merging doesn't wait" (`PLAN.md`, section 9) (RM-10) | Continuous integration | Nothing blocks a commit that fails |
 
-G worked. F worked because the coordinator ran the check by hand. A, C, D and H needed the founder. That is the gap.
+***A reading:*** the common cause is that every control is run by the party whose work it checks, by hand, after the fact. The mechanisms below each move one control out of the coordinator's hands, into a computed test or an independent reader, before the change lands.
 
 ## 2. The mechanisms
 
-Each closes one or more failures, and each has a test that runs without the founder.
+Each names the cause it removes, the existing file it works in (no new format where one exists, RM-20), and its test, which blocks.
 
-1. **Risk-driven order** (Boehm 1988; Fairbanks 2010; ISO 31000). The queue is ordered by measured risk to the outcome: work that removes a risk to the frame, or to what agents read, goes before work that builds on it. *Test:* each item in the queue names the risk it removes or rests on, and a check fails an item that builds on a document marked "under change". Closes D.
-2. **Every note of the founder traced to its realization, and validated against the note** (ISO/IEC/IEEE 29148, stakeholder needs; ISO/IEC/IEEE 12207, validation). A note is broken into the needs it states, each with an id and the note's words, and traced to the change that realizes it. It is done only when a reader who made none of the change compares the change with the note itself, not with the change's own description. *Test:* a check fails a need with no realization or no validation. Closes A.
-3. **A rule, and every number, rests on a measure a script reproduces** (`PLAN.md` section 9; ISO/IEC/IEEE 15939). Every number a governing file states names the script that produces it, and a check recomputes it. *Test:* the check fails a number that differs from its script's. Closes B and E.
-4. **Configuration management of the agents' path** (IEEE 828; ISO 10007). The governing files and the briefs agents run from are a baseline. A change carries its impact list and updates every item on it together; what it supersedes is marked where it stands; a retired rule is entered in `retractions.tsv`, whose check fails its return. *Test:* the impact list's items all change in the change's commit, and the retraction check passes. Closes C.
-5. **Independent verification and validation** (IEEE 1012). Every change to the frame, the method or a brief agents run from is reviewed adversarially before it lands (`PLAN.md`, section 3), and after it lands a cold reader, given only `CLAUDE.md` and "Resume here", says what it would do. *Test:* the change's commit names its review and the cold read. Closes A and C.
-6. **The repository is the memory** (context engineering for agents: structured notes outside the context, a small entry point, retrieval when needed; Anthropic 2025). One entry point, "Resume here", kept short; a work register, each item with its id, source, acceptance criterion, risk, status and evidence; a findings register, each finding of any review or reader with its disposition and where it was taken. Long work runs in parts, each ending at a committed, checked state. *Test:* a check fails a finding with no disposition, an item with no acceptance criterion, or a "Resume here" past its bound. Closes H.
-7. **A brief is an interface, verified before it runs.** Every path and tool it names is run once; an important one is inspected. *Test:* the dispatch names the run and the inspection. Closes F.
-8. **The founder decides; the method guards.** The founder decides the frame, the scope, the gates and costs past their estimates. At each, the work brings its measures, its reviews and its open risks. The stop rule stays as it is. Keeps G.
+1. **The founder's input is examined, never traced as a specification** (the founder, 27 December; RM-3; ISO/IEC/IEEE 12207, stakeholder needs and problem resolution). Every message is saved verbatim on arrival in `founder-messages/` (RM-4). Each is examined: where it belongs, the practice that frames it, what already addresses it, what it conflicts with. The findings of that examination, measured and reviewed, drive the work. A message that things are not going well is a problem report, investigated to its root cause. *Test:* a check fails a saved message with no finding naming it. Removes A, H.
+2. **A question to the founder is inspected before it is asked** (RM-2). It states what it presupposes, and its options include "neither". A rule the answer creates runs first on a seeded sample, with worked examples shown, before it runs at scale. *Test:* the question's record names its inspection and the sample. Removes A.
+3. **One register of findings, and one of rules** (RM-5, RM-12, RM-20). The inspections' `*-taken.tsv` files become one findings register: each finding, from any review, reader or the founder's input, with its disposition and where it was taken; a finding taken in part names its queue item or an accepted risk. The design's rules become one table: each rule with its measure, or marked a hypothesis that steers nothing. *Test:* a check fails a finding with no disposition, a rule a brief applies that the table lacks, and a status word ("done", "in place", "marked") with no passed check. Removes B, H, J.
+4. **Numbers come from scripts** (ISO/IEC/IEEE 15939; RM-5). A number in a governing file is written by the script that measures it, into a measures file the file quotes by name. *Test:* a check recomputes the measures and fails a quoted number that differs, and flags "every", "all" and "none" in a claim with no script behind it. Removes E.
+5. **A change's impact is computed, and its marks derived** (IEEE 828; ISO 10007; RM-6, RM-7). An open change names its rule's terms, ids and paths; a script finds every place they stand, code included, and an independent reader reads each. The marks are written from that list. *Test:* a check fails a place the script finds that the list lacks, or that carries no mark. Removes C.
+6. **The queue is ordered by measured risk** (Boehm 1988; Fairbanks 2010; ISO 31000; RM-8). Each item states the risk it removes, with its measure, from the risk register, which stays. *Test:* a check fails an item ranked below one of lower risk, or one that builds on a file a higher-ranked open change touches. Removes D.
+7. **Review independent of the reviewed** (IEEE 1012; RM-9, RM-16, RM-19). An important review's brief names the findings the change realizes and the frame rules it applies, and always asks whether the frame serves the need; its scope is inspected by another agent; a check's must-fail tests are written by an agent that didn't write the check. A cold read is scored against the action expected, written before it runs. *Test:* the change's commit names the review, the commit it reviewed, and the cold read's score. Removes A, C, L.
+8. **The tests gate** (RM-10). The checks run as a pre-commit hook that blocks, and as a required check on the pull request. A brief records the run of its tools, with the output's hash. *Test:* a commit that fails a check is refused. Removes F, M.
 
-## 3. What it replaces, and the order
+Two rules sharpen ones in force:
+- **An absence carries its search's recall** (RM-11): "not held" names the search and its measured recall; "absent" stands only on a complete list, or on a search whose recall passes a threshold set before it runs. Removes I.
+- **A retraction keeps its chain** (RM-13): `retractions.tsv` gains "superseded by", and its check reads a chain's last entry. Removes K.
 
-- **Replaces** `PLAN.md` section 9's scattered rules with these eight, one method in force, and cuts `STATE.md` to "Resume here" with the two registers.
-- **The order, by risk:** first the registers and their checks (6), because they keep everything else from being lost; then, in one change, the frame (`reports/frame-reference-model.md`) with the agents' path made clean (4), reviewed and cold-read (5); then the domain's migration under the frame, in parts, each ending checked; then item 1b, the architecture plan re-derived, and the rest of the queue.
+And the stop rule stays, with each estimate's error recorded and the next estimate made from the measured rate (RM-18). Keeps G, and calibrates it.
 
-## 4. Its own risks
+## 3. `PLAN.md` section 9, mapped (RM-14)
 
-- **More machinery, which the founder warned against** ("too many rules scattered everywhere means no rules"). *Control:* these replace section 9's rules; they don't add to them. Each has one test, and a mechanism whose test never fails in two milestones is reviewed for removal.
-- **The registers become prose again.** *Control:* they are tables checked by script, and "Resume here" has a bound.
-- **The validation of a note is done by an agent that shares the coordinator's reading.** *Control:* the validator reads the note and the change only, never the coordinator's framing of it.
+Each rule of section 9 goes to a mechanism, or out with its risk reassigned: one method in force, with its migration (5); supersession and the retraction register (5, and the chain rule); open work only in the queue (6); a rule rests on a measure (3, 4); the milestone audit (5, run at each milestone); continuous integration (8); the founder's go on a frame change (stays, as section 9 has it); traceability from decisions to the domain (stays, `architecture/depends.tsv`); reports and the orientation page (stay, regenerated from the registers). The risk register stays: mechanism 6 orders by it.
 
-## 5. Sources
+## 4. The order, by risk (RM-15)
 
-- B. W. Boehm, "A spiral model of software development and enhancement", *IEEE Computer* 21(5), 1988.
-- G. Fairbanks, *Just Enough Software Architecture: A Risk-Driven Approach*, 2010.
-- ISO 31000:2018, *Risk management: Guidelines*.
-- ISO/IEC/IEEE 29148:2018, *Requirements engineering*; ISO/IEC/IEEE 12207:2017, *Software life cycle processes*; ISO/IEC/IEEE 15939:2017, *Measurement process*.
+1. **Done** (`ed123915`): the clean-up that needs no new frame (the 38 briefs marked as not current, the 7 GM materials marked under change, the missing marks, R-16 and R-17).
+2. **The gate and the registers** (8, then 3 and 4): they stop the rest from being lost or landing unchecked.
+3. **The frame change, with the agents' path made clean** (5, 7), on the founder's go.
+4. **The domain's migration under the frame,** in parts, each ending checked; then item 1b, and the rest of the queue.
+
+## 5. Its own risks
+
+- **Machinery** ("too many rules scattered everywhere means no rules"). *Control:* eight mechanisms replace section 9's rules and the inspections' scattered taken files; each has one test; a control whose cost outweighs its risk, measured at a milestone, is removed.
+- **A check that is wrong steers as hard as a stale rule** (L). *Control:* mechanism 7's independent must-fail tests, and every refusal names the rule it enforces.
+- **The founder's input lost in examination.** *Control:* the message is saved whole before it is examined, and the check fails one with no finding.
+
+## 6. Sources
+
+- ISO/IEC/IEEE 12207:2017, *Software life cycle processes* (stakeholder needs definition; problem resolution; validation).
+- ISO/IEC/IEEE 15939:2017, *Measurement process*.
 - IEEE 828-2012, *Configuration management in systems and software engineering*; ISO 10007:2017, *Guidelines for configuration management*.
 - IEEE 1012-2016, *System, software, and hardware verification and validation*.
+- B. W. Boehm, "A spiral model of software development and enhancement", *IEEE Computer* 21(5), 1988; G. Fairbanks, *Just Enough Software Architecture: A Risk-Driven Approach*, 2010; ISO 31000:2018.
 - Anthropic, "Effective context engineering for AI agents", 2025; "Building effective agents", 2024.
