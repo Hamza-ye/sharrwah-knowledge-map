@@ -76,8 +76,8 @@ def measures():
     out.append(("taken_files", len(taken), "studies/class-model/**/*-taken.* (findings' dispositions, one file each)"))
 
     dec = rows("decisions-in-force.tsv")
-    held = {d["row"] for d in dec if d["standing"].startswith("in")}
-    out.append(("rows_in_force", len(held), "decisions-in-force.tsv rows whose standing is \"in force\""))
+    held = {d["row"] for d in dec if d["standing"] in ("in force", "in part")}
+    out.append(("rows_in_force", len(held), "decisions-in-force.tsv rows whose standing is \"in force\" or \"in part\""))
     founder = rows("founder-decisions.tsv")
     on_message = 0
     for i, f in enumerate(founder, start=1):

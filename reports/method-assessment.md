@@ -31,7 +31,7 @@ Each number is computed by `method/method_measures.py` and quoted with its name 
 | Work done in the plan's order, not the risk's | The queue is ordered by measured risk, and a test fails an item out of order |
 | A review that checks consistency, not whether the change serves the need | Reviewers get your messages word for word, and a "no" on serving the need comes to you |
 | A commit landing while a check fails | The checks block the commit and the push |
-| What we discussed, lost when the work outruns a session | Both sides of the conversation are saved as they happen, what we commit to is registered, and every session starts from one generated page |
+| What we discussed, lost when the work outruns a session | What you raise and what we commit to are registered as they happen, one line each, and every session starts from one generated page. Raw conversation is never saved for agents to re-read |
 
 **What you see at each checked point:** one short report. It says what changed, what was found and how it was settled, what is open, and what needs you. It replaces the separate orientation page, unless you want both.
 
@@ -65,13 +65,13 @@ The mechanisms below move control out of the coordinator's hands, and take that 
 Each names the cause it removes, the existing file it works in (no new format where one exists, RM-20), and its test, which blocks.
 
 1. **The founder's input is examined, never traced as a specification** (the founder, 27 December; RM-3; ISO/IEC/IEEE 12207, stakeholder needs and problem resolution).
-   - Every message is saved verbatim on arrival by a hook (`UserPromptSubmit`, into `founder-messages/`; RC-3).
-   - Each message is split into its points. A reader who did not split it checks that the points cover the message (VM-5).
+   - Each message is split into its points on arrival (RC-3). A message is saved whole only where a decision cites it, as now; the raw conversation stays out of the working files, so agents never re-read it (the founder, 27 December).
+   - A reader who did not split the message checks that the points cover the message (VM-5).
    - Each point gets where it belongs, the practice that frames it, and a disposition.
    - An "already addressed" or "conflicts with" disposition stands only when a reader who wrote none of the existing text quotes that text and says how it meets the point's intent. Existing text carries no weight for being there (VM-1).
    - The findings, measured and reviewed, drive the work.
    - A message that things are not going well is a problem report, investigated to its root cause.
-   - Earlier messages, and the rows and rules built on them, are examined the same way in the frame change. 15 of the 38 rows in force cite one [rows_in_force_on_a_message, rows_in_force] (VM-7).
+   - Earlier messages, and the rows and rules built on them, are examined the same way in the frame change. 15 of the 38 rows in force, wholly or in part, cite one [rows_in_force_on_a_message, rows_in_force] (VM-7).
 
    *Test:* a check fails each of these:
    - a point with no disposition;
@@ -139,14 +139,14 @@ Each names the cause it removes, the existing file it works in (no new format wh
    - A brief records the run of its tools, with the output's hash.
 
    *Test:* a commit that fails a check is refused, and a pushed one is marked failed. Removes F, M.
-9. **What is discussed and in progress is kept across sessions** (VM-4). This follows Anthropic's "Effective context engineering for AI agents" (2025): notes kept outside the context, work cut where it can be compacted, and context loaded just in time.
-   - **Both sides are saved as they happen.** The founder's message is saved by mechanism 1's hook, and the reply by a `Stop` hook, both in `founder-messages/`, by day.
+9. **What is discussed and in progress is kept across sessions** (VM-4). This follows Anthropic's "Effective context engineering for AI agents" (2025): short structured notes kept outside the context, not transcripts; work cut where it can be compacted; context loaded just in time.
+   - **What is said is registered, not saved whole.** Each point of the founder's message (mechanism 1) and each commitment of the reply is one line in the findings register, with a short quote. The raw conversation stays outside the working files, read only to settle what was said (the founder, 27 December: saved messages re-read over and over consume the context the engineering needs).
    - **Commitments are registered.** What the team commits to in a reply ("we will change X") goes into the findings register with its queue item. This answers "whatever you think you gonna change, you difenitly gonna forget about it" (section 2 of the messages).
    - **Long steps are cut into parts.** A step that can outrun one context is cut into parts. Each part ends committed, checked, and with its findings registered, at a point the next session can resume from with nothing in memory.
    - **One generated page to start from.** "Resume here" is generated from the queue and the registers. It stays within 1,500 words and names one next step.
    - **The plan is read just in time.** A session starts from "Resume here" and the checks' result at HEAD, and reads the plan by the sections its step names. Today it reads 25,292 words before working, 22,587 of them `PLAN.md` [first_read_words, plan_words].
 
-   *Test:* the gate fails a commit whose "Resume here" differs from what the registers generate. Commitments are not matched mechanically: at each milestone the independent reader of mechanism 6 samples the saved replies against the register, and a miss is a finding. Removes H, and the loss the founder named (section 5 of the messages).
+   *Test:* the gate fails a commit whose "Resume here" differs from what the registers generate. Commitments are not matched mechanically: at each milestone the independent reader of mechanism 6 samples the session's record against the register, and a miss is a finding. Removes H, and the loss the founder named (section 5 of the messages).
 
 Two rules sharpen ones already in force:
 - **An absence carries its search's recall** (RM-11, RC-7).
@@ -181,7 +181,7 @@ Each mechanism retires the prose it now enforces, in the same change. A rule a b
 **What it adds:**
 - one findings register and one rules table;
 - the measures script;
-- a tracked hooks folder with three hooks (commit, message, reply);
+- a tracked hooks folder with the commit hook, and a session-start hook that sets it;
 - the checks the tests name.
 
 The change is not done while a count after it is past its bound.
@@ -228,7 +228,8 @@ Each step states the risk it removes and that risk's measure. Steps 1 to 3 are m
 - **Absorption returns** (N). *Control:* mechanism 1's independent quote. Existing text carries no weight for being there.
 - **The context runs out mid-step.** *Control:* mechanism 9's parts, each ending committed and checked, and the generated "Resume here".
 - **A check that is wrong steers as hard as a stale rule** (L). *Control:* mechanism 7's independent must-fail tests, a named rule for every refusal, and report mode before blocking.
-- **The founder's input lost in examination.** *Control:* the message is saved whole by the hook before it is examined, and a second reader checks the split into points.
+- **The founder's input lost in examination.** *Control:* each point is registered on arrival, and a second reader checks the split against the message.
+- **The memory itself becomes the load** (the founder, 27 December). *Control:* only registers and short quotes are kept on the agents' path; the measure of what a session reads first (section 3) bounds it.
 
 ## 6. Each point of the founder's messages of 27 December, and where it is answered (VM-5)
 
@@ -279,4 +280,4 @@ Computed by `python3 -I method/method_measures.py` at the commit that carries th
 | to_rewrite, to_check | 15, 20 | inventory rows to rewrite, or to check, under the new frame |
 | old_frame_hits_CLAUDE, old_frame_hits_PLAN | 2, 13 | the inventory's counts of the old frame's terms |
 | taken_files | 5 | files of findings' dispositions |
-| rows_in_force, rows_in_force_on_a_message | 38, 15 | rows in force, and those that cite a founder message |
+| rows_in_force, rows_in_force_on_a_message | 38, 15 | rows in force, wholly or in part, and those that cite a founder message |
