@@ -63,7 +63,7 @@
 | 17 | 12207 processes, tailored | This document | Section 3 |
 | 18 | The founder's decisions at stage gates | In place | |
 | 19 | Iterative increments inside each stage | In place | |
-| 20 | The evidence is the reference | In place | The reference model |
+| 20 | The evidence is the reference | ~~In place~~ *Wrong (27 December): a comparison was in place, not a reference model; see `reports/frame-reference-model.md`* | The reference model |
 | 21 | 29148 requirements | Now for the first decisions (item 1b); the full specification at architecture | Section 3 |
 | 22 | 25010 qualities as scenarios with measures | Architecture, after the qualities pass | Section 3 |
 | 23 | 42010, arc42, C4 | 42010 now (item 1b). arc42 and C4 at architecture | arc42 is a template and C4 a notation. Each is chosen, and stated as a choice, only where it serves a view 42010 asks for |
@@ -77,7 +77,7 @@
 | 31 | Continuous risk management; the premortem | Premortem at GM | Cheap: one agent, on the re-derived architecture plan |
 | 32 | Type 1 and type 2 decisions | In place | The plan's aim: decisions expensive to change later |
 | 33 | The Mom Test | Launch planning, the founder's | Customer discovery is product work, not engineering's now |
-| 34 | Product line engineering | In place | Variability, traceability |
+| 34 | Product line engineering | ~~In place~~ *Wrong (27 December): its domain requirements engineering was not; see `reports/frame-reference-model.md`* | Variability, traceability |
 | 35 | Domain-driven design | In place for the domain; bounded contexts at architecture | |
 | 36 | Evolutionary architecture, fitness functions | Architecture | The fitness test has that form, and item 1b re-derives its needs |
 | 37 | Walking skeleton, continuous delivery, DORA, SRE, SLOs | Building and operation | |
