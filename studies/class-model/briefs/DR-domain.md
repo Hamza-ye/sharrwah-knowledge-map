@@ -61,10 +61,12 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - A list is complete only within its `bound`: `platform`; `surface: <what>`, that surface only; `per file`, the one file your key cites; `one store` or `one persona`, which never supports absence. Cite for absence only a list whose `ruling` is the coordinator's.
   - Search the list for the item under any name the platform uses. An item held under another name is held.
 - **How realized** (section 15). Where a platform holds the item another way than as the item itself, its cell's third part is one of:
-  - "`elsewhere in its model`: a stored item of the platform's own model holds it, under another name or in another place: a field, record, setting, template, plan or set of states, whoever writes it, apps included. A document that renders a stored record is held where the record is";
+  - "`elsewhere in its model`: another record, or another kind of item (a field for a state, a record for a setting), of the platform's own model holds it, whoever writes it, apps included. A document, or an app that only renders or reads a stored record, is held where the record is";
   - "`computed`: no stored item holds it: the platform calculates it from other items when needed";
-  - "`an extension it names`: an app or extension does it, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough";
+  - "`an extension it names`: an app or extension does what the platform's own model doesn't hold, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough";
   - "`outside the platform`: a service outside the platform, named on its pages, that it hands the item to".
+
+  "Held as itself: an item of the same kind (a field for a field, a state for a state) on the record that corresponds, whatever its name: names are labels, and Shopify's differed from the row's in all 27 rows found in the migration's first part. A narrower or different scope of the same item is a difference of meaning, not a realization."
 
   The value names where, from what, or which. "A page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning." If no kind fits, write the cell held with no third part, put that holder in a `role` group of its own so it can't count toward established, and say so in `notes.md`: the coordinator adds the case to the list.
 - **Before a cell reads "not held"** (step 6a). Read the evidence repository's own guides and organization for the topic first, then search for the item in the platform's own words as well as the domain's. "A miss of a search in the domain's words is not an absence." The routes (section 15, quoted):
@@ -84,7 +86,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   Only the first three can make a row established.
   - **The basis names its platforms, one group per basis:** `declared meaning: shopify, salla; role: zid`. Each holder is named in exactly one group.
   - **Established** needs one group of standard, link or declared meaning that names two or more holders. "A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established".
-  - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`.
+  - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`, or a sentence of the platform's own page, cited by its lines, that holds the item word for word (the design, section 3: "both platforms' own descriptions are quoted in the row").
   - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
   - **Never join two platforms' items because their names look alike** (this brief's own rule).
 - **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty, with one exception below.

@@ -76,7 +76,7 @@ It checks:
   founder rows are "on a hub capability" and which register rows' cap_ids meet a record's the files do not say (the
   registers hold no cap_ids, the founder rows name none), so those keys are checked where written, not required.
 """
-import collections, csv, json, os, re, subprocess, sys
+import collections, csv, glob, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -368,9 +368,10 @@ def description(item, key, extracts, statements=None):
         return own
     # a held page's own words: a Markdown page cited by lines whose text holds the item verbatim (the design, section 3,
     # declared meaning: "both platforms' own descriptions are quoted in the row"; inspection of step 6's first part)
+    # A phrase of the page, cited as the item, is the platform's own prose, as a statement's phrase is (below)
     if (isinstance(v, str) and k["path"].endswith(".md") and K.LINES.match(k["loc"] or "") and item.strip()
             and item.strip() in v):
-        return v.strip()
+        return item.strip()
     if not k["inside"] and (item, member_of(k)) in extracts and K.check_key({"item": item, "key": key})[0]:
         return extracts[(item, member_of(k))].strip()    # a member's own row, where the key cites its whole row
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
@@ -857,7 +858,7 @@ ROUTE_RESULTS = ["found", "missed", "not read"]
 FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
 
 
-def check_run_log(path, every, reads, platform="shopify", only_ids=None):
+def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_ids=None):
     """Problems of a run log: its columns and closed values, and each line against its row's cell: the outcome as the
     cell holds it, the kind as its third part, and a `not held` row's line in not-held-reads.tsv (`reads`, its ids)."""
     lines = rows_of(path)
@@ -866,14 +867,18 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None):
     if lines and list(lines[0]) != RUN_LOG_COLUMNS:
         return [f"{os.path.basename(path)}: its columns are not {RUN_LOG_COLUMNS}"]
     rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
+    part_no = re.search(r"run(\d+)\.tsv$", os.path.basename(path))
+    later = bool(part_no) and int(part_no.group(1)) >= 2      # parts 2 on: stop at the first find, the schema not a step
     p, seen = [], set()
     for x in lines:
         if only_ids is not None and x["id"] not in only_ids:
             continue
         where = f"{os.path.basename(path)} {x['id']}"
-        if x["id"] in seen:
-            p.append(f"{where}: written twice")
+        if x["id"] in seen or (seen_ids is not None and x["id"] in seen_ids):
+            p.append(f"{where}: written twice, in this log or another part's")
         seen.add(x["id"])
+        if seen_ids is not None:
+            seen_ids.add(x["id"])
         r = rows.get(x["id"])
         if r is None:
             p.append(f"{where}: no such row"); continue
@@ -900,6 +905,14 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None):
             p.append(f"{where}: logged not held, but a step found it or found_by is {x['found_by']!r}")
         elif x["outcome"].startswith("held") and not (x["found_by"] == first or (x["found_by"] == "other" and not first)):
             p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
+        if x["outcome"] == "absent" and (steps or x["found_by"] != "none"):
+            p.append(f"{where}: logged absent, but a step found it or found_by is {x['found_by']!r}")
+        if later:
+            if x["schema"] != "not read":
+                p.append(f"{where}: the schema is not a step from part 2 on: it is `not read`, not {x['schema']!r}")
+            order = ["tree", "lookup"]
+            if x["found_by"] in order and any(x[s] != "not read" for s in order[order.index(x["found_by"]) + 1:]):
+                p.append(f"{where}: a step after the one that found it ({x['found_by']}) is read, not `not read`")
         if x["outcome"] == "held, no kind fits":
             groups = M.basis_groups(r.get("basis")) or []
             if not any(b == "role" and ps == [platform] for b, ps in groups):
@@ -977,11 +990,11 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     part_ids = None if only is None else {r["id"] for f in M.ITEM_FILES for r in out[f]}
     problems += check_not_held_reads(os.path.join(domain, NOT_HELD_READS), every,
                                      required=None if only is None else set(), only_ids=part_ids)
-    read_rows = rows_of(os.path.join(domain, NOT_HELD_READS)) or []
+    read_rows = [x for f in sorted(glob.glob(os.path.join(domain, NOT_HELD_READS_GLOB))) for x in (rows_of(f) or [])]
     reads = {(x["id"], x["platform"]) for x in read_rows}
-    import glob
+    logged = set()
     for log in sorted(glob.glob(os.path.join(domain, RUN_LOGS))):
-        problems += check_run_log(log, every, reads, only_ids=part_ids)
+        problems += check_run_log(log, every, reads, only_ids=part_ids, seen_ids=logged)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -993,7 +1006,8 @@ complete_lists_override = None
 complete_mode = False
 
 # What was read before a cell was left "not held" (briefs/DR-domain-design.md, section 15, step 6a).
-NOT_HELD_READS = "review/not-held-reads.tsv"          # in the domain folder
+NOT_HELD_READS = "review/not-held-reads.tsv"          # in the domain folder; part 1's, and each later part's beside
+NOT_HELD_READS_GLOB = "review/not-held-reads*.tsv"   # it (not-held-reads-part<N>.tsv), so agents at once never share one
 NOT_HELD_READS_COLUMNS = ["id", "platform", "read"]   # read: the places read, separated by " ; "
 # The platforms whose "not held" cells have all been read under step 6a: each such cell, in a row another platform
 # holds, needs a line. Empty until a platform's pass is done (the migration's steps 6 and 7).
@@ -1026,12 +1040,17 @@ def check_not_held_reads(path, every, required=None, only_ids=None):
     a line for every `not held` cell of a row that another platform holds. With `only_ids`, those rows' lines alone."""
     required = NOT_HELD_READ_PLATFORMS if required is None else required
     rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
-    lines = rows_of(path)
-    if lines is None:
+    paths = [path] if os.path.isfile(path) or not os.path.isdir(os.path.dirname(path)) else []
+    paths += sorted(x for x in glob.glob(os.path.join(os.path.dirname(path), "not-held-reads*.tsv")) if x != path)
+    lines = []
+    for one in [x for x in paths if os.path.isfile(x)]:
+        got = rows_of(one) or []
+        if got and list(got[0]) != NOT_HELD_READS_COLUMNS:
+            return [f"{os.path.basename(one)}: its columns are not {NOT_HELD_READS_COLUMNS}"]
+        lines += got
+    if not paths or not any(os.path.isfile(x) for x in paths):
         return [f"{NOT_HELD_READS}: missing"] if required else []
     p, seen = [], set()
-    if lines and list(lines[0]) != NOT_HELD_READS_COLUMNS:
-        return [f"{NOT_HELD_READS}: its columns are not {NOT_HELD_READS_COLUMNS}"]
     if only_ids is not None:
         lines = [x for x in lines if x["id"] in only_ids]
     for x in lines:

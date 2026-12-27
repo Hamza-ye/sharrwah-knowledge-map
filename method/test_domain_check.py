@@ -354,6 +354,27 @@ def main():
               has(C.check_run_log(log, every, reads), "role` group of its own"), True)
         check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
         check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
+        # parts 2 on (inspection-RS2.md, RS2-2): the schema is not a step, a step after the find is not read, an
+        # absent line found nothing, and no row is logged in two parts
+        later = os.path.join(tmp, "shopify-not-held-run2.tsv")
+        def wlater(lines):
+            open(later, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                     + "".join("\t".join(l) + "\n" for l in lines))
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("a later part's line that stops at the first find: no problem", C.check_run_log(later, every, reads), [])
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "found", "not read", "tree", "", "n")])
+        check("MUST FAIL: a later part that reads the schema as a step",
+              has(C.check_run_log(later, every, reads), "schema is not a step"), True)
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "missed", "tree", "", "n")])
+        check("MUST FAIL: a later part that reads a step after the find",
+              has(C.check_run_log(later, every, reads), "after the one that found it"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-5", record="DR-PAY-1", shopify=f"- | {A}", salla=f"b | {S}"))
+        wlater([("DRF-PAY-5", "absent", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: an absent line whose step found it", has(C.check_run_log(later, every, reads), "logged absent"), True)
+        seen = {"DRF-PAY-2"}
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a row logged in two parts' logs",
+              has(C.check_run_log(later, every, reads, seen_ids=seen), "another part's"), True)
     # A held page's own words count as its description (step 6's first part found the gap).
     HC = ("observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/"
           "manual/online-store/setting-up/preferences.md L42")

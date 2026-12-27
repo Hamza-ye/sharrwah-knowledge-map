@@ -318,9 +318,9 @@ Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 
 
 | Kind | What it means | The value names |
 | --- | --- | --- |
-| `elsewhere in its model` | a stored item of the platform's own model holds it, under another name or in another place: a field, record, setting, template, plan or set of states, whoever writes it, apps included. A document that renders a stored record is held where the record is | where |
+| `elsewhere in its model` | another record, or another kind of item (a field for a state, a record for a setting), of the platform's own model holds it, whoever writes it, apps included. A document, or an app that only renders or reads a stored record, is held where the record is | where |
 | `computed` | no stored item holds it: the platform calculates it from other items when needed | from what |
-| `an extension it names` | an app or extension does it, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough | which |
+| `an extension it names` | an app or extension does what the platform's own model doesn't hold, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough | which |
 | `outside the platform` | a service outside the platform, named on its pages, that it hands the item to | which |
 
 - **Not kinds:** a page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning.
@@ -337,6 +337,7 @@ Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 
   - `an extension it names` (3): DRF-INV-8, DRR-ORD-16, DRT-INV-5;
   - `outside the platform` (1): DRA-STO-3;
   - not a realization (3): DRR-CAT-36, DRR-ORD-31, DRS-PAY-27.
+- **Measured on the migration's first part (27 December):** a blind second reader of 17 rows agreed on 12, kappa 0.52, below 0.61. Four of the five disagreements fell between `held as itself` and `elsewhere in its model`, where "under another name" can't decide, since Shopify's words differed from the row's in all 27 rows found. So held as itself is now structural: an item of the same kind on the record that corresponds, whatever its name; a narrower scope is a difference of meaning (Rahm & Bernstein 2001: a one-to-one match against a match across elements). The fifth fell on an app that only renders a stored record, now `elsewhere in its model`. The five were settled by the sharpened definitions, and agreement is measured again on the next part.
 - **Measured again on new rows.** The definitions changed after the measure, and 29 rows give a loose one. So the migration's first part measures agreement again: its second reader classifies, blind, the realizations of the rows the first part writes as held another way. If kappa is below 0.61, the list is revised before the rest runs.
 - **How it bears on the status.** A cell with a realization counts as held, and its meaning is read as any holder's. A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established, as a holder outside its role isn't (section 3). The platform holds the slot, not the item. 4 of the sample's 29 are such.
 - **How a cell parses.** The third part is read as how realized only where it is one of the four kinds; otherwise the cell parses as today. A test checks that every existing cell parses as before, the 36 with " | " inside their value among them.

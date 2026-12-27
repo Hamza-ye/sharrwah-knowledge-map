@@ -1,0 +1,8 @@
+finding	verdict	how it is taken
+RS2-1	taken	The sheet says a complete list's entry that shows an item absent is cited with schema_type.py, and the schema still logged not read
+RS2-2	taken	check_run_log, from part 2 on: the schema not read, a step after the find not read, an absent line with no step found and found_by none, and no row logged in two parts' logs; tests that must fail
+RS2-3	taken	DR-domain.md's declared meaning now states that a sentence of the platform's own page, cited by its lines and holding the item, is its own description, citing the design's section 3; part 1's 3 rows re-based by its second reader's call
+RS2-4	taken	The sheet lists each change from the first part's sheet with its source
+RS2-5	taken	The second reader of each part classifies every held another way and no kind fits row, a seeded 10 held as itself (seed 20261228 plus the part), and reads a seeded 10 not held again; 2 or more found means every not held row of the part is read again
+RS2-6	taken	The sheet says its rows are the whole remainder, the earlier sample's and non-decision rows among them, and its shares are reported per part
+RS2-7	taken	Each part writes its own not-held-reads-part<N>.tsv; the check reads every reading file together, a duplicate across them caught
