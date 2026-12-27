@@ -1,0 +1,77 @@
+path	words	role	vote	app_not_enough	one_item_one_part	class_first	country_money	action
+CLAUDE.md	1015	governs	0	0	0	2	0	rewrite under the new frame
+PLAN.md	22571	governs	3	0	0	9	1	rewrite under the new frame
+STATE.md	12294	governs	6	0	1	2	2	rewrite under the new frame
+method/README.md	7133	reference for agents	1	0	0	0	0	rewrite under the new frame
+studies/class-model/access/reading-guide.md	2200	reference for agents	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/AR-plan-review.md	875	brief, named in STATE	0	0	0	1	0	rewrite under the new frame
+studies/class-model/briefs/B-extent.md	4155	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-access-fix.md	1062	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/DR-access.md	1286	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/DR-domain-design.md	7661	brief, named in STATE	6	1	1	0	0	rewrite under the new frame
+studies/class-model/briefs/DR-domain.md	2998	brief, named in STATE	2	1	1	0	0	rewrite under the new frame
+studies/class-model/briefs/DR-review.md	588	brief, not named in STATE	1	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-cat.md	472	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-cfg.md	526	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-chn.md	754	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-cnt.md	660	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-cus.md	407	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-ext.md	519	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-inv.md	422	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-mks.md	520	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-mkt.md	745	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-money-b.md	492	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-money.md	824	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-ord.md	1109	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/DR-run-others-not-held.md	1282	brief, named in STATE	0	0	1	0	0	rewrite under the new frame
+studies/class-model/briefs/DR-run-shopify-not-held-2.md	1689	brief, named in STATE	0	0	1	0	0	rewrite under the new frame
+studies/class-model/briefs/DR-run-shopify-not-held.md	1019	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/DR-run-sto.md	639	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/E-map.md	1159	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/H-held.md	6553	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/H-review.md	2540	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/IN-access-recheck.md	520	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/IN-access.md	922	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/IN-domain-design.md	679	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/IN-domain-tools.md	621	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/IN-frame-reference-model.md	498	brief, named in STATE	0	0	0	3	0	rewrite under the new frame
+studies/class-model/briefs/IN-part-readers.md	646	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/IN-part1-readers.md	544	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/IN-realization-kinds.md	417	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/IN-run-others.md	404	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/IN-run-shopify-2.md	271	brief, named in STATE	0	0	0	0	0	check under the new frame
+studies/class-model/briefs/IN-run-shopify.md	375	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/M-amend.md	495	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/N-new.md	651	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/O-omission-design.md	9524	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/O-omission.md	3656	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/P-points.md	2180	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/Q3-check.md	2293	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/Q3-misses.md	1487	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/QL-qualities-design.md	8894	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/QL-qualities.md	5652	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/R-dry-run.md	1624	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/R-extent-design.md	3829	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/R-extent.md	3518	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/S2-held-design.md	10171	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/S2-held.md	5290	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+studies/class-model/briefs/V-veto.md	1261	brief, not named in STATE	0	0	0	0	0	mark as a record, off the agents' path
+architecture/fitness-recomputed.md	8480	GM material	6	0	0	0	0	re-derive in item 1b; mark the old frame superseded now
+architecture/fitness-test.md	10122	GM material	2	0	0	0	1	re-derive in item 1b; mark the old frame superseded now
+architecture/plan-review-GM.md	5908	GM material	1	0	0	1	0	re-derive in item 1b; mark the old frame superseded now
+architecture/plan-review.md	10515	GM material	0	0	0	0	0	check under the new frame
+architecture/plan.md	10785	GM material	2	0	0	4	8	re-derive in item 1b; mark the old frame superseded now
+architecture/variability.md	10650	GM material	0	0	0	0	0	check under the new frame
+reports/G2.md	666	GM material	0	0	0	0	0	check under the new frame
+reports/GM-rulings.md	46923	GM material	0	0	0	0	0	check under the new frame
+reports/GM-veto-list.md	7947	GM material	0	0	0	0	2	re-derive in item 1b; mark the old frame superseded now
+reports/GM.md	1981	GM material	4	0	0	0	0	re-derive in item 1b; mark the old frame superseded now
+reports/S-01-review.md	5242	GM material	0	0	0	0	0	check under the new frame
+reports/S-02-evidence-requests.md	2060	GM material	0	0	0	0	0	check under the new frame
+reports/S-02.md	1949	GM material	0	0	0	0	0	check under the new frame
+reports/domain-foundation.md	4245	GM material	6	0	0	0	0	re-derive in item 1b; mark the old frame superseded now
+reports/frame-reference-model.md	1118	GM material	2	0	0	2	0	re-derive in item 1b; mark the old frame superseded now
+reports/intent-review.md	4503	GM material	0	0	0	0	0	check under the new frame
+reports/lifecycle-framing.md	2011	GM material	0	0	0	0	0	check under the new frame
+reports/plan-change-check.md	6428	GM material	0	0	0	0	0	check under the new frame
+reports/reset.md	1685	GM material	0	0	0	0	0	check under the new frame
