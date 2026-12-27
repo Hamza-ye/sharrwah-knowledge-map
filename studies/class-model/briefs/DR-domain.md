@@ -66,8 +66,14 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - "`an extension it names`: an app or extension does it, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough";
   - "`outside the platform`: a service outside the platform, named on its pages, that it hands the item to".
 
-  The value names where, from what, or which. "A page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning." If no kind fits, say so in `notes.md` and leave the cell held without a third part: the coordinator adds the case to the list.
-- **Before a cell reads "not held"** (step 6a). Read the evidence repository's own guides and organization for the topic first, then search for the item in the platform's own words as well as the domain's. "A miss of a search in the domain's words is not an absence." Your run sheet names the route for each platform. For each cell you leave "not held", write a line in `studies/class-model/domain/review/not-held-reads.tsv` (id, platform, the places you read).
+  The value names where, from what, or which. "A page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning." If no kind fits, write the cell held with no third part, put that holder in a `role` group of its own so it can't count toward established, and say so in `notes.md`: the coordinator adds the case to the list.
+- **Before a cell reads "not held"** (step 6a). Read the evidence repository's own guides and organization for the topic first, then search for the item in the platform's own words as well as the domain's. "A miss of a search in the domain's words is not an absence." The routes (section 15, quoted):
+  - "Shopify: `studies/class-model/access/reading-guide.md`, the help center's manual tree (`method/sh_access.py tree`), the schema type the topic names (`method/schema_type.py`), and `method/sh_access.py lookup`";
+  - "Salla: observed-sa's `README.md` and `docs/READING.md`, then its Merchant API reference (`docs-operations`)";
+  - "Zid and BigCommerce: other-product-class's guides, and this repository's held runs";
+  - "WooCommerce: the release's REST controllers and source, through `method/held_index.py` and `method/corpus_search.py`".
+
+  For each cell you leave "not held", write a line in `studies/class-model/domain/review/not-held-reads.tsv`, with the columns `id`, `platform` and `read`: the places you read, each a path or a key, separated by " ; ". `method/check_domain.py` checks that each line's cell is "not held" and names a place.
 - **Where fields come from.** "A record's fields come from its platform's admin or merchant API reference." The theme engine, App Functions, the storefront, an instance or a delivery are evidence "for an event, or for a view of the record".
 - **The bases,** a closed list:
   - "`standard`: both platforms name the same external list, such as ISO 4217";
@@ -90,7 +96,8 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 - **Don't pair records by name.** A platform's record that a different party receives isn't the same record as one the merchant receives. Salla's settlement to a dropshipping partner is one example; Shopify's payout to the merchant is another. Keep each in its own place, and say in `notes.md` where they differ.
   - Join only items of the same kind (a record with a record, a field with a field, a permission with a permission) whose own descriptions state the same purpose and the same party. A balance that a platform states is for its own services is not a balance of the merchant's sales. A permission that gates an action is not the field that records who took it.
 - **Nothing from outside the platforms.** No row's text and no `notes.md` names Sharrwah's choices or anything decided for it: Yemen, the founder, a decision by number, the plan's gates, or the subject ids. You state what the platforms hold, and nothing else. The check enforces it.
-- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by` as `capture` or `law`.
+- **Status.** You don't write it. The merge computes it from your cells, basis and meanings. Where something isn't held enough to say, write `closes_by` as `capture` or `law`. Leave `closes_by` empty on a row that is established.
+- **Counts of "class items Shopify alone holds"** in existing `notes.md` files come from a naming rule removed on 27 December (section 15). Don't extend them or rely on them.
 
 ## What your rows should let a reader answer
 

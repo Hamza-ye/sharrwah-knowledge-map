@@ -283,6 +283,39 @@ def main():
     check("MUST FAIL the check: a realized cell that is not held",
           has(C.check_row("fields", row("fields", id="DRF-PAY-1", record="DR-PAY-1", shopify=f"- | not held | {E}"),
                           {"DR-PAY-1"}, None, False), "only a held cell is realized"), True)
+    # The undoings the inspection found untested (inspection-DR3.md, DR3-8).
+    check("MUST NOT read as realized: any third part that is not one of the four kinds",
+          M.realized(f"x | {S} | anything"), None)
+    check("a holder realized as computed counts toward established",
+          st(shopify=f"a | {S} | computed", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"),
+          "established")
+    check("MUST FAIL the check: a realized cell absent from a complete list",
+          has(C.check_row("fields", row("fields", id="DRF-PAY-1", record="DR-PAY-1", shopify=f"- | {A} | {E}"),
+                          {"DR-PAY-1"}, None, False), "only a held cell is realized"), True)
+    check("the check's own condition: a group without Salla or Zid, Salla holding by role, is established",
+          C.established_ok(row("fields", shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {S}",
+                                basis="declared meaning: shopify, woocommerce; role: salla", meanings="same")), True)
+    check("the role rule's note leaves out a holder realized through an extension (not the role rule's)",
+          M.role_change(row("fields", record="DR-PAY-1", shopify=f"a | {S} | {X}", salla=f"b | {S}",
+                            basis="declared meaning: shopify, salla", meanings="same"), {}), None)
+    # not-held-reads.tsv (DR3-1): what was read before a cell was left "not held".
+    with tempfile.TemporaryDirectory() as tmp:
+        nh = os.path.join(tmp, "not-held-reads.tsv")
+        every = {f: [] for f in M.FILES}
+        every["fields"] = [row("fields", id="DRF-PAY-1", record="DR-PAY-1", salla=f"b | {S}"),
+                           row("fields", id="DRF-PAY-2", record="DR-PAY-1", shopify=f"a | {S}", salla=f"b | {S}")]
+        def write(lines):
+            open(nh, "w", encoding="utf-8").write("id\tplatform\tread\n" + "".join("\t".join(l) + "\n" for l in lines))
+        write([("DRF-PAY-1", "shopify", "manual/payments ; schema type Payout")])
+        check("a line for a not-held cell, with places read: no problem", C.check_not_held_reads(nh, every, set()), [])
+        write([("DRF-PAY-2", "shopify", "manual/payments")])
+        check("MUST FAIL: a line for a cell that is held", has(C.check_not_held_reads(nh, every, set()), "not `not held`"), True)
+        write([("DRF-PAY-1", "shopify", " ")])
+        check("MUST FAIL: a line that names no place read", has(C.check_not_held_reads(nh, every, set()), "no place read"), True)
+        write([])
+        check("MUST FAIL: a platform whose pass is done, a not-held cell with no line",
+              has(C.check_not_held_reads(nh, every, {"shopify"}), "DRF-PAY-1 shopify"), True)
+        check("a platform whose pass isn't done needs no line", C.check_not_held_reads(nh, every, set()), [])
     # Every cell the merged files hold parses as it did before the third part existed.
     def old_cell(v):
         if " | " not in (v or ""):

@@ -1,0 +1,12 @@
+finding	verdict	how it is taken
+DR3-1	taken	check_domain.py gains check_not_held_reads: review/not-held-reads.tsv with the columns id, platform and read (places separated by ' ; '); each line's cell must be `not held` and name a place, no line twice; and for each platform in NOT_HELD_READ_PLATFORMS, empty until that platform's pass is done, every `not held` cell of a row another platform holds needs a line. The file is created with its header. Must-fail tests for each case
+DR3-2	taken	DR-domain.md quotes the routes from the design's section 15 itself, rather than pointing at the run sheets
+DR3-3	taken	The template's generator (domain_merge.py) states the optional third part, that a holder realized through an extension or outside the platform isn't counted, and lists the four kinds among the closed values; EXAMPLE.md regenerated
+DR3-4	taken	parts/DR-CAT-2/notes.md line 58 now says DRF-CAT-24 is established since the guard's removal, and that Salla's cell is read again
+DR3-5	taken	parts/DR-ORD-1/notes.md names both Salla's and Zid's cells for the re-read
+DR3-6	taken	The fallback now puts a holder whose realization fits no kind in a `role` group of its own, so it can't count toward established
+DR3-7	taken	fitness-test.md line 602 is marked under revision, as E3 is
+DR3-8	taken	Tests added: realized() rejects any third part that isn't a kind; computed counts; a realized cell absent from a complete list fails the check; established_ok's own condition without the clause; km_page's dcell shows a realized cell. The eight undoings are run as mutants, and the result recorded in STATE
+DR3-9	taken	role_change leaves out holders not counted for how they are realized, so the role note lists only the role rule's; the malformed-cell message names the optional third part; dcell keeps the realization of a cell with no how held
+DR3-10	taken	The 9 rows' closes_by is emptied in their parts. DR-domain.md: leave closes_by empty on a row that is established. The other established rows that keep a closes_by are left to the migration's step 8, which counts them
+DR3-11	taken	DR-domain.md: existing counts of class items Shopify alone holds come from the removed naming rule; agents don't extend or rely on them. The notes keep them as written

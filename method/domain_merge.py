@@ -30,7 +30,8 @@ quality, value (the platform's own, holding its evidence item verbatim), kind (c
 keeping) and evidence. The merge writes domain/qualities.tsv; the qualities pass's files take it later.
 
 The columns. Every row of the first eight files ends with the shared columns:
-  shopify, salla, zid, woocommerce, bigcommerce   one cell per platform: `<the platform's own value> | <how held>`
+  shopify, salla, zid, woocommerce, bigcommerce   one cell per platform: `<the platform's own value> | <how held>`,
+                 or `... | <how held> | <how realized>` where it holds the item another way (REALIZED)
   basis          the alignment basis per holder group: `<basis>: <platform>, <platform>; <basis>: <platform>`, each
                  basis from BASES, groups separated by `;` and platforms by `,` (e.g. `declared meaning: shopify, salla;
                  role: zid`). Every platform it names holds the item; wherever two or more hold it, each holder is
@@ -376,7 +377,10 @@ def role_change(row, roles):
     if old == new:
         return None
     _, holders, _ = presence(row)
-    return old, new, counted_holders(row, holders, roles)[1]
+    outside = counted_holders(row, holders, roles)[1]
+    # only the holders the role rule leaves out: one realized through an extension or outside the platform is left out
+    # with or without the roles, so it is not the role rule's
+    return old, new, [p for p in outside if realized(row.get(p, "")) not in NOT_COUNTED_REALIZED]
 
 
 def role_lines(changes):
@@ -683,7 +687,10 @@ def write_example(domain=DOMAIN, to=None):
              "goes in its record's folder (`parts/<record id>/`); `references.tsv` in the folder of the record it rests "
              "on. A part writes no decision links: no `depends.tsv` (the merge ignores one, with a warning).", "",
              "## The rules the check applies to every row", "",
-             "- **A platform cell** is `<the platform's own value> | <how held>`. The value holds each of its evidence "
+             "- **A platform cell** is `<the platform's own value> | <how held>`, or `<the platform's own value> | <how "
+             "held> | <how realized>` where the platform holds the item another way than as the item itself (the kinds "
+             "below; design, section 15). A holder realized through `an extension it names` or `outside the platform` "
+             "isn't counted toward `established`. The value holds each of its evidence "
              "items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives "
              "it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, "
              "which must not name that item.",
@@ -718,7 +725,8 @@ def write_example(domain=DOMAIN, to=None):
              "- **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, "
              "undecided or not known names only rows whose status is open.", "",
              "## Every closed column's literal values", ""]
-    lists = [("how held (a platform cell's second half)", HOW_HELD), ("basis (`<basis>: <platform>, …`, groups `;`-separated)", BASES),
+    lists = [("how held (a platform cell's second part)", HOW_HELD),
+             ("how realized (a platform cell's optional third part)", REALIZED), ("basis (`<basis>: <platform>, …`, groups `;`-separated)", BASES),
              ("meanings", MEANINGS), ("scope", ["general", "market:<name>"]), ("closes_by", CLOSES_BY),
              ("binding_time (empty in this run)", BINDING_TIMES), ("hubs", list(HUBS))]
     lists += [(f"{f}.{c}", v) for (f, c), v in CLOSED.items()]

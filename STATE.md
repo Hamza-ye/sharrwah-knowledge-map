@@ -122,7 +122,9 @@
      - the statuses recomputed: exactly the 9 rows moved from open to established (established 158, open 1,284), with four parts' notes brought up to date. DRR-EXT-33, which both rules held, stays open by the role rule;
      - the clause removed from `PLAN.md` Stage 4A, and E3 marked under revision in the fitness test.
 
-     **Next:** their inspection (`briefs/IN-domain-tools.md`, at most 20 requests), then steps 3 and 4 by script.
+     - **Inspected** (`inspection-DR3.md`, 3.2 million; 11 findings, 3 blocking, all taken in `inspection-DR3-taken.tsv`): the check of `domain/review/not-held-reads.tsv` built, the routes quoted in the brief, the template's kinds listed, and the tests it found missing added. The suite passes and the statuses are unchanged. Its test-mutation check, which failed in its own setup, is run by the coordinator: eight undoings, each against the full suite (the first caught; the rest running on 27 December).
+
+     **Next:** the mutation results recorded, then steps 3 and 4 by script.
    - **Briefs are inspected before they run** (`PLAN.md`, section 3). Two working briefs ran on 26 and 27 December without it (`DR-access.md`, `DR-access-fix.md`). The migration's brief is inspected before its step 4.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - The same change removes the three rules that this register's F2 of 31 October put into the method (risk F2): the reading rule's Salla-or-Zid clause, the naming rule and the status guard (9 rows). A rule is kept only on a measure on this work's evidence (`PLAN.md`, section 9).

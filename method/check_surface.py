@@ -73,6 +73,7 @@ ALLOWED = {
     ("studies/class-model/briefs/Q3-check.md", "the glossary"): "the Knowledge Map's own definition of needed_by's spine, quoted from its page at e4d5cee",
     ("studies/class-model/inspection-Q3R.md", "the glossary"): "the Knowledge Map's own definition of needed_by's spine, quoted from its page at e4d5cee",
     ("studies/class-model/inspection-Q3R.md", "the obligation model"): "a line of q3.py quoted (ROOT = MODEL/../..), not the history's model",
+    ("studies/class-model/inspection-DR3.md", "the milestone reports"): "the inspection's own mutant ids, M1 to M8, not the history's milestone reports",
     ("studies/class-model/inspection-P.md", "the milestone reports"): "the inspection's own finding ids, M1 to M8, not the history's milestone reports",
     ("studies/class-model/points/", "the milestone reports"): "S-02's register rows M1 to M9, which the points' files name, not the history's milestone reports",
     ("studies/class-model/q3/", "the milestone reports"): "S-02's register rows M1 to M9, which Q3's check names, not the history's milestone reports",

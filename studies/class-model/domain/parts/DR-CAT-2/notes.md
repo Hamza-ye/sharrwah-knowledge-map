@@ -55,7 +55,7 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
 
 - **Absent from a complete list:** DRF-CAT-25 and DRF-CAT-26, Shopify (`ProductVariant` holds `price` and `compareAtPrice`, no regular or sale price). Both now vary.
-- **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid, so it is no longer established; its `closes_by` is `capture`.
+- **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid. DRF-CAT-24 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Salla's cell, in role, is read again in the migration.
 
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 

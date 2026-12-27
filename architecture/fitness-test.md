@@ -599,7 +599,7 @@ The remaining work (`STATE.md`, "The path to GM") is the second stage, the quali
 Leave support and accessibility, which only section 5's scenarios read, until after the first decisions. Stop at relabelling the plan terms by script.
 
 **The omission review.** It asks whether the model lacks a capability, or a cell holds nothing where something is held. That measures breadth, and these decisions need depth.
-- **Replace it before GM** with decision packs for D2, D3 and D5: the identity records, the money records and their states, what events carry, and the delivery rules. Each is read from the held files named in the gap tables above, cited at a commit, from at least two platforms, one of them Salla or Zid where held.
+- **Replace it before GM** with decision packs for D2, D3 and D5: the identity records, the money records and their states, what events carry, and the delivery rules. Each is read from the held files named in the gap tables above, cited at a commit, from at least two platforms, one of them Salla or Zid where held. *Under revision (27 December): the clause requiring Salla or Zid among the platforms is removed from the method (`studies/class-model/briefs/DR-domain-design.md`, section 15); `STATE.md`'s queue item 1b re-derives this.*
 - **Keep the omission review** for after GM, sampled part by part as each part is designed.
 
 **The final review.** Weight its sample toward the 146 capabilities, and toward Salla's and Zid's cells on them, with the high-weight rulings that place lines on them first. A ruling that places lines only elsewhere can be reviewed when its part is designed.

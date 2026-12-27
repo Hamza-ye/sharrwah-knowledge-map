@@ -146,7 +146,7 @@ def dcell(text):
         t = t.rsplit(" | ", 1)[0]
     v, sep, how = t.rpartition(" | ")
     if not sep:
-        return [t, ""]
+        return [t, real or ""]
     return [v.strip(), how.strip() + (f"; {real}" if real else "")]
 
 

@@ -4,7 +4,7 @@ These rows show the form; each passes `python3 -I method/check_domain.py --part`
 
 ## The rules the check applies to every row
 
-- **A platform cell** is `<the platform's own value> | <how held>`. The value holds each of its evidence items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, which must not name that item.
+- **A platform cell** is `<the platform's own value> | <how held>`, or `<the platform's own value> | <how held> | <how realized>` where the platform holds the item another way than as the item itself (the kinds below; design, section 15). A holder realized through `an extension it names` or `outside the platform` isn't counted toward `established`. The value holds each of its evidence items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, which must not name that item.
 - **Evidence** is ` ;; `-separated entries `<platform> <item> <- <key>`: the item verbatim, and its key in the form `method/domain_keys.py` gives (copy it from the extract's `key` column, or a statement's `cite_key`). Every cell other than `not held` has an entry for its platform.
 - **`vp_id`, `binding_time` and `settled_when` stay empty in this run.**
 - **`meanings`** is required where two or more platforms hold the item, and refused where fewer do, with one exception: a platform contradicting itself. One holder whose cell cites two or more of its own keys stating different values takes `meanings` `conflict`, and the row is `disputed` (within one reference). `same` and `differ` stay refused below two holders.
@@ -18,7 +18,8 @@ These rows show the form; each passes `python3 -I method/check_domain.py --part`
 
 ## Every closed column's literal values
 
-- **how held (a platform cell's second half):** `stated in a complete list`, `stated on a page`, `seen in an instance`, `observed in a delivery or a run`, `absent from a complete list at its commit`, `not held`
+- **how held (a platform cell's second part):** `stated in a complete list`, `stated on a page`, `seen in an instance`, `observed in a delivery or a run`, `absent from a complete list at its commit`, `not held`
+- **how realized (a platform cell's optional third part):** `elsewhere in its model`, `computed`, `an extension it names`, `outside the platform`
 - **basis (`<basis>: <platform>, …`, groups `;`-separated):** `standard`, `link`, `declared meaning`, `role`
 - **meanings:** `same`, `differ`, `conflict`
 - **scope:** `general`, `market:<name>`

@@ -744,7 +744,8 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
     for pl in M.PLATFORMS:
         c = M.cell(r.get(pl, ""))
         if c is None:
-            p.append(f"{where}: {pl}'s cell is not `<value> | <how held>` with a how held of {M.HOW_HELD}")
+            p.append(f"{where}: {pl}'s cell is not `<value> | <how held>`, optionally ` | <how realized>`, with a how "
+                     f"held of {M.HOW_HELD} and a how realized of {M.REALIZED}")
         elif M.realized(r.get(pl, "")) and c[1] not in M.PRESENT:
             p.append(f"{where}: {pl}'s cell gives how it is realized ({M.realized(r.get(pl, ''))}) but is {c[1]}: only a "
                      f"held cell is realized")
@@ -910,6 +911,8 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         problems += p + p2
         if missing and not complete:
             notes.append(f"{M.DEPENDS}: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
+    if only is None:
+        problems += check_not_held_reads(os.path.join(domain, NOT_HELD_READS), every)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -919,6 +922,46 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
 
 complete_lists_override = None
 complete_mode = False
+
+# What was read before a cell was left "not held" (briefs/DR-domain-design.md, section 15, step 6a).
+NOT_HELD_READS = "review/not-held-reads.tsv"          # in the domain folder
+NOT_HELD_READS_COLUMNS = ["id", "platform", "read"]   # read: the places read, separated by " ; "
+# The platforms whose "not held" cells have all been read under step 6a: each such cell, in a row another platform
+# holds, needs a line. Empty until a platform's pass is done (the migration's steps 6 and 7).
+NOT_HELD_READ_PLATFORMS = set()
+
+
+def check_not_held_reads(path, every, required=None):
+    """Problems of not-held-reads.tsv: each line names an item row and a platform whose cell is `not held`, with
+    the places read; no line twice; and, for each platform in `required`, a line for every `not held` cell of a row
+    that another platform holds."""
+    required = NOT_HELD_READ_PLATFORMS if required is None else required
+    rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
+    lines = rows_of(path)
+    if lines is None:
+        return [f"{NOT_HELD_READS}: missing"] if required else []
+    p, seen = [], set()
+    if lines and list(lines[0]) != NOT_HELD_READS_COLUMNS:
+        return [f"{NOT_HELD_READS}: its columns are not {NOT_HELD_READS_COLUMNS}"]
+    for x in lines:
+        where = f"{NOT_HELD_READS} {x['id']} {x['platform']}"
+        if (x["id"], x["platform"]) in seen:
+            p.append(f"{where}: written twice")
+        seen.add((x["id"], x["platform"]))
+        r = rows.get(x["id"])
+        c = M.cell(r.get(x["platform"], "")) if r and x["platform"] in M.PLATFORMS else None
+        if r is None or x["platform"] not in M.PLATFORMS:
+            p.append(f"{where}: no such row or platform")
+        elif c is None or c[1] != "not held":
+            p.append(f"{where}: its cell is not `not held`")
+        if not [s for s in x["read"].split(" ; ") if s.strip()]:
+            p.append(f"{where}: names no place read")
+    for pl in sorted(required):
+        for i, r in rows.items():
+            how, holders, _ = M.presence(r)
+            if how and how.get(pl) == "not held" and holders and (i, pl) not in seen:
+                p.append(f"{NOT_HELD_READS}: {i} {pl} is `not held` in a row another platform holds, with no line")
+    return p
 
 
 def main(argv):
