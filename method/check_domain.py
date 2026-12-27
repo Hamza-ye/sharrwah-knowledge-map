@@ -76,7 +76,7 @@ It checks:
   founder rows are "on a hub capability" and which register rows' cap_ids meet a record's the files do not say (the
   registers hold no cap_ids, the founder rows name none), so those keys are checked where written, not required.
 """
-import collections, csv, json, os, re, sys
+import collections, csv, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -844,6 +844,54 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
     return p
 
 
+# The migration's run logs (briefs/DR-run-shopify-not-held.md): one line per row read, checked against its cell.
+RUN_LOGS = ["review/shopify-not-held-run1.tsv"]
+RUN_LOG_COLUMNS = ["id", "outcome", "kind", "tree", "schema", "lookup", "found_by", "shopify_words", "note"]
+RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held"]
+ROUTE_RESULTS = ["found", "missed", "not read"]
+FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
+
+
+def check_run_log(path, every, reads, platform="shopify", only_ids=None):
+    """Problems of a run log: its columns and closed values, and each line against its row's cell: the outcome as the
+    cell holds it, the kind as its third part, and a `not held` row's line in not-held-reads.tsv (`reads`, its ids)."""
+    lines = rows_of(path)
+    if lines is None:
+        return []
+    if lines and list(lines[0]) != RUN_LOG_COLUMNS:
+        return [f"{os.path.basename(path)}: its columns are not {RUN_LOG_COLUMNS}"]
+    rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
+    p, seen = [], set()
+    for x in lines:
+        if only_ids is not None and x["id"] not in only_ids:
+            continue
+        where = f"{os.path.basename(path)} {x['id']}"
+        if x["id"] in seen:
+            p.append(f"{where}: written twice")
+        seen.add(x["id"])
+        r = rows.get(x["id"])
+        if r is None:
+            p.append(f"{where}: no such row"); continue
+        for col, allowed in (("outcome", RUN_OUTCOMES), ("tree", ROUTE_RESULTS), ("schema", ROUTE_RESULTS),
+                             ("lookup", ROUTE_RESULTS), ("found_by", FOUND_BY)):
+            if x[col] not in allowed:
+                p.append(f"{where}: {col} {x[col]!r} is not one of {allowed}")
+        v = r.get(platform, "")
+        c, real = M.cell(v), M.realized(v)
+        how = c[1] if c else None
+        want = {"held as itself": how in M.PRESENT and real is None,
+                "held another way": how in M.PRESENT and real is not None and real == x["kind"],
+                "held, no kind fits": how in M.PRESENT and real is None,
+                "absent": how == M.ABSENT,
+                "not held": how == "not held" and (x["id"], platform) in reads}.get(x["outcome"])
+        if want is False:
+            p.append(f"{where}: outcome {x['outcome']!r} (kind {x['kind']!r}) is not what its {platform} cell holds: {v!r}"
+                     + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
+        if (x["outcome"] == "held another way") != bool(x["kind"]):
+            p.append(f"{where}: a kind is given exactly for `held another way`")
+    return p
+
+
 def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, merged_files=True, lists=None,
           depends=None):
     """(problems, notes) of the domain folder; with `only`, of those parts alone (their ids still checked against every
@@ -911,8 +959,13 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         problems += p + p2
         if missing and not complete:
             notes.append(f"{M.DEPENDS}: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
-    if only is None:
-        problems += check_not_held_reads(os.path.join(domain, NOT_HELD_READS), every)
+    part_ids = None if only is None else {r["id"] for f in M.ITEM_FILES for r in out[f]}
+    problems += check_not_held_reads(os.path.join(domain, NOT_HELD_READS), every,
+                                     required=None if only is None else set(), only_ids=part_ids)
+    read_rows = rows_of(os.path.join(domain, NOT_HELD_READS)) or []
+    reads = {(x["id"], x["platform"]) for x in read_rows}
+    for log in RUN_LOGS:
+        problems += check_run_log(os.path.join(domain, log), every, reads, only_ids=part_ids)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -931,10 +984,26 @@ NOT_HELD_READS_COLUMNS = ["id", "platform", "read"]   # read: the places read, s
 NOT_HELD_READ_PLATFORMS = set()
 
 
-def check_not_held_reads(path, every, required=None):
+def place_exists(s):
+    """Whether a place named as read exists: a key (domain_keys.parse_key) whose file is at its commit, or a path held in
+    one of the repositories at its HEAD."""
+    s = s.strip()
+    k = K.parse_key(s)
+    tries = [(k["repo"], k["commit"] or "HEAD", k["path"])] if k else [(r, "HEAD", s) for r in K.REPOS]
+    for repo, commit, path in tries:
+        where = K.REPOS.get(repo)
+        if where and os.path.isdir(where) and repo != "woocommerce-11.2.1" and subprocess.run(
+                ["git", "-C", where, "cat-file", "-e", f"{commit}:{path}"], capture_output=True).returncode == 0:
+            return True
+        if where and repo == "woocommerce-11.2.1" and os.path.exists(os.path.join(where, path)):
+            return True
+    return False
+
+
+def check_not_held_reads(path, every, required=None, only_ids=None):
     """Problems of not-held-reads.tsv: each line names an item row and a platform whose cell is `not held`, with
-    the places read; no line twice; and, for each platform in `required`, a line for every `not held` cell of a row
-    that another platform holds."""
+    places read that exist (a key, or a path a repository holds); no line twice; and, for each platform in `required`,
+    a line for every `not held` cell of a row that another platform holds. With `only_ids`, those rows' lines alone."""
     required = NOT_HELD_READ_PLATFORMS if required is None else required
     rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
     lines = rows_of(path)
@@ -943,6 +1012,8 @@ def check_not_held_reads(path, every, required=None):
     p, seen = [], set()
     if lines and list(lines[0]) != NOT_HELD_READS_COLUMNS:
         return [f"{NOT_HELD_READS}: its columns are not {NOT_HELD_READS_COLUMNS}"]
+    if only_ids is not None:
+        lines = [x for x in lines if x["id"] in only_ids]
     for x in lines:
         where = f"{NOT_HELD_READS} {x['id']} {x['platform']}"
         if (x["id"], x["platform"]) in seen:
@@ -954,8 +1025,12 @@ def check_not_held_reads(path, every, required=None):
             p.append(f"{where}: no such row or platform")
         elif c is None or c[1] != "not held":
             p.append(f"{where}: its cell is not `not held`")
-        if not [s for s in x["read"].split(" ; ") if s.strip()]:
+        places = [s for s in x["read"].split(" ; ") if s.strip()]
+        if not places:
             p.append(f"{where}: names no place read")
+        for s in places:
+            if not place_exists(s):
+                p.append(f"{where}: {s.strip()!r} is not a key or a path any repository holds")
     for pl in sorted(required):
         for i, r in rows.items():
             how, holders, _ = M.presence(r)

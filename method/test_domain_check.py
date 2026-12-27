@@ -306,8 +306,14 @@ def main():
                            row("fields", id="DRF-PAY-2", record="DR-PAY-1", shopify=f"a | {S}", salla=f"b | {S}")]
         def write(lines):
             open(nh, "w", encoding="utf-8").write("id\tplatform\tread\n" + "".join("\t".join(l) + "\n" for l in lines))
+        HELP = "structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/payouts/refunds.md"
+        write([("DRF-PAY-1", "shopify", HELP)])
+        check("a line for a not-held cell, with a place a repository holds: no problem",
+              C.check_not_held_reads(nh, every, set()), [])
         write([("DRF-PAY-1", "shopify", "manual/payments ; schema type Payout")])
-        check("a line for a not-held cell, with places read: no problem", C.check_not_held_reads(nh, every, set()), [])
+        check("MUST FAIL: places read that are neither a key nor a path any repository holds",
+              has(C.check_not_held_reads(nh, every, set()), "not a key or a path"), True)
+        write([("DRF-PAY-1", "shopify", HELP)])
         write([("DRF-PAY-2", "shopify", "manual/payments")])
         check("MUST FAIL: a line for a cell that is held", has(C.check_not_held_reads(nh, every, set()), "not `not held`"), True)
         write([("DRF-PAY-1", "shopify", " ")])
@@ -316,6 +322,26 @@ def main():
         check("MUST FAIL: a platform whose pass is done, a not-held cell with no line",
               has(C.check_not_held_reads(nh, every, {"shopify"}), "DRF-PAY-1 shopify"), True)
         check("a platform whose pass isn't done needs no line", C.check_not_held_reads(nh, every, set()), [])
+        # the run log, checked against the cells (inspection-RS1.md, RS1-9)
+        log = os.path.join(tmp, "run.tsv")
+        def wlog(lines):
+            open(log, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                   + "".join("\t".join(l) + "\n" for l in lines))
+        every["fields"].append(row("fields", id="DRF-PAY-3", record="DR-PAY-1", shopify=f"a | {S} | {E}", salla=f"b | {S}"))
+        reads = {("DRF-PAY-1", "shopify")}
+        wlog([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n"),
+              ("DRF-PAY-3", "held another way", E, "missed", "found", "not read", "schema", "", "n"),
+              ("DRF-PAY-1", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("a run log that matches its cells: no problem", C.check_run_log(log, every, reads), [])
+        wlog([("DRF-PAY-1", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a run log's outcome its cell doesn't hold", has(C.check_run_log(log, every, reads), "is not what"), True)
+        wlog([("DRF-PAY-3", "held another way", "computed", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a run log's kind that is not the cell's", has(C.check_run_log(log, every, reads), "is not what"), True)
+        wlog([("DRF-PAY-1", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: a row logged not held with no not-held-reads line",
+              has(C.check_run_log(log, every, set()), "not-held-reads.tsv line is missing"), True)
+        wlog([("DRF-PAY-2", "held as itself", "", "yes", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a route result outside its closed list", has(C.check_run_log(log, every, reads), "tree 'yes'"), True)
     # Every cell the merged files hold parses as it did before the third part existed.
     def old_cell(v):
         if " | " not in (v or ""):

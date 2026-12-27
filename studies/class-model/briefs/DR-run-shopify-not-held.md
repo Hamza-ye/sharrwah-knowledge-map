@@ -1,48 +1,73 @@
 # Run sheet: Shopify's "not held" cells, the migration's first part (`STATE.md`'s queue, item 1, step 6)
 
-Read with `DR-domain.md`, which this sheet completes. The design is `DR-domain-design.md`, section 15; `DR-domain.md` quotes what you apply from it. You read Shopify again for rows where its cell says "not held" while another platform holds the item. A sample of such rows found a Shopify counterpart for 41 of 50, most of them held another way (section 15, "Why").
+Read with `DR-domain.md`, which this sheet completes. The design is `DR-domain-design.md`, section 15; `DR-domain.md` quotes what you apply from it. Revised after its inspection (`studies/class-model/inspection-RS1.md`).
+
+Each of your rows says Shopify does not hold its item, while another platform does. You read Shopify again, by a fixed route, and write what Shopify's own sources show. Each of the five outcomes below is an answer, "not held" as much as any other.
 
 ## Your rows
 
-`studies/class-model/domain/review/shopify-not-held-part1.tsv`: 50 rows, each with its file and part. They are a seeded sample (seed 20261227) of the 572 rows where Shopify's cell is "not held", another platform holds the item, and an architecture decision rests on the row, leaving out the 50 rows of the earlier sample. Read them in the file's order, and stop when all 50 are done.
+`studies/class-model/domain/review/shopify-not-held-part1.tsv`: 50 rows, each with its file and part.
+- **How they were drawn:** from the rows where Shopify's cell is `not held`, another platform holds the item, and an architecture decision rests on the row or on its record (`architecture/depends.tsv`, as `method/domain_impact.py` reads it), leaving out the 50 rows of the earlier sample (`domain/review/shopify-not-held-sample.tsv`): 572 rows. The 50 are `random.Random(20261227).sample(sorted(ids), 50)`.
+- Read them in the file's order, and stop when all 50 are done.
 
 ## For each row
 
-1. Read the row: its item (`what` and its record), its other platforms' cells and evidence, and its basis and meanings.
-2. Read Shopify by step 6a's route (`DR-domain.md`, "Before a cell reads "not held"").
-3. Write Shopify's cell, in the row's part file (`studies/class-model/domain/parts/<part>/<file>.tsv`), as exactly one of:
-   - **held as the item itself:** `<Shopify's own value> | <how held>`;
-   - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;
-   - **absent from a complete list:** `<the item looked for> | absent from a complete list at its commit`, citing a list of `select/complete-lists.tsv` that doesn't name it;
-   - **still not held:** leave `- | not held`, and write the row's line in `studies/class-model/domain/review/not-held-reads.tsv`.
-4. Where Shopify now holds the item:
-   - add its evidence entry, `shopify <item> <- <key>`, with the key exactly as `method/sh_access.py` or `method/schema_type.py` prints it;
-   - put Shopify in the basis: in the `declared meaning` group only where Shopify's own description is quoted and states the same purpose and party, otherwise in `role`;
-   - set `meanings` again from all the holders (`same`, `differ` or `conflict`).
-5. Change no other platform's cell. Don't write a status: the merge computes it.
-6. Write the row's line in `studies/class-model/domain/review/shopify-not-held-run1.tsv` (below).
+1. **Read the row:** its item (`what` and its record), the other platforms' cells and evidence, and its basis and meanings.
+2. **Read Shopify by the route, in this order, and record each step's result** (`found`, `missed` or `not read`) in the run log:
+   1. `tree`: the repository's guide, `studies/class-model/access/reading-guide.md`, then the help center's manual under the topic (`method/sh_access.py tree`);
+   2. `schema`: the schema type the topic names (`method/schema_type.py`);
+   3. `lookup`: `method/sh_access.py lookup`, in the row's words and then in the words Shopify uses on the pages you read.
 
-## The run log: the measure of this part
+   Read every step for every row, even after one finds the item, so that each step's share can be measured. Batch the lookups: one call can run many rows.
+3. **Write Shopify's cell** in the row's part file (`studies/class-model/domain/parts/<part>/<file>.tsv`), as exactly one of:
+   - **held as itself:** `<Shopify's own value> | <how held>`;
+   - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;
+   - **held, no kind fits:** `<Shopify's own value> | <how held>`, with no third part. Put Shopify in a `role` group of its own (`DR-domain.md`), and say in the run log's note what holds it;
+   - **absent:** `<the item looked for> | absent from a complete list at its commit`. Cite a Shopify list of `select/complete-lists.tsv`, and make the evidence entry's item the list's own entry at the key you cite. Those lists are the Admin API's types and its webhook topics, so a rule or a setting can't be shown absent: for one of those, write held or not held;
+   - **not held:** leave `- | not held`, and write the row's line in `studies/class-model/domain/review/not-held-reads.tsv`. Its `read` column names each place you read, separated by " ; ": a key, or a path in observed-sh, as the tools print them. The check fails a place that isn't one.
+4. **Where Shopify now holds the item:**
+   - add its evidence entry, `shopify <item> <- <key>`, with the key exactly as `method/sh_access.py` or `method/schema_type.py` prints it;
+   - write the basis again for every holder, each in exactly one group (`DR-domain.md`, "The bases"):
+     - `standard` where both name the same external list;
+     - `link` where one's item points to the other's;
+     - `declared meaning` where each one's own description is quoted and states the same purpose and party;
+     - otherwise `role`.
+
+     A row with one holder and an empty basis needs one now: Shopify and the other holder;
+   - set `meanings` again from all the holders: `same`, `differ` or `conflict`.
+5. **Change no other platform's cell,** and don't write a status: the merge computes it. Leave `closes_by` as it is: the coordinator empties it on each row the merge establishes.
+6. **Write the row's line in the run log** (below).
+
+## The run log
 
 `studies/class-model/domain/review/shopify-not-held-run1.tsv`, with the columns:
 - `id`;
-- `outcome`: `held as itself`, `held another way`, `absent` or `not held`;
-- `kind`: the how realized, for `held another way`; otherwise empty;
-- `route`: the step of the route that found the counterpart, one of `guide`, `tree`, `schema`, `lookup` or `other` (say which in `note`), or `none` where nothing was found;
-- `shopify_words`: the words Shopify uses for the item where they differ from the row's, otherwise empty;
+- `outcome`: `held as itself`, `held another way`, `held, no kind fits`, `absent` or `not held`;
+- `kind`: the how realized, for `held another way` only;
+- `tree`, `schema`, `lookup`: each step's result, `found`, `missed` or `not read`;
+- `found_by`: the first step that found the counterpart, in the order above, or `other` (say which in `note`), or `none`;
+- `shopify_words`: the words Shopify uses for the item, where they differ from the row's;
 - `note`: one sentence.
 
-The coordinator measures from it: how often each route found the counterpart, and, by a second reader classifying the `held another way` rows blind, whether the four kinds are applied alike (`DR-domain-design.md`, section 15).
+`method/check_domain.py` checks each line against its row's cell. It also checks that every row logged `not held` has its line in `not-held-reads.tsv`.
+
+**What the coordinator measures from it:**
+- each step's share of the counterparts found;
+- the share of each outcome;
+- by a second reader, blind to your calls:
+  - the kinds, for every row logged `held another way` or `held, no kind fits`, and a seeded 10 of those logged `held as itself`;
+  - a seeded sample of the rows logged `not held`, read again.
 
 ## Before you finish
 
 - Run `python3 -I method/check_domain.py --part studies/class-model/domain/parts/<part>` for each part you changed, and fix every failure. A `notes.md` sentence that now contradicts a row is a failure: correct the sentence.
+- Check that the run log has a line for each of the 50 rows.
 - Don't run the merge, and don't commit. The coordinator merges and commits.
 
 ## Cost (`PLAN.md`, section 8)
 
-At most 60 tool calls; batch reads, so a help page or a schema type that answers several rows is read once. Estimate 3 to 8 million tokens. If you reach 60, stop, and report the rows done and the rows left.
+At most 60 tool calls. Batch the reads: one call can run the lookups or the schema types for many rows, and a help page that answers several rows is read once. Estimate 3 to 8 million tokens. If you reach 60, stop, and report the rows done and the rows left.
 
 ## What you report
 
-The count of each outcome, kind and route; the rows still "not held"; the parts you changed; any row where no kind fits; and anything in this sheet that didn't work.
+The count of each outcome and kind; each step's results; the rows still "not held"; the parts you changed; and anything in this sheet that didn't work.

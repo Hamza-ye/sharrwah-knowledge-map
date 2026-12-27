@@ -1,0 +1,11 @@
+finding	verdict	how it is taken
+RS1-1	taken	The rate and 'still not held' are gone: the sheet names the five outcomes and says each is an answer, 'not held' as much as any other
+RS1-2	taken	A sixth outcome, 'held, no kind fits': Shopify in a role group of its own, as DR-domain.md says; those rows go to the second reader
+RS1-3	taken	The route has a fixed order (tree, schema, lookup), every step is read for every row, and each step's result (found, missed, not read) is its own column, with found_by the first that found it
+RS1-4	taken	check_not_held_reads runs under --part for the part's rows, and fails a place that is neither a key nor a path a repository holds; check_run_log requires a not-held-reads line for every row logged not held. Tests that must fail for each
+RS1-5	taken	The sheet writes out the basis for every holder, standard, link, declared meaning or role, including a row whose single holder had an empty basis
+RS1-6	taken	The coordinator empties closes_by on each row the merge establishes; the agent leaves it
+RS1-7	partly	The absent form is stated (the evidence item is the list's own entry at the key), and the sheet says a rule or a setting can't be shown absent with the lists held. Not fixed: the schema check's acceptance of a phrase that isn't a type or member name; the second reader of the not-held verdicts and the step 8 review read the evidence entries
+RS1-8	taken	The second reader classifies every 'held another way' and 'held, no kind fits' row, and a seeded 10 'held as itself'; a seeded sample of 'not held' rows is read again
+RS1-9	taken	check_run_log checks each line against its row's cell, its closed values and no line twice; the sheet asks for a line for each of the 50, and the coordinator counts them
+RS1-10	taken	The sheet states the decision rule (the row or its record in architecture/depends.tsv, as domain_impact.py reads it) and the draw, random.Random(20261227).sample(sorted(ids), 50)
