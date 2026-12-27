@@ -853,14 +853,16 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
 # The migration's run logs (briefs/DR-run-shopify-not-held.md): one line per row read, checked against its cell.
 RUN_LOGS = "review/shopify-not-held-run*.tsv"           # one per part, in the domain folder
 RUN_LOG_COLUMNS = ["id", "outcome", "kind", "tree", "schema", "lookup", "found_by", "shopify_words", "note"]
-RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held"]
+RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held", "held in another row"]
+ROW_ID = re.compile(r"\bDR[A-Z]-[A-Z]{3}-\d+\b")     # a domain row's id, as a note names it
 ROUTE_RESULTS = ["found", "missed", "not read"]
 FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
 
 
 def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_ids=None):
     """Problems of a run log: its columns and closed values, and each line against its row's cell: the outcome as the
-    cell holds it, the kind as its third part, and a `not held` row's line in not-held-reads.tsv (`reads`, its ids)."""
+    cell holds it, the kind as its third part, a `not held` row's line in not-held-reads.tsv (`reads`, its ids), and
+    for `held in another row`, a cell left `not held` whose note names the row that holds Shopify's item."""
     lines = rows_of(path)
     if lines is None:
         return []
@@ -893,7 +895,8 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
                 "held another way": how in M.PRESENT and real is not None and real == x["kind"],
                 "held, no kind fits": how in M.PRESENT and real is None,
                 "absent": how == M.ABSENT,
-                "not held": how == "not held" and (x["id"], platform) in reads}.get(x["outcome"])
+                "not held": how == "not held" and (x["id"], platform) in reads,
+                "held in another row": how == "not held"}.get(x["outcome"])
         if want is False:
             p.append(f"{where}: outcome {x['outcome']!r} (kind {x['kind']!r}) is not what its {platform} cell holds: {v!r}"
                      + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
@@ -903,6 +906,13 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
         first = steps[0] if steps else None
         if x["outcome"] == "not held" and (steps or x["found_by"] != "none"):
             p.append(f"{where}: logged not held, but a step found it or found_by is {x['found_by']!r}")
+        elif x["outcome"] == "held in another row":
+            # the item Shopify holds is written in another row (DR-domain.md, "One item, one part"): the note names it
+            if not (x["found_by"] == first or (not first and x["found_by"] in ("other", "none"))):
+                p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
+            others = [i for i in ROW_ID.findall(x["note"]) if i != x["id"] and i in rows]
+            if not any((M.cell(rows[i].get(platform, "")) or (None, None))[1] in M.PRESENT for i in others):
+                p.append(f"{where}: held in another row, but its note names no other row whose {platform} cell holds an item")
         elif x["outcome"].startswith("held") and not (x["found_by"] == first or (x["found_by"] == "other" and not first)):
             p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
         if x["outcome"] == "absent" and (steps or x["found_by"] != "none"):

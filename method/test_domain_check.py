@@ -352,6 +352,17 @@ def main():
         wlog([("DRF-PAY-4", "held, no kind fits", "", "found", "not read", "not read", "tree", "", "n")])
         check("MUST FAIL: held, no kind fits, with Shopify outside a role group of its own",
               has(C.check_run_log(log, every, reads), "role` group of its own"), True)
+        # held in another row (part 2 found six): the cell stays not held, and the note names the row that holds it
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("a row whose Shopify item another row holds, named in its note: no problem", C.check_run_log(log, every, set()), [])
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "another row holds it")])
+        check("MUST FAIL: held in another row, with no row named",
+              has(C.check_run_log(log, every, set()), "names no other row"), True)
+        wlog([("DRF-PAY-2", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-3 holds it")])
+        check("MUST FAIL: held in another row, though its own cell is held", has(C.check_run_log(log, every, set()), "is not what"), True)
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-1 holds it")])
+        check("MUST FAIL: held in another row, naming only itself",
+              has(C.check_run_log(log, every, set()), "names no other row"), True)
         check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
         check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
         # parts 2 on (inspection-RS2.md, RS2-2): the schema is not a step, a step after the find is not read, an
