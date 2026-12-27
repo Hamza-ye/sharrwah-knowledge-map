@@ -1,5 +1,8 @@
 # GM: the extent's report
 
+**Under change (27 December).** Built on the agreement rule and the earlier frame, both being replaced (`STATE.md`, "Resume here", item 0). Item 1b re-derives it; no new step builds on it as it stands.
+
+
 **Status:** by the coordinating session, 15 December 2026, for gate GM (`PLAN.md`, Stage 4A and section 5). Each figure is counted from the files at the commit named beside it. Readings are marked as readings.
 
 ## What GM asks of you

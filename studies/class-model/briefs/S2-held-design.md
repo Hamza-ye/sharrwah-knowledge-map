@@ -1,5 +1,8 @@
 # The held pass's second stage: its design, for the coordinator (31 October 2026)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The design behind `briefs/S2-held.md`, drafted by an agent from the coordinator's design in `STATE.md` ("The second stage, from about 18:50"). It covers:
 - how each finding of `inspection-Q3M.md` is taken (`briefs/Q3-misses.md`, superseded: "That stage's brief takes every finding of the inspection");
 - the tools the brief names: the landing script, the checker that must accept a landed quote, and `held_amend.py`'s change;

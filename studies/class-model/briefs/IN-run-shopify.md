@@ -1,5 +1,8 @@
 # Brief: the inspection of the run sheet for Shopify's "not held" cells (Stage 4A; `STATE.md`'s queue, item 1, step 6)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** A brief for one inspector, who made none of the sheet. Read only this brief and the files it names. An agent will read 50 rows with this sheet. Before it runs, you read the sheet for anything that presupposes an answer, leaves the agent unsure what to write, or would make its run log fail to measure what it claims (`PLAN.md`, section 3: inspection, Fagan 1976). Report what is wrong, with its evidence, not agreement.
 
 ## 1. What you read

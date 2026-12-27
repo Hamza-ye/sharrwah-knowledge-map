@@ -1,5 +1,8 @@
 # Brief: the held pass's second stage, the cells holding nothing read against the held pages (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 *Revised on 31 October 2026 to take every finding of `studies/class-model/inspection-S2.md`, as the design's last section records.*
 
 **What this is.** `PLAN.md`, Stage 4A, the held pass: "Then each cell still holding nothing is read against the held pages: the admin as captured, then help and docs, through each repository's guides first." The held pass's first stage placed the platforms' self-descriptions entry by entry, and the coordinator amended the model from them (`STATE.md`). The cells still holding nothing are those of `studies/class-model/merged/cells.tsv` with `held` `none-held`: Shopify 56, Salla 86, Zid 138, WooCommerce 161 and BigCommerce 179, at the commit the part list names. Each was searched in the concern map only. `B-extent.md`, "Cells and evidence": "`none-held` means only that the concern map holds nothing found by the terms searched. It never means the platform lacks the capability."

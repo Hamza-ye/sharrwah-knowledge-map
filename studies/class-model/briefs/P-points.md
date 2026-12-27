@@ -1,5 +1,8 @@
 # Brief: the subjects' variation points on the class's model (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `PLAN.md`, Stage 4A, "The subjects' points": "After the merge, the coordinator lands S-01's and S-02's variation points on the capabilities their concerns and terms point to, each a reading. [...] Where a point and the model conflict, the point is reopened with its evidence, not forced to fit (the founder, 30 October). An engineering ruling is ruled again on that evidence, and listed for the founder's veto. A founder's own decision, such as S-01's Decision 1, isn't reopened by engineering: the conflict comes to the founder with its evidence." You draft the landings of one batch of points for the coordinator, who checks each and owns its reading. You record each conflict and the register rows it bears on; the coordinator settles it and routes it. Your message names your batch (`python3 -I method/land_points.py batches`).
 
 **What a point is.** A subject's variation point is a place where the class varies by market: a question in the platforms' own words, such as S-01's "who or what fills 'holds the funds'" or S-02's "what 'currency' takes its value per". Its variants are each platform's answers, from the subject's statements. The subject's register then rules on it: a founder's decision, an engineering ruling or constraint, a row moved to another subject, or a row that follows by rule.

@@ -1,5 +1,8 @@
 # Brief: the qualities pass, what the five platforms state about their own qualities (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `PLAN.md`, Stage 4A, the qualities pass (31 October): "It reads what the class states on how well, how safely, or within what bounds it does what it does. It reads from the evidence's side, through each repository's guides first, for each platform. A quality is one of four things:
 - a commitment, such as uptime or a support response;
 - a bound, such as a rate limit, a size or a scale;

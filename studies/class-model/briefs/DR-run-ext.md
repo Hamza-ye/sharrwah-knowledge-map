@@ -1,5 +1,8 @@
 # Run sheet: the rest of the event and extension contract (`ext`)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 Read with `DR-domain.md`, which this sheet completes. Selection: `select/ext.tsv`, `select/ext-parts.tsv`. The records are the coordinator's.
 
 ## Parts and records

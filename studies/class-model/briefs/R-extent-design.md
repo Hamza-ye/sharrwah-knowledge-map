@@ -1,5 +1,8 @@
 # The final review of the extent, brought up to the held pass: its design, for the coordinator (31 October 2026)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `briefs/R-extent.md` and `method/review_select.py` were written on 30 October and inspected (`inspection-Q3R.md`, part 2) before the held pass existed. This note says how both now read the model as it is, and what the steps before the final review hand it: the held pass's second stage, the qualities pass and the omission review. It gives the selection's counts per reason, the estimate, the split into agents, the rulings it adds and the open questions. Counts are facts from the files, run on the working tree at `c7224109` (with `reports/GM-rulings.md` as it stood there, being edited); estimates are assumptions, marked.
 
 ## 1. What changed, and why

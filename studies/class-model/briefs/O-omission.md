@@ -1,5 +1,8 @@
 # Brief: the omission review, from the evidence's side (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `PLAN.md`, Stage 4A: "An omission review (the founder's suggestion, 30 October), after the held pass and before the final review, by an agent that made none of the model. It reads from the evidence's side, not the model's: through each repository's guides, registers and run indexes, for what the model still lacks. That means a capability some platform gives a place of its own, or a cell holding nothing where something is held. It samples what stays unread, by group, so the rate of what is missed is measured, not assumed. What isn't held at all, it names as capture requests. Its findings are corrected with the final review's."
 
 The held pass placed the platforms' self-descriptions entry by entry, and its second stage read each cell still holding nothing against the held pages (`briefs/S2-held.md`). Both read from the model's side: an entry was given a capability, a cell was searched for. You read from the other side. You take what the platforms hold, as their own guides list it, and ask of each piece: does the model hold its thing, and where?

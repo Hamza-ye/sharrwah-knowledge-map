@@ -1,5 +1,8 @@
 # Brief: the review of the held pass's dry run (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The held pass (`studies/class-model/briefs/H-held.md`) places every entry of the platforms' self-descriptions that the class's model never read. Two batches ran first, at `high` effort: BC-1 (BigCommerce, 147 entries) and ZD-1 (Zid, 153 entries). You made neither. Your findings are the evidence from which the coordinator corrects the two batches, fixes H-held.md and its checker, and sets the other 68 batches' effort (the founder, 30 October: by the quality and completeness of their results). The coordinator checks each finding against its evidence before applying it (`PLAN.md`, section 3).
 
 **Your part.** The review runs in six parts, each by a fresh agent, and a seventh, R6, that joins them. Your message names yours:

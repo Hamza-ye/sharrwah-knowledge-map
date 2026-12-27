@@ -1,5 +1,8 @@
 # Run sheet: discounts (`mkt`)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 Read with `DR-domain.md`, which this sheet completes. Selection: `select/mkt.tsv`, `select/mkt-parts.tsv`. The records are the coordinator's, and they govern the selection's `named_in`. Corrected after inspection DRE (`studies/class-model/inspection-DRE.md`).
 
 ## Parts and records

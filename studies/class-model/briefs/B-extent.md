@@ -1,5 +1,8 @@
 # Brief: the class's model, its extent
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this step is for.** A product map of what the five reference platforms establish: Shopify, Salla, Zid, BigCommerce and WooCommerce. It lists their capabilities, and for each, what each platform shows and where it puts it. It records what the platforms do, in their own words. It decides nothing about Sharrwah, ranks nothing, and drafts no design.
 
 **How it is built.** This is exemplar-based domain analysis: the model is built from representative systems, then checked and extended against others.

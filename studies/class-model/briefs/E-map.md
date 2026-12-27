@@ -1,5 +1,8 @@
 # Brief: the evidence map, how the held evidence is organized and how far it reaches (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **Withdrawn before it ran** (the coordinator, 30 October). The repositories' own guides and ledgers already describe their evidence, so a document per surface would restate them. The map is a single page instead, `studies/class-model/evidence-map.md`, with the counts in `held-vs-read.tsv`. Its inspection was stopped before it reported. This file stays as the record.
 
 **What this is.** The work reads five reference platforms through what the evidence repositories hold:

@@ -1,5 +1,8 @@
 # N-new: the held pass's new things, proposed across the platforms
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The held pass's batches named things no capability of the class's model holds: the lines whose `cap_id` is `new:<name>` in `studies/class-model/held/<platform>/placements-*.tsv`. The coordinator decides each in `studies/class-model/held/new.tsv` (`briefs/H-held.md`, "After the batches"): the capability it is, made in an amendment part; an existing capability it turns out to be; or out. This brief's agent proposes those decisions for all five platforms at once, so that one thing held by two platforms becomes one capability with a cell for each, and the coordinator decides from the proposals.
 
 **Read, in this order:**

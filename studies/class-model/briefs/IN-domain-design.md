@@ -1,5 +1,8 @@
 # Brief: the inspection of the domain design's change of 27 December (Stage 4A; `STATE.md`'s queue, item 1)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** A brief for one inspector, who made none of the design or its change. Read only this brief and the files it names. The design of the domain's records changed on 27 December (`studies/class-model/briefs/DR-domain-design.md`, section 15 and the lines it changes). Nothing is migrated until this inspection is taken. You try to refute the change, claim by claim, and report what is wrong, with counter-evidence and the evidence that is missing. `PLAN.md`'s rule for reviews, quoted: "A review tries to refute what it reviews, claim by claim, and reports counter-evidence and missing evidence, not agreement."
 
 ## 1. What you read

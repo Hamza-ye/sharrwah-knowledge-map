@@ -1,5 +1,8 @@
 # The qualities pass: its design, for the coordinator (31 October 2026)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The design behind `briefs/QL-qualities.md`, drafted by an agent for the coordinator, from `PLAN.md`, Stage 4A, "The qualities pass", and its section 11 entry of 31 October. It covers:
 - the kinds, as the checklist the brief gives the agents;
 - where each platform's quality statements are held, counted from the repositories' guides and indexes;

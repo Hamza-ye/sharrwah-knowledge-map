@@ -1,5 +1,8 @@
 # The fitness test recomputed on the domain's records
 
+**Under change (27 December).** Built on the agreement rule and the earlier frame, both being replaced (`STATE.md`, "Resume here", item 0). Item 1b re-derives it; no new step builds on it as it stands.
+
+
 **What this is.** The domain's records are done when "E3 and E4 of the fitness test are recomputed for every decision whose list meets it" (`studies/class-model/briefs/DR-domain-design.md`, sections 1 and 10). This file holds those recomputations, one section per first decision. It is on architecture's side: it judges the domain's records against what a decision needs, and the domain's rows hold nothing of it (the design, section 6).
 
 **Who and how.** The coordinator, reading the merged rows. Each statement names its rows and the status the merge computed at the commit given. Whether an item is answered, partly answered or not answered is *a reading*. The independent review of the architecture plan, before GM, checks this file with the rest.

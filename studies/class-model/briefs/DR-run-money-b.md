@@ -1,5 +1,8 @@
 # Run sheet: money, the added pass (`money`, statements by rule (b′))
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 Read with `DR-domain.md`, which this sheet completes, and with `DR-run-money.md`, whose records, parts, ownership and questions stand. Money's rows were read, reviewed independently and corrected (`review/money.tsv`, `review/money-corrections.tsv`). That run read Salla's and Zid's statements only, plus the few of the other three platforms' that named an identifier. This pass reads the rest: BigCommerce's and WooCommerce's statements, and Shopify's concern-map statements, on money's capabilities.
 
 ## Parts and records

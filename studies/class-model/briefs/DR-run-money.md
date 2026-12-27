@@ -1,5 +1,8 @@
 # Run sheet: money (`money`)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 The first record, read on 13 December 2026 under `DR-domain.md`. Selection: `select/money.tsv`, `select/money-parts.tsv`.
 
 ## Parts and records

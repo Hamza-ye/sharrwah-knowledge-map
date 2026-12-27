@@ -1,5 +1,8 @@
 # Brief: the held pass, the platforms' self-descriptions read entry by entry (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The class's model was built from the concern map, finished on 12 October 2026. The evidence repositories hold much more of what the platforms list about themselves: route manifests, settings, navigation, plans, permissions, catalogs, events and changelogs. Some was captured after that date; some was held and never read. `studies/class-model/held-vs-read.md` measures the gap.
 
 This pass reads every entry of those self-descriptions and places each on the model. What the platforms show of themselves then reaches the model through their own lists, read entry by entry, not by search alone (the founder, 30 October: the repositories' guides and indexes first, then search).

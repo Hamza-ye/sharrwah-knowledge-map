@@ -1,5 +1,8 @@
 # The fitness test: can architecture's first decisions be made from the class's model?
 
+**Under change (27 December).** Built on the agreement rule and the earlier frame, both being replaced (`STATE.md`, "Resume here", item 0). Item 1b re-derives it; no new step builds on it as it stands.
+
+
 **Status:** a test by an agent that made none of the model or the architecture plan, 31 October 2026. It changes nothing: it reads, measures and proposes. It read this repository at `d0fb7f82` (the model's files at `f6e80c4a`; S2-ZD-1 checked but not landed), observed-sh at `07c5d8131`, observed-sa at `b0bd0b163` and other-product-class at `0d79b794f`.
 
 **Superseded in part, 14 December 2026.** The founder's decision re-basing the baseline on the class (`founder-decisions.tsv`, "The baseline (frame), re-based on the class") and the class's handling of a country (`studies/class-model/country/reading.md`) supersede these parts of this test. The rest stands as the test of 31 October.

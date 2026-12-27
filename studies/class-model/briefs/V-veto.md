@@ -1,5 +1,8 @@
 # V-veto: engineering's rulings, in plain words, for the founder's veto at GM
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** At GM the founder receives the extent's report "with the Knowledge Map's page rebuilt from the model and engineering's rulings for veto" (`PLAN.md`, the gates' table, GM). On 31 October the founder asked, of two rulings listed by their codes: "what are those, and how i can veto something i do not know what it means?" So no ruling is listed by its code alone. Each is written in plain words, saying:
 - what it decides;
 - why;

@@ -1,5 +1,8 @@
 # Brief: Q3's check for what the class's model misses (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `PLAN.md`, Stage 4A: "At the end, Q3's reconciliation places the Knowledge Map's 179 questions and the 81 payment rows against the model. A row the model doesn't cover is a candidate miss, checked against the evidence." It carries out Q3 as the founder agreed it (`questions/Q3-placing-rows.md`), on the class's model instead of the concern map. You are one agent with one batch of rows; your message names the batch and its rows.
 
 **Read only this brief and:**

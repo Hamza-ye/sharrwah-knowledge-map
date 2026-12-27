@@ -1,5 +1,8 @@
 # The architecture plan's independent review before GM
 
+**Under change (27 December).** Built on the agreement rule and the earlier frame, both being replaced (`STATE.md`, "Resume here", item 0). Item 1b re-derives it; no new step builds on it as it stands.
+
+
 **Who:** an agent that made none of the architecture plan, the variability reading, the decision links or the country reading, working from `studies/class-model/briefs/AR-plan-review.md`. It changes no file but this one and `architecture/plan-review-GM.tsv`. It stops at the findings: the coordinator decides each one.
 
 **Marks.** A sentence with a locator is a fact at the commit named. *A reading* is my interpretation. *An assumption* stands in until something better exists. Judgements on what the established works say (check 4) are readings, from what is widely known of them.

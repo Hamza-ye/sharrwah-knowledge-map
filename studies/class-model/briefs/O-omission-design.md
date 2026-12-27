@@ -1,5 +1,8 @@
 # The omission review: its design, for the coordinator (31 October 2026)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The design behind `briefs/O-omission.md`, drafted by an agent that made none of the model, for the review `PLAN.md`, Stage 4A sets after the held pass and before the final review. It covers:
 - what stays unread, per platform and group, counted from the files (section 2);
 - the sampling plan, the measure of the rate, and an estimate of the cost, an assumption to be measured on the first agent (section 3);

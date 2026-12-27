@@ -1,5 +1,8 @@
 # Brief: the independent review of a domain record's rows (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** A brief for one reviewer, who made none of the rows. Read only this brief and the files it names. You try to refute the rows, claim by claim. You report what is wrong, with counter-evidence and the evidence that is missing. Don't report agreement row by row: say what you checked and how much of it held. `PLAN.md`'s rule for reviews, quoted: "A review tries to refute what it reviews, claim by claim, and reports counter-evidence and missing evidence, not agreement."
 
 **What you review** is named in the message that starts you: a selection (for example `money`) and its record folders under `studies/class-model/domain/parts/`. Read:

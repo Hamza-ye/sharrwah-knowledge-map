@@ -342,7 +342,8 @@ def establishing_group(groups, holders):
 
 
 def compute_status(row, roles=None):
-    """The row's status (design, section 3, with the coordinator's rulings of 13 December and the basis per holder group
+    """UNDER CHANGE (27 December): established by agreement among counted platforms is being replaced (STATE.md,
+    "Resume here", item 0); no new step builds on it. The row's status (design, section 3, with the coordinator's rulings of 13 December and the basis per holder group
     of 14 December), first rule that holds: disputed (meanings conflict); varies (meanings differ, or one platform holds
     it and another is absent from its complete list); inferred (every group of the basis is role); established (one
     group of standard, link or declared meaning names two or more holders counted within their role (`roles`, from

@@ -1,5 +1,8 @@
 # Brief: the independent inspection of the access to observed-sh (Stage 4A; `STATE.md`'s queue, item 1)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** A brief for one inspector, who made none of the layer. Read only this brief and the files it names. The layer decides what later agents see of Shopify's evidence, so you try to refute it, claim by claim: that it covers what it says, that what it quotes is at its key, that its tests catch what they claim to, and how well its lookup leads to known answers it was never tuned on. Report what is wrong, with counter-evidence, and say what you checked and how much of it held. Don't report agreement item by item. `PLAN.md`'s rule for reviews, quoted: "A review tries to refute what it reviews, claim by claim, and reports counter-evidence and missing evidence, not agreement."
 
 ## 1. What you read

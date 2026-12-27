@@ -1,5 +1,8 @@
 # Brief: the independent review of the class's model's extent (Stage 4A)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** `PLAN.md`, Stage 4A: "An independent review of the whole extent, by an agent that made none of it." You are one reviewer with one batch of one share of the model. Your message names the share, the batch and the commit of the selection. You made none of the model. Check it against the evidence, not against what its parts, its batches or its coordinator say.
 
 **The review is by risk, not every row** (`studies/class-model/method-report.md`, sections 7, 13 and 18; `inspection-Q3R.md`, part 2; the design `briefs/R-extent-design.md`). `method/review_select.py` chose the items where an error would change what the model says. It ran once, after the last landing before this review: the held pass and its second stage, the qualities pass and the omission review. It wrote them to `studies/class-model/review/selection.tsv` at the commit your message names. Your items are the rows with your share and batch. Review every one. Where an item leads you to a row outside your batch that is wrong, say so in your findings.

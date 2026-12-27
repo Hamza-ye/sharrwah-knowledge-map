@@ -1,5 +1,8 @@
 # Brief: a second reader's classification of how Shopify realizes 29 items (Stage 4A; `STATE.md`'s queue, item 1)
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** A brief for one reader, who classifies 29 rows by a short list of definitions. Read only this brief and the file it names. Another reader has classified the same rows. You don't see that classification: the agreement between the two is the measure of whether the list can be applied reliably (Cohen 1960). Don't read `studies/class-model/briefs/DR-domain-design.md` or any other file that classifies these rows.
 
 ## 1. What you read

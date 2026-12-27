@@ -1,5 +1,8 @@
 # M-amend: the held pass's new capabilities, made in amendment parts
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this is.** The coordinator has decided the held pass's new things in `studies/class-model/held/new.tsv`. Sixteen are new capabilities: each row's reading says 'a new capability, made in `<domain>-amend` with each platform's cells'. This brief's agent makes the capabilities its prompt names in their domain's amendment part, as `parts/E-amend/` made BigCommerce's three (30 October). `method/held_amend.py` later turns the held pass's lines into each cell's evidence; this part gives each capability its row, and each platform its cell from the concern map's statements.
 
 **Read, in this order:**

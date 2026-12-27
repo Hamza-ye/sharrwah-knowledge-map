@@ -1,5 +1,8 @@
 # The architecture plan
 
+**Under change (27 December).** Built on the agreement rule and the earlier frame, both being replaced (`STATE.md`, "Resume here", item 0). Item 1b re-derives it; no new step builds on it as it stands.
+
+
 **Status: a draft by the coordinating session, 30 October 2026, revised on 31 October with every finding of its review.** It comes to the founder at GM, with the class's model's extent and the Knowledge Map's page rebuilt from it. Architecture starts on the founder's go on this plan (`PLAN.md`, Stage 4A; `founder-decisions.tsv`, 30 October). Section 1 was drafted with the dry run of the model, so that the model records what architecture needs before its other domains run. The whole was finished on 31 October, once the held pass's first stage was in the model. It was reviewed by an agent that made none of it, and each finding was taken as the review's last section records (`architecture/plan-review.md`). On 14 December 2026 it was brought into line with the founder's decision re-basing the baseline on the class (`founder-decisions.tsv`, "The baseline (frame), re-based on the class"): section 3 holds a country as the class does, and section 7's first ruling is re-ruled (`PLAN.md`, section 11). The same day it took the findings of its review before GM, as `architecture/plan-review-GM-taken.tsv` records (`architecture/plan-review-GM.md`). Section 1's counts are as merged at `d9524f74`. The passes that would move them (the held pass's second stage, the rest of the qualities pass, the omission review and the independent review of the rest of the extent) run after GM (`PLAN.md`, Stage 4A), and the report at GM states the counts as they stand.
 
 ## For the founder, on one page

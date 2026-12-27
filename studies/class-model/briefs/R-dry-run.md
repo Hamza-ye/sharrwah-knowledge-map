@@ -1,5 +1,8 @@
 # Brief: the dry run's review
 
+**Not a current instruction (27 December).** This brief was written before the frame now under change (`STATE.md`, "Resume here", item 0). Read it as a record; a step that runs it again first reviews it under the new frame.
+
+
 **What this step is for.** An independent review of the class's model's dry run: domain B (catalogue and inventory), built by the parts `B-anchor` (Shopify and Salla), `B-woocommerce`, and `B-backfill-woocommerce` where it ran. You made none of it. You test it against the evidence, claim by claim, and try to refute it. Report counter-evidence and missing evidence as findings. Record what you checked and found to hold in the coverage table, without argument. What you find sets the conventions and the checker's tests before the other domains run.
 
 **Read, in this order:**
