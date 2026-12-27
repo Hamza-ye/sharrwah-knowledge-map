@@ -58,7 +58,7 @@ The record row is `role` for all five and `differ`.
 
 **Questions 2 and 3:** see DR-EXT-5's notes.
 
-Rows whose status is open: DRF-EXT-14, DRS-EXT-9, DRS-EXT-10, DRE-EXT-22, DRR-EXT-24, DRR-EXT-25, DRR-EXT-28, DRR-EXT-30, DRT-EXT-5, DRA-EXT-22 (each held by one platform; capture would close them).
+Rows whose status is open: DRE-EXT-22, DRR-EXT-25, DRR-EXT-28, DRR-EXT-30 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 

@@ -88,7 +88,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
   - Zid's transaction names the deposit it is paid out in (DRF-PAY-69).
   - BigCommerce records payments taken outside it as transactions, with their provider (DR-PAY-1, DRF-PAY-9, DRR-PAY-59), and an app can capture, refund or void them (DRA-PAY-1).
   - Shopify routes each of its own payments to the processor most likely to authorize it, as the merchant's agent (DRA-PAY-13). A capture sends the transaction to the acquirer (DRR-PAY-58), and an authorization lapses after a period the provider sets (DRR-PAY-57). Shopify, BigCommerce and WooCommerce can capture later (DRT-PAY-3).
-- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRF-PAY-69, DRR-PAY-5, DRR-PAY-7, DRR-PAY-57, DRR-PAY-58, DRR-PAY-59, DRA-PAY-13, DRA-PAY-14 and DRS-PAY-29.
+- Open, on this first step: DRF-PAY-6, DRF-PAY-10, DRF-PAY-69, DRR-PAY-57, DRR-PAY-58, DRR-PAY-59, DRA-PAY-13, DRA-PAY-14 and DRS-PAY-29.
 
 ## What the evidence did not allow
 
@@ -118,7 +118,7 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - WooCommerce's cells of DRF-PAY-1, DRF-PAY-4, DRF-PAY-9, DRS-PAY-2 and DRS-PAY-3 stay `not held`: payment transactions are WooPayments', outside the REST controllers list.
 - Label rule: Salla moves to `role` in DRF-PAY-1 and DRF-PAY-4, established to inferred.
 - DRR-PAY-3: BigCommerce's refunds against orders with settled payments (BC-S-0120), `role` with Shopify; inferred now. DRA-PAY-17 (new): the merchant issues a refund in the control panel, the Refunds API or at the gateway (BC-S-0119). DRQ-PAY-7 (new quality): raw card data is handled on a separate PCI-compliant payments server (BC-S-0139).
-- New rows whose status is open: DRA-PAY-17.
+- New row DRA-PAY-17 now has a Shopify holder; the merge computes its status.
 
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 

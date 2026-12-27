@@ -45,7 +45,7 @@ CM-ACC-006 (the store's general settings: DR-CFG-1, DRF-CFG-1, DRF-CFG-2, DRT-CF
   - BigCommerce: the app scope `store_v2_information` with modify (BC-S-0268); the control panel configuration shows a staff permission `Manage_Settings`.
   - WooCommerce: the capability `manage_woocommerce` (DRA-STO-79, STO's row); the release checks it for every setting's edit through the REST API (`wc_rest_check_manager_permissions` maps `settings` to it, includes/wc-rest-functions.php L341-L352, and the setting options controller checks it before an edit, class-wc-rest-setting-options-v2-controller.php L429-L431, both at woocommerce-11.2.1).
 - Rules on settings: a new store starts hidden (DRR-CFG-1, varies: Shopify's whole online store in private mode, WooCommerce's store pages only); changing the store's country requires a zero wallet balance first (DRR-CFG-3, Zid only). Extension: a plugin or application syncs or exempts requests from the coming-soon mode (DRX-CFG-1, WooCommerce only).
-- Open rows: DRF-CFG-1, DRF-CFG-2, DRT-CFG-1 to DRT-CFG-4, DRR-CFG-2, DRR-CFG-3, DRE-CFG-1 to DRE-CFG-3, DRX-CFG-1.
+- Open rows: DRF-CFG-1, DRF-CFG-2, DRT-CFG-1 to DRT-CFG-4, DRR-CFG-2, DRR-CFG-3, DRE-CFG-1, DRE-CFG-3, DRX-CFG-1.
 
 ## Where "not stated" is written
 

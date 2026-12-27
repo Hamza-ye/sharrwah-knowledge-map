@@ -124,12 +124,11 @@ How scopes are requested, granted, changed and revoked:
 - Storefront tokens let an outside client read the storefront's data: Shopify's `StorefrontAccessToken` with its unauthenticated scopes (DRA-EXT-27, DRA-EXT-55, DRF-EXT-36), BigCommerce's storefront, private and customer impersonation tokens (DRA-EXT-27). Shopify's customer account scopes let an app act for the signed-in buyer (DRA-EXT-56).
 
 Rows whose status is open:
-- fields: DRF-EXT-26, DRF-EXT-28, DRF-EXT-32 to DRF-EXT-36;
-- states: DRS-EXT-12 to DRS-EXT-16;
-- events: DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRE-EXT-30;
-- extensions: DRX-EXT-15;
-- rules: DRR-EXT-33 to DRR-EXT-45;
-- actors: DRA-EXT-24, DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-51, DRA-EXT-53 to DRA-EXT-68.
+- fields: DRF-EXT-26, DRF-EXT-33, DRF-EXT-34, DRF-EXT-35, DRF-EXT-36;
+- states: DRS-EXT-13, DRS-EXT-15;
+- events: DRE-EXT-26;
+- rules: DRR-EXT-33, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, DRR-EXT-37, DRR-EXT-38, DRR-EXT-39, DRR-EXT-40, DRR-EXT-42, DRR-EXT-43, DRR-EXT-45;
+- actors: DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43, DRA-EXT-45, DRA-EXT-46, DRA-EXT-47, DRA-EXT-51, DRA-EXT-53, DRA-EXT-55, DRA-EXT-56, DRA-EXT-57, DRA-EXT-58, DRA-EXT-59, DRA-EXT-60, DRA-EXT-61, DRA-EXT-62, DRA-EXT-63, DRA-EXT-64, DRA-EXT-66, DRA-EXT-68.
 
 All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` group lacks Salla. Capture would close each.
 
@@ -140,7 +139,7 @@ All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` gro
 
 ## Class items Shopify alone holds
 
-18: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55 to DRA-EXT-58. Salla alone holds DRF-EXT-28, DRF-EXT-32, DRS-EXT-12 to DRS-EXT-16, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42 to DRR-EXT-44, DRA-EXT-24, DRA-EXT-51, DRA-EXT-54, DRA-EXT-59; Zid alone DRE-EXT-30, DRX-EXT-15, DRR-EXT-37 to DRR-EXT-41, DRA-EXT-66 to DRA-EXT-68; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRR-EXT-45, DRA-EXT-53, DRA-EXT-60 to DRA-EXT-65.
+18: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55 to DRA-EXT-58. Salla alone holds DRS-EXT-13, DRS-EXT-15, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42, DRR-EXT-43, DRA-EXT-51, DRA-EXT-59; Zid alone DRE-EXT-30, DRR-EXT-37 to DRR-EXT-40, DRA-EXT-66, DRA-EXT-68; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRR-EXT-45, DRA-EXT-53, DRA-EXT-60 to DRA-EXT-64. Read again for Shopify, these now have Shopify as a second holder: DRF-EXT-28, DRF-EXT-32, DRS-EXT-12, DRS-EXT-14, DRS-EXT-16, DRR-EXT-44, DRA-EXT-24 and DRA-EXT-54 beside Salla; DRX-EXT-15, DRR-EXT-41 and DRA-EXT-67 beside Zid; DRA-EXT-65 beside BigCommerce.
 
 ## Extract rows left at their keys
 

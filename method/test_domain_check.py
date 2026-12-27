@@ -227,6 +227,15 @@ def first_run_fixes():
               has(problems, "the rule quotes 'paid out on Fridays only': the quoted text is not found verbatim"), True)
         os.remove(os.path.join(d, "parts", "DR-PAY-1", "rules.tsv"))
 
+        # a range of ids in notes.md names every row between its ends (part 5 of step 6 found the gap)
+        with tempfile.TemporaryDirectory() as nt:
+            nf = os.path.join(nt, "notes.md")
+            st = {"DRS-MKS-6": "open", "DRS-MKS-7": "established", "DRS-MKS-8": "open"}
+            open(nf, "w").write("DRS-MKS-6 to DRS-MKS-8 are open.\n")
+            check("MUST FAIL: a range called open that holds an established row",
+                  has(C.check_notes(nf, st), "says DRS-MKS-7 is open"), True)
+            st["DRS-MKS-7"] = "open"
+            check("a range called open whose rows are all open: no problem", C.check_notes(nf, st), [])
         # 8, through the check: a row's own text and notes.md
         write_part(d, "DR-PAY-1", {"fields": [dict(files["fields"][0], shape="the shape Sharrwah needs")] + files["fields"][1:]})
         open(os.path.join(d, "parts", "DR-PAY-1", "notes.md"), "w").write("DRF-PAY-3 is open until Yemen's market is read.\n")
@@ -363,6 +372,18 @@ def main():
         wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-1 holds it")])
         check("MUST FAIL: held in another row, naming only itself",
               has(C.check_run_log(log, every, set()), "names no other row"), True)
+        run7 = os.path.join(tmp, "shopify-not-held-run7.tsv")
+        def w7(lines):
+            open(run7, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                    + "".join("\t".join(l) + "\n" for l in lines))
+        w7([("DRF-PAY-1", "held in another row", "a broader item", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("from part 7, held in another row with its kind: no problem", C.check_run_log(run7, every, set()), [])
+        w7([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("MUST FAIL: from part 7, held in another row with no kind",
+              has(C.check_run_log(run7, every, set()), "is not one of ['the same item', 'a broader item']"), True)
+        w7([("DRF-PAY-1", "held in another row", "computed", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("MUST FAIL: held in another row with a realization's kind",
+              has(C.check_run_log(run7, every, set()), "is not one of"), True)
         check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
         check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
         # parts 2 on (inspection-RS2.md, RS2-2): the schema is not a step, a step after the find is not read, an

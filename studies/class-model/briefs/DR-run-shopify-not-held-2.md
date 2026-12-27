@@ -7,7 +7,10 @@ Read with `DR-domain.md`, which this sheet completes. `DR-domain.md` quotes what
 - the kinds are sharpened (`DR-domain.md`, "How realized"), after the first part's two readers agreed at kappa 0.52;
 - each part writes its own reading lines, and its rows are the whole remainder, not a sample;
 - the cap is 70 tool calls, for parts of 65 to 107 rows;
-- a row whose Shopify item another row already holds has an outcome of its own, `held in another row`: part 2 found six, and logged them `not held` for want of one.
+- a row whose Shopify item another row already holds has an outcome of its own, `held in another row`: part 2 found six, and logged them `not held` for want of one. From part 7, its `kind` says whether it is the same item or a broader one: parts 3 to 6 logged 94, most of them a coarser Shopify item, such as one permission, covering several finer rows;
+- an item a complete schema list is to show absent is named as `Type.member` (`MarketStatus.ARCHIVED`): the check matches a bare name against every type, member and enum value in the schema;
+- each agent keeps its working files in a scratch folder of its own, which the message that starts it names: parts 3 to 6 shared one, and one agent's files overwrote another's;
+- the Dev Dashboard's app scopes are no complete list: shopify.dev's API reference names scopes the dialog doesn't offer, `write_webhooks` among them (part 3 found it; retraction R-12). An app scope can be held or not held, never absent.
 
 Each of your rows says Shopify does not hold its item, while another platform does. You read Shopify again, by a fixed route, and write what Shopify's own sources show. Each of the six outcomes below is an answer, "not held" as much as any other.
 
@@ -22,13 +25,13 @@ Each of your rows says Shopify does not hold its item, while another platform do
    1. `tree`: the repository's guide, `studies/class-model/access/reading-guide.md`, then the help center's manual under the topic (`method/sh_access.py tree`);
    2. `lookup`: `method/sh_access.py lookup`, in the row's words and then in the words Shopify uses on the pages you read.
 
-   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and say them in the reading line. Batch the lookups: one call can run many rows, and `lookup --brief` prints one line a pointer, its key and its first quoted line, about half the full form. Read the file at a key before quoting it.
+   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and give them in the run log's note (the reading line names only the places read). Batch the lookups: one call can run many rows, and `lookup --brief` prints one line a pointer, its key and its first quoted line, about half the full form. Read the file at a key before quoting it.
 3. **Write Shopify's cell** in the row's part file (`studies/class-model/domain/parts/<part>/<file>.tsv`), as exactly one of:
    - **held as itself:** `<Shopify's own value> | <how held>`;
    - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;
    - **held, no kind fits:** `<Shopify's own value> | <how held>`, with no third part. Put Shopify in a `role` group of its own (`DR-domain.md`), and say in the run log's note what holds it;
-   - **absent:** `<the item looked for> | absent from a complete list at its commit`. Cite a Shopify list of `select/complete-lists.tsv`, and make the evidence entry's item the list's own entry at the key you cite. Shopify's lists there are the schemas' types (Admin, Storefront, Customer Account, Functions), the webhook topics (the Admin API's enum, the admin's and the CLI's lists), the Dev Dashboard's app scopes, the admin's permission tree and assignable permissions, the plan's feature set and the inventory adjustment reasons. An item none of them could name, such as most rules and settings, can't be shown absent: write it held or not held;
-   - **held in another row:** the item Shopify holds for this row is already written in another row (`DR-domain.md`, "One item, one part"). Leave `- | not held`, and name that row's id in the run log's note. Whether the two rows are one is decided in review, not here;
+   - **absent:** `<the item looked for> | absent from a complete list at its commit`. Cite a Shopify list of `select/complete-lists.tsv`, and make the evidence entry's item the list's own entry at the key you cite. Shopify's lists there are the schemas' types (Admin, Storefront, Customer Account, Functions), the webhook topics (the Admin API's enum, the admin's and the CLI's lists), the admin's permission tree and assignable permissions, the plan's feature set and the inventory adjustment reasons. An item none of them could name, such as most rules and settings, can't be shown absent: write it held or not held;
+   - **held in another row:** the item Shopify holds for this row is already written in another row (`DR-domain.md`, "One item, one part"). Leave `- | not held`, name that row's id in the run log's note, and give its `kind`: `the same item`, where the two rows may be one, or `a broader item`, where Shopify's one item covers this row and the other, as one permission gates several actions another platform gates one by one. Which of the two rows stand, and how Shopify's cell counts, is decided in review, not here;
    - **not held:** leave `- | not held`, and write the row's line in `studies/class-model/domain/review/not-held-reads-part<N>.tsv`, your part's own. Its `read` column names each file you read, separated by " ; ": a key, or a file's path in observed-sh, written plainly, without the labels a tool prints before it (`source:`, `locator:`). The check fails a place that is a folder, a file of this repository, or not held at all.
 4. **Where Shopify now holds the item:**
    - add its evidence entry, `shopify <item> <- <key>`, with the key exactly as `method/sh_access.py` or `method/schema_type.py` prints it;
@@ -48,7 +51,7 @@ Each of your rows says Shopify does not hold its item, while another platform do
 `studies/class-model/domain/review/shopify-not-held-run<N>.tsv`, for your part `<N>`, with the columns:
 - `id`;
 - `outcome`: `held as itself`, `held another way`, `held, no kind fits`, `absent`, `not held` or `held in another row`;
-- `kind`: the how realized, for `held another way` only;
+- `kind`: the how realized, for `held another way`; `the same item` or `a broader item`, for `held in another row`; else empty;
 - `tree`, `schema`, `lookup`: each step's result, `found`, `missed` or `not read` (`schema` always `not read`, and a step after the one that found it `not read`);
 - `found_by`: the step that found the counterpart, `tree` or `lookup`, or `other` (say which in `note`), or `none`;
 - `shopify_words`: the words Shopify uses for the item, where they differ from the row's;
@@ -56,7 +59,7 @@ Each of your rows says Shopify does not hold its item, while another platform do
 
 `method/check_domain.py` checks each line against its row's cell. It also checks that every row logged `not held` has its reading line, in any part's `not-held-reads*.tsv`, and that a row logged `held in another row` names in its note a row whose Shopify cell is held.
 
-**What the coordinator measures from it:** each step's share of the counterparts found, the share of each outcome, and its cost a row, per part. A second reader, blind to your calls, classifies the kind of every row logged `held another way` or `held, no kind fits`, and of a seeded 10 logged `held as itself` (seed 20261228 plus the part's number), and reads a seeded 10 of the rows logged `not held` again. Where it finds a counterpart for 2 or more of those 10, every `not held` row of the part is read again.
+**What the coordinator measures from it:** each step's share of the counterparts found, the share of each outcome, and its cost a row, per part. A second reader, blind to your calls, classifies the kind of every row logged `held another way` or `held, no kind fits`, and of a seeded 10 logged `held as itself` (seed 20261228 plus the part's number), reads a seeded 10 of the rows logged `not held` again, and judges a seeded 10 logged `held in another row` against the row each names. Where it finds a counterpart for 2 or more of those 10, every `not held` row of the part is read again.
 
 ## Before you finish
 

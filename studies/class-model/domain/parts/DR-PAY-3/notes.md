@@ -106,7 +106,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
   - a reserve on the balance, at Shopify and Zid, and at WooCommerce applied by Stripe (DRR-PAY-14).
 - **After leaving the platform's payments:** WooCommerce still pays out the remaining balance on schedule (DRR-PAY-71).
 - **States:** scheduled, submitted to the bank (deprecated in the schema), paid, failed, and canceled by the platform (DRS-PAY-17, DRS-PAY-28, DRS-PAY-18 to DRS-PAY-20). A failed payout carries its reason at WooCommerce (DRF-PAY-65). Zid's deposit names its invoice (DRF-PAY-67).
-- Open on question 4: DRF-PAY-34, DRF-PAY-63, DRF-PAY-64, DRF-PAY-65, DRF-PAY-66, DRF-PAY-67, DRR-PAY-19, DRR-PAY-22, DRR-PAY-28, DRR-PAY-29, DRR-PAY-31, DRR-PAY-55, DRR-PAY-56, DRR-PAY-67, DRR-PAY-68, DRR-PAY-70, DRR-PAY-71, DRR-PAY-72, DRS-PAY-11, DRS-PAY-17, DRS-PAY-19, DRS-PAY-20 and DRS-PAY-28.
+- Open on question 4: DRF-PAY-34, DRF-PAY-66, DRF-PAY-67, DRR-PAY-19, DRR-PAY-29, DRR-PAY-31, DRR-PAY-55, DRR-PAY-56, DRR-PAY-67, DRR-PAY-70, DRS-PAY-11, DRS-PAY-17, DRS-PAY-19, DRS-PAY-20 and DRS-PAY-28.
 - Disputed on question 4: DRR-PAY-20 and DRR-PAY-23.
 - BigCommerce: its payouts appear only in its rules (DRR-PAY-15, DRR-PAY-30, DRR-PAY-69) and its bank account step (DRT-PAY-5). No BigCommerce payout record, schedule or state is cited; its statements on payouts in its Money Dashboard have no cite key (below).
 

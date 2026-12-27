@@ -87,6 +87,7 @@ ROOT = M.ROOT
 csv.field_size_limit(10**9)
 OPEN_WORDS = re.compile(r"\b(open|unknown|unclear|undecided|not known)\b", re.I)
 ANY_ID = re.compile(r"\bDR[FSEXTRA]?-[A-Z]{3}-\d+\b")
+ID_RANGE = re.compile(r"\b(DR[FSEXTRA]?-[A-Z]{3})-(\d+) to \1-(\d+)\b")     # "DRS-MKS-6 to DRS-MKS-10" names those between
 CAP = re.compile(r"^CM-[A-Z][A-Z0-9]{2}-\d{3}$")  # the area may hold a digit: CM-B2B-003
 
 
@@ -233,7 +234,10 @@ def check_notes(path, status):
         if not s or s.startswith("#") and not OPEN_WORDS.search(s):
             continue
         found = ANY_ID.findall(s)
-        for i in found:
+        named = list(found)
+        for pre, lo, hi in ID_RANGE.findall(s):      # a range names each row between its ends that a row holds
+            found += [f"{pre}-{n}" for n in range(int(lo) + 1, int(hi)) if f"{pre}-{n}" in status]
+        for i in named:
             if i not in status:
                 problems.append(f"{os.path.relpath(path, ROOT)}: names {i}, which no row holds: {s[:100]!r}")
         if OPEN_WORDS.search(s):
@@ -854,6 +858,8 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
 RUN_LOGS = "review/shopify-not-held-run*.tsv"           # one per part, in the domain folder
 RUN_LOG_COLUMNS = ["id", "outcome", "kind", "tree", "schema", "lookup", "found_by", "shopify_words", "note"]
 RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held", "held in another row"]
+ANOTHER_ROW_KINDS = ["the same item", "a broader item", ""]     # "" only in parts logged before part 7
+ANOTHER_ROW_KIND_FROM = 7
 ROW_ID = re.compile(r"\bDR[A-Z]-[A-Z]{3}-\d+\b")     # a domain row's id, as a note names it
 ROUTE_RESULTS = ["found", "missed", "not read"]
 FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
@@ -900,7 +906,11 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
         if want is False:
             p.append(f"{where}: outcome {x['outcome']!r} (kind {x['kind']!r}) is not what its {platform} cell holds: {v!r}"
                      + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
-        if (x["outcome"] == "held another way") != bool(x["kind"]):
+        if x["outcome"] == "held in another row":
+            # from part 7, whether Shopify's item is the row's own (the same item) or covers it with others (a broader item)
+            if x["kind"] not in ANOTHER_ROW_KINDS[:(2 if part_no and int(part_no.group(1)) >= ANOTHER_ROW_KIND_FROM else 3)]:
+                p.append(f"{where}: held in another row, kind {x['kind']!r} is not one of {ANOTHER_ROW_KINDS[:2]}")
+        elif (x["outcome"] == "held another way") != bool(x["kind"]):
             p.append(f"{where}: a kind is given exactly for `held another way`")
         steps = [s for s in ("tree", "schema", "lookup") if x[s] == "found"]
         first = steps[0] if steps else None

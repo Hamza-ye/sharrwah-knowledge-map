@@ -83,3 +83,13 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **DRS-CHN-7 (archived) and DRS-CHN-8 (deleted)** added: BigCommerce's page 022 L71 lists them among the writable statuses of marketing, marketplace and pos channels, beside `connected` and `disconnected` (DRS-CHN-2, DRS-CHN-3). DR-MKS-1's DRS-MKS-7 and DRS-MKS-8 hold the storefront channel's (L70), the market's BigCommerce root. The 90-day restore of a deleted channel and the read-only `terminated` (L75-L76) are stated for any channel; DRS-MKS-9 and DRS-MKS-10 hold them, on the storefront.
+
+## Shopify's not-held cells read again (part 5 of the not-held reading)
+
+Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run5.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part5.tsv`. Every basis and `meanings` below is a reading, for the review.
+
+- **Held as itself:** DRA-CHN-2 (the merchant adds a sales channel, `same`), DRF-CHN-2 (ChannelDefinition.channelName, the platform a sub-channel belongs to, `same`), DRF-CHN-17 (Channel.handle, unique within the shop, `differ`), DRF-CHN-9 (a pinned channel always shows in the admin's list, `differ`), DRR-CHN-4 (a channel the store isn't eligible for shows as Unavailable, `differ`). All `role`.
+- **Held another way, `elsewhere in its model`:** DRF-CHN-19 and DRS-CHN-4, a product's resource feedback for a channel (ProductResourceFeedback.state; ResourceFeedbackState.REQUIRES_ACTION), not a status of the channel (`differ`).
+- **Absent:** DRS-CHN-2, DRS-CHN-3, DRS-CHN-7, DRS-CHN-8: the Channel type has no status.
+- **Held in another row:** DRR-CHN-7 (DRR-CHN-6, headless storefronts by plan), DRX-CHN-2 (DRX-CHN-1, the channel specification).
+- **Not held:** DRF-CHN-5, DRF-CHN-18, DRR-CHN-1, DRR-CHN-2, DRR-CHN-11.

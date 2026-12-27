@@ -124,7 +124,7 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
 - *Shopify:* a partner-managed gateway is configured on the store (DRR-EXT-3). The store's sales go through the platform's checkout (DRR-EXT-14). Where a provider's money goes is not stated in these rows.
 - *BigCommerce:* the Payments API passes the payment to the store's connected gateway (DRX-EXT-1). Where the money goes is not stated in these rows.
 
-Rows whose status is open: DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-5, DRR-EXT-7, DRR-EXT-11, DRR-EXT-13, DRR-EXT-14, DRR-EXT-17, DRX-EXT-8, DRT-EXT-3, DRA-EXT-19 (each held by one platform; capture would close them).
+Rows whose status is open: DRF-EXT-3, DRF-EXT-6, DRF-EXT-7, DRF-EXT-9, DRF-EXT-10, DRS-EXT-4, DRS-EXT-5, DRR-EXT-1, DRR-EXT-2, DRR-EXT-11, DRR-EXT-13, DRR-EXT-14, DRR-EXT-17, DRX-EXT-8, DRT-EXT-3, DRA-EXT-19 (each held by one platform; capture would close them).
 
 ## Class items Shopify alone holds
 

@@ -63,3 +63,12 @@ CM-SHP-004 (rates from a third party: DRX-ORD-506, DRT-ORD-518), CM-SHP-011 (ful
 - DRR-ORD-517 and DRT-ORD-519: Zid's cells (a dashboard route and a plan policy key) are taken out; they were joined to Salla's by their names. Both rows are Salla's alone.
 - Added from the review: DRA-ORD-511 (Zid's `should_merchant_set_shipping_method`) and DRF-ORD-573 (Salla's `supports_salla_awb`, `activate_kyc_policy`).
 - The re-read of ORD-B's long statements added DRA-ORD-512, DRQ-ORD-505, DRQ-ORD-506, DRR-ORD-525, DRR-ORD-527, DRR-ORD-529, DRT-ORD-524, DRT-ORD-525, DRT-ORD-528, DRT-ORD-532, and Salla's carrier service in DRF-ORD-569.
+
+## Shopify's not-held cells read again (part 5 of the not-held reading)
+
+Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run5.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part5.tsv`. Every basis and `meanings` below is a reading, for the review.
+
+- **Held as itself:** DRR-ORD-522 (rates negotiated on the merchant's connected carrier account), DRR-ORD-525 (carrier-calculated rates marked up or discounted), DRR-ORD-527 (labels from several carriers, charged to the card on the Shopify account: `declared meaning: zid, shopify`), DRT-ORD-525 (a delivery customization reorders delivery options at checkout). `role` unless named; all `differ`.
+- **Absent from WebhookSubscriptionTopic:** DRE-ORD-548, DRE-ORD-549, DRE-ORD-550 (carrier services have mutations, no topics).
+- **Held in another row:** DRT-ORD-519 (DRT-ORD-505, the pointer's Flow action), DRT-ORD-520 (DRT-ORD-518's plan gate), DRT-ORD-524 (DRA-INV-1, FulfillmentService.inventoryManagement), DRT-ORD-532 (DRT-ORD-525), DRX-ORD-507 (DRX-ORD-506).
+- **Not held:** DRA-ORD-511, DRF-ORD-567, DRF-ORD-569, DRF-ORD-573, DRR-ORD-520, DRR-ORD-521, DRR-ORD-523, DRT-ORD-528.

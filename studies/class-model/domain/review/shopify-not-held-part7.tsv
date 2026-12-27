@@ -95,3 +95,4 @@ DRE-EXT-19	events	DR-EXT-1	open
 DRF-STO-34	fields	DR-STO-5	open	
 DRR-STO-34	rules	DR-STO-5	open	
 DRR-STO-35	rules	DR-STO-5	open	
+DRA-EXT-52	actors	DR-EXT-5	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/dev-access-lines/shopify.dev_md/named.jsonl https://shopify.dev/docs/apps/build/collective/erp-integration-tutorial.md#2592-2606 sha256:b05d0c3df6b32897671e7f55bd52be2b7a76e12cc8143da7d55ffbca753dbc60

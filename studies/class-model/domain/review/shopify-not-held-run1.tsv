@@ -1,5 +1,4 @@
 id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
-DRA-EXT-52	absent		missed	missed	missed	none		The Dev Dashboard's scope list names no webhooks scope; the topic enum states instead the scope each topic requires (customers/enable: read_customers).
 DRA-MKS-2	held as itself		found	missed	found	tree	country and language selectors; automatic redirection	Shopify matches a first visit to a market by IP and lets the buyer switch with the selectors; no setting of how the first selection is made is stated.
 DRA-STO-109	held another way	elsewhere in its model	found	missed	missed	tree	Notifications (a settings permission)	No webhook permission of its own: the admin makes webhooks under Settings > Notifications, which the Notifications settings permission gates (a reading).
 DRA-STO-18	absent		missed	missed	missed	none		The admin's permission tree names no permission for store-defined order statuses; Shopify's order statuses are fixed enums.
