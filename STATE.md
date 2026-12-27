@@ -124,7 +124,9 @@
 
      - **Inspected** (`inspection-DR3.md`, 3.2 million; 11 findings, 3 blocking, all taken in `inspection-DR3-taken.tsv`): the check of `domain/review/not-held-reads.tsv` built, the routes quoted in the brief, the template's kinds listed, and the tests it found missing added. The suite passes and the statuses are unchanged. Its test-mutation check, which failed in its own setup, is run by the coordinator (`method/test_domain_mutations.py`): eight undoings, each against the full suite, and all eight are caught (27 December).
 
-     **Next:** steps 3 and 4 by script.
+     - **Step 3 done (27 December):** 995 of 995 keys re-cited at the newer capture (947 same, 48 moved; `method/migrate_newer_captures.py`). Nine of them back an absence, so the newer capture of the same API version is ruled a complete list beside the older one (`domain/select/complete-lists.tsv`): observed-sh's `docs/READING.md` calls the default capture the most complete for a version's types, fields and descriptions, the same 3,716 types. Statuses unchanged; `method/check_domain.py` passes, 0 problems. 108 changed keys in 95 rows still cite the older capture, as planned, for step 6 (`access/newer-captures.tsv`).
+
+     **Next:** step 4 by script, measured first.
    - **Briefs are inspected before they run** (`PLAN.md`, section 3). Two working briefs ran on 26 and 27 December without it (`DR-access.md`, `DR-access-fix.md`). The migration's brief is inspected before its step 4.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - The same change removes the three rules that this register's F2 of 31 October put into the method (risk F2): the reading rule's Salla-or-Zid clause, the naming rule and the status guard (9 rows). A rule is kept only on a measure on this work's evidence (`PLAN.md`, section 9).
