@@ -10,7 +10,7 @@
 - **The merge:** `06fe4449` (established 150, varies 296, inferred 193, disputed 25, open 1294, absent 1).
 - **The rows a decision reads:** the records whose `cap_ids` meet the decision's capability list (the fitness test's appendix), and every row under them. A row outside that set is cited where it answers a need, and said to be outside.
 - **Cited from a platform:** the platform's cell is anything other than "not held" or "absent from a complete list". E3 and E4 count citations, as the fitness test defines them, not statuses: an `open` row held by two platforms counts. Many such rows are `open` because one holder has a declared meaning and the others are `role` (DRF-CFG-3's basis, for one), so the status is given beside each.
-- **E3, shapes:** an object passes when its record has field rows cited from two or more platforms, one of them Salla or Zid where either holds the record.
+- **E3, shapes:** an object passes when its record has field rows cited from two or more platforms, one of them Salla or Zid where either holds the record. *Under revision (27 December): the clause "one of them Salla or Zid where held" is removed from the method (`studies/class-model/briefs/DR-domain-design.md`, section 15), and `STATE.md`'s queue item 1b re-derives this test.*
 - **E4, states:** a flow passes when its states are cited from two or more platforms. An event that reports a transition counts as a state's evidence. A flow held on two platforms only as rules, or with its states on one, is partly.
 - **Verdicts:** passes, every object or flow on the list passes; partly, some do; fails, none does.
 - The counts are by throwaway script, in the session's scratchpad, over the nine domain files and `roles.tsv`.

@@ -30,6 +30,7 @@ import argparse, collections, csv, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from class_slice import MODEL, PLATFORMS, rows, items, key, citable, subject_citations
+import domain_merge as DM   # its cell parts: a cell's how realized (domain_merge.REALIZED)
 
 ROOT = os.path.abspath(os.path.join(MODEL, "..", ".."))
 CMAP = os.path.join(ROOT, "studies", "concern-map", "platforms")
@@ -137,9 +138,16 @@ def devidence(text, commit):
 
 
 def dcell(text):
-    """A platform cell, `<the platform's own value> | <how held>`, as [value, how held]."""
-    v, sep, how = (text or "").rpartition(" | ")
-    return [v.strip(), how.strip()] if sep else [(text or "").strip(), ""]
+    """A platform cell, `<the platform's own value> | <how held>`, as [value, how held]. A third part naming how the
+    platform realizes the item (domain_merge.REALIZED) joins the how held, so the page shows it."""
+    t = (text or "").strip()
+    real = DM.realized(t)
+    if real:
+        t = t.rsplit(" | ", 1)[0]
+    v, sep, how = t.rpartition(" | ")
+    if not sep:
+        return [t, ""]
+    return [v.strip(), how.strip() + (f"; {real}" if real else "")]
 
 
 

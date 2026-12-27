@@ -20,8 +20,8 @@ It checks:
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
   computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
   more holders counted within their role (the domain folder's roles.tsv, read by domain_merge.read_roles(): a holder
-  outside its role's witnesses, and not meeting its exception, is not counted), Salla or Zid among them wherever either
-  holds it, none absent from its list, and meanings `same`; each row whose status the role rule changes is a NOTE (its
+  outside its role's witnesses, and not meeting its exception, is not counted, nor one realized through an extension
+  or outside the platform), none absent from its list, and meanings `same`; each row whose status the role rule changes is a NOTE (its
   id, the status without the roles and with them, the holder not counted), as the merge prints it; a
   basis of `role` groups alone never established; `meanings` required, and a basis given, wherever two or more platforms
   hold it, and refused where fewer than two do, but for `conflict` on one holder whose evidence cites two or more of its
@@ -110,17 +110,16 @@ def evidence_entries(v):
 
 def established_ok(r, roles=None):
     """The condition for `established`, checked apart from compute_status(): one group of the basis, of standard, link
-    or declared meaning, names two or more holders counted within their role (domain_merge.counted_holders), Salla or Zid
-    among them wherever either holds the item; none is absent from its list; meanings same."""
+    or declared meaning, names two or more holders counted within their role (domain_merge.counted_holders); none is
+    absent from its list; meanings same."""
     how, holders, absent = M.presence(r)
     groups = M.basis_groups(r.get("basis"))
     if how is None or groups is None or absent or r.get("meanings") != "same":
         return False
     holders = M.counted_holders(r, holders, roles)[0]
-    regional = {p for p in ("salla", "zid") if p in holders}
     for b, ps in groups:
         named = {p for p in ps if p in holders}
-        if b in M.ALIGNING and len(named) >= 2 and (not regional or named & regional):
+        if b in M.ALIGNING and len(named) >= 2:
             return True
     return False
 
@@ -746,6 +745,9 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         c = M.cell(r.get(pl, ""))
         if c is None:
             p.append(f"{where}: {pl}'s cell is not `<value> | <how held>` with a how held of {M.HOW_HELD}")
+        elif M.realized(r.get(pl, "")) and c[1] not in M.PRESENT:
+            p.append(f"{where}: {pl}'s cell gives how it is realized ({M.realized(r.get(pl, ''))}) but is {c[1]}: only a "
+                     f"held cell is realized")
         cells[pl] = c
     if not (r["scope"] == "general" or re.match(r"^market:\S+$", r["scope"])):
         p.append(f"{where}: scope {r['scope']!r} is neither general nor market:<name>")
@@ -776,7 +778,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         p.append(f"{where}: two or more platforms hold it, and it gives no basis")
     if r.get("status") == "established" and not established_ok(r, roles):
         p.append(f"{where}: established, but no group of standard, link or declared meaning names two or more holders "
-                 f"counted within their role (roles.tsv), Salla or Zid among them where either holds it")
+                 f"counted within their role (roles.tsv)")
     if M.bases(r["basis"]) and set(M.bases(r["basis"])) == {"role"} and r.get("status") == "established":
         p.append(f"{where}: a row whose only basis is role is never established")
     if (r.get("status") == "open" or want == "open") and not r["closes_by"]:

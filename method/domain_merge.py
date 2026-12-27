@@ -52,8 +52,8 @@ December), computed by compute_status() from the cells, the basis and `meanings`
   inferred      every group of the basis is `role`;
   established   one group whose basis is standard, link or declared meaning names two or more of the holders counted
                 within their role (a holder is any how held but `not held` and `absent from a complete list at its
-                commit`; its role, below), meanings `same`, and that group names Salla or Zid wherever either holds the
-                item. Holders in other groups count as holding; the basis lists them;
+                commit`; its role, below; not realized through an extension or outside the platform), and meanings `same`.
+                Holders in other groups count as holding; the basis lists them;
   absent        no platform holds it, and one or more is absent from its complete list: known, so no closes_by;
   open          otherwise (check_domain.py requires its closes_by).
 `meanings` (`same`, `differ` or `conflict`) is the agent's reading, required wherever two or more platforms hold the
@@ -102,6 +102,11 @@ HOW_HELD = ["stated in a complete list", "stated on a page", "seen in an instanc
             "absent from a complete list at its commit", "not held"]
 PRESENT = {"stated in a complete list", "stated on a page", "seen in an instance", "observed in a delivery or a run"}
 ABSENT = "absent from a complete list at its commit"
+# How a platform realizes an item it holds another way (briefs/DR-domain-design.md, section 15): a cell's optional
+# third part. A holder realized through an extension or outside the platform holds the slot, not the item, and isn't
+# counted toward established.
+REALIZED = ["elsewhere in its model", "computed", "an extension it names", "outside the platform"]
+NOT_COUNTED_REALIZED = {"an extension it names", "outside the platform"}
 ALIGNING = {"standard", "link", "declared meaning"}
 MEANINGS = ["same", "differ", "conflict"]
 HUBS = {"PAY": "money", "ORD": "the order", "CAT": "products and variants", "INV": "inventory and locations",
@@ -148,10 +153,22 @@ def item_id_re(f):
     return re.compile(rf"^{PREFIX[f]}-([A-Z]{{3}})-(\d+)$")
 
 
+def realized(v):
+    """A cell's how realized, its third part where that part is one of REALIZED; else None (held as the item itself)."""
+    rest, sep, last = (v or "").rpartition(" | ")
+    return last.strip() if sep and last.strip() in REALIZED else None
+
+
 def cell(v):
-    """(value, how held) of a platform cell, or None where it isn't `<value> | <how held>` with a listed how-held."""
+    """(value, how held) of a platform cell, or None where it isn't `<value> | <how held>` with a listed how-held,
+    optionally followed by ` | <how realized>` (REALIZED). Only a listed how realized is read as one, so a value that
+    holds " | " parses as it did before the third part existed."""
     if " | " not in (v or ""):
         return None
+    if realized(v):
+        v = v.rsplit(" | ", 1)[0]
+        if " | " not in v:
+            return None
     value, how = v.rsplit(" | ", 1)
     return (value.strip(), how.strip()) if how.strip() in HOW_HELD else None
 
@@ -298,13 +315,14 @@ def role_of(row, roles):
 
 
 def counted_holders(row, holders, roles):
-    """(the holders counted toward established, those not: outside the row's role and not meeting its exception)."""
+    """(the holders counted toward established, those not: outside the row's role and not meeting its exception, or
+    realized through an extension or outside the platform, which holds the slot and not the item)."""
     role = role_of(row, roles)
-    if role is None:
-        return list(holders), []
     counted, outside = [], []
     for p in holders:
-        if p in role["witnesses"] or (p == role["except"] and EXCEPTIONS[p](row)):
+        if realized(row.get(p, "")) in NOT_COUNTED_REALIZED:
+            outside.append(p)
+        elif role is None or p in role["witnesses"] or (p == role["except"] and EXCEPTIONS[p](row)):
             counted.append(p)
         else:
             outside.append(p)
@@ -312,12 +330,12 @@ def counted_holders(row, holders, roles):
 
 
 def establishing_group(groups, holders):
-    """The first group of the basis that establishes the row: its basis standard, link or declared meaning, two or more
-    of the holders in it, and Salla or Zid in it wherever either holds the item; else None."""
-    regional = [p for p in ("salla", "zid") if p in holders]
+    """The first group of the basis that establishes the row: its basis standard, link or declared meaning, and two or
+    more of the holders in it; else None. (Until 27 December it also required Salla or Zid in the group wherever either
+    held the item, a rule with no measure behind it: briefs/DR-domain-design.md, section 15.)"""
     for b, ps in groups or []:
         mine = [p for p in ps if p in holders]
-        if b in ALIGNING and len(set(mine)) >= 2 and (not regional or any(p in mine for p in regional)):
+        if b in ALIGNING and len(set(mine)) >= 2:
             return b, ps
     return None
 
@@ -327,7 +345,8 @@ def compute_status(row, roles=None):
     of 14 December), first rule that holds: disputed (meanings conflict); varies (meanings differ, or one platform holds
     it and another is absent from its complete list); inferred (every group of the basis is role); established (one
     group of standard, link or declared meaning names two or more holders counted within their role (`roles`, from
-    read_roles(); none given, every holder counts), Salla or Zid among them wherever either holds it, and meanings
+    read_roles(); none given, every holder counts; a holder realized through an extension or outside the platform
+    never counts), and meanings
     same); absent (no holder, one or more absent from its list); open (otherwise). A malformed cell gives
     undecided:cells, a basis not in groups undecided:basis, which check_domain.py names."""
     how, holders, absent = presence(row)
@@ -679,8 +698,9 @@ def write_example(domain=DOMAIN, to=None):
              "- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` "
              "(groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or "
              "more hold it, each holder is in exactly one group. The row is established when one group of `standard`, "
-             "`link` or `declared meaning` names two or more holders counted within their role, Salla or Zid among them "
-             "wherever either holds it, and `meanings` is `same`; inferred when every group is `role`.",
+             "`link` or `declared meaning` names two or more holders counted within their role, none of them realized "
+             "through an extension or outside the platform, and `meanings` is `same`; inferred when every group is "
+             "`role`.",
              "- **Roles** (`roles.tsv`): a row's role is the one listing its record, else its hub. Toward `established` "
              "a holder counts only where it is one of its role's witnesses, or meets the role's exception (WooCommerce "
              "on a platform-operated service's row: every WooCommerce evidence entry from WooPayments, its REST routes "

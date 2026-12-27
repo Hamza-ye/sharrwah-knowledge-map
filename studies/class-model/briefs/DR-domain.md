@@ -49,8 +49,8 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 - **Columns and values.** `parts/_template/EXAMPLE.md` gives one correct row per file, every closed column's literal values, the evidence form, and the rule that a cited item appears word for word in its platform's cell.
 - **Left empty in this run:** `vp_id`, `binding_time` and `settled_when`.
 
-**The design's rules you apply** (`studies/class-model/briefs/DR-domain-design.md`, sections 3 and 4, quoted):
-- **Cells.** "one cell per platform: `<the platform's own value> | <how held>`. How held is one of:
+**The design's rules you apply** (`studies/class-model/briefs/DR-domain-design.md`, sections 3, 4 and 15, quoted):
+- **Cells.** "one cell per platform: `<the platform's own value> | <how held>`, or `<the platform's own value> | <how held> | <how realized>` where the platform realizes the item another way than as the item itself". How held is one of:
   - stated in a complete list;
   - stated on a page;
   - seen in an instance;
@@ -60,6 +60,14 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 - **Absence.** A cell may say "absent from a complete list at its commit" only by citing one of the lists in `studies/class-model/domain/select/complete-lists.tsv` that doesn't name the item. "Absence from an answer is not absence from the platform."
   - A list is complete only within its `bound`: `platform`; `surface: <what>`, that surface only; `per file`, the one file your key cites; `one store` or `one persona`, which never supports absence. Cite for absence only a list whose `ruling` is the coordinator's.
   - Search the list for the item under any name the platform uses. An item held under another name is held.
+- **How realized** (section 15). Where a platform holds the item another way than as the item itself, its cell's third part is one of:
+  - "`elsewhere in its model`: a stored item of the platform's own model holds it, under another name or in another place: a field, record, setting, template, plan or set of states, whoever writes it, apps included. A document that renders a stored record is held where the record is";
+  - "`computed`: no stored item holds it: the platform calculates it from other items when needed";
+  - "`an extension it names`: an app or extension does it, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough";
+  - "`outside the platform`: a service outside the platform, named on its pages, that it hands the item to".
+
+  The value names where, from what, or which. "A page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning." If no kind fits, say so in `notes.md` and leave the cell held without a third part: the coordinator adds the case to the list.
+- **Before a cell reads "not held"** (step 6a). Read the evidence repository's own guides and organization for the topic first, then search for the item in the platform's own words as well as the domain's. "A miss of a search in the domain's words is not an absence." Your run sheet names the route for each platform. For each cell you leave "not held", write a line in `studies/class-model/domain/review/not-held-reads.tsv` (id, platform, the places you read).
 - **Where fields come from.** "A record's fields come from its platform's admin or merchant API reference." The theme engine, App Functions, the storefront, an instance or a delivery are evidence "for an event, or for a view of the record".
 - **The bases,** a closed list:
   - "`standard`: both platforms name the same external list, such as ISO 4217";
@@ -69,13 +77,13 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 
   Only the first three can make a row established.
   - **The basis names its platforms, one group per basis:** `declared meaning: shopify, salla; role: zid`. Each holder is named in exactly one group.
-  - **Established** needs one group of standard, link or declared meaning that names two or more holders, and that group names Salla or Zid wherever either holds the item.
+  - **Established** needs one group of standard, link or declared meaning that names two or more holders. "A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established".
   - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`.
   - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
   - **Never join two platforms' items because their names look alike** (this brief's own rule).
 - **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty, with one exception below.
 - **A platform that contradicts itself.** Where one platform's own sources state different values for one item, cite every one of them in its cell and in the evidence, and say so in the row's text and in `notes.md`. Write `meanings` `conflict`, even if it is the row's only holder. Never cite one value and leave the other.
-- **Naming the class's items.** "they are named from what the platforms declare in common, with Salla or Zid read beside Shopify, as the extent's anchor read both; they are never named from the deepest extract alone". In `notes.md`, give the count of your record's class items that Shopify alone holds.
+- **Naming the class's items.** "They are named from what the platforms declare in common. A platform is matched to an item on declared meaning, never on a name alone." An existing item's name stays, unless you find it misleads: then say so in `notes.md`, and the coordinator renames it, keeping its id.
 - **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted." Give that count in `notes.md`.
 - **What the records rarely state.** Write a state only where an enum, a field or a statement names it. Write a move (`from → to`) only where a record or a statement states that move: an enum's order is not a sequence. Write `fired_by`, an actor or an authority only as a source states it; otherwise leave `fired_by` empty and write the authority as `not stated`. A relation's cardinality, an owner, a reason, or how a match is made is written only as a source states it. An answer that needs any of these, where none is stated, says "not stated" for that platform.
 - **Qualities.** Commitments, bounds, attestations, and how data is kept, as stated on your records, go in `qualities.tsv`. `rules.tsv` keeps only the class's own rules and bounds.
@@ -93,7 +101,6 @@ Your run sheet lists the questions. They are the coordinator's. Answer each in t
 - Run `python3 -I method/check_domain.py --part studies/class-model/domain/parts/<record id>` for each of your records, and fix every failure.
 - In each record's `notes.md`, list:
   - the identifiers you used;
-  - the class items Shopify alone holds;
   - the count of extract rows left at their keys;
   - every reading you made (each `role` basis, each `meanings`, each record's root types), so the review can check them;
   - any record you propose.

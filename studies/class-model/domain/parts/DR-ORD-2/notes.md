@@ -41,13 +41,13 @@ CM-ORD-001 (the line, DRF-ORD-60 to DRF-ORD-72), CM-ORD-002 (editing lines, DRA-
 - **Question 6:** DRR-ORD-18; a cart line's quantity limits (DRR-ORD-19, WooCommerce).
 - **Question 7:** a line holds nothing of cash on delivery in these records: not stated.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-72, DRF-ORD-73, DRF-ORD-74, DRF-ORD-75, DRR-ORD-18, DRR-ORD-19.
+- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-72, DRF-ORD-75, DRR-ORD-18, DRR-ORD-19. DRF-ORD-73 and DRF-ORD-74 are established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15).
 
 ## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
 
 - DRF-ORD-68: Shopify's custom attributes taken out; Salla's options cited by `options[].name` and `options[].product_option_id`, whose descriptions name size and colour; `declared meaning: salla, zid`, `same` (still established).
 - DRF-ORD-61: Zid in role, the reason in `shape` (still established on Shopify, Salla and WooCommerce).
-- DRF-ORD-73, DRF-ORD-74: WooCommerce's descriptions put it in the `declared meaning` group (still open: Salla holds and is in role).
+- DRF-ORD-73, DRF-ORD-74: WooCommerce's descriptions put it in the `declared meaning` group (established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15); Salla's cell, in role, is read again in the migration).
 
 ## Sweep, 14 December
 

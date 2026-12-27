@@ -260,9 +260,39 @@ def main():
     check("a basis per holder group: two own descriptions agree, a third holder seen only in an instance by role: established",
           st(shopify=f"a | {S}", salla=f"b | {S}", zid=f"c | {I}", basis="declared meaning: shopify, salla; role: zid",
              meanings="same"), "established")
-    check("MUST NOT establish: the aligning group holds neither Salla nor Zid, though Salla holds it",
+    # The Salla-or-Zid guard is removed (briefs/DR-domain-design.md, section 15, 27 December): it had no measure behind
+    # it, and held 9 rows at open. This test enforced it until then, and now checks it is gone.
+    check("the aligning group holds neither Salla nor Zid, though Salla holds it by role: established (guard removed)",
           st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {S}",
-             basis="declared meaning: shopify, woocommerce; role: salla", meanings="same"), "open")
+             basis="declared meaning: shopify, woocommerce; role: salla", meanings="same"), "established")
+    # How a platform realizes an item it holds another way: a cell's optional third part (section 15).
+    E, X, OUT = "elsewhere in its model", "an extension it names", "outside the platform"
+    check("a realized cell parses as its value and how held, and gives how it is realized",
+          (M.cell(f"Order.taxLines | {S} | {E}"), M.realized(f"Order.taxLines | {S} | {E}")),
+          (("Order.taxLines", S), E))
+    check("MUST NOT read as realized: a last part that is not one of the kinds (a value holding ' | ')",
+          (M.cell(f"a | b | {S}"), M.realized(f"a | b | {S}")), (("a | b", S), None))
+    check("MUST NOT parse: a realization with no how held", M.cell(f"a | {E}"), None)
+    check("a holder realized elsewhere in its model counts toward established",
+          st(shopify=f"a | {S} | {E}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"),
+          "established")
+    check("MUST NOT establish: one of two holders realized through an extension it names",
+          st(shopify=f"a | {S} | {X}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"), "open")
+    check("MUST NOT establish: one of two holders realized outside the platform",
+          st(shopify=f"a | {S} | {OUT}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"), "open")
+    check("MUST FAIL the check: a realized cell that is not held",
+          has(C.check_row("fields", row("fields", id="DRF-PAY-1", record="DR-PAY-1", shopify=f"- | not held | {E}"),
+                          {"DR-PAY-1"}, None, False), "only a held cell is realized"), True)
+    # Every cell the merged files hold parses as it did before the third part existed.
+    def old_cell(v):
+        if " | " not in (v or ""):
+            return None
+        value, how = v.rsplit(" | ", 1)
+        return (value.strip(), how.strip()) if how.strip() in M.HOW_HELD else None
+    merged, _ = M.merge(M.DOMAIN)
+    cells = [r.get(pl, "") for f in M.ROW_FILES for r in merged[f] for pl in M.PLATFORMS]
+    check(f"every one of the merged files' {len(cells)} cells parses as before",
+          [v for v in cells if M.cell(v) != old_cell(v)], [])
     check("MUST NOT establish: an aligning group of one holder, the rest by role",
           st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning: salla; role: shopify", meanings="same"), "open")
     check("two hold it, neither Salla nor Zid holds it: established (where held)",
