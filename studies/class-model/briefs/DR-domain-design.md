@@ -1,4 +1,4 @@
-# The domain's records: their design, for the coordinator (12 December 2026, revised after inspection; changed on 27 December, section 15)
+# The domain's records: their design, for the coordinator (12 December 2026, revised after inspection; changed on 27 December and revised after its inspection, section 15)
 
 **What this is.** The design of `PLAN.md`, Stage 4A, "The domain's records, before GM" (the founder, 12 December; `founder-decisions.tsv`).
 - **Inspected before anything runs.** It was inspected (`studies/class-model/inspection-DR.md`, 18 findings). This version takes every finding. Section 14 says where each one went.
@@ -113,7 +113,7 @@ Only the first three can make a row established. Every join on a field of kind m
 0. **Step 0, the matrix, by script.** It covers section 2, one level down. It decides the capture requests (section 8).
 1. **The skeleton of every record, by script, before any agent.** For each record and platform: its root types, relations, state enums, topics and scopes. This is cheap. It gives every record its relation targets, and it makes the measure on money representative.
 2. **Extraction, by script** (`method/domain_extract.py`), surface by surface:
-   - **Shopify:** from the type's row in `items.jsonl` at the registry's default folder, and from `method/schema_type.py` for full descriptions;
+   - **Shopify:** from the type's row in `items.jsonl` at the default capture of the API version the row cites (`2026-10@2026-11-10` for `2026-10`; `2027-01` is another version, not a newer capture of it), and from `method/schema_type.py` for full descriptions;
    - **Salla:** `docs-operations`' components and scopes, with `docs-dataschemas` as a cross-check;
    - **Zid:** its held OpenAPI pages, with the same code;
    - **instances and deliveries:** the JSON path, the type as seen, an example, and the file and pointer;
@@ -126,7 +126,7 @@ Only the first three can make a row established. Every join on a field of kind m
 3. **The record's extent.** The agent names the record's root types (a reading, reviewed). The script reaches one hop from them, with connections and payload wrappers unwrapped. Deeper types come in only through a field of kind relation, money or state. The agent sets `cap_ids` from the statements that name the record's own identifiers exactly (types, topics, scopes, paths), and the review checks them.
 4. **The model's own statements, by agent,** selected by `method/domain_statements.py` (settled on 12 December, after its first run matched mostly ordinary words). It takes:
    - the evidence rows whose statements name the record's identifiers exactly, where an identifier that is also an ordinary word (Order, Market, Payment…) matches only in code form;
-   - for Salla and Zid, every evidence row of the record's capabilities. They are the regional witnesses, their identifiers rarely appear in statements, and the rule of two needs them;
+   - for Salla and Zid, every evidence row of the record's capabilities, because their identifiers rarely appear in statements;
    - for BigCommerce and WooCommerce, every evidence row of the part's capabilities, and for Shopify every concern-map and landed-subject statement of them (rule (b′), `all platforms (b')`: the founder's go of 13 December, after money's review found the first two rules took none of BigCommerce's statements). Shopify's held-pass entries stay selected by identifier: its schema is read instead, and PAY alone holds 3,528 of them.
    - The rest are counted as misses, per platform and capability.
 5. **Alignment and statement, by agent.** The agent aligns the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted. The agent then states the rules, bounds, events, extension points, settings and actors, each with its evidence.
@@ -137,7 +137,7 @@ Only the first three can make a row established. Every join on a field of kind m
    - the cells of the record's areas that hold nothing where an extract holds an item.
 
    This is the omission control the plan moved here (Stage 4A).
-6a. **Before a cell reads "not held": the platform's own organization, then its own words** (section 15, "How a counterpart is reached"). The agent reads where the platform places the topic: for Shopify, the help center's manual tree under it (`method/sh_access.py tree`) and the schema type it names (`method/schema_type.py`); for the others, their reference's own navigation. Then it looks the item up in the words the platform uses there (`method/sh_access.py lookup` for Shopify). A miss of a lookup in the domain's words is not an absence. Absent stays what a complete list shows.
+6a. **Before a cell reads "not held": the repository's own guides, then the platform's own words** (section 15, "How a counterpart is reached"). A miss of a search in the domain's words is not an absence. Absent stays what a complete list shows.
 7. **The check, by script** (`method/check_domain.py`):
    - **Keys resolve by structure,** not by searching the whole source:
      - Shopify: in observed-sh's own citation form (`PLAN.md`, section 6, Evidence: the row's `at`, `--in` the field or value, and its sha256), checked by observed-sh's `capture/check.py --cite`;
@@ -245,8 +245,9 @@ A record, or a mechanism, is done when:
 
 | Risk | Control |
 | --- | --- |
-| The comparison under-reads Shopify (F2, measured: 41 of 50 sampled "not held" cells have a Shopify counterpart) | Each cell records how the platform realizes the item; an absence only after the platform's own organization and words are read (step 6a); matching on declared meaning, never names |
-| A need only one reference serves is lost | Every platform's realization is kept in its cell; "varies" names no default; the clean-room comparison (`STATE.md`, queue item 1c) |
+| The comparison under-reads Shopify (F2; in a sample, 41 of 50 "not held" cells have a counterpart, one reader's readings) | Each cell records how the platform realizes the item; an absence only after the repository's guides and the platform's words are read (step 6a); matching on declared meaning, never names |
+| A row is established while a holder's meaning is read only by role (the 9 rows the removed guard held) | Their Salla and Zid cells are read for declared meaning in the migration's first part; where a meaning differs, the row varies |
+| Anything an app could do is read as held | A holder realized through an extension or outside the platform isn't counted toward established (section 15) |
 | A script misreads a source | Extract counts equal the sources' own; keys resolve by structure; a test that must fail |
 | Joins on similar names | The closed list of bases; `role` can't establish; every money, state and relation join is reviewed |
 | Scope creeps past the founder's nine, or shrinks below them | The nine are fixed by the founder's decision; checkout and the owner are inside them (the order, the store); step 6 lists candidate omissions |
@@ -265,8 +266,8 @@ A record, or a mechanism, is done when:
 4. Rows live in the class's model, in part files merged by script, not in a separate document.
 5. A subject's statements of what the platforms do land on these rows, and its register keeps Sharrwah's rulings.
 6. The founder's four axes are held in `references.tsv` as a lens the founder can revise. *Decided by the founder, 12 December:* the platforms witness by role on these axes, and what Shopify and Salla share stays the class's (`founder-decisions.tsv`). On how a platform runs stores, the platform-operated references are the witnesses. On commerce concepts, all five are. Rows name the platforms behind each item, and no count decides.
-7. *27 December:* each cell records how a platform realizes an item it holds another way, on the closed list of section 15.
-8. *27 December:* the status no longer requires Salla or Zid in the establishing group. The naming rule that read them beside Shopify, and the count of items Shopify alone holds, are removed (section 15).
+7. *27 December:* each cell records how a platform realizes an item it holds another way, on section 15's list, and a holder realized through an extension or outside the platform isn't counted toward established.
+8. *27 December:* the status no longer requires Salla or Zid in the establishing group. The reading rule that required them among the platforms read, the naming rule that read them beside Shopify, and its count of items Shopify alone holds are removed (section 15).
 
 ## 13. Open questions, each with a proposed answer
 
@@ -299,52 +300,69 @@ A record, or a mechanism, is done when:
 
 ## 15. The change of 27 December: realization, and three rules removed
 
-**Why** (`STATE.md`, risk F2). Three rules were added on 31 October to keep Shopify's shape from becoming the class's. No measure stood behind them. The measure taken since points the other way.
-- **The comparison under-reads Shopify.** In a sample of 50 of the 813 rows where Shopify was "not held" while another platform held the item, 41 have a Shopify counterpart: 82%, between 69% and 90% (`domain/review/shopify-not-held-sample.md`). 12 were held directly and missed, and 29 were held another way. 8 of the 12 direct misses were in the help center only.
-- **Words are the cause.** A lookup in the domain's words finds the expected Shopify item in the first 10 results for 3 of 27 development rows and 2 of 20 held-out rows. In Shopify's own words, 16 of the 18 held-out misses rank in the first 20 (`inspection-access.md`).
-- **The rules' own effect.** The status guard holds 9 of 1,960 rows at open that would otherwise be established: DRF-CAT-24, DRF-CAT-30, DRF-ORD-33, DRF-ORD-73, DRF-ORD-74, DRF-ORD-76, DRF-ORD-551, DRF-ORD-554, DRA-STO-104. The naming rule and the count measure nothing about the class.
-- `PLAN.md`, section 9: a method rule that changes where agents look, what counts as held, or how an item is named rests on a measure on this work's evidence. These three have none, so they go. The realization column and step 6a rest on the measures above.
+Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 12 findings; taken in `inspection-DR2-taken.tsv`).
 
-**How realized.** Svahnberg, van Gurp & Bosch (2005) classify how a product line realizes a variation; schema matching names the matches that are not one element to one element (Rahm & Bernstein 2001). The kinds below are those the sample's 29 "held another way" rows show (`shopify-not-held-sample.tsv`, column `shopify_way`; *the coordinator's reading of that column*). The list is closed. An agent that meets a case none fits reports it, and the coordinator adds it to this list with the case.
+**Why** (`STATE.md`, risk F2). Three rules were added on 31 October to keep Shopify's shape from becoming the class's, with no measure behind them. The measure taken since points the other way.
+- **The comparison under-reads Shopify.** In a sample of 50 of the 813 rows where Shopify was "not held" while another platform held the item, 41 have a Shopify counterpart: 82%, 69% to 90% (`domain/review/shopify-not-held-sample.md`). Counting its three loosest readings as unclear, 76%, 63% to 86%. 12 were held directly and missed, and 29 held another way. The readings are one reader's, unchecked.
+- **The domain's words find little of Shopify.** The access layer's lookup, asked in the domain's words, finds the expected item in the first 10 results for 3 of 27 development rows (`access/recall-development.tsv`, at `87610fdb`) and 2 of 20 held-out rows. Asked in Shopify's words, 16 of the 18 held-out misses rank in the first 20 (`inspection-access.md`); that is an upper bound, since the words came from each row's own evidence. *A reading:* words are one cause of the misses.
+- **The rules' own effect.** The status guard holds 9 of 1,960 rows at open that would otherwise be established: DRF-CAT-24, DRF-CAT-30, DRF-ORD-33, DRF-ORD-73, DRF-ORD-74, DRF-ORD-76, DRF-ORD-551, DRF-ORD-554, DRA-STO-104 (recomputed by the inspection from the code). The reading rule and the naming rule measure nothing about the class.
+- `PLAN.md`, section 9: a method rule that changes where agents look, what counts as held, or how an item is named rests on a measure on this work's evidence. These three have none, so they go.
 
-| Kind | What it means | Examples in the sample |
+**The three rules, and every place they stand:**
+- the reading rule's clause, "one of them Salla or Zid where held": `PLAN.md`, Stage 4A;
+- the naming rule, with its count of the items Shopify alone holds: this design (sections 1, 3 and 11) and `DR-domain.md`;
+- the status guard: `method/domain_merge.py` (`establishing_group`), `method/check_domain.py`, and the test that enforces it in `method/test_domain_check.py` ("MUST NOT establish: the aligning group holds neither Salla nor Zid"), which is inverted;
+- the same clause as the fitness test's E3 (`architecture/fitness-test.md`, `architecture/fitness-recomputed.md`), marked under revision there and re-derived in `STATE.md`'s queue item 1b.
+
+**How realized.** Where a platform holds an item another way than as the item itself, its cell records how, as a third part. The kinds follow schema matching, which names matches that are not one element to one element, a value computed from others among them (Rahm & Bernstein 2001), and product line engineering's split between the platform's own assets and what binds to it through its extension points (Pohl, Böckle & van der Linden 2005).
+
+| Kind | What it means | The value names |
 | --- | --- | --- |
-| `another field` | another field or relation of the same record holds it | DRF-ORD-102 (`Order.taxLines`), DRR-PAY-54 (`MoneyBag`) |
-| `another record` | a different record holds it | DRA-STO-36 (`FulfillmentEvent`), DRE-CFG-1 (`Shop`), DRF-STO-7, DRT-MKS-16, DRR-ORD-506 |
-| `derived` | computed from other items, not stored | DRE-EXT-26, DRF-ORD-105, DRF-ORD-106, DRF-CUS-3, DRS-MKT-9 |
-| `a setting` | a store or market setting | DRR-ORD-31, DRA-PAY-11 |
-| `a template` | an editable template | DRT-ORD-504 |
-| `a plan` | a plan, or a plan's state | DRF-INV-17, DRS-CFG-4 |
-| `an app` | an app, the platform's own or a partner's, through the extension contract; the value names it | DRX-CHN-2, DRF-CHN-19, DRR-ORD-16, DRF-INV-8, DRT-INV-5, DRA-EXT-20, DRA-STO-125 |
-| `an outside party` | a service outside the platform it hands to | DRA-STO-3 |
-| `another bound` | a different limit | DRR-CAT-36 |
-| `another status axis` | a separate set of states | DRS-ORD-11, DRS-ORD-14 |
-| `stated only` | stated in the platform's help, with no field | DRS-PAY-27 |
+| `elsewhere in its model` | another field, record, setting, template, plan or set of states of the platform's own model holds it | where |
+| `computed` | the platform derives it from other items and stores no item for it | from what |
+| `an extension it names` | an app or extension point that the platform's own pages name for this item, its own (such as Flow) or a partner's. That an app could do it is not enough | which |
+| `outside the platform` | a service outside the platform, named on its pages, that it hands the item to | which |
 
-- **Realization doesn't decide the status.** The status is computed as before, from cells, basis and meanings. A realization through `an app` or `an outside party` is aligned by `role`, unless the platform's own pages declare the item's meaning.
-- **It feeds the variability readings:** how each platform serves an item is counted there as a measure (`STATE.md`, queue item 1).
+- **Not kinds:** a page that states the item with no field is how it is held ("stated on a page"), and a different limit or value of the same item is a difference of meaning.
+- **The coordinator's classification of the sample's 29 rows:**
+  - `elsewhere in its model` (18): DRA-PAY-11, DRA-STO-125, DRA-STO-36, DRE-CFG-1, DRF-INV-17, DRF-CHN-19, DRF-ORD-102, DRF-STO-7, DRF-CUS-3, DRR-ORD-31, DRR-ORD-16, DRR-PAY-54, DRR-ORD-506, DRT-ORD-504, DRT-MKS-16, DRS-ORD-14, DRS-CFG-4, DRS-ORD-11;
+  - `computed` (4): DRE-EXT-26, DRF-ORD-105, DRF-ORD-106, DRS-MKT-9;
+  - `an extension it names` (4): DRA-EXT-20, DRX-CHN-2, DRF-INV-8, DRT-INV-5;
+  - `outside the platform` (1): DRA-STO-3;
+  - not a realization (2): DRR-CAT-36, another limit; DRS-PAY-27, stated on a page.
+- **Measured before it is used.** A second reader, who sees only these definitions and the 29 rows, classifies them blind. Agreement is measured as Cohen's kappa (Cohen 1960). The list is used if agreement is at least substantial, kappa 0.61 or more (Landis & Koch 1977). Otherwise it is revised and measured again before the agents read.
+- **How it bears on the status.** A cell with a realization counts as held, and its meaning is read as any holder's. A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established, as a holder outside its role isn't (section 3). The platform holds the slot, not the item. 5 of the sample's 29 are such.
+- **How a cell parses.** The third part is read as how realized only where it is one of the four kinds; otherwise the cell parses as today. A test checks that every existing cell parses as before, the 36 with " | " inside their value among them.
+- **It feeds the variability readings:** how each platform serves an item is counted there (`STATE.md`, queue item 1).
 
-**How a counterpart is reached** (step 6a). It runs Shopify's organization first, then Shopify's words, because the measure above shows that the domain's words miss and Shopify's find. observed-sh is read through its own guides and registry (`studies/class-model/access/reading-guide.md`).
+**How a counterpart is reached** (step 6a). First, each evidence repository's own guides and organization (`CLAUDE.md`), then the item searched in the platform's own words as well as the domain's.
+- Shopify: `studies/class-model/access/reading-guide.md`, the help center's manual tree (`method/sh_access.py tree`), the schema type the topic names (`method/schema_type.py`), and `method/sh_access.py lookup`.
+- Salla: observed-sa's `README.md` and `docs/READING.md`, then its Merchant API reference (`docs-operations`).
+- Zid and BigCommerce: other-product-class's guides, and this repository's held runs.
+- WooCommerce: the release's REST controllers and source, through `method/held_index.py` and `method/corpus_search.py`.
+- *A hypothesis until measured:* the order. The migration's first part records, for each counterpart found, the route that found it, and a second reader checks a seeded sample of its "not held" verdicts.
+- What was read for each "not held" cell goes in `domain/review/not-held-reads.tsv` (id, platform, the places read). The checker requires a line for every "not held" cell the migration writes.
+
+**Names are kept.** An item's name is a label, and matching is on declared meaning. A name made under the removed naming rule stays, unless the migration finds it misleads; then it is renamed, and its id kept.
 
 **The migration.** No row stays under the rules removed (`PLAN.md`, section 9). In order:
-1. **The status rule, by script.** `establishing_group` loses its Salla-or-Zid clause, in `method/domain_merge.py` and `method/check_domain.py`, with a test that must fail if the clause comes back. The statuses are recomputed. Measured: 9 rows move from open to established.
-2. **Newer captures, by script.** Of the 1,103 keys in 759 rows that cite a superseded folder, the 947 holding the same value and the 48 that moved are re-cited at the newer folder (`access/newer-captures.tsv`, `newer_key`). The 108 that changed, in 95 rows, are re-read in step 4.
-3. **This repository's own captures, by script first.** 777 rows cite 19 runs in `evidence/product-class/runs/`. Where observed-sh, observed-sa or other-product-class holds the same bytes, by sha256, the key is re-cited there. The rest are listed and stay cited here. The count found is measured before any agent reads.
-4. **Shopify's "not held" cells, by agents.** 811 cells by today's merge, read through step 6a, each written held (with how realized), absent from a complete list, or not held with what was read. The 95 rows with a changed newer capture are read in the same pass. The rows that architecture's decisions rest on go first (`architecture/depends.tsv`, through `method/domain_impact.py`), so that GM's counts move earliest.
-5. **The other platforms' "not held" cells, sampled first.** Today: Salla 1,059, Zid 1,312, BigCommerce 1,647 and WooCommerce 1,562. A seeded sample of 50 per platform, read as step 4 reads Shopify's, decides whether a full pass is needed for that platform. The founder sees the samples' rates before any full pass runs.
-6. **The brief, the template and the checker change together** (`DR-domain.md`: its status, naming and reporting lines; the cell's third part in `method/domain_merge.py`'s parser and in `method/check_domain.py`). The brief is inspected before step 4 runs (`PLAN.md`, section 3).
-7. **The counts measured again,** and a seeded sample of the migrated rows reviewed by an agent that made none of them.
+1. **The tools first,** together: the parser's third part and the four kinds, the status without the clause, and the realized holder's count in `method/domain_merge.py` and `method/check_domain.py`; the inverted test; the new tests that must fail without each change; the checker's `not-held-reads.tsv` line; and `DR-domain.md`'s status, naming and reporting lines. The brief is inspected before step 6 runs (`PLAN.md`, section 3).
+2. **The statuses recomputed.** 9 rows move from open to established. The clause is removed from `PLAN.md` Stage 4A, and E3 is marked under revision.
+3. **Newer captures, by script.** Of the 1,103 keys in 759 rows that cite a superseded capture, the 947 holding the same value and the 48 that moved are re-cited at the newer capture (`access/newer-captures.tsv`, `newer_key`). The 108 that changed, in 95 rows, are re-read in step 6.
+4. **This repository's own captures, by script.** 777 rows cite 19 runs in `evidence/product-class/runs/`. A cited file is matched in observed-sh, observed-sa or other-product-class by the file's sha256 (not the key's, which is of the value), and by its URL where both state one. 31 of the 336 cited files share their bytes with another, so a file that matches more than one home file is matched by URL, or stays cited here and is listed. The count matched is measured before any agent reads.
+5. **The kinds measured:** the second reader's blind classification, and kappa.
+6. **Shopify's "not held" cells, by agents.** 811 by today's merge, through step 6a, each written held (with how realized), absent from a complete list, or not held with its line in `not-held-reads.tsv`. The 95 rows with a changed capture, and the 9 rows' Salla and Zid cells, are read in the same pass. The rows architecture's decisions rest on go first (`architecture/depends.tsv`, through `method/domain_impact.py`). The first part, 50 rows, is measured before the rest.
+7. **The other platforms' "not held" cells, sampled first.** Today: Salla 1,059, Zid 1,312, BigCommerce 1,647 and WooCommerce 1,562. A seeded sample of 50 per platform, read as step 6 reads Shopify's, decides whether that platform needs a full pass. The founder sees the samples' rates before any full pass runs.
+8. **The counts measured again,** and a seeded sample of the migrated rows reviewed by an agent that made none of them.
 
-**Cost** (`PLAN.md`, section 8; estimated as requests times the measured cost of a request, about 280,000 tokens on the access layer's rounds, or from a measured rate a row):
-- this design's inspection: at most 25 requests, about 7 million;
-- steps 1 to 3: the coordinator's scripts, a few million;
-- step 6's brief inspection: at most 25 requests, about 7 million;
-- step 4: the sample read 50 rows for 5.8 million, about 116,000 a row, without the access layer, so 811 cells come to about 94 million at that rate. Its first part, 50 rows, is measured before the rest runs. If that part passes this estimate, it comes to the founder with a re-planned route;
-- step 5's samples: 200 rows, about 23 million at the same rate;
-- step 7's review: at most 25 requests, about 7 million.
+**Cost** (`PLAN.md`, section 8). Each estimate states its base. The rate a request on this work's agents, measured on 26 and 27 December, ran from about 130,000 tokens (a short re-check) to 296,000 (a long build).
+- step 1's brief inspection, step 5's second reader, step 6's check of "not held" verdicts, and step 8's review: at most 25, 10, 15 and 25 requests, about 7, 2, 4 and 7 million;
+- steps 1 to 4: the coordinator's scripts and edits, a few million;
+- step 6's first part, 50 rows: 3 to 8 million. Its bases disagree: the sample's own estimate of 1.5 to 2.5 million, never measured, and the 5.8 million `STATE.md` recorded for it on 15 December, whose transcript isn't held here. The first part's measure sets the rest. At 50 rows for 3 to 8 million, the 811 come to about 50 to 130 million;
+- step 7's samples: 200 rows, about 12 to 32 million at the same rate.
 
-That is about 140 million before any full pass of step 5, which the samples decide.
+That is about 85 to 195 million before any full pass of step 7, which the samples decide. **The stop rule:** a step whose first part passes its estimate's top comes to the founder with its measure and a re-planned route before the rest runs.
 
-**Done when:** no row carries the removed clause's effect; every key citing a superseded folder is re-cited or re-read; every Shopify "not held" cell is read through step 6a; the samples of step 5 are reported; `method/check_domain.py` passes; and the counts are measured again.
+**Done when:** no row carries a removed rule's effect; every key citing a superseded capture is re-cited or re-read; every Shopify "not held" cell is read through step 6a, with its line where it stays not held; the kinds' agreement is measured; the samples of step 7 are reported; `method/check_domain.py` passes; and the counts are measured again.
 
-**What this removes or weakens:** the three rules' guard against one platform's shape becoming the default. **Its risk:** a need only another reference serves is lost. **Where that risk goes:** to every platform's realization kept in its cell, to "varies" naming no default, and to the clean-room comparison (`STATE.md`, queue item 1c).
+**What this removes or weakens:** the three rules' guard against one platform's shape becoming the default. **Its risks:** a row established while a holder's meaning is read only by role, which step 6 reads for the 9 rows; anything an app could do read as held, which the count rule above prevents; a need only another reference serves lost, which every platform's realization in its cell, "varies" naming no default, and the clean-room comparison (`STATE.md`, queue item 1c) guard.
