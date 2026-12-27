@@ -239,3 +239,110 @@ The word counts (456, 337, 290, 395, 235) hold by `wc -w`, headings included.
 I cannot see my token count. **Assumption:** a rough estimate from the work done (the script read once, about 90 tool calls, outputs mostly kept short) is 8 to 12 million tokens, within the brief's estimate.
 
 **Measured by the coordinator** (`method/count_tokens.py` on this inspection's transcript, 27 December): 31.3 million tokens over 119 requests. That is past the brief's estimate of 8 to 15 million and its stop line of 20 million, and the assumption above is wrong.
+
+## Re-check, 27 December
+
+**What this is.** The re-check of IA-1, IA-3, IA-4 and IA-5 (`studies/class-model/briefs/IN-access-recheck.md`) against the corrected layer at `87610fdb` (the repository at `33f95c48`; `git diff 87610fdb 33f95c48` changes no file of `method/` or `studies/class-model/access/`), with the built extract, `same-value-places.tsv` and `lookup.sqlite` in the working tree, and observed-sh at `b22c71ed10` read from git objects. I made none of the layer and none of its corrections. Scripts and scratch copies are under `/tmp/claude-0/s/175695490003/scratchpad/recheck/` (not kept). Every figure is a fact measured by them at those commits unless marked **reading** or **assumption**.
+
+**The inspector's scripts, and what I changed in my copies.**
+- `newer6.py` became `ia1.py`. It now reads the cited key at its own commit (`newer6.py` read both folders at `b22c71ed10`), matches by identity (a type's name, a member's name within its list, a route's `id` at any depth) instead of by position, adds the outcome "moved", and runs over every row before drawing the sample.
+- `fid.py` became `fid2.py` and `cov.py` became `cov2.py`. In both, only the paths to the registry and to the inspector's `git ls-tree` dump were made absolute.
+- `sample.py`'s uniform draw became part of a single pass over the extract (`ia45.py`).
+- New scripts: `ia45.py` (every item, every folded place, the index's tables), `ia3.py` and `fin.py` (older captures), `ia4.py` (origins against observed-sh's statements) and `look.py` (printed lookups).
+
+| Finding | Verdict | Measurement |
+| --- | --- | --- |
+| IA-1 | Fixed | 0 rows "not there". My own resolver agrees with all 1,103 outcomes and finds the 7 router keys by route id. The seeded sample agrees 20 of 20 |
+| IA-3 | Fixed | No listing pairs items. All 28,773 items of the superseded router builds can be reached, and so can all 64,799 items of the superseded folders |
+| IA-4 | Fixed | Each item states an origin. None of the four mislabelled forms states platform alone. 2,911 sampled items agree with observed-sh's own statements, and none differs |
+| IA-5 | Fixed | Of all 1,180,642 folded places, 0 differ in value from the item shown. Each place is listed in a file the output names, by line range |
+
+### IA-1: fixed
+
+- **The table.** `newer-captures.tsv` has 1,103 rows: 947 same, 48 moved, 108 changed and 0 not there. Of them, 1,096 cite `admin-graphql-schema/2026-10`, read in `2026-10@2026-11-10`. The other 7 cite `admin-router`, read in `admin-router-versions/router-f8fd1f4a1052`.
+- **All rows, by my own resolver.**
+  - Each cited key holds at its own commit (1,103 of 1,103, sha256).
+  - Each `newer_key` holds at `b22c71ed10` and is the item I matched by identity (1,103 of 1,103).
+  - My outcome equals the tool's in every row: 947 same, 48 moved, 108 changed. The 48 moves are the 48 that IA-2 counted.
+- **The sample.** Seed 20261227, drawn by outcome. All 20 agree, each matched in both folders:
+  - same (7): DRS-ORD-39, DRT-PAY-8, DRS-ORD-507, DRR-ORD-28, DRT-CNT-6, DRE-INV-9 and DRE-CAT-2;
+  - moved (6): DRF-ORD-69, DRF-ORD-60, DRF-INV-45, DRF-MKS-6, DRF-ORD-518 and DRF-ORD-62;
+  - changed (7): DRA-CNT-1, DR-INV-3, DRF-PAY-26, DR-PAY-5, DRF-ORD-68, DRE-CNT-4 and DRF-CAT-21.
+- **The 7 router keys that IA-1 found false.** DRT-ORD-24, DRR-CFG-5, DRR-CNT-10, DRA-CNT-1, DRA-CUS-4, DRA-EXT-21 and DRA-EXT-25 are each found by route id, as exactly one route of `router-f8fd1f4a1052`. The routes are `packing-slips`, `settings:plan:shop_plus_self_renewals`, `content:parent`, `metafield-definitions:definition-create`, `customer:bulk-edit`, `notification-settings:webhooks` and `apps:development_enable`. All 7 are now "changed". What that word means for them is IR-1.
+
+### IA-3: fixed
+
+- **No pairing.**
+  - What `lookup()` returns has no older-capture listing. Each result carries `rank`, `structure`, `file`, `group`, `pointers` and `unlisted`. Each pointer carries `default`, `key`, `origin`, `origin_from`, `quotes`, `same_value_at`, `same_value_places` and `score`.
+  - The index folds two places only by `same_value()`: their structure, unit, origin, trail, member key and value bytes, with no position.
+  - Of the 1,180,642 folded places, 50,240 are in superseded folders. All 1,180,642 hold the value of the item shown (IA-5, below).
+- **The inspector's example.** `lookup "agentic external account"` shows `unstable@2026-10-31` `/data/__schema/types/1710` and `/types/28` as pointers of their own, with nothing paired with them.
+- **Reachability.**
+  - The 13 superseded router folders hold 28,773 items of the extract:
+    - 14,311 are pointers in the index, each printed as "an older capture" with its registry default;
+    - 14,462 are folded into a shown item of identical value, each a line of `same-value-places.tsv`;
+    - none is neither.
+  - Across all 17 superseded folders: 64,799 items, of which 14,559 are indexed and 50,240 listed.
+  - 34 route ids are held only in superseded builds, by my count: every object with a string `id`, at any depth of a build's rows, at `b22c71ed10`, less the default build's. For each of the 34, an indexed item of a superseded build matches the id as a full-text phrase.
+  - `lookup "document-templates list"` ranks a pointer into `router-02c37587751a` first, marked with its default `no: …router-f8fd1f4a1052`.
+- **A discrepancy I did not reconcile.**
+  - The inspection counted 55 such ids and named `draftOrders:new` among them. By my measure, `draftOrders:new` is in the default build.
+  - **Reading:** the two counts define a route differently, and the inspection does not state its definition. Either way, every item of the older builds can be reached.
+- **The guide.** `reading-guide.md` now states that an older capture's item "is its own pointer, marked with its registry default", and that "nothing pairs it with another item" (lines 21 and 78).
+
+### IA-4: fixed
+
+- **The origin field.** Every item carries `origin` (`extract.meta.json`, its `by_form`). The extract holds 4,344,067 items. The inspected build held 4,343,880; the difference is the 187 new `meta` items (`meta.json` title and caption).
+- **The four forms IA-4 found mislabelled, over every item:**
+  - records: 591,454 state capture and rule, 754 capture, and 12 rule;
+  - index tables: 37,700 state platform, capture and rule, by column, and 815 agent and capture, and 729 capture and rule;
+  - run records: 26,148 state capture;
+  - renderings: 20,560 state rule.
+  None of them states platform alone.
+- **Against observed-sh's own statements at `b22c71ed10`.** I drew 3,000 items, seed 20261228, uniform over 4,344,067. My own reading of each file's statement was:
+  - a view's `meta.json` `contract.fields`, each field's origin, else `*`;
+  - an index table's sidecar `index/<table>.meta.json` `schema.fields`;
+  - READING's rules for a capture's records, run records and renderings ("ours: a reading of the source by the extractor", READING lines 135-136).
+
+  On that reading, 2,911 items agree and none differs: 2,441 views, 410 records, 27 index-table lines, 20 renderings and 13 run records. Not checked: 89 items, each stated as platform (77 verbatim copies, 8 step texts and 4 sources).
+- **The output.** `print_lookup` prints each pointer's origin with where it was read. For example, `index/run-notes.tsv` lines print "capture: run_id; agent: note", and `index/visits.tsv` lines print "platform: route_id, lang, translations; capture: …; rule: …". An index table's group is printed "(no structure: <file>)", no longer "runs".
+- **The inspector's own example.** The DR-ORD-8 query, "VAT invoices", no longer ranks `index/structure-notes.tsv` in its top 10, so that pointer was not printed again.
+
+### IA-5: fixed
+
+- **No place of a different value is folded.** I compared every line of `same-value-places.tsv`, 1,180,642 places, with its shown item, each value written as my own compact JSON, with a whole row's `at` set aside. 0 differ. Among them are the inspection's examples: `pricing-page-data` (4,281 places), `shop-request-details` (149) and `admin-betas` (838), each with 0 differing. The inspection found 841,443 of 1,747,616 places differing.
+- **Every folded place is listed.**
+  - The file's 1,180,642 place keys are distinct. Each is an item of the extract, and none is also a shown key.
+  - The extract's 4,344,067 items are the 3,163,425 indexed plus those 1,180,642.
+  - In the index, `folded` has 1,180,642 rows, and the 298,479 rows of `places` sum to 1,180,642.
+  - Each `places` row's line range is exactly one block of the file, sharing one shown key (298,479 of 298,479). In 500 rows drawn with seed 5, the block's shown key names the indexed item's file and sha256 (500 of 500).
+  - The file's `default` column equals each place's own (1,180,642 of 1,180,642).
+- **The output names them all.** `print_lookup` prints "the same value at N other place(s), each listed at same-value-places.tsv La-Lb", with no cap of 10. For example, `pricing-page-data`'s `/ca/pricing` row prints 9 places at L797699-L797707.
+
+### What the inspection found holding, after the fixes
+
+- **Fidelity.** The inspector's `fid.py` (only a path changed) on the 3,000 items of seed 20261228 found 3,000 that hold, 0 failures and no duplicate `at`.
+- **Keys.** 4,344,067 keys, none duplicated, all pinned at `b22c71ed10`. Every part's sha256 and item count equal `extract-parts.tsv`.
+- **Coverage, by the inspector's `cov.py`.** 630 default folders are extracted, 2 are excluded, and there are 0 problems. 12,476 files are read and 1,145 left out (it was 12,289 and 1,332: the 187 `meta.json` now read for their title and caption). 172 files are read with 0 items, as before. The one orphan is `structures/README.md`, and all 17 older folders are present.
+- **Not re-run:** the test suite, recall, the tree rebuild and the `domain_keys.py` check.
+
+### New problems
+
+- **IR-1 (minor). The 7 router keys' "changed" compares the output of two extractors.**
+  - **The cited rows.** The rows at `e4984072`/`3cae5171` were written by that commit's `capture/structure-router.mjs`. It adds `parent`, `position` and `array_offset` (its lines 61 and 122), and holds a function as `{function: true, imports: […]}` (lines 9 and 70).
+  - **The newer build.** Its contract at `b22c71ed10` holds a function as `{"$expr": its source text}` and nests a route's children.
+  - **DRR-CNT-10 (`content:parent`).** Every field both rows hold is the same: `eligibility`, `icon`, `id`, `path`, `resource`, `section`, `sliceId` and `sliceName`. The only differences are `position` and `array_offset`, written by the old extractor, and `children`, the new nesting. The row is still "changed".
+  - **The other 6.** Each differing field is function-valued (`loader`, `component`, `action`, `titleLoader`, `form`) and held in the two encodings, besides fields only the old extractor writes. DRT-ORD-24's detail, for example, is "only in the cited: parent, position, array_offset, model, action, component".
+  - **Reading:**
+    - The chunk names inside those values differ (e.g. `RenewOverviewPage-5fa04283…` against `RenewOverviewPage-dc8c0a630d9…`), so the build's code did change.
+    - Nothing the 7 routes state as title, path, section or eligibility differs.
+    - The error leads to re-checking, never to hiding a change, and the `detail` column names the fields.
+  - **What would remove it:** compare only the fields both shapes hold in the same encoding, or state "differs only in the capture's shape". Fixing it is not this re-check's job.
+- **IR-2 (minor; it predates the corrections). `newer`'s last summary line calls every cited id "changed".**
+  - **What it prints:** "1103 key(s) in 759 domain row(s) cite a superseded folder; fed to domain_impact.py: 759 changed id(s), 67 decision(s) rest on them".
+  - **What it counts:** the union over every key, the 947 "same" included (`changed |= I.by_key(x[3], every)`, already at line 1220 of `2e7f19d0`'s and of `0321e9bd`'s `sh_access.py`).
+  - **The measured figure** is on the line above it: 95 ids, with 53 decisions resting on them. An agent reading the last line would take 759 ids as changed and 67 decisions as affected.
+
+### Tokens
+
+**Assumption:** I cannot see my count. At about 17 tool calls and the brief's rate of about 280,000 tokens a request, that is about 5 million, within the brief's 7 million.

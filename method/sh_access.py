@@ -1579,7 +1579,7 @@ def newer(domain=None, reg_data=None, commit=COMMIT, quiet=False):
         print("outcomes in the newer folder: " + "; ".join(f"{v} {k}" for k, v in sorted(Counter(x[6] for x in out)
                                                                                         .items())))
         print(f"{len(out)} key(s) in {len({x[0] for x in out})} domain row(s) cite a superseded folder; fed to "
-              f"domain_impact.py: {len(changed)} changed id(s), {len(keys)} decision(s) rest on them"
+              f"domain_impact.py: {len(changed)} cited id(s), whatever their outcome, {len(keys)} decision(s) rest on them"
               + (": " + "; ".join(keys) if keys else ""))
     return out
 
