@@ -1,1 +1,51 @@
 id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
+DRA-EXT-52	absent		missed	missed	missed	none		The Dev Dashboard's scope list names no webhooks scope; the topic enum states instead the scope each topic requires (customers/enable: read_customers).
+DRA-MKS-2	held as itself		found	missed	found	tree	country and language selectors; automatic redirection	Shopify matches a first visit to a market by IP and lets the buyer switch with the selectors; no setting of how the first selection is made is stated.
+DRA-STO-109	held another way	elsewhere in its model	found	missed	missed	tree	Notifications (a settings permission)	No webhook permission of its own: the admin makes webhooks under Settings > Notifications, which the Notifications settings permission gates (a reading).
+DRA-STO-18	absent		missed	missed	missed	none		The admin's permission tree names no permission for store-defined order statuses; Shopify's order statuses are fixed enums.
+DRA-STO-23	absent		missed	missed	missed	none		The permission tree names no order-assignment permission, though Order.staffMember and the admin's Assign staff member action exist.
+DRE-CFG-2	absent		missed	missed	missed	none		The topic enum has channels/delete but no topic for a channel or its settings changing.
+DRE-CUS-10	absent		missed	missed	missed	none	one-time code	Customers sign in with a one-time code, but the topic enum names no topic for requesting one.
+DRE-CUS-19	held as itself		missed	found	found	schema	customer account enabled, disabled	Shopify fires two topics, one when an account is enabled and one when it is disabled, not one on any change of login access per channel.
+DRE-MKS-6	absent		missed	missed	missed	none		The topic enum names no price list topic, though PriceList and its mutations exist.
+DRE-ORD-5	absent		missed	missed	missed	none		No topic for restoring an order; a Flow help note states deleted orders can’t be restored.
+DRE-ORD-527	held another way	elsewhere in its model	missed	found	found	schema	fulfillment canceled	A fulfillment's cancellation reaches an app only through the general fulfillments/update topic (a reading: its description does not name cancellation).
+DRF-CFG-2	not held		missed	missed	missed	none	plan requirement	Pages state that a feature depends on the plan, but no setting carries the feature it depends on.
+DRF-EXT-3	not held		missed	missed	missed	none	externalHandle	PaymentsAppConfiguration holds the merchant's handle at the provider, the other direction; no identifier the platform assigns the provider is stated.
+DRF-MKS-8	held another way	elsewhere in its model	missed	missed	found	lookup	tax registration; Tax number	The tax number is set per country or region of tax collection in the tax settings, not on the market.
+DRF-ORD-28	held as itself		found	missed	found	tree	expiry date; Expired	A pending payment has an expiry date set by the provider, after which the payment status becomes Expired; no order field holds it.
+DRF-ORD-528	not held		missed	missed	missed	none	Cash on Delivery (COD)	COD is a manual payment method on the order; no amount for the carrier to collect is held on a fulfillment.
+DRF-ORD-555	held as itself		found	found	found	tree	carrier-calculated rates; participant	A zone's method can be a participant whose carrier calculates its rates, with the merchant's fixed or percentage fee.
+DRF-ORD-572	held as itself		missed	found	found	schema	the app that creates a carrier service	The carrier service belongs to the app that created it, as the update mutation states; DeliveryCarrierService has no app field.
+DRF-ORD-96	held another way	an extension it names	found	missed	found	tree	Shopify Order Printer	Invoices are printed by Shopify Order Printer, which Shopify's pages name; that its invoice number is the order number is a reading.
+DRF-PAY-29	held as itself		found	missed	found	tree	Shopify Collective; the retailer owes you	Shopify Collective states the amount a retailer owes its supplier per order; no field naming the order is stated.
+DRF-PAY-56	not held		missed	missed	missed	none	billing account balance	The billing account balance for Shopify's own charges is stated, but no movement with its amount; ShopifyPaymentsBalanceTransaction is the sales balance (DRF-PAY-20).
+DRF-PAY-58	not held		missed	missed	missed	none	billing account balance	One billing account balance is stated; no movement names a wallet it moves.
+DRF-PAY-68	held as itself		found	found	found	tree	activated; account verification	One boolean for a completed setup (activation follows verification, account-setup L85); the bank account status is DRF-PAY-38's.
+DRF-STO-15	held as itself		found	missed	found	tree	Store status	The admin shows a store status (Active) and pages describe pausing and deactivating a store; the Admin API's Shop has no status field.
+DRF-STO-3	held as itself		found	missed	found	tree	business registration number	Shopify Payments verification documents must show the business registration number (stated per country; Latvia cited).
+DRF-STO-35	held as itself		found	missed	found	tree	users; organization	Users are held for the organization and for each store.
+DRR-CFG-4	held as itself		found	missed	found	tree	bills; primary payment method	Bills, the plan's included, are paid automatically from the primary payment method.
+DRR-EXT-28	not held		missed	missed	missed	none	filter	WebhookSubscription.filter (DRF-EXT-18) is stated with no bound on topics; a library changelog says filters are required for metaobjects webhooks, a different rule.
+DRR-EXT-46	not held		missed	missed	missed	none	access token	A payments app gets its access token by OAuth like any app; nothing states who creates a token for processing a payment.
+DRR-ORD-12	not held		missed	missed	missed	none		No order status hands an order to a carrier; carrier pickups are scheduled from shipping labels.
+DRR-ORD-3	held as itself		found	found	found	tree	mark as paid	Marking paid records a payment transaction; no status move or stock reduction is stated for it.
+DRR-ORD-517	not held		missed	missed	missed	none	fulfillment priority	Shopify assigns orders to locations by priority and routing rules, not to carriers.
+DRR-PAY-24	held as itself		found	missed	found	tree	settlement time	A settlement time, varying by country and risk level, passes before captured funds can be paid out.
+DRR-PAY-53	held as itself		found	missed	missed	tree	store currency	Changing the store currency relabels prices without converting the amounts.
+DRR-STO-20	not held		missed	missed	missed	none		No security level, idle sign-out or single-browser rule for staff is stated.
+DRR-STO-4	held as itself		missed	missed	found	lookup	supported countries; eligibility	Eligibility for Shopify Payments rests on the business's region being supported, not on a permission to make payments.
+DRR-STO-6	held as itself		found	missed	found	tree	owner; director	Owners are verified at 25% or more, and directors where no owner qualifies or in the UK; no manager at 0% is stated.
+DRS-CHN-1	not held		missed	missed	missed	none		Channel has no active or status field; a channel is present while its app is installed.
+DRS-ORD-520	not held		missed	missed	missed	none		No creating or created state apart from FulfillmentStatus.PENDING, which DRS-ORD-519 holds for Salla's pending.
+DRS-PAY-14	not held		missed	missed	missed	none	held until the order is shipped	Shopify Collective holds a supplier's funds until the order ships; no approval by the partner is stated.
+DRT-CUS-18	held another way	elsewhere in its model	found	found	found	tree	store policies	The privacy policy is a store policy linked in the checkout footer; no text for registration forms is stated.
+DRT-CUS-7	held as itself		found	found	missed	tree	hCaptcha	hCaptcha, on by default, guards login and other forms; ShopFeatures.captcha also states it.
+DRT-CUS-9	held as itself		found	missed	missed	tree	restrict access	A B2B store can be restricted to logged-in B2B customers, without a full login wall.
+DRT-MKS-21	not held		missed	missed	missed	none		No setting obliges the store to use the markets' pricing.
+DRT-ORD-14	not held		missed	missed	missed	none		Orders carry a staff member (Order.staffMember) and the admin can assign one, but no automatic assignment rule is stated.
+DRT-ORD-5	held as itself		found	missed	found	tree	cancellation rules	Cancellation rules govern when a customer may request to cancel unfulfilled items; no window in hours or list of statuses is stated.
+DRT-ORD-505	held another way	an extension it names	missed	missed	found	lookup	Purchase shipping label (Flow)	Shopify Flow, which Shopify's pages name, can buy a label automatically; no setting lets carriers issue one.
+DRT-ORD-515	held as itself		found	found	found	tree	delivery dates; delivery promise	Delivery dates are a setting; the help center states them available on the Basic, Grow, Advanced and Plus plans.
+DRT-ORD-519	not held		missed	missed	missed	none		Order routing assigns locations, not carriers.
+DRT-ORD-9	held, no kind fits		found	found	found	tree	restock	Restocking is an option of each cancellation, not a setting by status: no kind fits a per-call option.

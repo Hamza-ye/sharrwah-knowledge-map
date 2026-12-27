@@ -31,7 +31,7 @@ CM-ACC-003 (several stores under one owner: every row).
 - Salla: the user's accounts are merged under one email (DRR-STO-34); the stores a user can sign in to are DR-STO-3's (DRF-STO-24).
 - BigCommerce: a store belongs to an account (DRF-STO-14), which holds its stores and its users and each store's users (DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35); an app's account scopes read the account and its stores (DRA-EXT-62) and read, add, update or remove its users (DRA-EXT-65), both of DR-EXT-5.
 - Zid: not stated. WooCommerce: a multisite network (record cell).
-- Open rows: DRA-STO-10, DRA-STO-11, DRF-STO-34, DRF-STO-35, DRR-STO-33, DRR-STO-34, DRR-STO-35, DRR-STO-36.
+- Open rows: DRA-STO-10, DRA-STO-11, DRF-STO-34, DRR-STO-33, DRR-STO-34, DRR-STO-35, DRR-STO-36.
 
 ## Where "not stated" is written
 

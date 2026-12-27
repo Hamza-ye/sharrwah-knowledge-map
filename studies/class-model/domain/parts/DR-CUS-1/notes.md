@@ -92,7 +92,7 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Not changed, noted in shape:** DRF-CUS-3 (Shopify, WooCommerce) and DRF-CUS-5 (WooCommerce) hold the city or phone only inside the customer's addresses, DRF-CUS-2.
 - **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-4 and DRF-CUS-5.
 - **Added:** DRA-CUS-6, the shopper's cookie consent set through BigCommerce's REST Storefront API with no scope (064 L11); DRX-CUS-5, BigCommerce's server-side sign-in with a private token (020 L25, sources-2), by role beside Shopify's.
-- DRE-CUS-19 is cited by statement BC-S-0204 now; BigCommerce stays its only holder.
+- DRE-CUS-19 is cited by statement BC-S-0204 now; BigCommerce was its only holder until Shopify's re-read of 27 December added CUSTOMERS_ENABLE and CUSTOMERS_DISABLE (`role: bigcommerce, shopify`, `differ`: two topics on an account enabled or disabled, against one on any change of a channel's login access).
 
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
