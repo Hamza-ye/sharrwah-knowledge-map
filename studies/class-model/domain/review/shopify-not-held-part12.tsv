@@ -1,0 +1,41 @@
+id	file	part	status	pointer
+DRA-EXT-51	actors	DR-EXT-5	open	
+DRA-EXT-53	actors	DR-EXT-5	open	
+DRA-EXT-62	actors	DR-EXT-5	open	
+DRA-EXT-63	actors	DR-EXT-5	open	
+DRA-EXT-64	actors	DR-EXT-5	open	
+DRA-EXT-68	actors	DR-EXT-5	open	
+DRR-EXT-38	rules	DR-EXT-5	open	
+DRR-EXT-39	rules	DR-EXT-5	open	
+DRR-EXT-40	rules	DR-EXT-5	open	
+DRR-EXT-42	rules	DR-EXT-5	open	
+DRR-EXT-43	rules	DR-EXT-5	open	
+DRR-EXT-45	rules	DR-EXT-5	open	
+DRR-EXT-48	rules	DR-EXT-5	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant.md#4-455| sha256:55e9c361b8f116a04aaebbacd2159e5e555ba62f58c3c3b90e7754445d657218
+DRA-PAY-3	actors	DR-PAY-2	open	
+DRF-PAY-56	fields	DR-PAY-2	open	
+DRF-PAY-58	fields	DR-PAY-2	open	
+DRF-PAY-59	fields	DR-PAY-2	open	
+DRF-PAY-60	fields	DR-PAY-2	open	
+DRR-PAY-11	rules	DR-PAY-2	open	
+DRR-PAY-16	rules	DR-PAY-2	open	
+DRR-PAY-18	rules	DR-PAY-2	open	
+DRR-PAY-9	rules	DR-PAY-2	established	
+DRS-PAY-12	states	DR-PAY-2	open	
+DRS-PAY-14	states	DR-PAY-2	open	
+DRA-STO-123	actors	DR-STO-4	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/users/roles/permissions/settings-permissions.md L48-L55 sha256:5b7c670a56a97a619b7d982bfe0797e9bfe711a24c22f0423deecf24c87843e7
+DRA-STO-29	actors	DR-STO-4	open	
+DRA-STO-36	actors	DR-STO-4	open	
+DRA-STO-45	actors	DR-STO-4	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/users/roles/permissions/pos-permissions.md L338-L339 sha256:4bbaf78ad4c1bf3c46a10c8183b89063d059694f4e1c1efd13a3888bf52bfddb
+DRA-STO-82	actors	DR-STO-4	open	
+DRA-EXT-6	actors	DR-EXT-3	open	
+DRR-EXT-10	rules	DR-EXT-3	open	
+DRX-EXT-9	extensions	DR-EXT-3	open	
+DRF-CFG-1	fields	DR-CFG-1	open	
+DRF-CFG-2	fields	DR-CFG-1	open	
+DRX-CFG-1	extensions	DR-CFG-1	open	
+DRF-ORD-541	fields	DR-ORD-6	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/2804 --in /fields/12 sha256:b01f7dca7bc1fa2df35fb9a48a5087d087008fadcc9e979ed18524ca5d9464d9
+DRR-ORD-530	rules	DR-ORD-6	open	
+DRR-ORD-526	rules	DR-ORD-4	open	
+DRT-ORD-522	settings	DR-ORD-4	open	
+DRR-EXT-28	rules	DR-EXT-4	open	

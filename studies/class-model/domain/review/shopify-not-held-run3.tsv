@@ -4,19 +4,13 @@ DRA-EXT-29	held in another row		missed	not read	not read	other	collections	Shopi
 DRA-EXT-48	held in another row		missed	not read	not read	other	read_orders	Order transactions are read under read_orders, which DRA-EXT-4 holds with its transactions; write_orders is DRA-EXT-34 (held in DRA-EXT-4).
 DRA-EXT-49	held another way	elsewhere in its model	missed	not read	missed	other	the Shop resource corresponding to the access token	No scope names the shop's information; QueryRoot.shop, read with schema_type.py, returns the Shop resource of the access token used, its business and store settings.
 DRA-EXT-50	held as itself		missed	not read	found	lookup	read_taxes	shopify.dev's access scopes page names read_taxes for TaxAppConfiguration and TaxSettings; the Dev Dashboard's list does not show it.
-DRA-EXT-51	not held		missed	not read	missed	none		read_own_subscription_contracts exists, but the row's item is known only by Salla's name, so joining it would rest on a name alone.
-DRA-EXT-53	not held		missed	not read	missed	none		Shopify's app extensions are deployed in app versions and turned on or off by the merchant in Settings > Apps; no scope lets an app manage them.
 DRA-EXT-54	held another way	elsewhere in its model	missed	not read	found	lookup	offline access token	Offline access is a type of access token in Shopify's own shopify_app library, not a scope.
 DRA-EXT-59	held in another row		missed	not read	not read	other	read_shipping, write_shipping	read_shipping and write_shipping are DRA-EXT-40's (held in DRA-EXT-40).
 DRA-EXT-60	held in another row		missed	not read	found	lookup	customerAccessTokenCreate; unauthenticated_write_customers	The Storefront API signs a customer in with customerAccessTokenCreate, under unauthenticated_write_customers, which DRA-EXT-55 holds (a reading) (held in DRA-EXT-55).
 DRA-EXT-61	held in another row		missed	not read	not read	other	write_payment_sessions, write_payment_gateways	A payments app's scopes, write_payment_sessions and write_payment_gateways, are DRA-EXT-19's (held in DRA-EXT-19).
-DRA-EXT-62	not held		missed	not read	missed	none		Listing an organization's stores is a CLI command (shopify store list), not an app scope.
-DRA-EXT-63	not held		missed	not read	missed	none		appInstallations lists the calling app's own installations, not the apps of an account.
-DRA-EXT-64	not held		missed	not read	missed	none		No scope lets an app read or cancel the store's plan subscription.
 DRA-EXT-65	held as itself		missed	not read	found	lookup	read_users; StaffMember	read_users reads StaffMember only, on Shopify Plus or Advanced stores and for finance embedded apps, with no write or delete.
 DRA-EXT-66	held in another row		missed	not read	missed	other	businessEntities	QueryRoot.businessEntities, read with schema_type.py, names no scope, and DRF-STO-12 already holds it (held in DRF-STO-12).
 DRA-EXT-67	held another way	elsewhere in its model	missed	not read	found	lookup	the staff member making the API request	No scope is named: the currentStaffMember query returns the staff member making the API request.
-DRA-EXT-68	not held		missed	not read	missed	none		Shopify holds no credit notes for orders (DR-ORD-8), and no scope names them.
 DRA-EXT-70	held in another row		missed	not read	not read	other	app-owned metafields; MetafieldAdminAccess.PRIVATE	Metafields an app owns are reached only by that app, through their definition's access, which DRA-CNT-12 holds; no scope gives an app other apps' metafields (held in DRA-CNT-12).
 DRE-EXT-25	absent		missed	not read	missed	none		WebhookSubscriptionTopic names no topic for an app's settings; its app topics are uninstall, scopes, subscriptions and one-time purchases.
 DRE-EXT-26	held in another row		missed	not read	not read	other	APP_SUBSCRIPTIONS_UPDATE; trialDays	A trial starts when the merchant approves the subscription, which APP_SUBSCRIPTIONS_UPDATE reports, in DRE-EXT-9 (a reading) (held in DRE-EXT-9).
@@ -33,16 +27,9 @@ DRF-EXT-32	held as itself		found	not read	not read	tree	install and uninstall hi
 DRF-EXT-34	held in another row		missed	not read	not read	other	AppInstallation.accessScopes	What an app's credential may do is the scopes granted to its installation, DRF-EXT-24 (a reading) (held in DRF-EXT-24).
 DRF-EXT-35	held in another row		missed	not read	not read	other	currentStaffMember	The user a request acts for is the staff member currentStaffMember returns, written in DRA-EXT-67 (a reading) (held in DRA-EXT-67).
 DRR-EXT-37	held in another row		missed	not read	not read	other		The row itself names DRR-EXT-19, Shopify's approval of restricted scopes (held in DRR-EXT-19).
-DRR-EXT-38	not held		missed	not read	missed	none		Shopify states the merchant approves an app's charges, not that the app is activated only once a plan is paid.
-DRR-EXT-39	not held		missed	not read	missed	none		No Shopify source read states when the platform records an installation.
-DRR-EXT-40	not held		missed	not read	missed	none		Shopify tells merchants not to share their login credentials, a rule on the merchant, not on apps.
 DRR-EXT-41	held as itself		found	not read	not read	tree	custom app	A custom app installs only in stores of the same organization, not in stores granted access one by one.
-DRR-EXT-42	not held		missed	not read	missed	none		No Shopify source read states how an app's settings are replaced.
-DRR-EXT-43	not held		missed	not read	missed	none		Merchants review apps on the App Store, but no source read states a wait after installing.
 DRR-EXT-44	held as itself		missed	not read	found	lookup	identity verification	Shopify gates two other partner actions on identity verification, not an app's publication.
-DRR-EXT-45	not held		missed	not read	missed	none		No Shopify source read types apps by how they authenticate.
 DRR-EXT-47	held in another row		missed	not read	not read	other		Shopify restricts scopes to apps with a legitimate use for the data, DRR-EXT-19 (a reading) (held in DRR-EXT-19).
-DRR-EXT-48	not held		missed	not read	missed	none		A custom app installs in stores of one organization, but no source read states credentials that reach every store of an account.
 DRS-EXT-11	held in another row		missed	not read	not read	other	installed	An installed app has no status of its own: it is installed or not, App.installation, DRF-EXT-29 (held in DRF-EXT-29).
 DRS-EXT-12	held in another row	the same item	found	not read	not read	tree	uninstall	Settled after the second reader's disagreement: Shopify's only item for an inactive app is its uninstalled state, which DRS-EXT-16 holds (The help center states an app is deactivated by uninstalling it.)
 DRS-EXT-13	held in another row		missed	not read	not read	other	AppSubscriptionStatus.PENDING	An app awaiting payment is an app charge awaiting the merchant's approval, DRS-PAY-21 (a reading) (held in DRS-PAY-21).
@@ -59,7 +46,6 @@ DRA-STO-114	held as itself		found	not read	not read	tree	View Shopify Payments p
 DRA-STO-116	absent		missed	not read	missed	none		Neither the permission tree nor the help center's store permissions names payment links.
 DRA-STO-117	held in another row		found	not read	not read	tree	Balance account	The Balance account permission is DRA-STO-115; whether Zid's wallet is that account is for review (held in DRA-STO-115).
 DRA-STO-121	held in another row		found	not read	not read	tree	automatic discounts	The Discounts permission covers automatic discounts, DRA-STO-120 (held in DRA-STO-120).
-DRA-STO-123	held in another row		found	not read	not read	tree	Manage settings	Store settings are under Manage settings, DRA-STO-79 (held in DRA-STO-79).
 DRA-STO-124	held in another row		found	not read	not read	tree	View cost	Inventory counts have no financial permission of their own; product cost is View cost, DRA-STO-52 (a reading) (held in DRA-STO-52).
 DRA-STO-126	held another way	elsewhere in its model	found	not read	not read	tree	Custom data	Metafields have no permission of their own: they take the permissions of their resource.
 DRA-STO-13	held as itself		found	not read	not read	tree	assigned company locations	The B2B permission limits a user to the orders of the company locations assigned to them, not to orders assigned to them.
@@ -70,13 +56,10 @@ DRA-STO-22	held in another row		found	not read	not read	tree	tags	Manage order i
 DRA-STO-26	absent		missed	not read	missed	none		Neither the permission tree nor the help center's store permissions names printing.
 DRA-STO-27	held another way	elsewhere in its model	found	not read	not read	tree	staff notifications; New order	Who is told of new orders is the staff notifications' recipients, a setting, not a permission.
 DRA-STO-28	held in another row		found	not read	not read	tree	sending an invoice	Manage order information covers sending an invoice, DRA-STO-16 (a reading) (held in DRA-STO-16).
-DRA-STO-29	not held		missed	not read	missed	none		No POS or store permission names an order's payment method.
 DRA-STO-32	absent		missed	not read	missed	none		Neither list names marketplace orders' customer data.
 DRA-STO-35	held in another row		found	not read	not read	tree	Buy shipping labels	Shopify Shipping's labels are Buy shipping labels, DRA-STO-34 (held in DRA-STO-34).
-DRA-STO-36	held in another row		found	not read	not read	tree	Fulfill and ship	Shipments are under Fulfill and ship, DRA-STO-33 (a reading) (held in DRA-STO-33).
 DRA-STO-39	held in another row		found	not read	not read	tree	Abandoned checkouts > Manage	Abandoned checkouts have one Manage permission, DRA-STO-38 (held in DRA-STO-38).
 DRA-STO-40	held as itself		missed	not read	found	lookup	marketing campaigns and automations	Abandoned checkout emails are sent by a marketing automation, under the permission for marketing campaigns and automations.
-DRA-STO-45	not held		missed	not read	missed	none		Shopify holds no invoice settings; packing slip and notification templates are other items.
 DRA-STO-47	held in another row		found	not read	not read	tree	Manage shipping and delivery	Shipping settings are Manage shipping and delivery, DRA-STO-46 (held in DRA-STO-46).
 DRA-STO-54	held in another row		found	not read	not read	tree	collections	Product sorting is set on collections, under Create and edit products and collections, DRA-STO-49 (a reading) (held in DRA-STO-49).
 DRA-STO-55	absent		missed	not read	missed	none		Neither list names deleted products.
@@ -85,7 +68,6 @@ DRA-STO-57	held in another row		found	not read	not read	tree	vendor	Shopify hold
 DRA-STO-59	held in another row		missed	not read	found	lookup	inventory adjustment history	The adjustment history has no permission of its own; tracking inventory is Manage inventory, DRA-STO-58 (a reading) (held in DRA-STO-58).
 DRA-STO-68	held in another row		missed	not read	found	lookup	disable a customer account	A customer account is disabled from its profile, under Create and edit customers, DRA-STO-65 (a reading) (held in DRA-STO-65).
 DRA-STO-80	held in another row		found	not read	not read	tree	Manage settings	Languages and the international sales tools need Manage settings, DRA-STO-79 (held in DRA-STO-79).
-DRA-STO-82	held in another row		found	not read	not read	tree	Manage settings	Store settings are under Manage settings, DRA-STO-79 (held in DRA-STO-79).
 DRA-STO-89	held in another row		found	not read	not read	tree	Manage settings	Store details and Brand need Manage settings, DRA-STO-79 (held in DRA-STO-79).
 DRA-STO-90	absent		missed	not read	missed	none		Neither list names working times.
 DRA-STO-91	absent		missed	not read	missed	none		Neither list names such a certificate.

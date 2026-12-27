@@ -2,7 +2,6 @@ id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
 DRA-CAT-2	held as itself		missed	not read	found	lookup	Managed Markets	Managed Markets, whose merchant of record takes an order only on its stated terms, accepts digital products only in an order that also holds a physical one.
 DRA-CAT-4	held in another row	a broader item	missed	not read	found	lookup	unauthenticated access scopes	Shopify gates reading products through the Storefront API by the unauthenticated access scopes a storefront access token delegates, held in DRA-EXT-55 (EXT-B).
 DRE-CAT-10	held in another row	a broader item	missed	not read	found	lookup	collection updated	collections/update occurs when a product is manually added to or removed from a collection (DRE-CAT-19).
-DRE-CAT-11	held in another row	a broader item	missed	not read	found	lookup	vendor	Shopify holds the brand as the product vendor (DRF-CAT-8), so a change of it is a product update, products/update (DRE-CAT-2).
 DRE-CAT-12	held in another row	a broader item	missed	not read	found	lookup		Shopify has tag topics only for customers (customer.tags_added); a product tag change is a product update, products/update (DRE-CAT-2).
 DRE-CAT-13	held in another row	a broader item	missed	not read	found	lookup		products/update occurs whenever a product is updated or its variants, which carry the price, are updated (DRE-CAT-2).
 DRE-CAT-14	held in another row	a broader item	missed	not read	found	lookup	product media	A change to a product media is a product update, reported by products/update (DRE-CAT-2); no media topic is listed.

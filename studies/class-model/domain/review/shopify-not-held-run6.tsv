@@ -69,17 +69,15 @@ DRF-EXT-7	not held		missed	not read	missed	none		The payment session request's b
 DRF-EXT-8	not held		missed	not read	missed	none		The payment session request's currency is not held; lookups: payment session request body amount currency id; payments app payment session request id gid amount currency; payment session request body group amount currency test kind.
 DRF-EXT-9	not held		missed	not read	missed	none		No channels per payment provider are stated; payment customizations hide methods by market; lookups: payment method channels availability; payments app available on sales channels; payment gateway per market.
 DRR-EXT-16	held as itself		missed	not read	found	lookup	payment gateway availability by country	The providers open to a store are filtered by its country or region.
-DRR-EXT-17	held in another row		missed	not read	found	lookup	Get approved for payments	Payments go only through approved payments apps, written in DRR-EXT-11.
 DRR-EXT-4	held as itself		found	not read	not read	tree	alongside a direct third-party payment provider	Shopify Payments and one direct third-party provider can run together, outside multi-entity setups.
 DRR-EXT-5	held as itself		missed	not read	found	lookup	Shop Pay Installments eligibility	Shop Pay Installments requires Shopify Payments and Shop Pay to be activated; what cancelling one does is not stated.
 DRR-EXT-6	held as itself		missed	not read	found	lookup		An outside provider, Authorize.net, is open only to stores in certain countries.
 DRR-EXT-7	held as itself		missed	not read	found	lookup	PaymentSessionStateRejectedReason	A payments app rejects a payment with a reason code from Shopify's enum, through PaymentSessionRejectionReasonInput.
 DRT-EXT-1	held as itself		missed	not read	found	lookup	Third-party transaction fees	The plan feature set opens outside providers to every plan, with a fee by plan.
 DRX-EXT-1	held as itself		missed	not read	found	lookup	payment session	A payments app extension names the URL Shopify sends its payment sessions to.
-DRX-EXT-8	held in another row		missed	not read	found	lookup	payments extensions	A payments app adds its method to checkout through a payments extension, written in DRR-EXT-15.
 DRE-INV-11	held as itself		missed	not read	found	lookup	default location	The merchant changes the default location; no event of its own is stated.
 DRF-INV-11	held as itself		found	not read	not read	tree		Shopify names the kinds of location on a page and holds no field for them.
-DRF-INV-17	held as itself		found	not read	not read	tree	Shopify POS	A retail location sells in person through Shopify POS.
+DRF-INV-17	held another way	an extension it names	found	not read	not read	tree	Shopify POS	A retail location sells in person through Shopify POS. Kind settled against the definitions, after the second reader's disagreement: the Location type has no such field, and the page names Shopify POS.
 DRF-INV-18	held in another row		found	not read	not read	tree	available to fulfill online orders	Whether a location serves online orders is Location.fulfillsOnlineOrders, written in DRF-INV-15.
 DRF-INV-20	held as itself		missed	not read	found	lookup	assign retail locations	Staff are assigned to retail locations for the POS app only.
 DRF-INV-21	held another way	elsewhere in its model	found	not read	not read	tree	Unavailable inventory; safety stock	Safety stock is a reason for unavailable inventory at a location, held on the inventory, not on the location.
@@ -91,7 +89,6 @@ DRT-INV-10	held as itself		found	not read	not read	tree	location limit	Several l
 DRT-INV-11	held as itself		missed	not read	found	lookup	pickup availability	A theme can show whether a product is available for pickup at the locations.
 DRT-INV-12	not held		missed	not read	missed	none		No filtering of products by the buyer's city or nearest location is stated; lookups: filter products by customer location; nearest location inventory storefront; show products available at nearest store.
 DRA-STO-2	not held		missed	not read	missed	none		Identity is verified by an ID photo and a selfie, and no government identity service is stated; lookups: government identity verification service; digital identity verification Singpass MyInfo; verify identity government ID provider.
-DRA-STO-3	not held		missed	not read	missed	none		No name on a verification request is stated; lookups: identity verification request on behalf of; verification performed by partner name; verification request sent in the name of the provider.
 DRF-STO-10	held in another row		found	not read	not read	tree	account verification is complete	The verification's outcome is ShopifyPaymentsAccount.activated, written in DRF-PAY-68.
 DRF-STO-37	not held		missed	not read	missed	none		No status of the business's place is stated; lookups: business address status verification; business location status; business premises status.
 DRF-STO-4	held as itself		missed	not read	found	lookup	Emirates ID number	The account records the representative's ID number, by country (in the UAE the Emirates ID).
@@ -100,5 +97,4 @@ DRF-STO-7	held in another row		found	not read	not read	tree	Connect a payout ban
 DRR-STO-3	not held		missed	not read	missed	none		No rule that a registration is needed only to connect payment gateways is stated; lookups: business registration number required payments; sole proprietor no registration Shopify Payments; commercial registration required to sell.
 DRR-STO-5	not held		missed	not read	missed	none		No product required before activating payments is stated; lookups: publish products before activating Shopify Payments; store must have products to apply payments; product listing requirement before payments activation.
 DRR-STO-7	held as itself		missed	not read	found	lookup	individual business type	An individual business type is limited by residence, not citizenship, and by country.
-DRS-STO-1	held in another row		found	not read	not read	tree	Submit for verification	Whether verification is complete is ShopifyPaymentsAccount.activated, written in DRF-PAY-68.
 DRS-STO-2	held as itself		found	not read	not read	tree	Submit for verification	Activation runs personal, address and identification details, business details, the statement phone, review, then submission for verification.

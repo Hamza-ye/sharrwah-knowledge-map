@@ -1,0 +1,42 @@
+id	task	call	evidence
+DRF-MKT-15	kind	an extension it names	Reading: shipping-discount.md L67-L101 names Shopify's own Checkout Blocks app (Plus) for choosing the delivery options, by title, price or type, a shipping discount applies to.
+DRF-MKT-19	kind	an extension it names	Reading: discount-types.md L1-L16 names App Store discount apps and, on Plus, Checkout Blocks for tiered and multi-step discounts, beyond the native types it lists.
+DRF-MKT-24	kind	an extension it names	Reading: payments.md L1-L3 names Shopify Collabs, an app of Shopify's own, as creating and tracking the creator's codes and commissions.
+DRF-ORD-534	kind	elsewhere in its model	Reading: the link to the shipped line is on another record, ReverseFulfillmentOrderLineItem.fulfillmentLineItem, not on Return.
+DRF-ORD-539	kind	elsewhere in its model	Reading: the location is on another record, the disposition (ReverseFulfillmentOrderDisposition.location), not on Return.
+DRF-ORD-549	kind	elsewhere in its model	Reading: a state of the order's return status (the admin label ReturnStatus.partiallyReturned) holds it, not a field of the return.
+DRR-MKT-5	kind	an extension it names	Reading: all-or-any rule sets belong to Shopify's own Checkout Blocks app, which order-discount.md L1-L25 names (Plus only).
+DRR-MKT-6	kind	held as itself	Reading: the native combination rule, stated on discount-combinations.md L1-L18: a discount combines only with the classes its own settings select.
+DRR-MKT-9	kind	held as itself	Reading: the discount's own end-date validation, held as its error code; a different limit (after the start date) is a difference of meaning.
+DRR-ORD-19	kind	elsewhere in its model	Reading: the limits are a QuantityRule record of the variant in a pricing context, not an item of the cart line.
+DRR-ORD-20	kind	held as itself	Reading: the abandonment threshold is the same rule stated on a page, with a different limit (more than 10 minutes).
+DRR-ORD-511	kind	held as itself	Reading: return-labels.md L28-L34 states which carriers offer return labels; branch drop-off is a difference of meaning.
+DRR-ORD-524	kind	held as itself	Reading: native order routing by location priority, the same rule stated on the page the evidence cites.
+DRS-MKT-7	kind	elsewhere in its model	Reading: a field for a state: the storefront cart's discount code carries a boolean, applicable.
+DRT-MKT-6	kind	an extension it names	Reading: shop-store.md L7-L9 names the Shop sales channel, Shopify's own app, which shows an active automatic discount as a banner.
+DRT-MKT-7	kind	held as itself	Reading: discount-combinations.md L106-L112 states the calculation as a fixed rule (percentages on the original subtotal): the same item, a different value.
+DRT-MKT-8	kind	elsewhere in its model	Reading: a field of another record, DraftOrder.allowDiscountCodesInCheckout, holds what the row has as a store setting.
+DRT-ORD-16	kind	an extension it names	Reading: order value limits are a feature of Checkout Blocks, Shopify's own app, which the page names.
+DRT-ORD-19	kind	held as itself	Reading: the online store's own accelerated checkout buttons, stated on the page the evidence cites.
+DRT-ORD-502	kind	held as itself	Reading: a native order routing rule, stated on the page the evidence cites.
+DRT-ORD-511	kind	elsewhere in its model	Reading: a record for a setting: the text is a ShopPolicy of type REFUND_POLICY on the shop.
+DRF-ORD-84	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/sell-in-person/shopify-pos/order-management/adding-online-cart-items-to-pos-cart.md L10-L16 sha256:40bd8c5a7fbcccb683a208a776fbb90955b916b22e30901270272ce7573c3a8c
+DRF-ORD-94	read again	agree	Tree fulfillment/managing-orders/create-orders; lookups 'draft order created by staff member', 'who created the draft order', 'staff member who created the order', 'draft order created by', 'draft order timeline staff' name no creator of a draft.
+DRR-MKT-10	read again	agree	managing-discounts.md L330-L362 states the opposite (any expired discount can be reactivated); lookups 'expired discount edit', 'can't edit an expired discount', 'reactivate expired discount' find no such bar.
+DRR-MKT-15	read again	agree	Tree discounts; lookups 'bank offer discount', 'discount for paying with a specific payment method', 'card discount payment method plan' find no counterpart.
+DRR-ORD-21	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings.md L1-L19 sha256:e0c65e2e2d5da555052808b518a4c42b57e3569f83dbfbc0168f30de47b691f7
+DRR-ORD-24	read again	agree	Tree checkout-settings; lookups 'disposable email address', 'block email address checkout', 'blocklist customer email', 'email domain blocked checkout' find no counterpart.
+DRR-ORD-530	read again	agree	Tree fulfillment/managing-orders/returns; lookups 'return reasons translated', 'return reason language storefront', 'custom return reasons translation', 'return reasons customer language', 'translate return reasons' find no counterpart.
+DRS-MKT-6	read again	agree	Tree discounts (abandoned checkout emails); four lookups on an abandoned checkout's discount code find its codes (AbandonedCheckout.discountCodes) but no pending state.
+DRT-MKT-1	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/discounts/discount-combinations.md L374-L406 sha256:8d77387fc936cf16a1b947fa248a4fcebc3930c403a7d35251a9ae501d93f942
+DRT-ORD-18	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/online-sales-channels/shop/customer-experience.md L86-L101 sha256:3e6e11e34452441cacb702736011131756e353a50c4b5f7a4f932bbcf88499d1
+DRA-ORD-12	another row	a broader item	Reading: the scope list's Draft Orders entry (write_draft_orders, read_draft_orders) gates an app's creating, reading and changing draft orders together.
+DRE-ORD-542	another row	the same item	Reading: the delivery at the key is a return's ReverseDelivery with its label and tracking, which is the return shipment as made; Shopify has no other topic for it.
+DRF-MKT-26	another row	the same item	Reading: DiscountRedeemCode.code ('The code that a customer can use at checkout') is the code's text, held on a code record the discount lists, not on the discount.
+DRF-ORD-541	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/2804 --in /fields/12 sha256:b01f7dca7bc1fa2df35fb9a48a5087d087008fadcc9e979ed18524ca5d9464d9
+DRR-ORD-504	another row	the same item	Reading: the Ship from closest location rule is one item for the setting and its rule; both rows quote one Salla sentence.
+DRS-MKT-9	another row	the same item	Reading: completedAt ('when the buyer completed the checkout') answers whether the abandoned cart, with its code, was purchased.
+DRT-MKT-2	another row	a broader item	Reading: each discount's combinesWith gates both whether several codes apply in one cart and what the discount combines with, which Salla and Zid set apart.
+DRT-MKT-3	another row	a broader item	Reading: combinesWith is set on each discount, covering what Salla sets per coupon kind (loyalty, abandoned cart) and what the other row holds.
+DRT-MKT-5	another row	the same item	Reading: usesPerOrderLimit ('The maximum number of times that the discount can be applied to an order') at one is Salla's one free item per offer.
+DRT-ORD-512	another row	a broader item	Reading: one activation, self-serve returns and cancellations (returns.md L1-L11), covers taking returns and buyers' cancellation requests; its form needs a signed-in customer, not a public one.
