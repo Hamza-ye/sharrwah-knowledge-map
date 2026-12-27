@@ -64,3 +64,54 @@ On 25 October 2026 the founder reset the work to the plan as it stood at G1, wit
 - **One pull request per milestone.** Each one closes with its milestone report, is merged into `main` with a merge commit, and gets a row here.
 - **Superseded work stays in history.** At the reset of 25 October, the work done between G1 and the reset left the working files, so that no search of them finds it. It is read at its commit. Nothing was rewritten.
 - **Named by commit, not by tag.** This session's git access can push its working branch but not tags, so the baselines are named here by commit. A session or person allowed to push tags can turn each row into one.
+
+## Removed from the working tree, 27 December 2026
+
+These 44 documents are no longer current, so they left the folders agents read (`reports/method-assessment.md`, section 4, step 1). A 45th, `architecture/plan.md`, stays, marked under change until item 1b re-derives it: `architecture/depends.tsv` traces its decisions to the domain's rows, and `method/check_domain.py` checks that trace. Each is kept at commit `1dad73be`, the last that holds them: it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/` followed by its path. A working file that cites one by its path is read at that commit; nothing here is current, and nothing here governs.
+
+| Path | Why it left |
+| --- | --- |
+| `studies/class-model/briefs/B-extent.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-review.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cat.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cfg.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-chn.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cnt.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cus.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-ext.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-inv.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-mks.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-mkt.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-money-b.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-money.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-ord.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-sto.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/E-map.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/H-held.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/H-review.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-access.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-domain-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-domain-tools.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-realization-kinds.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-run-shopify.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/M-amend.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/N-new.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/O-omission-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/O-omission.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/P-points.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/Q3-check.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/Q3-misses.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/QL-qualities-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/QL-qualities.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-dry-run.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-extent-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-extent.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/S2-held-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/S2-held.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/V-veto.md` | a brief written before the frame now under change |
+| `architecture/fitness-recomputed.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `architecture/fitness-test.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `architecture/plan-review-GM.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/GM-veto-list.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/GM.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/domain-foundation.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
