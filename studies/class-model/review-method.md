@@ -328,3 +328,118 @@ Name each step's risk and its measure.
 - **(d) The removal rule is backwards.** "A test that never fails in two milestones is reviewed for removal" reads a preventive control's success as its uselessness. Review a control by its cost against the risk it treats (ISO 31000, monitoring and review).
 - **(e) "Resume here" has no bound,** and it holds 1,017 words at this commit. Set one.
 - **(f) The cold read** has no source. The established form is task-based usability testing of documentation, with outcomes set in advance.
+
+## Re-check (27 December 2026, at `c6b8d03b`)
+
+**What I read:** `reports/method-assessment.md` at `c6b8d03b`, with this review. To test what it cites, I also read:
+- `ed123915`, its step 1;
+- `retractions.tsv`, the inventory, `STATE.md` line 66 and `.github/workflows/checks.yml`;
+- `founder-messages/2026-12-27-frame-method-and-memory.md`, which its line 3 names.
+
+The line numbers below are the assessment's at `c6b8d03b`. 6 tool calls.
+
+**The bar:**
+- as written, the method would let one of its own section 1 failures happen again; or
+- a mechanism's test would not block what it claims to.
+
+### Each finding, and how it is taken
+
+| Finding | How it is taken | The line that shows it, and what remains |
+| --- | --- | --- |
+| RM-1 | Taken | Lines 7–21 give the control in force and why it failed; line 23 gives the common cause |
+| RM-2 | Taken in part | Line 9 corrects the diagnosis. Line 30 adds the inspected question, "neither" and the seeded sample with worked examples. Its test, "the question's record names its inspection and the sample", is a name (RC-1) |
+| RM-3 | Taken | Line 29: the founder's input is examined, never traced as a specification |
+| RM-4 | Taken in part | Line 29: "saved verbatim on arrival", but by hand, and the test sees only saved messages (RC-3) |
+| RM-5 | Taken in part | Line 31 adds the table of rules; line 32 flags quantifiers. A rule marked a hypothesis can still be applied; a flag is not a failure; numbers are checked in governing files only (RC-4) |
+| RM-6 | Taken in part | Line 33 computes the places from the terms, but the change's author names the terms (RC-5) |
+| RM-7 | Taken | Lines 33 and 50. Verified at `c6b8d03b`: `PLAN.md`:237 and `method/domain_merge.py`:345 carry the mark |
+| RM-8 | Taken in part | Line 34 adds the test of order, but the ranks are the coordinator's reading (RC-6) |
+| RM-9 | Taken in part | Line 35. "An important review" is not defined; the brief gets the findings, not the message; the test is a name (RC-1, RC-2) |
+| RM-10 | Taken in part | Line 36 makes the checks gate. The name tests remain (RC-1), and the hook's installation is not stated (RC-8) |
+| RM-11 | Taken in part | Line 39 states the rule but gives it no test, though line 27 says each test blocks (RC-7) |
+| RM-12 | Taken | Line 31: a status word fails with no passed check, and a finding taken "partly" names a queue item or an accepted risk |
+| RM-13 | Taken | Lines 19 and 40. R-16 and R-17 are in `retractions.tsv`. The "superseded by" column is proposed |
+| RM-14 | Taken in part | Line 46 maps section 9. Not mapped: "`STATE.md` says where the work is", "every subject ends with a commit" and "every step can resume from the repository alone" (`PLAN.md` lines 495–496) (RC-9); also the rules on the founder's messages (line 502) and how the plan changes (line 483) (minor) |
+| RM-15 | Taken | Lines 48–53. Step 1 verified: `ed123915` touches all 38 records and 7 of the inventory's 8 GM rows. The 8th is `reports/frame-reference-model.md`, the proposal itself, rightly unmarked |
+| RM-16 | Taken in part | Line 3 cites the message. No reader who made none of the assessment has compared the two, and no finding naming the message is recorded. This concerns the process of this change, so it is not blocking by the bar. It is worth doing before the go |
+| RM-17 | Taken | Line 13 names the 81% as an instance of E; line 15 completes G; 12,294 is gone. New numbers with no source: "27.2 against 18 to 23" (line 15) and "all 1,960 rows" (line 9) (minor) |
+| RM-18 | Taken in part | Line 9 cites `founder-decisions.tsv` lines 36 and 42; line 42 calibrates. D (line 12) and F (line 14) still cite nothing (minor) |
+| RM-19 | Taken in part | Lines 20, 35 and 58. "A refusal with no source is a ruling listed for veto" is not taken (minor) |
+| RM-20 | Taken in part | Lines 27, 31 and 57; mechanism 8 now has a test. `studies/class-model/discovery.tsv` is not merged into the findings register (line 31 names only the `*-taken.tsv` files), and the cold read has no source (minor). The bound on "Resume here" is dropped altogether (RC-9) |
+
+### What still fails the bar
+
+Line 23 diagnoses the common cause: "every control is run by the party whose work it checks, by hand". Measured against that diagnosis, three mechanisms leave their control with the coordinator (RC-2, RC-5, RC-6), and three tests are met by writing a name (RC-1).
+
+**RC-1 (blocking; RM-2, RM-9 and RM-10 continued). Three tests are met by writing a name.**
+- **The tests (fact):**
+  - mechanism 1 (line 29): "a finding naming it";
+  - mechanism 2 (line 30): "the question's record names its inspection and the sample";
+  - mechanism 7 (line 35): "the change's commit names the review, the commit it reviewed, and the cold read's score".
+- **What passes them (a reading):** a cold read that failed, since its score is recorded but never compared with a threshold; a change edited after its review; an inspection with no dispositions. The gate of line 36 blocks only what the test fails, so A, C and L can happen again with every test green.
+- **Fix:** test the content.
+  - The landed diff equals the reviewed commit, plus the fixes the review's findings took.
+  - The cold read's score is at or above a threshold set before it runs.
+  - The named inspection file exists, and each of its findings has a disposition in the findings register.
+
+**RC-2 (blocking; new). No independent reader compares the examination with the message, so A's path is still open.**
+- **Who examines (a reading).** In mechanism 1 the coordinator examines each message and writes the findings. Mechanism 7's brief names "the findings the change realizes" (line 35), not the message.
+- **A's path.** Row 35 was the coordinator's framing of point 3. A finding that misframes a message would pass every test, as that one did.
+- **Fix:** the reviewer of mechanism 7 is given, verbatim, every saved message the change's findings name. It judges whether each finding answers what the message is about: its intent, not its wording, which keeps line 29's rule. The test fails a finding not reviewed this way before work builds on it.
+
+**RC-3 (blocking; RM-4 continued). Saving the founder's messages is still by hand.**
+- **The rule (fact).** Line 29: "saved verbatim on arrival", with no means named. `c6b8d03b` has no hook (no `.claude/` and no hooks directory). The test fails only a message already saved.
+- **What recurs.** H happens again exactly as line 16 describes it: a message not saved is never checked.
+- **Fix:** a prompt hook (`UserPromptSubmit`) writes each message to `founder-messages/` verbatim, so saving is not the coordinator's act. The check then runs on what the hook saved.
+
+**RC-4 (blocking; RM-5 continued). B and E can happen again past mechanisms 3 and 4.**
+- **The rules (fact).** Line 31's test fails "a rule a brief applies that the table lacks". A rule that is in the table, marked a hypothesis, can still be applied, and B's rules would be entered exactly so.
+- **Quantifiers (fact).** Line 32 "flags" "every", "all" and "none"; a flag is not a failure.
+- **Where numbers are checked (fact).** Line 32 checks numbers only "in a governing file". R-14's numbers stood in briefs (`DR-domain.md`, `DR-domain-design.md`) and the "81%" in a report.
+- **Fix:**
+  - the check fails a brief that applies a rule marked a hypothesis;
+  - a flagged quantifier fails unless it has its script or is marked as a reading;
+  - the scope is governing files, briefs and reports to the founder.
+
+**RC-5 (blocking; RM-6 continued). The change's author names the terms the impact search uses.**
+- **The mechanism (fact).** Line 33: "An open change names its rule's terms, ids and paths; a script finds every place they stand … an independent reader reads each."
+- **What recurs (a reading).** The reader reads only what the script finds. A place where the rule stands in other words is missed by both. That is C's first failure, a list written by hand, one level up: `PLAN.md` line 237 wrote the rule as "witnesses by role" in a sentence that denies a "vote".
+- **Fix:**
+  - the independent reader writes or extends the terms, from the rule's own text and its retraction;
+  - the script follows citations, so a file that cites a found file, id or function is found too, code included;
+  - the search covers `retractions.tsv`'s replacements, so K's re-examination has a trigger.
+
+**RC-6 (blocking; RM-8 continued). The risk ranks are the coordinator's reading, so D can happen again.**
+- **The ranks (fact).** `STATE.md` line 66: "Each status is the coordinator's reading". The statuses are Red or Amber.
+- **What recurs (a reading).** Line 34's test fails "an item ranked below one of lower risk", which never fires between two Ambers. D was F5 against F2, both Amber.
+- **Fix:** rank by a measure in the measures file of mechanism 4, such as the rows, decisions or words on the agents' path that the risk exposes. Break ties by "a risk to what agents read goes first". Mechanism 7's reader reviews the ranks at each milestone.
+
+**RC-7 (blocking; RM-11 continued). The absence rule has no test, so I can happen again.**
+- **The rule (fact).** Line 39 states it, and line 27 says every test blocks, but nothing fails a "not held" with no recall, or an "absent" with neither a complete list nor a search past its threshold.
+- **Fix:** add that check. It also fails a product gap whose absence has neither.
+
+**RC-8 (blocking; new). The gate, as stated, doesn't reach where the work happens.**
+- **Where the hook lives (a reading).** A pre-commit hook lives in each clone's `.git/hooks`. It is absent from a fresh session's clone, and `--no-verify` bypasses it.
+- **Where the check applies (a reading).** A required check on the pull request guards merges into `main`, while agents commit to and read `capability-map`.
+- **The workflow file (fact).** `.github/workflows/checks.yml` still says "Merging doesn't wait on it". Line 36 doesn't say how any of this changes.
+- **Fix:**
+  - keep the hooks in a tracked directory, set `core.hooksPath` from a session-start hook or the environment's setup script, and forbid `--no-verify` in `CLAUDE.md`;
+  - CI on every push fails a commit that fails a check;
+  - each session starts by running the checks at HEAD, and does no other work while they fail.
+
+**RC-9 (blocking; new). The rules for checkpoints and resuming are dropped.**
+- **What is dropped (fact).** The first version's mechanism 6 had a bounded "Resume here" and "long work runs in parts, each ending at a committed, checked state". The rewrite drops it. Line 46 doesn't map section 9's "`STATE.md` says where the work is … committed at every checkpoint" or "every step can resume from the repository alone" (`PLAN.md` lines 495–496).
+- **Why it matters.** The founder's message names this risk (section 5, third point: parts "longer than your context"). With it unmapped, H's loss through the context can happen again.
+- **Fix:** map these rules to mechanisms 3 and 6, with a test. "Resume here" stays within a set number of words and names one next step that is in the queue. The gate refuses a commit that breaks either.
+
+### The verdict
+
+**Not ready for the founder's decision, by this bar.** Of the 20 findings, 8 are taken, 12 are taken in part and none is left untaken. Nine defects still let a section 1 failure happen again, or leave a test that doesn't block what it claims to. All but one of them (RC-2, RC-5, RC-6) are each a sentence or two:
+- tests on content in place of names (RC-1);
+- the hook for saving (RC-3);
+- the scope of the checks (RC-4);
+- the absence check (RC-7);
+- how the gate is installed (RC-8);
+- the checkpoint rules mapped (RC-9).
+
+RC-2, RC-5 and RC-6 each need a design choice: who reads the examination against the message, who writes the search terms, and what measure ranks the risks. Without them the method keeps its own diagnosed cause in three places.
