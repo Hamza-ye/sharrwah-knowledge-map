@@ -45,7 +45,7 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 
 **Question 5.** The place returned items go to: Zid's inventory location, and the location of Shopify's disposition of a returned item (DRF-ORD-539); Zid lets the merchant choose a return carrier (a plan feature, `ZD-I-0208`, not written: its `cite_key` is the same line as DRT-ORD-501's Zid key, and the merge refuses one key in two parts' settings). Only some carriers support returns on Zid (DRR-ORD-511).
 
-**Question 6, rules and bounds.** DRR-ORD-510 to DRR-ORD-513, DRR-ORD-530 (BigCommerce translates its default return reasons and actions per storefront, not customised ones); text limits on Shopify's return notes (DRQ-ORD-501 to DRQ-ORD-503). Zid's 30-day limit on refunds (`ZD-C-002/decides/ZD-S-0539`) and its rule that the refund method follows the order's payment method (DRR-PAY-4) are money's. Numbering (Shopify's `Return.name`) is left at its key; how long returns are kept: not stated.
+**Question 6, rules and bounds.** DRR-ORD-510 to DRR-ORD-513, DRR-ORD-530 (BigCommerce translates its default return reasons and actions per storefront, not customised ones; Shopify names its library's reasons in the requested locale); text limits on Shopify's return notes (DRQ-ORD-501 to DRQ-ORD-503). Zid's 30-day limit on refunds (`ZD-C-002/decides/ZD-S-0539`) and its rule that the refund method follows the order's payment method (DRR-PAY-4) are money's. Numbering (Shopify's `Return.name`) is left at its key; how long returns are kept: not stated.
 
 **Question 7, cash on delivery.** The return holds nothing of it in any platform's selected sources: not stated.
 

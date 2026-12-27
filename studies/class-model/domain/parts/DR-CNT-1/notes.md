@@ -101,3 +101,10 @@ BigCommerce's order metafield topics, which the corrections named as in no event
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 
 - **BigCommerce's order metafields.** Page 030 L9 states "manage order-level metafields". DRF-ORD-18 cites the same line for "Retrieve order transactions" (the order's transactions), not for metafields, so BigCommerce's order-level custom fields are written in no field row. The cause is the merge's key test: a key is the file, the line and its sha256, so two items on one line cannot both be cited in fields. Who creates an order metafield is held (DRA-CNT-10, DRA-CNT-11, from the webhook statement); the order as an owner of custom fields is not, at BigCommerce. Reported to the coordinator as a tool limit: two items on one line need distinct keys (a character range, for example).
+
+## Shopify's not-held cells read again (part 13 of the not-held reading)
+
+Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run13.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part13.tsv`. Every basis and `meanings` below is a reading, for the review.
+
+- **Held as itself:** DRF-CNT-19 (app-owned metafield definitions are created by an app, the owner being the definition's app: `role: shopify, bigcommerce`, `differ`).
+- **Not held:** DRA-CNT-4, DRR-CNT-1, DRR-CNT-6, DRR-CNT-8, DRT-CNT-1.

@@ -64,7 +64,7 @@ From `select/money.tsv`, part OMM, for this record:
   - on Shopify, the owner completes the identity verification, in most cases (DRA-STO-6), and account features may be restricted until it is complete (DRR-STO-11); neither the merchant nor its owners may be subject to sanctions (DRR-STO-10); all financial services are deactivated before the business entity changes (DRR-STO-12).
 - **Conditions before a payout itself:** Shopify states that its payments account is put on hold, and its funds may be held, while its banking partners or processors await information on the business (DRR-STO-9). Payout holds as such are PAY's (above). Otherwise not answered by these rows.
 
-Open rows: DRF-STO-6, DRF-STO-8, DRS-STO-1, DRR-STO-3, DRR-STO-5, DRR-STO-8, DRR-STO-9, DRR-STO-10, DRR-STO-11, DRR-STO-12, DRR-STO-13, DRR-STO-14, DRA-STO-3, DRA-STO-5, DRA-STO-6, DRT-STO-1.
+Open rows: DRF-STO-6, DRF-STO-8, DRR-STO-3, DRR-STO-5, DRR-STO-8, DRR-STO-9, DRR-STO-10, DRR-STO-11, DRR-STO-12, DRR-STO-13, DRR-STO-14, DRA-STO-5, DRA-STO-6, DRT-STO-1.
 
 **Question 2, the merchant of record:** Shopify's order names the business entity responsible for it (DRF-ORD-23); this record holds the entity. Its rows state nothing else on question 2. BigCommerce's contracting entity (DRF-STO-9) is the platform's own company, not a merchant of record.
 
@@ -119,4 +119,4 @@ No finding named DRF-STO-36 or DRF-STO-37; they stand. The scope-list correction
 
 - **Question 4's list of rows** (above) no longer names DRF-STO-9, which now computes `inferred`.
 
-**Counts after this pass:** 13 fields. Class items Shopify alone holds: 15, the 14 above (13 of the money parts, and DRF-STO-36) and DRF-STO-38. Open rows now: DRF-STO-6, DRF-STO-8, DRF-STO-36, DRF-STO-37, DRF-STO-38, DRS-STO-1, DRR-STO-3, DRR-STO-5, DRR-STO-8, DRR-STO-9, DRR-STO-10, DRR-STO-11, DRR-STO-12, DRR-STO-13, DRR-STO-14, DRA-STO-3, DRA-STO-5, DRA-STO-6, DRT-STO-1. DRF-STO-9 now computes `inferred`.
+**Counts after this pass:** 13 fields. Class items Shopify alone holds: 15, the 14 above (13 of the money parts, and DRF-STO-36) and DRF-STO-38. Open rows now: DRF-STO-6, DRF-STO-8, DRF-STO-36, DRF-STO-37, DRF-STO-38, DRR-STO-3, DRR-STO-5, DRR-STO-8, DRR-STO-9, DRR-STO-10, DRR-STO-11, DRR-STO-12, DRR-STO-13, DRR-STO-14, DRA-STO-5, DRA-STO-6, DRT-STO-1. DRF-STO-9 now computes `inferred`.

@@ -28,10 +28,10 @@ CM-ACC-003 (several stores under one owner: every row).
 
 **Question 1, the organization above the store, where there is one.**
 - Shopify: an organization above the stores, managing their users and roles (DRA-STO-10), giving collaborators access to its stores (DRA-STO-11), managing and adding business entities (DRR-STO-36), and managing its stores (DRA-STO-107); free expansion stores depend on the plan (DRR-STO-33).
-- Salla: the user's accounts are merged under one email (DRR-STO-34); the stores a user can sign in to are DR-STO-3's (DRF-STO-24).
+- Salla: the user's accounts are merged under one email (DRR-STO-34); on Shopify, one Shopify ID's email address and password sign in to all stores that use that email (DRR-STO-34); the stores a user can sign in to are DR-STO-3's (DRF-STO-24).
 - BigCommerce: a store belongs to an account (DRF-STO-14), which holds its stores and its users and each store's users (DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35); an app's account scopes read the account and its stores (DRA-EXT-62) and read, add, update or remove its users (DRA-EXT-65), both of DR-EXT-5.
 - Zid: not stated. WooCommerce: a multisite network (record cell).
-- Open rows: DRA-STO-10, DRA-STO-11, DRR-STO-33, DRR-STO-34, DRR-STO-35, DRR-STO-36.
+- Open rows: DRA-STO-10, DRA-STO-11, DRR-STO-33, DRR-STO-35, DRR-STO-36.
 
 ## Where "not stated" is written
 
@@ -48,3 +48,10 @@ None.
 ## Corrections after review
 
 No finding named this record's rows. The scope-list correction in DR-EXT-5 adds BigCommerce's account scopes, which question 1 now points to (DRA-EXT-62, DRA-EXT-65).
+
+## Shopify's not-held cells read again (part 13 of the not-held reading)
+
+Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run13.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part13.tsv`. Every basis and `meanings` below is a reading, for the review.
+
+- **Held as itself:** DRR-STO-34 (one Shopify ID's email address and password sign in to all stores that use that email; signing in to the last store visited is not stated: `declared meaning: shopify, salla`, `differ`).
+- **Held in another row:** DRR-STO-35 (DRA-STO-10, the Organization administrator role).

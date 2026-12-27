@@ -39,7 +39,7 @@ CM-ACC-001 (the store owner: DRF-STO-19, DRA-STO-7, DRR-STO-17, DRE-STO-2), CM-S
 
 **Question 3 (the staff member's part).** Staff accounts hold an account type and states (DRF-STO-20; DRS-STO-10 to DRS-STO-16), whether active (DRF-STO-21), a role (DRF-STO-22) and permissions (DRF-STO-23), the stores they can sign in to (DRF-STO-24, Salla, Shopify), whether they count toward the user limit (DRF-STO-25, Zid; Shopify computes it from the user's type), and a second sign-in factor (DRF-STO-26). The number of accounts is bounded by plan (DRR-STO-18). Roles and permissions are answered in DR-STO-4's notes.
 
-Open rows: DRA-STO-7, DRA-STO-9, DRF-STO-20, DRR-STO-17, DRR-STO-20, DRS-STO-10, DRS-STO-11, DRS-STO-12, DRS-STO-13, DRS-STO-14, DRS-STO-15.
+Open rows: DRA-STO-7, DRA-STO-9, DRF-STO-20, DRR-STO-17, DRS-STO-10, DRS-STO-11, DRS-STO-12, DRS-STO-13, DRS-STO-14, DRS-STO-15.
 
 ## Where "not stated" is written
 
@@ -67,7 +67,7 @@ As `review/sto-ext-corrections.tsv` lists them:
 A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRA-STO-125 (new): only the store owner enables MCP on a store (BigCommerce, BC-S-0344), which this record's notes named as uncited.
-- New rows whose status is open: DRA-STO-125.
+- New rows: DRA-STO-125, its Shopify cell from the agentic storefronts page (store owner, or two staff permissions).
 
 ## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
 

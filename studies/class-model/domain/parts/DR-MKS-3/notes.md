@@ -16,7 +16,7 @@ Rows: DR-MKS-3 (record), DRF-MKS-15 and DRF-MKS-16, DRT-MKS-22 to DRT-MKS-25, DR
 ## Counts
 
 - Rows: 1 record, 2 fields, 4 settings, 5 rules.
-- Class items Shopify alone holds: 2 (DRT-MKS-23, DRR-MKS-22). Salla alone holds DRT-MKS-25 and DRR-MKS-20; DRT-MKS-24 and DRR-MKS-19 are Salla's and, since step 6, Shopify's; DRR-MKS-21 is BigCommerce's and, since step 6, Shopify's.
+- Class items Shopify alone holds: 2 (DRT-MKS-23, DRR-MKS-22). DRT-MKS-25 and DRR-MKS-20 are Salla's and, since part 10, Shopify's (`role: salla, shopify`, `differ`); DRT-MKS-24 and DRR-MKS-19 are Salla's and, since step 6, Shopify's; DRR-MKS-21 is BigCommerce's and, since step 6, Shopify's.
 - Extract rows cited: 16. Left here: `MarketWebPresence.rootUrls`, `subfolderSuffix`, `id`, the deprecated `market`; `Domain`'s members; `ShopLocale`'s members (the store's locales); `MarketLocalizableContent`; the sites page's route types and variables; Salla's scope `url`.
 
 ## Readings, for the review
@@ -31,9 +31,9 @@ Rows: DR-MKS-3 (record), DRF-MKS-15 and DRF-MKS-16, DRT-MKS-22 to DRT-MKS-25, DR
 
 **3. What a market holds of its own (domain and languages).** A domain: Shopify, Salla, and BigCommerce's storefront by role (DRF-MKS-15, established); Zid: not stated in what this run holds. Languages: Shopify, Salla, and BigCommerce's channel by role (DRT-MKS-22, varies since the whole review: WooCommerce holds no market); Zid: not stated. BigCommerce reports a channel's locale added, updated or deleted, and Shopify, since step 6, a shop locale's (DRE-MKS-11 to DRE-MKS-13). Shopify also holds a field's own value or translation for one market (DRT-MKS-23), and Salla a theme per market (DRT-MKS-24; Shopify, since step 6, customizations of its one theme per market).
 
-**1. What matches a buyer to a market (the web presence's part).** Where the market has its own domain and the redirection setting is on, Salla sends a visitor from the market's country to the market's domain; where the market has no domain of its own or the setting is off, to the store's main domain (DRR-MKS-19). Salla also redirects to the main domain where a subdomain can't be browsed (DRT-MKS-25). Shopify's market without a web presence is reached through country selectors (DRR-MKS-18).
+**1. What matches a buyer to a market (the web presence's part).** Where the market has its own domain and the redirection setting is on, Salla sends a visitor from the market's country to the market's domain; where the market has no domain of its own or the setting is off, to the store's main domain (DRR-MKS-19). Salla also redirects to the main domain where a subdomain can't be browsed (DRT-MKS-25); Shopify, since part 10, redirects all traffic of its connected domains to the primary domain, a different trigger (DRT-MKS-25). Shopify's market without a web presence is reached through country selectors (DRR-MKS-18).
 
-**4. Bounds.** BigCommerce: up to 5 locales per storefront; Shopify, since step 6: up to 20 languages a store, 30 on the Shopify Plus plan (DRR-MKS-21). Salla: its domains page labels connecting an outside domain "Required for markets"; which connection method the label qualifies is not stated (DRR-MKS-20). Open rows here: DRT-MKS-23, DRT-MKS-25, DRR-MKS-20, DRR-MKS-22.
+**4. Bounds.** BigCommerce: up to 5 locales per storefront; Shopify, since step 6: up to 20 languages a store, 30 on the Shopify Plus plan (DRR-MKS-21). Salla: its domains page labels connecting an outside domain "Required for markets"; which connection method the label qualifies is not stated (DRR-MKS-20). Shopify, since part 10: international domains need a custom domain, bought through Shopify or a third party, not the myshopify.com domain (DRR-MKS-20). Open rows here: DRT-MKS-23, DRR-MKS-22.
 
 **2** is answered in DR-MKS-1's notes.
 

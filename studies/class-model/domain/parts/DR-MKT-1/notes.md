@@ -102,3 +102,5 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 ## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
 
 - `CM-MKT-014`: held by DRF-MKT-24 (Q3 rows MKT-03).
+
+Read again in part 10 (`studies/class-model/domain/review/shopify-not-held-run10.tsv`; reading lines in `not-held-reads-part10.tsv`), each basis and `meanings` a reading: DRF-MKT-25 held as itself (Buy X get Y's get item is never added to the cart automatically; `role: shopify, zid`, `differ`: a fixed value against a per-offer flag); DRT-MKT-1 held another way, `computed` (where discounts can't combine, the best one for the customer applies, and product and order discounts come before shipping ones; `role: shopify, salla`, `differ`: no priority setting); DRS-MKT-6 and DRS-MKT-8 absent from DiscountStatus (ACTIVE, EXPIRED, SCHEDULED); DRT-MKT-4 held in another row, DRF-MKT-25. Shopify states the contrary of DRR-MKT-10 (an expired discount can be reactivated), which stays not held.

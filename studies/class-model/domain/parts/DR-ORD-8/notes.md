@@ -38,7 +38,7 @@ None beyond the grouping's own.
 - **Question 6:** numbering DRF-ORD-96, DRF-ORD-97; a prefix DRT-ORD-22; who issues the invoices DRT-ORD-20 (Zid); the invoice's design, such as its watermark's opacity (DRT-ORD-23, Salla).
 - **Question 7:** the cash-on-delivery cost on Salla's invoice (DRF-ORD-103: one document says fees, the other amount); nothing else of cash on delivery is stated on these records.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-95, DRF-ORD-96, DRF-ORD-97, DRF-ORD-98, DRF-ORD-99, DRF-ORD-100, DRF-ORD-103, DRF-ORD-105, DRR-ORD-32, DRR-ORD-34, DRT-ORD-21, DRT-ORD-23. Part 5 of Shopify's not-held reading gave DRF-ORD-101, DRF-ORD-102, DRF-ORD-104, DRF-ORD-106, DRR-ORD-31, DRR-ORD-33, DRT-ORD-20 and DRT-ORD-22 a Shopify cell (below).
+- Rows of these answers, rows whose status is open: DRF-ORD-95, DRF-ORD-96, DRF-ORD-97, DRF-ORD-98, DRF-ORD-99, DRF-ORD-103, DRF-ORD-105, DRR-ORD-32, DRR-ORD-34, DRT-ORD-21, DRT-ORD-23. Part 5 of Shopify's not-held reading gave DRF-ORD-101, DRF-ORD-102, DRF-ORD-104, DRF-ORD-106, DRR-ORD-31, DRR-ORD-33, DRT-ORD-20 and DRT-ORD-22 a Shopify cell (below).
 
 ## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
 
@@ -58,4 +58,5 @@ Each row's outcome, steps and note are in `studies/class-model/domain/review/sho
 
 - **The record:** Shopify's VAT invoices, generated in the admin for orders shipped to the European Union or the United Kingdom, attached to the order (`role: salla, zid, shopify`, `differ`). Held as itself: DRF-ORD-95 (the invoice attached to its order, `same`), DRF-ORD-106 (shown on the order status page), DRR-ORD-31 (generated when orders are placed), DRR-ORD-33 (VAT invoices can't be regenerated after order changes, with no linked note), DRT-ORD-20 (the setting that turns automatic VAT invoices on). `differ` except DRF-ORD-95.
 - **Held another way, `elsewhere in its model`, as for DRF-ORD-96:** DRF-ORD-101, DRF-ORD-102, DRF-ORD-104, DRF-ORD-105, the Shopify Order Printer invoice template's order variables (`total_price`, `subtotal_price`, `tax_price`, `shipping_price`, `line_items`), `same`; DRT-ORD-22, the shop's orderNumberFormatPrefix, the prefix of the order number the invoice carries (`differ`: what Salla's store-prefix prefixes is not described).
-- **Not held:** DRF-ORD-97, DRF-ORD-98, DRF-ORD-99, DRF-ORD-100, DRF-ORD-103, DRR-ORD-32, DRR-ORD-34, DRT-ORD-21 (Shopify states VAT invoices aren't automatically emailed), DRT-ORD-23. Shopify's own credit notes are on the merchant's Shopify bills, another party's document, and are not joined.
+- **Held through an extension it names:** DRF-ORD-100, where Shopify names a Flow template that fetches invoices issued outside an order management app and attaches them to the order.
+- **Not held:** DRF-ORD-97, DRF-ORD-98, DRF-ORD-99, DRF-ORD-103, DRR-ORD-32, DRR-ORD-34, DRT-ORD-21 (Shopify states VAT invoices aren't automatically emailed), DRT-ORD-23. Shopify's own credit notes are on the merchant's Shopify bills, another party's document, and are not joined.

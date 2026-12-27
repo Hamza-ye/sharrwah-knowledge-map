@@ -198,7 +198,7 @@ The record row is money's and is not rewritten. This pass's rows on DR-ORD-1 ser
 
 **Rows by question whose status computes as open** (the merge computes status; these are the ones that would close by capture):
 - Question 1, rows whose status is open: DRF-ORD-50, DRF-ORD-54. DRF-ORD-33 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15); its Salla and Zid cells, both in role, are read again in the migration.
-- Question 2, rows whose status is open: DRS-ORD-13, DRS-ORD-18, DRS-ORD-19, DRS-ORD-22, DRS-ORD-23, DRS-ORD-24, DRS-ORD-25, DRS-ORD-26, DRS-ORD-27, DRS-ORD-28, DRS-ORD-31, DRS-ORD-32, DRS-ORD-33, DRS-ORD-34, DRS-ORD-35, DRS-ORD-36, DRS-ORD-37, DRS-ORD-38, DRS-ORD-39, DRS-ORD-40, DRS-ORD-41, DRS-ORD-48, DRF-ORD-42, DRF-ORD-59, DRX-ORD-6, DRE-ORD-3, DRE-ORD-6, DRR-ORD-8, DRR-ORD-12, DRT-ORD-10.
+- Question 2, rows whose status is open: DRS-ORD-13, DRS-ORD-18, DRS-ORD-19, DRS-ORD-22, DRS-ORD-23, DRS-ORD-24, DRS-ORD-25, DRS-ORD-26, DRS-ORD-27, DRS-ORD-28, DRS-ORD-31, DRS-ORD-32, DRS-ORD-33, DRS-ORD-34, DRS-ORD-35, DRS-ORD-36, DRS-ORD-37, DRS-ORD-38, DRS-ORD-39, DRS-ORD-40, DRS-ORD-41, DRS-ORD-48, DRF-ORD-42, DRF-ORD-59, DRX-ORD-6, DRE-ORD-3, DRE-ORD-6, DRR-ORD-8, DRT-ORD-10.
 - Question 3, rows whose status is open: DRA-ORD-13, DRA-ORD-14, DRE-ORD-3, DRE-ORD-7, DRE-ORD-8, DRE-ORD-12.
 - Question 6, rows whose status is open: DRR-ORD-10, DRR-ORD-11, DRT-ORD-3.
 - Question 7, rows whose status is open: DRR-ORD-35.

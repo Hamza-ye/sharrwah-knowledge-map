@@ -43,7 +43,7 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 - **Question 6:** DRR-ORD-20 to DRR-ORD-25, DRR-ORD-37 (Shopify validates and corrects checkout addresses where it can), DRT-ORD-16, DRT-ORD-17.
 - **Question 7:** whether cash on delivery is offered at checkout is held only as plan policies and payment settings (DR-CFG's and money's): not stated on these records.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-84, DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-23, DRR-ORD-21, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-37, DRT-ORD-16, DRT-ORD-17, DRT-ORD-18, DRX-ORD-3. DRF-ORD-76 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Salla's cell, in role, is read again in the migration.
+- Rows of these answers, rows whose status is open: DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-23, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-37, DRT-ORD-16, DRT-ORD-17, DRX-ORD-3. DRF-ORD-76 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Salla's cell, in role, is read again in the migration.
 
 ## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
 
