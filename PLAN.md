@@ -94,7 +94,7 @@ It never takes the founder's decisions, and never treats the founder's words as 
 
 ## 4. The sequence
 
-**The lifecycle** (ISO/IEC/IEEE 12207:2017, tailored; `founder-decisions.tsv`, 26 December; the tailoring and its reasons: [`reports/lifecycle-framing.md`](reports/lifecycle-framing.md), sections 3 and 4). Each standard comes in at the phase that needs it (section 9, "A rule rests on a measure").
+**The lifecycle** (ISO/IEC/IEEE 12207:2017, tailored; the founder's agreement of 26 December, `founder-messages/2026-12-26-framing-agreed-and-note-on-rows.md`; the tailoring and its reasons: [`reports/lifecycle-framing.md`](reports/lifecycle-framing.md), sections 3 and 4). Each standard comes in at the phase that needs it (section 9, "A rule rests on a measure").
 
 | 12207 process | This work's form |
 | --- | --- |
@@ -490,7 +490,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
   - **Open work lives in one place:** `STATE.md`'s queue, each item naming its source of truth. Nothing open is kept anywhere else.
   - **A retraction register.** A statement found wrong is listed with its replacement and where it was found, as journals keep errata. A check fails when a retracted statement reappears in a working file, so a fixed error can't return through an agent re-reading old text (the founder's concern, 16 December).
   - **A rule rests on a measure** (evidence-based software engineering: Kitchenham, B., Dybå, T. & Jørgensen, M. 2004, ICSE). A method rule that changes where agents look, what counts as held, or how an item is named, and a risk that would set one, states the measure on this work's evidence that shows it applies. Without one it is a hypothesis to measure, and it steers nothing. A risk names what would show it, and is watched; it is never a rule by itself. (On the founder's note of 26 December: this plan's risk F2 of 31 October became three method rules with no measure behind them.)
-  - **The checks run on every push,** in continuous integration (`.github/workflows/checks.yml`; `founder-decisions.tsv`, 26 December), as well as before each commit: `check_decisions`, `check_retractions`, `check_discovery` and `check_surface`. Merging doesn't wait on them; a failure is fixed at the next step.
+  - **The checks run on every push,** in continuous integration (`.github/workflows/checks.yml`; the founder's go of 26 December, section 11), as well as before each commit: `check_decisions`, `check_retractions`, `check_discovery` and `check_surface`. Merging doesn't wait on them; a failure is fixed at the next step.
   - **An audit at each milestone.** Before a report goes to the founder, the coordinator checks that every working file is listed or marked superseded, and every open item is in the queue.
 - **`STATE.md` says where the work is:** the stage, the subject, what is done, the next step and the open gate. It is updated and committed at every checkpoint.
 - **Every subject ends with a commit.** Every step can resume from the repository alone.
@@ -499,7 +499,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
   - The coordinating session reads this plan, `STATE.md` and `founder-decisions.tsv` before anything else.
   - An agent working from a brief reads only its brief and what the brief names, so that nothing in this plan steers its reading.
 - **Nothing outside the working files governs.** The work done between G1 and the reset is history. It is outside the working files, at [commit `4923e1c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf), and is reached only through a link pinned to a commit in a working file, saying what it is for.
-- **The founder's messages.** The coordinator states its reading of each message at the top of its reply, so the founder can correct it. Only decisions go in `founder-decisions.tsv`. A question gets an answer, not a row.
+- **The founder's messages.** The coordinator states its reading of each message at the top of its reply, so the founder can correct it. Only decisions go in `founder-decisions.tsv`: what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves (`PLAN.md` section 11, `STATE.md` and the commit), not as a row.
 - **Reports** at each milestone and planned pause (the founder, 24 October): what is settled, what is open, the decisions that are the founder's, engineering's rulings for veto, and the cost.
 - **The orientation page** (a claude.ai artifact) is updated at each milestone, and before anything is routed to the founder. It shows where the work is and how it got there, so the founder can follow its structure (the founder, 29 October). It leads with what orients the founder (the founder, 31 October):
   - the live risk register (`STATE.md`, "Risks now"): each risk's status, what shows it, what is done, and what changed;
@@ -839,12 +839,17 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
   - Changed in Stage 4A, what the architecture plan states: each first decision names the requirements it rests on, in ISO/IEC/IEEE 29148's form, written in `STATE.md`'s queue item 1b before GM. The full specification comes at the start of architecture.
   - **Migration:** the first decisions in `architecture/plan.md` name no requirements. Item 1b re-derives them before GM, each with its requirements. The plan stays a draft until then.
   - **What this removes or weakens:** nothing. **Its risk:** item 1b's cost grows. **Where that risk goes:** to 1b's brief, which estimates it before it runs (section 8).
-- **26 December 2026, the lifecycle,** on the founder's agreement to the framing of their brief (`founder-decisions.tsv`, 26 December; `reports/lifecycle-framing.md`).
+- **26 December 2026, the lifecycle,** on the founder's agreement to the framing of their brief ("I agree the framing", `founder-messages/2026-12-26-framing-agreed-and-note-on-rows.md`; `reports/lifecycle-framing.md`).
   - Section 4 gains the lifecycle: 12207's processes, each mapped to this work's form, with the phase each standard enters. Section 10 cites 12207, 15289, Klein 2007 and Diátaxis.
   - **Migration:** none needed now. The forms it names for later phases are applied when those phases start; item 1e applies 15289 and Diátaxis to the existing documents.
   - **What this removes or weakens:** nothing. **Its risk:** a standard is applied because it is listed. **Where that risk goes:** to section 9's rule that a rule rests on a measure.
-- **26 December 2026, continuous integration for the configuration checks,** on the founder's go (`founder-decisions.tsv`, 26 December; `reports/lifecycle-framing.md`, section 5, point 3).
+- **26 December 2026, continuous integration for the configuration checks,** on the founder's go ("Add the CI workflow", 26 December; `reports/lifecycle-framing.md`, section 5, point 3).
   - Section 9 gains the line: the four checks run on every push, in `.github/workflows/checks.yml`, on GitHub's standard runners, free for a public repository.
   - Measured: `check_surface` takes 58 seconds, and the other three under a second each. Two commits of 26 December went up without `check_surface`; it passes at their head.
   - **Migration:** none. The checks are unchanged.
   - **What this removes or weakens:** nothing. **Its risk:** a red run left unattended. **Where that risk goes:** to the next step's start, where the coordinator reads the latest run.
+- **27 December 2026, the founder's approvals recorded with their change,** on the founder's question whether every question and discussion becomes a row.
+  - Measured: of the 58 rows, 10 were one-off approvals of a step, its cost, a proposal or a file: rows 20, 38 to 40 and 44 to 46, already marked spent, and rows 56 to 58 of 26 and 27 December.
+  - The decision log holds decisions (ISO/IEC/IEEE 12207, decision management); an approval of a change is recorded with the change it approves, as a configuration change's disposition is (IEEE 828-2012). Section 9 and `CLAUDE.md` say so. Rows 56 to 58 are marked spent, and what cited them now cites the founder's words where the change is recorded.
+  - **Migration:** the older rows are classed in `STATE.md`'s queue item 1b, with the rest of the founder's rows.
+  - **What this removes or weakens:** nothing. **Its risk:** a go is hard to find. **Where that risk goes:** each change's dated line here quotes the founder's words.

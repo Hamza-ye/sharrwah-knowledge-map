@@ -32,7 +32,7 @@
 **The coordinating session:**
 - Read `STATE.md`'s "Resume here", then `decisions-in-force.tsv` with `founder-decisions.tsv`, then `PLAN.md`. Continue from "Resume here".
 - At the top of each reply to the founder, state your reading of their message, so they can correct it.
-- Only decisions go in `founder-decisions.tsv`. A question gets an answer, not a row.
+- Only decisions go in `founder-decisions.tsv`: what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves (`PLAN.md` section 11, `STATE.md` and the commit), not as a row.
 - Change the plan only as its section 9 says, under configuration management: one method in force, its migration in the same change; supersession marked where it stands; open work only in `STATE.md`'s queue; the retraction register (`retractions.tsv`, checked by `method/check_retractions.py`); an audit at each milestone.
 - Take the founder's notes as a stakeholder's notes to an engineering team: find where each belongs, frame it in established practice, check what is already addressed, and route the rest. Never adopt the founder's wording as the method's vocabulary (`founder-decisions.tsv`, 15 December).
 
