@@ -198,3 +198,91 @@ Brief: `studies/class-model/briefs/IN-run-shopify.md`. I made none of the sheet.
 - **Fix:**
   - State the rule: an item rests on a decision where `depends.tsv` names it or its record.
   - State the procedure: population sorted by id, `random.Random(20261227).sample(…, 50)`, output sorted. Or name a script that does it.
+
+## Re-check, 27 December
+
+I re-checked findings RS1-1 to RS1-4 against commit `500c69f6`. I read the revised sheet, `inspection-RS1-taken.tsv`, and the diff of `method/check_domain.py` from `09cbd9fb`. I ran the revised checks in a copy of `studies/class-model/domain/` under the scratchpad. At `500c69f6`, `method/test_domain_check.py` passes ("all domain_merge and check_domain tests pass"), and the whole check reports 0 problems.
+
+**Result: two fixed, two partly fixed.** RS1-2 and RS1-3 are fixed. RS1-1 and RS1-4 are partly fixed. The revision also adds three new minor problems (RS1-11 to RS1-13).
+
+| Finding | Verdict |
+| --- | --- |
+| RS1-1 | partly fixed |
+| RS1-2 | fixed |
+| RS1-3 | fixed |
+| RS1-4 | partly fixed |
+
+### RS1-1: partly fixed
+
+**What is fixed:**
+- The rate and "still not held" are gone from the sheet.
+- Line 5 now says: "Each of the five outcomes below is an answer, "not held" as much as any other."
+- The outcomes are named neutrally.
+
+**What is not:** line 3 now points the agent to this inspection: "Revised after its inspection (`studies/class-model/inspection-RS1.md`)". `DR-domain.md` tells the agent to read the files its sheet names, so the agent may read this report. RS1-1's own evidence above quotes "41 of 50", "82%" and "most of them held another way". The pointer puts back the leaning the revision took out. Line 3 also still names the design's section 15, whose "Why" gives the same rate. That was so before the revision too; I didn't raise it then.
+
+**Fix:**
+- Drop the pointer to the inspection from the sheet. The commit and the taken file already record it.
+- Say that `DR-domain.md`'s quotes are all the agent applies from section 15, and that the agent doesn't read its "Why".
+
+### RS1-2: fixed
+
+**What is fixed:**
+- The outcome `held, no kind fits` exists in the sheet (step 3) and in the run log.
+- The sheet tells the agent to put Shopify "in a `role` group of its own".
+- Those rows go to the second reader (line 58).
+
+**What is left:** `check_run_log` can't tell that outcome from `held as itself`, since both cells have no third part. Nothing checks the `role` group of its own. In the copy, a row logged `held, no kind fits` with `declared meaning: shopify, woocommerce` passed with 0 problems. See RS1-13.
+
+### RS1-3: fixed
+
+**What is fixed:**
+- The steps have a fixed order: `tree`, `schema`, `lookup`.
+- Every step is read for every row (line 21).
+- Each step's result has its own column (`found`, `missed` or `not read`), and `found_by` names the first step that found the counterpart.
+- So each step's share can be counted from its own column, whatever the order.
+
+**What is left:** see RS1-13.
+- `check_run_log` doesn't check that `found_by` agrees with the step columns, or with the outcome. In the copy, these two lines passed:
+  - DRT-ORD-14, `not held`, every step `missed`, `found_by` `tree`;
+  - DRE-ORD-5, `not held`, every step `found`, `found_by` `none`.
+- *A reading:* one `lookup` column holds both the lookup in the row's words and the lookup in Shopify's words (line 19). The design's section 15 measures those two apart.
+
+### RS1-4: partly fixed
+
+**What is fixed:**
+- `check_not_held_reads` now runs under `--part`, on the part's rows.
+- `check_run_log` refuses a row logged `not held` that has no line. Tested in the copy: "DRR-ORD-3: outcome 'not held' … (or its not-held-reads.tsv line is missing)".
+- A mismatch between the log and the cell is caught: "DRR-ORD-12: outcome 'held as itself' … is not what its shopify cell holds".
+- A place that names nothing is refused: a URL, `nowhere-real/path.md`, and `method/sh_access.py tree` each fail `place_exists`.
+
+**What is not:**
+- **Completeness still rests on the run log being whole, and nothing checks that it is.** In the copy, DRF-ORD-28, DRT-ORD-5 and DRT-ORD-9 have no run-log line and no `not-held-reads.tsv` line. They are rows of the 50 in DR-ORD-1, with their cells left `not held`, and `--part` reported nothing for them. `required` is `set()` under `--part`. The sheet's "Check that the run log has a line for each of the 50 rows" is left to the agent and the coordinator by hand.
+- **`place_exists` takes any path in any of the five repositories, this one included,** and a folder as well as a file. Each of these passed: `README.md`, `PLAN.md`, `structures/shopify` and `method/sh_access.py`. A line saying `README.md ; PLAN.md` passed for DRE-ORD-5. The check tests that a place exists, not that it was read for the item. Line 27 asks for "a key, or a path in observed-sh".
+
+**Fix:**
+- Under `--part`, and in the whole check, require a run-log line for each id of `shopify-not-held-part1.tsv` in the part. That makes a not-held line required for each of the 50.
+- Accept only files, not folders, and only in the evidence repositories, not this one.
+
+### What the revision breaks
+
+**RS1-11, minor: line 26 understates Shopify's complete lists.**
+- **Evidence:**
+  - Line 26 says the lists are "the Admin API's types and its webhook topics".
+  - At `500c69f6`, `select/complete-lists.tsv` holds 14 Shopify lists. The ones with bound `platform` and the coordinator's ruling of 13 December include `dev-dashboard-scopes` (an app's access scopes) and `admin-permission-tree` (staff permissions).
+  - 5 of the 50 rows are actors (DRA-EXT-52, DRA-MKS-2, DRA-STO-109, DRA-STO-18, DRA-STO-23), and DRA-EXT-52 is an app scope. The sheet's sentence would turn the agent away from the lists that can show such an item absent.
+- **Fix:** name the lists that hold scopes and permissions, or say "the ruled lists of `complete-lists.tsv`".
+
+**RS1-12, minor: the schema step's place, as `schema_type.py` prints it, fails the place check.**
+- **Evidence:**
+  - Line 27 says to name places "as the tools print them".
+  - `schema_type.py` prints `source: observed-sh@b22c71ed…:raw/runs/20260930T002617Z-graphql-introspection/fetch.warc.gz`, then `locator: 1029798 (type <name>)`.
+  - `place_exists` returns False for both lines as printed.
+  - A key that `sh_access.py lookup` prints passes.
+- **Fix:** say which form the schema step's place takes (the `items.jsonl` key the extract gives), or teach `place_exists` to read the form `schema_type.py` prints.
+
+**RS1-13, minor: `check_run_log` checks the outcome against the cell, but not the route columns or the role group.** The evidence and fix are under RS1-2 and RS1-3 above. Fix: refuse these lines:
+- a `found_by` step whose own column isn't `found`;
+- `found_by` `none` where a step is `found`;
+- a held outcome with `found_by` `none`;
+- `held, no kind fits` where Shopify isn't alone in a `role` group.

@@ -342,6 +342,18 @@ def main():
               has(C.check_run_log(log, every, set()), "not-held-reads.tsv line is missing"), True)
         wlog([("DRF-PAY-2", "held as itself", "", "yes", "not read", "not read", "tree", "", "n")])
         check("MUST FAIL: a route result outside its closed list", has(C.check_run_log(log, every, reads), "tree 'yes'"), True)
+        wlog([("DRF-PAY-2", "held as itself", "", "missed", "found", "not read", "tree", "", "n")])
+        check("MUST FAIL: found_by that is not the first step that found it",
+              has(C.check_run_log(log, every, reads), "not the first step"), True)
+        wlog([("DRF-PAY-1", "not held", "", "found", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: logged not held, though a step found it", has(C.check_run_log(log, every, reads), "a step found it"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-4", record="DR-PAY-1", shopify=f"a | {S}", woocommerce=f"b | {S}",
+                                   basis="declared meaning: shopify, woocommerce", meanings="same"))
+        wlog([("DRF-PAY-4", "held, no kind fits", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: held, no kind fits, with Shopify outside a role group of its own",
+              has(C.check_run_log(log, every, reads), "role` group of its own"), True)
+        check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
+        check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
     # Every cell the merged files hold parses as it did before the third part existed.
     def old_cell(v):
         if " | " not in (v or ""):

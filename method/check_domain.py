@@ -889,6 +889,16 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None):
                      + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
         if (x["outcome"] == "held another way") != bool(x["kind"]):
             p.append(f"{where}: a kind is given exactly for `held another way`")
+        steps = [s for s in ("tree", "schema", "lookup") if x[s] == "found"]
+        first = steps[0] if steps else None
+        if x["outcome"] == "not held" and (steps or x["found_by"] != "none"):
+            p.append(f"{where}: logged not held, but a step found it or found_by is {x['found_by']!r}")
+        elif x["outcome"].startswith("held") and not (x["found_by"] == first or (x["found_by"] == "other" and not first)):
+            p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
+        if x["outcome"] == "held, no kind fits":
+            groups = M.basis_groups(r.get("basis")) or []
+            if not any(b == "role" and ps == [platform] for b, ps in groups):
+                p.append(f"{where}: held, no kind fits, but {platform} is not in a `role` group of its own")
     return p
 
 
@@ -985,17 +995,21 @@ NOT_HELD_READ_PLATFORMS = set()
 
 
 def place_exists(s):
-    """Whether a place named as read exists: a key (domain_keys.parse_key) whose file is at its commit, or a path held in
-    one of the repositories at its HEAD."""
+    """Whether a place named as read exists: a key (domain_keys.parse_key) whose file is at its commit, or a path to a file
+    one of the evidence repositories holds at its HEAD. A folder, or a file of this repository, is not a place read."""
     s = s.strip()
     k = K.parse_key(s)
-    tries = [(k["repo"], k["commit"] or "HEAD", k["path"])] if k else [(r, "HEAD", s) for r in K.REPOS]
+    evidence = [r for r in K.REPOS if r != "sharrwah-knowledge-map"]
+    tries = [(k["repo"], k["commit"] or "HEAD", k["path"])] if k else [(r, "HEAD", s) for r in evidence]
     for repo, commit, path in tries:
         where = K.REPOS.get(repo)
-        if where and os.path.isdir(where) and repo != "woocommerce-11.2.1" and subprocess.run(
-                ["git", "-C", where, "cat-file", "-e", f"{commit}:{path}"], capture_output=True).returncode == 0:
-            return True
-        if where and repo == "woocommerce-11.2.1" and os.path.exists(os.path.join(where, path)):
+        if not where or repo not in evidence:
+            continue
+        if repo == "woocommerce-11.2.1":
+            if os.path.isfile(os.path.join(where, path)):
+                return True
+        elif os.path.isdir(where) and subprocess.run(["git", "-C", where, "cat-file", "-t", f"{commit}:{path}"],
+                                                     capture_output=True, text=True).stdout.strip() == "blob":
             return True
     return False
 

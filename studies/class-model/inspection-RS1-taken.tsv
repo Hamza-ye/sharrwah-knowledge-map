@@ -9,3 +9,9 @@ RS1-7	partly	The absent form is stated (the evidence item is the list's own entr
 RS1-8	taken	The second reader classifies every 'held another way' and 'held, no kind fits' row, and a seeded 10 'held as itself'; a seeded sample of 'not held' rows is read again
 RS1-9	taken	check_run_log checks each line against its row's cell, its closed values and no line twice; the sheet asks for a line for each of the 50, and the coordinator counts them
 RS1-10	taken	The sheet states the decision rule (the row or its record in architecture/depends.tsv, as domain_impact.py reads it) and the draw, random.Random(20261227).sample(sorted(ids), 50)
+RS1-1 (re-check)	taken	The sheet no longer points to its inspection or to the design: DR-domain.md's quotes are what the agent applies, and it doesn't read the earlier sample's files
+RS1-2 and RS1-13 (re-check)	taken	check_run_log requires Shopify in a role group of its own for 'held, no kind fits', with a test that must fail
+RS1-3 and RS1-13 (re-check)	taken	check_run_log ties found_by to the steps: the first step found for a held row ('other' only where none found), none and no step found for a not held row; tests that must fail
+RS1-4 (re-check)	taken	A place read must be a file (not a folder) of an evidence repository, or a key; this repository's files fail. That every one of the 50 rows has its log line is the coordinator's gate before the merge: the log is counted against shopify-not-held-part1.tsv
+RS1-11	taken	The sheet names every Shopify list of select/complete-lists.tsv, the app scopes and the permission tree among them
+RS1-12	taken	The sheet asks for places written plainly, without a tool's labels

@@ -1,13 +1,13 @@
 # Run sheet: Shopify's "not held" cells, the migration's first part (`STATE.md`'s queue, item 1, step 6)
 
-Read with `DR-domain.md`, which this sheet completes. The design is `DR-domain-design.md`, section 15; `DR-domain.md` quotes what you apply from it. Revised after its inspection (`studies/class-model/inspection-RS1.md`).
+Read with `DR-domain.md`, which this sheet completes. `DR-domain.md` quotes what you apply from the design; you don't need the design itself, its inspections, or the earlier sample's files.
 
 Each of your rows says Shopify does not hold its item, while another platform does. You read Shopify again, by a fixed route, and write what Shopify's own sources show. Each of the five outcomes below is an answer, "not held" as much as any other.
 
 ## Your rows
 
 `studies/class-model/domain/review/shopify-not-held-part1.tsv`: 50 rows, each with its file and part.
-- **How they were drawn:** from the rows where Shopify's cell is `not held`, another platform holds the item, and an architecture decision rests on the row or on its record (`architecture/depends.tsv`, as `method/domain_impact.py` reads it), leaving out the 50 rows of the earlier sample (`domain/review/shopify-not-held-sample.tsv`): 572 rows. The 50 are `random.Random(20261227).sample(sorted(ids), 50)`.
+- **How they were drawn:** from the rows where Shopify's cell is `not held`, another platform holds the item, and an architecture decision rests on the row or on its record (`architecture/depends.tsv`, as `method/domain_impact.py` reads it), leaving out the 50 rows of an earlier sample, which you don't read: 572 rows. The 50 are `random.Random(20261227).sample(sorted(ids), 50)`.
 - Read them in the file's order, and stop when all 50 are done.
 
 ## For each row
@@ -23,8 +23,8 @@ Each of your rows says Shopify does not hold its item, while another platform do
    - **held as itself:** `<Shopify's own value> | <how held>`;
    - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;
    - **held, no kind fits:** `<Shopify's own value> | <how held>`, with no third part. Put Shopify in a `role` group of its own (`DR-domain.md`), and say in the run log's note what holds it;
-   - **absent:** `<the item looked for> | absent from a complete list at its commit`. Cite a Shopify list of `select/complete-lists.tsv`, and make the evidence entry's item the list's own entry at the key you cite. Those lists are the Admin API's types and its webhook topics, so a rule or a setting can't be shown absent: for one of those, write held or not held;
-   - **not held:** leave `- | not held`, and write the row's line in `studies/class-model/domain/review/not-held-reads.tsv`. Its `read` column names each place you read, separated by " ; ": a key, or a path in observed-sh, as the tools print them. The check fails a place that isn't one.
+   - **absent:** `<the item looked for> | absent from a complete list at its commit`. Cite a Shopify list of `select/complete-lists.tsv`, and make the evidence entry's item the list's own entry at the key you cite. Shopify's lists there are the schemas' types (Admin, Storefront, Customer Account, Functions), the webhook topics (the Admin API's enum, the admin's and the CLI's lists), the Dev Dashboard's app scopes, the admin's permission tree and assignable permissions, the plan's feature set and the inventory adjustment reasons. An item none of them could name, such as most rules and settings, can't be shown absent: write it held or not held;
+   - **not held:** leave `- | not held`, and write the row's line in `studies/class-model/domain/review/not-held-reads.tsv`. Its `read` column names each file you read, separated by " ; ": a key, or a file's path in observed-sh, written plainly, without the labels a tool prints before it (`source:`, `locator:`). The check fails a place that is a folder, a file of this repository, or not held at all.
 4. **Where Shopify now holds the item:**
    - add its evidence entry, `shopify <item> <- <key>`, with the key exactly as `method/sh_access.py` or `method/schema_type.py` prints it;
    - write the basis again for every holder, each in exactly one group (`DR-domain.md`, "The bases"):
