@@ -70,6 +70,10 @@ def measures():
         if r["path"] in ("CLAUDE.md", "PLAN.md"):
             out.append((f"old_frame_hits_{r['path'].split('.')[0]}", sum(int(r[h]) for h in hits),
                         f"the inventory's counts of the old frame's terms in {r['path']}: " + ", ".join(hits)))
+    plan = text("architecture/plan.md") if os.path.exists(os.path.join(ROOT, "architecture/plan.md")) else ""
+    for name, pat in (("country", r"countr(?:y|ies)"), ("money", r"money|payments?"), ("extension", r"extensions?|apps?|channels?")):
+        out.append((f"arch_plan_{name}_words", len(re.findall(rf"(?i)\b(?:{pat})\b", plan)),
+                    f"whole-word matches of /{pat}/ in architecture/plan.md, case ignored"))
     out.append(("plan_s9_lines", len(re.findall(r"(?m)^ *- ", section("PLAN.md", 9))),
                 "bulleted lines in PLAN.md section 9"))
     taken = glob.glob(os.path.join(ROOT, "studies/class-model/**/*-taken.*"), recursive=True)

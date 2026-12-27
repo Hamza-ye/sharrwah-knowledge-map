@@ -1,6 +1,6 @@
 # The frame proposed in place of "the class first": the class's needs, each fitted against Shopify as the benchmark
 
-**For the founder's go** (`STATE.md`, "Resume here", item 0). A change to the frame needs it (`PLAN.md`, section 9). Nothing here is in force until then. Reviewed independently: the first version (`c9097585`) drew RF-1 to RF-14, the second (`6c43b7b1`) a re-check, RF-15 to RF-25, and the third (`246037e4`) a second re-check, RF-26 to RF-30 (`studies/class-model/review-frame.md`). This version takes each, and names where. Written 27 December 2026.
+**Go given on 27 December** (`founder-decisions.tsv` row 59; the four axes a reading aid only). In force from that row; the change runs in parts (`STATE.md`, "Resume here", item 0). Reviewed independently: the first version (`c9097585`) drew RF-1 to RF-14, the second (`6c43b7b1`) a re-check, RF-15 to RF-25, and the third (`246037e4`) a second re-check, RF-26 to RF-30 (`studies/class-model/review-frame.md`). This version takes each, and names where. Written 27 December 2026.
 
 ## 1. What failed
 

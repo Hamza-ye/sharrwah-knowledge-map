@@ -33,3 +33,12 @@ Saved verbatim, in order, as the basis of the decisions on the frame (`reports/f
 ## 6. On what "the founder's notes" are
 
 > i am not sure what notes you are referring too by "my notes", most of old notes were raw, and are stale themselves, and many of them might be the results of discovery of failures, and wrong framing how to solve it. i am not the engineering here regarding notes that their framing might not address the intent, or would steer agent to a risk. i believe may notes result in discussion, genuine findings are framed, and that what should drive the work. what do you think? most of the times i can't follow the work, i trust your findings, i make a note that might possibly already addressed, or that is narrow. i state them as stake holder, except when i start feeling things are not going well, i am bad at framing what is not going well.
+
+## 7. The go on the frame, and the axes
+
+> > architecture/plan.md stays, marked under change. The domain check validates a trace from its decisions to the domain's rows, and removing it broke 74 of them.
+>
+> * does architecture plan hold the risk of structured and being around the old frame where country and money subjects are the kings of the progress?
+> * The axis were just lens, and lighter than lens if they pulls towards a shape of their own departing from the reference as sharrwah's. when i introduced them i was trying to pull away from how woocommerce is voted flattening what sharrwah actually is.
+> * what's the status of the rest of the domain foundation, the established standards of documenting the architecture in my draft, etc in regard to the architecture plan?
+> * maybe the above questions doesn't block my, go, if so then go.
