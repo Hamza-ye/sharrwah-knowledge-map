@@ -272,3 +272,70 @@ G0 (line 3: "None taken: let it come from the evidence") is read correctly at L3
 **RF-25 (minor): L8 states as a fact what was found for most rows, not all.**
 - *Evidence:* L8 says "An absence was shown for a mechanism … and read as the need's" as a fact. This review found it for most of the 71 ("mostly"), and not every row was read.
 - *Fix:* mark it as a reading until L27's re-read of the 71.
+
+## Second re-check (the third version at `246037e4`)
+
+This re-check covers the third `reports/frame-reference-model.md` at `246037e4`, where the revision came in with that commit. It takes the findings still open after the re-check, then reads the proposal against `founder-decisions.tsv` lines 3, 26, 36, 42, 50 and 55. Line 55 is `decisions-in-force.tsv` row 54, "Scope and release order", `in force`. 4 tool calls. L is the third version's line.
+
+**The bar** (the coordinator's): a new defect is blocking only if, as written, the frame would let the measured failure return (a need lost, a mechanism counted as a need, agreement or a count deciding scope), or if it contradicts a founder row it claims to keep.
+
+### The findings still open
+
+| Id | Verdict | The line that shows it |
+| --- | --- | --- |
+| RF-3 | taken | L30, L45. |
+| RF-5 | taken | L20, L48. |
+| RF-8 | taken in part | L28, L41. What is left is RF-26. |
+| RF-9 | taken | L7, L18. |
+| RF-11 | taken in part | L34 to L37. What is left is RF-27, RF-28 and RF-30. |
+| RF-15 | taken | L21 to L26, L36. |
+| RF-16 | taken | L27. |
+| RF-17 | taken in part | L34: the axes go to the founder, and the equal count stays gone. The clause is misapplied (RF-27). |
+| RF-18 | taken | L30. |
+| RF-19 | taken | L20. |
+| RF-20 | taken | L13, L52. |
+| RF-21 | taken | L15. |
+| RF-22 | taken | L16 to L18. |
+| RF-23 | taken | L29. |
+| RF-24 | taken | L41, and `reports/agent-path-inventory.tsv` lines 78 to 82. |
+| RF-25 | taken | L8. |
+
+G0 (line 3) and the intent's "Engineering establishes … what is common" (line 26) are read correctly at L27 and L37.
+
+### New defects, blocking by the bar
+
+**RF-26 (blocking): a misfit verdict can be Shopify under-read again.**
+- *Evidence:*
+  - L23 puts a need in the misfit outcome when "Shopify meets it in part or not at all, and another platform meets it".
+  - Only the product gap needs "a second reader's search in Shopify's words" (L24). No search route is required for a misfit or a partial degree.
+  - The measured failure was this verdict: 811 marked not held, 585 met. Its causes were search and wording: 227 rows found only by the lookup, and 91% of the words differ (R-13).
+  - The need stays in the model, but the record says Shopify doesn't meet it. That feeds the misfit and the control of L30 with the same under-read.
+- *Fix:* a misfit verdict, and a partial degree, are reached by step 6a's route: the guides, the tree, the schema, and the lookup in Shopify's words as well as the need's. A second reader checks a seeded sample, with a miss rate stated beforehand above which all are read again. The closing pass found 2 of 20.
+
+**RF-27 (blocking): agreement between two platforms decides a need's class, against the row L34 claims to keep.**
+- *Evidence:*
+  - L27 says "What Shopify and Salla share is classified common unless the evidence shows otherwise". The same paragraph says "no count of platforms decides it".
+  - Common means mandatory in every application, so two platforms agreeing sets what every store gets.
+  - Row 35 (line 36) says "kept". Its note: the axes are not "a statement that sharrwah leave what's specifically shopify, and salla have in common". *A reading:* that is a guard against leaving such needs out, not a rule that classifies them.
+  - L27 already keeps them, since "Every need any platform meets is in scope" and optional "never [means] that it is out".
+  - My RF-17 fix ("a guard on the classification") invited this.
+- *Fix:* "What Shopify and Salla share is always in scope (row 35's clause), as every need the class serves is. Its variability is classified from the evidence like any other need's."
+
+**RF-28 (blocking): with the roles gone, nothing keeps a need outside the class out of scope.**
+- *Evidence:*
+  - L27 says "Every need any platform meets is in scope". Lines 26 and 55 say scope is "the class's capabilities", the class "that Shopify represents worldwide and Salla and Zid in the region".
+  - `domain/references.tsv` gives WooCommerce's operating model as "software the merchant installs, configures and uninstalls on its own WordPress site, on a hosting environment that must meet WooCommerce's server requirements".
+  - Row 41's `roles.tsv` kept WooCommerce out of "how a platform-operated service runs stores", except where its own service (WooPayments) was the evidence.
+  - L34 and L35 supersede rows 35 and 41, and leave the axes to the founder.
+  - So needs that arise only from running the software oneself (server requirements, installing and uninstalling, updates) would enter scope as the class's needs: a mechanism of another operating model counted as a need, against the founder rows the frame keeps.
+- *Fix:* "Every need the class serves is in scope. A need that arises only from a platform's operating model outside the class (`references.tsv`: WooCommerce's self-hosting) is restated for the need behind it under a platform-operated service. If none remains, it is recorded as outside the class: neither a gap nor a misfit." This rests on the intent (line 26) and on line 55, not on the founder's answer on the axes.
+
+### Minor
+
+**RF-29 (minor): the "fitted" and "misfit" outcomes overlap.** L22's "fitted" (in part) and L23's misfit (in part, with another platform meeting it) both take a partial fit. Fix: a partial fit whose unmet part another platform meets is a misfit for that part.
+
+**RF-30 (minor): row 49's other clauses are listed short.** L36 says "Its other clauses stand" and then lists two of them. It leaves out the money path being the store's, the founder's decision on Sharrwah's own company running a service, and "The filter stays" (line 50). Fix: list them all, or write "among them".
+
+### Verdict
+
+By the bar, **the frame is not yet ready for the founder's decision.** Three blocking defects remain: RF-26 would let the measured under-read return as a misfit, RF-27 lets agreement decide a class, and RF-28 lets another operating model's needs into scope. Each is fixed by a sentence or two, stated above, and none needs a founder decision first. With those three taken, nothing I found by this bar stands in the way.
