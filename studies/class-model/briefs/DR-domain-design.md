@@ -318,20 +318,27 @@ Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 
 
 | Kind | What it means | The value names |
 | --- | --- | --- |
-| `elsewhere in its model` | another field, record, setting, template, plan or set of states of the platform's own model holds it | where |
-| `computed` | the platform derives it from other items and stores no item for it | from what |
-| `an extension it names` | an app or extension point that the platform's own pages name for this item, its own (such as Flow) or a partner's. That an app could do it is not enough | which |
+| `elsewhere in its model` | a stored item of the platform's own model holds it, under another name or in another place: a field, record, setting, template, plan or set of states, whoever writes it, apps included. A document that renders a stored record is held where the record is | where |
+| `computed` | no stored item holds it: the platform calculates it from other items when needed | from what |
+| `an extension it names` | an app or extension does it, and the platform's own pages name that app or extension for this item, its own (such as Flow) or a partner's. That an app could do it is not enough | which |
 | `outside the platform` | a service outside the platform, named on its pages, that it hands the item to | which |
 
-- **Not kinds:** a page that states the item with no field is how it is held ("stated on a page"), and a different limit or value of the same item is a difference of meaning.
-- **The coordinator's classification of the sample's 29 rows:**
-  - `elsewhere in its model` (18): DRA-PAY-11, DRA-STO-125, DRA-STO-36, DRE-CFG-1, DRF-INV-17, DRF-CHN-19, DRF-ORD-102, DRF-STO-7, DRF-CUS-3, DRR-ORD-31, DRR-ORD-16, DRR-PAY-54, DRR-ORD-506, DRT-ORD-504, DRT-MKS-16, DRS-ORD-14, DRS-CFG-4, DRS-ORD-11;
-  - `computed` (4): DRE-EXT-26, DRF-ORD-105, DRF-ORD-106, DRS-MKT-9;
-  - `an extension it names` (4): DRA-EXT-20, DRX-CHN-2, DRF-INV-8, DRT-INV-5;
+- **Not kinds:** a page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning.
+- **Measured on 27 December.** The coordinator and a second reader, who saw only the definitions and the rows, classified the sample's 29 rows (`domain/review/realization-kinds-reader1.tsv`, `realization-kinds-reader2.tsv`; `briefs/IN-realization-kinds.md`). They agreed on 23. Cohen's kappa is 0.62, against the 0.61 set before measuring for "substantial" (Cohen 1960; Landis & Koch 1977). With 29 rows the measure is loose: *a normal approximation* puts its interval at about 0.34 to 0.89.
+- **The six disagreements fell on three boundaries,** and the definitions above now state each one:
+  - a stored record that an app writes, or that a document renders, against an app or a computed value (DRA-EXT-20, DRX-CHN-2, DRF-ORD-105, DRF-ORD-106);
+  - a feature the platform's page sends to apps, against its own partial feature (DRR-ORD-16);
+  - a different trigger of the same rule (DRR-ORD-31).
+
+  Each was settled by the sharpened definitions, the second reader's call in all six.
+- **The settled classification:**
+  - `elsewhere in its model` (20): DRA-EXT-20, DRA-PAY-11, DRA-STO-125, DRA-STO-36, DRE-CFG-1, DRX-CHN-2, DRF-ORD-105, DRF-INV-17, DRF-CHN-19, DRF-ORD-102, DRF-STO-7, DRF-ORD-106, DRF-CUS-3, DRR-PAY-54, DRR-ORD-506, DRT-ORD-504, DRT-MKS-16, DRS-ORD-14, DRS-CFG-4, DRS-ORD-11;
+  - `computed` (2): DRE-EXT-26, DRS-MKT-9;
+  - `an extension it names` (3): DRF-INV-8, DRR-ORD-16, DRT-INV-5;
   - `outside the platform` (1): DRA-STO-3;
-  - not a realization (2): DRR-CAT-36, another limit; DRS-PAY-27, stated on a page.
-- **Measured before it is used.** A second reader, who sees only these definitions and the 29 rows, classifies them blind. Agreement is measured as Cohen's kappa (Cohen 1960). The list is used if agreement is at least substantial, kappa 0.61 or more (Landis & Koch 1977). Otherwise it is revised and measured again before the agents read.
-- **How it bears on the status.** A cell with a realization counts as held, and its meaning is read as any holder's. A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established, as a holder outside its role isn't (section 3). The platform holds the slot, not the item. 5 of the sample's 29 are such.
+  - not a realization (3): DRR-CAT-36, DRR-ORD-31, DRS-PAY-27.
+- **Measured again on new rows.** The definitions changed after the measure, and 29 rows give a loose one. So the migration's first part measures agreement again: its second reader classifies, blind, the realizations of the rows the first part writes as held another way. If kappa is below 0.61, the list is revised before the rest runs.
+- **How it bears on the status.** A cell with a realization counts as held, and its meaning is read as any holder's. A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established, as a holder outside its role isn't (section 3). The platform holds the slot, not the item. 4 of the sample's 29 are such.
 - **How a cell parses.** The third part is read as how realized only where it is one of the four kinds; otherwise the cell parses as today. A test checks that every existing cell parses as before, the 36 with " | " inside their value among them.
 - **It feeds the variability readings:** how each platform serves an item is counted there (`STATE.md`, queue item 1).
 
@@ -350,13 +357,13 @@ Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 
 2. **The statuses recomputed.** 9 rows move from open to established. The clause is removed from `PLAN.md` Stage 4A, and E3 is marked under revision.
 3. **Newer captures, by script.** Of the 1,103 keys in 759 rows that cite a superseded capture, the 947 holding the same value and the 48 that moved are re-cited at the newer capture (`access/newer-captures.tsv`, `newer_key`). The 108 that changed, in 95 rows, are re-read in step 6.
 4. **This repository's own captures, by script.** 777 rows cite 19 runs in `evidence/product-class/runs/`. A cited file is matched in observed-sh, observed-sa or other-product-class by the file's sha256 (not the key's, which is of the value), and by its URL where both state one. 31 of the 336 cited files share their bytes with another, so a file that matches more than one home file is matched by URL, or stays cited here and is listed. The count matched is measured before any agent reads.
-5. **The kinds measured:** the second reader's blind classification, and kappa.
+5. **The kinds measured:** done on 27 December, kappa 0.62 on 29 rows, and measured again in step 6's first part.
 6. **Shopify's "not held" cells, by agents.** 811 by today's merge, through step 6a, each written held (with how realized), absent from a complete list, or not held with its line in `not-held-reads.tsv`. The 95 rows with a changed capture, and the 9 rows' Salla and Zid cells, are read in the same pass. The rows architecture's decisions rest on go first (`architecture/depends.tsv`, through `method/domain_impact.py`). The first part, 50 rows, is measured before the rest.
 7. **The other platforms' "not held" cells, sampled first.** Today: Salla 1,059, Zid 1,312, BigCommerce 1,647 and WooCommerce 1,562. A seeded sample of 50 per platform, read as step 6 reads Shopify's, decides whether that platform needs a full pass. The founder sees the samples' rates before any full pass runs.
 8. **The counts measured again,** and a seeded sample of the migrated rows reviewed by an agent that made none of them.
 
 **Cost** (`PLAN.md`, section 8). Each estimate states its base. The rate a request on this work's agents, measured on 26 and 27 December, ran from about 130,000 tokens (a short re-check) to 296,000 (a long build).
-- step 1's brief inspection, step 5's second reader, step 6's check of "not held" verdicts, and step 8's review: at most 25, 10, 15 and 25 requests, about 7, 2, 4 and 7 million;
+- step 1's brief inspection, step 5's second reader (measured: 0.4 million over 5 requests), step 6's second reader of its "not held" verdicts and realizations, and step 8's review: at most 25, 10, 15 and 25 requests, about 7, 2, 4 and 7 million;
 - steps 1 to 4: the coordinator's scripts and edits, a few million;
 - step 6's first part, 50 rows: 3 to 8 million. Its bases disagree: the sample's own estimate of 1.5 to 2.5 million, never measured, and the 5.8 million `STATE.md` recorded for it on 15 December, whose transcript isn't held here. The first part's measure sets the rest. At 50 rows for 3 to 8 million, the 811 come to about 50 to 130 million;
 - step 7's samples: 200 rows, about 12 to 32 million at the same rate.
