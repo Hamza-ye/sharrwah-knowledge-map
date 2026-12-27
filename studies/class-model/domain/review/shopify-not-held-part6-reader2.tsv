@@ -1,0 +1,38 @@
+id	task	call	evidence
+DRA-EXT-22	kind	held as itself	Rotating the app's client secret is the action on the secret itself; that the same secret also serves the app's sign-in is a wider scope, a difference of meaning (a reading; that app deliveries are signed with it is an assumption, not read here).
+DRA-PAY-1	kind	held as itself	refundCreate and transactionVoid are the actions themselves, in the Admin API's complete list of mutations.
+DRE-EXT-21	kind	held as itself	Shopify states the event's own notice, an email to the store owner when an app's webhook fails, and that a subscription whose destination keeps failing is deleted (webhooks.md L13-L14).
+DRF-EXT-14	kind	computed	The health of an app's webhooks is a figure the Dev Dashboard shows on each app's page from its deliveries, not a stored item of a subscription (a reading).
+DRF-EXT-16	kind	elsewhere in its model	The signing ID is held once for the store ("unique to your store"), not on each subscription.
+DRF-EXT-21	kind	held as itself	The x-shopify-topic header names the event on the delivery itself.
+DRF-INV-17	kind	an extension it names	The Location type has no in-person field; the page names Shopify's own POS app for in-person sales at a location (a reading).
+DRF-INV-21	kind	elsewhere in its model	Safety stock is one of the unavailable inventory states, a quantity of an item's inventory at a location, not a field of the location.
+DRF-ORD-565	kind	computed	Shopify calculates the delivery date range from the fulfillment and transit times set; the window is not stored.
+DRF-PAY-70	kind	held as itself	The refund's status (Pending) is stated as a status of the refund.
+DRF-PAY-72	kind	elsewhere in its model	The kind is which concrete type the AppPricingDetails union holds (recurring or usage), one-time purchases being a record of their own, not a field.
+DRR-EXT-16	kind	held as itself	The gateways available depend on the store's location: the rule itself.
+DRR-PAY-4	kind	held as itself	Refunds go only to the original payment method: the rule itself.
+DRR-PAY-5	kind	held as itself	The same rule (where a pay-later refund is taken from) with the opposite value, a difference of meaning.
+DRR-PAY-90	kind	held as itself	The rule on which apps can charge merchants, with a different condition (public App Store apps), a difference of meaning.
+DRT-INV-10	kind	held as itself	Several active locations, their number limited by plan: the capability itself.
+DRT-PAY-2	kind	held as itself	Refunding an entire order or part of it: the capability itself.
+DRA-PAY-10	read again	agree	Shopify's app billing (app-charges.md, the app subscription mutations) states no subscription billed outside Shopify that the partner renews each cycle.
+DRA-STO-3	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-translations/en-ar@2026-10-31/english.jsonl https://shopify-assets.shopifycdn.com/shopifycloud/web/assets/v1/vite/client/en/IdentityVerification-b083242fd155.js#29376-29424 --in /verifyIdentity sha256:7104162f058d29a52ddc8ea1f29f9f6bca60e33a3fcab69c61ba6b65a8f199f0
+DRF-EXT-6	read again	agree	Shopify holds its own paymentId, sent to the provider to match transactions (updating-third-party-providers.md L83-L88), and a gateway-specific receiptJson, but no field for the provider's own identifier.
+DRF-ORD-557	read again	agree	Shopify states no fee for cash on delivery, by zone or otherwise; only App Store apps offer one, and an app that could is not enough.
+DRR-EXT-29	read again	agree	Shopify deletes a subscription whose destination keeps failing (webhooks.md L13-L14) and states no recovery of it.
+DRR-INV-5	read again	agree	Shopify has no multi-location mode to turn off; it states deactivating one location (locations/setup.md L130-L137), which is not this.
+DRR-PAY-39	read again	agree	Five phrasings (surcharge, passing processing fees on, charging customers a fee for paying by card) find no Shopify rule against passing payment fees to the cardholder.
+DRR-PAY-44	read again	agree	Shopify bills shipping labels on the merchant's bill and states no settlement with a carrier after a commission.
+DRR-PAY-59	read again	agree	orderMarkAsPaid records a payment taken outside checkout, but Shopify states no condition that the provider be configured for the order's channel and currency.
+DRR-STO-5	read again	agree	Shopify Payments' eligibility (onboarding/eligibility.md) asks that the business and products not be prohibited, not that a published product exist before activation.
+DRF-INV-18	another row	a broader item	Shopify's one setting, fulfilling online orders, decides both which sales channels' orders use the location's inventory and whether it ships them (locations/fulfillment.md L99-L107).
+DRF-ORD-556	another row	a broader item	One customization hides payment methods by cart rules, shipping destination among them, covering cash on delivery by zone and by order.
+DRF-STO-7	another row	the same item	The bank accounts configured for the Shopify Payments account are those given at setup and paid out to (a reading).
+DRR-EXT-17	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/1071 sha256:9a17c460d3eb788ccd2ebeb337f80ddb93320afaa06742b15ccc0e89428311a5
+DRR-PAY-36	another row	the same item	Shopify's third-party transaction fee is its one fee on sales, charged with third-party providers and not with its own payments, POS or manual methods: this row's commission and the other row's exemption are one item.
+DRS-INV-4	another row	the same item	Location.isActive is the active state, as a field.
+DRS-STO-1	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-translations/en-ar@2026-10-31/english.jsonl https://shopify-assets.shopifycdn.com/shopifycloud/web/assets/v1/vite/client/en/IdentityVerification-b083242fd155.js#29376-29424 --in /outcomes/pending sha256:ae6d531e1fcd5b596bbdfa6b944329915bf33e83bb7ce2edbaf2772ee30e17de
+DRT-ORD-514	another row	the same item	Shopify's delivery customizations (hide, rename, reorder by cart rules) are both rows' item.
+DRT-ORD-517	another row	a broader item	The Hide customization's cart rules cover hiding rates when free shipping applies along with the other row's rules; hiding costs until an address is entered is not among them.
+DRX-EXT-8	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/third-party-providers/set-up-authorize-net.md L8-L13 sha256:98574e11fd57a0e98a13667ff27fbc71394a1ee94ef4afc1f0947da909f247b1

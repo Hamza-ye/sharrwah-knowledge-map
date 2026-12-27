@@ -1,1 +1,108 @@
 id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
+DRA-CAT-2	held as itself		missed	not read	found	lookup	Managed Markets	Managed Markets, whose merchant of record takes an order only on its stated terms, accepts digital products only in an order that also holds a physical one.
+DRA-CAT-4	held in another row	a broader item	missed	not read	found	lookup	unauthenticated access scopes	Shopify gates reading products through the Storefront API by the unauthenticated access scopes a storefront access token delegates, held in DRA-EXT-55 (EXT-B).
+DRE-CAT-10	held in another row	a broader item	missed	not read	found	lookup	collection updated	collections/update occurs when a product is manually added to or removed from a collection (DRE-CAT-19).
+DRE-CAT-11	held in another row	a broader item	missed	not read	found	lookup	vendor	Shopify holds the brand as the product vendor (DRF-CAT-8), so a change of it is a product update, products/update (DRE-CAT-2).
+DRE-CAT-12	held in another row	a broader item	missed	not read	found	lookup		Shopify has tag topics only for customers (customer.tags_added); a product tag change is a product update, products/update (DRE-CAT-2).
+DRE-CAT-13	held in another row	a broader item	missed	not read	found	lookup		products/update occurs whenever a product is updated or its variants, which carry the price, are updated (DRE-CAT-2).
+DRE-CAT-14	held in another row	a broader item	missed	not read	found	lookup	product media	A change to a product media is a product update, reported by products/update (DRE-CAT-2); no media topic is listed.
+DRE-CAT-4	absent		missed	not read	missed	none		No topic restores a product: Shopify states deleted products can't be restored (add-update-products.md L403).
+DRE-CAT-5	held in another row	the same item	missed	not read	found	lookup	product publication	Shopify publishes a product to sales channels; product_publications/create is DRE-CAT-6.
+DRE-CAT-8	held in another row	the same item	missed	not read	missed	other	product publication	The domain's rows: product_publications/update, a product publication updated, is DRE-CHN-2.
+DRE-CAT-9	held in another row	a broader item	missed	not read	found	lookup	product status	A product status change is a product update, products/update (DRE-CAT-2).
+DRF-CAT-15	absent		missed	not read	missed	none	price; compare-at price	As DRF-CAT-25 for the variant: Shopify's product holds a price range (DRF-CAT-14) and a compare-at price range, no regular price.
+DRF-CAT-18	held another way	an extension it names	found	not read	not read	tree	Digital Products block	The Digital Products app, Shopify's own, adds the files to a product.
+DRF-CAT-19	not held		missed	not read	missed	none		Shopify sends a merchant to an app from the App Store to book a service and names none. Lookups: booking product appointments; sell services bookings app; schedule appointments service products; service booking apps times available capacity.
+DRF-CAT-3	held in another row	a broader item	missed	not read	found	lookup	Unlisted	Shopify holds where a product is listed in its status: Unlisted hides it from search and collections (Product.status, DRF-CAT-1; DRS-CAT-4).
+DRF-CAT-4	held another way	elsewhere in its model	found	not read	not read	tree	gift card	Shopify has no kind field: a gift card is a flag, a physical product is whether it needs shipping (DRF-CAT-17), a bundle its components (DRF-CAT-11); the product type is a merchant's custom category.
+DRF-CAT-8	held as itself		found	not read	not read	tree	vendor	The vendor is the manufacturer, wholesaler, or other vendor for the product (product-details-page.md L225), a name, not a record.
+DRR-CAT-10	held as itself		found	not read	not read	tree	3D models	Shopify bounds 3D models per store by plan, not one per product.
+DRR-CAT-11	held as itself		found	not read	not read	tree	product media	Shopify caps a product at 250 media.
+DRR-CAT-12	held another way	an extension it names	found	not read	not read	tree	access limit	The Digital Products app limits opens or downloads per link, with no time limit.
+DRR-CAT-13	held another way	an extension it names	found	not read	not read	tree	file upload limits	The Digital Products app bounds files per variant, not by plan.
+DRR-CAT-14	not held		missed	not read	missed	none		Shopify leaves a service's booking times to an app it does not name. Lookups: booking session duration gap; appointment duration buffer time; service booking apps times available capacity.
+DRR-CAT-15	not held		missed	not read	missed	none		Nothing states these creation rules. Lookups: bundle publish requires components; gift card product fields can't be changed; bundle components fixed bundle requirements publish.
+DRR-CAT-16	not held		missed	not read	missed	none		Automatic rates convert currencies, not a metal price. Lookups: gold price markup automatic market rate; automatic price update metal; price adjustment multiplier rule.
+DRR-CAT-2	held as itself		missed	not read	found	lookup	gift cards	Shopify states one kind of product, the gift card, on every plan.
+DRR-CAT-3	not held		missed	not read	missed	none		No booking product, and no plan for one. Lookups: book your service app plan; booking app Shopify plan requirement; service booking event booking plan.
+DRR-CAT-36	held in another row	a broader item	missed	not read	found	lookup	media per product	Shopify's one bound, 250 media a product however added, is DRR-CAT-11; the Admin API answers "Exceeded the limit of media per product."
+DRR-CAT-4	held as itself		missed	not read	found	lookup	Add-to-cart limit	The add-to-cart limit caps each variant in a cart.
+DRR-CAT-5	held in another row	the same item	missed	not read	found	lookup	scheduled availability date	Shopify schedules when a product is published (ResourcePublicationV2.publishDate, DRF-CHN-15; scheduled_product_listings topics), with no end date.
+DRR-CAT-6	held as itself		missed	not read	found	lookup	catalogs	B2B catalogs set which products B2B customers can buy, bounded by plan.
+DRR-CAT-7	not held		missed	not read	missed	none	compare-at price	A sale is a compare-at price with no period; rollouts schedule a catalog, not a sale price. Lookups: schedule sale price; sale end date automatically; scheduled price change.
+DRR-CAT-8	held as itself		missed	not read	found	lookup	compare-at price	Shopify's sale is a compare-at price higher than the price.
+DRR-CAT-9	held as itself		found	not read	not read	tree	unique SKU	Shopify asks for unique SKUs and warns on a duplicate, which it lets stand.
+DRS-CAT-19	held in another row	the same item	missed	not read	found	lookup	Active	ProductStatus.ACTIVE, ready to sell (DRS-CAT-1).
+DRS-CAT-20	absent		missed	not read	missed	none		The statuses are Active, Archived, Draft and Unlisted.
+DRS-CAT-21	absent		missed	not read	missed	none		The statuses are Active, Archived, Draft and Unlisted.
+DRS-CAT-23	held as itself		missed	not read	found	lookup	change a product's status	Shopify states the change of a product's status to Active, from Draft among others.
+DRS-CAT-5	held in another row	the same item	missed	not read	found	lookup	Draft	ProductStatus.DRAFT: unavailable to customers on sales channels and apps (DRS-CAT-2).
+DRS-CAT-7	absent		missed	not read	missed	none		Shopify keeps no deleted product: it is permanently removed (add-update-products.md L403).
+DRS-CAT-8	not held		missed	not read	missed	none		Shopify states deleted products can't be restored. Lookups: restore deleted product; deleted products can't be recovered; undo product deletion permanently deleted.
+DRT-CAT-1	held another way	an extension it names	found	not read	not read	tree	Delivery method	The Digital Products app sends files after payment when set to send automatically, or manually.
+DRT-CAT-2	not held		missed	not read	missed	none		No setting for how the file is served. Lookups: digital downloads delivery email link; digital product delivery method send automatically manually; download file redirect force download.
+DRT-CAT-3	not held		missed	not read	missed	none		No file protection is stated. Lookups: protect PDF from copying; PDF stamping digital files; prevent file sharing digital products.
+DRT-CAT-4	not held		missed	not read	missed	none		No pricing from a market rate of a metal. Lookups: metal pricing market rates pricing rules; automatically update prices gold; gold price markup automatic market rate.
+DRE-CAT-15	held in another row	a broader item	missed	not read	found	lookup		products/update occurs whenever variants are updated (DRE-CAT-2).
+DRE-CAT-16	held in another row	a broader item	missed	not read	found	lookup		products/update occurs whenever variants are added (DRE-CAT-2).
+DRE-CAT-35	held as itself		missed	not read	found	lookup	variants/delete	Held in the unstable version (capture of 31 October); 2026-10 reports a removed variant under products/update (DRE-CAT-2).
+DRF-CAT-29	held another way	elsewhere in its model	found	not read	not read	tree	publish or unpublish variants	A variant has no status; its publication to each channel or catalog holds whether it shows.
+DRE-CAT-17	held in another row	a broader item	missed	not read	missed	other		The record's row DRE-CAT-2: an option is on the product, its change a product update; the lookup for an option topic missed.
+DRE-CAT-36	not held		missed	not read	missed	none		Shopify has no modifier record. Lookups: product customization modifier; line item properties customization update; product add-ons customization options.
+DRF-CAT-33	held another way	elsewhere in its model	missed	not read	found	lookup	category metafield entries	The store's option values are a category metafield's entries, edited in one place for every connected variant.
+DRF-CAT-36	not held		missed	not read	missed	none		Each variant has its own price; nothing adds a price by option value. Lookups: option value additional price; custom option add-on price; variant price option value surcharge.
+DRR-CAT-22	not held		missed	not read	missed	none		No conditional option. Lookups: conditional product option; option visibility condition product type; show option based on another option.
+DRR-CAT-23	not held		missed	not read	missed	none		No default option value offered on a plan. Lookups: default option value; default variant selected option plan; preselected option value first variant.
+DRF-CAT-40	held in another row	a broader item	found	not read	not read	tree	sales channel availability	A collection is shown or hidden by the sales channels it is published to (Collection.resourcePublicationsV2, DRF-CAT-42).
+DRR-CAT-24	not held		missed	not read	missed	none		Collections do not nest (DRF-CAT-37). Lookups: nested collections levels; subcollections; collection parent child hierarchy.
+DRR-CAT-26	held in another row	the same item	missed	not read	missed	other	sort order	The record's row DRF-CAT-41: a collection's sort order, MANUAL among its values, is set on the collection.
+DRR-CAT-27	not held		missed	not read	missed	none		No plan is stated for the standard taxonomy. Lookups: product taxonomy plan; standard product category available plans; product taxonomy categories all plans.
+DRR-CAT-37	not held		missed	not read	missed	none		A collection's search engine listing is edited with no plan stated. Lookups: collection SEO title description; collection search engine listing preview plan; edit website SEO collection page title meta description.
+DRS-CAT-10	held in another row	a broader item	found	not read	not read	tree	sales channel availability	Hidden is a collection published to no channel (DRF-CAT-42).
+DRS-CAT-9	held in another row	a broader item	found	not read	not read	tree	sales channel availability	Visible is a collection published to a channel (DRF-CAT-42).
+DRR-CAT-30	not held		missed	not read	missed	none		Pre-orders need a pre-order app from the App Store, none named, and no plan is stated. Lookups: pre-orders plan; pre-order app; pre-order app plan requirement.
+DRR-CAT-31	held as itself		missed	not read	found	lookup	cancel subscription	Shopify states billing and delivery end, and the cancelation can't be undone; existing orders are not stated.
+DRR-CAT-34	held another way	an extension it names	found	not read	not read	tree	Shopify Subscriptions app	Shopify names its own Shopify Subscriptions app for selling on a recurring basis.
+DRT-CAT-5	held in another row	a broader item	found	not read	not read	tree	subscriptions app	Recurring payments come with a subscriptions app, Shopify Subscriptions among them (DRR-CAT-34).
+DR-CAT-7	held in another row	a broader item	found	not read	not read	tree	vendor	Shopify holds a brand only as the product vendor, a name on the product (DRF-CAT-8), with no record of its own.
+DRE-CAT-32	absent		missed	not read	missed	none		No brand or vendor topic: the vendor is a product field (DRF-CAT-8).
+DRE-CAT-33	absent		missed	not read	missed	none		No brand or vendor topic: the vendor is a product field (DRF-CAT-8).
+DRE-CAT-34	absent		missed	not read	missed	none		No brand or vendor topic: the vendor is a product field (DRF-CAT-8).
+DRF-CAT-60	not held		missed	not read	missed	none		The vendor is a name, with no status. Lookups: vendor status; vendor active inactive hidden; product vendors list status.
+DRF-CAT-61	not held		missed	not read	missed	none		The vendor is a name, with no channels. Lookups: vendor sales channels; vendor publish sales channel availability; vendor online store channel.
+DRR-CAT-35	not held		missed	not read	missed	none		No plan is stated for vendors. Lookups: vendors plan; vendor feature plan availability; product vendors all plans.
+DRT-CAT-6	not held		missed	not read	missed	none		Themes show a product's vendor in sections; no brands page setting. Lookups: vendor page storefront; vendor collection link; vendor page banner menu link.
+DRA-INV-2	held as itself		found	not read	not read	tree	Committed	A buyer's unfulfilled order commits stock; its adjustment names the sales channel as the creator.
+DRA-INV-3	held as itself		found	not read	not read	tree	Reservation deleted	A system adjustment, Reservation deleted, returns stock when a draft order expires.
+DRE-INV-25	held in another row	a broader item	found	not read	not read	tree	safety stock	Safety stock is an unavailable quantity at a location (inventory-states.md), so its change is an inventory level update, inventory_levels/update (DRE-INV-1).
+DRF-INV-8	held another way	an extension it names	missed	not read	found	lookup	reorder point	Stocky, Shopify's own app (no longer available after 31 August 2026, its page says), computes a reorder point; it can be set manually.
+DRF-INV-9	held in another row	the same item	missed	not read	missed	other	reserve inventory	The domain's rows: DraftOrder.reserveInventoryUntil, after which inventory is restocked, is DRR-ORD-28.
+DRR-INV-1	not held		missed	not read	missed	none		Stock is always held per location. Lookups: variant inventory quantity per location; set inventory quantity location variant; inventory quantity product variant without locations.
+DRR-INV-2	held as itself		found	not read	not read	tree	out of stock	Shopify's threshold is zero.
+DRR-INV-3	held in another row	the same item	found	not read	not read	tree	Continue selling when out of stock	Continue selling when out of stock lets the level go below zero (ProductVariant.inventoryPolicy, DRF-INV-7).
+DRR-INV-9	held as itself		found	not read	not read	tree	online quantity	The online store shows stock summed across the locations that fulfill online orders.
+DRS-INV-1	held in another row	a broader item	found	not read	not read	tree		In stock is read from the variant's availability (DRF-INV-6).
+DRS-INV-2	held in another row	a broader item	found	not read	not read	tree		Out of stock is read from the variant's availability and Product.hasOutOfStockVariants (DRF-INV-6).
+DRS-INV-3	held in another row	a broader item	found	not read	not read	tree	Continue selling when out of stock	On backorder is selling below zero under Continue selling when out of stock (DRF-INV-7).
+DRT-INV-1	held in another row	the same item	found	not read	not read	tree	Inventory tracked	Whether stock is managed is the Inventory tracked setting of each item (InventoryItem.tracked, DRF-INV-39).
+DRT-INV-13	held another way	an extension it names	missed	not read	found	lookup	back in stock notification	A Flow template, Send a back in stock notification, names Flow and the Seguno back in stock app block.
+DRT-INV-2	held another way	an extension it names	missed	not read	found	lookup	daily low stock report email	Stocky sends a daily low-stock email; its page also points to Shopify Flow.
+DRT-INV-3	held another way	an extension it names	missed	not read	found	lookup	Product variant out of stock	Shopify Flow's trigger starts a workflow, such as an email, when a variant runs out.
+DRT-INV-4	held in another row	the same item	found	not read	not read	tree		Both rows hold WooCommerce's woocommerce_notify_no_stock_amount; Shopify's threshold is zero (DRR-INV-2).
+DRT-INV-5	held another way	elsewhere in its model	found	not read	not read	tree	hiding out of stock products	Out-of-stock products are hidden through the collections' conditions.
+DRT-INV-6	not held		missed	not read	missed	none		Themes show an out of stock message; nothing sets how quantities show. Lookups: show inventory count storefront; low stock message theme; inventory status low inventory threshold theme; show remaining stock quantity product page.
+DRT-INV-7	not held		missed	not read	missed	none		No backorder notification. Lookups: backorder notification; preorder backorder alert staff; continue selling when out of stock notification staff.
+DRT-INV-8	not held		missed	not read	missed	none		No exclusion from a sync. Lookups: exclude product inventory sync; stop syncing inventory; inventory sync exclude products app.
+DRT-INV-9	held in another row	a broader item	found	not read	not read	tree	online quantity	The online quantity sums the locations that fulfill online orders, with no setting (DRR-INV-9).
+DRA-INV-4	held in another row	the same item	found	not read	not read	tree	Created by	The adjustment history's Created by names the staff member, app, or sales channel (InventoryAdjustmentGroup.staffMember and app, DRF-INV-26).
+DRA-INV-5	held another way	elsewhere in its model	missed	not read	missed	other	events	The transfer's own type, read with schema_type.py for DRS-INV-13: its events record what was done; the transfer pages state no approval and no names.
+DRA-INV-6	held as itself		found	not read	not read	tree	stock count	Shopify's stock count records who created it.
+DRF-INV-28	held as itself		found	not read	not read	tree	Set to; Adjust by	The admin offers the Set to and Adjust by methods.
+DRF-INV-35	held as itself		found	not read	not read	tree	stock count	
+DRF-INV-36	held as itself		found	not read	not read	tree	Stock count statuses; Timeline	A status and a timeline of the count's creation and comments, not a status history.
+DRF-INV-37	not held		missed	not read	missed	none		A count shows Expected and Counted quantities, no money. Lookups: stock count cost value difference; inventory count discrepancy value; expected counted discrepancy stock count.
+DRR-INV-6	held as itself		missed	not read	found	lookup	reason	The API requires a reason on every adjustment; the admin applies a default reason when none is selected.
+DRR-INV-7	held as itself		missed	not read	found	lookup	compare-and-swap	A change states the quantity it expects (changeFromQuantity), and a stale one fails.
+DRR-INV-8	held as itself		missed	not read	missed	other	updatedAt	The Product type, read with schema_type.py for DRF-CAT-8: an inventory adjustment from an order is counted as a product update, the reverse of BigCommerce.
+DRS-INV-13	absent		missed	not read	missed	none		The statuses name no state awaiting approval: Draft, Ready to ship, In progress, Transferred, Canceled, Other.
+DRS-INV-18	held as itself		found	not read	not read	tree	In progress	

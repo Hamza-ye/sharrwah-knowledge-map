@@ -26,7 +26,7 @@ WooCommerce's topic-to-hook map is not a complete list of its topics: `wc_is_web
   - DRE-EXT-2 is `declared meaning` for Shopify and Zid, and `role` for Salla and WooCommerce (since the review). Salla's topic is described as a payment method updated, which these notes read as joining by role. WooCommerce holds it by role through the hook fired when the order's payment completes, which an `action.woocommerce_payment_complete` topic would deliver; no such delivery was observed;
   - DRE-EXT-9 is `declared meaning` for Shopify and Salla, and `role` for Zid: of Zid's three statements only one describes its topic, and two (ZD-I-0079, ZD-I-0081) give the topic's name alone;
   - DRE-EXT-11 is `declared meaning` for Shopify and Salla, as before;
-  - DRE-EXT-19 (Salla alone): the App Functions event Payment Info Entered, "Customer enters payment information", a step at checkout.
+  - DRE-EXT-19 (Salla; Shopify since step 6, its web pixels event payment_info_submitted): the App Functions event Payment Info Entered, "Customer enters payment information", a step at checkout.
 - Meanings (none changed in the re-basing):
   - DRE-EXT-1 `same`: each list's "order created" (Shopify "Occurs whenever an order is created", Salla "This event is triggered when an order has been created.", Zid "Triggered when a new order is created."). With the per-platform basis it computes `established` on the `declared meaning` group of Shopify, Salla and Zid.
   - DRE-EXT-2 `differ`: Shopify reports the order paid; Zid reports the payment status changing to `paid` or `unpaid`; Salla's `order.payment.updated` is described in the Partners list as "an order's payment method has been updated" and in the docs list as "an order payment has been updated". Joining Salla's topic here is a reading by role, its own descriptions quoted.
@@ -49,11 +49,11 @@ WooCommerce's topic-to-hook map is not a complete list of its topics: `wc_is_web
 
 **Question 3:** see DR-EXT-2's notes.
 
-Rows whose status is open: DRE-EXT-4, DRE-EXT-5, DRE-EXT-10, DRE-EXT-13, DRE-EXT-14, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17, DRE-EXT-19, DRE-EXT-20 (each held by one platform, the others not held; capture would close them).
+Rows whose status is open: DRE-EXT-4, DRE-EXT-5, DRE-EXT-10, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17, DRE-EXT-20 (each held by one platform, the others not held; capture would close them).
 
 ## Class items Shopify alone holds
 
-9 of this record's 19 event rows: DRE-EXT-3, DRE-EXT-4, DRE-EXT-5, DRE-EXT-7, DRE-EXT-10, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17, DRE-EXT-20. Salla alone holds DRE-EXT-12, DRE-EXT-13, DRE-EXT-14 and DRE-EXT-19.
+9 of this record's 19 event rows: DRE-EXT-3, DRE-EXT-4, DRE-EXT-5, DRE-EXT-7, DRE-EXT-10, DRE-EXT-15, DRE-EXT-16, DRE-EXT-17, DRE-EXT-20. Salla alone holds DRE-EXT-12 and DRE-EXT-13; DRE-EXT-14 and DRE-EXT-19 are Salla's and, since step 6, Shopify's.
 
 ## Extract rows left at their keys
 

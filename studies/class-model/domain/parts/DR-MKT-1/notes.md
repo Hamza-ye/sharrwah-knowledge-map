@@ -45,7 +45,7 @@ A grouping: each platform's discount records stay apart, joined only on a basis.
 ## Where "not stated" was written, after a search
 
 Searched: this part's extract and Shopify's full extract for discount members naming exclusions, channels, payment methods, tiers or a maximum (only `maximumShippingPrice`); BigCommerce's skeleton (no coupon or promotion rows); the 424 statements.
-- Shopify: excluded items (DRF-MKT-5), sales channels (DRF-MKT-13), payment methods (DRF-MKT-14), shipping companies (DRF-MKT-15), tiers (DRF-MKT-19). No absence is written: the schema has no member to look for under a name Shopify uses.
+- Shopify: excluded items (DRF-MKT-5), payment methods (DRF-MKT-14). Sales channels (DRF-MKT-13), shipping companies (DRF-MKT-15) and tiers (DRF-MKT-19) were found on Shopify's help pages when its cells were read again. No absence is written: the schema has no member to look for under a name Shopify uses.
 - WooCommerce: an automatic discount (DRF-MKT-1), what the buyer must buy (DRF-MKT-6), markets, countries, channels and payment methods (DRF-MKT-11 to DRF-MKT-14), a start date (DRF-MKT-16 holds an expiry only).
 - BigCommerce: beyond the record, DRF-MKT-1, DRF-MKT-4, DRF-MKT-6 and DRE-MKT-5, every field. Its promotions pages are short overviews and its guide pages can't be selected (the selection's gap).
 - Zid: what a discount combines with, per discount (only store policies, DRT-MKT-2).

@@ -16,7 +16,7 @@ A grouping: each platform's records under it stay apart, joined only on a basis.
 ## Counts
 
 - Rows: 1 record, 4 fields, 3 states, 3 settings, 2 rules.
-- Class items Shopify alone holds: 4 (DRF-MKS-14, DRS-MKS-3 to DRS-MKS-5). Salla alone holds DRT-MKS-20; Zid alone DRT-MKS-21.
+- Class items Shopify alone holds: 4 (DRF-MKS-14, DRS-MKS-3 to DRS-MKS-5). Salla and, since step 6, Shopify hold DRT-MKS-20; Zid alone DRT-MKS-21.
 - Extract rows cited: 16 (see DR-MKS-1's notes for the part's total left at their keys). Left here: `Catalog`'s and `MarketCatalog`'s `operations`, `title` and `id`, `PriceList`'s `fixedPricesCount`, `name`, `quantityRules` and `parent`, `PriceListPrice`'s compare-at price and quantity breaks, `Publication`'s members, and `QuantityRule` (B2B quantity rules, no market's own).
 
 ## Readings, for the review

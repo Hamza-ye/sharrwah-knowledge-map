@@ -41,7 +41,7 @@ CM-ORD-001 (the line, DRF-ORD-60 to DRF-ORD-72), CM-ORD-002 (editing lines, DRA-
 - **Question 6:** DRR-ORD-18; a cart line's quantity limits (DRR-ORD-19, WooCommerce).
 - **Question 7:** a line holds nothing of cash on delivery in these records: not stated.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-72, DRF-ORD-75, DRR-ORD-18, DRR-ORD-19. DRF-ORD-73 and DRF-ORD-74 are established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15).
+- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-72, DRF-ORD-75, DRR-ORD-18. DRF-ORD-73 and DRF-ORD-74 are established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15).
 
 ## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
 

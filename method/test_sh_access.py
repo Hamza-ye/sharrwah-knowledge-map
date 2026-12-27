@@ -471,9 +471,9 @@ def test_index_fixture():
         with contextlib.redirect_stdout(brief):
             S.print_lookup(res, brief=True)
         lines = brief.getvalue().rstrip("\n").split("\n")[1:-1]
-        check(len(lines) == len(keys) and all(" observed-sh@" in l and "  | " in l for l in lines)
-              and all(len(l.split("  | ", 1)[1]) <= 201 for l in lines),
-              f"--brief: one line a pointer, its key and its first quoted line, cut at 200 ({len(lines)} lines)")
+        check(len(lines) == len(res["results"]) and all(" observed-sh@" in l and "  | " in l for l in lines)
+              and all(len(l.split("  | ", 1)[1].split("  (+")[0]) <= 201 for l in lines),
+              f"--brief: one line a group, its first pointer's key and quoted line, cut at 200 ({len(lines)} lines)")
         usage = io.StringIO()
         with contextlib.redirect_stdout(usage):
             rc = S.main(["lookup", "--help"])

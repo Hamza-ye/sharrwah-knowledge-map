@@ -38,14 +38,14 @@ Each value is written as its cited lines state it; none ranks a platform. Status
 ## The coordinator's questions
 
 **Question 1, what a store holds and its relation fields.**
-- Each platform's store record holds its identity and contact details, among which the grain kept: its owner (DRF-STO-11: Shopify a StaffMember, BigCommerce an email only; Salla and Zid: no owner field on the store in the items held), its staff (DRF-STO-13: Shopify, Salla), its business entities (DRF-STO-12: Shopify a list, one primary (DRR-STO-8); Zid an embedded object; Salla and BigCommerce: not stated in the store's items), and the account above it (DRF-STO-14: BigCommerce only; Shopify's `Shop` names no organization).
+- Each platform's store record holds its identity and contact details, among which the grain kept: its owner (DRF-STO-11: Shopify a StaffMember, BigCommerce an email only; Salla and Zid: no owner field on the store in the items held), its staff (DRF-STO-13: Shopify, Salla), its business entities (DRF-STO-12: Shopify a list, one primary (DRR-STO-8); Zid an embedded object; Salla and BigCommerce: not stated in the store's items), and the account above it (DRF-STO-14: BigCommerce; Shopify since step 6, its organization, stated on a page; Shopify's `Shop` names no organization).
 - An owner has one store or several (DRR-STO-15, Shopify; the tenancy references for the others).
 
 **Question 4, the store's states and what moves it between them.**
-- States: active (DRS-STO-3: Salla, Zid), inactive (DRS-STO-4: Salla), restricted access (DRS-STO-5: Shopify), suspended (DRS-STO-6: Shopify, Salla, Zid), cancelled or deleted (DRS-STO-7: Shopify, Salla, BigCommerce, BigCommerce's from the topic that tells apps of a store's cancellation), in maintenance mode (DRS-STO-8: Salla, Zid), closed for a time (DRS-STO-9: Zid). Flags beside them: DRF-STO-16 (verification complete), DRF-STO-17 (selling blocked, Zid), DRF-STO-18 (setup outstanding, Shopify).
+- States: active (DRS-STO-3: Salla, Zid, Shopify), inactive (DRS-STO-4: Salla; Shopify's deactivated store), restricted access (DRS-STO-5: Shopify), suspended (DRS-STO-6: Shopify, Salla, Zid), cancelled or deleted (DRS-STO-7: Shopify, Salla, BigCommerce, BigCommerce's from the topic that tells apps of a store's cancellation), in maintenance mode (DRS-STO-8: Salla, Zid), closed for a time (DRS-STO-9: Zid). Flags beside them: DRF-STO-16 (verification complete), DRF-STO-17 (selling blocked, Zid), DRF-STO-18 (setup outstanding, Shopify).
 - Moves stated: into restricted access when Shopify detects activity that might not be legitimate commerce (DRS-STO-5), without prior communication (DRR-STO-16); into suspension after fees go unpaid for 28 days (Shopify) or a violation is not corrected within 24 hours (Salla) (DRS-STO-6); cancellation by the merchant through Shopify's support (DRS-STO-7); maintenance mode enabled by the merchant (Salla, DRS-STO-8); closing for a time through the working times (Zid, DRS-STO-9).
 - Not stated: what moves a Salla store between active and inactive; what suspends a Zid store; who cancels a BigCommerce store; how a Shopify store leaves restricted access (the admin holds a `reactivation` path and an appeal form, SH-S-5085 and SH-S-0661, not cited here as moves).
-- Open rows: DRE-STO-1, DRF-STO-14, DRF-STO-17, DRF-STO-18, DRR-STO-15, DRS-STO-4, DRS-STO-5, DRS-STO-9.
+- Open rows: DRE-STO-1, DRF-STO-17, DRF-STO-18, DRR-STO-15, DRS-STO-5, DRS-STO-9.
 
 ## Where "not stated" is written
 

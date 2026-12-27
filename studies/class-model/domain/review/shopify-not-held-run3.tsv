@@ -44,7 +44,7 @@ DRR-EXT-45	not held		missed	not read	missed	none		No Shopify source read types a
 DRR-EXT-47	held in another row		missed	not read	not read	other		Shopify restricts scopes to apps with a legitimate use for the data, DRR-EXT-19 (a reading) (held in DRR-EXT-19).
 DRR-EXT-48	not held		missed	not read	missed	none		A custom app installs in stores of one organization, but no source read states credentials that reach every store of an account.
 DRS-EXT-11	held in another row		missed	not read	not read	other	installed	An installed app has no status of its own: it is installed or not, App.installation, DRF-EXT-29 (held in DRF-EXT-29).
-DRS-EXT-12	held another way	elsewhere in its model	found	not read	not read	tree	uninstall	The help center states an app is deactivated by uninstalling it.
+DRS-EXT-12	held in another row	the same item	found	not read	not read	tree	uninstall	Settled after the second reader's disagreement: Shopify's only item for an inactive app is its uninstalled state, which DRS-EXT-16 holds (The help center states an app is deactivated by uninstalling it.)
 DRS-EXT-13	held in another row		missed	not read	not read	other	AppSubscriptionStatus.PENDING	An app awaiting payment is an app charge awaiting the merchant's approval, DRS-PAY-21 (a reading) (held in DRS-PAY-21).
 DRS-EXT-14	held as itself		missed	not read	found	lookup	unsupported	An app Shopify calls unsupported needs its developer's update, not the merchant's.
 DRS-EXT-15	held in another row		missed	not read	not read	other	AppSubscriptionStatus.FROZEN	A subscription held for non-payment, resumed once payments resume, is DRS-PAY-25 (a reading) (held in DRS-PAY-25).

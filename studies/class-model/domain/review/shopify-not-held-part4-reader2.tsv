@@ -1,0 +1,42 @@
+id	task	call	evidence
+DRA-CUS-2	kind	elsewhere in its model	Shopify's fraud analysis, trained on transactions across all Shopify stores, flags the order (its risk recommendation), not the customer: another record holds it (a reading).
+DRF-CUS-10	kind	elsewhere in its model	Each Shopify store keeps its own separate data, so the store's own Customer record holds what the row has as a field: a record for a field (a reading).
+DRF-CUS-13	kind	elsewhere in its model	The role is a field of the B2B CompanyContactRoleAssignment, a record other than the Customer that corresponds (a reading).
+DRF-PAY-64	kind	elsewhere in its model	Whether payouts are made automatically is the account's payout schedule interval (MANUAL: "Payouts will not be automatically made."), a setting of the account, not a field of the payout (a reading).
+DRR-ORD-528	kind	held as itself	A rule for a rule, stated on a page: the carrier's finding changes the label's price; how the difference is charged is a difference of meaning, not a realization (a reading).
+DRR-PAY-22	kind	held as itself	The UAE's payout rule, stated on a page; a 20 AED minimum against 250 AED is a different limit of the same item (a reading).
+DRR-PAY-23	kind	held as itself	A payout scheduled on a non-business day is processed the next business day: the same rule, stated on a page (a reading).
+DRR-PAY-26	kind	held as itself	The Shopify Payments account, and so its payouts, are held until the details are verified: the same rule, stated on a page (a reading).
+DRR-PAY-30	kind	held as itself	A longer settlement time when payouts begin: the same rule, stated on a page, with its own period (a reading).
+DRR-PAY-71	kind	held as itself	Pending payouts are still sent to the linked bank account, on the preferred schedule, after the store is deactivated: the same rule on a page, its trigger differing in meaning (a reading).
+DRS-CUS-12	kind	elsewhere in its model	A state of the order's risk (OrderRiskLevel.HIGH), not of the customer: another record holds it (a reading).
+DRS-ORD-520	kind	elsewhere in its model	The states are of the shipping label purchase (ShippingLabelPurchaseResultStatus), not of the Fulfillment, the record that corresponds (a reading).
+DRS-ORD-523	kind	elsewhere in its model	A return to origin is a Shopify Payments transaction type (a charge adjustment), another kind of item than a state of the Fulfillment (a reading).
+DRT-CUS-1	kind	an extension it names	SMS one-time-code sign-in is Sign in with Shop's, by the phone number of the customer's Shop account, which the customer accounts page names for it (customization-options.md L164-L168; a reading).
+DRT-CUS-13	kind	elsewhere in its model	A mutation that sends the account invite email, an action rather than a setting, holds how a new account's credentials are set (a reading).
+DRT-CUS-16	kind	held as itself	The cookie banner is a setting of Shopify's own customer privacy settings (a reading).
+DRT-CUS-19	kind	an extension it names	Shopify Flow's Delete customer action, with its example of deleting customers over 5 years old who never ordered, is what the help center names for this (a reading).
+DRT-CUS-21	kind	elsewhere in its model	Account deletion is the admin's delete-customer-profile action (customization-options.md L460), an action, not a setting (a reading).
+DRT-CUS-4	kind	held as itself	Social sign-in (Google, Facebook) is a setting of the Customer accounts settings (a reading).
+DRT-ORD-507	kind	elsewhere in its model	The tracking link is held in the shipping update notification's template, sent when a tracking number is added or updated, not as a setting (a reading).
+DRT-ORD-526	kind	held as itself	Track with Shop is a setting turned on or off in the checkout settings: a setting for a setting (a reading).
+DRR-PAY-19	read again	agree	The payout pages (payout-timing, schedule-payouts, the country payout pages) and three lookups tie the payout schedule to the country and the merchant's choice; the plan governs payout currencies, not the cycle.
+DRR-PAY-31	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/legal-documents/20260930T081039Z-shopify-legal-documents/items.jsonl https://www.shopify.com/legal/terms-shopify-payments#/loaderData/($locale)~1legal~1terms-shopify-payments/contentMd --in /value sha256:725975d8661ebe16a66e421b1119ab04ce937a4ac639efe31c0e0105b5b8336a
+DRR-PAY-32	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shop-pay-installments/getting-paid.md L1-L8 sha256:ad1e2fbb2abcb4d4114b6f27b40375a73a9397cb1a44f1f7a68bacef5d577de1
+DRT-CUS-11	read again	agree	The customer accounts pages make email the sign-in key (a profile is created on sign-in with a new email); the phone-or-email option is the checkout's contact method, not sign-up; three lookups found no setting.
+DRT-CUS-23	read again	agree	The privacy pages state erasure on request only; three lookups (retention, anonymize, how long data is kept) found no retention period for personal data.
+DRT-CUS-6	read again	agree	The sign-in options pages state SMS codes only through the Shop account's phone number; three lookups found no setting of the countries codes serve.
+DRT-CUS-8	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/online-store/setting-up/preferences.md L63-L70 sha256:4ad6a4dd1322a6fb4c71c1167c50c612b0000dade38e6eb4c21f0ba7e5ffbf02
+DRT-ORD-527	read again	agree	The shipping label pages state carriers' weight limits and charges only; three lookups found no warning on creating a label over a set weight.
+DRT-ORD-531	read again	agree	The shipping label and order processing pages state automatic fulfilment and Flow-bought labels, none by weight; three lookups found no auto-ship on overweight.
+DRX-CUS-1	read again	agree	Shopify sends the sign-in codes itself (by email, or by SMS through Shop); three lookups found no extension point for an app to send them.
+DRE-ORD-521	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3703 --in /enumValues/42 sha256:647d94b8d693880148a99f26fbc324cdae1cce1e53d5ea62f74c764a00df95ae
+DRF-CUS-28	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/2803 --in /fields/94 sha256:c2582da728651812e6494e3f807f62b8f71cdfd1df9315016d2153482e9723e5
+DRF-PAY-32	another row	a broader item	ShopifyPaymentsPayout.net is every payout's amount, a SCHEDULED payout's (the next) among them: one field covers both rows (a reading).
+DRF-PAY-66	another row	a broader item	LENDING_CAPITAL_REMITTANCE ("Deducts a Shopify Capital repayment (remittance) from the balance.") both realizes the repayment rule and shows the financing on the payout's transactions; splitting is not covered (a reading).
+DRR-ORD-505	another row	a broader item	FulfillmentOrder's description states both that Shopify creates fulfillment orders automatically when an order is created and that one groups items to be fulfilled from the same location: one type covers both rules (a reading).
+DRR-PAY-29	another row	not held	MANUAL says only that payouts are not made automatically, not a payout asked for outside the schedule with its own minimum; three lookups (manual payout, instant payouts, request a payout outside the schedule) found none.
+DRR-PAY-55	another row	the same item	Shopify's minimum payout amount, set per country, is this row's rule; 100 riyals is a different limit of the same item (a reading).
+DRT-CUS-20	another row	a broader item	Shopify's one fixed erasure rule (personal data erased, what was sold and when kept) answers what the row's settings choose one by one; downloads and bulk removal are not stated (a reading).
+DRT-CUS-3	another row	the same item	Passwordless sign-in by the customer's email address and a one-time code is this row's sign-in with the email address (a reading).
+DRT-ORD-506	another row	a broader item	Shopify states one behaviour, for supported carriers: the order status updates in real time as the shipment's status changes; it covers the outside party's action and, with no setting stated, this row's choice (a reading).

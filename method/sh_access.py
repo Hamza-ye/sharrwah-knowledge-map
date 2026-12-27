@@ -5,7 +5,7 @@ that returns pointers and quoted lines, the newer-capture check, and the fidelit
 Usage: python3 -I method/sh_access.py build [--only STRUCTURE ...] [--no-index]
        python3 -I method/sh_access.py coverage [--excluded FILE] [--files FILE]
        python3 -I method/sh_access.py lookup QUESTION [--top N] [--json | --brief] [--all FILE]
-       python3 -I method/sh_access.py tree [en|ar] [URL_PREFIX] | tree --check
+       python3 -I method/sh_access.py tree [en|ar] [URL_PREFIX] [--titles] | tree --check
        python3 -I method/sh_access.py newer [--registry FILE] [--dir DOMAIN_DIR] [--key KEY]
        python3 -I method/sh_access.py fidelity [--sample N] [--seed S] [--part PART]
        python3 -I method/sh_access.py recall [--set development|held-out] [--write FILE]
@@ -52,8 +52,8 @@ lookup   prints pointers (structure, key) with their origin and quoted lines, ra
          10, at most 50), three pointers a group, three lines a pointer, a line cut at 300 characters (marked "…").
          It prints the words it dropped from the question, the files in a group that hold matching items no pointer
          names, how many matching items lie beyond the groups shown, and --all FILE writes every matching item,
-         ranked, to FILE. --brief prints one line a pointer, its key and its first quoted line cut at 200
-         characters, for a batch of questions; quote from the file at the key. The ranking (lookup()'s docstring): each term alone by BM25 over the index (an item's own
+         ranked, to FILE. --brief prints one line a group, its first pointer's key and first quoted line cut at
+         200 characters, for a batch of questions; quote from the file at the key. The ranking (lookup()'s docstring): each term alone by BM25 over the index (an item's own
          words, and the words that place it: its trail, keys, path, the manual tree's titles), summed, times the
          share of the question's terms the item holds. Items are listed by the page they are a form of (an
          address), else by their place (their file, and a row's locator), never by a position across folders.
@@ -1249,12 +1249,13 @@ def lookup(question, top=10, access=None, depth=3, all_to=None):
 
 def print_lookup(res, all_to=None, brief=False):
     print(f"question: {res['question']}")
-    if brief:      # one line a pointer, for a batch: its key and its first quoted line
+    if brief:      # one line a group, for a batch: its first pointer's key and first quoted line
         for r in res["results"]:
-            for p in r["pointers"]:
-                q = p["quotes"][0][1] if p["quotes"] else ""
-                print(f"{r['rank']}. {p['key']}" + ("  (an older capture)" if not is_current(p["default"]) else "")
-                      + f"  | {q[:200]}" + ("…" if len(q) > 200 else ""))
+            p = r["pointers"][0]
+            q = p["quotes"][0][1] if p["quotes"] else ""
+            more = len(r["pointers"]) - 1
+            print(f"{r['rank']}. {p['key']}" + ("  (an older capture)" if not is_current(p["default"]) else "")
+                  + f"  | {q[:200]}" + ("…" if len(q) > 200 else "") + (f"  (+{more} in the group)" if more else ""))
         print(f"{res['matches']} item(s) hold a term; {len(res['results'])} group(s) shown")
         return
     print(f"terms: {' '.join(res['terms'])}")
@@ -1830,14 +1831,15 @@ def main(argv):
         return tree_check()
     if cmd == "tree":
         loc = rest[0] if rest and rest[0] in ("en", "ar") else "en"
-        pre = next((x for x in rest if x not in ("en", "ar")), "")
+        pre = next((x for x in rest if x not in ("en", "ar") and not x.startswith("--")), "")
         menu = None
         for r in read_tsv(paths()["tree"](loc)):
             if K.unesc(r["url"]).startswith(pre or "/"):
                 if r["menu"] != menu:
                     menu = r["menu"]
                     print(f"menu {menu}")
-                print(f"{'  ' * int(r['depth'])}{K.unesc(r['title'])}  {r['url']}  {r['md'] or '-'}  {r['key']}")
+                print(f"{'  ' * int(r['depth'])}{K.unesc(r['title'])}  {r['url']}  {r['md'] or '-'}"
+                      + ("" if "--titles" in rest else f"  {r['key']}"))      # --titles: no key, for an area
         return 0
     if cmd == "newer":
         if opt("--key"):

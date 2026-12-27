@@ -22,10 +22,10 @@ Each of your rows says Shopify does not hold its item, while another platform do
 
 1. **Read the row:** its item (`what` and its record), the other platforms' cells and evidence, and its basis and meanings.
 2. **Read Shopify by the route, in this order, and stop at the first step that finds the item.** Record each step's result (`found`, `missed` or `not read`) in the run log:
-   1. `tree`: the repository's guide, `studies/class-model/access/reading-guide.md`, then the help center's manual under the topic (`method/sh_access.py tree`);
+   1. `tree`: the repository's guide, `studies/class-model/access/reading-guide.md`, then the help center's manual under the topic (`method/sh_access.py tree en <URL prefix> --titles`, the prefix as narrow as the topic allows: a whole area runs to hundreds of pages);
    2. `lookup`: `method/sh_access.py lookup`, in the row's words and then in the words Shopify uses on the pages you read.
 
-   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and give them in the run log's note (the reading line names only the places read). Batch the lookups: one call can run many rows, and `lookup --brief` prints one line a pointer, its key and its first quoted line, about half the full form. Read the file at a key before quoting it.
+   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and give them in the run log's note (the reading line names only the places read). Batch the lookups: one call can run many rows, and `lookup --brief` prints one line a group, its first pointer's key and first quoted line. Read the file at a key before quoting it.
 3. **Write Shopify's cell** in the row's part file (`studies/class-model/domain/parts/<part>/<file>.tsv`), as exactly one of:
    - **held as itself:** `<Shopify's own value> | <how held>`;
    - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;

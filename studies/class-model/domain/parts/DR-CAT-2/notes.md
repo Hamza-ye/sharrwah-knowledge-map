@@ -30,7 +30,7 @@ CM-CAT-002 (the variant and how it is formed), CM-CAT-007 (DRF-CAT-30), CM-CAT-0
 
 **Variant events.** Salla's `product.variant.updated`, WooCommerce's variation hooks, and BigCommerce's `store/sku/created`, `store/sku/updated` and `store/sku/deleted` (DRE-CAT-15, DRE-CAT-16, DRE-CAT-35). Shopify reports variants added, removed or updated as a product update (DRE-CAT-2, whose topic states it); that topic is the product's item, so it is not written again here.
 
-**"Not stated":** a variant status on Shopify and Salla (DRF-CAT-29 holds Zid and WooCommerce); who creates variants; a variant event on Zid.
+**"Not stated":** a variant status on Salla (DRF-CAT-29 holds Zid and WooCommerce, and Shopify by publishing a variant to each channel); who creates variants; a variant event on Zid.
 
 ## Selection problem
 
