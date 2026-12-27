@@ -863,6 +863,11 @@ ANOTHER_ROW_KIND_FROM = 7
 ROW_ID = re.compile(r"\bDR[A-Z]-[A-Z]{3}-\d+\b")     # a domain row's id, as a note names it
 ROUTE_RESULTS = ["found", "missed", "not read"]
 FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
+# step 7's logs (briefs/DR-run-others-not-held.md): the other platforms' samples, one log per part, a platform a line;
+# a row may sit in two platforms' samples, so a line is the row and its platform
+OTHERS_RUN_LOGS = "review/others-not-held-run*.tsv"
+OTHERS_RUN_LOG_COLUMNS = ["id", "platform", "outcome", "kind", "guide", "reference", "search", "found_by", "words", "note"]
+OTHERS_PLATFORMS = ["salla", "zid", "woocommerce", "bigcommerce"]
 
 
 def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_ids=None):
@@ -872,26 +877,34 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
     lines = rows_of(path)
     if lines is None:
         return []
-    if lines and list(lines[0]) != RUN_LOG_COLUMNS:
-        return [f"{os.path.basename(path)}: its columns are not {RUN_LOG_COLUMNS}"]
+    step7 = os.path.basename(path).startswith("others-")       # step 7's log: a platform a line, the other platforms' route
+    want_cols = OTHERS_RUN_LOG_COLUMNS if step7 else RUN_LOG_COLUMNS
+    if lines and list(lines[0]) != want_cols:
+        return [f"{os.path.basename(path)}: its columns are not {want_cols}"]
+    route = ("guide", "reference", "search") if step7 else ("tree", "schema", "lookup")
+    found_by = list(route) + ["other", "none"]
     rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
     part_no = re.search(r"run(\d+)\.tsv$", os.path.basename(path))
-    later = bool(part_no) and int(part_no.group(1)) >= 2      # parts 2 on: stop at the first find, the schema not a step
+    later = not step7 and bool(part_no) and int(part_no.group(1)) >= 2   # Shopify's parts 2 on: the schema not a step
     p, seen = [], set()
+    shop = platform
     for x in lines:
         if only_ids is not None and x["id"] not in only_ids:
             continue
-        where = f"{os.path.basename(path)} {x['id']}"
-        if x["id"] in seen or (seen_ids is not None and x["id"] in seen_ids):
+        platform = x["platform"] if step7 else shop
+        where = f"{os.path.basename(path)} {x['id']}" + (f" {platform}" if step7 else "")
+        if step7 and platform not in OTHERS_PLATFORMS:
+            p.append(f"{where}: platform {platform!r} is not one of {OTHERS_PLATFORMS}"); continue
+        line_key = (x["id"], platform) if step7 else x["id"]
+        if line_key in seen or (seen_ids is not None and line_key in seen_ids):
             p.append(f"{where}: written twice, in this log or another part's")
-        seen.add(x["id"])
+        seen.add(line_key)
         if seen_ids is not None:
-            seen_ids.add(x["id"])
+            seen_ids.add(line_key)
         r = rows.get(x["id"])
         if r is None:
             p.append(f"{where}: no such row"); continue
-        for col, allowed in (("outcome", RUN_OUTCOMES), ("tree", ROUTE_RESULTS), ("schema", ROUTE_RESULTS),
-                             ("lookup", ROUTE_RESULTS), ("found_by", FOUND_BY)):
+        for col, allowed in [("outcome", RUN_OUTCOMES)] + [(s, ROUTE_RESULTS) for s in route] + [("found_by", found_by)]:
             if x[col] not in allowed:
                 p.append(f"{where}: {col} {x[col]!r} is not one of {allowed}")
         v = r.get(platform, "")
@@ -908,11 +921,12 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
                      + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
         if x["outcome"] == "held in another row":
             # from part 7, whether Shopify's item is the row's own (the same item) or covers it with others (a broader item)
-            if x["kind"] not in ANOTHER_ROW_KINDS[:(2 if part_no and int(part_no.group(1)) >= ANOTHER_ROW_KIND_FROM else 3)]:
+            if x["kind"] not in ANOTHER_ROW_KINDS[:(2 if step7 or (part_no and int(part_no.group(1)) >= ANOTHER_ROW_KIND_FROM)
+                                                    else 3)]:
                 p.append(f"{where}: held in another row, kind {x['kind']!r} is not one of {ANOTHER_ROW_KINDS[:2]}")
         elif (x["outcome"] == "held another way") != bool(x["kind"]):
             p.append(f"{where}: a kind is given exactly for `held another way`")
-        steps = [s for s in ("tree", "schema", "lookup") if x[s] == "found"]
+        steps = [s for s in route if x[s] == "found"]
         first = steps[0] if steps else None
         if x["outcome"] == "not held" and (steps or x["found_by"] != "none"):
             p.append(f"{where}: logged not held, but a step found it or found_by is {x['found_by']!r}")
@@ -930,7 +944,8 @@ def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_id
         if later:
             if x["schema"] != "not read":
                 p.append(f"{where}: the schema is not a step from part 2 on: it is `not read`, not {x['schema']!r}")
-            order = ["tree", "lookup"]
+        if later or step7:     # stop at the first find: a step after it is not read
+            order = ["tree", "lookup"] if later else list(route)
             if x["found_by"] in order and any(x[s] != "not read" for s in order[order.index(x["found_by"]) + 1:]):
                 p.append(f"{where}: a step after the one that found it ({x['found_by']}) is read, not `not read`")
         if x["outcome"] == "held, no kind fits":
@@ -1015,6 +1030,9 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
     logged = set()
     for log in sorted(glob.glob(os.path.join(domain, RUN_LOGS))):
         problems += check_run_log(log, every, reads, only_ids=part_ids, seen_ids=logged)
+    logged_others = set()
+    for log in sorted(glob.glob(os.path.join(domain, OTHERS_RUN_LOGS))):
+        problems += check_run_log(log, every, reads, only_ids=part_ids, seen_ids=logged_others)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -1034,16 +1052,22 @@ NOT_HELD_READS_COLUMNS = ["id", "platform", "read"]   # read: the places read, s
 NOT_HELD_READ_PLATFORMS = set()
 
 
+OWN_CAPTURES = ("evidence/product-class/runs/", "evidence/product-class/blocked-evidence-founder/")   # pages captured
+
+
 def place_exists(s):
     """Whether a place named as read exists: a key (domain_keys.parse_key) whose file is at its commit, or a path to a file
-    one of the evidence repositories holds at its HEAD. A folder, or a file of this repository, is not a place read."""
+    one of the evidence repositories holds at its HEAD. A folder is not a place read, nor a file of this repository
+    outside the platform pages its `evidence/` captured (OWN_CAPTURES), which CLAUDE.md counts among the evidence and
+    step 7's route for Zid and BigCommerce reads; its notes there (`to-save-*.md`, README.md) are not."""
     s = s.strip()
     k = K.parse_key(s)
-    evidence = [r for r in K.REPOS if r != "sharrwah-knowledge-map"]
+    own = "sharrwah-knowledge-map"
+    evidence = [r for r in K.REPOS if r != own] + [own]
     tries = [(k["repo"], k["commit"] or "HEAD", k["path"])] if k else [(r, "HEAD", s) for r in evidence]
     for repo, commit, path in tries:
         where = K.REPOS.get(repo)
-        if not where or repo not in evidence:
+        if not where or repo not in evidence or (repo == own and not path.startswith(OWN_CAPTURES)):
             continue
         if repo == "woocommerce-11.2.1":
             if os.path.isfile(os.path.join(where, path)):

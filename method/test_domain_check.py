@@ -385,6 +385,40 @@ def main():
         check("MUST FAIL: held in another row with a realization's kind",
               has(C.check_run_log(run7, every, set()), "is not one of"), True)
         check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
+        check("a page this repository's evidence/ captured is a place read",
+              C.place_exists("evidence/product-class/runs/20261010T235130Z-q1-salla-sources/items/001-docs.salla.dev/fetch.json"), True)
+        check("MUST FAIL: a note of this repository's evidence/ named as a place read",
+              C.place_exists("evidence/product-class/to-save-from-browser.md"), False)
+        check("MUST FAIL: a folder of this repository's evidence/ named as a place read",
+              C.place_exists("evidence/product-class/runs"), False)
+        # step 7's log (briefs/DR-run-others-not-held.md): a platform a line, the other platforms' route
+        olog = os.path.join(tmp, "others-not-held-run1.tsv")
+        def wo(lines):
+            open(olog, "w", encoding="utf-8").write("\t".join(C.OTHERS_RUN_LOG_COLUMNS) + "\n"
+                                                    + "".join("\t".join(l) + "\n" for l in lines))
+        oreads = {("DRF-PAY-2", "woocommerce"), ("DRF-PAY-2", "zid")}
+        wo([("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n"),
+            ("DRF-PAY-2", "zid", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("step 7: one row, two platforms' lines: no problem", C.check_run_log(olog, every, oreads), [])
+        wo([("DRF-PAY-2", "woocommerce", "held in another row", "a broader item", "found", "not read", "not read", "guide", "",
+             "DRF-PAY-4 holds it"), ("DRF-PAY-2", "zid", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("step 7: a line after a held-in-another-row line is read as step 7's: no crash, no problem",
+              C.check_run_log(olog, every, oreads), [])
+        wo([("DRF-PAY-2", "woocommerce", "held as itself", "", "found", "not read", "not read", "guide", "", "n")])
+        check("MUST FAIL: step 7, an outcome the platform's cell doesn't hold",
+              has(C.check_run_log(olog, every, oreads), "is not what its woocommerce cell holds"), True)
+        wo([("DRF-PAY-2", "shopify", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: step 7, a line for Shopify", has(C.check_run_log(olog, every, oreads), "is not one of ['salla'"), True)
+        wo([("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n"),
+            ("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: step 7, one row and platform logged twice", has(C.check_run_log(olog, every, oreads), "written twice"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-6", record="DR-PAY-1", shopify=f"a | {S}", salla=f"b | {S}"))
+        wo([("DRF-PAY-6", "salla", "held as itself", "", "found", "missed", "not read", "guide", "", "n")])
+        check("MUST FAIL: step 7, a step after the find read",
+              has(C.check_run_log(olog, every, oreads), "after the one that found it"), True)
+        wo([("DRF-PAY-6", "salla", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: step 7, Shopify's step named as found_by",
+              has(C.check_run_log(olog, every, oreads), "found_by 'tree' is not one of"), True)
         check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
         # parts 2 on (inspection-RS2.md, RS2-2): the schema is not a step, a step after the find is not read, an
         # absent line found nothing, and no row is logged in two parts
