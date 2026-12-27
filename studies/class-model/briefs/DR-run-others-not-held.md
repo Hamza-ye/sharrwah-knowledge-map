@@ -4,7 +4,7 @@ Read with `DR-domain.md`, which this sheet completes. `DR-domain.md` quotes what
 - **Each row names its platform.** A row may be in two platforms' samples, and then it has a line for each: read each platform's cell by that platform's route, and change no other platform's cell.
 - **The route is each platform's own** (`DR-domain.md`, "Before a cell reads not held"), three steps logged `guide`, `reference` and `search`, stopping at the first that finds the item.
 - **The rows are a seeded sample of 50 a platform,** drawn from every row where that platform's cell is `not held` and another platform holds the item, and split by part folder, so no two agents write one part file.
-- **What step 6 found, which you work against:** of Shopify's 811 "not held" cells, 49% were held, 23% held in another row and 9% absent from a complete list; the platform's own words differed from the row's in every counterpart found. Rows were written in the terms of the platform that named them. Read in the platform's own words, not the row's.
+- **What step 6 found, which you work against:** of Shopify's 811 "not held" cells, 49% were held, 23% held in another row and 9% absent from a complete list; the platform's own words differed from the row's in 534 of the 585 counterparts found (91%; R-13). Rows were written in the terms of the platform that named them. Read in the platform's own words, not the row's.
 - **A list ruled complete can be incomplete** (`retractions.tsv`, R-12: the Dev Dashboard's scopes). Where the platform's own sources name an item its list in `select/complete-lists.tsv` lacks, the item is held: write it so, and name the list in your report.
 
 Each outcome below is an answer, "not held" as much as any other.
