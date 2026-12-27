@@ -4,25 +4,30 @@
 
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
-**Resume here (26 December 2026).** The work is on `capability-map` (draft PR #10).
-0. **Done on 26 December: the configuration audit** (`PLAN.md`, section 9).
+**Resume here (27 December 2026).** The work is on `capability-map` (draft PR #10).
+0. **First: the vote leaves the method** (the founder, 27 December; their brief of 12 December, point 3, which asked how the five platforms contribute "rather than assuming equal voting", and was built instead as a vote by role: `founder-messages/2026-12-12-domain-foundation.md`).
+   - **The measure behind it** (step 6): of 811 needs another platform holds, Shopify meets 585 (72%) once asked how; in every counterpart found its words differed from the row's. The rows were written as other platforms' mechanisms (a permission for working hours, a setting to show the recipient), not as the needs behind them, and a row was `established` only when two counted platforms agreed.
+   - **Waiting on the founder:** "the class first" restated, and their row of 12 December ("the platforms witness by role") superseded, as the frame needs (`PLAN.md`, section 9). The proposed wording is in the founder's reply of 27 December, and goes into `founder-decisions.tsv` on their go.
+   - **On the go, one change, in this order, each in its place:** the frame's lines (`CLAUDE.md`, "Everyone"; `PLAN.md`, sections 1 and 6); the design (`briefs/DR-domain-design.md`, a section 16: a row is a need, each platform's cell says how it meets it, its extension model counted; a need is common, optional or variant, as domain analysis classifies features, Kang et al. 1990, never established by agreement); the brief, template, merge and check together; every row migrated under it; GM's counts measured under it. Inspected before it runs (`PLAN.md`, section 3).
+   - **Until then:** no step builds on the agreement rule. Step 7, which measured the other platforms' absences for that rule, is dropped (its sheet and samples stay, unused). The rule stands marked "under change" where it is written.
+1. **Done on 26 December: the configuration audit** (`PLAN.md`, section 9).
    - The main checkout is on `main`, so the 3 November line's instructions no longer load. That line stays on GitHub as `attempt/5-reset-of-3-november`.
    - `CLAUDE.md` is brought up to date.
    - `decisions-in-force.tsv` accounts for every founder row, with `method/check_decisions.py`.
    - This file's history is moved to `STATE-history.md`, a record.
    - Risk F2 is restated.
    - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
-1. **First, before GM:** the queue's items 1 to 1e, under "After GM".
+2. **First, before GM:** the queue's items 1 to 1e, under "After GM".
    - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
    - Item 1d is done: the framing agreed, and its three points decided (the founder, 26 December).
    - Then items 1b, 1c and 1e.
    - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
-2. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
+3. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. The pages:
    - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
    - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
    Both are pinned to `29aaf8ac`.
-3. **On the go:** architecture starts as `architecture/plan.md` page one orders it, and the queue below continues from its item 2.
-4. **Nothing else is open.** The queue and its sources of truth are listed under "After GM".
+4. **On the go:** architecture starts as `architecture/plan.md` page one orders it, and the queue below continues from its item 2.
+5. **Nothing else is open.** The queue and its sources of truth are listed under "After GM".
 
 **Where the work is:**
 - Stages 0 to 3 are done (`PLAN.md`, section 4).

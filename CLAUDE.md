@@ -42,7 +42,7 @@
 - `observed-sh`, `observed-sa` and `other-product-class` are read-only here. Never commit or push to them.
 - Run Python that reads evidence with `python3 -I`.
 - The founder's words are never evidence of what a platform does.
-- The class first: a decision is read against what the reference class establishes, Shopify first. A need no reference supports is a possible product gap, isolated, and it never reshapes the baseline (`PLAN.md`, section 1).
+- The class first: a decision is read against what the reference class establishes, Shopify first. *Under change (27 December): no platform votes; each need is read first as how Shopify meets it (`STATE.md`, "Resume here", item 0).* A need no reference supports is a possible product gap, isolated, and it never reshapes the baseline (`PLAN.md`, section 1).
 - Every claim is one of three (`PLAN.md`, section 6):
   - a fact traced to its source at a commit;
   - a reading, marked as one;

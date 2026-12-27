@@ -85,6 +85,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 
   Only the first three can make a row established.
   - **The basis names its platforms, one group per basis:** `declared meaning: shopify, salla; role: zid`. Each holder is named in exactly one group.
+  - **Under change (27 December):** a need's place in the model is not to wait on platforms agreeing (`STATE.md`, "Resume here", item 0). No new step builds on this rule; it stands only until the change lands.
   - **Established** needs one group of standard, link or declared meaning that names two or more holders. "A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established".
   - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`, or a sentence of the platform's own page, cited by its lines, that holds the item word for word (the design, section 3: "both platforms' own descriptions are quoted in the row").
   - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
