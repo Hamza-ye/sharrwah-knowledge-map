@@ -22,7 +22,7 @@ Each of your rows says Shopify does not hold its item, while another platform do
    1. `tree`: the repository's guide, `studies/class-model/access/reading-guide.md`, then the help center's manual under the topic (`method/sh_access.py tree`);
    2. `lookup`: `method/sh_access.py lookup`, in the row's words and then in the words Shopify uses on the pages you read.
 
-   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and say them in the reading line. Batch the lookups: one call can run many rows.
+   The schema is not a search step here. Use `method/schema_type.py` to cite a schema item a step found, or a complete list's entry that shows an item absent; either way, log `schema` as `not read`. Before you write "not held", run the lookup in at least three phrasings, in the words Shopify uses on the pages the tree led you to, and say them in the reading line. Batch the lookups: one call can run many rows, and `lookup --brief` prints one line a pointer, its key and its first quoted line, about half the full form. Read the file at a key before quoting it.
 3. **Write Shopify's cell** in the row's part file (`studies/class-model/domain/parts/<part>/<file>.tsv`), as exactly one of:
    - **held as itself:** `<Shopify's own value> | <how held>`;
    - **held another way:** `<Shopify's own value> | <how held> | <how realized>`, one of the four kinds;

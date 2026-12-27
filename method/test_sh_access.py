@@ -221,15 +221,16 @@ def test_newer_identity():
             nk["path"].startswith(x[5] + "/") and isinstance(nv, dict) and nv.get("id") == rid
     check(ok, f"each of the {len(router)} router key(s) cited at an older commit is found by its route id in the newer "
               f"build at the registry's commit {S.COMMIT[:10]} ({sorted(set(x[6] for x in router))})")
-    ord67 = [x for x in out if x[0] == "DRF-ORD-67" and "/fields/18 " in x[3]]
-    good = False
-    if ord67:
-        x = ord67[0]
-        nk = K.parse_key(x[7])
-        good = x[6] == "moved" and nk["inside"] == "/fields/19" and \
-            K.located(nk)[0]["name"] == K.located(K.parse_key(x[3]))[0]["name"] == "merchantEditable"
-    check(good, "DRF-ORD-67's LineItem.merchantEditable (/fields/18) is moved, to /fields/19, not changed "
-                f"({ord67[0][6] if ord67 else 'not listed'})")
+    # DRF-ORD-67's key as it stood before the migration's step 3 re-cited it at the newer capture (commit 476860f2),
+    # pinned here so the judgement is tested whatever the domain cites today
+    old67 = ("observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/"
+             "items.jsonl /data/__schema/types/1888 --in /fields/18 "
+             "sha256:841b1b8b60db2d6e7ea039557354706f3fd22c15f48af9263f4fe57eb63a060f")
+    _, _, outcome, nkey, _ = S.newer_key(old67)
+    nk = K.parse_key(nkey) if nkey else None
+    good = outcome == "moved" and nk and nk["inside"] == "/fields/19" and \
+        K.located(nk)[0]["name"] == K.located(K.parse_key(old67))[0]["name"] == "merchantEditable"
+    check(good, f"DRF-ORD-67's LineItem.merchantEditable (/fields/18) is moved, to /fields/19, not changed ({outcome})")
     from collections import Counter
     c = Counter(x[6] for x in out)
     check(set(c) <= {"same", "moved", "changed", "not there", "unjudged"} and sum(c.values()) == len(out),
@@ -466,6 +467,18 @@ def test_index_fixture():
         check(keys and all(text[i + 1].startswith("     origin: ") for i in keys) and
               any(text[i + 1].startswith("     origin: agent") for i in keys),
               f"IA-4: every pointer is printed with its origin ({len(keys)} pointers; the capture's note as agent)")
+        brief = io.StringIO()
+        with contextlib.redirect_stdout(brief):
+            S.print_lookup(res, brief=True)
+        lines = brief.getvalue().rstrip("\n").split("\n")[1:-1]
+        check(len(lines) == len(keys) and all(" observed-sh@" in l and "  | " in l for l in lines)
+              and all(len(l.split("  | ", 1)[1]) <= 201 for l in lines),
+              f"--brief: one line a pointer, its key and its first quoted line, cut at 200 ({len(lines)} lines)")
+        usage = io.StringIO()
+        with contextlib.redirect_stdout(usage):
+            rc = S.main(["lookup", "--help"])
+        check(rc == 0 and usage.getvalue().startswith(S.__doc__.strip()[:40]),
+              "lookup --help prints the usage, and looks up nothing")
         page = [r for r in res["results"] if r["group"] == f"{NEW}/page.md"]
         check(page and len(page[0]["pointers"]) == 3 and page[0]["unlisted"] == [(f"{NEW}/page.md", 2)] and
               f"2 in {NEW}/page.md" in out.getvalue(),

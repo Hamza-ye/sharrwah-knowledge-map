@@ -4,7 +4,7 @@ that returns pointers and quoted lines, the newer-capture check, and the fidelit
 
 Usage: python3 -I method/sh_access.py build [--only STRUCTURE ...] [--no-index]
        python3 -I method/sh_access.py coverage [--excluded FILE] [--files FILE]
-       python3 -I method/sh_access.py lookup QUESTION [--top N] [--json] [--all FILE]
+       python3 -I method/sh_access.py lookup QUESTION [--top N] [--json | --brief] [--all FILE]
        python3 -I method/sh_access.py tree [en|ar] [URL_PREFIX] | tree --check
        python3 -I method/sh_access.py newer [--registry FILE] [--dir DOMAIN_DIR] [--key KEY]
        python3 -I method/sh_access.py fidelity [--sample N] [--seed S] [--part PART]
@@ -52,7 +52,8 @@ lookup   prints pointers (structure, key) with their origin and quoted lines, ra
          10, at most 50), three pointers a group, three lines a pointer, a line cut at 300 characters (marked "…").
          It prints the words it dropped from the question, the files in a group that hold matching items no pointer
          names, how many matching items lie beyond the groups shown, and --all FILE writes every matching item,
-         ranked, to FILE. The ranking (lookup()'s docstring): each term alone by BM25 over the index (an item's own
+         ranked, to FILE. --brief prints one line a pointer, its key and its first quoted line cut at 200
+         characters, for a batch of questions; quote from the file at the key. The ranking (lookup()'s docstring): each term alone by BM25 over the index (an item's own
          words, and the words that place it: its trail, keys, path, the manual tree's titles), summed, times the
          share of the question's terms the item holds. Items are listed by the page they are a form of (an
          address), else by their place (their file, and a row's locator), never by a position across folders.
@@ -1246,8 +1247,16 @@ def lookup(question, top=10, access=None, depth=3, all_to=None):
             "pooled": min(len(ranked), POOL), "groups": len(groups), "listed": listed, "results": results}
 
 
-def print_lookup(res, all_to=None):
+def print_lookup(res, all_to=None, brief=False):
     print(f"question: {res['question']}")
+    if brief:      # one line a pointer, for a batch: its key and its first quoted line
+        for r in res["results"]:
+            for p in r["pointers"]:
+                q = p["quotes"][0][1] if p["quotes"] else ""
+                print(f"{r['rank']}. {p['key']}" + ("  (an older capture)" if not is_current(p["default"]) else "")
+                      + f"  | {q[:200]}" + ("…" if len(q) > 200 else ""))
+        print(f"{res['matches']} item(s) hold a term; {len(res['results'])} group(s) shown")
+        return
     print(f"terms: {' '.join(res['terms'])}")
     if res["dropped"]:
         print("dropped from the question: " + ", ".join(f"{w} ({why})" for w, why in res["dropped"]))
@@ -1786,6 +1795,9 @@ def main(argv):
         print(__doc__)
         return 0
     cmd, rest = argv[0], argv[1:]
+    if "-h" in rest or "--help" in rest:      # a command's own --help is usage, never a question
+        print(__doc__)
+        return 0
 
     def opt(name, default=None, many=False):
         if name not in rest:
@@ -1812,7 +1824,7 @@ def main(argv):
         if "--json" in rest:
             print(json.dumps(res, ensure_ascii=False, indent=1))
         else:
-            print_lookup(res, opt("--all"))
+            print_lookup(res, opt("--all"), brief="--brief" in rest)
         return 0
     if cmd == "tree" and "--check" in rest:
         return tree_check()

@@ -101,3 +101,4 @@ DRR-STO-28	rules	DR-STO-4	open
 DRR-STO-29	rules	DR-STO-4	open	
 DRR-STO-30	rules	DR-STO-4	open	
 DRR-STO-31	rules	DR-STO-4	open	
+DRF-ORD-15	fields	DR-ORD-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-translations/en-ar@2026-10-31/items.jsonl https://shopify-assets.shopifycdn.com/shopifycloud/web/assets/v1/vite/client/en/assets/i18n/translations-bundle-ar-Orders.538c3b90.json#/6933328f sha256:50de509e883979c5f500594438a268fe2a8bcc8d9c2abe788aaac1e38e319d99

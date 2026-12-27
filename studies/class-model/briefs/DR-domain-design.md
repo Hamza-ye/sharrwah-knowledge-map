@@ -369,7 +369,11 @@ Inspected before anything is migrated (`studies/class-model/inspection-DR2.md`, 
 - step 6's first part, 50 rows: 3 to 8 million. Its bases disagree: the sample's own estimate of 1.5 to 2.5 million, never measured, and the 5.8 million `STATE.md` recorded for it on 15 December, whose transcript isn't held here. The first part's measure sets the rest. At 50 rows for 3 to 8 million, the 811 come to about 50 to 130 million;
 - step 7's samples: 200 rows, about 12 to 32 million at the same rate.
 
-That is about 85 to 195 million before any full pass of step 7, which the samples decide. **The stop rule:** a step whose first part passes its estimate's top comes to the founder with its measure and a re-planned route before the rest runs.
+That is about 85 to 195 million before any full pass of step 7, which the samples decide.
+
+**Measured since** (27 December, `method/count_tokens.py`): step 6's first part, 10.0 million for 50 rows (200 thousand a row), its second reader 2.5 million; part 2, 11.8 million for 65 rows (182 thousand a row), its second reader 1.8 million. At 182 to 200 thousand a row, parts 3 to 9's 699 rows come to about 127 to 140 million and their seven second readers to 13 to 25, so step 6 comes to about 155 to 180 million against the 95 to 130 its re-planned route set; step 7's 200 rows come to about 36 to 40 million, past its 12 to 32.
+
+**The stop rule:** a step whose first part passes its estimate's top comes to the founder with its measure and a re-planned route before the rest runs.
 
 **Done when:** no row carries a removed rule's effect; every key citing a superseded capture is re-cited or re-read; every Shopify "not held" cell is read through step 6a, with its line where it stays not held; the kinds' agreement is measured; the samples of step 7 are reported; `method/check_domain.py` passes; and the counts are measured again.
 

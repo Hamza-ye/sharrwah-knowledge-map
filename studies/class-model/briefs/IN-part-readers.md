@@ -8,9 +8,9 @@
 
 ## 2. The tasks
 
-1. **`kind`, blind.** Read each row from `studies/class-model/domain/review/shopify-not-held-part<N>-kinds-blind.tsv`: the item, Shopify's value, how it is held and its evidence, without the other reader's call. You may open the files its keys cite. Don't open these rows in the merged files, or the run log `domain/review/shopify-not-held-run<N>.tsv`: both hold the other reader's call. The kinds' definitions are `studies/class-model/briefs/DR-domain.md`'s, "How realized"; read that section, and nothing else of it. Classify how Shopify holds the item as one of:
+1. **`kind`, blind.** Read each row from `studies/class-model/domain/review/shopify-not-held-part<N>-kinds-blind.tsv`: the item, Shopify's value, how it is held and its evidence, without the other reader's call. You may open the files its keys cite. Don't open these rows in the merged files, or the run log `domain/review/shopify-not-held-run<N>.tsv`: both hold the other reader's call. The kinds' definitions are `studies/class-model/briefs/DR-domain.md`'s bullet **How realized**, under "What you write", with the paragraph on held as itself that follows it; read those, and nothing else of it. Classify how Shopify holds the item as one of:
    - `held as itself`, `elsewhere in its model`, `computed`, `an extension it names`, `outside the platform`, or `no kind fits`, as `DR-domain.md` defines them.
-2. **`read again`.** Each row's Shopify cell says `not held`. Read Shopify again by the route of `studies/class-model/briefs/DR-run-shopify-not-held-2.md`, section "For each row", steps 1 and 2: the help-center tree, then the lookup. Say whether you find a counterpart, with its key, or agree with the cell. Run the lookup in at least three phrasings. You may read the part's `domain/review/not-held-reads-part<N>.tsv` only after you have made your own call.
+2. **`read again`.** Each row's Shopify cell says `not held`. Read Shopify again by the route of `studies/class-model/briefs/DR-run-shopify-not-held-2.md`, section "For each row", steps 1 and 2: the help-center tree, then the lookup. Say whether you find a counterpart, with its key, or agree with the cell. Run the lookup in at least three phrasings. Where the reading guide lists more steps before "not held", this route holds. You may read the part's `domain/review/not-held-reads-part<N>.tsv` only after you have made your own call.
 
 ## 3. Rules
 
@@ -24,4 +24,4 @@
 
 ## 5. Cost (`PLAN.md`, section 8)
 
-At most 25 tool calls, about 7 million tokens. Batch the lookups. If you reach 25, write what you have.
+At most 25 tool calls, about 7 million tokens (part 1's reader: 2.5 million over 19 requests; part 2's: 1.8 million over 15). Batch the lookups, with `--brief` (one line a pointer), and read the file at a key before quoting it. If you reach 25, write what you have.

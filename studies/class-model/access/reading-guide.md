@@ -4,7 +4,7 @@
 
 | Part | Question | Words |
 | --- | --- | --- |
-| 1 | Finding an item | 580 |
+| 1 | Finding an item | 599 |
 | 2 | Citing it | 336 |
 | 3 | Reading a status word | 316 |
 | 4 | Telling a newer capture | 488 |
@@ -33,7 +33,7 @@ The counts are of each part's own text, from its heading to the next, by `wc -w`
   - a store's plan has a name and a display name: a development store reads `basic` with `Basic App Development`, not the paid Basic plan;
   - a role-permission row names the permission, not its role;
   - the Payments Apps, customer account, partner and Functions schemas come from the @shopify/dev-mcp package, not from shopify.dev's introspection.
-- **Before writing "not held":** search the question's words and Shopify's likely words (`lookup`, then `method/corpus_search.py shopify <terms>`), walk the manual tree under the topic, and read the schema type the topic names (`method/schema_type.py`). The lookup ranks by words: a miss there is not an absence.
+- **Before writing "not held":** search the question's words and Shopify's likely words (`lookup`, then `method/corpus_search.py shopify <terms>`), walk the manual tree under the topic, and read the schema type the topic names (`method/schema_type.py`). The lookup ranks by words: a miss there is not an absence. For step 6 of the domain's migration, from its part 2, its run sheet's measured route holds instead (`studies/class-model/briefs/DR-run-shopify-not-held-2.md`).
 
 ## 2. Citing it
 
