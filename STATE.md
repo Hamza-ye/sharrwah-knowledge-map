@@ -93,7 +93,7 @@
          - **IA-4:** every value is labelled Shopify's, including observed-sh's own tables and run records: 678,172 items, 15.6%.
          - **IA-5:** "the same words at other places" folds places whose numbers differ, such as prices by country.
        - Eight minor findings (IA-2 and IA-6 to IA-12). IA-10 is the known-answer set's, the coordinator's to correct.
-     - **The corrections, re-planned, waiting on the founder's go** (`PLAN.md`, section 8: the inspection passed its estimate's top). Spent on the layer so far: 81.1 million (the build 49.8, the inspection 31.3).
+     - **The corrections, re-planned, running on the founder's go of 27 December** (`founder-decisions.tsv`; `PLAN.md`, section 8: the inspection passed its estimate's top). Their brief: `studies/class-model/briefs/DR-access-fix.md`. Spent on the layer so far: 81.1 million (the build 49.8, the inspection 31.3).
        - **Route:** fix what misleads, and remove what has no measured benefit.
          - The newer-capture check matches by identity at the registry's commit, and tells a value that moved from one that changed (IA-1, IA-2). Item 1's migration of 759 rows relies on it.
          - Each item's origin is set by its form (IA-4).
@@ -102,7 +102,7 @@
          - The widening is removed, with no measured benefit on either set (IA-11).
          - The rest: dropped words reported (IA-8), the tree's menus kept apart (IA-12), the guide corrected (IA-9), and the stated reason for leaving out `meta.json` corrected (IA-6). Each fix gets a must-fail test that runs the code (IA-7).
        - **By whom:** a fresh agent from a short brief. *A reading:* that is cheaper than resuming the builder, whose long context is re-read on every request. Then a re-check of the four findings by an agent that made none of the fixes. The held-out rows are no longer blind, and are reported so.
-       - **Estimate:** 10 to 18 million for the corrections and 3 to 6 million for the re-check, with a stop line the brief states. The coordinator corrects IA-10 itself.
+       - **Estimate:** 10 to 18 million for the corrections and 3 to 6 million for the re-check, with a stop line the brief states. The coordinator corrected IA-10 itself: every schema row of `access/known-answers.tsv` also names the current folder, and three rows name every path their evidence cites (23 rows).
        - **Routes weighed:** using the layer as it stands is weaker, since the migration would act on 7 false "not there" and 48 position-only "changed". Dropping the lookup is cheaper but weaker, since asked in Shopify's words it finds 16 of the 18 misses.
      - **A known limit, not changed:** `domain_keys.view_rows` reads observed-sh's checked-out files, not a key's commit, so it holds while the clone stays at `b22c71ed10` (the inspection, check 7).
      - **A known defect, fixed with the checker in this item's design change:** `method/test_domain_extract.py` fails "the complete list REST controllers holds files at its commit". The list's path cell joins several paths with " ; ", and the test globs the whole cell, so it matches nothing. The check never reaches the code the access layer changed.
@@ -193,7 +193,7 @@
 
 **Open gate:** GM, after the class's model's extent and the domain's records at its hub: its report with the Knowledge Map's page rebuilt from the model, and the founder's go on the architecture plan. S-02 has reached its end; the founder vetoed none of its rulings.
 
-**Waiting on the founder, as of 27 December:** the go on the access layer's corrections (queue item 1, re-planned under `PLAN.md` section 8). Then GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
+**Waiting on the founder, as of 27 December:** GM, after items 1 to 1e: the go on the architecture plan, and any veto from `reports/GM-veto-list.md` (`reports/GM.md`). Everything below is decided or applied, and kept here for the founder's veto (the founder may veto any ruling at any time). The founder raised these changes on 12 December:
 - **T6a and T6b, applied on the founder's go of 14 December, then replaced the same day by the founder's row re-basing the baseline on the class** (`founder-decisions.tsv`; applied to `PLAN.md`, `architecture/plan.md`, the fitness test and `subjects.tsv`; the needs no reference supports isolated in `studies/class-model/product-gaps.tsv`, PG-1 to PG-4). As they stood:
   - **T6a.** Decision 1's "C in every market at launch" is deferred to an arrangement per country, under the guard. The model is unchanged: an order's payment record is the same whoever holds the money, and a holder's ledger is a separate part (G3, S-01), as money's records show.
   - **T6b.** A subject stays on the model's path only where its answer changes a record's shape or states, a module, or a binding time: S-08, then S-05. The rest of the subjects' shape parts are read in the domain's records; their fillers, and S-06, are arrangements made when a country is entered (`studies/subjects/subjects.tsv`; `architecture/plan.md`, section 3).
