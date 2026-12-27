@@ -40,7 +40,7 @@ def archive_path(root, rel):
         sys.exit(f"no file {path}")
     held = os.path.join(observed_archive.ARCHIVE, rel)
     if not os.path.isfile(held):
-        sys.exit(f"{rel} is not in observed-sh's git; fetch it: python3 -I method/observed_archive.py {rel.split('/')[2]}")
+        return None          # not held here: load() reads the folder's own items.jsonl instead
     if hashlib.sha256(open(held, "rb").read()).hexdigest() != observed_archive.sums().get(rel):
         sys.exit(f"{held}'s sha256 is not the one observed-sh's index/SHA256SUMS states for {rel}")
     return held
@@ -60,14 +60,32 @@ def load(structure):
             offset = int(f[8])
     if offset is None:
         sys.exit(f"no record {meta['record_id']} in {cdx}")
-    warc, status, headers, body = read_record(archive_path(root, meta["warc"]), offset)
+    held = archive_path(root, meta["warc"])
+    if held is None:
+        return load_items(structure, root, commit)
+    warc, status, headers, body = read_record(held, offset)
     data = json.loads(body.decode("utf-8"))
     types = (data.get("data") or data)["__schema"]["types"]
     return f"{os.path.basename(root)}@{commit}:{meta['warc']}", offset, {t["name"]: t for t in types}
 
 
+def load_items(structure, root, commit):
+    """The folder's own items.jsonl, where its fetch archive is not held here (observed-sh's default 2026-10 capture,
+    say): every type, with each description up to its first line break, as the view keeps it. Each type is cited by
+    its row's `at` (domain_keys' key form), and the output says the descriptions are cut."""
+    rel = os.path.relpath(os.path.join(structure, "items.jsonl"), root)
+    types = {}
+    for line in open(os.path.join(structure, "items.jsonl"), encoding="utf-8"):
+        if line.strip():
+            row = json.loads(line)
+            types[row["name"]] = row
+    note = ("its row's `at` (shown with each type) [the fetch archive is not held here, so this is the folder's "
+            "items.jsonl: each description up to its first line break]")
+    return f"{os.path.basename(root)}@{commit}:{rel}", note, types
+
+
 def show(t):
-    print(f"## {t['name']} [{t['kind']}]")
+    print(f"## {t['name']} [{t['kind']}]" + (f" [at {t['at']}]" if t.get("at") else ""))
     print(t.get("description") or "[no description]")
     for key in ("fields", "inputFields", "enumValues"):
         for f in t.get(key) or []:
@@ -85,7 +103,7 @@ def main(argv):
     if len(argv) < 2:
         sys.exit(__doc__)
     source, offset, types = load(argv[0])
-    print(f"source: {source}\nlocator: {offset} (type <name>)\n")
+    print(f"source: {source}\nlocator: {offset}" + (" (type <name>)" if isinstance(offset, int) else "") + "\n")
     if argv[1] == "--search":
         words = [w.lower() for w in argv[2:]]
         for name, t in sorted(types.items()):

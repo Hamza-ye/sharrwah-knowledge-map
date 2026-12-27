@@ -139,7 +139,12 @@
          - `method/schema_type.py` can't read the default Admin capture, whose archive isn't in git (the agent built the keys with `domain_keys` itself);
          - DRF-STO-3 and DRF-STO-38 may hold one Shopify item under two keys, for the review;
          - one case no kind fits: an option of each call, not a stored setting (DRT-ORD-9).
-       - **The second readers of this part** (the kinds of the 7 rows held another way or where no kind fits, and 10 held as themselves; a seeded sample of the not held and absent verdicts, the 3 close calls among them) wait with the rest.
+       - **The founder's go on the re-planned route (27 December, "proceed")**, for the remaining 761 rows, about 95 to 130 million with the checks. Done since:
+         - the check accepts a help-center sentence, cited by its lines and holding the item, as Shopify's own description, as the design's `declared meaning` says; `method/schema_type.py` reads a capture's own `items.jsonl` where its archive isn't held, and says its descriptions are cut there;
+         - the 761 rows split into parts 2 to 9 (`domain/review/shopify-not-held-part2.tsv` to `part9.tsv`), 65 to 107 rows each, none sharing a part folder, so up to four agents run at once;
+         - the run sheet for them, `briefs/DR-run-shopify-not-held-2.md`: the tree, then the lookup, stopping at the first find; the schema only to cite. Its inspection: `briefs/IN-run-shopify-2.md`;
+         - the first part's second reader, `briefs/IN-part1-readers.md`: the kinds of 17 rows blind (`shopify-not-held-part1-kinds-blind.tsv`), 12 not held or absent rows read again, and the 3 rows' bases.
+       - **Next:** part 2 (65 rows) runs and is measured; then parts 3 to 9, four at a time.
    - **Briefs are inspected before they run** (`PLAN.md`, section 3). Two working briefs ran on 26 and 27 December without it (`DR-access.md`, `DR-access-fix.md`). The migration's brief is inspected before its step 4.
    - Its design in `briefs/DR-domain-design.md`, inspected; then the brief (`briefs/DR-domain.md`), template and checker changed together, so that a cell records how the platform realizes the feature (Svahnberg et al. 2005) and an absence stands only where a complete list shows it unrealized.
    - The same change removes the three rules that this register's F2 of 31 October put into the method (risk F2): the reading rule's Salla-or-Zid clause, the naming rule and the status guard (9 rows). A rule is kept only on a measure on this work's evidence (`PLAN.md`, section 9).

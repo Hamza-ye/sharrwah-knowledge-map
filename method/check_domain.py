@@ -366,6 +366,11 @@ def description(item, key, extracts, statements=None):
     own = ((text_of(v.get("description")) or text_of(v.get("title"))) if isinstance(v, dict) else "").strip()
     if own:
         return own
+    # a held page's own words: a Markdown page cited by lines whose text holds the item verbatim (the design, section 3,
+    # declared meaning: "both platforms' own descriptions are quoted in the row"; inspection of step 6's first part)
+    if (isinstance(v, str) and k["path"].endswith(".md") and K.LINES.match(k["loc"] or "") and item.strip()
+            and item.strip() in v):
+        return v.strip()
     if not k["inside"] and (item, member_of(k)) in extracts and K.check_key({"item": item, "key": key})[0]:
         return extracts[(item, member_of(k))].strip()    # a member's own row, where the key cites its whole row
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
@@ -845,7 +850,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
 
 
 # The migration's run logs (briefs/DR-run-shopify-not-held.md): one line per row read, checked against its cell.
-RUN_LOGS = ["review/shopify-not-held-run1.tsv"]
+RUN_LOGS = "review/shopify-not-held-run*.tsv"           # one per part, in the domain folder
 RUN_LOG_COLUMNS = ["id", "outcome", "kind", "tree", "schema", "lookup", "found_by", "shopify_words", "note"]
 RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held"]
 ROUTE_RESULTS = ["found", "missed", "not read"]
@@ -974,8 +979,9 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
                                      required=None if only is None else set(), only_ids=part_ids)
     read_rows = rows_of(os.path.join(domain, NOT_HELD_READS)) or []
     reads = {(x["id"], x["platform"]) for x in read_rows}
-    for log in RUN_LOGS:
-        problems += check_run_log(os.path.join(domain, log), every, reads, only_ids=part_ids)
+    import glob
+    for log in sorted(glob.glob(os.path.join(domain, RUN_LOGS))):
+        problems += check_run_log(log, every, reads, only_ids=part_ids)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:

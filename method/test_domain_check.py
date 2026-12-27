@@ -354,6 +354,14 @@ def main():
               has(C.check_run_log(log, every, reads), "role` group of its own"), True)
         check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
         check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
+    # A held page's own words count as its description (step 6's first part found the gap).
+    HC = ("observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/"
+          "manual/online-store/setting-up/preferences.md L42")
+    hc_item = "hCaptcha helps analyze the behavior of visitors to your online store"
+    check("a help-center page's lines that hold the item are its own description",
+          bool(C.description(hc_item, HC, {}, {})), True)
+    check("MUST NOT describe: a help-center page's lines that don't hold the item",
+          C.description("words this page never states", HC, {}, {}), "")
     # Every cell the merged files hold parses as it did before the third part existed.
     def old_cell(v):
         if " | " not in (v or ""):
@@ -362,8 +370,10 @@ def main():
         return (value.strip(), how.strip()) if how.strip() in M.HOW_HELD else None
     merged, _ = M.merge(M.DOMAIN)
     cells = [r.get(pl, "") for f in M.ROW_FILES for r in merged[f] for pl in M.PLATFORMS]
-    check(f"every one of the merged files' {len(cells)} cells parses as before",
-          [v for v in cells if M.cell(v) != old_cell(v)], [])
+    plain = [v for v in cells if M.realized(v) is None]      # a realized cell parses by its third part, by design
+    check(f"every one of the merged files' {len(plain)} cells with no how realized parses as before",
+          [v for v in plain if M.cell(v) != old_cell(v)], [])
+    check("every realized cell parses to its value and how held", [v for v in cells if M.realized(v) and M.cell(v) is None], [])
     check("MUST NOT establish: an aligning group of one holder, the rest by role",
           st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning: salla; role: shopify", meanings="same"), "open")
     check("two hold it, neither Salla nor Zid holds it: established (where held)",
