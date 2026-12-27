@@ -26,18 +26,33 @@
   },
   "form": {
    "origin": "rule",
-   "rule": "view (a file meta.json view.rows names), rendering (view.renderings: the extractor's reading), records (a .jsonl file view.rows does not name), file (another file of the folder), source (a source copy in a folder with no view), index-table, run-record (actions.jsonl), step-text"
+   "rule": "view (a file meta.json view.rows names), rendering (view.renderings: the extractor's reading), records (a .jsonl file view.rows does not name), file (another file of the folder: its verbatim copies), source (a source copy in a folder with no view), meta (meta.json's title or caption), index-table, run-record (actions.jsonl), step-text"
   },
   "unit": {
    "origin": "rule",
-   "rule": "row, member (of a row or document over split_bytes), lines (a text file's lines, or a view row whose `at` is empty, held as its line)"
+   "rule": "row, member (of a row or document over split_bytes; meta.json's field), lines (a text file's lines, or a view row whose `at` is empty, held as its line)"
+  },
+  "origin": {
+   "origin": "rule",
+   "rule": "whose words the value holds, in observed-sh's origin words (platform, capture, rule, agent: READING, \"Contracts\"), as observed-sh states it for the item's file, by its form (by_form). One word where all the item's fields have it; else the word of the contract's `*` or of most fields, then each other word with its fields (\"platform; capture: run, started\"); else each word with its fields. A row's `at` is always the capture's (where the row was read), and is left out of a row's origin",
+   "by_form": {
+    "view": "each field's origin in its folder's meta.json contract.fields (a field it does not name: its `*`; neither: platform, READING \"Structures\": a view row is what its `at` points to in the source, as the source states it); a member: the origin of the row's field it is under",
+    "records": "capture, a view.refs field rule, a field contract.fields names capture, rule or agent as it says (READING, \"Contracts\": a file view.rows does not name holds the capture's own records)",
+    "rendering": "rule (READING, \"Structures\": ours, the extractor's reading of the source, its rule in view.renderings)",
+    "source": "platform (READING, \"Structures\": source.* the platform's bytes, verbatim)",
+    "file": "platform (capture/fidelity.py: files/, md/, content.html/, source/, answers/ are the folder's verbatim copies)",
+    "meta": "platform (capture/fidelity.py: meta.json's fields outside META_OWN state what a source states)",
+    "index-table": "its columns' origins in the table's sidecar, index/<table>.meta.json schema.fields",
+    "run-record": "capture (READING, \"Runs\": actions.jsonl, the run's record of each step)",
+    "step-text": "platform (READING, \"Runs\": the text the page visibly showed after the step; a field's value in brackets is what the field held, which the capture may have typed)"
+   }
   },
   "trail": {
    "origin": "rule",
-   "rule": "a member's: the name, title, label, handle, heading, text, key or id its row and containers state on the way to it; a Markdown section's: its headings. Shopify's words, placed by the tool, for finding"
+   "rule": "a member's: the name, title, label, handle, heading, text, key or id its row and containers state on the way to it; a Markdown section's: its headings. The file's words, placed by the tool, for finding"
   },
   "value": {
-   "origin": "platform",
+   "origin": "as the item's `origin` states",
    "at": "the key's locator: the row or member as the file holds it (a view row keeps its `at`, the capture's), or the lines"
   }
  }
