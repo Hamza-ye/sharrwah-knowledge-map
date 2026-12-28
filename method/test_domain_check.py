@@ -1,8 +1,10 @@
 # Tests method/domain_merge.py and method/check_domain.py (studies/class-model/briefs/DR-domain-design.md, sections 3 and
 # 6, and section 4, step 7) on made-up part folders in a temporary domain folder, whose evidence keys cite the held
 # sources at the repositories' commits. Each test names the rule; the ones marked MUST FAIL break one.
+# The decision links and the decisions they name are a fixture too (decision_root): neither architecture/plan.md nor
+# architecture/depends.tsv is read from the working tree.
 # Run: python3 -I method/test_domain_check.py
-import os, shutil, sys, tempfile
+import atexit, os, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import domain_merge as M
 import check_domain as C
@@ -18,6 +20,67 @@ def check(name, got, want):
 
 def has(problems, text):
     return any(text in p for p in problems)
+
+
+# The decisions a link may name, in a fixture tree of the shapes check_domain.decision_keys reads: founder-decisions.tsv
+# (founder:<date> <question>), a subject's register (its ids) and an architecture plan whose first decisions
+# (arch:first-<n>) and section 7's rulings (arch:ruling:<heading>) completeness requires. The tree also holds the
+# merged capabilities, copied as they are, the one other file the check reads from its root.
+FOUNDER_COLUMNS = ["date", "gate", "question", "decision", "basis"]
+FOUNDER_ROW = {"date": "2026-10-25", "gate": "G1", "question": "Decision 1: a fixture's question?",
+               "decision": "a fixture's decision", "basis": "this test"}
+FOUNDER_KEY = f"founder:{FOUNDER_ROW['date']} {FOUNDER_ROW['question']}"
+REGISTER_COLUMNS = ["id", "kind", "vp_id", "question", "answer", "drivers", "evidence", "alternatives", "trade_off",
+                    "rationale_at", "status", "reopens_when"]
+RULINGS = ["A fixture's first ruling", "A fixture's second ruling"]
+PLAN = f"""# An architecture plan (a test fixture)
+
+## 3. What comes first
+
+**The decisions that cut across every area come first,** in the fixture's order:
+1. the first cross-cutting decision;
+2. the second;
+3. the third, which the fixture's payout status binds;
+4. the fourth.
+
+## 7. What this plan decides
+
+### {RULINGS[0]}
+
+The ruling's text.
+
+### {RULINGS[1]}
+
+The ruling's text.
+
+## Sources
+"""
+REQUIRED = {f"arch:first-{n}" for n in range(1, 5)} | {f"arch:ruling:{h}" for h in RULINGS}
+
+
+def write_decisions(root, plan=True):
+    """The fixture tree at `root`; with plan False, no architecture/ at all."""
+    M.write_tsv(os.path.join(root, "founder-decisions.tsv"), FOUNDER_COLUMNS, [FOUNDER_ROW])
+    M.write_tsv(os.path.join(root, "studies", "subjects", "S-02", "register.tsv"), REGISTER_COLUMNS,
+                [{"id": "S02-R1", "kind": "driver", "question": "a fixture's register question"}])
+    caps = os.path.join("studies", "class-model", "merged", "capabilities.tsv")
+    os.makedirs(os.path.dirname(os.path.join(root, caps)), exist_ok=True)
+    shutil.copy(os.path.join(M.ROOT, caps), os.path.join(root, caps))
+    if plan:
+        os.makedirs(os.path.join(root, "architecture"), exist_ok=True)
+        open(os.path.join(root, "architecture", "plan.md"), "w", encoding="utf-8").write(PLAN)
+
+
+_ROOT = []
+
+
+def decision_root():
+    """The fixture tree, with its plan: made once, removed at exit."""
+    if not _ROOT:
+        _ROOT.append(tempfile.mkdtemp(prefix="decisions-"))
+        atexit.register(shutil.rmtree, _ROOT[0], True)
+        write_decisions(_ROOT[0])
+    return _ROOT[0]
 
 
 ADMIN = "structures/shopify/admin-graphql-schema/2026-10/items.jsonl"
@@ -82,9 +145,12 @@ def fixture(domain):
         ],
     }
     write_part(domain, "DR-PAY-1", files)
-    # the decision links, outside the domain's folder (architecture/depends.tsv): never a part's file
+    # the decision links, outside the domain's folder (architecture/depends.tsv): never a part's file. One row for each
+    # decision the fixture tree's plan requires, and a founder row's link, as the trace's keys were
     files["depends"] = [{"decision_key": k, "domain_id": "DRF-PAY-1" if k == "arch:first-3" else "none",
-                         "rests_as": "binds" if k == "arch:first-3" else ""} for k in sorted(C.decision_keys()[1])]
+                         "rests_as": "binds" if k == "arch:first-3" else ""}
+                        for k in sorted(C.decision_keys(decision_root())[1])]
+    files["depends"].append({"decision_key": FOUNDER_KEY, "domain_id": "DR-PAY-1", "rests_as": "reads"})
     write_depends(domain, files["depends"])
     open(os.path.join(domain, "parts", "DR-PAY-1", "notes.md"), "w").write(
         "# Notes\n\nThe payout threshold, DRF-PAY-3, is open until a capture.\n\nDRF-PAY-1 is held by two platforms.\n")
@@ -100,12 +166,24 @@ def write_depends(domain, rows):
     M.write_tsv(depends_path(domain), M.DEPENDS_COLUMNS, rows)
 
 
-def run(domain, **kw):
+def merge_written(domain):
+    """The merge, its files written into the domain unless it refuses; returns its problems."""
     out, mp = M.merge(domain)
     if not mp:
         for f in M.FILES:
             M.write_tsv(os.path.join(domain, f + ".tsv"), M.merged_head(f), out[f])
-    problems, notes = C.check(domain, depends=depends_path(domain), **kw)
+    return mp
+
+
+def whole(domain, **kw):
+    """(problems, notes) of the whole domain's check: its links read from the test's file, its decisions from the
+    fixture tree."""
+    return C.check(domain, **{"root": decision_root(), "depends": depends_path(domain), **kw})
+
+
+def run(domain, **kw):
+    mp = merge_written(domain)
+    problems, notes = whole(domain, **kw)
     return mp, problems
 
 
@@ -501,7 +579,7 @@ def main():
         fp = os.path.join(d, "fields.tsv")
         good = open(fp, encoding="utf-8").read()
         open(fp, "w", encoding="utf-8").write(good.replace("\tinferred\tDR-PAY-1", "\testablished\tDR-PAY-1"))
-        problems, _ = C.check(d)
+        problems, _ = whole(d)
         check("MUST FAIL: a role-based row claimed established in the merged file",
               (has(problems, "only basis is role is never established"), has(problems, "not what the parts merge to")), (True, True))
         open(fp, "w", encoding="utf-8").write(good)
@@ -787,7 +865,7 @@ def main():
         check("MUST FAIL: a part's decision link never stands in for architecture/depends.tsv (completeness still fails)",
               has(problems, f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
         check("the whole domain's check notes the part's depends.tsv as ignored",
-              any("depends.tsv: ignored" in n for n in C.check(d, depends=depends_path(d))[1]), True)
+              any("depends.tsv: ignored" in n for n in whole(d)[1]), True)
         p = __import__("subprocess").run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                           "domain_merge.py"), "--dir", d], capture_output=True, text=True)
         check("domain_merge.py prints the warning, and writes no depends.tsv into the domain",
@@ -842,9 +920,9 @@ def main():
     check("MUST FAIL: the template holds no depends.tsv, and EXAMPLE.md shows none",
           (os.path.exists(os.path.join(tdir, "depends.tsv")), "## depends.tsv" in open(os.path.join(tdir, "EXAMPLE.md")).read(),
            "depends" in ex), (False, False, False))
-    check("architecture/depends.tsv is the decision links' file, with its columns",
-          M.read_tsv(os.path.join(M.ROOT, M.DEPENDS))[0], M.DEPENDS_COLUMNS)
+    links_file()
     check("MUST FAIL: the domain's folder holds no merged depends.tsv", os.path.exists(os.path.join(M.DOMAIN, "depends.tsv")), False)
+    no_trace()
 
     code_descriptions()
     instance_descriptions()
@@ -857,6 +935,53 @@ def main():
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_merge and check_domain tests pass")
+
+
+def links_file():
+    """architecture/depends.tsv is the decision links' file, with its columns: the whole domain's check, given no links
+    file, reads the one at architecture/depends.tsv under its root, and refuses it with other columns. On the fixture
+    tree, its plan's decisions being the ones the links name."""
+    check("the decision links' file is architecture/depends.tsv", M.DEPENDS, "architecture/depends.tsv")
+    check("the fixture tree's plan yields its first decisions and rulings, and its founder row a key",
+          (C.decision_keys(decision_root())[1], FOUNDER_KEY in C.decision_keys(decision_root())[0]), (REQUIRED, True))
+    with tempfile.TemporaryDirectory() as tree, tempfile.TemporaryDirectory() as d:
+        write_decisions(tree)
+        files = fixture(d)
+        merge_written(d)
+        at = os.path.join(tree, M.DEPENDS)
+        M.write_tsv(at, M.DEPENDS_COLUMNS, files["depends"])
+        check("the links at architecture/depends.tsv, with its columns, pass every check, completeness included",
+              C.check(d, root=tree, complete=True)[0], [])
+        M.write_tsv(at, M.DEPENDS_COLUMNS, files["depends"][1:])
+        check("MUST FAIL: a row removed from architecture/depends.tsv under the root: completeness fails",
+              has(C.check(d, root=tree, complete=True)[0],
+                  f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
+        M.write_tsv(at, M.DEPENDS_COLUMNS + ["part"], [])
+        check("MUST FAIL: architecture/depends.tsv under the root with a column not its own",
+              has(C.check(d, root=tree)[0], "its columns are not"), True)
+
+
+def no_trace():
+    """The architecture plan and its trace gone from the tree: with no architecture/plan.md and no
+    architecture/depends.tsv under its root, the whole domain's check reports no problem from the trace, with
+    completeness and without (no links file is no rows; no plan is no decision completeness requires)."""
+    with tempfile.TemporaryDirectory() as tree, tempfile.TemporaryDirectory() as d:
+        write_decisions(tree, plan=False)
+        fixture(d)
+        shutil.rmtree(os.path.join(d, "architecture"))      # the fixture's own links file: no links file anywhere
+        merge_written(d)
+        check("the tree holds no architecture/plan.md and no architecture/depends.tsv",
+              [os.path.exists(os.path.join(tree, "architecture", f)) for f in ("plan.md", "depends.tsv")], [False, False])
+        keys, required = C.decision_keys(tree)
+        check("no plan: no decision completeness requires, and the founder row still a key",
+              (required, FOUNDER_KEY in keys), (set(), True))
+        check("no links file: no rows, no problem", C.read_depends(os.path.join(tree, M.DEPENDS)), ([], []))
+        for complete in (False, True):
+            problems, notes = C.check(d, root=tree, complete=complete)
+            check(f"no plan and no trace: no problem from the trace (complete={complete})",
+                  [p for p in problems if M.DEPENDS in p or "decision" in p], [])
+            check(f"no plan and no trace: no problem at all, and no note of decisions without a row (complete={complete})",
+                  (problems, [n for n in notes if M.DEPENDS in n]), ([], []))
 
 
 def later_fixes():
