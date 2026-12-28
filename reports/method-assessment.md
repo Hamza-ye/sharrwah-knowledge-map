@@ -16,7 +16,7 @@ Each number is computed by `method/method_measures.py` and quoted with its name 
 - Your older notes, and the rules built on them, get the same treatment. In the frame change, each is examined and then kept, restated or retired (section 4, step 4).
 
 **What you still do:**
-- Decide what Sharrwah is, its scope, its markets and the gates.
+- Choose, at each gate, among the options the domain's analysis lays out from the evidence, each shown with what it touches, or defer them. *Restated 28 December:* you are never asked what Sharrwah is, its scope, markets or business model before the domain's views lay out the options; scope is already the class's capabilities (16 December), with nothing the class shows ruled out (29 October).
 - Give the go on a change to the frame.
 - Write to us in any form, at any length. A message that something is not going well is enough: we treat it as a problem report and find the cause ourselves.
 
