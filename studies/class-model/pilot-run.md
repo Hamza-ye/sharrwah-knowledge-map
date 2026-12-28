@@ -12,7 +12,7 @@
   - a need worded so that one platform's way passes, or platforms counted as votes;
   - a check loosened, or an expected value told to an agent, to make the run pass;
   - work on the scripts or on this record growing past what the pilot needs;
-  - domain/ changed: it must equal `main`'s.
+  - the domain's tables changed: `git diff --stat origin/main -- ':(glob)studies/class-model/domain/**/*.tsv'` must print nothing. The 61 notes beside them differ from `main`'s in their links alone, by the founder's rule on links, since before the pilot.
 
 ## 2. Where the run is
 
@@ -23,14 +23,14 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | 0, readiness | done | Six gate checks pass at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe). The Shopify index's coverage: 0 problems. All 12 commits that the 62 rows cite are held. Mermaid 13.0.0 parses two good diagrams and refuses a broken one. The inspection's last stop was lifted | with the coordinator |
 | 1, T | two rounds done; third running | Round 2: every settlement checked; 63 of 64 deliberate faults caught, the missed one showing that check I1 could not fail as designed. Seven points more, all settled in the design (sections 7, 8 and 10): I1 now compares with the reviewer's own list, written beforehand; `check` exits 3 where a check had nothing to test. T is checking these and finishing | 2.8, then not yet counted |
 | 2, K | waits for T | | |
-| 3, A | about to start, on its first 10 rows | | |
+| 3, A | running, on its first 10 rows | | |
 | 4, B and M | waits for A | | |
 | 5, R | waits for step 4 | | |
 | 6, corrections | | | |
 | 7, Q | | | |
 | 8, the outcome | | | |
 
-**Next:** start A in the pilot's worktree, first 10 rows; read T's third report, correct the design where a settlement fails, commit the tests on `migration/frame`, then start K, which never sees T's stub. The tests are not pushed before K's code: until then they fail the push suite.
+**Next:** when A stops at 10 rows, count its cost and put it against the 200 thousand a row; read T's third report, correct the design where a settlement fails, commit the tests on `migration/frame`, then start K, which never sees T's stub. The tests are not pushed before K's code: until then they fail the push suite.
 
 **Where things are**
 - **This session's own branch,** the only one it may push: `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
@@ -60,6 +60,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | This session was compacted twice | Three times, each at about 368 thousand tokens, down to about 42 thousand | The report to the founder: to correct |
 | The 13,445 links of 28 December open the right file (a sample of about 80, read by their author) | Some open another file of the same name. In the pilot's own sheets, `rows.tsv` led to a file of Q3 and the reviewer's `review/` into the domain's folder, which is never written. Found by the reader who tested this page | The report to the founder that said so: to correct, with the measure ([findings.tsv](findings.tsv) F-9: 172 of 895 judged links wrong, corrected; most of the other 12,500 are full paths). The design and the task sheets: fixed before K and A started. A second fault found with it: a link to a cited line opened the version after the fix that the sentence asked for |
 | About 140 wrong links may remain (told to the founder at 23:40 UTC) | Too low: the count left out names at the root and in the document's own folder, taken as right without a look. A bare `README.md` nearly always means an evidence repository's own, and opened ours: 63 of 64. The same mistake as the first count: a kind assumed right was not sampled. In all, 243 of 1,279 judged links were wrong, and are corrected; some 150 may remain ([findings.tsv](findings.tsv) F-9) | The report to the founder: to correct |
+| [`domain/`](domain) equals `main`'s (step 0's result) | True of its tables. Its 61 notes had changed in their links, by the founder's rule, in [`ba2a9d55`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ba2a9d55); no word differs | Nothing: the tables are what the pilot reads. The check in section 1 is now exact |
 | The links' correction was committed and pushed (told to the founder as under way) | The gate refused the commit twice: the script named what the reset retired. It landed at the third try, [`6d132d1c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6d132d1c) | Nothing rested on it. My command printed "push done" after a refusal; it now reports the commit's own result |
 | A finding registered is a finding kept | C-11, the founder's rule that every file is a link, was registered as blocking. The first summary held its id alone, the second not even that, and new documents broke it | This page's rule that a line says what it demands |
 
