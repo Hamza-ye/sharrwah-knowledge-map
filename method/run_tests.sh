@@ -7,6 +7,11 @@ root=$(git rev-parse --show-toplevel) || exit 1
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_QUARANTINE_PATH
 tmp=$(mktemp -d)
 git -C "$root" worktree add -q --detach "$tmp/tree" HEAD || exit 1
+# Built files git ignores (the access layer's extracts and lookup index, built from the evidence by sh_access.py)
+# are linked from this tree, so the tests that read them find them.
+for f in studies/class-model/access/extract studies/class-model/access/lookup.sqlite; do
+  [ -e "$root/$f" ] && [ ! -e "$tmp/tree/$f" ] && ln -s "$root/$f" "$tmp/tree/$f"
+done
 fail=0
 for t in "$tmp"/tree/method/test_*.py; do
   n=$(basename "$t" .py)
