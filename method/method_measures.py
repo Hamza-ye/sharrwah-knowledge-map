@@ -8,6 +8,7 @@ import csv
 import glob
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,6 +44,31 @@ def section(path, number):
     return s[start:s.index(f"\n## {number + 1}.", start)]
 
 
+def plan_weight(pin):
+    """The architecture plan's trace to the domain, by hub, read at the commit that last holds it, against the domain's rows."""
+    import collections
+    show = subprocess.run(["git", "-C", ROOT, "show", f"{pin}:architecture/depends.tsv"], capture_output=True, text=True)
+    if show.returncode:
+        return []
+    lines = show.stdout.strip("\n").split("\n")
+    head = lines[0].split("\t")
+    trace = collections.Counter()
+    for line in lines[1:]:
+        m = re.match(r"DR[A-Z]?-([A-Z]+)-", dict(zip(head, line.split("\t")))["domain_id"])
+        if m:
+            trace[m.group(1)] += 1
+    domain = collections.Counter()
+    for t in DOMAIN_TABLES:
+        for r in rows(f"studies/class-model/domain/{t}.tsv"):
+            domain[r["id"].split("-")[1]] += 1
+    out = []
+    for name, hubs in (("money_country", ("PAY", "MKS")), ("orders", ("ORD",)), ("catalog_marketing", ("CAT", "MKT"))):
+        out.append((f"trace_{name}", sum(trace[h] for h in hubs), f"rows of architecture/depends.tsv at {pin[:8]} on hubs " + ", ".join(hubs)))
+        out.append((f"domain_{name}", sum(domain[h] for h in hubs), "rows of the domain's eight tables on the same hubs"))
+    out.append(("trace_rows_on_items", sum(trace.values()), f"rows of architecture/depends.tsv at {pin[:8]} naming a domain item"))
+    return out
+
+
 def measures():
     out = []
     n = sum(len(rows(f"studies/class-model/domain/{t}.tsv")) for t in DOMAIN_TABLES)
@@ -74,6 +100,7 @@ def measures():
     for name, pat in (("country", r"countr(?:y|ies)"), ("money", r"money|payments?"), ("extension", r"extensions?|apps?|channels?")):
         out.append((f"arch_plan_{name}_words", len(re.findall(rf"(?i)\b(?:{pat})\b", plan)),
                     f"whole-word matches of /{pat}/ in architecture/plan.md, case ignored"))
+    out += plan_weight("3c157cb664e51c053ad9c4a31f30f0e22cc93cc2")
     out.append(("plan_s9_lines", len(re.findall(r"(?m)^ *- ", section("PLAN.md", 9))),
                 "bulleted lines in PLAN.md section 9"))
     taken = glob.glob(os.path.join(ROOT, "studies/class-model/**/*-taken.*"), recursive=True)

@@ -17,7 +17,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CURRENT = ["CLAUDE.md", "STATE.md", "PLAN.md", "architecture/plan.md", "architecture/variability.md",
+CURRENT = ["CLAUDE.md", "STATE.md", "PLAN.md", "architecture/variability.md",
            "architecture/fitness-recomputed.md", "reports/GM.md", "reports/GM-veto-list.md",
            "studies/subjects/subjects.tsv", "studies/subjects/register-reread.tsv",
            "studies/class-model/product-gaps.tsv"] + sorted(

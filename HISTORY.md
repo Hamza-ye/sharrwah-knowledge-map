@@ -115,3 +115,13 @@ These 44 documents are no longer current, so they left the folders agents read (
 | `reports/GM-veto-list.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
 | `reports/GM.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
 | `reports/domain-foundation.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+
+**Four more left on 28 December,** kept at commit `3c157cb6`, the last that holds them (it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/` followed by its path). The architecture plan gave money and country three times the weight the domain shows them to have (`method/method_measures.py`: trace_money_country, domain_money_country), from the order the subjects ran, not from a ranking of risk. Its ten decisions are inputs to item 1b, argued again there, never conclusions (`STATE.md`).
+
+| Path | Why it left |
+| --- | --- |
+| `architecture/plan.md` | the architecture plan, built on the frame replaced on 27 December; item 1b re-derives it |
+| `architecture/depends.tsv` | its trace from decisions to the domain's rows, re-derived with it |
+| `architecture/plan-review-GM.tsv` | its review's findings |
+| `architecture/plan-review-GM-taken.tsv` | its review's dispositions |
+

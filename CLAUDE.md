@@ -16,7 +16,7 @@
   - `studies/subjects/S-02/`: what a market is, the second subject;
   - `studies/class-model/`: the class's model, with its seed and briefs (`PLAN.md`, Stage 4A); the domain's records (`domain/`); how the class holds a country (`country/`); the product gaps, needs no platform meets, isolated (`product-gaps.tsv`);
   - `questions/`: Q1 to Q3.
-- **`architecture/`:** the architecture plan (`PLAN.md`, Stage 4A), a draft until the founder's go at GM, and after it the architecture's records. *Its plan is under change: built on the frame replaced on 27 December, it leaves the working tree in the frame change's part 2, and item 1b re-derives it (`STATE.md`).*
+- **`architecture/`:** the architecture's records. Its plan, built on the frame replaced on 27 December, left the working tree on 28 December (`HISTORY.md`); item 1b re-derives it (`PLAN.md`, Stage 4A; `STATE.md`). *Its plan is under change: built on the frame replaced on 27 December, it leaves the working tree in the frame change's part 2, and item 1b re-derives it (`STATE.md`).*
 - **`method/`:** the scripts the plan uses, listed in `method/README.md`.
 - **`HISTORY.md`:** each baseline, by commit.
 - **`reports/`:** reports to the founder.

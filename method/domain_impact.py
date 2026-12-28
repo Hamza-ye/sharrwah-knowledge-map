@@ -50,6 +50,10 @@ def record_of(i, row):
 
 
 def read_links(path):
+    """The decision links: no file is no links, as `check_domain.read_depends` has it (the architecture plan and its
+    trace left the working tree on 28 December; item 1b re-derives them)."""
+    if not os.path.isfile(path):
+        return []
     head, rows = M.read_tsv(path)
     if head != M.DEPENDS_COLUMNS:
         raise SystemExit(f"{path}: columns {head} are not {M.DEPENDS_COLUMNS}")
