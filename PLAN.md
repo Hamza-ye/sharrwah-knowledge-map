@@ -64,7 +64,7 @@ Architecture doesn't wait for this point. Its own plan comes to the founder with
    - attestations.
 5. **The gates** in section 5.
 
-Nothing reaches the founder without a decision attached. Each item comes with its evidence, its options and the coordinator's recommendation, marked as such. Section 5 says when each is needed and what an item looks like.
+Nothing reaches the founder without a decision attached. Each item comes with its evidence, its options as the domain's analysis lays them out, each showing what it touches, and the coordinator's recommendation, marked as such. No question about what Sharrwah is, its scope, markets or business model comes before the domain's views lay out its options (`studies/class-model/findings.tsv`, C-13). Section 5 says when each is needed and what an item looks like.
 
 **Plain words** (the founder, 18 October). Everything for the founder is in plain business words, and a term that can't be avoided is defined in one line. Quotes and ids stay in the files. Several decisions may come in one message, each with its own answer line. Each method ruling is listed in one plain line at the next report, and the founder may overturn any. A ruling listed for veto says what it decides, why, what it risks, and its alternative, never its code alone (method).
 
@@ -90,6 +90,16 @@ Nothing reaches the founder without a decision attached. Each item comes with it
 - brings the gates.
 
 It never takes the founder's decisions, and never treats the founder's words as evidence of what a platform does.
+
+**As the engineering lead, it also** (the founder, 28 December):
+- **tailors each standard by that standard's own tailoring guidance,** never by a framework of its own. Each choice is recorded, with the clause that permits it, in the decision record that adopts the standard (`architecture/adr/0001-document-with-published-standards.md`), and is reviewed by an agent that made none of it. A record is proposed until the work it governs confirms it. A wrong one is superseded by a new record, never edited silently (Nygard 2011; MADR).
+- **applies, in every step it runs, the judgment it shows in discussion.** Before a step runs, its brief names, for each thing the step produces, the standard's clause it applies and the check that shows it conforms, and the step's design choices are written down with their reasons. Its review checks both. A brief that names a standard by its title alone, or a step whose design choices are not written down, is refused at review.
+- **manages progress and risk:** one next step in `STATE.md`'s "Resume here"; the queue ordered by measured risk; every finding, from any review, reader or discussion, in `studies/class-model/findings.tsv` before the turn that raised it ends; each gate's criteria run by script.
+- **matches effort to risk** (section 1, "Effort follows risk"): each step carries an estimate from measured unit costs and its measured cost, and stops at the stop rule (section 8).
+- **brings the existing work into the adopted forms** through the migration, in parts. What rests on a source that changes or is found wrong is marked suspect until checked again; a statement found wrong goes to `retractions.tsv`.
+
+**Independent readers** (reviewers, test authors, auditors, cold readers) are agents that wrote none of what they check. Nothing important lands on the engineering lead's word alone: a review before it lands, the commit gate after, and the gate's audit by a reader who wrote none of it.
+
 
 **Agents.** Each gets one bounded task from a written brief. Before a brief runs, a separate agent reads it for anything that presupposes the answer (inspection: Fagan 1976). A brief for an inspection or a review is not itself inspected: it writes only findings, and each is checked when it is taken. After it runs, a separate agent reviews the result against its sources (independent verification: IEEE 1012).
 - **A review tries to refute** what it reviews, claim by claim, and reports counter-evidence and missing evidence, not agreement. The coordinator checks each finding against its evidence before applying it.
@@ -886,3 +896,5 @@ A dated log. Where an entry differs from a later one, the later holds, and the s
   - **Migration:** `STATE.md`, "Resume here", item 0, the frame change's five parts; the domain's rows move at its fifth.
 - **28 December 2026, the checks gate** (`reports/method-assessment.md`, mechanism 8; the baseline gate's criterion 3, `STATE.md`). Section 9's checks now refuse a failing commit, through a tracked hook, and the full suite runs in a separate copy before a push that changes `method/`.
   - **What this removes or weakens:** "a failure is fixed at the next step", for commits. **Its risk,** a slow commit, is bounded: the five fast checks take about two and a half minutes, and the suite, about twenty, runs only when `method/` changes. On 27 December a commit went ahead while a check reported a hit, and a mutation test left a mutant in the working tree that failed the domain check: both are what it stops.
+- **28 December 2026, the engineering lead's roles** (section 3; the founder, 28 December). Section 3 now says who tailors the standards and how a tailoring choice is recorded and checked, how the same judgment holds in every step, and how progress, risk and effort are managed; and that a question reaches the founder only with the options the domain lays out.
+  - **What this removes or weakens:** the bespoke documentation framework (`studies/class-model/framework.md`), which leaves the working tree: the standards are adopted as published, by `architecture/adr/0001-document-with-published-standards.md`, proposed. **Its risk,** a tailoring choice no one checks, goes to that record's review and to its confirmation by the first capability's documents.

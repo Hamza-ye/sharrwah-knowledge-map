@@ -125,3 +125,9 @@ These 44 documents are no longer current, so they left the folders agents read (
 | `architecture/plan-review-GM.tsv` | its review's findings |
 | `architecture/plan-review-GM-taken.tsv` | its review's dispositions |
 
+**One more left on 28 December,** kept at commit `c0fbc345` (it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/` followed by its path):
+
+| Path | Why it left |
+| --- | --- |
+| `studies/class-model/framework.md` | a documentation framework of the work's own, 9,184 words, never in force; replaced by the published standards, adopted as their authors publish them (`architecture/adr/0001-document-with-published-standards.md`, proposed) |
+
