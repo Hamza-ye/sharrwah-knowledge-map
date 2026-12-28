@@ -4,5 +4,10 @@
 cd "$(git rev-parse --show-toplevel)" || exit 1
 base=$(git rev-parse --verify -q '@{u}') || base=$(git rev-parse HEAD~1)
 if git diff --quiet "$base" HEAD -- method/; then exit 0; fi
-echo "pre-push: method/ changed since $base: running the test suite in a separate copy" >&2
+# The mutation test (about half an hour) checks domain_merge.py and check_domain.py: it runs only when they or their
+# tests change.
+if git diff --quiet "$base" HEAD -- method/domain_merge.py method/check_domain.py method/test_domain_check.py method/test_domain_mutations.py; then
+  RUN_MUTATIONS=0; else RUN_MUTATIONS=1; fi
+export RUN_MUTATIONS
+echo "pre-push: method/ changed since $base: running the test suite in a separate copy (mutation test: $RUN_MUTATIONS)" >&2
 exec sh method/run_tests.sh
