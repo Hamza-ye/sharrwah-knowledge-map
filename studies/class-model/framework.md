@@ -1,5 +1,11 @@
 # The documentation framework: its viewpoints, from the standards, and their fit with what the work holds
 
+**Not in force: a draft under revision (28 December).** Nothing builds on it until its review is taken (`studies/class-model/review-framework.md`: B1 to B9 blocking, m1 to m28 minor) together with two corrections from the findings register (`studies/class-model/findings.tsv`):
+- **C-13:** the founder is never asked what Sharrwah is, its scope, markets or business model before the domain's views lay out the options. The row SH1 below says otherwise and is wrong.
+- **C-14:** the concerns and viewpoints come from what each standard requires, applied whole, with the system's stakeholders taken from the domain. K1 to K7 below name the founder's messages as their origin and are wrong.
+
+The revision is step (d1) of `STATE.md`'s path to the baseline gate; it was stopped before it changed anything.
+
 **What this is.** An architecture description framework in ISO/IEC/IEEE 42010's sense, "conventions, principles and practices for the description of architectures" (catalog L29), which (in its 2011 form) conforms when it specifies concerns, stakeholders, viewpoints and "correspondence rules, integrating the viewpoints" (L38). It specifies the documents the work produces, then measures whether what the work holds can feed them (`STATE.md`, "Resume here", step (d1)). It decides nothing for Sharrwah. It is a proposal until an agent that wrote none of it reviews it against the catalog and the founder gives the go at the baseline gate.
 
 **Marks.** A bare L*n* is a line of `studies/class-model/standards-catalog.md`, and every quoted standard is quoted from there; a line of another file names its file. A count names its label in the output of the command at the end (section 7), run from the repository root at `2fa10761`. *A reading* and *a choice* are marked; a choice gives its reason. Every other form is the catalog's.
