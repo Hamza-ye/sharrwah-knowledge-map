@@ -4,7 +4,7 @@
 
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
-**Resume here (28 December 2026).** The work is on `capability-map` (draft PR #10).
+**Resume here (28 December 2026).** The baseline is `main` (PR #10 merged on 28 December: `HISTORY.md`). New work goes on its own branch from `main`, and comes back by pull request.
 
 **Where things stand (28 December, end of day, after ADR-0001's re-check).**
 - **In force:** the frame, each need fitted against Shopify first (`founder-decisions.tsv` row 59; `PLAN.md` section 1); the commit gate, the checks before each commit (`.githooks/`, set with `git config core.hooksPath .githooks`); the findings register (`studies/class-model/findings.tsv`); the roles (`PLAN.md` section 3).
