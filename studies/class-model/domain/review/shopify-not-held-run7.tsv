@@ -1,0 +1,69 @@
+id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
+DRA-CNT-10	held as itself		found	not read	not read	tree	metafield values, added on the pages of the Shopify admin	The help center states the merchant adds a metafield value on the record's own page in the Shopify admin, orders among them.
+DRA-CNT-11	held as itself		missed	not read	found	lookup	metafieldsSet	The changelog pointer names the Admin API mutation metafieldsSet, which sets metafield values on any owner, an order among them.
+DRF-CNT-18	held in another row	the same item	missed	not read	not read	other	MetafieldDefinition.access	Shopify sets who may read or write values on the definition, not on each value, and DRF-CNT-8 of this record already holds MetafieldDefinition.access (found in the record's own rows) (held in DRF-CNT-8).
+DRF-CNT-7	held in another row	a broader item	missed	not read	found	lookup	namespace: "The container for a group of metafields"	Shopify groups definitions only by namespace, described as "The container for a group of metafields that the metafield definition is associated with.", which DRF-CNT-4 already holds, a reading (held in DRF-CNT-4).
+DRR-CNT-9	held as itself		found	not read	not read	tree	pinned metafields	The help center states only pinned metafields show on admin pages, and values reach the storefront only when connected to the theme, the opposite of BigCommerce's rule.
+DRA-CUS-7	held as itself		missed	not read	found	lookup	write_customers, read_customers	The segment operations state their scopes: segmentCreate requires write_customers and CustomerSegmentMember read_customers.
+DRF-CUS-37	held in another row	a broader item	missed	not read	found	lookup	Checkout Blocks: hide payment methods by customer tag	Checkout Blocks hides payment methods by cart rules, a customer tag among them, a sentence DRF-ORD-55 already holds (held in DRF-ORD-55).
+DRF-CUS-39	held another way	elsewhere in its model	missed	not read	missed	other	customerTags	The schema extract read for citation holds Shop.customerTags ("A list of tags that have been added to customer accounts."), which three lookups missed. Kind settled against the definitions, after the second reader's disagreement.
+DRR-CUS-11	held as itself		missed	not read	found	lookup	segment filters	QueryRoot.segmentFilters lists the filters a segment's query may use, Shopify's counterpart of a group's condition types.
+DRR-CUS-13	held as itself		missed	not read	found	lookup		The admin's delete-segment dialog states no customer profile is deleted, only the segment.
+DRR-CUS-14	held as itself		missed	not read	found	lookup		segmentCreate's name argument states segment names must be unique; no number of segments is stated.
+DRR-CUS-17	held in another row	a broader item	missed	not read	not read	other	last_order_date filter	A condition type outside a list is held, at Shopify, by its one list of segment filters, DRR-CUS-11's, a reading (held in DRR-CUS-11).
+DRA-EXT-16	held as itself		missed	not read	found	lookup	request a bank account change	The admin states only the store owner can request a change of the payout bank account, so no staff permission grants it.
+DRA-EXT-18	held in another row	a broader item	missed	not read	found	lookup	Manage payments settings	Payment customizations sit under the payments settings, which the one permission MANAGE_PAYMENTS_SETTINGS of DRA-EXT-14 gates, a reading (held in DRA-EXT-14).
+DRA-EXT-20	held in another row	the same item	missed	not read	found	lookup	custom app, access token	The merchant installs a custom app and its developer obtains the access token, the sentence DRF-EXT-27 already holds (held in DRF-EXT-27).
+DRA-EXT-3	held as itself		not read	not read	found	lookup	supported digital wallets	The Admin API's PaymentSettings gives an app the digital wallets the shop supports, cited at the 2026-10 capture because DRF-EXT-1 cites the default folder's type as its list.
+DRR-EXT-20	held in another row	the same item	missed	not read	found	lookup	reveal an Admin API access token only one time	A custom app's token is revealed once and replaced only by reinstalling the app, the item DRA-EXT-24 already holds (held in DRA-EXT-24).
+DRT-EXT-2	held another way	an extension it names	missed	not read	found	lookup	Checkout Blocks payment method customization	Shopify's own Checkout Blocks app creates payment method customizations, and only on the Shopify Plus plan.
+DRA-STO-9	held in another row	the same item	missed	not read	found	lookup	store support requests	Shopify Support's access requests are authorized under AUTHORIZE_STORE_SUPPORT_REQUESTS, the item DRA-STO-100 already holds (held in DRA-STO-100).
+DRE-STO-2	absent		missed	not read	missed	none		The topic enum names no topic for a change of owner; lookups "store ownership transferred webhook", "shop owner changed notification" and "transfer ownership store new owner event" found only the ownership transfer pages.
+DRF-STO-22	held as itself		found	not read	not read	tree	roles assigned to users	The help center states roles are assigned to the users of the Shopify admin.
+DRF-STO-24	held as itself		missed	not read	found	lookup	store list	The help center states a user adds stores to a store list to switch between them.
+DRF-STO-25	held another way	computed	found	not read	not read	tree	user types that don't count towards the number of users	Whether a user counts toward the limit follows from the user's type, collaborators and POS-only staff not counting, with no flag on each user.
+DRF-STO-26	held another way	elsewhere in its model	found	not read	not read	tree	secure sign-in method required	Each user carries whether a secure sign-in method is required, not whether one is set up. Kind settled against the definitions, after the second reader's disagreement.
+DRS-STO-15	held in another row	the same item	missed	not read	not read	other	StaffMember.active	A staff member's active state is the field StaffMember.active, which DRF-STO-21 already holds (found in the record's own rows) (held in DRF-STO-21).
+DRS-STO-16	held as itself		found	not read	not read	tree	suspended users	The help center states users over a lower plan's limit are suspended, and users' access can be suspended.
+DRF-CFG-5	held as itself		missed	not read	found	lookup	auto-renews {date}	The admin's plan checkout states the date the plan auto-renews.
+DRF-CFG-6	held as itself		missed	not read	found	lookup	Yearly Subscription will renew automatically	The admin's plan terms state a yearly subscription renews automatically unless cancelled, with no per-store flag.
+DRR-CFG-9	held as itself		found	not read	not read	tree	non-refundable plans	The help center states plans are generally non-refundable, refunds reviewed case by case within time windows.
+DRS-CFG-3	held as itself		found	not read	not read	tree	frozen store	A store whose subscription bill is unpaid is frozen until the bill is settled.
+DRS-CFG-4	held as itself		found	not read	not read	tree	trial expiry	At the trial's expiry without a plan the store is paused.
+DRS-CFG-6	held as itself		found	not read	not read	tree		The help center states the plan can be changed at any time.
+DRE-MKS-11	held as itself		not read	not read	not read	other	shop locale	The topic enum, read for this part's absences, holds LOCALES_CREATE for a shop locale, the shop's and not a channel's.
+DRE-MKS-12	held as itself		not read	not read	not read	other	shop locale	The topic enum, read for this part's absences, holds LOCALES_UPDATE for a shop locale, the shop's and not a channel's.
+DRE-MKS-13	held as itself		not read	not read	not read	other	shop locale	The topic enum, read for this part's absences, holds LOCALES_DESTROY for a shop locale, the shop's and not a channel's.
+DRR-MKS-19	held as itself		missed	not read	found	lookup	country/region redirection setting	Where a market has its own domain, subdomain or subfolder, the redirection setting sends a customer to the market's URL by geolocation.
+DRR-MKS-21	held as itself		found	not read	not read	tree	languages	A store sells in up to 20 languages, or 30 on the Shopify Plus plan.
+DRT-MKS-24	held as itself		missed	not read	found	lookup	per-market theme customization	Shopify customizes its one published theme per market, from the Advanced plan.
+DRA-PAY-11	held in another row	a broader item	found	not read	not read	tree	country selector	The buyer selects a country or region and the store shows its currency, the sentence DRR-MKS-23 already holds (held in DRR-MKS-23).
+DRA-PAY-16	held as itself		found	not read	not read	tree	currency for each market	The merchant sets a market's currency in the admin, and the Admin API also offers marketCurrencySettingsUpdate.
+DRR-PAY-50	held in another row	the same item	found	not read	not read	tree	local currencies	Prices shown in each buyer's local currency are Shopify's local currencies, which DRT-MKS-4 holds as MarketCurrencySettings.localCurrencies (held in DRT-MKS-4).
+DRR-PAY-88	held in another row	the same item	missed	not read	found	lookup	store currency	The one store currency is Shop.currencyCode, which DRT-PAY-9 already holds (found in the record's own rows) (held in DRT-PAY-9).
+DRR-PAY-89	held as itself		found	not read	not read	tree	Shopify Payments or Adyen	Payments in several currencies need Shopify Payments or Adyen; with another provider every market pays in the store's default currency.
+DRT-PAY-11	held in another row	a broader item	found	not read	not read	tree	payment processor	Whether a shown currency is also charged follows from the processor, as DRR-PAY-89's sentence states, not from a setting on each currency, a reading (held in DRR-PAY-89).
+DRT-PAY-13	held as itself		found	not read	not read	tree	currency formatting	Shopify keeps one currency format for the base currency, decimals within it, rather than separate position and decimal settings.
+DRF-STO-14	held as itself		found	not read	not read	tree	organization	A store belongs to an organization, a grouping of stores with shared settings.
+DRS-STO-3	held as itself		missed	not read	found	lookup	Active	An organization's store list gives each store a status, active among them (Shopify Plus).
+DRS-STO-4	held as itself		found	not read	not read	tree	deactivated	A store is deactivated at the end of its billing cycle.
+DRS-STO-8	held in another row	the same item	found	not read	not read	tree	private mode	Private mode hides all online store pages from visitors, the sentence DRT-CFG-4 already holds (held in DRT-CFG-4).
+DRS-STO-9	held in another row	the same item	found	not read	not read	tree	Pause and Build plan	Shopify pauses selling for a time by its Pause and Build plan, the paused plan DRS-CFG-2 already holds (held in DRS-CFG-2).
+DRA-MKS-3	held as itself		not read	not read	found	lookup	write_products	priceListCreate requires the write_products scope.
+DRE-MKS-10	absent		not read	not read	not read	none		The topic enum names no price list or catalog topic.
+DRE-MKS-5	absent		not read	not read	not read	none		The topic enum names no price list or catalog topic.
+DRE-MKS-7	absent		not read	not read	not read	none		The topic enum names no price list or catalog topic.
+DRE-MKS-8	absent		not read	not read	not read	none		The topic enum names no price list or catalog topic.
+DRE-MKS-9	absent		not read	not read	not read	none		The topic enum names no price list or catalog topic.
+DRT-MKS-20	held as itself		missed	not read	found	lookup	Automatically include new products	A catalog's Automatically include new products setting adds new products to it, per catalog rather than per store.
+DRE-CFG-1	held in another row	the same item	not read	not read	not read	other	shop/update	The row's own text names shop/update, which DRE-STO-1 holds (held in DRE-STO-1).
+DRE-CFG-3	held in another row	a broader item	not read	not read	not read	other	shop/update	One shop/update covers changes to the store's profile settings, the topic DRE-STO-1 holds (held in DRE-STO-1).
+DRR-CFG-2	held as itself		missed	not read	found	lookup	market customizations	A market's customizations override the store's default settings, markets where BigCommerce has channels.
+DRR-CFG-3	held as itself		missed	not read	found	lookup	deactivate all financial services	Changing the store's country needs the store's financial services deactivated first, not a zero balance.
+DRF-CFG-10	held as itself		not read	not read	found	lookup	features vary by country	The pricing page states some features vary by country, with no list of countries on each feature.
+DRS-CFG-5	held as itself		not read	not read	found	lookup	feature previews	Features not yet released are offered as feature previews, on development stores.
+DRE-EXT-13	absent		not read	not read	missed	none		The topic enum names no invoice topic; lookups "invoice created webhook" and "order invoice generated" found draft order invoice URLs and invoice apps only.
+DRE-EXT-14	held as itself		not read	not read	not read	other	orders/edited	The topic enum, read for this part's absences, holds ORDERS_EDITED, fired when an order is edited, its totals among what changes.
+DRE-EXT-19	held as itself		not read	not read	found	lookup	payment_info_submitted	The web pixels standard event payment_info_submitted logs a customer submitting payment information.
+DRF-STO-34	held as itself		found	not read	not read	tree	stores in your organization	The organization settings list the organization's stores.
+DRA-EXT-52	held as itself		not read	not read	not read	other	write_webhooks	The second reader's pointer, shopify.dev's ERP integration tutorial, names the write_webhooks scope.

@@ -1,0 +1,41 @@
+id	file	part	status	pointer
+DRE-ORD-521	events	DR-ORD-5	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3703 --in /enumValues/42 sha256:647d94b8d693880148a99f26fbc324cdae1cce1e53d5ea62f74c764a00df95ae
+DRE-ORD-524	events	DR-ORD-5	open	
+DRF-ORD-528	fields	DR-ORD-5	open	
+DRF-ORD-529	fields	DR-ORD-5	open	
+DRF-ORD-531	fields	DR-ORD-5	open	
+DRF-ORD-532	fields	DR-ORD-5	open	
+DRR-ORD-506	rules	DR-ORD-5	open	
+DRR-ORD-507	rules	DR-ORD-5	open	
+DRT-ORD-504	settings	DR-ORD-5	open	
+DRT-ORD-508	settings	DR-ORD-5	open	
+DRT-ORD-527	settings	DR-ORD-5	open	
+DRT-ORD-530	settings	DR-ORD-5	open	
+DRT-ORD-531	settings	DR-ORD-5	open	
+DRX-ORD-503	extensions	DR-ORD-5	open	
+DRF-ORD-100	fields	DR-ORD-8	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.18.json#/data/templatesConnection/edges/9 sha256:8aa9533116e7cc9bd6f3850a30813f397226ca0a2d5982c484285a49c7209baf
+DRF-ORD-103	fields	DR-ORD-8	open	
+DRF-ORD-97	fields	DR-ORD-8	open	
+DRF-ORD-98	fields	DR-ORD-8	open	
+DRF-ORD-99	fields	DR-ORD-8	open	
+DRR-ORD-32	rules	DR-ORD-8	open	
+DRR-ORD-34	rules	DR-ORD-8	open	
+DRT-ORD-21	settings	DR-ORD-8	open	
+DRT-ORD-23	settings	DR-ORD-8	open	
+DRF-PAY-67	fields	DR-PAY-3	open	
+DRR-PAY-19	rules	DR-PAY-3	open	
+DRR-PAY-25	rules	DR-PAY-3	varies	
+DRR-PAY-29	rules	DR-PAY-3	open	
+DRR-PAY-31	rules	DR-PAY-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/legal-documents/20260930T081039Z-shopify-legal-documents/items.jsonl https://www.shopify.com/legal/terms-shopify-payments#/loaderData/($locale)~1legal~1terms-shopify-payments/contentMd --in /value sha256:725975d8661ebe16a66e421b1119ab04ce937a4ac639efe31c0e0105b5b8336a
+DRR-PAY-32	rules	DR-PAY-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shop-pay-installments/getting-paid.md L1-L8 sha256:ad1e2fbb2abcb4d4114b6f27b40375a73a9397cb1a44f1f7a68bacef5d577de1
+DRF-ORD-84	fields	DR-ORD-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/sell-in-person/shopify-pos/order-management/adding-online-cart-items-to-pos-cart.md L10-L16 sha256:40bd8c5a7fbcccb683a208a776fbb90955b916b22e30901270272ce7573c3a8c
+DRR-ORD-21	rules	DR-ORD-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings.md L1-L19 sha256:e0c65e2e2d5da555052808b518a4c42b57e3569f83dbfbc0168f30de47b691f7
+DRR-ORD-24	rules	DR-ORD-3	open	
+DRT-ORD-18	settings	DR-ORD-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/online-sales-channels/shop/customer-experience.md L86-L101 sha256:3e6e11e34452441cacb702736011131756e353a50c4b5f7a4f932bbcf88499d1
+DRA-STO-125	actors	DR-STO-3	open	
+DRR-STO-20	rules	DR-STO-3	open	
+DRA-STO-3	actors	DR-STO-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-translations/en-ar@2026-10-31/english.jsonl https://shopify-assets.shopifycdn.com/shopifycloud/web/assets/v1/vite/client/en/IdentityVerification-b083242fd155.js#29376-29424 --in /verifyIdentity sha256:7104162f058d29a52ddc8ea1f29f9f6bca60e33a3fcab69c61ba6b65a8f199f0
+DRS-STO-1	states	DR-STO-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-translations/en-ar@2026-10-31/english.jsonl https://shopify-assets.shopifycdn.com/shopifycloud/web/assets/v1/vite/client/en/IdentityVerification-b083242fd155.js#29376-29424 --in /outcomes/pending sha256:ae6d531e1fcd5b596bbdfa6b944329915bf33e83bb7ce2edbaf2772ee30e17de
+DRR-ORD-12	rules	DR-ORD-1	open	
+DRT-ORD-14	settings	DR-ORD-1	open	
+DRF-ORD-94	fields	DR-ORD-7	open	

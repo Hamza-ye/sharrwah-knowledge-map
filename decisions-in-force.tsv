@@ -1,0 +1,60 @@
+row	date	gate	standing	by	note
+1	2026-10-12	G0	in force		the go on the plan; the plan has since changed under its section 9
+2	2026-10-12	G0	superseded	25	the intent of 29 October set what Sharrwah is
+3	2026-10-12	—	in force		
+4	2026-10-12	G0 (open item)	in force		Q3's two sets
+5	2026-10-13	—	in part	31	effort is set by step, never below high for evidence, review or judgement
+6	2026-10-18	G1	in force		plain business words for the founder
+7	2026-10-18	G1	superseded	49	the guard gave way to the re-basing
+8	2026-10-24	Method	in force		reports at milestones and planned pauses
+9	2026-10-24	Method	in force		spikes allowed; production code waits
+10	2026-10-24	Method	in force		no merchant interviews
+11	2026-10-25	Reset	spent		the reset to the plan at G1 is done; the plan changes under its section 9
+12	2026-10-25	Reset	in force		engineering owns the method (with 47 and 53)
+13	2026-10-25	Reset	in force		no row is applied blindly
+14	2026-10-25	Frame	superseded	49	the Yemen row gave way to the re-basing
+15	2026-10-25	G1	superseded	50	Decision 1 is open until launch planning
+16	2026-10-25	G1	superseded	50	the pilot's Decisions 2 to 12 fall with Decision 1
+17	2026-10-26	G2	in part	49	which subjects run on the model's path, and in what order, is the filter's: S-08, then S-05
+18	2026-10-26	G3 (S-01)	superseded	49	Decision 1's building ahead gave way to the re-basing
+19	2026-10-26	G3 (S-01)	superseded	50	default 2's scope is open with Decision 1
+20	2026-10-26	—	spent		no test of Decision 1 against Shopify alone
+21	2026-10-26	—	in part	49	its basis, the guard on the first market, is now the class first; B1 to B8's routing stands in studies/subjects/subjects.tsv
+22	2026-10-27	§8 (S-02)	in force		its principle: a budget never costs evidence about the references
+23	2026-10-27	—	in force		a missing capture is a request, not a block
+24	2026-10-28	Scope (standing)	in force		the scope: MENA
+25	2026-10-29	Intent (standing)	in force		the intent
+26	2026-10-29	Intent	in part	28; 34; 36	its 250 million budget is retired (36); architecture has its own plan (28); the domain's records come before GM (34)
+27	2026-10-29	Quality	in force		the quality order
+28	2026-10-30	GM	in force		
+29	2026-10-30	G3 (S-02)	in part	49	no veto on S-02's rulings; D8 and D9 are product gaps since 14 December
+30	2026-10-30	GM	in force		source types; the Knowledge Map's page at GM
+31	2026-10-30	Method (standing)	in force		effort
+32	2026-10-30	Method (standing)	in force		read the evidence through its own guides before a capture request
+33	2026-10-30	Method (standing)	in force		up to four agents at once
+34	2026-12-12	Stage 4A (before GM)	in force		the domain's records before GM
+35	2026-12-12	Architecture plan, section 7 (veto)	in part	59	its clause that what Shopify and Salla share is always kept, as a guard on scope; the witnessing by role gives way to row 59
+36	2026-12-12	§8 (cost)	in force		cost: nothing added or widened without the founder's go
+37	2026-12-12	GM	in force		the veto list holds the rulings that bind a domain item
+38	2026-12-13	§8 (cost): the domain's records	spent		a cost go, used
+39	2026-12-13	§8 (cost): the domain's records	spent		a widening go, used
+40	2026-12-14	§8 (cost): the domain's records	spent		route B's go, used
+41	2026-12-14	Stage 4A: the domain's records (status)	superseded	59	the role rule gives way to the frame of row 59
+42	2026-12-14	Decision 1 (T6a)	superseded	49	T6a gave way to the re-basing
+43	2026-12-14	Subjects (T6b); the architecture's aim	superseded	49	T6b gave way to the re-basing, which keeps its filter
+44	2026-12-14	§8 (cost): the domain's records	spent		route B's end, used
+45	2026-12-14	Stage 4A: the domain's records	spent		custom data's go, used
+46	2026-12-14	Stage 4A: the domain's records	spent		discounts' and the sales channel's go, used
+47	2026-12-14	Who decides what (section 3), standing	in force		the coordinator routes what discovery finds
+48	2026-12-14	Words (section 1)	in force		the plan's word market
+49	2026-12-14	The baseline (frame), re-based on the class	in part	59	its first clause restated by row 59; its other clauses stand
+50	2026-12-15	Decision 1 (launch)	in force		Decision 1 open until launch planning
+51	2026-12-15	Stage 4A: the method, after GM; who keeps the chain (standing)	in part	52	its timing (after GM) gave way to 52; configuration management and the coordinator's ownership stand
+52	2026-12-15	Stage 4A: the method, before GM	in force	53	the correction runs before GM; its design and terms are engineering's (53)
+53	2026-12-15	How the founder's notes are taken (standing)	in force		the founder's notes are a stakeholder's
+54	2026-12-16	Scope and release order (standing)	in force		scope is the class; release order is engineering's
+55	2026-12-26	Stage 4A: requirements before GM	in force		item 1b defines the requirements the first decisions rest on (ISO/IEC/IEEE 29148); the full specification at architecture
+56	2026-12-26	Stage 4A: the lifecycle (the framing of 26 December)	spent		an approval, recorded with its change: PLAN.md section 4 and section 11
+57	2026-12-26	Configuration management: continuous integration	spent		an approval, recorded with its change: PLAN.md section 9 and section 11
+58	2026-12-27	Section 8: the access layer's corrections	spent		an approval, recorded with its change: STATE.md queue item 1
+59	2026-12-27	Stage 4A: the frame, replacing the class first	in force		the frame: each need fitted against Shopify first, the benchmark; no votes; the four axes a reading aid only

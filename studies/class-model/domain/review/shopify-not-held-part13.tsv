@@ -1,0 +1,41 @@
+id	file	part	status	pointer
+DRE-CUS-15	events	DR-CUS-1	open	
+DRF-CUS-28	fields	DR-CUS-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/2803 --in /fields/94 sha256:c2582da728651812e6494e3f807f62b8f71cdfd1df9315016d2153482e9723e5
+DRR-CUS-18	rules	DR-CUS-1	open	
+DRR-CUS-3	rules	DR-CUS-1	open	
+DRR-CUS-5	rules	DR-CUS-1	open	
+DRR-CUS-8	rules	DR-CUS-1	open	
+DRT-CUS-11	settings	DR-CUS-1	open	
+DRT-CUS-2	settings	DR-CUS-1	open	
+DRT-CUS-22	settings	DR-CUS-1	open	
+DRT-CUS-23	settings	DR-CUS-1	open	
+DRT-CUS-6	settings	DR-CUS-1	open	
+DRT-CUS-8	settings	DR-CUS-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/online-store/setting-up/preferences.md L63-L70 sha256:4ad6a4dd1322a6fb4c71c1167c50c612b0000dade38e6eb4c21f0ba7e5ffbf02
+DRX-CUS-1	extensions	DR-CUS-1	open	
+DRA-ORD-511	actors	DR-ORD-10	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/create-orders/create-draft.md L414-L420 sha256:6c80f6a544f832b5215addf36b10f4109bca5a170ba4ba30cec2e011e0f693d2
+DRF-ORD-567	fields	DR-ORD-10	open	
+DRF-ORD-569	fields	DR-ORD-10	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings/checkout-blocks/customizations/payment-methods.md L13-L24 sha256:0ab15038bc15d4e657ab5e0ecada40646f11f7ff9fd80f9c21b1ac74073c96c7
+DRF-ORD-573	fields	DR-ORD-10	open	
+DRR-ORD-517	rules	DR-ORD-10	open	
+DRR-ORD-520	rules	DR-ORD-10	open	
+DRR-ORD-521	rules	DR-ORD-10	open	
+DRR-ORD-523	rules	DR-ORD-10	open	
+DRT-ORD-528	settings	DR-ORD-10	open	
+DRA-CNT-4	actors	DR-CNT-1	open	
+DRF-CNT-19	fields	DR-CNT-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/custom-data/overview.md L5-L13 sha256:c4da3cbc6c1b634b8d0825fb3d236c3da7c674b8a2862bfdb8a91b38192d6a6b
+DRR-CNT-1	rules	DR-CNT-1	varies	
+DRR-CNT-6	rules	DR-CNT-1	open	
+DRR-CNT-8	rules	DR-CNT-1	open	
+DRT-CNT-1	settings	DR-CNT-1	open	
+DRF-CUS-36	fields	DR-CUS-2	open	
+DRF-CUS-38	fields	DR-CUS-2	open	
+DRR-CUS-12	rules	DR-CUS-2	open	
+DRS-CUS-13	states	DR-CUS-2	open	
+DRF-CFG-11	fields	DR-CFG-3	open	
+DRR-CFG-12	rules	DR-CFG-3	open	
+DRX-CFG-2	extensions	DR-CFG-3	open	
+DRR-CFG-13	rules	DR-CFG-2	open	
+DRR-CFG-8	rules	DR-CFG-2	open	
+DRR-STO-34	rules	DR-STO-5	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/logging-in/sso-migration-guide.md L160-L162 sha256:9d5c98f540a1888374b37d7f13df89db0eec9aa03a4eb80f44d63f15b66141e6
+DRR-STO-35	rules	DR-STO-5	open	
+DRR-PAY-54	rules	DR-PAY-5	open	

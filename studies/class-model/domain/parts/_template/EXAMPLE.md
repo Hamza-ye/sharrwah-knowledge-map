@@ -4,26 +4,27 @@ These rows show the form; each passes `python3 -I method/check_domain.py --part`
 
 ## The rules the check applies to every row
 
-- **A platform cell** is `<the platform's own value> | <how held>`. The value holds each of its evidence items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, which must not name that item.
+- **A platform cell** is `<the platform's own value> | <how held>`, or `<the platform's own value> | <how held> | <how realized>` where the platform holds the item another way than as the item itself (the kinds below; design, section 15). A holder realized through `an extension it names` or `outside the platform` isn't counted toward `established`. The value holds each of its evidence items verbatim, as the extract (`extract/<platform>.tsv`, column `item`) or the statements' `cite_key` gives it. An absent cell's value is the item looked for; its evidence cites a list of `select/complete-lists.tsv`, which must not name that item.
 - **Evidence** is ` ;; `-separated entries `<platform> <item> <- <key>`: the item verbatim, and its key in the form `method/domain_keys.py` gives (copy it from the extract's `key` column, or a statement's `cite_key`). Every cell other than `not held` has an entry for its platform.
 - **`vp_id`, `binding_time` and `settled_when` stay empty in this run.**
 - **`meanings`** is required where two or more platforms hold the item, and refused where fewer do, with one exception: a platform contradicting itself. One holder whose cell cites two or more of its own keys stating different values takes `meanings` `conflict`, and the row is `disputed` (within one reference). `same` and `differ` stay refused below two holders.
-- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` (groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or more hold it, each holder is in exactly one group. The row is established when one group of `standard`, `link` or `declared meaning` names two or more holders counted within their role, Salla or Zid among them wherever either holds it, and `meanings` is `same`; inferred when every group is `role`.
+- **`basis`** names its platforms, one group per basis: `declared meaning: shopify, salla; role: zid` (groups separated by `;`, platforms by `,`). Every platform it names holds the item, and wherever two or more hold it, each holder is in exactly one group. The row is established when one group of `standard`, `link` or `declared meaning` names two or more holders counted within their role, none of them realized through an extension or outside the platform, and `meanings` is `same`; inferred when every group is `role`.
 - **Roles** (`roles.tsv`): a row's role is the one listing its record, else its hub. Toward `established` a holder counts only where it is one of its role's witnesses, or meets the role's exception (WooCommerce on a platform-operated service's row: every WooCommerce evidence entry from WooPayments, its REST routes under `/wc/v3/payments`, its plugin's code, its `woopayments-*` onboarding structures, or its own documentation pages on woocommerce.com, by the page's URL). A holder outside its role keeps its cell and its place in the basis; it just isn't counted.
 - **`declared meaning`** needs, for each platform of its group, the holder's own description: its extract row's (or the source's), or, for an item cited by a statement's `cite_key`, the item itself, a verbatim phrase of the platform's statement. `quote_check.py` finds it at the source.
 - **Quoted text** (in quotation marks) in a platform cell or a rule, beyond the evidence items, must be found verbatim in a source the row cites (for a cell, its platform's).
-- **Nothing from outside the reference platforms** in a row's own text or `notes.md`: not Sharrwah as a subject, its market, the founder, its decisions, the plan's gates or the subjects' ids (`check_domain.py`, OUTSIDE). `closes_by` is `capture`, `law` or `market practice`, never a product's choice.
+- **Nothing from outside the reference platforms** in a row's own text or `notes.md`: not Sharrwah as a subject, its market, the founder, its decisions, the plan's gates or the subjects' ids (`check_domain.py`, OUTSIDE). `closes_by` is `capture` or `law`, never a product's choice.
 - **Ids** run per hub across all its records: `DRF-PAY-1`, `DRF-PAY-2` … whichever PAY record they are on.
 - **`notes.md`**, one per record folder, may name any part's ids; a sentence saying open, unknown, unclear, undecided or not known names only rows whose status is open.
 
 ## Every closed column's literal values
 
-- **how held (a platform cell's second half):** `stated in a complete list`, `stated on a page`, `seen in an instance`, `observed in a delivery or a run`, `absent from a complete list at its commit`, `not held`
+- **how held (a platform cell's second part):** `stated in a complete list`, `stated on a page`, `seen in an instance`, `observed in a delivery or a run`, `absent from a complete list at its commit`, `not held`
+- **how realized (a platform cell's optional third part):** `elsewhere in its model`, `computed`, `an extension it names`, `outside the platform`
 - **basis (`<basis>: <platform>, …`, groups `;`-separated):** `standard`, `link`, `declared meaning`, `role`
 - **meanings:** `same`, `differ`, `conflict`
 - **scope:** `general`, `market:<name>`
-- **closes_by:** `capture`, `law`, `market practice`
-- **binding_time (empty in this run):** `build`, `market setup`, `store setting`
+- **closes_by:** `capture`, `law`
+- **binding_time (empty in this run):** `build`, `per-country data`, `store setting`
 - **hubs:** `PAY`, `ORD`, `CAT`, `INV`, `CUS`, `STO`, `EXT`, `MKS`, `CFG`, `CNT`, `MKT`, `CHN`
 - **fields.kind:** `value`, `relation`, `money`, `state`
 - **settings.setting_scope:** `store`, `market`, `plan`
@@ -52,7 +53,7 @@ DRF-PAY-1	DR-PAY-1	the transaction's amount and its currency	money	Shopify: a Mo
 
 ```tsv
 id	record	state	fired_by	shopify	salla	zid	woocommerce	bigcommerce	basis	meanings	scope	vp_id	binding_time	closes_by	settled_when	evidence
-DRS-PAY-1	DR-PAY-1	pending		OrderTransactionStatus.PENDING | stated in a complete list	GET /transactions Transaction.status.slug = pending | stated in a complete list	- | not held	- | not held	- | not held	declared meaning: shopify, salla	same	general					shopify OrderTransactionStatus.PENDING <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/2452 --in /enumValues/2 sha256:dff9e88950109b9fcf6a07a99f103020e02c499651e8cf6debe6cc8b5b3aece6 ;; salla GET /transactions Transaction.status.slug = pending <- observed-sa@ef100c5dc6274cbbdd3628d140e7c83de50257e6:structures/salla/docs-operations/md-openapi/items.jsonl /207 --in /document/components/schemas/Transaction/properties/status/properties/slug/enum/1 sha256:12adac54ac6f7140109391b670b3cbcd51f083d8f5ee62ce26857c794ed67d36
+DRS-PAY-1	DR-PAY-1	pending		OrderTransactionStatus.PENDING | stated in a complete list	GET /transactions Transaction.status.slug = pending | stated in a complete list	- | not held	- | not held	- | not held	role: shopify, salla	same	general					shopify OrderTransactionStatus.PENDING <- observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/2452 --in /enumValues/2 sha256:dff9e88950109b9fcf6a07a99f103020e02c499651e8cf6debe6cc8b5b3aece6 ;; salla GET /transactions Transaction.status.slug = pending <- observed-sa@ef100c5dc6274cbbdd3628d140e7c83de50257e6:structures/salla/docs-operations/md-openapi/items.jsonl /207 --in /document/components/schemas/Transaction/properties/status/properties/slug/enum/1 sha256:12adac54ac6f7140109391b670b3cbcd51f083d8f5ee62ce26857c794ed67d36
 ```
 
 ## events.tsv

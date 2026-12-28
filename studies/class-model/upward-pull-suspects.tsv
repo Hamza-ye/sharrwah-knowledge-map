@@ -1,0 +1,58 @@
+id	hub	table	cites	where
+DRS-CFG-1	CFG	states	S-02's statement S02-SH-775	studies/class-model/domain/parts/DR-CFG-2/notes.md L45
+DRS-CFG-1	CFG	states	S-02's statement S02-SH-775	studies/class-model/domain/parts/DR-CFG-2/notes.md L51
+DRS-CFG-1	CFG	states	S-02's statement S02-SH-775	studies/class-model/domain/parts/DR-CFG-2/notes.md L67
+DRT-CFG-6	CFG	settings	S-02's statement S02-WC-423	studies/class-model/domain/parts/DR-CFG-1/notes.md L97
+DRX-CFG-1	CFG	extensions	S-02's capture run 20261027T135846Z-s02-a2-sources-batch-4	studies/class-model/domain/extensions.tsv, column evidence
+DRF-CHN-1	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-CHN-2	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-CHN-3	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-CHN-5	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-CHN-8	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-CHN-9	CHN	fields	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/fields.tsv, column evidence
+DRR-CHN-1	CHN	rules	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/rules.tsv, column evidence
+DRR-CHN-2	CHN	rules	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/rules.tsv, column evidence
+DRS-CHN-4	CHN	states	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/states.tsv, column evidence
+DRA-EXT-1	EXT	actors	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/actors.tsv, column evidence
+DRF-EXT-2	EXT	fields	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-EXT-3	EXT	fields	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-EXT-5	EXT	fields	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/fields.tsv, column evidence
+DRF-EXT-6	EXT	fields	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/fields.tsv, column evidence
+DRS-EXT-1	EXT	states	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/states.tsv, column evidence
+DRS-EXT-2	EXT	states	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/states.tsv, column evidence
+DRX-EXT-2	EXT	extensions	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/extensions.tsv, column evidence
+DR-MKS-1	MKS	records	S-02's statement S02-BC-113	studies/class-model/domain/parts/DR-MKS-1/notes.md L31
+DR-MKS-1	MKS	records	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/records.tsv, column evidence
+DRF-MKS-12	MKS	fields	S-02's statement S02-ZD-010	studies/class-model/domain/parts/DR-MKS-2/notes.md L26
+DRF-MKS-13	MKS	fields	S-02's statement S02-ZD-011	studies/class-model/domain/parts/DR-MKS-2/notes.md L27
+DRR-MKS-2	MKS	rules	S-02's statements S02-BC-164, S02-BC-172	studies/class-model/domain/parts/DR-MKS-1/notes.md L33
+DRR-MKS-2	MKS	rules	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/rules.tsv, column evidence
+DRR-MKS-8	MKS	rules	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/rules.tsv, column evidence
+DRR-MKS-18	MKS	rules	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/rules.tsv, column evidence
+DRT-MKS-2	MKS	settings	S-02's capture run 20261027T082631Z-s02-a3-bigcommerce-sources	studies/class-model/domain/settings.tsv, column evidence
+DR-ORD-6	ORD	records	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/records.tsv, column evidence
+DRF-ORD-536	ORD	fields	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/fields.tsv, column evidence
+DRR-ORD-530	ORD	rules	S-02's statement S02-BC-341	studies/class-model/domain/parts/DR-ORD-6/notes.md L68
+DRR-ORD-530	ORD	rules	S-02's capture run 20261027T121854Z-s02-a2-sources-batch-3	studies/class-model/domain/rules.tsv, column evidence
+DRT-ORD-509	ORD	settings	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/settings.tsv, column evidence
+DRT-ORD-510	ORD	settings	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/settings.tsv, column evidence
+DRR-PAY-1	PAY	rules	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/rules.tsv, column evidence
+DRR-PAY-13	PAY	rules	S-01's statement S01-SA-107	studies/class-model/domain/parts/DR-EXT-2/notes.md L123
+DRR-PAY-15	PAY	rules	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/rules.tsv, column evidence
+DRR-PAY-16	PAY	rules	S-01's statement S01-SA-161	studies/class-model/domain/parts/DR-PAY-2/notes.md L105
+DRR-PAY-26	PAY	rules	S-01's statement S01-SA-161	studies/class-model/domain/parts/DR-PAY-2/notes.md L105
+DRR-PAY-30	PAY	rules	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/rules.tsv, column evidence
+DRR-PAY-69	PAY	rules	S-01's capture run 20261012T104936Z-s01-sources	studies/class-model/domain/rules.tsv, column evidence
+DRR-PAY-69	PAY	rules	S-01's capture run 20261013T053949Z-s01-bigcommerce-help-founder-machine	studies/class-model/domain/rules.tsv, column evidence
+DR-STO-2	STO	records	S-02's capture run 20261027T111455Z-s02-a2-sources-batch-1	studies/class-model/domain/records.tsv, column evidence
+DRA-STO-4	STO	actors	S-02's statement S02-SH-582	studies/class-model/domain/parts/DR-STO-1/notes.md L47
+DRA-STO-104	STO	actors	S-02's capture run 20261027T115127Z-s02-a2-sources-batch-2	studies/class-model/domain/actors.tsv, column evidence
+DRA-STO-106	STO	actors	S-02's statement S02-BC-346	studies/class-model/domain/parts/DR-STO-4/notes.md L62
+DRF-STO-11	STO	fields	S-02's capture run 20261027T111455Z-s02-a2-sources-batch-1	studies/class-model/domain/fields.tsv, column evidence
+DRF-STO-14	STO	fields	S-02's capture run 20261027T111455Z-s02-a2-sources-batch-1	studies/class-model/domain/fields.tsv, column evidence
+DRF-STO-15	STO	fields	S-02's capture run 20261027T111455Z-s02-a2-sources-batch-1	studies/class-model/domain/fields.tsv, column evidence
+DRR-STO-23	STO	rules	S-02's statement S02-BC-346	studies/class-model/domain/parts/DR-STO-4/notes.md L62
+DRR-STO-31	STO	rules	S-02's capture run 20261027T115127Z-s02-a2-sources-batch-2	studies/class-model/domain/rules.tsv, column evidence
+DRR-STO-32	STO	rules	S-02's capture run 20261027T121854Z-s02-a2-sources-batch-3	studies/class-model/domain/rules.tsv, column evidence
+DRR-STO-35	STO	rules	S-02's statement S02-BC-346	studies/class-model/domain/parts/DR-STO-4/notes.md L62
+DRR-STO-35	STO	rules	S-02's capture run 20261027T121854Z-s02-a2-sources-batch-3	studies/class-model/domain/rules.tsv, column evidence

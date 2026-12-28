@@ -231,12 +231,13 @@ def seven_records():
     files_of = {}
     for L in lists:
         repo = L["repository"]
+        paths = C.list_paths(L["path"])   # one path, or several joined by " ; ", as the check reads them
         if repo == "woocommerce-11.2.1":
-            fs = [os.path.relpath(f, K.REPOS[repo]) for f in G.glob(os.path.join(K.REPOS[repo], L["path"]))]
+            fs = [os.path.relpath(f, K.REPOS[repo]) for p in paths for f in G.glob(os.path.join(K.REPOS[repo], p))]
         else:
             listed = subprocess.run(["git", "-C", K.REPOS[repo], "ls-tree", "-r", "--name-only", L["commit"]],
                                     capture_output=True, text=True).stdout.split("\n")
-            fs = [f for f in listed if fnmatch.fnmatch(f, L["path"])]
+            fs = [f for f in listed if any(fnmatch.fnmatch(f, p) for p in paths)]
         exact = {(x["platform"], x["repository"], x["path"]) for x in lists if not any(ch in x["path"] for ch in C.GLOB)}
         fs = [f for f in fs if C.own_file(L, repo, L["commit"] or None, f, exact)]   # as check_absent takes them
         files_of[(L["platform"], L["list"])] = {(repo, f, L.get("locator", "")) for f in fs}

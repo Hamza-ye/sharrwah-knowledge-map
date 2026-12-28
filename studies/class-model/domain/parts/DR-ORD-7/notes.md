@@ -37,7 +37,7 @@ CM-ORD-005 (orders the merchant creates).
 - **Question 6:** DRR-ORD-27 to DRR-ORD-30; DRQ-ORD-5.
 - **Question 7:** Zid's manual orders take cash on delivery among their payment methods by plan policy (DR-CFG's); the draft's payment method DRF-ORD-93 (Zid); otherwise not stated.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-85, DRF-ORD-89, DRF-ORD-90, DRF-ORD-91, DRF-ORD-92, DRF-ORD-93, DRF-ORD-94, DRS-ORD-46, DRS-ORD-47, DRE-ORD-25, DRE-ORD-26, DRE-ORD-27, DRR-ORD-26, DRR-ORD-27, DRR-ORD-28, DRR-ORD-29, DRR-ORD-30, DRA-ORD-11, DRA-ORD-12, DRA-ORD-15.
+- Rows of these answers, rows whose status is open: DRF-ORD-85, DRF-ORD-89, DRF-ORD-90, DRF-ORD-91, DRF-ORD-92, DRF-ORD-94, DRS-ORD-46, DRS-ORD-47, DRE-ORD-25, DRE-ORD-26, DRE-ORD-27, DRR-ORD-26, DRR-ORD-27, DRR-ORD-28, DRR-ORD-29, DRA-ORD-11, DRA-ORD-12, DRA-ORD-15.
 
 ## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
 

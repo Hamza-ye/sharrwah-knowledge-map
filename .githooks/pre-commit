@@ -1,0 +1,26 @@
+#!/bin/sh
+# The fast checks, before every commit (reports/method-assessment.md, mechanism 8; PLAN.md, section 9).
+# They run on exactly what is staged: HEAD plus the staged changes, in a separate worktree, so files in progress
+# and unstaged edits neither pass nor fail a commit. A failing check refuses it. Never bypass with --no-verify.
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+if ls method/*.mutbak >/dev/null 2>&1; then
+  echo "pre-commit: a mutation test left a backup (method/*.mutbak): restore the file from git and remove the backup" >&2
+  exit 1
+fi
+tmp=$(mktemp -d)
+git diff --cached --binary > "$tmp/staged.patch" || exit 1
+# Git sets these for a hook; the checks call git on the evidence repositories, which they would redirect here.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_QUARANTINE_PATH
+git -C "$root" worktree add -q --detach "$tmp/tree" HEAD || exit 1
+done_() { git -C "$root" worktree remove --force "$tmp/tree"; }
+if [ -s "$tmp/staged.patch" ] && ! git -C "$tmp/tree" apply --index "$tmp/staged.patch"; then
+  echo "pre-commit: the staged changes did not apply to HEAD in the separate worktree" >&2; done_; exit 1
+fi
+fail=0
+for c in check_decisions check_retractions check_discovery check_surface check_domain; do
+  (cd "$tmp/tree" && python3 -I "method/$c.py") > "$tmp/$c.out" 2>&1 || { echo "pre-commit: $c failed: $tmp/$c.out" >&2; fail=1; }
+done
+done_
+[ $fail = 0 ] && rm -rf "$tmp"
+exit $fail

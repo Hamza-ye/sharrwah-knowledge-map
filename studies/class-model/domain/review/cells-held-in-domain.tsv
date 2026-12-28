@@ -1,0 +1,4 @@
+cap_id	platform	model's cell	domain row	how held	route
+CM-INV-008	salla	none-held	DRA-INV-2 (DR-INV-1): "Quantity reserved for an unpaid order"	seen in an instance	after GM: the held pass's second stage reads the cell again with the row's evidence
+CM-CAT-012	bigcommerce	none-held	DRF-INV-40 (DR-INV-4): "Cost Price"	stated on a page	after GM: the held pass's second stage reads the cell again with the row's evidence
+CM-ACC-009	bigcommerce	none-held	DRT-CFG-4 (DR-CFG-1): the pre-launch password	seen in an instance	after GM: the held pass's second stage reads the cell again with the row's evidence

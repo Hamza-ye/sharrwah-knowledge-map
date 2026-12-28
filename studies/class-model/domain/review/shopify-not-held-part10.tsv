@@ -1,0 +1,42 @@
+id	file	part	status	pointer
+DRF-MKT-14	fields	DR-MKT-1	established	
+DRF-MKT-21	fields	DR-MKT-1	open	
+DRF-MKT-25	fields	DR-MKT-1	open	
+DRF-MKT-32	fields	DR-MKT-1	open	
+DRF-MKT-33	fields	DR-MKT-1	open	
+DRF-MKT-5	fields	DR-MKT-1	established	
+DRF-MKT-8	fields	DR-MKT-1	established	
+DRR-MKT-10	rules	DR-MKT-1	open	
+DRR-MKT-15	rules	DR-MKT-1	inferred	
+DRR-MKT-16	rules	DR-MKT-1	open	
+DRR-MKT-7	rules	DR-MKT-1	open	
+DRR-MKT-8	rules	DR-MKT-1	open	
+DRS-MKT-6	states	DR-MKT-1	open	
+DRS-MKT-8	states	DR-MKT-1	open	
+DRT-MKT-1	settings	DR-MKT-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/discounts/discount-combinations.md L374-L406 sha256:8d77387fc936cf16a1b947fa248a4fcebc3930c403a7d35251a9ae501d93f942
+DRT-MKT-4	settings	DR-MKT-1	open	
+DRF-MKS-7	fields	DR-MKS-1	open	
+DRR-MKS-15	rules	DR-MKS-1	open	
+DRT-MKS-12	settings	DR-MKS-1	open	
+DRT-MKS-13	settings	DR-MKS-1	open	
+DRT-MKS-16	settings	DR-MKS-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3148 --in /fields/64 sha256:4ca80e12a1d25b1329e7a6cd0b1dc84484abd42dfe590ff4ba5f395bb1ee6060
+DRT-MKS-8	settings	DR-MKS-1	open	
+DRT-MKS-9	settings	DR-MKS-1	open	
+DRF-CHN-18	fields	DR-CHN-1	open	
+DRF-CHN-5	fields	DR-CHN-1	inferred	
+DRR-CHN-1	rules	DR-CHN-1	open	
+DRR-CHN-11	rules	DR-CHN-1	open	
+DRR-CHN-2	rules	DR-CHN-1	open	
+DRS-CHN-1	states	DR-CHN-1	open	
+DRF-EXT-3	fields	DR-EXT-2	open	
+DRR-EXT-17	rules	DR-EXT-2	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/1071 sha256:9a17c460d3eb788ccd2ebeb337f80ddb93320afaa06742b15ccc0e89428311a5
+DRR-EXT-46	rules	DR-EXT-2	open	
+DRX-EXT-8	extensions	DR-EXT-2	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/third-party-providers/set-up-authorize-net.md L8-L13 sha256:98574e11fd57a0e98a13667ff27fbc71394a1ee94ef4afc1f0947da909f247b1
+DRF-STO-16	fields	DR-STO-2	inferred	
+DRF-STO-17	fields	DR-STO-2	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/manage-billing/billing-charges/frozen-store.md L1-L27 sha256:a03ec11526fc8d293866dd69a444c1ab5d98100a9738b8f954eef1e3f407c49a
+DRF-STO-39	fields	DR-STO-2	inferred	
+DRR-MKS-20	rules	DR-MKS-3	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/international/managing-international-domains.md L15-L26 sha256:9ec9f01e3d4164d9403be9530a9ce0bad2a4d80362536a5fee1624026ae949da
+DRT-MKS-25	settings	DR-MKS-3	open	
+DRE-CAT-11	events	DR-CAT-1	open	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3703 --in /enumValues/87 sha256:3604df4ce09ca0900fa3035b0348a1c7c205cf740a2e5497c245e464eb5dbc5c
+DRF-ORD-72	fields	DR-ORD-2	open	
+DRT-MKS-21	settings	DR-MKS-2	open	

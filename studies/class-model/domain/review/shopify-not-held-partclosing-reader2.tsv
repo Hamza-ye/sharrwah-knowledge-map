@@ -1,0 +1,21 @@
+id	task	call	evidence
+DRA-CNT-4	read again	agree	Shopify's example rate request to a carrier service (DeliveryCarrierService, admin-graphql-schema 2026-10@2026-11-10 /data/__schema/types/1161) gives each item product_id, variant_id and properties, no metafields; metafields appear only on the rates the service returns; three further lookups found none.
+DRA-EXT-51	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/dev-access-lines/shopify.dev_md/items.jsonl https://shopify.dev/docs/apps/build/purchase-options/subscriptions/billing-cycles.md#2248-2565 sha256:9edc7fd378e1bcef331018c4422eebdcf73702b91a81969225d068df5b09ae56
+DRF-CUS-38	read again	agree	Shopify's customer groups are segments (help center customer-segmentation; Segment), and no lookup in three phrasings found a status or expiry date of a segment.
+DRF-MKT-21	read again	agree	Shopify charges no cash-on-delivery fee of its own (manual payments; COD fees only in third-party App Store listings), so no discount waives one; three lookups found none.
+DRF-ORD-103	read again	agree	Shopify's cash on delivery is a manual payment method with no fee of its own (help center payments/manual-payments); a COD fee appears only in third-party App Store listings.
+DRF-ORD-531	read again	agree	Shopify's order routing assigns fulfillment locations, not shipping routes, and no lookup found a shipment or fulfillment order naming the route or rule it came through.
+DRF-PAY-60	read again	agree	Shopify collects no cash on delivery for the merchant (COD is a manual payment), and no balance or payout holds a COD amount in three lookups.
+DRR-CFG-13	read again	agree	Shopify's API rate limits (REST and GraphQL Admin rate-limit pages) are always applied; no lookup found a rate limit that is optional or off by default.
+DRR-CNT-1	read again	agree	Shopify's metafields and metafield definitions carry no plan gate in the help center or the lookups; only definition counts have limits.
+DRR-CUS-18	read again	agree	Shopify has no loyalty points API of its own; loyalty comes from App Store apps and Flow templates that require them, not from Shopify operations gated by an app.
+DRR-EXT-46	read again	agree	The nearest Shopify items, the payments app's payment session and the Card Server session ID for vaulting a card, are not stated as a token Shopify creates in place of the provider to authorize processing a payment.
+DRR-MKT-15	read again	agree	Shopify has no bank or card offer, nor any discount by card or issuer, gated by plan or otherwise, in three lookups.
+DRR-ORD-521	read again	agree	Shopify's fulfillment-service and carrier-service apps (help center app-fulfillment, custom-fulfillment) carry no requirement that they be public apps.
+DRS-PAY-12	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/finance/shopify-balance/adding-checks.md L47-L82 sha256:22bdffaa057db8db1551be79e98ed6bf5772b0940698308c16c2f4594e5c5ac4
+DRT-CUS-11	read again	agree	Shopify's customer accounts sign in only by email (passwordless; Sign in with Shop also asks for the email: customers/customer-accounts/upgrade/customization-options.md L147-L190); its Phone number or email contact method is a checkout setting, not sign-up.
+DRT-CUS-23	read again	agree	Shopify erases a customer's personal data on a request (processing-customer-data-requests, ERASE_CUSTOMER_DATA), with no retention period after which orders are anonymised.
+DRT-ORD-14	read again	agree	Shopify assigns sales staff to B2B company locations by hand (b2b/sales-staff.md L70-L81); no rule assigns orders to staff automatically.
+DRT-ORD-504	read again	agree	Shopify's packing slips and Order Printer templates hold both addresses through template variables; no setting puts the recipient in place of the order's owner.
+DRX-CFG-1	read again	agree	Shopify's OnlineStorePasswordProtection holds only enabled, read by an app; the schema search for passwordProtection finds no mutation that sets the mode or exempts a request.
+DRX-CFG-2	read again	agree	Shopify's compatible apps (checkout apps, theme app extensions) are named by Shopify, not declared by the app for a feature; three lookups found no declaration.

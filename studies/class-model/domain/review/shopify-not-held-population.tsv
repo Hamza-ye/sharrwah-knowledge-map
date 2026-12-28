@@ -1,0 +1,814 @@
+file	id	record	status	others	what
+records	DR-CAT-7	DR-CAT-7	inferred	salla,zid,woocommerce,bigcommerce	the brand
+records	DR-ORD-8	DR-ORD-8	varies	salla,zid	the invoice or credit note (a grouping: the store's document to its buyer)
+fields	DRF-CAT-3	DR-CAT-1	open	woocommerce	where the product is listed in the catalog and search
+fields	DRF-CAT-4	DR-CAT-1	varies	salla,zid,woocommerce,bigcommerce	the product's kind
+fields	DRF-CAT-8	DR-CAT-1	inferred	salla,zid,woocommerce,bigcommerce	the product's brand
+fields	DRF-CAT-15	DR-CAT-1	open	salla,zid,woocommerce	the product's regular price
+fields	DRF-CAT-18	DR-CAT-1	inferred	salla,woocommerce,bigcommerce	the files a digital product delivers
+fields	DRF-CAT-19	DR-CAT-1	open	salla	a booking product's terms
+fields	DRF-CAT-29	DR-CAT-2	inferred	zid,woocommerce	the variant's status
+fields	DRF-CAT-33	DR-CAT-3	inferred	salla,zid,woocommerce	a store-level option's or attribute's values
+fields	DRF-CAT-36	DR-CAT-3	open	salla	the price an option value adds
+fields	DRF-CAT-40	DR-CAT-4	open	salla,zid	the category's status
+fields	DRF-CAT-60	DR-CAT-7	open	salla	the brand's status
+fields	DRF-CAT-61	DR-CAT-7	open	salla	the brand's channels
+fields	DRF-CFG-1	DR-CFG-1	open	zid,woocommerce	the group or namespace a setting belongs to
+fields	DRF-CFG-2	DR-CFG-1	open	salla	the feature a setting depends on
+fields	DRF-CFG-5	DR-CFG-2	inferred	salla,zid	the date the plan's current term ends or renews
+fields	DRF-CFG-6	DR-CFG-2	inferred	salla,zid	whether the subscription renews automatically
+fields	DRF-CFG-10	DR-CFG-3	open	salla	the countries a feature is available in
+fields	DRF-CFG-11	DR-CFG-3	open	salla	the app a feature is delivered by
+fields	DRF-CHN-2	DR-CHN-1	open	bigcommerce	the platform the channel sells on
+fields	DRF-CHN-5	DR-CHN-1	inferred	zid,bigcommerce	whether the channel is active (enabled)
+fields	DRF-CHN-9	DR-CHN-1	open	bigcommerce	whether the channel shows in the control panel, and whether listings can be made for it there
+fields	DRF-CHN-17	DR-CHN-1	open	woocommerce	the channel's identifier: the plugin slug of the extension that registers it
+fields	DRF-CHN-18	DR-CHN-1	open	woocommerce	whether the channel is set up
+fields	DRF-CHN-19	DR-CHN-1	open	woocommerce	the status of the channel's product listings
+fields	DRF-CNT-7	DR-CNT-1	open	salla	the fields a definition groups
+fields	DRF-CNT-18	DR-CNT-1	open	bigcommerce	who may read or write a value, set on each value
+fields	DRF-CNT-19	DR-CNT-1	open	bigcommerce	the API account that owns a value
+fields	DRF-CUS-3	DR-CUS-1	established	salla,zid	the customer's city
+fields	DRF-CUS-8	DR-CUS-1	open	salla	whether the customer is blocked
+fields	DRF-CUS-9	DR-CUS-1	open	zid	whether cash on delivery is open to the customer
+fields	DRF-CUS-10	DR-CUS-1	open	salla	the customer's record at the current store
+fields	DRF-CUS-11	DR-CUS-1	open	woocommerce	the customer's user account
+fields	DRF-CUS-12	DR-CUS-1	open	woocommerce	the customer's login name and password
+fields	DRF-CUS-13	DR-CUS-1	open	woocommerce	the customer's user role
+fields	DRF-CUS-28	DR-CUS-1	open	salla	the groups the customer belongs to
+fields	DRF-CUS-40	DR-CUS-1	open	salla	the reason given when a customer is blocked
+fields	DRF-CUS-41	DR-CUS-1	open	bigcommerce	the channels the customer can access, and the channel where the customer was created
+fields	DRF-CUS-36	DR-CUS-2	open	salla	how many of the group's members were added by hand and how many by its conditions
+fields	DRF-CUS-37	DR-CUS-2	open	salla	the payment and shipping methods offered to the group
+fields	DRF-CUS-38	DR-CUS-2	open	salla	the group's status and expiry
+fields	DRF-CUS-39	DR-CUS-2	open	zid	the store's list of customer tags
+fields	DRF-EXT-3	DR-EXT-2	open	zid	the provider's identifier at the platform
+fields	DRF-EXT-6	DR-EXT-2	open	zid	the provider's identifier for the payment
+fields	DRF-EXT-7	DR-EXT-2	open	zid	the amount the platform asks the provider to take
+fields	DRF-EXT-8	DR-EXT-2	varies	zid,bigcommerce	the currency of the payment or of the connection
+fields	DRF-EXT-9	DR-EXT-2	open	bigcommerce	the sales channels a payment profile serves
+fields	DRF-EXT-13	DR-EXT-4	varies	zid,woocommerce	whether the subscription delivers
+fields	DRF-EXT-14	DR-EXT-4	open	zid	the subscription's delivery health
+fields	DRF-EXT-15	DR-EXT-4	varies	zid,woocommerce	the count of failed deliveries
+fields	DRF-EXT-16	DR-EXT-4	varies	salla,zid,woocommerce	the secret, credential or headers a delivery is verified with
+fields	DRF-EXT-19	DR-EXT-4	varies	zid,woocommerce	who registered the subscription
+fields	DRF-EXT-20	DR-EXT-4	disputed	zid	the subscription's original_id, described two ways
+fields	DRF-EXT-21	DR-EXT-4	inferred	salla,bigcommerce	the event a delivery names
+fields	DRF-EXT-22	DR-EXT-4	inferred	salla,bigcommerce	the store a delivery is about
+fields	DRF-EXT-27	DR-EXT-5	inferred	salla,zid,bigcommerce	the access token the app calls the store's API with
+fields	DRF-EXT-28	DR-EXT-5	open	salla	when the access token expires, and the token that renews it
+fields	DRF-EXT-29	DR-EXT-5	varies	salla,zid,woocommerce,bigcommerce	whether the app is installed or enabled on the store
+fields	DRF-EXT-30	DR-EXT-5	varies	salla,zid,bigcommerce	the app's type
+fields	DRF-EXT-31	DR-EXT-5	inferred	salla,zid	the app's settings for this store
+fields	DRF-EXT-32	DR-EXT-5	open	salla	the installation's history: each event and who acted
+fields	DRF-EXT-34	DR-EXT-5	open	woocommerce	an API key's permission
+fields	DRF-EXT-35	DR-EXT-5	open	woocommerce	the user an API key acts for
+fields	DRF-INV-6	DR-INV-1	open	woocommerce,bigcommerce	the item's stock status
+fields	DRF-INV-8	DR-INV-1	open	salla,woocommerce,bigcommerce	the item's low-stock threshold
+fields	DRF-INV-9	DR-INV-1	open	woocommerce	the stock held for an unpaid order, and when the hold expires
+fields	DRF-INV-11	DR-INV-2	inferred	salla,zid	the kind of place
+fields	DRF-INV-17	DR-INV-2	open	salla	whether the place sells in person
+fields	DRF-INV-18	DR-INV-2	open	zid	the sales channels the place serves
+fields	DRF-INV-20	DR-INV-2	open	salla,zid	the staff assigned to the place
+fields	DRF-INV-21	DR-INV-2	open	salla,bigcommerce	the safety stock at the place
+fields	DRF-INV-49	DR-INV-2	open	bigcommerce	whether the place is shown through the storefront
+fields	DRF-INV-28	DR-INV-3	inferred	salla,bigcommerce	how a change is applied: set, or added to or taken from the quantity
+fields	DRF-INV-35	DR-INV-3	open	zid	the place a count is made at
+fields	DRF-INV-36	DR-INV-3	open	zid	a count's status and its history
+fields	DRF-INV-37	DR-INV-3	open	zid	the money difference a count finds
+fields	DRF-MKS-5	DR-MKS-1	inferred	salla,zid	the store the market belongs to
+fields	DRF-MKS-7	DR-MKS-1	open	salla	the market's branches or warehouses, each with its fulfilment priority
+fields	DRF-MKS-8	DR-MKS-1	open	salla	the market's tax profile: its country and tax number
+fields	DRF-MKT-5	DR-MKT-1	established	salla,zid,woocommerce	the items excluded from the discount
+fields	DRF-MKT-8	DR-MKT-1	established	zid,woocommerce	the most the cart total may be for the discount to apply
+fields	DRF-MKT-32	DR-MKT-1	open	zid	the most the cart may weigh for a free shipping coupon to apply
+fields	DRF-MKT-33	DR-MKT-1	open	salla	a coupon's maximum amount, where what it bounds (the discount or the cart) is not stated
+fields	DRF-MKT-13	DR-MKT-1	established	salla,zid	the sales channels the discount is limited to
+fields	DRF-MKT-14	DR-MKT-1	established	salla,zid	the payment methods, banks or cards the discount is limited to
+fields	DRF-MKT-15	DR-MKT-1	open	salla	the shipping companies the discount excludes
+fields	DRF-MKT-19	DR-MKT-1	open	salla,zid	tiers: a discount that steps by quantity or spend
+fields	DRF-MKT-21	DR-MKT-1	open	zid	free cash on delivery, as a discount
+fields	DRF-MKT-24	DR-MKT-1	open	salla	the marketer a coupon is tied to, and the amount due to them
+fields	DRF-MKT-25	DR-MKT-1	open	zid	whether qualifying free items are added to the cart automatically, for one discount
+fields	DRF-MKT-26	DR-MKT-1	inferred	salla,zid,woocommerce,bigcommerce	the code a discount carries, where the code is the discount's own field
+fields	DRF-MKT-34	DR-MKT-1	open	salla	the group a coupon belongs to, and the number of coupons in it
+fields	DRF-MKT-35	DR-MKT-1	open	salla	a parent coupon's child coupons
+fields	DRF-ORD-11	DR-ORD-1	open	zid	the credit notes issued on the order
+fields	DRF-ORD-15	DR-ORD-1	open	salla	the market's exchange rate on the order
+fields	DRF-ORD-17	DR-ORD-1	inferred	salla,zid	the amount paid by each payment method
+fields	DRF-ORD-24	DR-ORD-1	open	zid	the marketplace's commission on the order
+fields	DRF-ORD-25	DR-ORD-1	open	zid	whether the order came through a marketplace
+fields	DRF-ORD-32	DR-ORD-1	open	zid	whether the order is placed as part of a reseller transaction
+fields	DRF-ORD-26	DR-ORD-1	varies	salla,zid	the bank account the order names
+fields	DRF-ORD-27	DR-ORD-1	inferred	salla,zid	the bank transfer's receipt
+fields	DRF-ORD-28	DR-ORD-1	open	salla	when the order's pending payment ends
+fields	DRF-ORD-40	DR-ORD-1	open	salla	the order's shipping status
+fields	DRF-ORD-107	DR-ORD-1	open	zid	the order's status as shown to the user, beside its internal status
+fields	DRF-ORD-46	DR-ORD-1	open	salla	whether the order can be cancelled
+fields	DRF-ORD-51	DR-ORD-1	varies	salla,zid,woocommerce	who made an entry in the order's history
+fields	DRF-ORD-55	DR-ORD-1	open	salla	whether cash on delivery is offered for the order, and for its pickup branch
+fields	DRF-ORD-56	DR-ORD-1	open	zid	whether a cash-on-delivery order is confirmed
+fields	DRF-ORD-57	DR-ORD-1	open	salla	the order an order is duplicated from
+fields	DRF-ORD-58	DR-ORD-1	varies	salla,zid	whether an order status is the platform's or the store's
+fields	DRF-ORD-59	DR-ORD-1	open	salla,zid	a status's parent, where statuses nest
+fields	DRF-ORD-567	DR-ORD-10	open	salla	how the carrier is activated: manually or by API
+fields	DRF-ORD-569	DR-ORD-10	open	salla,zid	whether cash on delivery is offered with the carrier, and where
+fields	DRF-ORD-572	DR-ORD-10	open	salla	the carrier's app
+fields	DRF-ORD-573	DR-ORD-10	open	salla	whether the carrier takes the platform's waybills, and whether its KYC policy is active
+fields	DRF-ORD-72	DR-ORD-2	open	woocommerce	the kind of line, in a table that holds all of an order's lines
+fields	DRF-ORD-84	DR-ORD-3	open	woocommerce	the session the cart is kept in, and when it expires
+fields	DRF-ORD-520	DR-ORD-5	disputed	salla	the kind of shipment
+fields	DRF-ORD-527	DR-ORD-5	open	salla	the shipment's total value
+fields	DRF-ORD-528	DR-ORD-5	open	salla	the shipment's cash-on-delivery amount (who collects it is not stated)
+fields	DRF-ORD-529	DR-ORD-5	open	salla	how the shipment is paid: cash on delivery or prepaid
+fields	DRF-ORD-530	DR-ORD-5	open	salla	whose carrier account bills the shipment
+fields	DRF-ORD-531	DR-ORD-5	open	salla	the shipping route the shipment came through
+fields	DRF-ORD-532	DR-ORD-5	open	salla	the driver delivering it
+fields	DRF-ORD-534	DR-ORD-6	open	salla	the shipment it returns
+fields	DRF-ORD-539	DR-ORD-6	open	zid	the place the returned items go to
+fields	DRF-ORD-541	DR-ORD-6	open	zid	the amount refunded and the value reversed
+fields	DRF-ORD-542	DR-ORD-6	open	zid	the refund methods open to the return
+fields	DRF-ORD-549	DR-ORD-6	open	zid	whether the return is partial
+fields	DRF-ORD-93	DR-ORD-7	open	zid	the payment method chosen for the draft
+fields	DRF-ORD-94	DR-ORD-7	open	zid	who created the draft
+fields	DRF-ORD-95	DR-ORD-8	open	salla,zid	the order the document is issued for
+fields	DRF-ORD-96	DR-ORD-8	open	salla,zid	the invoice number
+fields	DRF-ORD-97	DR-ORD-8	open	zid	the number of the document issued for a return, refund or change, and the invoice it amends
+fields	DRF-ORD-98	DR-ORD-8	open	zid	why a credit note was issued, and its type
+fields	DRF-ORD-99	DR-ORD-8	open	salla	the invoice's type
+fields	DRF-ORD-100	DR-ORD-8	open	salla	the reference of an invoice issued outside the platform
+fields	DRF-ORD-101	DR-ORD-8	open	salla	the invoice's total and subtotal
+fields	DRF-ORD-102	DR-ORD-8	open	salla	the invoice's tax
+fields	DRF-ORD-103	DR-ORD-8	open	salla	the cash-on-delivery cost on the invoice
+fields	DRF-ORD-104	DR-ORD-8	open	salla	the shipping cost on the invoice
+fields	DRF-ORD-105	DR-ORD-8	open	salla,zid	the document's lines
+fields	DRF-ORD-106	DR-ORD-8	open	zid	the link to view or download the order's invoice
+fields	DRF-ORD-555	DR-ORD-9	open	salla	the carrier a zone's fees belong to
+fields	DRF-ORD-556	DR-ORD-9	open	salla	whether cash on delivery is offered in the zone
+fields	DRF-ORD-557	DR-ORD-9	open	salla	the cash-on-delivery fee in the zone
+fields	DRF-ORD-558	DR-ORD-9	open	salla	the shipping duration
+fields	DRF-ORD-561	DR-ORD-9	open	salla,woocommerce	the order in which zones or routes are tried
+fields	DRF-ORD-562	DR-ORD-9	open	salla	the route's type: listed carriers, one assigned automatically, a branded group, or the default
+fields	DRF-ORD-563	DR-ORD-9	open	salla	the route's carriers and their priority
+fields	DRF-ORD-564	DR-ORD-9	open	salla	how the route ranks its carriers at checkout
+fields	DRF-ORD-565	DR-ORD-9	open	salla	the delivery promise's kind and time window
+fields	DRF-PAY-8	DR-PAY-1	open	woocommerce	whether the refund returned the money through the provider
+fields	DRF-PAY-16	DR-PAY-1	open	salla	the actions the transaction allows
+fields	DRF-PAY-69	DR-PAY-1	open	zid	the payout the transaction is paid out in
+fields	DRF-PAY-70	DR-PAY-1	open	zid	the transaction's refund status
+fields	DRF-PAY-71	DR-PAY-1	open	zid	whether the transaction is flagged as suspicious
+fields	DRF-PAY-18	DR-PAY-2	varies	zid,woocommerce	the part of the balance not yet ready to pay out
+fields	DRF-PAY-19	DR-PAY-2	open	salla	the store balance kept for the platform's own services
+fields	DRF-PAY-56	DR-PAY-2	open	salla	the store balance's movement: its amount
+fields	DRF-PAY-57	DR-PAY-2	open	salla	the store balance's movement: its type
+fields	DRF-PAY-58	DR-PAY-2	open	salla	the store balance's movement: the wallet it moves
+fields	DRF-PAY-59	DR-PAY-2	open	salla	the store balance's movement: its status
+fields	DRF-PAY-60	DR-PAY-2	open	salla	the cash-on-delivery balance held before payout
+fields	DRF-PAY-61	DR-PAY-2	open	salla	the fees and tax counted on a balance
+fields	DRF-PAY-62	DR-PAY-2	open	salla	whether the balance can be withdrawn or transferred
+fields	DRF-PAY-28	DR-PAY-2	open	salla	an amount held from the wallet for a partner
+fields	DRF-PAY-29	DR-PAY-2	open	salla	the order an amount held for a partner belongs to
+fields	DRF-PAY-31	DR-PAY-3	open	zid	the payout's amount before the payout fee
+fields	DRF-PAY-32	DR-PAY-3	open	salla	the amount due at the next payout
+fields	DRF-PAY-63	DR-PAY-3	open	woocommerce	whether the account's payouts are blocked or restricted
+fields	DRF-PAY-64	DR-PAY-3	open	woocommerce	whether the payout was made automatically, on the schedule
+fields	DRF-PAY-65	DR-PAY-3	open	woocommerce	why the payout failed
+fields	DRF-PAY-66	DR-PAY-3	open	zid	whether the merchant has financing or splitting running, as the payout shows it
+fields	DRF-PAY-67	DR-PAY-3	open	zid	the payout's invoice
+fields	DRF-PAY-68	DR-PAY-3	open	salla	the store's verification and bank account, as the wallet answer shows them beside the payouts
+fields	DRF-PAY-42	DR-PAY-4	inferred	zid,woocommerce	the fee on a payout
+fields	DRF-PAY-44	DR-PAY-4	open	salla	the tax on an app's charge
+fields	DRF-PAY-72	DR-PAY-4	inferred	salla,zid	the kind of an app's plan (recurring, usage-based, one-time)
+fields	DRF-PAY-73	DR-PAY-4	open	zid	a charge pending on an app's subscription
+fields	DRF-STO-3	DR-STO-1	inferred	salla,zid	the business entity's commercial registration
+fields	DRF-STO-4	DR-STO-1	inferred	salla,zid	the owner's identity number
+fields	DRF-STO-5	DR-STO-1	open	zid	whether the store's manager is its owner
+fields	DRF-STO-7	DR-STO-1	varies	salla,zid	the bank account given at verification
+fields	DRF-STO-10	DR-STO-1	inferred	salla,zid	the verification's status
+fields	DRF-STO-37	DR-STO-1	open	zid	the status of the business's place
+fields	DRF-STO-14	DR-STO-2	open	bigcommerce	the account the store belongs to
+fields	DRF-STO-15	DR-STO-2	inferred	salla,bigcommerce	the store's status
+fields	DRF-STO-16	DR-STO-2	inferred	salla,zid	whether the store's verification is complete
+fields	DRF-STO-17	DR-STO-2	open	zid	whether the store's selling is blocked
+fields	DRF-STO-39	DR-STO-2	inferred	salla,zid	the store's licences
+fields	DRF-STO-22	DR-STO-3	inferred	salla,zid,woocommerce	the staff member's role
+fields	DRF-STO-24	DR-STO-3	open	salla	the stores the user can sign in to
+fields	DRF-STO-25	DR-STO-3	open	zid	whether the staff member counts toward the store's user limit
+fields	DRF-STO-26	DR-STO-3	inferred	salla,zid	the staff member's second sign-in factor
+fields	DRF-STO-28	DR-STO-4	open	salla	the role's restrictions
+fields	DRF-STO-29	DR-STO-4	open	salla	the staff members holding the role
+fields	DRF-STO-32	DR-STO-4	open	zid	the plans a permission is restricted to
+fields	DRF-STO-34	DR-STO-5	open	bigcommerce	the account's stores
+fields	DRF-STO-35	DR-STO-5	open	bigcommerce	the account's users, and each store's users
+states	DRS-CAT-5	DR-CAT-1	open	salla	hidden
+states	DRS-CAT-6	DR-CAT-1	open	salla	out of stock, as a status the merchant sets
+states	DRS-CAT-7	DR-CAT-1	open	salla,zid,woocommerce	deleted, kept as a deleted product
+states	DRS-CAT-8	DR-CAT-1	inferred	salla,woocommerce	deleted → restored
+states	DRS-CAT-19	DR-CAT-1	open	woocommerce	published
+states	DRS-CAT-20	DR-CAT-1	open	woocommerce	pending
+states	DRS-CAT-21	DR-CAT-1	open	woocommerce	private
+states	DRS-CAT-23	DR-CAT-1	open	zid	draft → published
+states	DRS-CAT-9	DR-CAT-4	open	salla	active, visible
+states	DRS-CAT-10	DR-CAT-4	open	salla	hidden
+states	DRS-CFG-3	DR-CFG-2	open	zid	suspended
+states	DRS-CFG-4	DR-CFG-2	open	zid	expired
+states	DRS-CFG-6	DR-CFG-2	open	bigcommerce	one plan → another (a change of the store's plan)
+states	DRS-CFG-5	DR-CFG-3	varies	salla,woocommerce	not released (Salla) or experimental (WooCommerce)
+states	DRS-CHN-1	DR-CHN-1	open	zid	active (Zid: is_active true)
+states	DRS-CHN-2	DR-CHN-1	open	bigcommerce	connected (BigCommerce: a marketing, marketplace or pos channel)
+states	DRS-CHN-3	DR-CHN-1	open	bigcommerce	disconnected (BigCommerce: a marketing, marketplace or pos channel)
+states	DRS-CHN-4	DR-CHN-1	open	bigcommerce	requires action (BigCommerce)
+states	DRS-CHN-7	DR-CHN-1	open	bigcommerce	archived (BigCommerce: a marketing, marketplace or pos channel; a storefront channel's is DRS-MKS-7)
+states	DRS-CHN-8	DR-CHN-1	open	bigcommerce	deleted (BigCommerce: a marketing, marketplace or pos channel; a storefront channel's is DRS-MKS-8)
+states	DRS-CUS-12	DR-CUS-1	open	salla	flagged as a non-serious customer
+states	DRS-CUS-13	DR-CUS-2	open	salla	the group is active
+states	DRS-EXT-7	DR-EXT-4	varies	salla,woocommerce	stopped by a person: Salla a webhook unsubscribed (deactivated); WooCommerce paused
+states	DRS-EXT-9	DR-EXT-4	open	zid	degraded: 10 or more failures in the past hour; events are still attempted
+states	DRS-EXT-10	DR-EXT-4	open	zid	healthy: the endpoint responds normally; broken → healthy only by recovery with a new URL (DRR-EXT-29)
+states	DRS-EXT-11	DR-EXT-5	inferred	salla,woocommerce	active (تطبيقات مفعلة)
+states	DRS-EXT-12	DR-EXT-5	open	salla	inactive (تطبيقات غير مفعلة)
+states	DRS-EXT-13	DR-EXT-5	open	salla	waiting for payment (بانتظار الدفع)
+states	DRS-EXT-14	DR-EXT-5	open	salla	requires an update (تتطلب تحديث)
+states	DRS-EXT-15	DR-EXT-5	open	salla	expired, requires renewing the subscription (تتطلب تجديد اشتراك)
+states	DRS-EXT-16	DR-EXT-5	open	salla	deleted (تطبيقات محذوفة)
+states	DRS-INV-1	DR-INV-1	open	woocommerce	in stock
+states	DRS-INV-2	DR-INV-1	open	woocommerce	out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6)
+states	DRS-INV-3	DR-INV-1	open	woocommerce	on backorder
+states	DRS-INV-4	DR-INV-2	open	salla	active
+states	DRS-INV-13	DR-INV-3	open	zid	transfer: pending
+states	DRS-INV-18	DR-INV-3	open	zid	count: in progress
+states	DRS-MKS-6	DR-MKS-1	open	bigcommerce	inactive (BigCommerce's storefront channel)
+states	DRS-MKS-7	DR-MKS-1	open	bigcommerce	archived (BigCommerce's storefront channel)
+states	DRS-MKS-8	DR-MKS-1	open	bigcommerce	deleted (BigCommerce's storefront channel; restorable within 90 days by contacting support)
+states	DRS-MKS-9	DR-MKS-1	open	bigcommerce	terminated (BigCommerce's channel: read-only, cannot be restored)
+states	DRS-MKS-10	DR-MKS-1	open	bigcommerce	deleted → terminated (BigCommerce's channel)
+states	DRS-MKT-5	DR-MKT-1	open	salla	deleted
+states	DRS-MKT-6	DR-MKT-1	open	salla	pending (Salla: a coupon's status as an abandoned cart holds it)
+states	DRS-MKT-7	DR-MKT-1	open	salla	invalid (Salla: a coupon's status as an abandoned cart holds it)
+states	DRS-MKT-8	DR-MKT-1	open	salla	forbidden (Salla: a coupon's status as an abandoned cart holds it)
+states	DRS-MKT-9	DR-MKT-1	open	salla	purchased (Salla: a coupon's status as an abandoned cart holds it)
+states	DRS-MKT-10	DR-MKT-1	open	woocommerce	draft (WooCommerce: the coupon's post status)
+states	DRS-MKT-11	DR-MKT-1	open	woocommerce	published (WooCommerce: the coupon's post status)
+states	DRS-MKT-12	DR-MKT-1	open	woocommerce	pending review (WooCommerce: the coupon's post status)
+states	DRS-MKT-15	DR-MKT-1	open	salla	active (Salla: a child coupon, as answered)
+states	DRS-ORD-9	DR-ORD-1	disputed	zid,woocommerce	failed
+states	DRS-ORD-10	DR-ORD-1	open	zid	new, not yet processed
+states	DRS-ORD-11	DR-ORD-1	varies	salla,woocommerce	held for review before processing (Salla: under review; WooCommerce: on hold)
+states	DRS-ORD-12	DR-ORD-1	inferred	salla,zid,woocommerce	being prepared or processed
+states	DRS-ORD-13	DR-ORD-1	open	zid	ready for the carrier to collect
+states	DRS-ORD-14	DR-ORD-1	open	salla	shipped (Salla: a sub-status of completed)
+states	DRS-ORD-15	DR-ORD-1	inferred	salla,zid	in delivery
+states	DRS-ORD-16	DR-ORD-1	inferred	salla,zid	delivered
+states	DRS-ORD-17	DR-ORD-1	varies	salla,woocommerce	completed (Salla: executed, the parent of shipped, in delivery and delivered; WooCommerce: completed)
+states	DRS-ORD-19	DR-ORD-1	open	salla	complete (Salla's closed, a status of its own beside completed)
+states	DRS-ORD-20	DR-ORD-1	inferred	salla,zid,woocommerce	cancelled
+states	DRS-ORD-48	DR-ORD-1	open	zid	reactivated after being cancelled or paused (a move out of cancelled or paused; the state it moves to is not stated)
+states	DRS-ORD-23	DR-ORD-1	open	zid	partially returned
+states	DRS-ORD-28	DR-ORD-1	open	salla	a price quote requested
+states	DRS-ORD-29	DR-ORD-1	open	salla	deleted (kept in the deleted orders' list)
+states	DRS-ORD-30	DR-ORD-1	open	woocommerce	a draft created during checkout
+states	DRS-ORD-44	DR-ORD-3	open	salla,zid	purchased: the abandoned cart became an order
+states	DRS-ORD-520	DR-ORD-5	open	salla	being created, or created
+states	DRS-ORD-523	DR-ORD-5	open	salla	returned
+states	DRS-PAY-1	DR-PAY-1	open	salla	initiated
+states	DRS-PAY-8	DR-PAY-1	open	salla	canceled
+states	DRS-PAY-12	DR-PAY-2	open	salla	a deposit to the wallet under review
+states	DRS-PAY-27	DR-PAY-2	open	salla	the balance frozen
+states	DRS-PAY-13	DR-PAY-2	open	salla	an amount held for a partner: created
+states	DRS-PAY-14	DR-PAY-2	open	salla	an amount held for a partner: approved by the partner
+states	DRS-PAY-15	DR-PAY-2	open	salla	an amount held for a partner: transferred to the partner
+states	DRS-PAY-16	DR-PAY-2	open	salla	an amount held for a partner: canceled with the order
+states	DRS-STO-1	DR-STO-1	open	salla	verification pending
+states	DRS-STO-2	DR-STO-1	open	salla	kyc_requirements_preview → store_owner_details → government_documents → bank_account → review_confirm → finish
+states	DRS-STO-3	DR-STO-2	inferred	salla,zid	active
+states	DRS-STO-4	DR-STO-2	open	salla	inactive
+states	DRS-STO-8	DR-STO-2	inferred	salla,zid	in maintenance mode (the store not shown to visitors)
+states	DRS-STO-9	DR-STO-2	open	zid	closed for a time
+states	DRS-STO-15	DR-STO-3	open	salla	active
+states	DRS-STO-16	DR-STO-3	open	salla	suspended
+events	DRE-CAT-4	DR-CAT-1	open	woocommerce	a deleted product is restored
+events	DRE-CAT-5	DR-CAT-1	open	zid,woocommerce	a product is published
+events	DRE-CAT-8	DR-CAT-1	open	salla	a product's sales channels change
+events	DRE-CAT-9	DR-CAT-1	open	salla	a product's status changes
+events	DRE-CAT-10	DR-CAT-1	open	salla	a product's categories change
+events	DRE-CAT-11	DR-CAT-1	open	salla	a product's brand changes
+events	DRE-CAT-12	DR-CAT-1	open	salla	a product's tags change
+events	DRE-CAT-13	DR-CAT-1	open	salla	a product's price changes
+events	DRE-CAT-14	DR-CAT-1	open	salla	a product's images change
+events	DRE-CAT-15	DR-CAT-2	open	salla,woocommerce,bigcommerce	a variant is updated
+events	DRE-CAT-16	DR-CAT-2	inferred	woocommerce,bigcommerce	a variant is created
+events	DRE-CAT-35	DR-CAT-2	open	bigcommerce	a variant is deleted
+events	DRE-CAT-17	DR-CAT-3	varies	salla,bigcommerce	an option is updated
+events	DRE-CAT-36	DR-CAT-3	open	bigcommerce	a product modifier is updated
+events	DRE-CAT-32	DR-CAT-7	open	salla	a brand is created
+events	DRE-CAT-33	DR-CAT-7	open	salla	a brand is updated
+events	DRE-CAT-34	DR-CAT-7	open	salla	a brand is deleted
+events	DRE-CFG-1	DR-CFG-1	open	bigcommerce	a store setting's value changed (Shopify's shop/update, on the Shop record, is DRE-STO-1, DR-STO-2's: not joined here)
+events	DRE-CFG-2	DR-CFG-1	open	bigcommerce	any of one channel's settings changed (a channel is a scope the closed list of setting_scope does not name)
+events	DRE-CFG-3	DR-CFG-1	open	bigcommerce	the store profile settings changed, for one channel or in the global defaults the channel inherits
+events	DRE-CUS-10	DR-CUS-1	open	salla	a customer's one-time sign-in code is requested
+events	DRE-CUS-11	DR-CUS-1	open	zid	a merchant's details related to a customer are updated
+events	DRE-CUS-15	DR-CUS-1	open	bigcommerce	a customer's address is created, updated or deleted
+events	DRE-CUS-19	DR-CUS-1	open	bigcommerce	a customer's login access is updated
+events	DRE-EXT-13	DR-EXT-1	open	salla	an invoice is created
+events	DRE-EXT-14	DR-EXT-1	open	salla	the order's total price is updated
+events	DRE-EXT-19	DR-EXT-1	open	salla	the buyer enters payment information at checkout
+events	DRE-EXT-21	DR-EXT-4	varies	zid,woocommerce,bigcommerce	deliveries to a destination keep failing: BigCommerce a separate hook to another destination; Zid an email for broken webhooks; WooCommerce an action fired when the webhook is disabled
+events	DRE-EXT-25	DR-EXT-5	open	salla	the merchant activates or updates the app's settings
+events	DRE-EXT-26	DR-EXT-5	open	salla	the app's trial starts on a store
+events	DRE-EXT-27	DR-EXT-5	varies	salla,zid	the app's trial or subscription ends: Salla expired or canceled; Zid suspended or expired, with a warning before
+events	DRE-EXT-28	DR-EXT-5	inferred	salla,zid	the merchant rates or gives feedback on the app
+events	DRE-EXT-29	DR-EXT-5	open	salla	the app itself is updated
+events	DRE-EXT-30	DR-EXT-5	open	zid	the merchant requests a private plan of the app
+events	DRE-INV-25	DR-INV-1	varies	bigcommerce	an item's inventory settings at a place change: its safety stock, in-stock flag or warning level
+events	DRE-INV-11	DR-INV-2	open	salla	a place is set as the default
+events	DRE-MKS-14	DR-MKS-1	open	bigcommerce	the market's currency is updated (BigCommerce: a channel's, its market by role)
+events	DRE-MKS-5	DR-MKS-2	open	bigcommerce	a price list is created
+events	DRE-MKS-6	DR-MKS-2	open	bigcommerce	a price list is updated
+events	DRE-MKS-7	DR-MKS-2	open	bigcommerce	a price list is activated
+events	DRE-MKS-8	DR-MKS-2	open	bigcommerce	a price list is deactivated
+events	DRE-MKS-9	DR-MKS-2	open	bigcommerce	one or more price lists are deleted
+events	DRE-MKS-10	DR-MKS-2	open	bigcommerce	a price list's assignment (to a channel, a customer group, or both) is assigned, reassigned or unassigned
+events	DRE-MKS-11	DR-MKS-3	open	bigcommerce	a locale is added to a channel (BigCommerce's market by role)
+events	DRE-MKS-12	DR-MKS-3	open	bigcommerce	a channel's locale is updated (BigCommerce's market by role)
+events	DRE-MKS-13	DR-MKS-3	open	bigcommerce	a locale is deleted from a channel (BigCommerce's market by role)
+events	DRE-MKT-4	DR-MKT-1	open	woocommerce	a deleted coupon is restored from the trash
+events	DRE-MKT-5	DR-MKT-1	varies	salla,bigcommerce	a coupon is applied (the order's coupon change is DRE-ORD-10)
+events	DRE-ORD-2	DR-ORD-1	established	salla,zid,bigcommerce	the order's status changes (BigCommerce: any change of status, its payment statuses among the values)
+events	DRE-ORD-5	DR-ORD-1	open	woocommerce	the order is restored from the trash
+events	DRE-ORD-6	DR-ORD-1	open	bigcommerce	the order is archived
+events	DRE-ORD-8	DR-ORD-1	open	salla	the order's shipping address is updated
+events	DRE-ORD-9	DR-ORD-1	open	salla	the order's recipient details are updated
+events	DRE-ORD-10	DR-ORD-1	open	salla	the order's coupon is applied, updated or removed
+events	DRE-ORD-15	DR-ORD-1	open	bigcommerce	a message on the order is created
+events	DRE-ORD-548	DR-ORD-10	open	salla	a shipping company added
+events	DRE-ORD-549	DR-ORD-10	open	salla	a shipping company updated
+events	DRE-ORD-550	DR-ORD-10	open	salla	a shipping company removed
+events	DRE-ORD-22	DR-ORD-3	open	salla	an abandoned cart is updated
+events	DRE-ORD-23	DR-ORD-3	open	salla	an abandoned cart's status changes
+events	DRE-ORD-521	DR-ORD-5	open	salla	an order's shipment being created
+events	DRE-ORD-523	DR-ORD-5	disputed	salla	an order's shipment cancelled, or a shipment deleted
+events	DRE-ORD-524	DR-ORD-5	open	salla	a shipment assigned to a carrier (Salla: a synchronous action, before the shipment is created)
+events	DRE-ORD-525	DR-ORD-5	open	salla	the carrier updates the shipment for the first time
+events	DRE-ORD-527	DR-ORD-5	open	salla	a shipment cancelled
+events	DRE-ORD-541	DR-ORD-6	open	salla	a return shipment being created
+events	DRE-ORD-542	DR-ORD-6	open	salla	a return shipment created
+events	DRE-ORD-543	DR-ORD-6	open	salla	a return shipment cancelled
+events	DRE-STO-2	DR-STO-3	open	salla	the store's owner changed
+extensions	DRX-CFG-1	DR-CFG-1	open	woocommerce	a plugin or application sets the coming-soon mode, or exempts a request from it
+extensions	DRX-CFG-2	DR-CFG-3	open	woocommerce	a plugin declares itself compatible or incompatible with a feature
+extensions	DRX-CHN-2	DR-CHN-1	open	woocommerce	an extension registers itself as a marketing channel, and a filter changes the list of registered channels
+extensions	DRX-CUS-1	DR-CUS-1	open	salla	an app sends the customer's one-time sign-in code
+extensions	DRX-CUS-2	DR-CUS-1	open	bigcommerce	an app signs a customer in to the storefront
+extensions	DRX-CUS-3	DR-CUS-1	open	bigcommerce	an app identifies the signed-in customer
+extensions	DRX-EXT-1	DR-EXT-2	inferred	zid,bigcommerce	the platform asks the provider to take a payment
+extensions	DRX-EXT-8	DR-EXT-2	open	woocommerce	a provider's gateway is added to the store by a plugin the platform loads
+extensions	DRX-EXT-9	DR-EXT-3	open	bigcommerce	the payment methods a business buyer's company may use are enabled or disabled over an API
+extensions	DRX-EXT-13	DR-EXT-5	inferred	salla,zid,woocommerce	the app's settings, held per store and defined by the app's developer
+extensions	DRX-EXT-15	DR-EXT-5	open	zid	the app adds a script to the store's pages
+extensions	DRX-MKT-4	DR-MKT-1	open	woocommerce	a filter that adds coupon types
+extensions	DRX-ORD-6	DR-ORD-1	open	woocommerce	a filter on the order status list
+extensions	DRX-ORD-507	DR-ORD-10	established	salla,zid	a shipping app integrates a carrier into the store
+extensions	DRX-ORD-4	DR-ORD-3	open	woocommerce	data an extension attaches to the Store API cart
+extensions	DRX-ORD-5	DR-ORD-3	open	salla	an integration's control of the cart and the way into checkout
+extensions	DRX-ORD-7	DR-ORD-3	open	bigcommerce	a checkout extension that extends a step of the checkout page
+extensions	DRX-ORD-503	DR-ORD-5	open	salla	an app changes a shipment before it is created
+settings	DRT-CAT-1	DR-CAT-1	open	woocommerce	grant access to downloadable products after payment, when orders are processing rather than completed
+settings	DRT-CAT-2	DR-CAT-1	open	woocommerce	how downloadable files are delivered
+settings	DRT-CAT-3	DR-CAT-1	open	salla	protect digital PDF files from copying, sharing or resale
+settings	DRT-CAT-4	DR-CAT-1	open	salla	automatic pricing of products from market rates, such as gold's
+settings	DRT-CAT-5	DR-CAT-6	open	salla	recurring payments for the store: disabled by default; the merchant or an authorized app enables them
+settings	DRT-CAT-6	DR-CAT-7	open	salla	how the brands page shows in the storefront: a wide banner, and a place in the store menu
+settings	DRT-CNT-1	DR-CNT-1	open	zid	custom fields are enabled for the store
+settings	DRT-CUS-1	DR-CUS-1	open	salla	sign-in with a one-time code sent by SMS
+settings	DRT-CUS-2	DR-CUS-1	open	salla,zid	sign-in with a one-time code sent by WhatsApp
+settings	DRT-CUS-3	DR-CUS-1	open	salla,zid	sign-in with the customer's email address
+settings	DRT-CUS-4	DR-CUS-1	open	salla	sign-in with a social account (Google, Apple, X or Facebook)
+settings	DRT-CUS-6	DR-CUS-1	open	salla	the countries a sign-in method's codes serve
+settings	DRT-CUS-7	DR-CUS-1	open	salla	reCAPTCHA verification before sign-in
+settings	DRT-CUS-8	DR-CUS-1	open	salla	the verification's security level (disabled, relaxed or strict)
+settings	DRT-CUS-9	DR-CUS-1	open	salla	sign-in required before browsing the store
+settings	DRT-CUS-11	DR-CUS-1	open	salla	the email address is optional at sign-up
+settings	DRT-CUS-12	DR-CUS-1	open	woocommerce	where a customer can create an account (on the account page, during or after checkout)
+settings	DRT-CUS-13	DR-CUS-1	open	woocommerce	how a new account's login name and password are set
+settings	DRT-CUS-16	DR-CUS-1	established	salla,bigcommerce	the storefront's cookie consent
+settings	DRT-CUS-18	DR-CUS-1	open	woocommerce	the privacy policy text shown on registration and at checkout
+settings	DRT-CUS-19	DR-CUS-1	open	woocommerce	deleting inactive accounts after a set time
+settings	DRT-CUS-20	DR-CUS-1	open	woocommerce	what an erasure request removes (personal data in orders, access to downloads), and removal in bulk
+settings	DRT-CUS-21	DR-CUS-1	open	salla	the customer data export and customer account deletion features (names only)
+settings	DRT-CUS-22	DR-CUS-1	open	salla	hiding cash on delivery from customers blocked in other stores of the platform
+settings	DRT-CUS-23	DR-CUS-1	open	woocommerce	how long personal data is kept before it is anonymised (completed and refunded orders)
+settings	DRT-EXT-1	DR-EXT-2	inferred	salla,zid	an outside payment gateway, by plan
+settings	DRT-EXT-2	DR-EXT-3	inferred	salla,zid	payment restrictions the merchant sets, by plan
+settings	DRT-EXT-5	DR-EXT-4	open	salla	webhooks set up in the merchant's admin, by plan
+settings	DRT-INV-1	DR-INV-1	open	woocommerce	whether the store manages stock
+settings	DRT-INV-2	DR-INV-1	open	salla,woocommerce	low-stock notifications and the store's low-stock threshold
+settings	DRT-INV-3	DR-INV-1	established	salla,woocommerce	out-of-stock notifications
+settings	DRT-INV-4	DR-INV-1	open	woocommerce	the store's out-of-stock threshold
+settings	DRT-INV-5	DR-INV-1	established	salla,woocommerce,bigcommerce	what buyers see of an out-of-stock item
+settings	DRT-INV-6	DR-INV-1	open	woocommerce	how stock quantities are shown to buyers
+settings	DRT-INV-7	DR-INV-1	open	woocommerce	backorder notifications
+settings	DRT-INV-8	DR-INV-1	open	salla	items excluded from stock synchronisation
+settings	DRT-INV-9	DR-INV-1	open	bigcommerce	stock summed across all places, instead of held per place
+settings	DRT-INV-13	DR-INV-1	inferred	salla,woocommerce	notifying buyers who wait for an item when it is back in stock or runs low
+settings	DRT-INV-10	DR-INV-2	open	salla	managing stock across several branches or warehouses
+settings	DRT-INV-11	DR-INV-2	open	salla	showing an item's availability at each branch
+settings	DRT-INV-12	DR-INV-2	open	zid	filtering the products shown by the buyer's city or nearest place
+settings	DRT-MKS-3	DR-MKS-1	open	salla	the market's other currencies, beside its default
+settings	DRT-MKS-8	DR-MKS-1	open	salla	the market's own sign-in options, or the store's defaults that every market inherits
+settings	DRT-MKS-9	DR-MKS-1	open	salla	the markets a store feature is offered in: WhatsApp verification (with the countries each market accepts), the store app, gifting, the loyalty programme
+settings	DRT-MKS-10	DR-MKS-1	open	salla	how a buyer comes to a market on a first visit: chosen from a top bar, chosen in a pop-up, or set from the buyer's IP address with no switching
+settings	DRT-MKS-11	DR-MKS-1	open	salla	restricting purchases to the market that matches the buyer's country
+settings	DRT-MKS-12	DR-MKS-1	open	salla	calculating tax by each market's country
+settings	DRT-MKS-13	DR-MKS-1	open	salla	the market the dashboard opens on
+settings	DRT-MKS-15	DR-MKS-1	open	woocommerce	the countries the store sells to (all, all except some, or specific ones) and ships to (those it sells to, all, or specific ones)
+settings	DRT-MKS-16	DR-MKS-1	open	zid	the countries the store operates in
+settings	DRT-MKS-17	DR-MKS-1	open	woocommerce	the buyer's default location, from the store's address or from geolocation, which decides the tax rates and shipping methods shown
+settings	DRT-MKS-20	DR-MKS-2	open	salla	showing new products in chosen markets without assigning them by hand
+settings	DRT-MKS-21	DR-MKS-2	open	zid	whether the store must use the markets' pricing (a feature flag, by its name)
+settings	DRT-MKS-24	DR-MKS-3	open	salla	the market's theme
+settings	DRT-MKS-25	DR-MKS-3	open	salla	redirecting buyers to the main domain when a market's subdomain can't be browsed
+settings	DRT-MKT-1	DR-MKT-1	open	salla	offer priority: the order in which the store's offers apply, per market where the store has several
+settings	DRT-MKT-2	DR-MKT-1	open	salla,zid	letting a buyer use more than one coupon in one cart
+settings	DRT-MKT-3	DR-MKT-1	open	salla	whether a loyalty coupon, and an abandoned-cart coupon, combine with other coupons
+settings	DRT-MKT-4	DR-MKT-1	open	salla	adding an offer's free product to the cart automatically
+settings	DRT-MKT-5	DR-MKT-1	open	salla	limiting a buy X get Y offer to one free item per cart
+settings	DRT-MKT-6	DR-MKT-1	open	salla	how offers are shown to buyers: on the product page, in a pop-up with their end date, and in a discounts tab
+settings	DRT-MKT-7	DR-MKT-1	open	woocommerce	calculating several coupons' discounts in sequence
+settings	DRT-MKT-8	DR-MKT-2	established	salla,woocommerce	whether buyers can enter coupon codes, at checkout or in the cart
+settings	DRT-ORD-1	DR-ORD-1	open	salla	set an order's status to completed on placement, by the payment's kind (online, cash on delivery, BNPL or instalments)
+settings	DRT-ORD-2	DR-ORD-1	open	salla	accepting orders, with a daily limit on their number
+settings	DRT-ORD-3	DR-ORD-1	open	salla	the days and hours the store accepts orders
+settings	DRT-ORD-4	DR-ORD-1	open	salla	limiting cash-on-delivery orders per customer and per day
+settings	DRT-ORD-5	DR-ORD-1	open	salla	the window, and the statuses, in which a customer may cancel an order
+settings	DRT-ORD-6	DR-ORD-1	open	salla	the window after placement in which a customer may edit an order
+settings	DRT-ORD-7	DR-ORD-1	open	salla	the reasons offered when an order is cancelled
+settings	DRT-ORD-8	DR-ORD-1	open	salla	the channels through which a customer is told of a status change
+settings	DRT-ORD-9	DR-ORD-1	open	salla	returning items to stock when an order reaches chosen statuses
+settings	DRT-ORD-10	DR-ORD-1	open	salla	letting carriers update the order's status
+settings	DRT-ORD-11	DR-ORD-1	open	woocommerce	how long stock is held for an unpaid order
+settings	DRT-ORD-13	DR-ORD-1	open	salla	letting customers reorder a past order
+settings	DRT-ORD-14	DR-ORD-1	open	salla	rules assigning orders to staff automatically
+settings	DRT-ORD-519	DR-ORD-10	open	salla	assign orders to carriers automatically
+settings	DRT-ORD-520	DR-ORD-10	open	salla	a carrier open only on some plans
+settings	DRT-ORD-524	DR-ORD-10	open	salla	let carriers that support it synchronise the store's inventory
+settings	DRT-ORD-525	DR-ORD-10	open	salla	show carriers at checkout in the platform's recommended order: the platform's labels by cost, then shipping apps, then in-house couriers
+settings	DRT-ORD-528	DR-ORD-10	open	salla	show one in-house carrier when several have the same rate for the buyer's location
+settings	DRT-ORD-532	DR-ORD-10	established	salla,zid	the store's order of carriers by priority
+settings	DRT-ORD-15	DR-ORD-3	established	salla,woocommerce	checking out as a guest, without an account
+settings	DRT-ORD-16	DR-ORD-3	open	salla	a minimum order value
+settings	DRT-ORD-18	DR-ORD-3	open	salla	merging a guest's cart into the account's cart at sign-in
+settings	DRT-ORD-19	DR-ORD-3	open	salla	buying a product in one click, skipping the cart
+settings	DRT-ORD-501	DR-ORD-4	established	salla,zid	the priority of places stock is withdrawn from for an order
+settings	DRT-ORD-502	DR-ORD-4	open	salla	how an order whose products sit in several branches is shipped (one shipment or several), and how it is assigned to a carrier (the lowest-cost carrier, or the carriers' priority)
+settings	DRT-ORD-503	DR-ORD-4	open	salla	assign a warehouse automatically by the buyer's city
+settings	DRT-ORD-522	DR-ORD-4	open	salla	whether the buyer may switch branch or warehouse, or stock is deducted from one selected automatically
+settings	DRT-ORD-504	DR-ORD-5	open	salla	show the person who receives the shipment instead of the order's owner
+settings	DRT-ORD-505	DR-ORD-5	open	salla	let carriers issue a label as soon as the order is created
+settings	DRT-ORD-506	DR-ORD-5	open	salla	let carriers change the order's status from the shipment's status
+settings	DRT-ORD-507	DR-ORD-5	open	salla	include the tracking link in order notifications
+settings	DRT-ORD-508	DR-ORD-5	open	woocommerce	the order fulfilments feature, off by default
+settings	DRT-ORD-526	DR-ORD-5	open	salla	send the buyer the platform's tracking link, or the carrier's
+settings	DRT-ORD-527	DR-ORD-5	open	salla	warn when a label is created for an order heavier than a set limit
+settings	DRT-ORD-530	DR-ORD-5	open	salla	send a product bundle's items to the carrier
+settings	DRT-ORD-531	DR-ORD-5	open	salla	ship orders automatically when their weight exceeds the limit
+settings	DRT-ORD-509	DR-ORD-6	open	zid,bigcommerce	whether the store takes returns
+settings	DRT-ORD-511	DR-ORD-6	open	zid	the store's refund and exchange policy text
+settings	DRT-ORD-512	DR-ORD-6	open	woocommerce	a public form for buyers to ask to withdraw from an order, off by default
+settings	DRT-ORD-20	DR-ORD-8	open	zid	whether the platform issues the store's invoices, or another system does
+settings	DRT-ORD-21	DR-ORD-8	open	salla	sending the invoice to the customer automatically when the order is completed
+settings	DRT-ORD-22	DR-ORD-8	open	salla	a prefix the store sets in its invoice settings
+settings	DRT-ORD-23	DR-ORD-8	open	salla	the opacity of the invoice's watermark, a design option (default 30)
+settings	DRT-ORD-513	DR-ORD-9	open	salla	shipping rules that control which shipping options appear to buyers
+settings	DRT-ORD-514	DR-ORD-9	open	salla	shipping routes, which decide when and how shipping options show at checkout
+settings	DRT-ORD-515	DR-ORD-9	inferred	salla,zid	delivery promises shown to buyers (a reading: both cells are names, a plan's feature-list entry for Salla and a plan policy key for Zid, joined by role)
+settings	DRT-ORD-517	DR-ORD-9	open	woocommerce	hide shipping costs until an address is entered, and hide rates when free shipping is available
+settings	DRT-ORD-529	DR-ORD-9	open	salla	show the express delivery tag at checkout
+settings	DRT-PAY-1	DR-PAY-1	open	salla	the order statuses at which a refund may be issued
+settings	DRT-PAY-2	DR-PAY-1	open	zid	refunds in full or in part
+settings	DRT-PAY-6	DR-PAY-4	open	salla	where the cost of shipping labels is taken from
+settings	DRT-PAY-7	DR-PAY-4	open	salla	the cash-on-delivery fee the buyer pays, raised or lowered from the carrier's
+settings	DRT-PAY-11	DR-PAY-5	open	bigcommerce	whether a currency is also one payments are taken in
+settings	DRT-PAY-13	DR-PAY-5	open	woocommerce	how amounts are shown: the currency symbol's position and the number of decimals
+rules	DRR-CAT-2	DR-CAT-1	varies	salla,zid	which kinds of product a store's plan lets it create
+rules	DRR-CAT-3	DR-CAT-1	open	salla	a booking product is offered on a plan
+rules	DRR-CAT-4	DR-CAT-1	varies	salla,zid,woocommerce,bigcommerce	how many of a product a buyer may buy is limited
+rules	DRR-CAT-5	DR-CAT-1	open	zid	a product is offered for sale only within a period
+rules	DRR-CAT-6	DR-CAT-1	open	salla	restrictions on who may buy a product are offered on a plan
+rules	DRR-CAT-7	DR-CAT-1	established	salla,zid,woocommerce	a sale price holds within a period
+rules	DRR-CAT-8	DR-CAT-1	open	zid	a sale price is below the price
+rules	DRR-CAT-9	DR-CAT-1	established	salla,zid	a product's SKU is unique in the store
+rules	DRR-CAT-10	DR-CAT-1	open	salla	a product image with a 3D URL is one per product
+rules	DRR-CAT-11	DR-CAT-1	open	salla	the dashboard's feature list caps uploaded images at a number; what the cap applies to is not stated
+rules	DRR-CAT-12	DR-CAT-1	open	salla,zid,woocommerce	a digital product's downloads are limited in number and in time
+rules	DRR-CAT-13	DR-CAT-1	open	zid	a digital product's files are bounded in count and size on a plan
+rules	DRR-CAT-14	DR-CAT-1	open	salla	a booking by date and time needs a session duration and a gap
+rules	DRR-CAT-15	DR-CAT-1	open	zid	a dynamic bundle is published only with a selection group; a product's categories are not set when it is created; some product classes restrict specific fields, such as the sale price, the quantity, unlimited stock or whether the product requires shipping
+rules	DRR-CAT-16	DR-CAT-1	open	salla	automatic pricing sets a product's price from a market rate times a multiplier; when it is turned off, the last saved price stays as a fixed price
+rules	DRR-CAT-36	DR-CAT-1	open	salla	up to 10 images are added to a product through the API, one image per request
+rules	DRR-CAT-22	DR-CAT-3	open	salla	an option shown on a condition is offered only on food and service products
+rules	DRR-CAT-23	DR-CAT-3	open	salla	a default value for an option is offered on a plan
+rules	DRR-CAT-24	DR-CAT-4	open	zid	categories nest at most three levels
+rules	DRR-CAT-26	DR-CAT-4	open	salla	a product's order within a category is set on the category, not on the product
+rules	DRR-CAT-27	DR-CAT-4	open	salla	the standard taxonomy is offered on a plan
+rules	DRR-CAT-37	DR-CAT-4	open	zid	a category page's search-engine fields (its title, description and link) are not on the free plan
+rules	DRR-CAT-30	DR-CAT-5	open	salla	pre-order campaigns are offered on a plan
+rules	DRR-CAT-31	DR-CAT-6	open	salla	cancelling stops all future charges and leaves existing orders and invoices unchanged
+rules	DRR-CAT-34	DR-CAT-6	open	woocommerce	selling with recurring payments is a premium extension
+rules	DRR-CAT-35	DR-CAT-7	inferred	salla,zid	brands are offered on a plan
+rules	DRR-CFG-2	DR-CFG-1	open	bigcommerce	a store's settings are the global defaults, which a channel's own settings may override (a scope the closed list does not name: a channel)
+rules	DRR-CFG-3	DR-CFG-1	open	zid	changing the store's country in its settings requires the wallet's balance to be brought to zero first
+rules	DRR-CFG-4	DR-CFG-2	open	salla,zid	the plan renews automatically, from the store's balance or a saved payment method
+rules	DRR-CFG-8	DR-CFG-2	open	bigcommerce	a plan's ceiling on yearly online sales, past which the platform upgrades the store's plan
+rules	DRR-CFG-9	DR-CFG-2	open	salla	a plan may be cancelled only where its full price is refunded, and the refund goes to the store's balance
+rules	DRR-CFG-13	DR-CFG-2	open	woocommerce	the API's rate limit is optional and off unless the store turns it on (WooCommerce: the Store API endpoints; not set by a plan)
+rules	DRR-CFG-12	DR-CFG-3	open	woocommerce	a platform service needs the store connected to the platform company's account, and stops when it is disconnected
+rules	DRR-CHN-1	DR-CHN-1	open	bigcommerce	a channel's type and platform must be a valid pair, and its status valid for its type; some statuses can't be written on create or update
+rules	DRR-CHN-2	DR-CHN-1	open	bigcommerce	a channel's name may hold only Latin letters, Arabic numerals, dashes and underscores
+rules	DRR-CHN-4	DR-CHN-1	open	salla	a channel not available to the store, as when no app is linked to it, shows as disabled in the products table's channels column
+rules	DRR-CHN-7	DR-CHN-1	open	bigcommerce	several storefronts in one store need a Multi-Storefront store, which must meet additional requirements
+rules	DRR-CHN-11	DR-CHN-1	open	woocommerce	a marketing channel can't be registered where one with the same slug already is
+rules	DRR-CNT-1	DR-CNT-1	varies	salla,zid	custom fields are offered on a plan (Salla: the gate is on the dashboard's product-options custom fields, /products/options/custom-fields/*, whose relation to the custom-field groups is not stated; Zid: metafields, on Growth)
+rules	DRR-CNT-6	DR-CNT-1	open	salla	a custom-field group needs a name and at least one field
+rules	DRR-CNT-8	DR-CNT-1	open	bigcommerce	a product or variant custom field is passed to a carrier service's rate request only with a read or write permission set and the carrier's namespace
+rules	DRR-CNT-9	DR-CNT-1	open	bigcommerce	a custom field's value does not appear in the storefront or the control panel
+rules	DRR-CUS-2	DR-CUS-1	open	salla	a customer's email address and mobile number are unique: "Customer's email and mobile number are **unique**."
+rules	DRR-CUS-3	DR-CUS-1	open	salla	a blocked customer cannot create new orders but can still sign in: "Even though banned customer won't be able to create new orders, they will still be able to login to the store."
+rules	DRR-CUS-5	DR-CUS-1	open	salla	with no sign-in method on, customers cannot sign in
+rules	DRR-CUS-6	DR-CUS-1	open	salla	sign-in by a one-time code needs an SMS provider connected from the app store
+rules	DRR-CUS-7	DR-CUS-1	open	salla	WhatsApp sign-in works only once the WhatsApp service is enabled; social sign-in only once the platform has set up providers
+rules	DRR-CUS-8	DR-CUS-1	open	salla	completing registration counts as accepting the store's privacy policy
+rules	DRR-CUS-18	DR-CUS-1	open	salla	Salla: the Merchant API's customer loyalty points operations work only where the store has the Customer Loyalty application installed (the operations' descriptions)
+rules	DRR-CUS-11	DR-CUS-2	open	salla	a group's condition types, as the create operation's note lists them
+rules	DRR-CUS-12	DR-CUS-2	open	salla	every new customer is added to the default group, whose payment and shipping methods alone can change: "Each new customer is added automatically to the default customer group."
+rules	DRR-CUS-13	DR-CUS-2	varies	salla,bigcommerce	deleting a group or segment removes only its members' membership, not the customers: "Group members will be removed automatically from this group only." "Deleting a segment removes the segment and its shopper-profile associations, but it does not delete the underlying shopper profiles."
+rules	DRR-CUS-14	DR-CUS-2	open	bigcommerce	segment names are unique within a store, and a store holds at most 1,000 segments: "Segment names must be unique within a store." "A store can hold a maximum of 1,000 segments."
+rules	DRR-CUS-17	DR-CUS-2	open	salla	a condition type a group holds in one store's answer which the create operation's note does not list: latest_purchase
+rules	DRR-EXT-4	DR-EXT-2	varies	salla,zid	the platform's own payments and an outside gateway exclude each other (Zid: except Tamara and Tabby)
+rules	DRR-EXT-5	DR-EXT-2	open	salla	one gateway's link requires another's (K net tap requires Tap; cancelling Tap cancels it)
+rules	DRR-EXT-6	DR-EXT-2	established	zid,bigcommerce	an outside gateway is offered, or open, by the merchant's country
+rules	DRR-EXT-7	DR-EXT-2	open	zid	a provider's gateway error answers with an error code from the platform's list
+rules	DRR-EXT-17	DR-EXT-2	open	bigcommerce	the platform's payments API processes payments only through gateways on its list of compatible gateways
+rules	DRR-EXT-16	DR-EXT-2	inferred	woocommerce,bigcommerce	the providers the platform suggests to a store depend on its country
+rules	DRR-EXT-46	DR-EXT-2	open	bigcommerce	the token that authorizes processing a payment through the platform's payments API is created by the platform, not by the payment provider
+rules	DRR-EXT-10	DR-EXT-3	open	zid	a payment constraint names at most 3 payment options
+rules	DRR-EXT-20	DR-EXT-3	open	bigcommerce	a store-level API account's token and scopes can't be changed once created
+rules	DRR-EXT-23	DR-EXT-4	varies	salla,zid	subscriptions are removed in bulk: Salla all those to one URL; Zid all those of one subscriber
+rules	DRR-EXT-24	DR-EXT-4	open	bigcommerce	an app's subscriptions are deleted when the app is uninstalled
+rules	DRR-EXT-26	DR-EXT-4	disputed	salla	the destination must accept the platform's request: Salla's create operation says POST, its update operation PUT
+rules	DRR-EXT-28	DR-EXT-4	open	zid	conditions are accepted only for some events
+rules	DRR-EXT-29	DR-EXT-4	disputed	zid	a broken subscription is recovered: the page says with a new target URL the partner provides; the operation says by updating to the URL currently configured for the application
+rules	DRR-EXT-37	DR-EXT-5	open	zid	the review approves the scopes an app selects, each with its justification (Shopify: DRR-EXT-19)
+rules	DRR-EXT-38	DR-EXT-5	open	zid	an app is activated only after any required plan is paid through the platform
+rules	DRR-EXT-39	DR-EXT-5	open	zid	the platform records the installation during the token exchange, whatever the app's own setup
+rules	DRR-EXT-40	DR-EXT-5	open	zid	an app never asks the merchant for the platform's tokens, keys, secrets or passwords
+rules	DRR-EXT-41	DR-EXT-5	open	zid	a private app is installed only by the stores granted access
+rules	DRR-EXT-42	DR-EXT-5	open	salla	an app's settings are replaced whole: a key left out becomes null
+rules	DRR-EXT-43	DR-EXT-5	open	salla	the merchant can rate an app only 14 days after installing it
+rules	DRR-EXT-44	DR-EXT-5	open	salla	an app is published only once its developer's identity is verified
+rules	DRR-EXT-45	DR-EXT-5	open	bigcommerce	an app's type is set by how it authenticates (single-click or connector)
+rules	DRR-EXT-47	DR-EXT-5	open	bigcommerce	an API account's scopes are limited to the privileges its tasks need (BigCommerce states it as best practice, not as a requirement)
+rules	DRR-EXT-48	DR-EXT-5	open	bigcommerce	account-level API credentials reach every store of the account, not only the store signed in when they were created
+rules	DRR-INV-1	DR-INV-1	open	salla	Salla: a variant's own stock quantity is updated only where the store does not manage products by branch
+rules	DRR-INV-2	DR-INV-1	varies	salla,woocommerce	when stock reaches a threshold the item shows out of stock; Salla: at a branch, and new orders are disabled; WooCommerce: store-wide, with an email, leaving existing in-stock items as they are
+rules	DRR-INV-3	DR-INV-1	open	salla	Salla: the inventory-management feature's config holds allow_negative_quantities: false in two captures; what it governs is not stated
+rules	DRR-INV-9	DR-INV-1	open	bigcommerce	BigCommerce: by default, the storefront and its location queries take stock levels from the default location only; an item out of stock there is out of stock on the storefront even with stock at other locations (stock summed across locations is DRT-INV-9, by request)
+rules	DRR-INV-4	DR-INV-2	established	salla,zid	a place in Saudi Arabia needs its short national address
+rules	DRR-INV-5	DR-INV-2	open	salla	Salla: once multi-warehouse management is on, only Salla's support can turn it off
+rules	DRR-INV-6	DR-INV-3	open	salla	Salla: lowering a quantity requires a reason
+rules	DRR-INV-7	DR-INV-3	varies	salla,bigcommerce	concurrent changes to stock: BigCommerce handles them one by one in a strict order, to avoid overselling; Salla recommends increment and decrement over overwrite for concurrency
+rules	DRR-INV-8	DR-INV-3	open	bigcommerce	BigCommerce: an inventory adjustment does not change the product's modified time
+rules	DRR-MKS-2	DR-MKS-1	open	bigcommerce	each country sold to, set up as its own storefront channel, has its own payment methods
+rules	DRR-MKS-9	DR-MKS-1	open	salla	what a market can be made for: a country, a region or a city the store targets; the help names the Gulf states' countries and regions for customizing one
+rules	DRR-MKS-10	DR-MKS-1	varies	salla,zid	how many markets a store may have: Salla, one store's feature entry with a limit of 10 (what the limit counts is not described); Zid by plan, one default market on the first plan, a default and a new one on the second, five on the professional plan, and one store on the Professional package shows the active markets policy enabled with a limit of 5
+rules	DRR-MKS-15	DR-MKS-1	open	salla	with tax calculated by market country (DRT-MKS-12), each market has one country only
+rules	DRR-MKS-19	DR-MKS-3	open	salla	where the market has its own domain and the redirection setting is on, a visitor from the market's country is sent to the market's domain; where the market has no domain of its own or the setting is off, to the store's main domain
+rules	DRR-MKS-20	DR-MKS-3	open	salla	the domains page labels connecting an outside domain Required for markets; which connection method the label qualifies is not stated
+rules	DRR-MKS-21	DR-MKS-3	open	bigcommerce	each storefront can have up to 5 locales
+rules	DRR-MKT-3	DR-MKT-1	open	salla	the order in which offers and coupons apply to a cart (Salla: offers by priority, the most recent first by default; coupons before offers, except fixed-price offers; coupons in a fixed order of kinds: vouchers, abandoned-cart coupons, general fixed-amount and percentage coupons, highest first, then loyalty coupons)
+rules	DRR-MKT-5	DR-MKT-1	varies	salla,zid	how a discount's conditions are met (Salla: all of them, and the offer applies each time they are; Zid: all, any or none, as the discount sets)
+rules	DRR-MKT-6	DR-MKT-1	open	salla	a coupon applies with an offer only where the offer's settings allow it
+rules	DRR-MKT-7	DR-MKT-1	open	salla	a change to offer priority applies to new orders only
+rules	DRR-MKT-8	DR-MKT-1	open	salla	multiple coupons, once enabled, can't be turned off from the dashboard
+rules	DRR-MKT-9	DR-MKT-1	open	salla	a coupon's expiry date must be "at least one day later than today"
+rules	DRR-MKT-10	DR-MKT-1	open	zid	a coupon whose state, such as expired, prevents it can no longer be managed or modified
+rules	DRR-MKT-11	DR-MKT-1	varies	salla,zid,woocommerce	what free shipping requires (WooCommerce: a free shipping method may require a valid free shipping coupon, a minimum order amount, either, or both; Salla: rules the store sets; Zid: an automatic free shipping and delivery discount, by plan)
+rules	DRR-MKT-12	DR-MKT-1	open	bigcommerce	a recommended bound on active promotions and on rules per promotion
+rules	DRR-MKT-14	DR-MKT-1	varies	salla,zid	special, conditional and tiered offers, and automatic discounts, by plan (Salla: Plus, Pro and Special; Zid: automatic discounts on online payment on Rise, several discounts at checkout on Growth, one store's)
+rules	DRR-MKT-15	DR-MKT-1	inferred	salla,zid	bank or card offers, by plan (Salla: Special and Pro; Zid: Professional, one store's)
+rules	DRR-MKT-16	DR-MKT-1	open	salla	a group coupon's suffix may hold no spaces or numbers
+rules	DRR-ORD-3	DR-ORD-1	open	woocommerce	setting an order paid moves it to processing and reduces stock
+rules	DRR-ORD-4	DR-ORD-1	open	zid	unpaid groups the payment statuses pending, refunded and voided
+rules	DRR-ORD-5	DR-ORD-1	open	zid	a marketplace's commission is present on the order only when the order came through a marketplace
+rules	DRR-ORD-12	DR-ORD-1	open	zid	moving an order to ready hands it to an integrated carrier, naming the pickup place; once shipped that way it cannot go back to new
+rules	DRR-ORD-13	DR-ORD-1	open	woocommerce	an unpaid pending order is cancelled when the store's stock-holding time runs out
+rules	DRR-ORD-14	DR-ORD-1	open	woocommerce	an order whose payment a fraud rule blocks is not charged and stays awaiting payment (WooPayments)
+rules	DRR-ORD-15	DR-ORD-1	open	salla	an order paid by bank transfer or cash on delivery is placed under review; an order paid online is placed under review, or completed where the store's setting says so
+rules	DRR-ORD-16	DR-ORD-1	open	salla	a customer may edit an order only while it is pending review, and only once
+rules	DRR-ORD-17	DR-ORD-1	open	salla	a customer may cancel an order before it is processed, within a time the store sets
+rules	DRR-ORD-36	DR-ORD-1	open	zid	a cancellation reason is required when an order from a marketplace is cancelled
+rules	DRR-ORD-35	DR-ORD-1	open	salla	cash on delivery is unavailable for an order that has no shipping data
+rules	DRR-ORD-517	DR-ORD-10	open	salla	an order is assigned to a carrier by the store's carrier priority
+rules	DRR-ORD-520	DR-ORD-10	open	bigcommerce	the platform uses valid cached rates and does not call the carrier
+rules	DRR-ORD-521	DR-ORD-10	open	zid	shipping and fulfilment apps must be public
+rules	DRR-ORD-522	DR-ORD-10	open	salla	a custom carrier's prices follow the merchant's contract with the carrier
+rules	DRR-ORD-523	DR-ORD-10	open	zid	a merchant linking its own carrier contract pays the platform a service fee per shipment
+rules	DRR-ORD-525	DR-ORD-10	open	salla	carriers are activated in the store automatically; the merchant can adjust the shipping prices buyers see
+rules	DRR-ORD-527	DR-ORD-10	open	zid	the platform's shipping service gives the merchant several carriers; its fees and settlements are taken from the merchant's wallet
+rules	DRR-ORD-19	DR-ORD-2	open	woocommerce	a cart line's quantity is held within its product's limits
+rules	DRR-ORD-20	DR-ORD-3	open	bigcommerce	a cart is abandoned after a stated time without change
+rules	DRR-ORD-21	DR-ORD-3	open	zid	a product is reserved for 30 minutes once the buyer reaches the card payment page
+rules	DRR-ORD-24	DR-ORD-3	open	salla	a guest's email is checked against disposable addresses and the store's blacklist
+rules	DRR-ORD-25	DR-ORD-3	open	woocommerce	a cart of free products with no shipping cost needs no payment
+rules	DRR-ORD-504	DR-ORD-4	open	salla	Salla: a warehouse is assigned by the buyer's city when the order is marked completed, where the store sets it
+rules	DRR-ORD-524	DR-ORD-4	open	zid	stock is withdrawn from the first warehouse in the store's priority, then from the next in order, and the waybill is issued from one warehouse
+rules	DRR-ORD-526	DR-ORD-4	open	salla	where the store enables it, products without stock limits are taken from the default warehouse
+rules	DRR-ORD-505	DR-ORD-5	open	salla	a pending shipment is generated when the order is created; a new shipment may replace it
+rules	DRR-ORD-506	DR-ORD-5	open	salla	a return shipment names the shipment it returns; a branch origin names its branch
+rules	DRR-ORD-507	DR-ORD-5	open	salla	the national address fields are required only for addresses in Saudi Arabia
+rules	DRR-ORD-509	DR-ORD-5	open	zid	when an order is ready, the carriers linked to the platform are told it is ready for pickup from the warehouse
+rules	DRR-ORD-528	DR-ORD-5	open	zid	the carrier measures the shipment's actual and volumetric weight, the shipment is updated from its measures, and the platform updates the shipment's cost and deducts the difference from the merchant's wallet
+rules	DRR-ORD-510	DR-ORD-6	open	zid	a return label's cost is taken from the platform wallet, and up to 7 boxes of the order can be returned
+rules	DRR-ORD-511	DR-ORD-6	open	zid	only some carriers support returns, each by branch drop-off
+rules	DRR-ORD-512	DR-ORD-6	open	zid	a return label means the return waybill exported from the merchant's own carrier, not from the platform
+rules	DRR-ORD-513	DR-ORD-6	open	woocommerce	a withdrawal request that matches an order adds an order note and an inbox notification
+rules	DRR-ORD-530	DR-ORD-6	open	bigcommerce	the default return reasons and actions are translated per storefront; customised ones are not
+rules	DRR-ORD-30	DR-ORD-7	open	zid	an order request can be validated before it is submitted
+rules	DRR-ORD-31	DR-ORD-8	open	salla	an invoice is created when the order's status becomes completed or restored
+rules	DRR-ORD-32	DR-ORD-8	open	zid	a credit or debit note is issued when an order is cancelled or changed
+rules	DRR-ORD-33	DR-ORD-8	open	zid	the original invoice stays unchanged; the notes are linked to it
+rules	DRR-ORD-34	DR-ORD-8	open	zid	the credit and debit notes are not sent to the customers of a store whose VAT settings are on
+rules	DRR-ORD-515	DR-ORD-9	open	zid	activating a country's currency activates shipping to it
+rules	DRR-ORD-516	DR-ORD-9	open	salla	a route's priority orders route selection, lower numbers first
+rules	DRR-PAY-2	DR-PAY-1	inferred	salla,zid	a refund can be made only within a period after the purchase
+rules	DRR-PAY-4	DR-PAY-1	open	zid	the refund's method follows the order's payment method
+rules	DRR-PAY-5	DR-PAY-1	open	salla	a refund of a pay-later payment is taken from the provider, not from the platform's balance
+rules	DRR-PAY-7	DR-PAY-1	open	woocommerce	a refund is recorded with or without returning the money through the provider
+rules	DRR-PAY-59	DR-PAY-1	open	bigcommerce	a transaction recorded for a payment taken outside the platform names its provider only if the provider is configured, for the order's channel and currency, when the transaction is recorded
+rules	DRR-PAY-9	DR-PAY-2	established	salla,zid	cash on delivery under the platform's own shipping service is transferred to the merchant
+rules	DRR-PAY-10	DR-PAY-2	open	salla	cash on delivery under the merchant's own carrier contract is settled between the merchant and the carrier, outside the platform
+rules	DRR-PAY-11	DR-PAY-2	open	zid	under the platform's cash-on-delivery service, the merchant takes no amount directly from carriers or buyers, and returns any it receives
+rules	DRR-PAY-12	DR-PAY-2	established	salla,zid	a bank transfer is paid by the buyer into the merchant's own bank account, shown at checkout
+rules	DRR-PAY-16	DR-PAY-2	open	salla	withdrawing the store balance needs the store's verification
+rules	DRR-PAY-17	DR-PAY-2	open	salla	a daily limit on the wallet (what it limits, the answer does not state)
+rules	DRR-PAY-18	DR-PAY-2	open	salla	only a dropshipping app may hold an amount of the merchant's wallet for settlement
+rules	DRR-PAY-64	DR-PAY-2	open	woocommerce	a negative balance is recovered by debiting the merchant's bank account
+rules	DRR-PAY-19	DR-PAY-3	open	salla	the payout cycle depends on the store's plan
+rules	DRR-PAY-20	DR-PAY-3	disputed	salla,zid	payouts are made on set days of the week
+rules	DRR-PAY-55	DR-PAY-3	open	salla	a payout is made only once the amount due reaches 100 Saudi riyals
+rules	DRR-PAY-56	DR-PAY-3	open	zid	a payout is made once the collected amount passes one Kuwaiti dinar
+rules	DRR-PAY-22	DR-PAY-3	open	salla	in the UAE, payouts are made on Thursdays once the balance passes 250 AED
+rules	DRR-PAY-23	DR-PAY-3	disputed	salla	in Kuwait, payouts are made the next working day, those due Thursday to Saturday on Sunday; the same page states both a minimum of one dinar and no minimum
+rules	DRR-PAY-24	DR-PAY-3	inferred	zid,woocommerce	a payment waits a set time before it is paid out
+rules	DRR-PAY-25	DR-PAY-3	varies	salla,zid	cash-on-delivery proceeds are transferred on their own schedule (Salla: to the merchant; Zid: to the merchant's wallet)
+rules	DRR-PAY-26	DR-PAY-3	established	salla,zid,woocommerce	a payout waits on the review or verification of the store
+rules	DRR-PAY-27	DR-PAY-3	varies	salla,zid	payouts go to the bank details given at the store's verification or registration
+rules	DRR-PAY-28	DR-PAY-3	open	zid	payouts stop, for review, on accounts that receive large sums from abroad
+rules	DRR-PAY-29	DR-PAY-3	open	woocommerce	a payout the merchant asks for outside the schedule, with its own minimum per currency
+rules	DRR-PAY-30	DR-PAY-3	inferred	woocommerce,bigcommerce	a first payout waits for a waiting period to end
+rules	DRR-PAY-31	DR-PAY-3	open	salla	payments are settled and transferred under the payment services contract signed at verification
+rules	DRR-PAY-32	DR-PAY-3	open	salla	a pay-later provider pays the merchant itself, under their agreement
+rules	DRR-PAY-68	DR-PAY-3	open	woocommerce	the balance is held until a payout bank account is added and made the default
+rules	DRR-PAY-71	DR-PAY-3	open	woocommerce	after the merchant leaves the platform's payments service, the remaining balance is still paid out on the usual schedule
+rules	DRR-PAY-72	DR-PAY-3	open	woocommerce	a payment in a currency that no payout account takes is converted to the default currency and paid to the default account
+rules	DRR-PAY-36	DR-PAY-4	open	salla	no platform commission on the merchant's sales; beside it, the same platform names a purchase-experience fee in its electronic and cash-on-delivery fees, whose payee is not stated
+rules	DRR-PAY-38	DR-PAY-4	open	zid	the platform may change its commission on payments at any time
+rules	DRR-PAY-39	DR-PAY-4	open	zid	the merchant does not pass the payment fees on to the cardholder
+rules	DRR-PAY-41	DR-PAY-4	open	zid	a fixed fee on each payout, with an exception by bank
+rules	DRR-PAY-42	DR-PAY-4	inferred	salla,zid	the cash-on-delivery fee is taken from the collected amounts before they are paid out
+rules	DRR-PAY-44	DR-PAY-4	open	salla	the platform deducts its commission before settling with a carrier
+rules	DRR-PAY-49	DR-PAY-4	open	salla	a pay-later provider's fees to the merchant are set by their own agreement
+rules	DRR-PAY-77	DR-PAY-4	open	woocommerce	the processing fee is not returned when the payment is refunded
+rules	DRR-PAY-82	DR-PAY-4	open	bigcommerce	the buyer pays a conversion fee, outside the platform, where the currency shown and the currency charged differ
+rules	DRR-PAY-90	DR-PAY-4	open	bigcommerce	an app's charges go on the platform's own invoice to the merchant (BigCommerce's Unified Billing) only for a partner with approved status
+rules	DRR-PAY-50	DR-PAY-5	established	salla,zid	the currency shown to the buyer follows the buyer's location, not the store's default (Zid: a feature whose entry names the plans it is on: starter, launch, growth, pro)
+rules	DRR-PAY-53	DR-PAY-5	varies	zid,woocommerce	changing the store's currency converts its prices at the rate of that moment
+rules	DRR-PAY-54	DR-PAY-5	open	zid	where the store's, the order's and the delivery address's currencies differ, a partner converts the order total
+rules	DRR-PAY-88	DR-PAY-5	open	woocommerce	a store has one base currency
+rules	DRR-PAY-89	DR-PAY-5	open	bigcommerce	selling in more than one currency needs a payment gateway compatible with several currencies; the store's default currency can use any gateway
+rules	DRR-STO-3	DR-STO-1	open	zid	a commercial registration is required only to connect the store to payment gateways
+rules	DRR-STO-4	DR-STO-1	open	zid	only those permitted to make and receive payments in their own country may subscribe to the platform's payments
+rules	DRR-STO-5	DR-STO-1	open	zid	one published product matching the business's activity before the payments activation request
+rules	DRR-STO-6	DR-STO-1	open	salla	verification names the beneficial owners and the managers, a manager even at 0% ownership
+rules	DRR-STO-7	DR-STO-1	open	salla	an individual verifies with the owner's freelance document, for Saudi citizens only
+rules	DRR-STO-20	DR-STO-3	open	zid	at the high security level, a member idle for half an hour is signed out, and may sign in from one browser only
+rules	DRR-STO-22	DR-STO-4	open	salla	creating roles is available only on some plans
+rules	DRR-STO-24	DR-STO-4	open	zid	all permissions are tied to the user's role
+rules	DRR-STO-26	DR-STO-4	open	salla	a role's view of orders can be limited by order status, branch or warehouse, country, city, market or sales channel
+rules	DRR-STO-27	DR-STO-4	open	salla	a role can be limited to creating draft orders only, to editing orders into given statuses, or to editing given parts of an order
+rules	DRR-STO-28	DR-STO-4	open	salla	a role's view of products can be limited by product status, pinned products, category, brand, branch or warehouse, or product type
+rules	DRR-STO-29	DR-STO-4	open	salla	a role can be denied access to the control panel
+rules	DRR-STO-30	DR-STO-4	open	woocommerce	the shop manager may edit only users whose role is customer (a filter can change the list)
+rules	DRR-STO-31	DR-STO-4	open	bigcommerce	each user has an account of their own, with permissions limited to their areas of responsibility (the platform's guidance)
+rules	DRR-STO-34	DR-STO-5	open	salla	the user's accounts are merged under one email, signing in to the last store visited
+rules	DRR-STO-35	DR-STO-5	open	bigcommerce	every account has an Account Administrators group; store owners and account admins stay in it to keep account-level permissions
+actors	DRA-CAT-2	DR-CAT-1	open	zid	outside party accepts some digital products after evaluating the kind of product
+actors	DRA-CAT-4	DR-CAT-1	open	bigcommerce	buyer gets product pricing on a BigCommerce-hosted storefront, through the REST Storefront API
+actors	DRA-CHN-2	DR-CHN-1	inferred	zid,bigcommerce	merchant creates or activates a channel (DR-CHN-1)
+actors	DRA-CNT-4	DR-CNT-1	open	bigcommerce	outside party a carrier service receives a product's or variant's custom fields in a rate request
+actors	DRA-CNT-10	DR-CNT-1	open	bigcommerce	merchant creates an order's custom field value in the control panel (BigCommerce: an order metafield)
+actors	DRA-CNT-11	DR-CNT-1	open	bigcommerce	app creates an order's custom field value through an app or the API (BigCommerce: an order metafield)
+actors	DRA-CUS-2	DR-CUS-1	open	salla	platform flags a customer as non-serious, from customers' data across its stores
+actors	DRA-CUS-3	DR-CUS-1	open	bigcommerce	platform forwards a shopper's request about their personal data to the merchant, and does not act on it
+actors	DRA-CUS-5	DR-CUS-1	open	woocommerce	platform WooCommerce: registers personal-data exporters and erasers for a customer's data, orders, downloads and payment tokens
+actors	DRA-CUS-6	DR-CUS-1	open	bigcommerce	buyer sets the shopper's cookie consent preferences on a BigCommerce-hosted storefront, through the REST Storefront API
+actors	DRA-CUS-7	DR-CUS-2	open	bigcommerce	app reads and changes customer segments through the segmentation endpoints
+actors	DRA-EXT-3	DR-EXT-3	varies	salla,zid,bigcommerce	app reads the store's payment methods or options
+actors	DRA-EXT-6	DR-EXT-3	open	salla	app reads or writes the instant settlements: amounts a dropshipping app holds from the merchant's wallet for settlement
+actors	DRA-EXT-16	DR-EXT-3	inferred	salla,zid	staff manages the bank account money is paid to (Zid: edits the IBAN)
+actors	DRA-EXT-18	DR-EXT-3	inferred	salla,zid	staff manages payment restrictions
+actors	DRA-EXT-20	DR-EXT-3	open	woocommerce	merchant generates an API key on the store and enters it in the outside service, which then authenticates its calls with it
+actors	DRA-EXT-22	DR-EXT-4	open	salla	partner regenerates the secret its app's deliveries are verified with
+actors	DRA-EXT-24	DR-EXT-5	open	salla	merchant reauthorizes an installed app, granting it a new token
+actors	DRA-EXT-29	DR-EXT-5	inferred	salla,zid	app reads or writes categories (DR-CAT-4) and brands (DR-CAT-7)
+actors	DRA-EXT-48	DR-EXT-5	inferred	salla,bigcommerce	app reads or writes order transactions, DR-PAY-1 (Salla's transactions.read is DRA-EXT-4)
+actors	DRA-EXT-49	DR-EXT-5	varies	salla,zid,bigcommerce	app reads the store's information and settings, or writes them (DR-STO-2, DR-CFG-1)
+actors	DRA-EXT-50	DR-EXT-5	inferred	salla,zid	app reads the store's taxes or VAT settings (no record of this round holds them)
+actors	DRA-EXT-51	DR-EXT-5	open	salla	app reads subscriptions (Salla's own name; the delivery doesn't say whose)
+actors	DRA-EXT-52	DR-EXT-5	varies	salla,zid,bigcommerce	app reads, creates, updates or deletes the store's webhook subscriptions, DR-EXT-4
+actors	DRA-EXT-53	DR-EXT-5	open	bigcommerce	app manages app extensions in the control panel (BigCommerce's own name); requires an app-level API account
+actors	DRA-EXT-54	DR-EXT-5	open	salla	app keeps its access to the store while the merchant is away (Salla's own name)
+actors	DRA-EXT-59	DR-EXT-5	open	salla	app reads or writes shipping (Salla's own name for the area; it does not say which of DR-ORD-5, DR-ORD-9 or DR-ORD-10 it gates)
+actors	DRA-EXT-60	DR-EXT-5	open	bigcommerce	app signs customers in to the storefront (DR-CUS-1)
+actors	DRA-EXT-61	DR-EXT-5	open	bigcommerce	app creates payment access tokens and processes payments (DR-PAY-1)
+actors	DRA-EXT-62	DR-EXT-5	open	bigcommerce	app reads the account's details and the stores associated with it (DR-STO-5, DR-STO-2)
+actors	DRA-EXT-63	DR-EXT-5	open	bigcommerce	app reads the apps associated with the account (DR-EXT-5)
+actors	DRA-EXT-64	DR-EXT-5	open	bigcommerce	app reads or cancels the subscriptions associated with the account (DR-CFG-2; BigCommerce's own name: Account Subscriptions)
+actors	DRA-EXT-65	DR-EXT-5	open	bigcommerce	app reads, adds, updates or removes the account's users (DR-STO-3)
+actors	DRA-EXT-66	DR-EXT-5	open	zid	app reads the store's business and legal data (DR-STO-1)
+actors	DRA-EXT-67	DR-EXT-5	open	zid	app reads the signed-in user's own identity or profile (DR-STO-3)
+actors	DRA-EXT-68	DR-EXT-5	open	zid	app reads an order's credit notes (DR-ORD-8)
+actors	DRA-EXT-70	DR-EXT-5	open	bigcommerce	app creates or manages custom fields (DR-CNT-1; BigCommerce's own name: metafields), its own or all of the store's, and sets which API account owns them
+actors	DRA-INV-2	DR-INV-1	open	salla	buyer Salla: an unpaid order reserves stock, and an order created through the store decreases it, logged with user type customer
+actors	DRA-INV-3	DR-INV-1	open	salla	platform Salla: stock is returned when an unpaid order is cancelled, logged with user type system
+actors	DRA-INV-4	DR-INV-3	open	zid	staff Zid: stock is adjusted from the merchant dashboard, its log naming the dashboard as the channel
+actors	DRA-INV-5	DR-INV-3	open	zid	staff Zid: creates, approves and receives a transfer, each recorded by name and time
+actors	DRA-INV-6	DR-INV-3	open	zid	staff Zid: starts a count, recorded by user
+actors	DRA-MKS-2	DR-MKS-1	open	salla	buyer selects the market on a first visit, or switches it, where the store's setting lets the buyer (DRT-MKS-10)
+actors	DRA-MKS-3	DR-MKS-2	open	bigcommerce	app creates and manages price lists through the Price List API
+actors	DRA-MKT-2	DR-MKT-1	open	bigcommerce	staff changes a promotion's priority or end date, disables it or deletes it (DR-MKT-1)
+actors	DRA-MKT-3	DR-MKT-1	open	salla	app sets a special offer's status (DR-MKT-1)
+actors	DRA-ORD-3	DR-ORD-1	open	zid,bigcommerce	buyer places an order from the storefront
+actors	DRA-ORD-4	DR-ORD-1	open	zid,bigcommerce	merchant creates an order from the dashboard
+actors	DRA-ORD-5	DR-ORD-1	established	salla,woocommerce	buyer cancels an order
+actors	DRA-ORD-6	DR-ORD-1	open	woocommerce	merchant cancels an order
+actors	DRA-ORD-8	DR-ORD-1	established	salla,zid	outside party moves the order's status as the shipment moves
+actors	DRA-ORD-9	DR-ORD-1	open	woocommerce	platform cancels an unpaid pending order when the stock-holding time runs out
+actors	DRA-ORD-511	DR-ORD-10	open	zid	merchant assigns the order's shipping method by hand, where the order states the merchant must
+actors	DRA-ORD-505	DR-ORD-5	open	salla	outside party the carrier updates the shipment (Salla: its first update fires shipment.created)
+actors	DRA-ORD-12	DR-ORD-7	open	zid	partner creates an order on behalf of a merchant
+actors	DRA-PAY-1	DR-PAY-1	inferred	salla,bigcommerce	app refunds, voids or reverses a transaction, in full or in part, naming the amount and currency
+actors	DRA-PAY-17	DR-PAY-1	open	bigcommerce	merchant issues a refund in the admin, through the refunds API, or at the payment gateway directly
+actors	DRA-PAY-3	DR-PAY-2	open	salla	app changes the status and the amount of an amount it holds from the merchant's wallet
+actors	DRA-PAY-4	DR-PAY-2	open	salla	merchant authorizes the platform to transfer the amounts of its dealings inside a partner's app, by installing the app
+actors	DRA-PAY-5	DR-PAY-2	open	salla	staff manages the wallet
+actors	DRA-PAY-6	DR-PAY-3	open	salla	merchant chooses the payout cycle
+actors	DRA-PAY-10	DR-PAY-4	open	salla	partner renews an app add-on subscription it bills externally, each cycle
+actors	DRA-PAY-11	DR-PAY-5	open	salla	buyer chooses, among the store's currencies, the one prices are shown in
+actors	DRA-PAY-16	DR-PAY-5	open	bigcommerce	staff adds a currency payments are taken in, in the control panel only (it cannot be created through the API)
+actors	DRA-STO-2	DR-STO-1	inferred	salla,zid	outside party a government identity service verifies the store owner
+actors	DRA-STO-3	DR-STO-1	open	zid	outside party the identity verification request is made in the service provider's name
+actors	DRA-STO-9	DR-STO-3	open	salla	platform the platform's support team gets temporary access to the store when the merchant asks for help
+actors	DRA-STO-125	DR-STO-3	open	bigcommerce	merchant enables MCP on a store, which only the store owner may do
+actors	DRA-STO-13	DR-STO-4	open	salla	staff views only the orders assigned to them (DR-ORD-1)
+actors	DRA-STO-14	DR-STO-4	open	salla	staff views the orders in a given status, one permission for each status (DR-ORD-1)
+actors	DRA-STO-15	DR-STO-4	inferred	salla,zid,woocommerce	staff creates orders (DR-ORD-1)
+actors	DRA-STO-17	DR-STO-4	inferred	salla,zid	staff changes an order's status (DR-ORD-1)
+actors	DRA-STO-18	DR-STO-4	inferred	salla,zid	staff views or manages the order statuses the store defines, and their messages (DR-ORD-1)
+actors	DRA-STO-22	DR-STO-4	open	woocommerce	staff manages the terms (taxonomies) of the order post type (DR-ORD-1)
+actors	DRA-STO-23	DR-STO-4	open	salla	staff assigns orders to staff members, by hand or automatically (DR-ORD-1, DR-STO-3)
+actors	DRA-STO-26	DR-STO-4	open	zid	staff prints orders (DR-ORD-1)
+actors	DRA-STO-27	DR-STO-4	open	salla	staff is notified of orders, or of the orders assigned to them (DR-ORD-1)
+actors	DRA-STO-28	DR-STO-4	open	zid	staff requests a payment link for the amount due after an order is edited (DR-ORD-1)
+actors	DRA-STO-29	DR-STO-4	open	zid	staff edits an order's point-of-sale payment method (DR-ORD-1)
+actors	DRA-STO-32	DR-STO-4	open	zid	staff views the orders' customers' data from marketplaces (DR-CUS-1)
+actors	DRA-STO-35	DR-STO-4	open	zid	staff views the platform shipping service's shipments, prints their waybills or exports them (DR-ORD-5)
+actors	DRA-STO-36	DR-STO-4	open	salla	staff manages the shipment history (DR-ORD-5)
+actors	DRA-STO-39	DR-STO-4	open	zid	staff exports abandoned carts (DR-ORD-3)
+actors	DRA-STO-40	DR-STO-4	disputed	zid	staff views or manages the automatic messages sent for abandoned carts (DR-ORD-3)
+actors	DRA-STO-45	DR-STO-4	open	zid	staff views or manages the invoice settings and the point of sale's invoice templates (DR-ORD-8)
+actors	DRA-STO-47	DR-STO-4	open	zid	staff views or manages the platform shipping service, its services and its settings (DR-ORD-10)
+actors	DRA-STO-54	DR-STO-4	open	salla	staff sets the order in which products are listed (DR-CAT-1)
+actors	DRA-STO-55	DR-STO-4	open	zid	staff browses deleted products (DR-CAT-1)
+actors	DRA-STO-56	DR-STO-4	inferred	salla,zid,woocommerce	staff manages product categories (DR-CAT-4)
+actors	DRA-STO-57	DR-STO-4	inferred	salla,zid	staff views or manages brands (DR-CAT-7)
+actors	DRA-STO-59	DR-STO-4	inferred	salla,zid	staff views the record of quantity changes (DR-INV-3)
+actors	DRA-STO-68	DR-STO-4	open	salla	staff blocks or approves customers (DR-CUS-1)
+actors	DRA-STO-80	DR-STO-4	inferred	salla,zid	staff views or manages the store's languages and currencies (DR-CFG-1)
+actors	DRA-STO-82	DR-STO-4	open	salla	staff manages the stock settings (DR-CFG-1)
+actors	DRA-STO-89	DR-STO-4	inferred	salla,zid	staff views or edits the store's information and its social media accounts (DR-STO-2)
+actors	DRA-STO-90	DR-STO-4	open	zid	staff manages the store's working times, which can close the store for a time (DR-STO-2)
+actors	DRA-STO-91	DR-STO-4	open	salla	staff manages the business platform's certificate (DR-STO-1)
+actors	DRA-STO-92	DR-STO-4	varies	salla,zid	staff manages the account's settings (DR-STO-3); on Salla, also deletes the store (DR-STO-2)
+actors	DRA-STO-101	DR-STO-4	open	zid	staff views or manages staff notifications (DR-STO-3)
+actors	DRA-STO-102	DR-STO-4	inferred	salla,zid	staff views or manages the point of sale's cashiers or employees (DR-STO-3)
+actors	DRA-STO-109	DR-STO-4	open	salla	staff manages webhooks (DR-EXT-4)
+actors	DRA-STO-112	DR-STO-4	open	zid	staff views or manages API integrations (DR-EXT-5)
+actors	DRA-STO-113	DR-STO-4	inferred	salla,zid	staff views the payment methods (DR-EXT-2)
+actors	DRA-STO-114	DR-STO-4	inferred	salla,zid	staff views the platform payments' transactions, or exports them (DR-PAY-1)
+actors	DRA-STO-116	DR-STO-4	open	zid	staff views or manages payment links (Zid: Payment Links; no record of this round holds them)
+actors	DRA-STO-117	DR-STO-4	open	zid	staff views, tops up, withdraws from, manages or exports the store's wallet (Zid: Wallet; no record of this round holds it)
+actors	DRA-STO-121	DR-STO-4	varies	salla,zid	staff views or manages automatic discounts, special offers or bundle offers (DR-MKT-1)
+actors	DRA-STO-123	DR-STO-4	open	zid	staff views or manages the orders' and products' settings (DR-CFG-1)
+actors	DRA-STO-124	DR-STO-4	open	zid	staff views the financial data of inventory counts (DR-INV-3; Zid's list names it Viewing Financial Data, under stocktaking)
+actors	DRA-STO-126	DR-STO-4	varies	salla,zid	staff views or manages custom fields (DR-CNT-1; Zid's own name: metafields; Salla: custom fields, and the registration form's fields, the customer's custom fields of DRF-CUS-30)

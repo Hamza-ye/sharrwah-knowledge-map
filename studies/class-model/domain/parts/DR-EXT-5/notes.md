@@ -124,12 +124,11 @@ How scopes are requested, granted, changed and revoked:
 - Storefront tokens let an outside client read the storefront's data: Shopify's `StorefrontAccessToken` with its unauthenticated scopes (DRA-EXT-27, DRA-EXT-55, DRF-EXT-36), BigCommerce's storefront, private and customer impersonation tokens (DRA-EXT-27). Shopify's customer account scopes let an app act for the signed-in buyer (DRA-EXT-56).
 
 Rows whose status is open:
-- fields: DRF-EXT-26, DRF-EXT-28, DRF-EXT-32 to DRF-EXT-36;
-- states: DRS-EXT-12 to DRS-EXT-16;
-- events: DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRE-EXT-30;
-- extensions: DRX-EXT-15;
-- rules: DRR-EXT-33 to DRR-EXT-45;
-- actors: DRA-EXT-24, DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-51, DRA-EXT-53 to DRA-EXT-68.
+- fields: DRF-EXT-26, DRF-EXT-33, DRF-EXT-34, DRF-EXT-35, DRF-EXT-36;
+- states: DRS-EXT-13, DRS-EXT-15;
+- events: DRE-EXT-26;
+- rules: DRR-EXT-33, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, DRR-EXT-37, DRR-EXT-39, DRR-EXT-40, DRR-EXT-42;
+- actors: DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43, DRA-EXT-45, DRA-EXT-46, DRA-EXT-47, DRA-EXT-51, DRA-EXT-55, DRA-EXT-56, DRA-EXT-57, DRA-EXT-58, DRA-EXT-59, DRA-EXT-60, DRA-EXT-61, DRA-EXT-62, DRA-EXT-63, DRA-EXT-64, DRA-EXT-66, DRA-EXT-68.
 
 All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` group lacks Salla. Capture would close each.
 
@@ -140,7 +139,7 @@ All but DRR-EXT-33 are held by one platform. DRR-EXT-33's `declared meaning` gro
 
 ## Class items Shopify alone holds
 
-18: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55 to DRA-EXT-58. Salla alone holds DRF-EXT-28, DRF-EXT-32, DRS-EXT-12 to DRS-EXT-16, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42 to DRR-EXT-44, DRA-EXT-24, DRA-EXT-51, DRA-EXT-54, DRA-EXT-59; Zid alone DRE-EXT-30, DRX-EXT-15, DRR-EXT-37 to DRR-EXT-41, DRA-EXT-66 to DRA-EXT-68; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRR-EXT-45, DRA-EXT-53, DRA-EXT-60 to DRA-EXT-65.
+18: DRF-EXT-26, DRF-EXT-33, DRF-EXT-36, DRR-EXT-34, DRR-EXT-35, DRR-EXT-36, and the scope rows DRA-EXT-32, DRA-EXT-35, DRA-EXT-37, DRA-EXT-43 to DRA-EXT-47, DRA-EXT-55 to DRA-EXT-58. Salla alone holds DRS-EXT-13, DRS-EXT-15, DRE-EXT-25, DRE-EXT-26, DRE-EXT-29, DRR-EXT-42, DRA-EXT-51, DRA-EXT-59; Zid alone DRE-EXT-30, DRR-EXT-37, DRR-EXT-39, DRR-EXT-40, DRA-EXT-66, DRA-EXT-68; WooCommerce alone DRF-EXT-34, DRF-EXT-35; BigCommerce alone DRA-EXT-60 to DRA-EXT-64. Read again for Shopify, these now have Shopify as a second holder: DRF-EXT-28, DRF-EXT-32, DRS-EXT-12, DRS-EXT-14, DRS-EXT-16, DRR-EXT-44, DRA-EXT-24 and DRA-EXT-54 beside Salla; DRX-EXT-15, DRR-EXT-41 and DRA-EXT-67 beside Zid; DRA-EXT-65 beside BigCommerce; read again later, DRR-EXT-43 beside Salla, DRR-EXT-38 beside Zid, and DRR-EXT-45, DRR-EXT-48 and DRA-EXT-53 beside BigCommerce, each meaning differing.
 
 ## Extract rows left at their keys
 
@@ -201,4 +200,9 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - New rules, BigCommerce alone: DRR-EXT-47 (each API account's scopes limited to its tasks' needs, stated as best practice; BC-S-0307), DRR-EXT-48 (account-level credentials reach every store of the account; BC-S-0301).
 - The leftover: DRA-EXT-69, `write_own_subscription_contracts`, which pausing or activating a subscription contract (DR-CAT-6) requires, beside the user's `manage_orders_information` (DRA-STO-16). It is not in the Dev Dashboard's scope list; it is cited at the two mutations' access lines (dev-access-lines), stated on a page. `read_own_subscription_contracts`, required by the subscription topics, stays at WebhookSubscriptionTopic's values, which DR-CAT-6's events cite.
 - The records added this round (the custom field and the custom record type of `DR-run-cnt.md`, DR-MKT-1, DR-MKT-2, DR-CHN-1, DR-CHN-2): DRA-EXT-44 now holds the discount and code scopes of Salla (specialoffers.*, and marketing.*, which its coupon operations require), Zid (its five coupon and bundle-offer scopes) and BigCommerce (store_v2_marketing and its read-only scope), its action naming DR-MKT-1 and DR-MKT-2; DRA-EXT-30 adds BigCommerce's two read-only channel scopes and names DR-CHN-1 and DR-CHN-2; DRA-EXT-70 (new) holds BigCommerce's three metafield scopes for the custom field record of `DR-run-cnt.md`; DRA-EXT-71 (new) Shopify's four metaobject scopes for its custom record type record. Left at their keys still: Salla `metadata.*` (countries, currencies and languages, not custom data), and the scopes the earlier notes name, less those now written (Salla 16, Zid 8, BigCommerce 19, Shopify 49).
-- New rows whose status is open: DRR-EXT-47, DRR-EXT-48, DRA-EXT-69, DRA-EXT-70, DRA-EXT-71.
+- New rows whose status is open: DRR-EXT-47, DRA-EXT-69, DRA-EXT-70, DRA-EXT-71.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-LOY-002`: held by DRA-EXT-47 (Q3 rows SEL-02).

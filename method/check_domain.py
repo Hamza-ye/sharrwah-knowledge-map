@@ -20,8 +20,8 @@ It checks:
 - the status: the merged files are what the parts merge to, each row's status as domain_merge.compute_status()
   computes it; `established` only where one group of the basis, of standard, link or declared meaning, names two or
   more holders counted within their role (the domain folder's roles.tsv, read by domain_merge.read_roles(): a holder
-  outside its role's witnesses, and not meeting its exception, is not counted), Salla or Zid among them wherever either
-  holds it, none absent from its list, and meanings `same`; each row whose status the role rule changes is a NOTE (its
+  outside its role's witnesses, and not meeting its exception, is not counted, nor one realized through an extension
+  or outside the platform), none absent from its list, and meanings `same`; each row whose status the role rule changes is a NOTE (its
   id, the status without the roles and with them, the holder not counted), as the merge prints it; a
   basis of `role` groups alone never established; `meanings` required, and a basis given, wherever two or more platforms
   hold it, and refused where fewer than two do, but for `conflict` on one holder whose evidence cites two or more of its
@@ -76,7 +76,7 @@ It checks:
   founder rows are "on a hub capability" and which register rows' cap_ids meet a record's the files do not say (the
   registers hold no cap_ids, the founder rows name none), so those keys are checked where written, not required.
 """
-import collections, csv, json, os, re, sys
+import collections, csv, glob, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -87,6 +87,7 @@ ROOT = M.ROOT
 csv.field_size_limit(10**9)
 OPEN_WORDS = re.compile(r"\b(open|unknown|unclear|undecided|not known)\b", re.I)
 ANY_ID = re.compile(r"\bDR[FSEXTRA]?-[A-Z]{3}-\d+\b")
+ID_RANGE = re.compile(r"\b(DR[FSEXTRA]?-[A-Z]{3})-(\d+) to \1-(\d+)\b")     # "DRS-MKS-6 to DRS-MKS-10" names those between
 CAP = re.compile(r"^CM-[A-Z][A-Z0-9]{2}-\d{3}$")  # the area may hold a digit: CM-B2B-003
 
 
@@ -110,17 +111,16 @@ def evidence_entries(v):
 
 def established_ok(r, roles=None):
     """The condition for `established`, checked apart from compute_status(): one group of the basis, of standard, link
-    or declared meaning, names two or more holders counted within their role (domain_merge.counted_holders), Salla or Zid
-    among them wherever either holds the item; none is absent from its list; meanings same."""
+    or declared meaning, names two or more holders counted within their role (domain_merge.counted_holders); none is
+    absent from its list; meanings same."""
     how, holders, absent = M.presence(r)
     groups = M.basis_groups(r.get("basis"))
     if how is None or groups is None or absent or r.get("meanings") != "same":
         return False
     holders = M.counted_holders(r, holders, roles)[0]
-    regional = {p for p in ("salla", "zid") if p in holders}
     for b, ps in groups:
         named = {p for p in ps if p in holders}
-        if b in M.ALIGNING and len(named) >= 2 and (not regional or named & regional):
+        if b in M.ALIGNING and len(named) >= 2:
             return True
     return False
 
@@ -234,7 +234,10 @@ def check_notes(path, status):
         if not s or s.startswith("#") and not OPEN_WORDS.search(s):
             continue
         found = ANY_ID.findall(s)
-        for i in found:
+        named = list(found)
+        for pre, lo, hi in ID_RANGE.findall(s):      # a range names each row between its ends that a row holds
+            found += [f"{pre}-{n}" for n in range(int(lo) + 1, int(hi)) if f"{pre}-{n}" in status]
+        for i in named:
             if i not in status:
                 problems.append(f"{os.path.relpath(path, ROOT)}: names {i}, which no row holds: {s[:100]!r}")
         if OPEN_WORDS.search(s):
@@ -367,6 +370,12 @@ def description(item, key, extracts, statements=None):
     own = ((text_of(v.get("description")) or text_of(v.get("title"))) if isinstance(v, dict) else "").strip()
     if own:
         return own
+    # a held page's own words: a Markdown page cited by lines whose text holds the item verbatim (the design, section 3,
+    # declared meaning: "both platforms' own descriptions are quoted in the row"; inspection of step 6's first part)
+    # A phrase of the page, cited as the item, is the platform's own prose, as a statement's phrase is (below)
+    if (isinstance(v, str) and k["path"].endswith(".md") and K.LINES.match(k["loc"] or "") and item.strip()
+            and item.strip() in v):
+        return item.strip()
     if not k["inside"] and (item, member_of(k)) in extracts and K.check_key({"item": item, "key": key})[0]:
         return extracts[(item, member_of(k))].strip()    # a member's own row, where the key cites its whole row
     if is_statement_key(key, statements) and K.source_kind(k, item) == "list" and K.check_list(item, v, k)[0]:
@@ -745,7 +754,11 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
     for pl in M.PLATFORMS:
         c = M.cell(r.get(pl, ""))
         if c is None:
-            p.append(f"{where}: {pl}'s cell is not `<value> | <how held>` with a how held of {M.HOW_HELD}")
+            p.append(f"{where}: {pl}'s cell is not `<value> | <how held>`, optionally ` | <how realized>`, with a how "
+                     f"held of {M.HOW_HELD} and a how realized of {M.REALIZED}")
+        elif M.realized(r.get(pl, "")) and c[1] not in M.PRESENT:
+            p.append(f"{where}: {pl}'s cell gives how it is realized ({M.realized(r.get(pl, ''))}) but is {c[1]}: only a "
+                     f"held cell is realized")
         cells[pl] = c
     if not (r["scope"] == "general" or re.match(r"^market:\S+$", r["scope"])):
         p.append(f"{where}: scope {r['scope']!r} is neither general nor market:<name>")
@@ -776,7 +789,7 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         p.append(f"{where}: two or more platforms hold it, and it gives no basis")
     if r.get("status") == "established" and not established_ok(r, roles):
         p.append(f"{where}: established, but no group of standard, link or declared meaning names two or more holders "
-                 f"counted within their role (roles.tsv), Salla or Zid among them where either holds it")
+                 f"counted within their role (roles.tsv)")
     if M.bases(r["basis"]) and set(M.bases(r["basis"])) == {"role"} and r.get("status") == "established":
         p.append(f"{where}: a row whose only basis is role is never established")
     if (r.get("status") == "open" or want == "open") and not r["closes_by"]:
@@ -838,6 +851,107 @@ def check_row(f, r, records, caps, cite, extracts=None, quotes=None, statements=
         p.append(f"{where}: basis declared meaning, but {pl} is held there only in an instance or a delivery "
                  f"({'; '.join(instances[pl])}), which has no description of its own: it goes in a group of its own "
                  f"(standard, link or role)")
+    return p
+
+
+# The migration's run logs (briefs/DR-run-shopify-not-held.md): one line per row read, checked against its cell.
+RUN_LOGS = "review/shopify-not-held-run*.tsv"           # one per part, in the domain folder
+RUN_LOG_COLUMNS = ["id", "outcome", "kind", "tree", "schema", "lookup", "found_by", "shopify_words", "note"]
+RUN_OUTCOMES = ["held as itself", "held another way", "held, no kind fits", "absent", "not held", "held in another row"]
+ANOTHER_ROW_KINDS = ["the same item", "a broader item", ""]     # "" only in parts logged before part 7
+ANOTHER_ROW_KIND_FROM = 7
+ROW_ID = re.compile(r"\bDR[A-Z]-[A-Z]{3}-\d+\b")     # a domain row's id, as a note names it
+ROUTE_RESULTS = ["found", "missed", "not read"]
+FOUND_BY = ["tree", "schema", "lookup", "other", "none"]
+# step 7's logs (briefs/DR-run-others-not-held.md): the other platforms' samples, one log per part, a platform a line;
+# a row may sit in two platforms' samples, so a line is the row and its platform
+OTHERS_RUN_LOGS = "review/others-not-held-run*.tsv"
+OTHERS_RUN_LOG_COLUMNS = ["id", "platform", "outcome", "kind", "guide", "reference", "search", "found_by", "words", "note"]
+OTHERS_PLATFORMS = ["salla", "zid", "woocommerce", "bigcommerce"]
+
+
+def check_run_log(path, every, reads, platform="shopify", only_ids=None, seen_ids=None):
+    """Problems of a run log: its columns and closed values, and each line against its row's cell: the outcome as the
+    cell holds it, the kind as its third part, a `not held` row's line in not-held-reads.tsv (`reads`, its ids), and
+    for `held in another row`, a cell left `not held` whose note names the row that holds Shopify's item."""
+    lines = rows_of(path)
+    if lines is None:
+        return []
+    step7 = os.path.basename(path).startswith("others-")       # step 7's log: a platform a line, the other platforms' route
+    want_cols = OTHERS_RUN_LOG_COLUMNS if step7 else RUN_LOG_COLUMNS
+    if lines and list(lines[0]) != want_cols:
+        return [f"{os.path.basename(path)}: its columns are not {want_cols}"]
+    route = ("guide", "reference", "search") if step7 else ("tree", "schema", "lookup")
+    found_by = list(route) + ["other", "none"]
+    rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
+    part_no = re.search(r"run(\d+)\.tsv$", os.path.basename(path))
+    later = not step7 and bool(part_no) and int(part_no.group(1)) >= 2   # Shopify's parts 2 on: the schema not a step
+    p, seen = [], set()
+    shop = platform
+    for x in lines:
+        if only_ids is not None and x["id"] not in only_ids:
+            continue
+        platform = x["platform"] if step7 else shop
+        where = f"{os.path.basename(path)} {x['id']}" + (f" {platform}" if step7 else "")
+        if step7 and platform not in OTHERS_PLATFORMS:
+            p.append(f"{where}: platform {platform!r} is not one of {OTHERS_PLATFORMS}"); continue
+        line_key = (x["id"], platform) if step7 else x["id"]
+        if line_key in seen or (seen_ids is not None and line_key in seen_ids):
+            p.append(f"{where}: written twice, in this log or another part's")
+        seen.add(line_key)
+        if seen_ids is not None:
+            seen_ids.add(line_key)
+        r = rows.get(x["id"])
+        if r is None:
+            p.append(f"{where}: no such row"); continue
+        for col, allowed in [("outcome", RUN_OUTCOMES)] + [(s, ROUTE_RESULTS) for s in route] + [("found_by", found_by)]:
+            if x[col] not in allowed:
+                p.append(f"{where}: {col} {x[col]!r} is not one of {allowed}")
+        v = r.get(platform, "")
+        c, real = M.cell(v), M.realized(v)
+        how = c[1] if c else None
+        want = {"held as itself": how in M.PRESENT and real is None,
+                "held another way": how in M.PRESENT and real is not None and real == x["kind"],
+                "held, no kind fits": how in M.PRESENT and real is None,
+                "absent": how == M.ABSENT,
+                "not held": how == "not held" and (x["id"], platform) in reads,
+                "held in another row": how == "not held"}.get(x["outcome"])
+        if want is False:
+            p.append(f"{where}: outcome {x['outcome']!r} (kind {x['kind']!r}) is not what its {platform} cell holds: {v!r}"
+                     + (" (or its not-held-reads.tsv line is missing)" if x["outcome"] == "not held" else ""))
+        if x["outcome"] == "held in another row":
+            # from part 7, whether Shopify's item is the row's own (the same item) or covers it with others (a broader item)
+            if x["kind"] not in ANOTHER_ROW_KINDS[:(2 if step7 or (part_no and int(part_no.group(1)) >= ANOTHER_ROW_KIND_FROM)
+                                                    else 3)]:
+                p.append(f"{where}: held in another row, kind {x['kind']!r} is not one of {ANOTHER_ROW_KINDS[:2]}")
+        elif (x["outcome"] == "held another way") != bool(x["kind"]):
+            p.append(f"{where}: a kind is given exactly for `held another way`")
+        steps = [s for s in route if x[s] == "found"]
+        first = steps[0] if steps else None
+        if x["outcome"] == "not held" and (steps or x["found_by"] != "none"):
+            p.append(f"{where}: logged not held, but a step found it or found_by is {x['found_by']!r}")
+        elif x["outcome"] == "held in another row":
+            # the item Shopify holds is written in another row (DR-domain.md, "One item, one part"): the note names it
+            if not (x["found_by"] == first or (not first and x["found_by"] in ("other", "none"))):
+                p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
+            others = [i for i in ROW_ID.findall(x["note"]) if i != x["id"] and i in rows]
+            if not any((M.cell(rows[i].get(platform, "")) or (None, None))[1] in M.PRESENT for i in others):
+                p.append(f"{where}: held in another row, but its note names no other row whose {platform} cell holds an item")
+        elif x["outcome"].startswith("held") and not (x["found_by"] == first or (x["found_by"] == "other" and not first)):
+            p.append(f"{where}: found_by {x['found_by']!r} is not the first step that found it ({first or 'none'})")
+        if x["outcome"] == "absent" and (steps or x["found_by"] != "none"):
+            p.append(f"{where}: logged absent, but a step found it or found_by is {x['found_by']!r}")
+        if later:
+            if x["schema"] != "not read":
+                p.append(f"{where}: the schema is not a step from part 2 on: it is `not read`, not {x['schema']!r}")
+        if later or step7:     # stop at the first find: a step after it is not read
+            order = ["tree", "lookup"] if later else list(route)
+            if x["found_by"] in order and any(x[s] != "not read" for s in order[order.index(x["found_by"]) + 1:]):
+                p.append(f"{where}: a step after the one that found it ({x['found_by']}) is read, not `not read`")
+        if x["outcome"] == "held, no kind fits":
+            groups = M.basis_groups(r.get("basis")) or []
+            if not any(b == "role" and ps == [platform] for b, ps in groups):
+                p.append(f"{where}: held, no kind fits, but {platform} is not in a `role` group of its own")
     return p
 
 
@@ -908,6 +1022,17 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
         problems += p + p2
         if missing and not complete:
             notes.append(f"{M.DEPENDS}: {len(missing)} architecture decisions have no row yet: {', '.join(missing)}")
+    part_ids = None if only is None else {r["id"] for f in M.ITEM_FILES for r in out[f]}
+    problems += check_not_held_reads(os.path.join(domain, NOT_HELD_READS), every,
+                                     required=None if only is None else set(), only_ids=part_ids)
+    read_rows = [x for f in sorted(glob.glob(os.path.join(domain, NOT_HELD_READS_GLOB))) for x in (rows_of(f) or [])]
+    reads = {(x["id"], x["platform"]) for x in read_rows}
+    logged = set()
+    for log in sorted(glob.glob(os.path.join(domain, RUN_LOGS))):
+        problems += check_run_log(log, every, reads, only_ids=part_ids, seen_ids=logged)
+    logged_others = set()
+    for log in sorted(glob.glob(os.path.join(domain, OTHERS_RUN_LOGS))):
+        problems += check_run_log(log, every, reads, only_ids=part_ids, seen_ids=logged_others)
     for r in out["references"]:
         problems += check_outside(f"references.tsv {r['reference']} {r['axis']} ({r.get('part', '')})", r, "references")
         if r["status"] not in M.STATUSES:
@@ -917,6 +1042,84 @@ def check(domain=M.DOMAIN, root=ROOT, cite=False, complete=False, only=None, mer
 
 complete_lists_override = None
 complete_mode = False
+
+# What was read before a cell was left "not held" (briefs/DR-domain-design.md, section 15, step 6a).
+NOT_HELD_READS = "review/not-held-reads.tsv"          # in the domain folder; part 1's, and each later part's beside
+NOT_HELD_READS_GLOB = "review/not-held-reads*.tsv"   # it (not-held-reads-part<N>.tsv), so agents at once never share one
+NOT_HELD_READS_COLUMNS = ["id", "platform", "read"]   # read: the places read, separated by " ; "
+# The platforms whose "not held" cells have all been read under step 6a: each such cell, in a row another platform
+# holds, needs a line. Empty until a platform's pass is done (the migration's steps 6 and 7).
+NOT_HELD_READ_PLATFORMS = set()
+
+
+OWN_CAPTURES = ("evidence/product-class/runs/", "evidence/product-class/blocked-evidence-founder/")   # pages captured
+
+
+def place_exists(s):
+    """Whether a place named as read exists: a key (domain_keys.parse_key) whose file is at its commit, or a path to a file
+    one of the evidence repositories holds at its HEAD. A folder is not a place read, nor a file of this repository
+    outside the platform pages its `evidence/` captured (OWN_CAPTURES), which CLAUDE.md counts among the evidence and
+    step 7's route for Zid and BigCommerce reads; its notes there (`to-save-*.md`, README.md) are not."""
+    s = s.strip()
+    k = K.parse_key(s)
+    own = "sharrwah-knowledge-map"
+    evidence = [r for r in K.REPOS if r != own] + [own]
+    tries = [(k["repo"], k["commit"] or "HEAD", k["path"])] if k else [(r, "HEAD", s) for r in evidence]
+    for repo, commit, path in tries:
+        where = K.REPOS.get(repo)
+        if not where or repo not in evidence or (repo == own and not path.startswith(OWN_CAPTURES)):
+            continue
+        if repo == "woocommerce-11.2.1":
+            if os.path.isfile(os.path.join(where, path)):
+                return True
+        elif os.path.isdir(where) and subprocess.run(["git", "-C", where, "cat-file", "-t", f"{commit}:{path}"],
+                                                     capture_output=True, text=True).stdout.strip() == "blob":
+            return True
+    return False
+
+
+def check_not_held_reads(path, every, required=None, only_ids=None):
+    """Problems of not-held-reads.tsv: each line names an item row and a platform whose cell is `not held`, with
+    places read that exist (a key, or a path a repository holds); no line twice; and, for each platform in `required`,
+    a line for every `not held` cell of a row that another platform holds. With `only_ids`, those rows' lines alone."""
+    required = NOT_HELD_READ_PLATFORMS if required is None else required
+    rows = {r["id"]: r for f in M.ITEM_FILES for r in every[f]}
+    paths = [path] if os.path.isfile(path) or not os.path.isdir(os.path.dirname(path)) else []
+    paths += sorted(x for x in glob.glob(os.path.join(os.path.dirname(path), "not-held-reads*.tsv")) if x != path)
+    lines = []
+    for one in [x for x in paths if os.path.isfile(x)]:
+        got = rows_of(one) or []
+        if got and list(got[0]) != NOT_HELD_READS_COLUMNS:
+            return [f"{os.path.basename(one)}: its columns are not {NOT_HELD_READS_COLUMNS}"]
+        lines += got
+    if not paths or not any(os.path.isfile(x) for x in paths):
+        return [f"{NOT_HELD_READS}: missing"] if required else []
+    p, seen = [], set()
+    if only_ids is not None:
+        lines = [x for x in lines if x["id"] in only_ids]
+    for x in lines:
+        where = f"{NOT_HELD_READS} {x['id']} {x['platform']}"
+        if (x["id"], x["platform"]) in seen:
+            p.append(f"{where}: written twice")
+        seen.add((x["id"], x["platform"]))
+        r = rows.get(x["id"])
+        c = M.cell(r.get(x["platform"], "")) if r and x["platform"] in M.PLATFORMS else None
+        if r is None or x["platform"] not in M.PLATFORMS:
+            p.append(f"{where}: no such row or platform")
+        elif c is None or c[1] != "not held":
+            p.append(f"{where}: its cell is not `not held`")
+        places = [s for s in x["read"].split(" ; ") if s.strip()]
+        if not places:
+            p.append(f"{where}: names no place read")
+        for s in places:
+            if not place_exists(s):
+                p.append(f"{where}: {s.strip()!r} is not a key or a path any repository holds")
+    for pl in sorted(required):
+        for i, r in rows.items():
+            how, holders, _ = M.presence(r)
+            if how and how.get(pl) == "not held" and holders and (i, pl) not in seen:
+                p.append(f"{NOT_HELD_READS}: {i} {pl} is `not held` in a row another platform holds, with no line")
+    return p
 
 
 def main(argv):

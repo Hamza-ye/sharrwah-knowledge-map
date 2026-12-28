@@ -24,7 +24,7 @@ CM-ACC-001 (the store owner: DRF-STO-19, DRA-STO-7, DRR-STO-17, DRE-STO-2), CM-S
 
 - **Root types:** Shopify `StaffMember`; Salla `GET /users` `Employees`; Zid the store manager's profile (`GET /v1/managers/account/profile`: "This operation is exclusively for users with the Manager role (Store Owner, Store Moderator)"); WooCommerce the WordPress user (`users/me`, its `id`, seen in an instance); BigCommerce the control panel user ("A user is an account that can sign in to the BigCommerce control panel for an account or store."). `declared meaning: shopify, zid, bigcommerce`, `role: salla, woocommerce` (Salla's `Employees` object and WooCommerce's instance carry no description of their own), meanings `same`.
 - **`declared meaning` groups:** DRF-STO-19 (`differ`: Shopify "Whether the staff member is the shop owner.", a flag on each staff member; Salla "`user` can be an admin, as a the owner of the store, while `team` can be referred to employees", the type of the user who authorized an app, which covers an admin and not only the owner; Zid by `role`, its `store.owner` slug seen in an instance); DRF-STO-21 (`same`: Shopify "Whether the staff member is active."; Salla "Value can either be `active` or `suspended`"; Zid by `role`); DRR-STO-21 (`same`: Shopify "You are responsible for keeping your password secure."; Zid ZD-S-0902, the account holder protects the account with a strong password).
-- **`role` groups:** DRF-STO-22 and DRF-STO-23 (`same`: a role and a set of permissions on the user, no shared description); DRF-STO-26 (`same`: Salla's `two_fa_status` and Zid's `has_authenticator`, instances); DRR-STO-18 (`differ`: Shopify and Zid bound staff accounts by plan, Salla sells more users for extra fees); DRR-STO-19 (`differ`: Shopify requires the second factor for its payments, Salla at every sign-in); DRA-STO-8 (`differ`: who sets a third party's access differs, below).
+- **`role` groups:** DRF-STO-22 and DRF-STO-23 (`same`: a role and a set of permissions on the user, no shared description); DRF-STO-26 (`differ` since step 6, Shopify's required secure sign-in beside Salla's `two_fa_status` and Zid's `has_authenticator`, instances); DRR-STO-18 (`differ`: Shopify and Zid bound staff accounts by plan, Salla sells more users for extra fees); DRR-STO-19 (`differ`: Shopify requires the second factor for its payments, Salla at every sign-in); DRA-STO-8 (`differ`: who sets a third party's access differs, below).
 - **Not paired by name:** the platform's support team's access (DRA-STO-9, Salla; its permission row DRA-STO-100) is kept apart from a partner's access (DRA-STO-8): a different party receives it.
 - Shopify's `AccountType` values `COLLABORATOR`, `COLLABORATOR_TEAM_MEMBER` and `SAML` are kinds of account, not states, and stay at their keys.
 
@@ -37,9 +37,9 @@ CM-ACC-001 (the store owner: DRF-STO-19, DRA-STO-7, DRR-STO-17, DRE-STO-2), CM-S
 - Zid: the store owner has the highest level of access, creates accounts for other staff and assigns their permissions, and other staff hold the permissions the owner grants them (page 003, L21 and L22; DRA-STO-104's Zid cell).
 - Salla: the owner changing is an event (DRE-STO-2). What a Salla owner can do that staff with every permission can't: not stated in these rows.
 
-**Question 3 (the staff member's part).** Staff accounts hold an account type and states (DRF-STO-20; DRS-STO-10 to DRS-STO-16), whether active (DRF-STO-21), a role (DRF-STO-22) and permissions (DRF-STO-23), the stores they can sign in to (DRF-STO-24, Salla), whether they count toward the user limit (DRF-STO-25, Zid), and a second sign-in factor (DRF-STO-26). The number of accounts is bounded by plan (DRR-STO-18). Roles and permissions are answered in DR-STO-4's notes.
+**Question 3 (the staff member's part).** Staff accounts hold an account type and states (DRF-STO-20; DRS-STO-10 to DRS-STO-16), whether active (DRF-STO-21), a role (DRF-STO-22) and permissions (DRF-STO-23), the stores they can sign in to (DRF-STO-24, Salla, Shopify), whether they count toward the user limit (DRF-STO-25, Zid; Shopify computes it from the user's type), and a second sign-in factor (DRF-STO-26). The number of accounts is bounded by plan (DRR-STO-18). Roles and permissions are answered in DR-STO-4's notes.
 
-Open rows: DRA-STO-7, DRA-STO-9, DRE-STO-2, DRF-STO-20, DRF-STO-24, DRF-STO-25, DRR-STO-17, DRR-STO-20, DRS-STO-10, DRS-STO-11, DRS-STO-12, DRS-STO-13, DRS-STO-14, DRS-STO-15, DRS-STO-16.
+Open rows: DRA-STO-7, DRA-STO-9, DRF-STO-20, DRR-STO-17, DRS-STO-10, DRS-STO-11, DRS-STO-12, DRS-STO-13, DRS-STO-14, DRS-STO-15.
 
 ## Where "not stated" is written
 
@@ -67,4 +67,13 @@ As `review/sto-ext-corrections.tsv` lists them:
 A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRA-STO-125 (new): only the store owner enables MCP on a store (BigCommerce, BC-S-0344), which this record's notes named as uncited.
-- New rows whose status is open: DRA-STO-125.
+- New rows: DRA-STO-125, its Shopify cell from the agentic storefronts page (store owner, or two staff permissions).
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **cap_ids:** unchanged. The review counts CM-STF-006 among the capabilities this file says the record serves; this file says the record does not serve it (sales credited to staff are a field of the order).
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-AIA-005`: held by DRA-STO-125 (MCP placed on CM-AIA-005 by the review of the held pass, STATE.md) (Q3 rows AIA-02).

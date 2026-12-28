@@ -16,7 +16,7 @@ CM-SHP-009 (the shipment), CM-SHP-002 (the label: DRF-ORD-525, DRS-ORD-525, DRT-
 ## Counts
 
 - Rows: 1 record, 17 fields, 11 states, 11 events, 1 extension point, 9 settings, 6 rules, 2 actors (after the corrections: DRT-ORD-526, DRT-ORD-527, DRT-ORD-530, DRT-ORD-531 and DRR-ORD-528 added).
-- Class items Shopify alone holds: 13 (DRF-ORD-517, DRF-ORD-522, DRS-ORD-516, DRS-ORD-518, DRS-ORD-524, DRS-ORD-525, DRS-ORD-526, DRE-ORD-528 to DRE-ORD-531, DRR-ORD-508, DRA-ORD-506). Salla alone holds 15 (DRF-ORD-520, DRF-ORD-527 to DRF-ORD-532, DRS-ORD-520, DRS-ORD-523, DRE-ORD-521, DRE-ORD-524, DRE-ORD-525, DRE-ORD-527, DRX-ORD-503, and the settings and rules named below).
+- Class items Shopify alone holds: 13 (DRF-ORD-517, DRF-ORD-522, DRS-ORD-516, DRS-ORD-518, DRS-ORD-524, DRS-ORD-525, DRS-ORD-526, DRE-ORD-528 to DRE-ORD-531, DRR-ORD-508, DRA-ORD-506). Salla alone held 15 before Shopify's re-read of 27 December, which added Shopify to DRE-ORD-527 (fulfillments/update, elsewhere in its model) and DRT-ORD-505 (Shopify Flow's label action, an extension it names) (DRF-ORD-520, DRF-ORD-527 to DRF-ORD-532, DRS-ORD-520, DRS-ORD-523, DRE-ORD-521, DRE-ORD-524, DRE-ORD-525, DRE-ORD-527, DRX-ORD-503, and the settings and rules named below).
 - Extract rows cited here: 74. Left at their keys: Salla's address sub-fields (`ship_to.*`, `ship_from.*`), package sub-fields, weights, timestamps, pagination and error components; the instance fields of `GET api.salla.dev/admin/v2/shipments` beyond those cited (amounts, exchange rate, `is_bullet_delivery`, `is_mahly_express`, `shipping_profile`); `shipments-history` (amount per label, `shipment_type`, `action_type`); Shopify's `FulfillmentEvent` place fields, `FulfillmentLineItem` amounts and `FulfillmentOriginAddress`; every delivery payload field below its root.
 
 ## Readings, for the review
@@ -86,3 +86,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 
 - WooCommerce's fulfilments are in `src/` (OrderFulfillmentsRestController and the v4 fulfilments schema), outside the REST controllers list. Filled from them, `role`: DRF-ORD-516 (entity_type and entity_id, under the order's route), DRF-ORD-521 (shipping_provider) and DRF-ORD-523 (tracking_number, tracking_url), both from the controller's tracking-number lookup, read as the fulfilment's carrier and tracking (a reading). DRF-ORD-524 to DRF-ORD-526 stay `not held`: no `src/` controller holds them.
 - Label rule: Salla moves to `role` in DRF-ORD-524 and DRF-ORD-525, established to inferred.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-NTF-001`: held by DRT-ORD-507 (Q3 rows NTF-01).

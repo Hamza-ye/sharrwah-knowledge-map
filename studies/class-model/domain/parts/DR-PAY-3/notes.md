@@ -106,7 +106,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
   - a reserve on the balance, at Shopify and Zid, and at WooCommerce applied by Stripe (DRR-PAY-14).
 - **After leaving the platform's payments:** WooCommerce still pays out the remaining balance on schedule (DRR-PAY-71).
 - **States:** scheduled, submitted to the bank (deprecated in the schema), paid, failed, and canceled by the platform (DRS-PAY-17, DRS-PAY-28, DRS-PAY-18 to DRS-PAY-20). A failed payout carries its reason at WooCommerce (DRF-PAY-65). Zid's deposit names its invoice (DRF-PAY-67).
-- Open on question 4: DRF-PAY-34, DRF-PAY-63, DRF-PAY-64, DRF-PAY-65, DRF-PAY-66, DRF-PAY-67, DRF-PAY-68, DRR-PAY-19, DRR-PAY-22, DRR-PAY-28, DRR-PAY-29, DRR-PAY-31, DRR-PAY-55, DRR-PAY-56, DRR-PAY-67, DRR-PAY-68, DRR-PAY-70, DRR-PAY-71, DRR-PAY-72, DRS-PAY-11, DRS-PAY-17, DRS-PAY-19, DRS-PAY-20 and DRS-PAY-28.
+- Open on question 4: DRF-PAY-34, DRF-PAY-66, DRR-PAY-19, DRR-PAY-29, DRR-PAY-55, DRR-PAY-56, DRR-PAY-67, DRR-PAY-70, DRS-PAY-11, DRS-PAY-17, DRS-PAY-19, DRS-PAY-20 and DRS-PAY-28.
 - Disputed on question 4: DRR-PAY-20 and DRR-PAY-23.
 - BigCommerce: its payouts appear only in its rules (DRR-PAY-15, DRR-PAY-30, DRR-PAY-69) and its bank account step (DRT-PAY-5). No BigCommerce payout record, schedule or state is cited; its statements on payouts in its Money Dashboard have no cite key (below).
 
@@ -129,3 +129,7 @@ None beyond those in the notes of DR-PAY-2 (among them, from the added pass, the
 A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - Label rule: DRF-PAY-33 Shopify moves to `role`, established to inferred.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRA-PAY-7** is now the one row for viewing payouts under a staff permission: Shopify's `VIEW_PAYOUTS` ("View payouts") moved here from DR-EXT-3, whose payout row is removed, beside Zid's `zidpay.view.deposits` and `list.zidpay.deposits`. `role: shopify, zid`, `same` (a reading: permission labels declare no meaning to join on).

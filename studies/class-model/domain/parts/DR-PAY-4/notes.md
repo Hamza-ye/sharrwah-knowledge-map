@@ -108,7 +108,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 - **Currency conversion:** a rate the payment side applies (DRR-PAY-52), the gain or loss it makes on a transaction (DRF-PAY-54), a conversion fee on the merchant at Shopify and WooCommerce (DRR-PAY-81), and at BigCommerce a fee the buyer pays outside the platform (DRR-PAY-82).
 - **Not a charge on the merchant:** Salla's subscription charge (`POST /admin/v2/subscriptions/{subscription_id}/charge`) is the buyer's recurring payment, so it is not among these charges.
 - **Shopify's other movement types:** shipping label adjustments, customs duty, import tax, referral fees and others are left at their keys.
-- Open on question 5: DRF-PAY-44, DRF-PAY-73, DRA-PAY-8, DRA-PAY-10, DRS-PAY-21, DRR-PAY-35, DRR-PAY-36, DRR-PAY-38, DRR-PAY-39, DRR-PAY-41, DRR-PAY-44, DRR-PAY-49, DRR-PAY-75, DRR-PAY-77, DRR-PAY-82, DRR-PAY-83 and DRF-PAY-54.
+- Open on question 5: DRF-PAY-44, DRA-PAY-8, DRA-PAY-10, DRS-PAY-21, DRR-PAY-35, DRR-PAY-36, DRR-PAY-39, DRR-PAY-44, DRR-PAY-75, DRR-PAY-83 and DRF-PAY-54.
 
 ## What the evidence did not allow
 
@@ -136,4 +136,4 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - DRF-PAY-74: Salla stays `not held`: the Merchant API's operations do not list the platform's fees to the merchant.
 - Label rule: Shopify moves to `role` in DRF-PAY-39 (established to inferred) and DRF-PAY-45.
 - DRR-PAY-90 (new): Unified Billing needs a partner with approved status (BC-S-0174).
-- New rows whose status is open: DRR-PAY-90.
+- New row DRR-PAY-90 now has a Shopify holder; the merge computes its status.

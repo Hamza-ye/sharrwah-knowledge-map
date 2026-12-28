@@ -262,12 +262,14 @@ def json_file(repo, commit, path):
     return json.loads(show(repo, commit, path))
 
 
+@lru_cache(maxsize=4096)
 def view_rows(path):
     """Whether an observed-sh .jsonl file is a view (its rows are cited by their `at`): the meta.json of its folder, or
     of a folder above it within its structure (product-taxonomy's categories/<vertical>.jsonl), names it under
-    view.rows by its path from there."""
+    view.rows by its path from there. A structure held in one folder with no label (structures/shopify/admin-router)
+    is its own folder."""
     folder = os.path.dirname(path)
-    while folder.count("/") >= 3:                      # structures/<platform>/<structure>/<label>, at the highest
+    while folder.count("/") >= 2:                      # structures/<platform>/<structure>[/<label>], at the highest
         meta = os.path.join(REPOS["observed-sh"], folder, "meta.json")
         if os.path.isfile(meta):
             rows = (json.load(open(meta, encoding="utf-8")).get("view") or {}).get("rows") or {}

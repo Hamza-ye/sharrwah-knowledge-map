@@ -1,8 +1,10 @@
 # Tests method/domain_merge.py and method/check_domain.py (studies/class-model/briefs/DR-domain-design.md, sections 3 and
 # 6, and section 4, step 7) on made-up part folders in a temporary domain folder, whose evidence keys cite the held
 # sources at the repositories' commits. Each test names the rule; the ones marked MUST FAIL break one.
+# The decision links and the decisions they name are a fixture too (decision_root): neither architecture/plan.md nor
+# architecture/depends.tsv is read from the working tree.
 # Run: python3 -I method/test_domain_check.py
-import os, shutil, sys, tempfile
+import atexit, os, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import domain_merge as M
 import check_domain as C
@@ -18,6 +20,67 @@ def check(name, got, want):
 
 def has(problems, text):
     return any(text in p for p in problems)
+
+
+# The decisions a link may name, in a fixture tree of the shapes check_domain.decision_keys reads: founder-decisions.tsv
+# (founder:<date> <question>), a subject's register (its ids) and an architecture plan whose first decisions
+# (arch:first-<n>) and section 7's rulings (arch:ruling:<heading>) completeness requires. The tree also holds the
+# merged capabilities, copied as they are, the one other file the check reads from its root.
+FOUNDER_COLUMNS = ["date", "gate", "question", "decision", "basis"]
+FOUNDER_ROW = {"date": "2026-10-25", "gate": "G1", "question": "Decision 1: a fixture's question?",
+               "decision": "a fixture's decision", "basis": "this test"}
+FOUNDER_KEY = f"founder:{FOUNDER_ROW['date']} {FOUNDER_ROW['question']}"
+REGISTER_COLUMNS = ["id", "kind", "vp_id", "question", "answer", "drivers", "evidence", "alternatives", "trade_off",
+                    "rationale_at", "status", "reopens_when"]
+RULINGS = ["A fixture's first ruling", "A fixture's second ruling"]
+PLAN = f"""# An architecture plan (a test fixture)
+
+## 3. What comes first
+
+**The decisions that cut across every area come first,** in the fixture's order:
+1. the first cross-cutting decision;
+2. the second;
+3. the third, which the fixture's payout status binds;
+4. the fourth.
+
+## 7. What this plan decides
+
+### {RULINGS[0]}
+
+The ruling's text.
+
+### {RULINGS[1]}
+
+The ruling's text.
+
+## Sources
+"""
+REQUIRED = {f"arch:first-{n}" for n in range(1, 5)} | {f"arch:ruling:{h}" for h in RULINGS}
+
+
+def write_decisions(root, plan=True):
+    """The fixture tree at `root`; with plan False, no architecture/ at all."""
+    M.write_tsv(os.path.join(root, "founder-decisions.tsv"), FOUNDER_COLUMNS, [FOUNDER_ROW])
+    M.write_tsv(os.path.join(root, "studies", "subjects", "S-02", "register.tsv"), REGISTER_COLUMNS,
+                [{"id": "S02-R1", "kind": "driver", "question": "a fixture's register question"}])
+    caps = os.path.join("studies", "class-model", "merged", "capabilities.tsv")
+    os.makedirs(os.path.dirname(os.path.join(root, caps)), exist_ok=True)
+    shutil.copy(os.path.join(M.ROOT, caps), os.path.join(root, caps))
+    if plan:
+        os.makedirs(os.path.join(root, "architecture"), exist_ok=True)
+        open(os.path.join(root, "architecture", "plan.md"), "w", encoding="utf-8").write(PLAN)
+
+
+_ROOT = []
+
+
+def decision_root():
+    """The fixture tree, with its plan: made once, removed at exit."""
+    if not _ROOT:
+        _ROOT.append(tempfile.mkdtemp(prefix="decisions-"))
+        atexit.register(shutil.rmtree, _ROOT[0], True)
+        write_decisions(_ROOT[0])
+    return _ROOT[0]
 
 
 ADMIN = "structures/shopify/admin-graphql-schema/2026-10/items.jsonl"
@@ -82,9 +145,12 @@ def fixture(domain):
         ],
     }
     write_part(domain, "DR-PAY-1", files)
-    # the decision links, outside the domain's folder (architecture/depends.tsv): never a part's file
+    # the decision links, outside the domain's folder (architecture/depends.tsv): never a part's file. One row for each
+    # decision the fixture tree's plan requires, and a founder row's link, as the trace's keys were
     files["depends"] = [{"decision_key": k, "domain_id": "DRF-PAY-1" if k == "arch:first-3" else "none",
-                         "rests_as": "binds" if k == "arch:first-3" else ""} for k in sorted(C.decision_keys()[1])]
+                         "rests_as": "binds" if k == "arch:first-3" else ""}
+                        for k in sorted(C.decision_keys(decision_root())[1])]
+    files["depends"].append({"decision_key": FOUNDER_KEY, "domain_id": "DR-PAY-1", "rests_as": "reads"})
     write_depends(domain, files["depends"])
     open(os.path.join(domain, "parts", "DR-PAY-1", "notes.md"), "w").write(
         "# Notes\n\nThe payout threshold, DRF-PAY-3, is open until a capture.\n\nDRF-PAY-1 is held by two platforms.\n")
@@ -100,12 +166,24 @@ def write_depends(domain, rows):
     M.write_tsv(depends_path(domain), M.DEPENDS_COLUMNS, rows)
 
 
-def run(domain, **kw):
+def merge_written(domain):
+    """The merge, its files written into the domain unless it refuses; returns its problems."""
     out, mp = M.merge(domain)
     if not mp:
         for f in M.FILES:
             M.write_tsv(os.path.join(domain, f + ".tsv"), M.merged_head(f), out[f])
-    problems, notes = C.check(domain, depends=depends_path(domain), **kw)
+    return mp
+
+
+def whole(domain, **kw):
+    """(problems, notes) of the whole domain's check: its links read from the test's file, its decisions from the
+    fixture tree."""
+    return C.check(domain, **{"root": decision_root(), "depends": depends_path(domain), **kw})
+
+
+def run(domain, **kw):
+    mp = merge_written(domain)
+    problems, notes = whole(domain, **kw)
     return mp, problems
 
 
@@ -158,7 +236,7 @@ def first_run_fixes():
     check("MUST FAIL (DRC-15): closes_by naming Sharrwah's decision fails the steering check",
           bool(out(r(rule="x", closes_by="Sharrwah's decision"))), True)
     check("MUST FAIL (DRC-15): Sharrwah's decision is no closes_by value",
-          ("Sharrwah's decision" in M.CLOSES_BY, M.CLOSES_BY), (False, ["capture", "law", "market practice"]))
+          ("Sharrwah's decision" in M.CLOSES_BY, M.CLOSES_BY), (False, ["capture", "law"]))
     check("closes_by capture passes the steering check", out(r(rule="x", closes_by="capture")), [])
     check("MUST FAIL: settled_when naming Sharrwah", bool(out(r(rule="x", settled_when="when Sharrwah picks"))), True)
     check("an evidence item in a platform's cell is the platform's words (a list's country)",
@@ -227,6 +305,15 @@ def first_run_fixes():
               has(problems, "the rule quotes 'paid out on Fridays only': the quoted text is not found verbatim"), True)
         os.remove(os.path.join(d, "parts", "DR-PAY-1", "rules.tsv"))
 
+        # a range of ids in notes.md names every row between its ends (part 5 of step 6 found the gap)
+        with tempfile.TemporaryDirectory() as nt:
+            nf = os.path.join(nt, "notes.md")
+            st = {"DRS-MKS-6": "open", "DRS-MKS-7": "established", "DRS-MKS-8": "open"}
+            open(nf, "w").write("DRS-MKS-6 to DRS-MKS-8 are open.\n")
+            check("MUST FAIL: a range called open that holds an established row",
+                  has(C.check_notes(nf, st), "says DRS-MKS-7 is open"), True)
+            st["DRS-MKS-7"] = "open"
+            check("a range called open whose rows are all open: no problem", C.check_notes(nf, st), [])
         # 8, through the check: a row's own text and notes.md
         write_part(d, "DR-PAY-1", {"fields": [dict(files["fields"][0], shape="the shape Sharrwah needs")] + files["fields"][1:]})
         open(os.path.join(d, "parts", "DR-PAY-1", "notes.md"), "w").write("DRF-PAY-3 is open until Yemen's market is read.\n")
@@ -260,9 +347,198 @@ def main():
     check("a basis per holder group: two own descriptions agree, a third holder seen only in an instance by role: established",
           st(shopify=f"a | {S}", salla=f"b | {S}", zid=f"c | {I}", basis="declared meaning: shopify, salla; role: zid",
              meanings="same"), "established")
-    check("MUST NOT establish: the aligning group holds neither Salla nor Zid, though Salla holds it",
+    # The Salla-or-Zid guard is removed (briefs/DR-domain-design.md, section 15, 27 December): it had no measure behind
+    # it, and held 9 rows at open. This test enforced it until then, and now checks it is gone.
+    check("the aligning group holds neither Salla nor Zid, though Salla holds it by role: established (guard removed)",
           st(shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {S}",
-             basis="declared meaning: shopify, woocommerce; role: salla", meanings="same"), "open")
+             basis="declared meaning: shopify, woocommerce; role: salla", meanings="same"), "established")
+    # How a platform realizes an item it holds another way: a cell's optional third part (section 15).
+    E, X, OUT = "elsewhere in its model", "an extension it names", "outside the platform"
+    check("a realized cell parses as its value and how held, and gives how it is realized",
+          (M.cell(f"Order.taxLines | {S} | {E}"), M.realized(f"Order.taxLines | {S} | {E}")),
+          (("Order.taxLines", S), E))
+    check("MUST NOT read as realized: a last part that is not one of the kinds (a value holding ' | ')",
+          (M.cell(f"a | b | {S}"), M.realized(f"a | b | {S}")), (("a | b", S), None))
+    check("MUST NOT parse: a realization with no how held", M.cell(f"a | {E}"), None)
+    check("a holder realized elsewhere in its model counts toward established",
+          st(shopify=f"a | {S} | {E}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"),
+          "established")
+    check("MUST NOT establish: one of two holders realized through an extension it names",
+          st(shopify=f"a | {S} | {X}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"), "open")
+    check("MUST NOT establish: one of two holders realized outside the platform",
+          st(shopify=f"a | {S} | {OUT}", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"), "open")
+    check("MUST FAIL the check: a realized cell that is not held",
+          has(C.check_row("fields", row("fields", id="DRF-PAY-1", record="DR-PAY-1", shopify=f"- | not held | {E}"),
+                          {"DR-PAY-1"}, None, False), "only a held cell is realized"), True)
+    # The undoings the inspection found untested (inspection-DR3.md, DR3-8).
+    check("MUST NOT read as realized: any third part that is not one of the four kinds",
+          M.realized(f"x | {S} | anything"), None)
+    check("a holder realized as computed counts toward established",
+          st(shopify=f"a | {S} | computed", salla=f"b | {S}", basis="declared meaning: shopify, salla", meanings="same"),
+          "established")
+    check("MUST FAIL the check: a realized cell absent from a complete list",
+          has(C.check_row("fields", row("fields", id="DRF-PAY-1", record="DR-PAY-1", shopify=f"- | {A} | {E}"),
+                          {"DR-PAY-1"}, None, False), "only a held cell is realized"), True)
+    check("the check's own condition: a group without Salla or Zid, Salla holding by role, is established",
+          C.established_ok(row("fields", shopify=f"a | {S}", woocommerce=f"b | {S}", salla=f"c | {S}",
+                                basis="declared meaning: shopify, woocommerce; role: salla", meanings="same")), True)
+    check("the role rule's note leaves out a holder realized through an extension (not the role rule's)",
+          M.role_change(row("fields", record="DR-PAY-1", shopify=f"a | {S} | {X}", salla=f"b | {S}",
+                            basis="declared meaning: shopify, salla", meanings="same"), {}), None)
+    # not-held-reads.tsv (DR3-1): what was read before a cell was left "not held".
+    with tempfile.TemporaryDirectory() as tmp:
+        nh = os.path.join(tmp, "not-held-reads.tsv")
+        every = {f: [] for f in M.FILES}
+        every["fields"] = [row("fields", id="DRF-PAY-1", record="DR-PAY-1", salla=f"b | {S}"),
+                           row("fields", id="DRF-PAY-2", record="DR-PAY-1", shopify=f"a | {S}", salla=f"b | {S}")]
+        def write(lines):
+            open(nh, "w", encoding="utf-8").write("id\tplatform\tread\n" + "".join("\t".join(l) + "\n" for l in lines))
+        HELP = "structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/payouts/refunds.md"
+        write([("DRF-PAY-1", "shopify", HELP)])
+        check("a line for a not-held cell, with a place a repository holds: no problem",
+              C.check_not_held_reads(nh, every, set()), [])
+        write([("DRF-PAY-1", "shopify", "manual/payments ; schema type Payout")])
+        check("MUST FAIL: places read that are neither a key nor a path any repository holds",
+              has(C.check_not_held_reads(nh, every, set()), "not a key or a path"), True)
+        write([("DRF-PAY-1", "shopify", HELP)])
+        write([("DRF-PAY-2", "shopify", "manual/payments")])
+        check("MUST FAIL: a line for a cell that is held", has(C.check_not_held_reads(nh, every, set()), "not `not held`"), True)
+        write([("DRF-PAY-1", "shopify", " ")])
+        check("MUST FAIL: a line that names no place read", has(C.check_not_held_reads(nh, every, set()), "no place read"), True)
+        write([])
+        check("MUST FAIL: a platform whose pass is done, a not-held cell with no line",
+              has(C.check_not_held_reads(nh, every, {"shopify"}), "DRF-PAY-1 shopify"), True)
+        check("a platform whose pass isn't done needs no line", C.check_not_held_reads(nh, every, set()), [])
+        # the run log, checked against the cells (inspection-RS1.md, RS1-9)
+        log = os.path.join(tmp, "run.tsv")
+        def wlog(lines):
+            open(log, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                   + "".join("\t".join(l) + "\n" for l in lines))
+        every["fields"].append(row("fields", id="DRF-PAY-3", record="DR-PAY-1", shopify=f"a | {S} | {E}", salla=f"b | {S}"))
+        reads = {("DRF-PAY-1", "shopify")}
+        wlog([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n"),
+              ("DRF-PAY-3", "held another way", E, "missed", "found", "not read", "schema", "", "n"),
+              ("DRF-PAY-1", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("a run log that matches its cells: no problem", C.check_run_log(log, every, reads), [])
+        wlog([("DRF-PAY-1", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a run log's outcome its cell doesn't hold", has(C.check_run_log(log, every, reads), "is not what"), True)
+        wlog([("DRF-PAY-3", "held another way", "computed", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a run log's kind that is not the cell's", has(C.check_run_log(log, every, reads), "is not what"), True)
+        wlog([("DRF-PAY-1", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: a row logged not held with no not-held-reads line",
+              has(C.check_run_log(log, every, set()), "not-held-reads.tsv line is missing"), True)
+        wlog([("DRF-PAY-2", "held as itself", "", "yes", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a route result outside its closed list", has(C.check_run_log(log, every, reads), "tree 'yes'"), True)
+        wlog([("DRF-PAY-2", "held as itself", "", "missed", "found", "not read", "tree", "", "n")])
+        check("MUST FAIL: found_by that is not the first step that found it",
+              has(C.check_run_log(log, every, reads), "not the first step"), True)
+        wlog([("DRF-PAY-1", "not held", "", "found", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: logged not held, though a step found it", has(C.check_run_log(log, every, reads), "a step found it"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-4", record="DR-PAY-1", shopify=f"a | {S}", woocommerce=f"b | {S}",
+                                   basis="declared meaning: shopify, woocommerce", meanings="same"))
+        wlog([("DRF-PAY-4", "held, no kind fits", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: held, no kind fits, with Shopify outside a role group of its own",
+              has(C.check_run_log(log, every, reads), "role` group of its own"), True)
+        # held in another row (part 2 found six): the cell stays not held, and the note names the row that holds it
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("a row whose Shopify item another row holds, named in its note: no problem", C.check_run_log(log, every, set()), [])
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "another row holds it")])
+        check("MUST FAIL: held in another row, with no row named",
+              has(C.check_run_log(log, every, set()), "names no other row"), True)
+        wlog([("DRF-PAY-2", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-3 holds it")])
+        check("MUST FAIL: held in another row, though its own cell is held", has(C.check_run_log(log, every, set()), "is not what"), True)
+        wlog([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-1 holds it")])
+        check("MUST FAIL: held in another row, naming only itself",
+              has(C.check_run_log(log, every, set()), "names no other row"), True)
+        run7 = os.path.join(tmp, "shopify-not-held-run7.tsv")
+        def w7(lines):
+            open(run7, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                    + "".join("\t".join(l) + "\n" for l in lines))
+        w7([("DRF-PAY-1", "held in another row", "a broader item", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("from part 7, held in another row with its kind: no problem", C.check_run_log(run7, every, set()), [])
+        w7([("DRF-PAY-1", "held in another row", "", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("MUST FAIL: from part 7, held in another row with no kind",
+              has(C.check_run_log(run7, every, set()), "is not one of ['the same item', 'a broader item']"), True)
+        w7([("DRF-PAY-1", "held in another row", "computed", "found", "not read", "not read", "tree", "", "DRF-PAY-2 holds it")])
+        check("MUST FAIL: held in another row with a realization's kind",
+              has(C.check_run_log(run7, every, set()), "is not one of"), True)
+        check("MUST FAIL: a file of this repository named as a place read", C.place_exists("method/sh_access.py"), False)
+        check("a page this repository's evidence/ captured is a place read",
+              C.place_exists("evidence/product-class/runs/20261010T235130Z-q1-salla-sources/items/001-docs.salla.dev/fetch.json"), True)
+        check("MUST FAIL: a note of this repository's evidence/ named as a place read",
+              C.place_exists("evidence/product-class/to-save-from-browser.md"), False)
+        check("MUST FAIL: a folder of this repository's evidence/ named as a place read",
+              C.place_exists("evidence/product-class/runs"), False)
+        # step 7's log (briefs/DR-run-others-not-held.md): a platform a line, the other platforms' route
+        olog = os.path.join(tmp, "others-not-held-run1.tsv")
+        def wo(lines):
+            open(olog, "w", encoding="utf-8").write("\t".join(C.OTHERS_RUN_LOG_COLUMNS) + "\n"
+                                                    + "".join("\t".join(l) + "\n" for l in lines))
+        oreads = {("DRF-PAY-2", "woocommerce"), ("DRF-PAY-2", "zid")}
+        wo([("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n"),
+            ("DRF-PAY-2", "zid", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("step 7: one row, two platforms' lines: no problem", C.check_run_log(olog, every, oreads), [])
+        wo([("DRF-PAY-2", "woocommerce", "held in another row", "a broader item", "found", "not read", "not read", "guide", "",
+             "DRF-PAY-4 holds it"), ("DRF-PAY-2", "zid", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("step 7: a line after a held-in-another-row line is read as step 7's: no crash, no problem",
+              C.check_run_log(olog, every, oreads), [])
+        wo([("DRF-PAY-2", "woocommerce", "held as itself", "", "found", "not read", "not read", "guide", "", "n")])
+        check("MUST FAIL: step 7, an outcome the platform's cell doesn't hold",
+              has(C.check_run_log(olog, every, oreads), "is not what its woocommerce cell holds"), True)
+        wo([("DRF-PAY-2", "shopify", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: step 7, a line for Shopify", has(C.check_run_log(olog, every, oreads), "is not one of ['salla'"), True)
+        wo([("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n"),
+            ("DRF-PAY-2", "woocommerce", "not held", "", "missed", "missed", "missed", "none", "", "n")])
+        check("MUST FAIL: step 7, one row and platform logged twice", has(C.check_run_log(olog, every, oreads), "written twice"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-6", record="DR-PAY-1", shopify=f"a | {S}", salla=f"b | {S}"))
+        wo([("DRF-PAY-6", "salla", "held as itself", "", "found", "missed", "not read", "guide", "", "n")])
+        check("MUST FAIL: step 7, a step after the find read",
+              has(C.check_run_log(olog, every, oreads), "after the one that found it"), True)
+        wo([("DRF-PAY-6", "salla", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: step 7, Shopify's step named as found_by",
+              has(C.check_run_log(olog, every, oreads), "found_by 'tree' is not one of"), True)
+        check("MUST FAIL: a folder named as a place read", C.place_exists("structures/shopify"), False)
+        # parts 2 on (inspection-RS2.md, RS2-2): the schema is not a step, a step after the find is not read, an
+        # absent line found nothing, and no row is logged in two parts
+        later = os.path.join(tmp, "shopify-not-held-run2.tsv")
+        def wlater(lines):
+            open(later, "w", encoding="utf-8").write("\t".join(C.RUN_LOG_COLUMNS) + "\n"
+                                                     + "".join("\t".join(l) + "\n" for l in lines))
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("a later part's line that stops at the first find: no problem", C.check_run_log(later, every, reads), [])
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "found", "not read", "tree", "", "n")])
+        check("MUST FAIL: a later part that reads the schema as a step",
+              has(C.check_run_log(later, every, reads), "schema is not a step"), True)
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "missed", "tree", "", "n")])
+        check("MUST FAIL: a later part that reads a step after the find",
+              has(C.check_run_log(later, every, reads), "after the one that found it"), True)
+        every["fields"].append(row("fields", id="DRF-PAY-5", record="DR-PAY-1", shopify=f"- | {A}", salla=f"b | {S}"))
+        wlater([("DRF-PAY-5", "absent", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: an absent line whose step found it", has(C.check_run_log(later, every, reads), "logged absent"), True)
+        seen = {"DRF-PAY-2"}
+        wlater([("DRF-PAY-2", "held as itself", "", "found", "not read", "not read", "tree", "", "n")])
+        check("MUST FAIL: a row logged in two parts' logs",
+              has(C.check_run_log(later, every, reads, seen_ids=seen), "another part's"), True)
+    # A held page's own words count as its description (step 6's first part found the gap).
+    HC = ("observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/"
+          "manual/online-store/setting-up/preferences.md L42")
+    hc_item = "hCaptcha helps analyze the behavior of visitors to your online store"
+    check("a help-center page's lines that hold the item are its own description",
+          bool(C.description(hc_item, HC, {}, {})), True)
+    check("MUST NOT describe: a help-center page's lines that don't hold the item",
+          C.description("words this page never states", HC, {}, {}), "")
+    # Every cell the merged files hold parses as it did before the third part existed.
+    def old_cell(v):
+        if " | " not in (v or ""):
+            return None
+        value, how = v.rsplit(" | ", 1)
+        return (value.strip(), how.strip()) if how.strip() in M.HOW_HELD else None
+    merged, _ = M.merge(M.DOMAIN)
+    cells = [r.get(pl, "") for f in M.ROW_FILES for r in merged[f] for pl in M.PLATFORMS]
+    plain = [v for v in cells if M.realized(v) is None]      # a realized cell parses by its third part, by design
+    check(f"every one of the merged files' {len(plain)} cells with no how realized parses as before",
+          [v for v in plain if M.cell(v) != old_cell(v)], [])
+    check("every realized cell parses to its value and how held", [v for v in cells if M.realized(v) and M.cell(v) is None], [])
     check("MUST NOT establish: an aligning group of one holder, the rest by role",
           st(shopify=f"a | {S}", salla=f"b | {S}", basis="declared meaning: salla; role: shopify", meanings="same"), "open")
     check("two hold it, neither Salla nor Zid holds it: established (where held)",
@@ -303,7 +579,7 @@ def main():
         fp = os.path.join(d, "fields.tsv")
         good = open(fp, encoding="utf-8").read()
         open(fp, "w", encoding="utf-8").write(good.replace("\tinferred\tDR-PAY-1", "\testablished\tDR-PAY-1"))
-        problems, _ = C.check(d)
+        problems, _ = whole(d)
         check("MUST FAIL: a role-based row claimed established in the merged file",
               (has(problems, "only basis is role is never established"), has(problems, "not what the parts merge to")), (True, True))
         open(fp, "w", encoding="utf-8").write(good)
@@ -589,7 +865,7 @@ def main():
         check("MUST FAIL: a part's decision link never stands in for architecture/depends.tsv (completeness still fails)",
               has(problems, f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
         check("the whole domain's check notes the part's depends.tsv as ignored",
-              any("depends.tsv: ignored" in n for n in C.check(d, depends=depends_path(d))[1]), True)
+              any("depends.tsv: ignored" in n for n in whole(d)[1]), True)
         p = __import__("subprocess").run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                           "domain_merge.py"), "--dir", d], capture_output=True, text=True)
         check("domain_merge.py prints the warning, and writes no depends.tsv into the domain",
@@ -631,8 +907,9 @@ def main():
         st = {r["id"]: r["status"] for f in M.ROW_FILES for r in M.merge(d)[0][f]}
         check("EXAMPLE.md's event names its transition by the platform's own value (N-5)",
               ex["events"][0]["transition"], "OrderTransaction.status: SUCCESS")
-        check("EXAMPLE.md's statuses", (st["DRF-PAY-1"], st["DRS-PAY-1"], st["DRE-EXT-1"], st["DR-PAY-1"]),
-              ("established", "established", "varies", "inferred"))
+        check("EXAMPLE.md's statuses (its state joins by role: both descriptions only repeat the name)",
+              (st["DRF-PAY-1"], st["DRS-PAY-1"], st["DRE-EXT-1"], st["DR-PAY-1"]),
+              ("established", "inferred", "varies", "inferred"))
         p = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "domain_merge.py"),
                             "--dir", d], capture_output=True, text=True)
         check("python3 -I method/domain_merge.py runs, and merges the example", (p.returncode, "ModuleNotFoundError" in p.stderr,
@@ -643,9 +920,9 @@ def main():
     check("MUST FAIL: the template holds no depends.tsv, and EXAMPLE.md shows none",
           (os.path.exists(os.path.join(tdir, "depends.tsv")), "## depends.tsv" in open(os.path.join(tdir, "EXAMPLE.md")).read(),
            "depends" in ex), (False, False, False))
-    check("architecture/depends.tsv is the decision links' file, with its columns",
-          M.read_tsv(os.path.join(M.ROOT, M.DEPENDS))[0], M.DEPENDS_COLUMNS)
+    links_file()
     check("MUST FAIL: the domain's folder holds no merged depends.tsv", os.path.exists(os.path.join(M.DOMAIN, "depends.tsv")), False)
+    no_trace()
 
     code_descriptions()
     instance_descriptions()
@@ -658,6 +935,53 @@ def main():
         print(f"{len(failures)} failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
     print("all domain_merge and check_domain tests pass")
+
+
+def links_file():
+    """architecture/depends.tsv is the decision links' file, with its columns: the whole domain's check, given no links
+    file, reads the one at architecture/depends.tsv under its root, and refuses it with other columns. On the fixture
+    tree, its plan's decisions being the ones the links name."""
+    check("the decision links' file is architecture/depends.tsv", M.DEPENDS, "architecture/depends.tsv")
+    check("the fixture tree's plan yields its first decisions and rulings, and its founder row a key",
+          (C.decision_keys(decision_root())[1], FOUNDER_KEY in C.decision_keys(decision_root())[0]), (REQUIRED, True))
+    with tempfile.TemporaryDirectory() as tree, tempfile.TemporaryDirectory() as d:
+        write_decisions(tree)
+        files = fixture(d)
+        merge_written(d)
+        at = os.path.join(tree, M.DEPENDS)
+        M.write_tsv(at, M.DEPENDS_COLUMNS, files["depends"])
+        check("the links at architecture/depends.tsv, with its columns, pass every check, completeness included",
+              C.check(d, root=tree, complete=True)[0], [])
+        M.write_tsv(at, M.DEPENDS_COLUMNS, files["depends"][1:])
+        check("MUST FAIL: a row removed from architecture/depends.tsv under the root: completeness fails",
+              has(C.check(d, root=tree, complete=True)[0],
+                  f"{files['depends'][0]['decision_key']} has no row and no stated none (completeness)"), True)
+        M.write_tsv(at, M.DEPENDS_COLUMNS + ["part"], [])
+        check("MUST FAIL: architecture/depends.tsv under the root with a column not its own",
+              has(C.check(d, root=tree)[0], "its columns are not"), True)
+
+
+def no_trace():
+    """The architecture plan and its trace gone from the tree: with no architecture/plan.md and no
+    architecture/depends.tsv under its root, the whole domain's check reports no problem from the trace, with
+    completeness and without (no links file is no rows; no plan is no decision completeness requires)."""
+    with tempfile.TemporaryDirectory() as tree, tempfile.TemporaryDirectory() as d:
+        write_decisions(tree, plan=False)
+        fixture(d)
+        shutil.rmtree(os.path.join(d, "architecture"))      # the fixture's own links file: no links file anywhere
+        merge_written(d)
+        check("the tree holds no architecture/plan.md and no architecture/depends.tsv",
+              [os.path.exists(os.path.join(tree, "architecture", f)) for f in ("plan.md", "depends.tsv")], [False, False])
+        keys, required = C.decision_keys(tree)
+        check("no plan: no decision completeness requires, and the founder row still a key",
+              (required, FOUNDER_KEY in keys), (set(), True))
+        check("no links file: no rows, no problem", C.read_depends(os.path.join(tree, M.DEPENDS)), ([], []))
+        for complete in (False, True):
+            problems, notes = C.check(d, root=tree, complete=complete)
+            check(f"no plan and no trace: no problem from the trace (complete={complete})",
+                  [p for p in problems if M.DEPENDS in p or "decision" in p], [])
+            check(f"no plan and no trace: no problem at all, and no note of decisions without a row (complete={complete})",
+                  (problems, [n for n in notes if M.DEPENDS in n]), ([], []))
 
 
 def later_fixes():

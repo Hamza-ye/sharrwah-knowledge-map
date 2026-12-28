@@ -1,0 +1,39 @@
+# The configuration checks (PLAN.md, section 9), run on every push.
+# The founder's go of 26 December 2026 (PLAN.md, section 11). Each check needs only this repository and
+# Python's standard library, so no evidence repository is cloned. Merging doesn't wait on it: a failure is
+# fixed at the next step. Every check runs even when an earlier one fails, so one run shows every problem.
+name: Configuration checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Decisions in force account for every founder row
+        run: python3 -I method/check_decisions.py
+      - name: No retracted statement reappears
+        if: success() || failure()
+        run: python3 -I method/check_retractions.py
+      - name: Every capability is read or routed
+        if: success() || failure()
+        run: python3 -I method/check_discovery.py
+      - name: No term of the work before the reset reappears
+        if: success() || failure()
+        run: python3 -I method/check_surface.py

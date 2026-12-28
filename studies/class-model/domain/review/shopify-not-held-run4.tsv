@@ -1,0 +1,63 @@
+id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
+DRA-CUS-2	held another way	elsewhere in its model	missed	not read	found	lookup	fraud recommendation	Shopify's own fraud analysis assesses each order's risk from transactions across all Shopify stores; it flags the order, not the customer.
+DRA-CUS-3	held as itself		missed	not read	found	lookup	processor or service provider	Shopify's privacy policy sends a shopper's request about data it processes for a merchant to that merchant, rather than forwarding it.
+DRA-CUS-5	held as itself		found	not read	not read	tree	Request customer data	The admin's Request customer data gives the merchant a copy of the customer's data that Shopify processes; erasure is DRA-CUS-1's.
+DRA-CUS-6	held as itself		missed	not read	found	lookup	VisitorConsent	The Storefront API takes the visitor's consent (preferences, analytics, marketing, sale of data) as VisitorConsent.
+DRE-CUS-11	held in another row		missed	not read	found	lookup	customers/update	Shopify's customer is the store's own record, and its update event is customers/update (held in DRE-CUS-2).
+DRF-CUS-10	held another way	elsewhere in its model	missed	not read	found	lookup	expansion stores; separate data	No relation: Shopify's Customer is the store's own record, each store keeping its own separate data even within an organization.
+DRF-CUS-11	held in another row		missed	not read	missed	other	Customer.state	Shopify holds the customer's account on the customer itself, as its state, found from the record's rows (held in DRF-CUS-7).
+DRF-CUS-12	held as itself		missed	not read	found	lookup	login password	The Storefront API takes a password when a customer is created ("The login password used by the customer."), the email being the login; for legacy customer accounts.
+DRF-CUS-13	held another way	elsewhere in its model	missed	not read	found	lookup	company contact role	A customer's role is held only as a B2B company contact's role at a company location.
+DRF-CUS-3	held in another row		not read	not read	not read	other	Customer.defaultAddress	The row's shape names it: Shopify's city is in each of the customer's addresses (held in DRF-CUS-2).
+DRF-CUS-40	absent		missed	not read	missed	none		The Customer type's fields name no block and no block reason, and Shopify has no ban of a customer (DRS-CUS-5).
+DRF-CUS-41	absent		missed	not read	missed	none		The Customer type's fields name no channels the customer can access and no channel of origin.
+DRF-CUS-8	absent		missed	not read	missed	none		The Customer type's fields name no blocked flag; its state DISABLED is an account without access, not a ban (DRS-CUS-5).
+DRF-CUS-9	held in another row		missed	not read	found	lookup	Hide payment methods	Shopify hides a payment method such as cash on delivery by a customization whose rules include the customer tag, already cited for the order (held in DRF-ORD-55).
+DRR-CUS-2	held as itself		missed	not read	found	lookup	unique email address; unique phone number	The customer input describes the email address and the phone number as unique.
+DRR-CUS-6	held as itself		found	not read	not read	tree	identity provider; SMS one-time password (OTP)	Sign-in by an SMS one-time password needs the store's own identity provider, not an SMS provider from the app store.
+DRR-CUS-7	held in another row		found	not read	not read	tree	social sign-in	Social sign-in works once the merchant connects Google or Facebook in the Customer accounts settings, the statement cited for the setting (held in DRT-CUS-4).
+DRS-CUS-12	held another way	elsewhere in its model	missed	not read	found	lookup	high risk	Shopify flags an order, not a customer, as high risk.
+DRT-CUS-1	held another way	an extension it names	found	not read	not read	tree	Sign in with Shop	Sign-in by an SMS one-time code is Sign in with Shop's, to the phone number of the customer's Shop account.
+DRT-CUS-12	held in another row		found	not read	not read	tree	sign-in links	Customers create an account by signing in from the sign-in links shown in the online store and at checkout (held in DRT-CUS-15).
+DRT-CUS-13	held another way	elsewhere in its model	missed	not read	found	lookup	account invite	No setting: a legacy account invitation lets the customer set up their own password.
+DRT-CUS-16	held as itself		found	not read	not read	tree	cookie banner	The store's customer privacy settings include a cookie banner asking for consent.
+DRT-CUS-19	held another way	an extension it names	missed	not read	found	lookup	Delete inactive customers	Shopify Flow's Delete customer action has a template that deletes old customers who never ordered.
+DRT-CUS-20	held in another row		found	not read	not read	tree	erase personal data	What an erasure removes is fixed, not a setting, and stated in the rule already written (held in DRR-CUS-9).
+DRT-CUS-21	held another way	elsewhere in its model	found	not read	not read	tree	delete customer profiles	The merchant deletes a customer profile, and with it the account, from the admin; the data export is DRA-CUS-5's. Kind settled against the definitions, after the second reader's disagreement.
+DRT-CUS-3	held in another row		found	not read	not read	tree	passwordless sign-in by email	Sign-in by email address is the default, not a switch, and its statement is in the rule already written (held in DRR-CUS-16).
+DRT-CUS-4	held as itself		found	not read	not read	tree	social sign-in	The merchant connects Google and Facebook accounts in the Customer accounts settings.
+DRX-CUS-2	held as itself		missed	not read	found	lookup	multipass	An external system signs the customer in with a multipass token it generates, and Shopify returns an access token.
+DRX-CUS-3	held in another row		missed	not read	found	lookup	Customer Account API	An app reads the signed-in customer through the Customer Account API, already written for the app acting for the signed-in customer (held in DRX-CUS-4).
+DRA-ORD-505	held in another row		found	not read	not read	tree	supported carrier; order status updates in real time	A supported carrier's tracking moves the order status page, the statement already cited (held in DRA-ORD-8).
+DRE-ORD-523	held in another row		missed	not read	found	lookup	fulfillments/update	A cancelled fulfilment has no topic of its own, and FULFILLMENTS_UPDATE is already written (held in DRE-ORD-527).
+DRE-ORD-525	held in another row		missed	not read	found	lookup	fulfillment_events/create	Each tracking event fires fulfillment_events/create, already written (held in DRE-ORD-528).
+DRF-ORD-520	held in another row		missed	not read	found	lookup	DeliveryMethod.methodType	Pickup or delivery is the fulfillment order's delivery method type, and a return's shipment is a reverse delivery (DRF-ORD-538) (held in DRF-ORD-510).
+DRF-ORD-527	held as itself		missed	not read	found	lookup	shipment value	The label purchase names the shipment's value, against which the customs declaration's total is checked.
+DRF-ORD-530	held as itself		found	not read	not read	tree	carrier accounts; shipping labels	Labels are bought in the admin without a carrier account, or rates come from the merchant's own carrier account.
+DRR-ORD-505	held in another row		missed	not read	missed	other	fulfillment orders	The FulfillmentOrder type, already cited, states that Shopify creates fulfillment orders automatically when an order is created (held in DRR-ORD-502).
+DRR-ORD-509	held as itself		found	not read	not read	tree	schedule carrier pickups	The merchant schedules a carrier pickup for eligible labels; no message goes to carriers by itself.
+DRR-ORD-528	held as itself		found	not read	not read	tree	shipping label price adjustment	The carrier verifies the label price after shipping and the merchant is credited or debited the difference.
+DRS-ORD-523	held another way	elsewhere in its model	missed	not read	missed	other	returned to its origin	Found by other: testing absence, the admin schema's enum values named it; no fulfilment or label status is returned, and a Managed Markets shipment returned to its origin shows only as a carrier charge in the payments balance.
+DRT-ORD-506	held in another row		found	not read	not read	tree	supported carrier	Not a setting: a supported carrier's tracking moves the order status by itself, the statement already cited (held in DRA-ORD-8).
+DRT-ORD-507	held another way	elsewhere in its model	missed	not read	found	lookup	Shipping update notification	No setting: the store's shipping update notification is sent when a tracking number is added or updated.
+DRT-ORD-526	held as itself		missed	not read	found	lookup	Track with Shop	Track with Shop, on by default, can be turned off in the checkout settings.
+DRA-PAY-6	held as itself		found	not read	not read	tree	payouts schedule	The merchant chooses a daily, weekly or monthly payouts schedule.
+DRF-PAY-31	held in another row		missed	not read	found	lookup	ShopifyPaymentsPayoutSummary	The payout's gross amounts and fees by kind of movement are its summary, already written (held in DRF-PAY-37).
+DRF-PAY-32	held in another row		missed	not read	found	lookup	scheduled payout	The amount of the next payout is a scheduled payout's net amount, already written (held in DRF-PAY-30).
+DRF-PAY-63	held as itself		found	not read	not read	tree	account hold	The account is on hold, and no payouts are received until the hold is resolved.
+DRF-PAY-64	held another way	elsewhere in its model	found	not read	not read	tree	payout schedule MANUAL	Not on the payout: the account's payout schedule interval MANUAL means "Payouts will not be automatically made."
+DRF-PAY-65	held as itself		found	not read	not read	tree	Failed payout message	A failed payout carries a message that explains why it failed.
+DRF-PAY-66	held in another row		missed	not read	found	lookup	Shopify Capital; LENDING_CAPITAL_REMITTANCE	Financing shows in the payout as Capital remittances deducted from it, the movement type already written (held in DRR-PAY-48).
+DRR-PAY-20	held as itself		found	not read	not read	tree	business days	Payouts follow the chosen schedule on business days only.
+DRR-PAY-22	held as itself		found	not read	not read	tree	minimum payout amount	In the UAE the minimum payout is 20 AED, on the settlement time, not on a weekday.
+DRR-PAY-23	held as itself		found	not read	not read	tree	next business day	A payout due on a weekend or public holiday is processed on the next business day; Shopify Payments states nothing for Kuwait.
+DRR-PAY-26	held as itself		found	not read	not read	tree	account hold	Where the banking partners need more information, the account is on hold until the details are verified.
+DRR-PAY-27	held as itself		missed	not read	found	lookup	bank account ownership verification	The payout account's holder name must match the business or representative information given.
+DRR-PAY-28	held as itself		found	not read	not read	tree	account reviews and holds	Payouts can be held during an account review, for causes the page lists; large sums from abroad are not among them.
+DRR-PAY-30	held as itself		missed	not read	found	lookup	settlement time	A new account's settlement time is longer at first, then decreases; no fixed waiting period.
+DRR-PAY-55	held in another row		found	not read	not read	tree	minimum payout amount	Shopify's minimum payout amount, by country, is already written; Shopify Payments states none for Saudi Arabia (held in DRR-PAY-21).
+DRR-PAY-56	held in another row		found	not read	not read	tree	minimum payout amount	Shopify's minimum payout amount, by country, is already written; Shopify Payments states none for Kuwait (held in DRR-PAY-21).
+DRR-PAY-68	held as itself		found	not read	not read	tree	Incomplete Shopify Payments setup	Payouts are delayed while the setup is incomplete, such as with no bank account added.
+DRR-PAY-71	held as itself		found	not read	not read	tree	deactivate your store	After the store is deactivated, pending payouts are still sent on the preferred schedule; deactivating the store, not leaving the payments service.
+DRR-PAY-72	held as itself		found	not read	not read	tree	default bank account	A payout in a currency with no bank account set up goes to the default bank account.
+DRS-ORD-520	held another way	elsewhere in its model	not read	not read	not read	other	shipping label purchase	The pointer: a label purchase's result is pending or purchased; a fulfilment has no being-created state.

@@ -50,6 +50,8 @@ class TestDomainReading(unittest.TestCase):
         self.assertEqual(K.dcell("Order | stated in a complete list"), ["Order", "stated in a complete list"])
         self.assertEqual(K.dcell("a | b | not held"), ["a | b", "not held"])
         self.assertEqual(K.dcell("- | not held"), ["-", "not held"])
+        self.assertEqual(K.dcell("Order.taxLines | stated in a complete list | elsewhere in its model"),
+                         ["Order.taxLines", "stated in a complete list; elsewhere in its model"])
 
     def test_evidence_keys(self):
         ev = K.devidence(f"shopify Order <- observed-sh@{SHA}:structures/shopify/x/items.jsonl /data/1 sha256:ab ;; "

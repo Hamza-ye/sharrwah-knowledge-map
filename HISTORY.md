@@ -43,6 +43,8 @@ Each milestone is one pull request, merged into `main` with a merge commit. Its 
 | --- | --- | --- | --- | --- |
 | M0, the re-baseline | PR #6 | 24 Oct | `METHOD.md` adopted with amendment 1; the founder's decisions of 24 October; F-00 to F-06 and O-01 restored; the backlog, the risk register and the scripts; `STATE.md` on one page; `reports/M0.md` | `founder-decisions.tsv`, 24 October; `founder-messages/2026-10-24-method-accepted.md` and `founder-messages/2026-10-24-approved-plan.md` |
 | M1, the money boundary, ended by the reset | PR #7, merged by [`898f882`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/898f8823ada9bc67d0e977307aa203096dc54b54) on 26 Oct | 25 to 26 Oct | The work under the method of 24 October, then the reset to the plan as it stood at G1, and what followed it (below) | `founder-decisions.tsv`, 25 and 26 October |
+| The class's model and its domain records before GM | PR #9, merged by [`6c262fd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6c262fdf) on 15 Dec | to 15 Dec | The class's model and the domain's records at its hub, read from two or more platforms' held schemas | `founder-decisions.tsv`, rows of 12 to 14 December |
+| The frame in force, before the pilot | PR #10, merged into `main` on 28 Dec, its head [`df46a54f`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/df46a54f) and this row | 15 to 28 Dec | Step 6's reading of Shopify (585 of 811 needs met once asked how); the frame that replaces "the class first" (`PLAN.md` section 1); 45 documents and the architecture plan off the agents' path ("Removed from the working tree", below); the commit gate; the findings register; the standards catalog; ADR-0001, proposed; the roles (`PLAN.md` section 3); the baseline gate and its path (`STATE.md`) | `founder-decisions.tsv` rows 50 to 59, the frame's go among them (row 59) |
 
 ## The reset of 25 October, and what followed
 
@@ -64,3 +66,70 @@ On 25 October 2026 the founder reset the work to the plan as it stood at G1, wit
 - **One pull request per milestone.** Each one closes with its milestone report, is merged into `main` with a merge commit, and gets a row here.
 - **Superseded work stays in history.** At the reset of 25 October, the work done between G1 and the reset left the working files, so that no search of them finds it. It is read at its commit. Nothing was rewritten.
 - **Named by commit, not by tag.** This session's git access can push its working branch but not tags, so the baselines are named here by commit. A session or person allowed to push tags can turn each row into one.
+
+## Removed from the working tree, 27 December 2026
+
+These 44 documents are no longer current, so they left the folders agents read (`reports/method-assessment.md`, section 4, step 1). A 45th, `architecture/plan.md`, stays, marked under change until item 1b re-derives it: `architecture/depends.tsv` traces its decisions to the domain's rows, and `method/check_domain.py` checks that trace. Each is kept at commit `1dad73be`, the last that holds them: it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/` followed by its path. A working file that cites one by its path is read at that commit; nothing here is current, and nothing here governs.
+
+| Path | Why it left |
+| --- | --- |
+| `studies/class-model/briefs/B-extent.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-review.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cat.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cfg.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-chn.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cnt.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-cus.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-ext.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-inv.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-mks.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-mkt.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-money-b.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-money.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-ord.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/DR-run-sto.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/E-map.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/H-held.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/H-review.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-access.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-domain-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-domain-tools.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-realization-kinds.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/IN-run-shopify.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/M-amend.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/N-new.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/O-omission-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/O-omission.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/P-points.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/Q3-check.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/Q3-misses.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/QL-qualities-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/QL-qualities.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-dry-run.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-extent-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/R-extent.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/S2-held-design.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/S2-held.md` | a brief written before the frame now under change |
+| `studies/class-model/briefs/V-veto.md` | a brief written before the frame now under change |
+| `architecture/fitness-recomputed.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `architecture/fitness-test.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `architecture/plan-review-GM.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/GM-veto-list.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/GM.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+| `reports/domain-foundation.md` | built on the agreement rule; item 1b re-derives it (`STATE.md`) |
+
+**Four more left on 28 December,** kept at commit `3c157cb6`, the last that holds them (it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/` followed by its path). The architecture plan gave money and country three times the weight the domain shows them to have (`method/method_measures.py`: trace_money_country, domain_money_country), from the order the subjects ran, not from a ranking of risk. Its ten decisions are inputs to item 1b, argued again there, never conclusions (`STATE.md`).
+
+| Path | Why it left |
+| --- | --- |
+| `architecture/plan.md` | the architecture plan, built on the frame replaced on 27 December; item 1b re-derives it |
+| `architecture/depends.tsv` | its trace from decisions to the domain's rows, re-derived with it |
+| `architecture/plan-review-GM.tsv` | its review's findings |
+| `architecture/plan-review-GM-taken.tsv` | its review's dispositions |
+
+**One more left on 28 December,** kept at commit `c0fbc345` (it opens at `https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/` followed by its path):
+
+| Path | Why it left |
+| --- | --- |
+| `studies/class-model/framework.md` | a documentation framework of the work's own, 9,184 words, never in force; replaced by the published standards, adopted as their authors publish them (`architecture/adr/0001-document-with-published-standards.md`, proposed) |
+

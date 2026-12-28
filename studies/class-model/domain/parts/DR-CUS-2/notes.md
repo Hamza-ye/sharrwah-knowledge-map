@@ -47,7 +47,7 @@ All rows of the part's extract are counted in DR-CUS-1's notes (148 cited, 3,714
 ## Answers to the run sheet's question 3: grouping and its rules
 
 - **Two kinds.** A segment defined by a query (Shopify, DRF-CUS-34: "A precise definition of the segment. The definition is composed of a combination of conditions on facts about customers."); a group whose members are added, by hand or by conditions (Salla, DRF-CUS-34, DRF-CUS-35, DRF-CUS-36); a segment whose members are added explicitly, through the segment's endpoints, up to 50 shopper profiles a request (BigCommerce, DRF-CUS-35). Zid holds groups and tags (the record, DRF-CUS-39) with no fields stated. WooCommerce's core holds none.
-- **Rules.** How members join (DRR-CUS-10); Salla's condition types, as its create operation lists them (DRR-CUS-11), and one more seen in a group of one store (DRR-CUS-17); Salla adds every new customer to the default group and lets only its payment and shipping methods change (DRR-CUS-12); a deleted group or segment keeps its customers (DRR-CUS-13); BigCommerce's unique names and limit of 1,000 segments (DRR-CUS-14); the plans (DRR-CUS-15).
+- **Rules.** How members join (DRR-CUS-10); Salla's condition types, as its create operation lists them, and Shopify's segment filters (DRR-CUS-11), and one more seen in a group of one store (DRR-CUS-17); Salla adds every new customer to the default group and lets only its payment and shipping methods change (DRR-CUS-12); a deleted group or segment keeps its customers (DRR-CUS-13); BigCommerce's unique names and limit of 1,000 segments, and Shopify's unique names (DRR-CUS-14); the plans (DRR-CUS-15).
 - **What a group carries.** Salla's group offers its own payment and shipping methods (DRF-CUS-37) and has a status, active in one store's answer (DRF-CUS-38, DRS-CUS-13); a draft state of a group is not stated (only a feature name, `customer-groups-draft-status`, is held).
 - **Events.** Shopify only: segments created, updated, deleted (DRE-CUS-16), saved searches (DRE-CUS-17), a customer joining or leaving a segment (DRE-CUS-18), and the workflow triggers on them, which do not start for existing members (DRX-CUS-6). Salla's and Zid's event lists hold no group event.
 - On the customer: Salla's group ids (DRF-CUS-28), Shopify's and Zid's tags (DRF-CUS-27), Shopify's computed RFM group (DRF-CUS-29).
@@ -72,3 +72,12 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **Absent from a complete list:** DRF-CUS-33 and DRF-CUS-34, WooCommerce (no customer group or segment in the WC REST controllers). Both now vary.
 - **Regrouped by the check's new rule:** Shopify to `role` in DRF-CUS-33 and DRF-CUS-35.
 - **New row:** DRA-CUS-7, an app reads and changes BigCommerce's segments under the Customers scope (025 L51); the scope's own row is EXT-B's.
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRR-CUS-13:** WooCommerce's cell is `customer group | absent from a complete list at its commit`, at WC_REST_Customers_Controller's schema (L48), as in DRF-CUS-33 and DRF-CUS-34 of this record. The row computes varies.
+
+
+## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+
+- `CM-AUT-001`: held by DRX-CUS-6 (Q3 rows AUT-01).

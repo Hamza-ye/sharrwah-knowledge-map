@@ -1,0 +1,28 @@
+id	query	at10_path	at10_type	at20_path	at20_type	first_type_hit_in_50	terms	dropped	cause	expected_holds
+DRA-EXT-20	merchant generates an API key on the store and enters it in the outside service, which then authenticates its calls with it	false	false	false	false		merchant generates api key store enters outside service authenticates calls	an on the and it in which then its with	a term the lookup does not reach	generates api store authenticates
+DRA-MKT-3	app sets a special offer's status	true	false	true	false		app sets special offer status	a s	ranked below	app sets offer status
+DRA-STO-125	merchant enables MCP on a store, which only the store owner may do	false	false	false	false		merchant enables mcp store owner may	on a which only the do	a term the lookup does not reach	store owner
+DRE-CFG-1	a store setting's value changed (Shopify's shop/update, on the Shop record, is DRE-STO-1, DR-STO-2's: not joined here)	true	false	true	false		store setting value changed shop update record joined	DRE-STO-1 DR-STO-2 Shopify a s on the is not here	a term the lookup does not reach	store changed update
+DRE-EXT-26	the app's trial starts on a store	false	false	false	false		app trial starts store	the s on a	ranked below	app trial starts
+DRF-CUS-3	the customer's city	false	false	false	false		customer city	the s	ranked below	customer
+DRF-INV-17	whether the place sells in person	false	false	false	false		whether place sells person	the in	ranked below	sells person
+DRF-INV-6	the item's stock status, stored, set, or derived from its quantities	false	false	true	false		item stock status stored set derived quantities	the s or from its	ranked below	item stock status stored set
+DRF-INV-8	the item's low-stock threshold	false	false	false	false	36	item low stock threshold	the s	ranked below	low stock threshold
+DRF-ORD-102	the invoice's tax	false	false	false	false		invoice tax	the s	ranked below	invoice
+DRF-ORD-105	the document's lines	false	false	false	false		document lines	the s	a term the lookup does not reach	
+DRR-CAT-36	up to 10 images are added to a product through the API, one image per request	true	true	true	true	5	10 images added product api one image per request	up to are a through the	hit	
+DRR-EXT-41	a private app is installed only by the stores granted access	false	false	false	false		private app installed stores granted access	a is only by the	ranked below	app installed stores access
+DRR-ORD-16	a customer may edit an order only while it is pending review, and only once	false	false	false	false		customer may edit order pending review	a an only while it is and once	ranked below	customer edit order
+DRR-STO-24	all permissions are tied to the user's role	false	false	false	false		permissions tied user role	all are to the s	ranked below	permissions user role
+DRS-CAT-6	out of stock, as a status the merchant sets	false	false	false	false		stock status merchant sets	out of as a the	ranked below	status sets
+DRS-CFG-4	expired	false	false	false	false		expired		a term the lookup does not reach	
+DRS-INV-2	out of stock	true	false	true	false		stock	out of	ranked below	stock
+DRS-MKT-9	purchased (Salla: a coupon's status as an abandoned cart holds it)	true	true	true	true	6	purchased coupon status abandoned cart holds	Salla a s as an it	hit	
+DRS-ORD-11	held for review before processing (Salla: under review; WooCommerce: on hold)	false	false	true	false		held review processing hold	Salla WooCommerce for before under on	a term the lookup does not reach	hold
+DRS-ORD-14	shipped (Salla: a sub-status of completed)	false	false	true	false		shipped sub status completed	Salla a of	a term the lookup does not reach	status
+DRS-PAY-29	refund pending: issued past the payments balance's negative balance limit, held until the negative balance is cleared	true	true	true	true	1	refund pending issued past payments balance negative limit held cleared	the s until is	hit	
+DRT-CUS-16	the storefront's cookie consent	false	false	false	false	41	storefront cookie consent	the s	ranked below	cookie consent
+DRT-MKS-16	the countries the store operates in	false	false	true	false		countries store operates	the in	ranked below	store operates
+DRT-ORD-502	how an order whose products sit in several branches is shipped (one shipment or several), and how it is assigned to a carrier (the lowest-cost carrier, or the carriers' priority)	false	false	false	false		order whose products sit several branches shipped one shipment assigned carrier lowest cost carriers priority	how an in is or and it to a the	a term the lookup does not reach	order shipped one priority
+DRT-ORD-504	show the person who receives the shipment instead of the order's owner	false	false	false	false		show person receives shipment instead order owner	the who of s	a term the lookup does not reach	shipment order
+DRX-CHN-2	an extension registers itself as a marketing channel, and a filter changes the list of registered channels	false	false	true	false		extension registers marketing channel filter changes list registered channels	an itself as a and the of	a term the lookup does not reach	marketing channel channels

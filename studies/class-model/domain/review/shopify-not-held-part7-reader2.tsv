@@ -1,0 +1,33 @@
+id	task	call	evidence
+DRA-EXT-16	kind	held as itself	A reading: the page states the same action with a narrower authority (only the store owner, not a named staff permission), a difference of meaning, not a realization.
+DRA-EXT-52	kind	held as itself	write_webhooks is an app scope over the app's webhook subscriptions: the same kind of item as the scope named, on shopify.dev's page.
+DRF-CUS-39	kind	elsewhere in its model	A reading: Shopify holds the list as Shop.customerTags, a field of the Shop record, not of the segment that DR-CUS-2 corresponds to.
+DRF-STO-14	kind	held as itself	A reading: the organization a store is grouped into is the account it belongs to, a relation of the store stated on a page (manage-orgs.md L1-L6).
+DRF-STO-25	kind	computed	A reading: no per-user field is stated; whether a user counts follows from its user type (users-plan-requirements.md L1-L3, L11).
+DRF-STO-26	kind	elsewhere in its model	A reading: the factor is set up in the user's own Shopify account (two-step-authentication.md L3), which belongs to the person, not the store; the store's user holds only whether it is required.
+DRR-CFG-3	kind	held as itself	A reading: the same rule with a different precondition (deactivate all financial services, not bring the wallet to zero), a difference of meaning.
+DRR-CUS-11	kind	held as itself	A reading: QueryRoot.segmentFilters is the list of condition types a segment's query can use, the same kind of item as the note's list.
+DRR-MKS-19	kind	held as itself	The country/region redirection setting sends a visitor to the URL of their resolved market: the same rule, stated on a page (automatic-redirection.md L17-L21).
+DRS-STO-16	kind	held as itself	Shopify states users over the plan's limit are suspended (users-plan-requirements.md L5-L14): a state of the user, the same kind.
+DRS-STO-3	kind	held as itself	Active is a state Shopify names for a store (view-filter-stores.md L14-L46): the same kind, on the store.
+DRT-EXT-2	kind	an extension it names	Shopify's page names its own Checkout Blocks app, powered by Functions, for payment method customizations, on Shopify Plus only (customizations.md L1-L9).
+DRA-EXT-6	read again	agree	A reading: no Shopify item lets an app hold amounts from the merchant's balance; app usage charges and Shopify Balance payouts are other items (finance and apps trees; four phrasings).
+DRA-STO-125	read again	agree	A reading: Shopify's storefront MCP tools are provided on every storefront (shopify.dev web-mcp), with nothing for the owner to enable; agentic storefronts' opt-in is a channel, not MCP (ai-powered-tools and shopify-catalog trees; six phrasings).
+DRF-STO-17	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/manage-billing/billing-charges/frozen-store.md L1-L27 sha256:a03ec11526fc8d293866dd69a444c1ab5d98100a9738b8f954eef1e3f407c49a
+DRR-CFG-12	read again	agree	A reading: no Shopify service is stated to need the store connected to a separate account of Shopify's and to stop when disconnected; only external login services disconnect (your-account tree; three phrasings).
+DRR-CFG-13	read again	agree	A reading: Shopify's API rate limits are stated as always applied (shopify.dev rate-limits pages); none is optional or turned on by the store (three phrasings).
+DRR-CNT-1	read again	agree	A reading: the custom-data pages state no plan requirement and the plan feature set names no metafield or metaobject feature; definition limits are per resource, not per plan (custom-data tree; three phrasings).
+DRR-CNT-6	read again	agree	A reading: building-a-metaobject.md names a definition's Name and fields but states neither as required; only a field's name is (custom-data tree; four phrasings).
+DRR-MKS-20	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/international/managing-international-domains.md L15-L26 sha256:9ec9f01e3d4164d9403be9530a9ce0bad2a4d80362536a5fee1624026ae949da
+DRR-STO-34	read again	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/logging-in/sso-migration-guide.md L160-L162 sha256:9d5c98f540a1888374b37d7f13df89db0eec9aa03a4eb80f44d63f15b66141e6
+DRX-CFG-1	read again	agree	A reading: OnlineStorePasswordProtection only reads whether the password is enabled and no mutation sets it; no app is stated to set private mode or exempt a request (online-store tree; four phrasings).
+DRA-EXT-18	another row	a broader item	MANAGE_PAYMENTS_SETTINGS, 'Manage payments settings', is one permission over the payments settings, whose route payments:settings:payment-customizations holds the restrictions (a reading).
+DRA-EXT-20	another row	the same item	A reading: the page's obtaining of an access token to make API requests is both this row's action and DRF-EXT-27's token; its actor is the developer, not the admin, a difference of meaning.
+DRE-CFG-1	another row	the same item	A reading: shop/update, 'Occurs whenever a shop is updated', is one event on the Shop record; the two rows name it on two records, as their own text says.
+DRE-CFG-3	another row	a broader item	A reading: shop/update has no channel scope and covers both this row's profile change and DRE-STO-1's details update.
+DRF-CNT-19	another row	found	observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/custom-data/overview.md L5-L13 sha256:c4da3cbc6c1b634b8d0825fb3d236c3da7c674b8a2862bfdb8a91b38192d6a6b
+DRF-CNT-7	another row	a broader item	MetafieldDefinition.namespace, 'The container for a group of metafields', is both the definition's key part (DRF-CNT-4) and the grouping of fields.
+DRR-CUS-17	another row	a broader item	QueryRoot.segmentFilters is one list of every filter, a last order date filter among them (shopify-segments.md L869-L924), covering this row and DRR-CUS-11.
+DRR-EXT-20	another row	a broader item	A reading: a token is revealed once and a new one comes only by reinstalling (install-setup-apps.md L111-L116), covering this row's fixed token and DRA-EXT-24's new token; scopes, changed by app versions, are a difference of meaning.
+DRR-PAY-88	another row	the same item	Shop.currencyCode is one field, 'the currency that the shop sells in': the rule and DRT-PAY-9's field are one item.
+DRS-STO-8	another row	a broader item	Private mode hides every page from visitors, by default before launch and whenever activated after (password-page.md L3-L5 at 29a7f3e3), covering this row and DRT-CFG-4.

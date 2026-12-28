@@ -1,0 +1,68 @@
+id	outcome	kind	tree	schema	lookup	found_by	shopify_words	note
+DRA-PAY-4	held as itself		found	not read	not read	tree	automatic payments; Shopify Collective	Installing Shopify Collective, Shopify's own sales channel, turns on automatic payments that debit the retailer's Shopify Payments balance for its suppliers. Kind settled against the definitions, after the second reader's disagreement.
+DRA-PAY-5	held as itself		missed	not read	found	lookup	permission to view payouts	The help names a staff permission to view payouts, not to manage the balance; the permission's own row, by its key, is STO's.
+DRF-PAY-18	held in another row		missed	not read	found	lookup	Payout balance	DRF-PAY-17: Shopify states no part of the balance apart as pending: its Payout balance is "Funds that have been captured but not yet added to a scheduled payout" (reserves.md L47), the balance DRF-PAY-17 holds as ShopifyPaymentsAccount.balance.
+DRF-PAY-19	held as itself		found	not read	not read	tree	billing account balance	Shopify's billing account keeps a balance that goes to Shopify's own bills; it is not said to be funded by deposits, as Salla's is.
+DRF-PAY-28	held another way	elsewhere in its model	found	not read	not read	tree	SHOPIFY_COLLECTIVE_DEBIT; cost price debited	The amount is a Shopify Payments balance transaction of type SHOPIFY_COLLECTIVE_DEBIT, "Deducts the cost of Shopify Collective products from a retailer's balance so that the supplier can be paid."
+DRF-PAY-57	held as itself		missed	not read	found	lookup	billing account credits: subscription, app, shipping, transaction	Shopify types the credits to its billing account (subscription, app, shipping, transaction credit); Salla's instance shows a deposit.
+DRF-PAY-61	held as itself		missed	not read	found	lookup	fee	Shopify states the fee on each balance transaction, "The fee amount contributing to the balance transaction"; no total on the balance, and no tax field.
+DRF-PAY-62	held in another row		found	not read	not read	tree	account hold	DRS-PAY-27: Shopify holds no flag: while the Shopify Payments account is on hold, payouts can't be received (account-holds.md L7), the hold DRS-PAY-27 holds.
+DRR-PAY-10	held as itself		found	not read	not read	tree	manual payment methods	Cash on delivery is one of Shopify's manual payment methods, whose payment the merchant arranges outside Shopify.
+DRR-PAY-12	held as itself		found	not read	not read	tree	Bank Deposit; Additional details	Bank Deposit is a manual payment method, with details the merchant enters shown beside it at checkout.
+DRR-PAY-17	held another way	elsewhere in its model	missed	not read	found	lookup	daily transfer limit	The daily limit Shopify states is on transfers from a Shopify Balance account, a money account of its own.
+DRR-PAY-64	held as itself		missed	not read	found	lookup	negative balance	Country pages (Japan, Romania, Sweden, Switzerland) state no debit there; read as a narrower scope, not a contradiction.
+DRS-PAY-13	held another way	elsewhere in its model	found	not read	not read	tree	Payment pending	The Collective order's payment status Payment pending: the amount is not yet debited, where Salla's pending amount is held.
+DRS-PAY-15	held another way	elsewhere in its model	found	not read	not read	tree	SHOPIFY_COLLECTIVE_CREDIT	The transfer is a balance transaction, "Pays a Shopify Collective supplier for products that a retailer sold, after the supplier fulfills the order."
+DRS-PAY-16	held another way	elsewhere in its model	found	not read	not read	tree	SHOPIFY_COLLECTIVE_DEBIT_REVERSAL	A reversal of the Collective debit is a balance transaction; what causes it is not stated.
+DRS-PAY-27	held as itself		found	not read	not read	tree	account hold	While the account is on hold, payouts can't be received until the reason is resolved.
+DRE-MKS-14	absent		missed	not read	missed	none	markets/update	No topic for a market's currency; MARKETS_UPDATE occurs when a market is updated (DRE-MKS-2). Lookups: market currency updated webhook; currency settings update webhook topic.
+DRF-MKS-5	held another way	elsewhere in its model	missed	not read	found	lookup	markets configured for the shop	Market has no field naming its shop; the query root lists the Market objects configured for the shop, so the relation is held by the API being the shop's. Kind settled against the definitions, after the second reader's disagreement.
+DRR-MKS-10	held as itself		missed	not read	found	lookup	no limit; 50 Markets	Shopify contradicts itself: the help states no limit to country or region markets on all plans; the Plus trial terms list 50 Markets among the features included.
+DRR-MKS-2	held as itself		missed	not read	found	lookup	local payment methods; payments card	A market's settings let the merchant activate the local payment methods its countries are eligible for.
+DRR-MKS-9	held as itself		found	not read	not read	tree	country or region markets	A country or region market holds one country or region, or several; no city is named.
+DRS-MKS-10	absent		missed	not read	missed	none		MarketStatus names ACTIVE and DRAFT; deleting a market is permanent (managing-markets.md L94). Lookups: market terminated read-only; deleted market restore recover.
+DRS-MKS-6	held in another row		found	not read	not read	tree	Draft; deactivate	DRS-MKS-2: A market is deactivated by changing its status from Active to Draft (managing-markets.md L89): MarketStatus.DRAFT, DRS-MKS-2.
+DRS-MKS-7	absent		missed	not read	missed	none		MarketStatus names ACTIVE and DRAFT only. Lookups: market archived.
+DRS-MKS-8	absent		missed	not read	missed	none		MarketStatus names ACTIVE and DRAFT; a deleted market can't be recovered (managing-markets.md L94). Lookups: deleted market restore recover.
+DRS-MKS-9	absent		missed	not read	missed	none		MarketStatus names ACTIVE and DRAFT only. Lookups: market terminated read-only.
+DRT-MKS-10	held as itself		found	not read	not read	tree	automatic redirection; selectors	The Online Store preferences choose automatic redirection by IP or manual localization with selectors.
+DRT-MKS-11	held as itself		missed	not read	found	lookup	checkout restrictions	Shopify does not block a delivery address in another market: checkout changes the currency to the destination's; only customers outside every active market can't check out.
+DRT-MKS-15	held as itself		missed	not read	found	lookup	countries that the shop ships to	Shop.shipsToCountries lists the countries the shop ships to; the countries sold to are the markets' regions (DRF-MKS-1).
+DRT-MKS-17	held in another row		found	not read	not read	tree	geographic location; IP address	DRA-MKS-2: The buyer's location comes from geolocation by IP on the first visit, matched to a market (localization.md L17), DRA-MKS-2's item; no setting of a default location is stated.
+DRT-MKS-3	held in another row		found	not read	not read	tree	local currencies	DRT-MKS-4: A multi-country market's other currencies are its local currencies (market-types.md L21), MarketCurrencySettings.localCurrencies in DRT-MKS-4.
+DR-ORD-8	held as itself		found	not read	not read	tree	VAT invoices	Shopify generates VAT invoices in the admin, attached to the order, for orders shipped to the European Union or the United Kingdom.
+DRF-ORD-101	held another way	elsewhere in its model	found	not read	not read	tree	total_price; subtotal_price	As for DRF-ORD-96: the Order Printer invoice renders the order's own attributes.
+DRF-ORD-102	held another way	elsewhere in its model	found	not read	not read	tree	tax_price	As for DRF-ORD-96: the Order Printer invoice renders the order's tax.
+DRF-ORD-104	held another way	elsewhere in its model	found	not read	not read	tree	shipping_price	As for DRF-ORD-96: the Order Printer invoice renders the order's shipping.
+DRF-ORD-105	held another way	elsewhere in its model	found	not read	not read	tree	line_items	As for DRF-ORD-96: the Order Printer invoice renders the order's lines.
+DRF-ORD-106	held as itself		found	not read	not read	tree	order status page	The VAT invoice is shown on the order status page, not as a link field.
+DRF-ORD-95	held as itself		found	not read	not read	tree	attach to an order	A VAT invoice is generated for an order and attached to its confirmation page.
+DRR-ORD-31	held as itself		found	not read	not read	tree	when orders are placed	VAT invoices are generated when orders are placed, not on completion.
+DRR-ORD-33	held as itself		missed	not read	found	lookup	regenerated	The original VAT invoice is not regenerated after order changes; the merchant annotates it by hand, with no linked note.
+DRT-ORD-20	held as itself		found	not read	not read	tree	automatic VAT invoices	A setting in Taxes and duties turns automatic VAT invoices on, for the European Union and the United Kingdom.
+DRT-ORD-22	held another way	elsewhere in its model	missed	not read	found	lookup	order number prefix	The invoice's number is the order's number (DRF-ORD-96), whose prefix is the shop's orderNumberFormatPrefix; what Salla's store-prefix prefixes is not described.
+DRE-ORD-548	absent		missed	not read	missed	none		No topic for carrier services; carrierServiceCreate is a mutation only. Lookups: carrier service created webhook.
+DRE-ORD-549	absent		missed	not read	missed	none		No topic for carrier services. Lookups: carrier service updated webhook.
+DRE-ORD-550	absent		missed	not read	missed	none		No topic for carrier services. Lookups: carrier service deleted webhook.
+DRR-ORD-522	held as itself		missed	not read	found	lookup	negotiated rates; carrier accounts	Rates come from the merchant's connected carrier account, not entered by the merchant.
+DRR-ORD-525	held as itself		missed	not read	found	lookup	mark up or discount	The merchant marks up or discounts carrier-calculated rates; that carriers turn on by themselves is not stated.
+DRR-ORD-527	held as itself		missed	not read	found	lookup	shipping labels; Shopify bill	Labels from several carriers, charged to the card on the Shopify account and billed, not taken from a wallet.
+DRT-ORD-520	held in another row		missed	not read	found	lookup	third-party carrier-calculated shipping	DRT-ORD-518: The plan gate Shopify states is on third-party carrier-calculated shipping as a whole (carrier-accounts.md L7), DRT-ORD-518's plan gate.
+DRT-ORD-524	held in another row		missed	not read	missed	other	inventoryManagement	DRA-INV-1: Found in the domain's rows: FulfillmentService.inventoryManagement, whether a fulfillment service tracks inventory and updates Shopify, is DRA-INV-1's.
+DRT-ORD-525	held as itself		missed	not read	found	lookup	delivery customization; reorder	The merchant reorders delivery options at checkout with a delivery customization; no order recommended by the platform is stated.
+DRT-ORD-532	held in another row		missed	not read	found	lookup	reorder delivery options	DRT-ORD-525: Shopify's ordering of carriers is the delivery customization that reorders delivery options at checkout, written in DRT-ORD-525.
+DRX-ORD-507	held in another row		missed	not read	found	lookup	third-party shipping apps	DRX-ORD-506: A shipping app brings a carrier in as a carrier service that gives rates at checkout (troubleshooting.md L137), DRX-ORD-506's point.
+DRA-CHN-2	held as itself		found	not read	not read	tree	add a sales channel	The merchant adds a sales channel from the admin.
+DRF-CHN-17	held as itself		missed	not read	missed	other	handle	Found in the Channel type's own fields: handle, "A unique, human-readable identifier for the channel within the shop", set when an app creates the channel.
+DRF-CHN-19	held another way	elsewhere in its model	missed	not read	found	lookup	product resource feedback	A sales channel reports each product's state for it on the product (ProductResourceFeedback), not one listing status per channel.
+DRF-CHN-2	held as itself		missed	not read	found	lookup	channel definition; channel name	ChannelDefinition.channelName, "Name of the channel that this sub channel belongs to", names the platform.
+DRF-CHN-9	held as itself		missed	not read	found	lookup	pinned	The merchant pins a channel to keep it in the admin's list; nothing states whether listings can be made there.
+DRR-CHN-4	held as itself		found	not read	not read	tree	Unavailable	A channel the store isn't eligible for shows as Unavailable in the admin's channel list.
+DRR-CHN-7	held in another row		missed	not read	found	lookup	headless storefronts	DRR-CHN-6: Several storefronts in one store are Shopify's headless storefronts, counted by plan in DRR-CHN-6.
+DRS-CHN-2	absent		missed	not read	missed	none		Channel has no status; the admin timeline only notes a channel connected or disconnected. Lookups: sales channel connected disconnected status.
+DRS-CHN-3	absent		missed	not read	missed	none		Channel has no status. Lookups: sales channel connected disconnected status.
+DRS-CHN-4	held another way	elsewhere in its model	missed	not read	found	lookup	REQUIRES_ACTION	Requires action is a product's feedback state for a channel, "The merchant needs to resolve an issue with the resource.", not the channel's.
+DRS-CHN-7	absent		missed	not read	missed	none		Channel has no status. Lookups: sales channel archived.
+DRS-CHN-8	absent		missed	not read	missed	none		Channel has no status; a deleted channel is removed (CHANNELS_DELETE, DRE-CHN-1). Lookups: sales channel deleted.
+DRX-CHN-2	held in another row		missed	not read	found	lookup	channel specification	DRX-CHN-1: A sales channel app binds a channel specification to each channel it creates (Channel.specificationHandle), DRX-CHN-1's point.
+DRT-ORD-519	held in another row		missed	not read	not read	other	Purchase shipping label	DRT-ORD-505: The pointer was read: Flow's Purchase shipping label action (purchase-shipping-label.md L3) is DRT-ORD-505's cell, at the same key.

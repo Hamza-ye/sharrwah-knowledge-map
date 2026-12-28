@@ -61,7 +61,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 - DRR-PAY-53 (declared meaning: zid, woocommerce; differ, changed in this pass): Zid converts the prices on a change of currency; WooCommerce states that a change converts no amounts.
 - DRT-PAY-10 (declared meaning: shopify, salla, woocommerce; role: bigcommerce; same): WooPayments retrieves exchange rates from its server, or takes a manual rate.
 - DRR-PAY-85 (declared meaning: shopify, bigcommerce, woocommerce; same): taking the buyer's currency needs Shopify Payments or Adyen as the primary gateway at Shopify, a gateway that settles in the presentment currency at BigCommerce, and WooPayments' multi-currency at WooCommerce.
-- DRR-PAY-86 and DRR-PAY-87 (Shopify alone): the rate at the moment of each capture, refund or chargeback, a mid-market rate without markup; the store currency changed after the first sale only through support. DRR-PAY-88 and DRT-PAY-13 (WooCommerce alone): one base currency per store; how amounts are shown. DRA-PAY-16 (BigCommerce alone): a currency payments are taken in is added in the control panel only.
+- DRR-PAY-86 and DRR-PAY-87 (Shopify alone): the rate at the moment of each capture, refund or chargeback, a mid-market rate without markup; the store currency changed after the first sale only through support. DRR-PAY-88 (WooCommerce alone): one base currency per store. DRT-PAY-13 (WooCommerce; Shopify since step 6): how amounts are shown. DRA-PAY-16 (BigCommerce; Shopify since step 6): a currency payments are taken in is added in the control panel only.
 
 ## Questions
 
@@ -96,4 +96,8 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - DRF-PAY-53: Salla `settlement_currency`, absent; WooCommerce stays `not held` (WooPayments'). Shopify's description restates its name: `role` with BigCommerce. Established to varies.
 - DRF-PAY-49 and DRF-PAY-50: WooCommerce stays `not held`: its amounts are string fields of their records, and its currency the order's (DRF-ORD-12).
 - DRT-PAY-11: BigCommerce's description of a transactional currency (BC-S-0402) beside its instance. DRR-PAY-89 (new): a currency other than the default needs a multi-currency compatible gateway (BC-S-0404). BC-S-0399 (where currencies are added) is read and left.
-- New rows whose status is open: DRR-PAY-89.
+- New rows: DRR-PAY-89 (Shopify holds it too since step 6).
+
+## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+
+- **DRR-PAY-50** now holds Zid beside Salla: Zid's "Automatically adjust currencies based on customer location for a smooth and professional buying experience.", with the plans its entry names, moved from DR-MKS-1, whose setting row for it is removed. Salla states that the store's currency shown to the customer depends on the customer's location, not on the default currency in the store's settings; Zid states that currencies adjust to the customer's location. `declared meaning: salla, zid`, `same` (a reading: both state the currency shown follows the buyer's location; Zid's is a plan-gated feature, Salla's a statement of how the store behaves). Shopify's local currencies by region (DR-MKS-1's DRT-MKS-4) are a market's setting and are not joined.
