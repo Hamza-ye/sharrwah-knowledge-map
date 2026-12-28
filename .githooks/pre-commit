@@ -18,7 +18,7 @@ if [ -s "$tmp/staged.patch" ] && ! git -C "$tmp/tree" apply --index "$tmp/staged
   echo "pre-commit: the staged changes did not apply to HEAD in the separate worktree" >&2; done_; exit 1
 fi
 fail=0
-for c in check_decisions check_retractions check_discovery check_surface check_domain; do
+for c in check_decisions check_retractions check_discovery check_surface check_domain link_paths; do
   (cd "$tmp/tree" && python3 -I "method/$c.py") > "$tmp/$c.out" 2>&1 || { echo "pre-commit: $c failed: $tmp/$c.out" >&2; fail=1; }
 done
 done_

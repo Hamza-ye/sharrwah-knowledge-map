@@ -10,7 +10,7 @@
 
 You asked for this on 31 October. A ruling's code (M-6, S2-R1, `the ruling after SH-43`) follows its plain words only as its handle in the files.
 
-**Its state.** Drafted on 31 October 2026 from the repository at [`27ba96d2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/27ba96d2024dd0b7bbb377a23d79351f5de8c363), by two agents on the brief [`V-veto.md`](../studies/class-model/briefs/V-veto.md), then joined and checked by me. It comes to you at GM. Before then:
+**Its state.** Drafted on 31 October 2026 from the repository at [`27ba96d2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/27ba96d2024dd0b7bbb377a23d79351f5de8c363), by two agents on the brief [`V-veto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/V-veto.md), then joined and checked by me. It comes to you at GM. Before then:
 - the rulings of the held pass's second stage, the omission review and the final review are added;
 - a ruling the final review corrects is rewritten.
 

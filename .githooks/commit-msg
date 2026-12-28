@@ -1,0 +1,8 @@
+#!/bin/sh
+# No commit names Claude, as author, co-author or session (founder-decisions.tsv, row 61; PLAN.md, section 9).
+if grep -v '^#' "$1" | grep -iE '^(co-authored-by:.*(claude|anthropic)|claude-session:)|generated (with|by) .*claude' >&2; then
+  echo "commit-msg: take the line above out: no commit names Claude" >&2; exit 1
+fi
+if { git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT; } | grep -iqE 'claude|anthropic'; then
+  echo "commit-msg: the author is Claude: set user.name and user.email as CLAUDE.md says" >&2; exit 1
+fi

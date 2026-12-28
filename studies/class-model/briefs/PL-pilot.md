@@ -84,7 +84,7 @@ Every product, its clause and its check are in **D, section 9**. PL-acceptance s
 
 **Before step 1,** each checked, with its result in [`STATE.md`](../../../STATE.md):
 - the inspection has no open stop, and the founder has said go;
-- the hooks path is set, and the five checks pass at HEAD;
+- the hooks path is set, and the gate's checks pass at HEAD;
 - the Shopify extract and index are built by `method/sh_access.py build`, and its `coverage` passes. A new container starts without them, and the build takes about 5 minutes and 7 GB;
 - the evidence repositories hold every commit the 62 rows cite;
 - `mermaid` 13.0.0 installs and parses a diagram.

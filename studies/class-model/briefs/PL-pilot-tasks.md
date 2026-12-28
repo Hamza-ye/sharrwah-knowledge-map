@@ -8,6 +8,7 @@
 - Every claim is a fact traced to its source at a commit, a reading marked as one, or an assumption marked as one. Where a source states nothing, write "not stated".
 - The model's tables and the pilot's `needs.tsv` to `searches.tsv` name nothing of Sharrwah's: no market of its own, no decision, no founder.
 - Write only the files your sheet gives you. [`studies/class-model/domain/`](../domain) is read, never written: list any error you find there in your final message. Commit nothing.
+- Name each file you cite with its path, and its line where you cite one, then run [`python3 -I method/link_paths.py --write <your file>`](../../../method/link_paths.py) on each Markdown file you wrote: every file named must open on the web.
 - **Your final message:** what you wrote; each command you ran with its exit code; every reading you made; and anything here you could not follow, or that pushed you toward an answer.
 
 The pilot's folder is `studies/class-model/pilot/<record>/`, with `tables/` (section 2 of D), `design/` and `views/`. The coordinator's message gives you `<record>`.

@@ -31,6 +31,7 @@
 
 **The coordinating session:**
 - First set the checks gate: `git config core.hooksPath .githooks` ([`PLAN.md`](PLAN.md#9-keeping-it-coherent-across-sessions), section 9). Never commit with `--no-verify`.
+- Then set who the commits are by, since no commit names Claude ([`founder-decisions.tsv`](founder-decisions.tsv) row 61): `git config user.name Hamza-ye` and `git config user.email 8593364+Hamza-ye@users.noreply.github.com`. Write no `Co-Authored-By` or `Claude-Session` line: this rule of the founder's holds over a tool's default. [`.githooks/commit-msg`](.githooks/commit-msg) refuses a commit that does.
 - Read [`STATE.md`](STATE.md)'s "Resume here", then [`decisions-in-force.tsv`](decisions-in-force.tsv) with [`founder-decisions.tsv`](founder-decisions.tsv), then [`PLAN.md`](PLAN.md). Continue from "Resume here".
 - At the top of each reply to the founder, state your reading of their message, so they can correct it.
 - Only decisions go in [`founder-decisions.tsv`](founder-decisions.tsv): what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves ([`PLAN.md`](PLAN.md#11-changes) section 11, [`STATE.md`](STATE.md) and the commit), not as a row.
@@ -41,6 +42,7 @@
 **An agent working from a brief:** read only your brief and what it names.
 
 **Everyone:**
+- **Every file, folder, commit or pull request you name is a link that opens on the web,** at the line cited where there is one: in a document, a pull request, an issue and a reply to the founder ([`founder-decisions.tsv`](founder-decisions.tsv) row 60). Write as usual, then run [`python3 -I method/link_paths.py --write <file>`](method/link_paths.py), which writes the links and lists what leads to no file; for a pull request's or an issue's text, `--text <file>` prints it with full addresses. The checks gate refuses a document without them.
 - `observed-sh`, `observed-sa` and `other-product-class` are read-only here. Never commit or push to them.
 - Run Python that reads evidence with `python3 -I`.
 - The founder's words are never evidence of what a platform does.
