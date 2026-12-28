@@ -490,6 +490,7 @@ Both sets, by the founder's choice: the 81 payment rows and the Knowledge Map's 
 ## 8. When work stops and comes to the founder
 
 - **An error touches results already delivered.** It is measured and reported, then fixed, as with the Salla gaps.
+- **Something the step rests on is missing** (the founder, 28 December: "if something is missing, stop and report"): evidence, a tool, or a check that fails at the start. The coordinator says what is missing before repairing it, not after.
 - **The pilot misses its "done when".**
 - **A step's first measured part passes its estimate's top** (the founder, 12 December). It comes to the founder with its measure and a re-planned route before the rest runs, and the coordinator says whether a higher plan is needed. The work is re-planned to cost less, never cut short of the evidence (the founder, 27 October).
 - **Something would be added or widened** (the founder, 12 December). Nothing is added to the work, or widened, without the founder's go.

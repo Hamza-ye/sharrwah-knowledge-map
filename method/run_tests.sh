@@ -13,11 +13,17 @@ git -C "$root" worktree add -q --detach "$tmp/tree" "$tested" || exit 1
 for f in studies/class-model/access/extract studies/class-model/access/lookup.sqlite; do
   [ -e "$root/$f" ] && [ ! -e "$tmp/tree/$f" ] && ln -s "$root/$f" "$tmp/tree/$f"
 done
+# The tests only read the tree, so they run four at a time (TEST_JOBS changes that). The mutation test edits it, so it
+# runs alone, after them. Each leaves its exit code in a file, and a test with none has failed.
+one='n=$(basename "$1" .py); python3 -I "$1" > "$0/$n.out" 2>&1; echo $? > "$0/$n.code"'
+ls "$tmp"/tree/method/test_*.py | grep -v /test_domain_mutations.py | xargs -P "${TEST_JOBS:-4}" -I{} sh -c "$one" "$tmp" {}
+if [ "${RUN_MUTATIONS:-1}" = 0 ]; then echo "run_tests: test_domain_mutations skipped: what it tests is unchanged" >&2
+else sh -c "$one" "$tmp" "$tmp/tree/method/test_domain_mutations.py"; fi
 fail=0
 for t in "$tmp"/tree/method/test_*.py; do
   n=$(basename "$t" .py)
-  if [ "$n" = test_domain_mutations ] && [ "${RUN_MUTATIONS:-1}" = 0 ]; then echo "run_tests: $n skipped: what it tests is unchanged" >&2; continue; fi
-  python3 -I "$t" > "$tmp/$n.out" 2>&1 || { echo "run_tests: $n failed: $tmp/$n.out" >&2; fail=1; }
+  if [ "$n" = test_domain_mutations ] && [ "${RUN_MUTATIONS:-1}" = 0 ]; then continue; fi
+  [ "$(cat "$tmp/$n.code" 2>/dev/null)" = 0 ] || { echo "run_tests: $n failed: $tmp/$n.out" >&2; fail=1; }
 done
 git -C "$root" worktree remove --force "$tmp/tree"
 [ $fail = 0 ] && echo "run_tests: every test passes on $tested"

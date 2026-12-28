@@ -2,7 +2,7 @@
 
 **Who reads this:** the coordinator, at the start of a session, after every compaction and before each step. **No agent of the pilot opens it:** it says what was found and expected, which would spoil their part. It closes with the pilot; what lasts goes to [findings.tsv](findings.tsv), [retractions.tsv](../../retractions.tsv) and [STATE.md](../../STATE.md).
 
-**How it is kept.** Each line says what it demands and when, never an id alone. It is updated in the same commit as the step it reports. A line that turns out wrong moves to section 4 with what replaced it; it is never quietly rewritten.
+**How it is kept.** A decision or a finding goes in when it arrives, before the work it starts, since a compaction's summary is prepared ahead and misses the latest. Each line says what it demands and when, never an id alone. It is updated in the same commit as the step it reports. A line that turns out wrong moves to section 4 with what replaced it; it is never quietly rewritten.
 
 ## 1. Direction
 
@@ -61,6 +61,11 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | The need Shopify meets only in some markets, VM-12.D1 | Report `region` as not tested if no need uses it, never as passed | step 8 |
 | Shopify's absences rest on a search with known misses: 2 of 20 held-out rows found in the model's words | Every partial, buildable or none shows its phrasings, in Shopify's words too | steps 3 and 5 |
 | 25 rows are spread on purpose over five kinds of cell | Kappa describes that mix, not the model: say so wherever the number appears | steps 4 and 8 |
+| No candidate gap can be computed while another platform's cell is unsearched, and BigCommerce's mostly are (PL-44) | "No gap found" is reported as not computable, never as "no product gaps" | step 8 |
+| Which records were eligible rests on a reading of their events (`MOVES` in the selection script), checked by a second reader for DR-INV-1 only | Check it for any other record before choosing it | only if the record changes |
+| Mermaid and its parser script stand outside the repository | The script goes into method/, and the design says where it looks (F-7) | step 2 |
+| The coordinator's request was estimated at 500 thousand tokens and measured at about 220 thousand (F-8) | Report the pilot's own units, for the migration's estimate | step 8 |
+| Unanswered by the founder: the Claude line in pull request 11's text; the older commits that name Claude; whether to watch the pull request | Ask again in the next report, briefly | the next report |
 | Method changes made while running can hide a failure | Each departure from the brief goes in section 6 when it is made | every step |
 
 ## 6. Departures from the brief, for the report

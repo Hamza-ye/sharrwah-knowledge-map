@@ -1,6 +1,6 @@
 # Brief: the pilot, one capability carried through part 3's design
 
-**What this is.** Step (d2) of [STATE.md][S-d2]: the test of part 3's design on one capability, before the domain's migration is spent on it. The design is [`DR-needs-design.md`](DR-needs-design.md) (**D** below); the agents' task sheets are [`PL-pilot-tasks.md`](PL-pilot-tasks.md). This file is the coordinator's, the inspector's, and the founder's: no reader of the pilot gets it, since it says what is expected. **Nothing in it has run, and the founder's word runs it.**
+**What this is.** Step (d2) of [STATE.md][S-d2]: the test of part 3's design on one capability, before the domain's migration is spent on it. The design is [`DR-needs-design.md`](DR-needs-design.md) (**D** below); the agents' task sheets are [`PL-pilot-tasks.md`](PL-pilot-tasks.md). This file is the coordinator's, the inspector's, and the founder's: no reader of the pilot gets it, since it says what is expected. **The founder's word runs it, given on 28 December 2026; the run's record is [studies/class-model/pilot-run.md](../pilot-run.md).**
 
 **What the pilot decides:** whether these forms and this reading hold on real rows, and what a row costs. It is a test, never part of the model: "it runs on its own branch (`pilot/<record>`), never merged" ([STATE][S-pilot]).
 
