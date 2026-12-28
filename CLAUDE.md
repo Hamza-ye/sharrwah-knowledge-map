@@ -16,7 +16,7 @@
   - `studies/subjects/S-02/`: what a market is, the second subject;
   - `studies/class-model/`: the class's model, with its seed and briefs (`PLAN.md`, Stage 4A); the domain's records (`domain/`); how the class holds a country (`country/`); the product gaps, needs no platform meets, isolated (`product-gaps.tsv`);
   - `questions/`: Q1 to Q3.
-- **`architecture/`:** the architecture's records. Its plan, built on the frame replaced on 27 December, left the working tree on 28 December (`HISTORY.md`); item 1b re-derives it (`PLAN.md`, Stage 4A; `STATE.md`). *Its plan is under change: built on the frame replaced on 27 December, it leaves the working tree in the frame change's part 2, and item 1b re-derives it (`STATE.md`).*
+- **`architecture/`:** the architecture's records. Its plan, built on the frame replaced on 27 December, left the working tree on 28 December (`HISTORY.md`); item 1b re-derives it (`PLAN.md`, Stage 4A; `STATE.md`).
 - **`method/`:** the scripts the plan uses, listed in `method/README.md`.
 - **`HISTORY.md`:** each baseline, by commit.
 - **`reports/`:** reports to the founder.
@@ -35,6 +35,7 @@
 - At the top of each reply to the founder, state your reading of their message, so they can correct it.
 - Only decisions go in `founder-decisions.tsv`: what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves (`PLAN.md` section 11, `STATE.md` and the commit), not as a row.
 - Change the plan only as its section 9 says, under configuration management: one method in force, its migration in the same change; supersession marked where it stands; open work only in `STATE.md`'s queue; the retraction register (`retractions.tsv`, checked by `method/check_retractions.py`); an audit at each milestone.
+- Never ask the founder what Sharrwah is, its scope, markets or business model before the domain's views lay out the options; a question then comes as a choice among them, each showing what it touches (`PLAN.md`, section 3).
 - Take the founder's notes as a stakeholder's input to an engineering team, never as specifications: find the concern behind each, frame it in established practice, and check it against the measured findings. Where the work seems to address it already, a reader who wrote none of that text confirms it with a quote; existing text carries no weight for being there (`reports/method-assessment.md`, failure N). Route the rest to `STATE.md`'s queue. Never adopt the founder's wording as the method's vocabulary (`founder-decisions.tsv`, 15 December).
 
 **An agent working from a brief:** read only your brief and what it names.
