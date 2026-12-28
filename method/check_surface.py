@@ -70,6 +70,7 @@ ALLOWED = {
     ("method/km_page_template.html", "the Knowledge Map"): "the template of the Knowledge Map's page, rebuilt from the model at GM (the founder, 30 October)",
     ("method/README.md", "the Knowledge Map"): "the row for the script that rebuilds the Knowledge Map's page (the founder, 30 October)",
     ("method/q3.py", "the Knowledge Map"): "Q3's rows, read at the commit PLAN.md links (section 6, Q3's rows), for their id, question and needed_by",
+    ("studies/class-model/framework.md", "the glossary"): "arc42's section 12, Glossary, which the framework maps to its language viewpoint, not the history's glossary",
     ("studies/class-model/standards-catalog.md", "the glossary"): "arc42's section 12, Glossary, and the standards' own glossaries, quoted from their public texts, not the history's glossary",
     ("studies/class-model/standards-catalog.md", "the milestone reports"): "the catalog's citation tags for MADR's template ([M], [M4], [Md]), not the history's milestone reports",
     ("studies/class-model/inspection-Q3R.md", "the glossary"): "the Knowledge Map's own definition of needed_by's spine, quoted from its page at e4d5cee",
