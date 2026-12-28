@@ -223,6 +223,31 @@ EOF
 
 **The record's counts:** its own four commands [A90] to [A93] print `rows: 1960`, `columns_for_need_layer_degree_definition_context: []`, the seven actor kinds, `0`, `0` and `9184`.
 
+## Taken in the record
+
+The record took the findings in its amendment ([the record at `b3d00b8c`][adr-amended]). On the same day it was cut to its form ([FT145]): it keeps only which published forms the documents take, and why ([the record now](../../architecture/adr/0001-document-with-published-standards.md)). The middle column is what the amendment did. The last column is where that stands after the cut.
+
+| Finding | Taken in the amendment | After the cut |
+| --- | --- | --- |
+| D1 | Added the capability page (BIZBOK, under TOGAF's headings, its unreached text said so), the need as a 29148 stakeholder requirement carrying the frame's fit as attributes (marked a convention), and the links as 42010's correspondences, each named by its standard | In the record's outcome table: the capability pages, requirements and links rows |
+| D2 | Gave one check per part, the part a failure amends, and the parts only item 1b can confirm; moved the frame's conditions and the cost to the pilot's brief | The table and the conditions are in [PL-acceptance.md](briefs/PL-acceptance.md). The record's Confirmation is one sentence citing it |
+| D3 | Taken in `PLAN.md`. In the record, the C-13 driver rested on [C305] and [C371], and the C-14 driver was dropped | The C-13 driver is gone: how the founder is engaged is the plan's ([P67]) |
+| D4 | Taken in `PLAN.md` ([P104b]) | No change |
+| D5 | The ranking rule was removed; [P97] and [FT143] were cited instead | The ranking stays at [P97]. F-1 stays in the record as a consequence for the entity-relationship model |
+| n1 | §1's stakeholders became people and organizations, not the `app` and `platform` kinds, marked a choice | Moved to [PL-acceptance.md](briefs/PL-acceptance.md), for item 1b's arc42 §1 |
+| n2 | MADR for the founder's decisions was marked a departure, resting on [C117] | In the record's decisions row |
+| n3 | The four outcomes were kept for gates; a founder's decision chooses an option or defers it | Removed from the record. Deferral is the plan's ([P353]); the four gate outcomes are held nowhere in the plan |
+| n4 | The BRS was adopted beside the StRS, the SyRS and SRS deferred by the decision on record, and arc42 §1 linked to 29148's documents ([C53]) | The record adopts 29148's four items, none dropped. When the SyRS and SRS come is the plan's ([P124]) |
+| n5 | The FODA-against-DDD conflict was resolved as a choice, DDD's per-context language adopted, and "Prefer small" credited to the DDD Crew | In the domain row. "Prefer small" is gone: it is a practice note, not a clause |
+| n6 | The departure from FODA's architecture models was stated apart from the conventions | In the domain row |
+| n7 | The record was to be amended only while proposed, and superseded once accepted ([C111]) | Removed from the record: it is the plan's rule ([P95]) |
+| n8 | The suspect rule was made to cite Polarion's scope ([C346]) | In the links row |
+| n9 | The generation convention's reason became C4's FAQ ([C100]) | In the conventions |
+| n10 | The established combinations were considered, and "No common form" was dropped | In the options |
+| n11 | In part: the review of the draft was cited only as where the need was found; the link form rests on [C330] | The citation of that review is gone. The form rests on [C330] |
+| n12 | The record was scoped to the documents' forms, with 12207's tailoring left in the plan ([P119]) | The scope sentence is gone. The tailoring stays at [P119] |
+
+
 [adr]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/architecture/adr/0001-document-with-published-standards.md?plain=1
 [cat]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/studies/class-model/standards-catalog.md?plain=1
 [rf]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/studies/class-model/review-framework.md?plain=1
@@ -316,3 +341,9 @@ EOF
 [S15]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/STATE.md?plain=1#L15
 [S27]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/STATE.md?plain=1#L27
 [S44]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/STATE.md?plain=1#L44
+[adr-amended]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3d00b8cbfd9bd168fa4fe8a2f06f22a021af877/architecture/adr/0001-document-with-published-standards.md?plain=1
+[FT145]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/studies/class-model/findings.tsv?plain=1#L145
+[C371]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/502b8715668a2962dda5133130e5894bb78d0012/studies/class-model/standards-catalog.md?plain=1#L371
+[P104b]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L104
+[P124]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L124
+[P353]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L353
