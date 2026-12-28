@@ -8,7 +8,7 @@ Every `source` cites [`sharrwah-knowledge-map@9d0de523f1852ebf7716f0da01b6b619ed
 
 ## What was read
 
-- [`evidence/yemen/blocked-evidence-founder/`](../../../evidence/yemen/blocked-evidence-founder): [`README.md`](../../../README.md), `manifest.tsv` and all 15 pages, F01 to F15. All 15 were readable. Every quote is taken from the page's HTML file and checked against it.
+- [`evidence/yemen/blocked-evidence-founder/`](../../../evidence/yemen/blocked-evidence-founder): [`README.md`](../../../evidence/yemen/blocked-evidence-founder/README.md), `manifest.tsv` and all 15 pages, F01 to F15. All 15 were readable. Every quote is taken from the page's HTML file and checked against it.
 - As a reading aid, the visible-text file the manifest names for each page, [`evidence/yemen/derived/blocked-evidence-founder/F01/text.txt`](../../../evidence/yemen/derived/blocked-evidence-founder/F01/text.txt) to `F15/text.txt`. Each page's HTML was also compared with its text file. Beyond the text file, it holds nothing bearing on Yemen except image alt text, which sits inside tags and so cannot be quoted: F15's alt text names the ون كاش app on Google Play and the Apple store. F06's icon cells have no text at all.
 - [`evidence/yemen/attestations/`](../../../evidence/yemen/attestations) holds only `TEMPLATE.md`, so there was no attestation to read.
 - Nothing else was opened. [`method/check_yemen_cases.py`](../../../method/check_yemen_cases.py) was run, not read.

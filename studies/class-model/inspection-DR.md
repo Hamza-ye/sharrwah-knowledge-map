@@ -85,7 +85,7 @@ The inspector wrote none of it and changed no file except this one. Evidence was
        - `070` webhooks, which names `order.create`, `order.status.update`, `order.payment_status.update`, `product.*` and `customer.*`.
      - Zid's own [`GAPS.md:18`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md?plain=1#L18) points to them ("sharrwah-knowledge-map holds some of their pages ([`evidence/product-class/`](../../evidence/product-class))").
   4. **Zid's run answers.**
-     - Zid's [`README.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5a8d9efb563c3e9c1bed4afd6eae902c1879e261/README.md?plain=1#L30) names them as where to read "What the dashboard's API answered".
+     - Zid's [`README.md:30`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/README.md) names them as where to read "What the dashboard's API answered".
      - Held:
        - `/v1/managers/store/orders/`: 133 KB of orders with `order_status`, `display_status` and `currency_code`;
        - `/orders/custom-statuses`: New, Preparing, Ready, In delivery, Delivered, and the rest;
@@ -454,7 +454,7 @@ found
 
 ### DR-17. observed-sh has no [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv).
 
-- Its notes are "carried from the retired REGISTER, as it stood on 2026-11-06" (observed-sh [`README.md:44`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5a8d9efb563c3e9c1bed4afd6eae902c1879e261/README.md?plain=1#L44)). Fact.
+- Its notes are "carried from the retired REGISTER, as it stood on 2026-11-06" (observed-sh [`README.md:44`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md)). Fact.
 - Step 0 (design:64) should name observed-sh's [`index/structures.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/structures.tsv) and [`index/structure-notes.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/structure-notes.tsv) instead.
 
 ### DR-18. The id prefixes `S-`, `R-`, `A-` and `F-` read beside the subjects and the statement ids.

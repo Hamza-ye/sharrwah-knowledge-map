@@ -21,22 +21,22 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | Step | State | Result | Million tokens |
 | --- | --- | --- | --- |
 | 0, readiness | done | Six gate checks pass at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe). The Shopify index's coverage: 0 problems. All 12 commits that the 62 rows cite are held. Mermaid 13.0.0 parses two good diagrams and refuses a broken one. The inspection's last stop was lifted | with the coordinator |
-| 1, T | first round done; second running | Two test files, checked against a stub and its faults. T left tests out where the design is silent (six places) or contradicts itself (two); they are settled in the design's section 10, and T is checking each settlement and finishing the tests | 2.8 so far |
+| 1, T | two rounds done; third running | Round 2: every settlement checked; 63 of 64 deliberate faults caught, the missed one showing that check I1 could not fail as designed. Seven points more, all settled in the design (sections 7, 8 and 10): I1 now compares with the reviewer's own list, written beforehand; `check` exits 3 where a check had nothing to test. T is checking these and finishing | 2.8, then not yet counted |
 | 2, K | waits for T | | |
-| 3, A | waits for T | | |
+| 3, A | about to start, on its first 10 rows | | |
 | 4, B and M | waits for A | | |
 | 5, R | waits for step 4 | | |
 | 6, corrections | | | |
 | 7, Q | | | |
 | 8, the outcome | | | |
 
-**Next:** read T's verdict on each settlement, correct the design where one fails, commit it with the tests on `migration/frame`, then start K and A. The tests are not pushed before K's code: until then they fail the push suite.
+**Next:** start A in the pilot's worktree, first 10 rows; read T's third report, correct the design where a settlement fails, commit the tests on `migration/frame`, then start K, which never sees T's stub. The tests are not pushed before K's code: until then they fail the push suite.
 
 **Where things are**
 - **This session's own branch,** the only one it may push: `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
-- **`migration/frame`:** the worktree `/home/user/sharrwah-frame` (design, scripts, tests). T and K write there. **`pilot/DR-INV-1`:** not made yet; it is made from `migration/frame` once the design is settled, at `/home/user/sharrwah-pilot`. Each worktree needs the Shopify index linked in: `extract` and `lookup.sqlite` under [`studies/class-model/access/`](access).
+- **`migration/frame`:** the worktree `/home/user/sharrwah-frame` (design, scripts, tests). T and K write there. **`pilot/DR-INV-1`:** the worktree `/home/user/sharrwah-pilot`, made from `migration/frame`; A, B, M and R write there. The design and the task sheets are the same text on this branch, so that a lost machine doesn't lose them. Each worktree needs the Shopify index linked in: `extract` and `lookup.sqlite` under [`studies/class-model/access/`](access).
 - **A's sheet:** [`python3 -I method/pilot_select.py --sheet FILE`](../../method/pilot_select.py) writes it, 62 rows, the same each time.
-- **Mermaid:** `/home/user/tools/mermaid-13.0.0`, with `parse.mjs`; made by `npm install mermaid@13.0.0 jsdom`.
+- **Mermaid:** the package at `/home/user/tools/mermaid-13.0.0` (made by `npm install mermaid@13.0.0 jsdom`; `MERMAID_DIR` names another place), its parser [`method/mermaid_parse.mjs`](../../method/mermaid_parse.mjs) on `migration/frame`.
 - **The cost:** [`python3 -I method/count_tokens.py --since 2026-12-28T22:55 TRANSCRIPT`](../../method/count_tokens.py), on the session's transcript and on each pilot agent's, in the `subagents` folder beside it. The agents' ids are in the session's task list, one task a step.
 - **How agents are started:** by their sheet alone, with the worktree, a scratch folder, what must not be opened, and the lines on saving and compaction in section 6.
 
@@ -59,6 +59,8 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | The coordinator's rule for an event that says "becomes" | Wrong; replaced by the inspector's words (PL-42; ruling R15) | [DR-needs-design.md](briefs/DR-needs-design.md#5-states-and-moves) section 5: replaced, confirmed word for word |
 | This session was compacted twice | Three times, each at about 368 thousand tokens, down to about 42 thousand | The report to the founder: to correct |
 | The 13,445 links of 28 December open the right file (a sample of about 80, read by their author) | Some open another file of the same name. In the pilot's own sheets, `rows.tsv` led to a file of Q3 and the reviewer's `review/` into the domain's folder, which is never written. Found by the reader who tested this page | The report to the founder that said so: to correct, with the measure ([findings.tsv](findings.tsv) F-9: 172 of 895 judged links wrong, corrected; most of the other 12,500 are full paths). The design and the task sheets: fixed before K and A started. A second fault found with it: a link to a cited line opened the version after the fix that the sentence asked for |
+| About 140 wrong links may remain (told to the founder at 23:40 UTC) | Too low: the count left out names at the root and in the document's own folder, taken as right without a look. A bare `README.md` nearly always means an evidence repository's own, and opened ours: 63 of 64. The same mistake as the first count: a kind assumed right was not sampled. In all, 243 of 1,279 judged links were wrong, and are corrected; some 150 may remain ([findings.tsv](findings.tsv) F-9) | The report to the founder: to correct |
+| The links' correction was committed and pushed (told to the founder as under way) | The gate refused the commit twice: the script named what the reset retired. It landed at the third try, [`6d132d1c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6d132d1c) | Nothing rested on it. My command printed "push done" after a refusal; it now reports the commit's own result |
 | A finding registered is a finding kept | C-11, the founder's rule that every file is a link, was registered as blocking. The first summary held its id alone, the second not even that, and new documents broke it | This page's rule that a line says what it demands |
 
 ## 5. Open: what each demands, and when
@@ -72,10 +74,9 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | 25 rows are spread on purpose over five kinds of cell | Kappa describes that mix, not the model: say so wherever the number appears | steps 4 and 8 |
 | No candidate gap can be computed while another platform's cell is unsearched, and BigCommerce's mostly are (PL-44) | "No gap found" is reported as not computable, never as "no product gaps" | step 8 |
 | Which records were eligible rests on a reading of their events (`MOVES` in the selection script), checked by a second reader for DR-INV-1 only | Check it for any other record before choosing it | only if the record changes |
-| Mermaid and its parser script stand outside the repository | The script goes into method/, and the design says where it looks (F-7) | step 2 |
 | The coordinator's request was estimated at 500 thousand tokens and measured at about 220 thousand (F-8) | Report the pilot's own units, for the migration's estimate | step 8 |
 | Unanswered by the founder: the Claude line in pull request 11's text; the older commits that name Claude; whether to watch the pull request | Ask again in the next report, briefly | the next report |
-| The design was cleared by inspection with two contradictions in it, on what a changed key and a changed child do to a link | R looks at both settlements when it writes the expected sets, and the report says that the inspection missed them | steps 5 and 8 |
+| The design was cleared by inspection with two contradictions in it, on what a changed key and a changed child do to a link, and with a check (I1) that could never fail | R looks at both settlements when it writes the expected sets, and the report says that the inspection missed them | steps 5 and 8 |
 | Method changes made while running can hide a failure | Each departure from the brief goes in section 6 when it is made | every step |
 
 ## 6. Departures from the brief, for the report
@@ -85,5 +86,5 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 
 - **The base of `migration/frame`** is this branch at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe), not `main`: the design it must carry is in pull request 11, which isn't merged. The domain's tables are the same.
 - **The design was changed after its inspection** (section 7, two sentences, and a new section 10 on forms), because the test author found it silent or contradictory. The two rules: an item's version leaves out its `evidence` cell, so that a source read again marks the row and nothing beyond it until the row itself changes; and a link whose child changed loses its verdict and is new again, rather than keeping a verdict given on other words. The test author, not their writer, checks them.
-- **A starts beside K, once T is done,** instead of after K. A uses none of K's scripts, and T's findings on the design come first either way.
+- **A starts while T finishes its third round,** instead of after K. A uses none of K's scripts, and what T still checks is in the design's sections 7 to 10, not in the forms A writes, which T has already closed.
 - **Added to each agent's starting message:** where Mermaid is installed, and to save as it goes and read its sheet again after a compaction.

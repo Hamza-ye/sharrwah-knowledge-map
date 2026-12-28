@@ -14,7 +14,7 @@
 - [`briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Cells and evidence" and "Conventions from the dry run", as of [`04aefe93`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/04aefe93f73c3f1334cfd01a3d8d07705244f4a0). That version is in force when the batch ran: it is an ancestor of [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6);
 - the model's cells through `land_points.py cell`, at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670) ([`merged/`](../merged) is unchanged since then);
 - other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), in this order:
-  - its [`README.md`](../../../README.md);
+  - its [`README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/README.md);
   - [`bigcommerce/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/README.md), [`GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/REGISTER.tsv);
   - `index/runs.tsv` and `index/run-notes.tsv`;
   - the structure's `meta.json`, `items.jsonl` and `source.html`;

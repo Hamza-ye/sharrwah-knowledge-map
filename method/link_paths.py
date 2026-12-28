@@ -58,6 +58,7 @@ ROOT_DOCS = re.compile(r"(?:README|CLAUDE|AGENTS|PLAN|LOG|GAPS|READING|OPERATING
 TARGET = re.compile(r"\]\((?:[^()\s]|\([^()\s]*\))*\)")
 # A name both this repository and an evidence one hold (`README.md`) is the other's only as "observed-sh's `README.md`".
 OWNED = re.compile(r"(observed-sh|observed-sa|other-product-class)(?: repository)?'s [^.;()|\n]{0,60}$")
+EACH = re.compile(r"\b(?:[Tt]heir|[Ee]ach [\w -]{1,40}['’]s|(?:two|three|four|five) \w+['’])(?: own)? [\[`(]*$|\b[Tt]heir(?: own)? [^;|]{0,40}(?:,| and| or) [\[`]*$")
 MENTION = re.compile(r"observed-sh|observed-sa|other-product-class|sharrwah-knowledge-map|this repository")
 # Text no name is linked in: code blocks, link definitions, links, addresses, HTML tags and comments.
 CLOSED = re.compile(r"(?P<fence>^[ >]*(?P<f>```+|~~~+).*?(?:^[ >]*(?P=f)[ \t]*$|\Z))|(?P<def>^\[[^\]\n]+\]:.*$)|(?P<com><!--.*?-->)"
@@ -74,7 +75,9 @@ GONE = {"structures/REGISTER.tsv": (SH, "24fd48bfad858247562939af27174bed1388a7f
 # Names that mean no file held here, though one has the name: a file each of several folders has, one not made yet, or
 # one that stood only in a scratch copy (read one by one, 28 December).
 _BRIEFS = "studies/class-model/briefs/"
-NOT_HERE = {("studies/concern-map/matching-notes.md", "work"),  ("studies/class-model/inspection-H.md", "docs/READING.md"),
+NOT_HERE = {("PLAN.md", "CLAUDE.md"), ("studies/class-model/inspection-H.md", "README.md"), ("studies/class-model/inspection-Q3M.md", "README.md"),
+            ("studies/class-model/briefs/DR-run-others-not-held.md", "README.md"),
+            ("studies/concern-map/matching-notes.md", "work"),  ("studies/class-model/inspection-H.md", "docs/READING.md"),
             ("studies/class-model/held/salla/notes-SA-19.md", "source.html"), ("studies/class-model/inspection-S2.md", "s2-captures.tsv"),
             *((_BRIEFS + d, "rows.tsv") for d in ("DR-needs-design.md", "PL-pilot-tasks.md", "PL-pilot.md")),
             *((d, "rows.tsv") for d in ("studies/class-model/pilot-run.md",)),
@@ -317,6 +320,15 @@ class Linker:
         if RUN.match(name):
             return self.run(doc, name, first, last)
         named = self.mention(before)
+        if ROOT_DOCS.search(name) and EACH.search(TARGET.sub("]", before)):   # "each repository's `CLAUDE.md`": a kind of file
+            return None
+        if name == "README.md" and doc and not self.full:   # every folder and repository has one: only the one the sentence names
+            beside = os.path.normpath(os.path.join(os.path.dirname(doc), name))
+            if named in EVIDENCE and not self.elided(name, first, last, deep=False):
+                return self.find_evidence(name, [named], first, last)
+            if "/" in beside and beside in self.r.held or re.search(r"(?:this|our) repository(?:'s|’s)?[ \w,(]*$", self.sentence):
+                return self.own(doc, beside if "/" in beside and beside in self.r.held else name, first, last, number, line)
+            return self.elided(name, first, last, deep=False)
         owned = OWNED.search(before)
         if owned:
             got = self.find_evidence(name, [owned[1]], first, last)

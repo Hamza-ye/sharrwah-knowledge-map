@@ -29,8 +29,8 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 
 ## A, the first reader
 
-**You read** D's sections 1 to 4; your rows, the sheet the coordinator's message names; and [`studies/class-model/access/reading-guide.md`](../access/reading-guide.md) for Shopify.
-**You write** `needs.tsv`, the `need` column of [`rows.tsv`](../q3/rows.tsv), and `searches.tsv`: every column of these but the computed ones.
+**You read** D's sections 1 to 4, and in section 10 "Everywhere", the rows for `needs.tsv` and `searches.tsv`, "The sample" and "What else the script refuses"; your rows, the sheet the coordinator's message names; and [`studies/class-model/access/reading-guide.md`](../access/reading-guide.md) for Shopify.
+**You write** `needs.tsv`, the `need` column of `rows.tsv`, and `searches.tsv`: every column of these but the computed ones.
 - The rows of the pilot's record are restated and joined by D's section 1. Each row of another record is restated as a need of its own, in `sample/needs.tsv`, `sample/rows.tsv` and `sample/searches.tsv`, with `capability` left empty: it tests how the layers are read, and nothing else is made of it.
 - Work through the rows in the sheet's order. After the first 10, stop and report: the coordinator measures the cost before you go on.
 - The sheet leaves out `status`, and the label of how a platform realizes an item. Don't look either up.
@@ -45,7 +45,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## M, the modeller
 
 **You read** D whole, A's tables, and the record's rows and `notes.md`.
-**You write** `target` and `move_of` in [`rows.tsv`](../q3/rows.tsv); `moves.tsv`; `terms.tsv`; the files of `design/`.
+**You write** `target` and `move_of` in `rows.tsv`; `moves.tsv`; `terms.tsv`; the files of `design/`.
 - **The fields that point at this record** are for you to find, across every record's relation fields. A word search is not enough: read each relation field's shape.
 - **The decision.** A candidate is a need that has a row whose meanings differ or conflict, or that Shopify doesn't meet in full, and whose answer "changes a record's shape or states, whether a module exists, or a binding time" ([PLAN][P-filter]). List every need you leave out, with your reason. `needs_model.py rank` orders the rest, and you write the first as `design/decision-1.md`, in MADR 4.0.0's sections, status proposed.
   - Say what it affects, by id; whether it can be reversed; and, if it can wait, the boundary that contains it and what reopens it ([C-4][F-C4]).
@@ -54,13 +54,13 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## R, the reviewer
 
 **You read** D whole, then the pilot's folder. Try to refute it.
-1. **First, before opening `links.tsv` or a view:** from the model's tables, list everything that depends on the record, with your path to each, in `review/dependents.tsv`. Read each relation field's shape.
+1. **First, before opening `links.tsv` or a view:** from the model's tables, list everything that depends on the record, with your path to each, in `review/dependents.tsv` (its columns are in D's section 10), each `listed` `before`. The record's own rows needn't be listed. Read each relation field's shape. Later, when I1 has run: an item it reached that you had not listed is added as `after` if you accept its path, and refused if you don't. Never change a line you wrote before.
 2. Every R check of D's section 9. Each refusal carries its evidence.
 3. The five expected sets of suspect links (a key, a row, a need, a term, the record), written in `review/suspects.tsv`, in the columns D's section 8 gives, before you run `needs_model.py suspects`.
 4. Your verdicts on links, by `needs_model.py verdict`: count your requests while you do it.
 5. Every need where A and B differ on what Shopify meets: read it and settle it, with your reason.
 
-You write `review/` and the verdicts, and correct nothing. After the corrections you are called once more, for what they changed: the links that became suspect, and the refusals they answer.
+You write the pilot's `review/` and the verdicts, and correct nothing. After the corrections you are called once more, for what they changed: the links that became suspect, and the refusals they answer.
 
 ## Q, the cold reader
 

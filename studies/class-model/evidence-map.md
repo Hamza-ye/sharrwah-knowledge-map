@@ -10,7 +10,7 @@
 ## Where to start, per repository
 
 **observed-sh, Shopify** ([`/home/user/observed-sh`](https://github.com/Hamza-ye/observed-sh), at [`d6418cdc2`](https://github.com/Hamza-ye/observed-sh/commit/d6418cdc2f263cd35ff9dfbe17a8956e52450f99), which added [`shopify/editions`](https://github.com/Hamza-ye/observed-sh/tree/d6418cdc2f263cd35ff9dfbe17a8956e52450f99/structures/shopify/editions); then at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), with the founder's eight new kinds of evidence; now at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), with Shopify's vocabularies in Arabic, which the held pass's selection reads through the model's names; [`held-vs-read.tsv`](held-vs-read.tsv)):
-1. [`README.md`](../../README.md), its "Starting points";
+1. [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), its "Starting points";
 2. [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), for what each kind of file holds and how it reads;
 3. [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), for what isn't held and why;
 4. [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv);
@@ -54,8 +54,8 @@ Its denominators, by the ledger's own statuses:
 | `salla.com` sitemaps, four markets and languages | captured |
 
 **other-product-class, Zid, BigCommerce and WooCommerce** ([`/home/user/other-product-class`](https://github.com/Hamza-ye/other-product-class), at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4)):
-- read [`README.md`](../../README.md) and [`docs/OPERATING.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/docs/OPERATING.md);
-- then each platform folder's [`README.md`](../../README.md), `GAPS.md`, [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) and [`index/runs.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/runs.tsv);
+- read [`README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/README.md) and [`docs/OPERATING.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/docs/OPERATING.md);
+- then each platform folder's `README.md`, `GAPS.md`, [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) and [`index/runs.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/runs.tsv);
 - Zid keeps a ledger of its dashboard's routes: 267 opened, 107 not opened, 63 redirected ([`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv));
 - BigCommerce and WooCommerce keep none, so their coverage is counted from their runs and structures.
 

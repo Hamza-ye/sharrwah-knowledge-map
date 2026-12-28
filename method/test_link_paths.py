@@ -50,6 +50,11 @@ for text, what in [
 check(link("each platform's `citations.tsv`"), "each platform's `citations.tsv`", "a name many folders hold is left as it is")
 check(link("`concerns.tsv`", doc="studies/subjects/S-02/briefs/A-one-platform.md"), "[`concerns.tsv`](../concerns.tsv)", "but the document's own study's is linked")
 check(link("`rows.tsv`", doc="studies/class-model/briefs/PL-pilot-tasks.md"), "`rows.tsv`", "a name listed as no file here")
+check(link("See `README.md`."), "See `README.md`.", "a README nobody names: every folder has one (28 December: 63 of 64 were wrong)")
+check(link("each repository's `CLAUDE.md`"), "each repository's `CLAUDE.md`", "a kind of file")
+check(link("this repository's `README.md`"), "this repository's [`README.md`](../../../README.md)", "but this repository's, where the sentence says so")
+if L.SH in repos.head:
+    check(link("observed-sh's guides (`README.md`)"), f"observed-sh's guides ([`README.md`]({L.OWNER}{L.SH}/blob/{repos.head[L.SH]}/README.md))", "and another's, where it names it")
 if any(c == L.RESET for c in repos.gone.values()):
     name = next(p.rsplit("/", 1)[-1] for p, c in sorted(repos.gone.items()) if c == L.RESET and p.count("/") > 2
                 and len(repos.gone_ends[p.rsplit("/", 1)[-1]]) == 1 and p.rsplit("/", 1)[-1] not in repos.ends and L.re.fullmatch(r"[\w-]+\.tsv", p.rsplit("/", 1)[-1]))

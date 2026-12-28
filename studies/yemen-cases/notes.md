@@ -498,7 +498,7 @@ The fix round for the independent review closed YA-40's unknown and removed its 
 
 **Sources opened for the unknowns, after the build:**
 - the files in each row's `read`, to look for the state its part needs;
-- the four runs' [`README.md`](../../README.md), the three web runs' `manifest.tsv`, and [`evidence/yemen/blocked-evidence-founder/README.md`](../../evidence/yemen/blocked-evidence-founder/README.md) and `manifest.tsv`: to see where each item was fetched from, and which were blocked.
+- the four runs' `README.md`, the three web runs' `manifest.tsv`, and [`evidence/yemen/blocked-evidence-founder/README.md`](../../evidence/yemen/blocked-evidence-founder/README.md) and `manifest.tsv`: to see where each item was fetched from, and which were blocked.
 
 That README also says the founder reports that the remaining addresses on the fetch list could not be opened from inside Yemen either. That is the founder's report, not evidence of what saba.ye does, so YA-40's route rests on the 403s and on F01.
 

@@ -156,14 +156,14 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - A product map's basic cell is presence per product, and this one loses it.
   - Q1's rule to compare like with like isn't carried over.
 - **Evidence:**
-  - Concern-map [`README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/df5732aa9c47e72b01ea5cba961da3ab83d47dab/README.md?plain=1#L16) lines 16 and 17: Zid and BigCommerce were read "declaration level, no accounts".
+  - Concern-map [`README.md`](../concern-map/README.md) lines 16 and 17: Zid and BigCommerce were read "declaration level, no accounts".
   - Salla's gaps: 206 of 230 are `page not read`.
   - Lists of extension points in the inventories: Shopify 326, Salla 389, WooCommerce 50, Zid 4, BigCommerce none.
   - Q1 line 118: "A platform's declaration is compared with another platform's declaration. A statement drawn from observed behaviour … stays marked as observed".
   - `gaps.tsv` isn't on the read list, so a `not shown` cell can't say whether its gap is "searched, not found" or "page not read".
 - **Verdict: must fix.**
   - Report counts per row: `own` (core, separate service, own extension), `slot`, `outside`, `not_shown` and `absent`. Alternatively, give commonality as "own of shown".
-  - Add `gaps.tsv` to the read list, with [`held-check.tsv`](../concern-map/held-check.tsv) (concern-map [`README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/df5732aa9c47e72b01ea5cba961da3ab83d47dab/README.md?plain=1#L5) line 5), so each `not shown` cell carries its gap's kind.
+  - Add `gaps.tsv` to the read list, with [`held-check.tsv`](../concern-map/held-check.tsv) (concern-map [`README.md`](../concern-map/README.md) line 5), so each `not shown` cell carries its gap's kind.
   - Add an evidence level per cell, using [`km-source-types.tsv`](seed/km-source-types.tsv)'s codes (DECL, SHIP, OBS), as Q1's like-with-like rule asks.
 
 ### 7. The "Why" steers toward inclusion, and it rests on a handoff not yet recorded
@@ -244,14 +244,14 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - The nearest Q1 comes to absence is the gap kind "searched, not found": Shopify 182, Zid 97, BigCommerce 86, WooCommerce 106. Even that isn't absence.
 - **Verdict: must fix.**
   - The coordinator names, per platform, the lists that count as complete, at a pinned commit, with what shows each one is complete. Two examples:
-    - Zid's [`structures/dashboard-route-manifest/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest), which its [`README.md`](../../README.md) describes as "Every page of the dashboard, as Zid's code lists it";
+    - Zid's [`structures/dashboard-route-manifest/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest), which its [`README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/README.md) describes as "Every page of the dashboard, as Zid's code lists it";
     - the WooCommerce 11.2.1 release, for WooCommerce's own code.
   - `absent` then cites that list's path at its commit, and everything else is `not shown`.
   - Correct line 15's description of `list`.
 
 ### 11. The brief points at finding aids instead of lists, and pins no commits
 
-- **Brief:** line 17, "[`README.md`](../../README.md) and `index/` (other-product-class's [`zid/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid), [`bigcommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce), [`woocommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce)). Cite it at its commit."
+- **Brief:** line 17, "`README.md` and `index/` (other-product-class's [`zid/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid), [`bigcommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce), [`woocommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce)). Cite it at its commit."
 - **Problem:**
   - other-product-class keeps the platforms' lists in `structures/`. `index/` holds ledgers, run lists and instruments, which are finding aids.
   - Zid and BigCommerce have no admin-navigation list in Q1, so step 1's labels for them depend on this pointer.
@@ -265,7 +265,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - Q1's inventory lists: no `admin-navigation` list for Zid or BigCommerce.
   - Q1's citations are at observed-sh [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5) (2,315) and [`e49840729`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a) (1,732), and at observed-sa [`145f137`](https://github.com/Hamza-ye/observed-sa/commit/145f13781334d4f9d6e1c1fb4c9cc1806dcce700) (2,704). The clones' heads are now observed-sh [`f02a9da9f`](https://github.com/Hamza-ye/observed-sh/commit/f02a9da9fdc2848518024a5b3398c2eb86f795da) and observed-sa [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96).
 - **Verdict: must fix.**
-  - Point at `structures/`, reached through each repository's [`README.md`](../../README.md).
+  - Point at `structures/`, reached through each repository's `README.md`.
   - Pin each repository's commit.
   - Say that Q1's citation ids resolve at Q1's commits.
   - Optionally, name per area the structures to read. That also bounds the work (finding 20).
@@ -350,7 +350,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - (b) The brief's own output file, `notes-extent.md`, falls under `notes*.md`, and the rule doesn't say whether [`matching-notes.md`](../concern-map/matching-notes.md) is in or out.
 - **Evidence:**
   - [`matches.tsv`](../concern-map/matches.tsv)'s `note` column opens with "Basis kind": 84 rows begin "term" (M-070 reads "term+definition"), 3 "definition" and 1 "identifier".
-  - Concern-map [`README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/df5732aa9c47e72b01ea5cba961da3ab83d47dab/README.md?plain=1#L30) line 30: "The matching agent flagged M-070 (Shopify Functions and Salla's App Functions) and M-064 (chat with customers and Salla Chat). Both rest on a shared main word." That README isn't on the read list.
+  - Concern-map [`README.md`](../concern-map/README.md) line 30: "The matching agent flagged M-070 (Shopify Functions and Salla's App Functions) and M-064 (chat with customers and Salla Chat). Both rest on a shared main word." That README isn't on the read list.
 - **Verdict:**
   - **(a) Must fix.** Allow [`matches.tsv`](../concern-map/matches.tsv)'s `note` column, or list M-064 and M-070 in the brief as flagged.
   - **(b) Optional.** Name `notes-extent.md` as the exception, and say whether [`matching-notes.md`](../concern-map/matching-notes.md) is in or out.
@@ -557,7 +557,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
 - **Brief:** B line 22, "Q1's matches stand". B line 10, the `note` columns.
 - **Problem:** The README's flags aren't in the `note` column, so reading the column doesn't surface them, and B line 22 then makes both matches stand.
 - **Evidence:**
-  - Concern-map [`README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a1ddbf8798c1d6513c7cfcc71f77d86f9a8bebf8/README.md?plain=1#L30) line 30: "The matching agent flagged M-070 … and M-064 … Both rest on a shared main word."
+  - Concern-map [`README.md`](../concern-map/README.md) line 30: "The matching agent flagged M-070 … and M-064 … Both rest on a shared main word."
   - M-064's note reads only "Basis kind: term. Each is the platform's own chat with customers."
 - **Verdict: must fix.** Name M-064 and M-070 in B as flagged, and give them B line 24's test, both platforms' definitions, before they stand.
 

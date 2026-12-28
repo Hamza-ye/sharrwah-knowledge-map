@@ -19,7 +19,7 @@ All are tab-separated, in one folder. The model's own tables are read where they
 | Table | Columns |
 | --- | --- |
 | `needs.tsv` | `id` (`DN-<hub>-<n>`), `kind` (`need`, `outside the class`, `no need behind it`, `not known`), `record`, `capability`, `need`, `why`, `reason`, `shopify`, `salla`, `zid`, `woocommerce`, `bigcommerce`, `unmet`, `unmet_kind`, `unmet_met_by`, `variability`, `variability_reason`, `alternative_to`, `evidence`, `scope` *c*, `status` *c*, `unmet_status` *c* |
-| [`rows.tsv`](../q3/rows.tsv) | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
+| `rows.tsv` | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
 | `moves.tsv` | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
 | `terms.tsv` | `id`, `context`, `term`, `definition`, `synonyms` (each with its platform), `source` |
 | `searches.tsv` | `need`, `route`, `phrasings` (three or more), `read`, `found` |
@@ -83,7 +83,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
   - **An end names the model's state** where the event's own words say that state is reached or left, even where that platform stores no such value.
   - **An event that says something *becomes* a state,** and not from which, starts from the other states that the same platform's own words name and that exclude it, their ids joined by commas. Where its words name none, the start is `not stated`. A start found this way is a reading: its `basis` is `by rule`, any other move's is `stated`, and the reviewer checks it (**R15**). *Made up:* on a platform whose words name only open, pending and closed tickets, 'a ticket becomes closed' starts from open and from pending.
   - `not stated` is only for an end the words leave open. **A move is complete when both ends are named,** and the complete ones are counted.
-- **An event that moves no state has no line,** and its line in [`rows.tsv`](../q3/rows.tsv) says `none: <reason>` in `move_of`.
+- **An event that moves no state has no line,** and its line in `rows.tsv` says `none: <reason>` in `move_of`.
 - **A state row that is itself a move** ("open → closed") names in `move_of` the event that reports it, or `no event`. It is not drawn as a state.
 
 ## 6. Terms, contexts, questions
@@ -107,8 +107,9 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
 | `target` | field, on the record it points to | `affects` | decision, on a need or row |
 | `names` | row, on a record or row its text names by id | | |
 
-- **A version** is the sha256 of the item's written columns, without the computed ones. A key's is the sha256 it carries, or that of the value it resolves to.
+- **A version** is the sha256 of the item's written columns, without the computed ones and without the keys it rests on (its `evidence` cell; the key in a term's `source`): an item's version is what it states, and each key it rests on has a link of its own. A decision's version is the sha256 of its file. A key's version is the sha256 it carries, or that of the value it resolves to; the key itself is named in a link by its repository, path and locator, `--in` included, without the commit and the sha256. So a source read again at a new commit of the same path is the same parent, changed. **A source captured again at another path is another parent:** its link is new, and not yet reviewed, where a changed one keeps the reader who last judged it.
 - **Standing.** A new link is `suspect`, and so is one whose parent has changed since its verdict; no other link is ([catalog][C-346]). A link with no verdict yet has an empty `by`, and is shown as not yet reviewed, apart from one that changed. Only a reader who wrote neither end sets `valid` or `invalid` ([PLAN][P-suspect]).
+- **When the child changed,** whether or not its parent did, the link is new again: its verdict was given on other words, so it is dropped and `by` emptied, and the link is shown as not yet reviewed. It is not one of the links the change marks: those are the links whose parent alone changed, which keep their `by`.
 - **A mark travels only as far as contents change.** A changed key makes its row's link suspect. If the reader finds the row still right, it stops there. If the row is corrected, the row's own children become suspect, and so on to the decision.
 - **Each rule's standing** is printed: it holds, or its violations are listed ([catalog][C-42]).
 - **What a change reaches** (the impact set) is every item reached from parent to child, printed with its paths.
@@ -119,11 +120,11 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
 
 ## 8. The scripts and the views
 
-Two scripts, beside today's and importing their cell, key and quote functions (**R8**). Both take `--dir <folder>` and `--model <the model's folder>`, exit 0 when all is well, 1 on a problem and 2 on wrong usage, and print one line a problem: `<file> <id>: <check>: <what is wrong>`.
+Two scripts, beside today's and importing their cell, key and quote functions (**R8**). Both take `--dir <folder>` and `--model <the model's folder>`, exit 0 when all is well, 1 on a problem and 2 on wrong usage (`check` has a fourth, section 10), and print one line a problem: `<file> <id>: <check>: <what is wrong>`.
 
 | Command | What it does |
 | --- | --- |
-| `needs_model.py compute` | writes the computed columns and refreshes `links.tsv`, keeping each verdict whose two versions are unchanged |
+| `needs_model.py compute` | writes the computed columns and refreshes `links.tsv`, keeping each verdict whose two versions are unchanged; where the parent alone changed, the link is `suspect` and keeps its `by`; where the child changed, it is new again (section 7) |
 | `needs_model.py check`, with `--only <checks>` for some of them | the M checks of section 9, each with a last line `<check> tested <n>: pass`, `fail` or `not tested` |
 | `needs_model.py suspects <file>` | L2: for each item the file says is changed, takes a shadow copy, sets every link in it `valid`, changes that one item, and compares the links marked with those the file expects. The file's columns are `changed`, `child`, `parent`, `rule` |
 | `needs_model.py verdict <child> <parent> <rule> <valid or invalid> --by <who>` | records a reader's verdict |
@@ -160,9 +161,48 @@ Each view begins by saying it is generated, gives each source as a permalink at 
 | D3 | the context map | DDD ([catalog][C-162]) | each record is in one context; each relation that crosses is typed, and how many do is reported: none is a result | the boundary passes section 6's test; the pattern's words fit |
 | L1 | the links | 42010's correspondences ([catalog][C-28]) | both versions stored; each rule's standing printed; no view shows an unrecorded link | verdicts on every `fit`, `target` and `affects` link, every key behind another platform's deciding cell, and a seeded 20 of the rest |
 | L2 | suspect links, and the chain | child links only ([catalog][C-346]); "re-propagated through this chain" ([catalog][C-321]) | the command `suspects`: in a copy whose links all start `valid`, the links marked are exactly the expected ones | writes the file of expected links, before running it |
-| I1 | what a change reaches | impact sets ([catalog][C-352]) | the set is computed, with paths | lists the record's dependents before seeing the set: none missing, and none in the set without a path the reader accepts |
+| I1 | what a change reaches | impact sets ([catalog][C-352]) | the set is computed, with paths, and equals the reader's list (section 10) | lists the record's dependents before seeing the set: none missing, and none in the set without a path the reader accepts |
 | A1 | one decision, proposed | MADR 4.0.0 ([catalog][C-118]); what it affects ([catalog][C-40]) | sections in order; a listed status; evidence for each option; every affected id resolves | the options are real alternatives; each candidate left out was left out rightly |
 | V1 | all documents | ADR-0001's conventions | every view of section 8 rebuilds byte for byte; every diagram parses; every citation resolves at its commit; each document ends in its questions | none |
+
+## 10. The forms
+
+Settled on 28 December 2026, after the test author found where the sections above are silent; no rule of theirs changes but the two of section 7 on what a version holds and what a changed child does. **The folder** (`--dir`) holds `tables/`, `design/`, `views/` and `review/`. **The model** (`--model`) is the folder of the domain's tables; the capability map is [`merged/capabilities.tsv`](../merged/capabilities.tsv) beside it.
+
+**Everywhere:** ids in one cell are joined by `, `; any other values by ` ;; `. `--only` takes check names joined by `,`. `check` exits 0 where every check asked for passes, 1 where one fails, and 3 where none fails and at least one is `not tested`; its last line names those. So a caller can accept a check that has nothing to test on this record, by name, and never by default.
+
+| Where | Form |
+| --- | --- |
+| `needs.tsv` `unmet_met_by` | `<platform>: <row ids>`, with ` \| part: <which>` where it meets only some of the unmet part; platforms joined by ` ;; `. Where something is left that none of them meets, a last entry `left: <what>`. One platform alone with a `part` must have a `left`. `unmet_status` is `misfit in part` where there is a `left` beside a platform, `misfit` where there is a platform and no `left` |
+| `needs.tsv` `scope` | as the model writes it: `general`, or `market:AE,SA` |
+| `searches.tsv` `phrasings` | joined by ` ;; ` |
+| `terms.tsv` | `id` `DT-<n>`. `definition` holds at least one quote between double quotation marks, found at its source; the words around it are ours. `source` is `<platform> <item> <- <key>`, or `<source> <- <key>` where it is no platform's. `synonyms` are `<platform>: <word>`. A term has one entry in each context: a braced term resolves to the entry of its need's record's context |
+| `design/capabilities.tsv` | `capability`, `name` |
+| `design/contexts.tsv` | `context` (its id, `CTX-<n>`), `name`, `records` (ids), `basis` (`tested`, or `reading` for a record placed by section 6's reading), `reason` |
+| `design/context_map.tsv` | `id` (`CX-<n>`), `context_a`, `context_b`, `pattern`, `fields` (ids of the fields that cross), `reason`. Where the pattern has a direction, `context_a` is the upstream one. `pattern` is one of the nine: Open-host Service, Conformist, Anticorruption Layer, Shared Kernel, Partnership, Customer/Supplier Development, Published Language, Separate Ways, Big Ball of Mud |
+| `design/left_out.tsv` | `need`, `reason`: the candidates the modeller leaves out |
+| `design/decision-<n>.md` | its id is `decision-<n>`. Front matter: `status` (`proposed`, `rejected`, `accepted`, `deprecated`, or `superseded by decision-<n>`), `date`, `decision-makers`, and `affects`, a list of ids. The sections stand in MADR's order; Context and Problem Statement, Considered Options, Decision Outcome, and Pros and Cons of the Options must be there, the last because each option's evidence stands in it: at least one id of the model, or a key, for each option |
+| `fit-reader2.tsv` | `need`, `layer`, `degree`, `unmet`, `evidence` |
+| `review/dependents.tsv` | `record`, `item`, `path`, `listed`: `before`, by a reader who had not seen the set, or `after`, an item the reader found in the set and accepts, with its path |
+| `review/suspects.tsv` | the columns of section 8; a change that should mark nothing has one line, with `child`, `parent` and `rule` empty |
+
+**The links.**
+- `fit` links go to the Shopify keys of the rows Shopify's cell names, and to Shopify's keys in the need's own `evidence`.
+- `move_of` makes a `names` link.
+- A line of `needs.tsv` of another kind than `need` has no link, and its rows no `serves` link.
+
+**The commands.**
+- **`kappa`** compares the two readers' layers. The 95% interval is kappa ± 1.96 × √(p(1 − p) / (n(1 − e)²)), p the agreement observed and e the agreement expected by chance (Cohen 1960). Every number has two decimals. Where every call of both readers is one layer, it prints `not tested`. Where the second reader's file lacks a need or has one more, it names them and exits 1.
+- **`rank`:** a candidate is a need under which a row's `meanings` is `differ` or `conflict`, or that Shopify doesn't meet in full, unless `design/left_out.tsv` names it. A need whose fit is not `full` and has no line in `searches.tsv` is no candidate on that ground, since its search isn't done: such needs are named on a last line, `not searched: <ids>`. One line a candidate, best first: the need, then the records, capabilities and needs reached, tab-separated, then its paths, indented. Candidates equal on all three are followed by a line `tie: <ids>`.
+- **`check`:** L2 runs `suspects` on `review/suspects.tsv`, and is `not tested` where that file is absent. I1 compares what the record reaches with `review/dependents.tsv`, the record's own rows left out of both and counted: it fails where a listed item is not reached, and where a reached item is not listed. It prints how many items were `listed` `after`, and is `not tested` where the file is absent or empty. V1 is `not tested` where `views/` is absent, and fails where a view of section 8 is missing from it.
+
+**The sample.** `sample/`, beside `tables/`, holds `needs.tsv`, `rows.tsv` and `searches.tsv` for rows of other records, restated only to test how the layers are read. `compute`, `check`, `blind` and `kappa` take it with `--also <folder>`. Its needs have an empty `capability`; their computed columns are written; N2 to N5 apply to them, and nothing else does: they make no link and no view.
+
+**What else the script refuses,** as D already states it: under **N1**, a `capability` that is not one of the record's `cap_ids` (an empty one is allowed only in the sample), and a line of another kind with more than its five columns filled; under **N3**, another platform's cell that breaks section 3's three rules for it, a key in `evidence` that a row of the model already holds, one platform alone with a `part` and no `left`, and a `left` with no platform beside it. A quality row (`qualities.tsv`) is not a mechanism here: N1 prints how many the record has and leaves them out.
+
+**A source's address,** in a view: a file of a repository, at its key's commit and line; a key of the WooCommerce release, the same file and line in WooCommerce's public repository at its tag, `https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/<path>`, also where a copy is held here: the tag never moves, so a view rebuilds the same. Every release key the model holds has one.
+
+**Mermaid.** The scripts look for the package in the folder the environment variable `MERMAID_DIR` names, `/home/user/tools/mermaid-13.0.0` where it is unset (`npm install mermaid@13.0.0 jsdom` makes it), and parse with [`method/mermaid_parse.mjs`](../../../method/mermaid_parse.mjs). Without the package V1 fails.
 
 [P-need]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L20
 [P-fit]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L21

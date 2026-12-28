@@ -37,7 +37,7 @@ Its `decisions/founder.md` holds the founder's decisions F-00 to F-06 and one op
 
 ## Milestones from 24 October
 
-Each milestone is one pull request, merged into `main` with a merge commit. Its description is the milestone report. The reports of M0 and M1 are in [`reports/`](reports) at [commit `4923e1c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/reports).
+Each milestone is one pull request, merged into `main` with a merge commit. Its description is the milestone report. The reports of M0 and M1 are in [`reports/`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/reports) at [commit `4923e1c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/reports).
 
 | Milestone | Pull request | Date | What it holds | The founder's decision on record |
 | --- | --- | --- | --- | --- |

@@ -180,7 +180,7 @@ Before the build, group the places step 2b added (`pass2/places-<k>.tsv`) as var
 - **[`evidence/yemen/runs/`](../../evidence/yemen/runs).** Four runs.
   - In three of them, `manifest.tsv` names each item's readable text in its `text_file` column.
   - The community clients run, `20261010T051708Z-community-clients/`, has `clients.tsv` instead, with one folder per repository. Read each one's README and source for what it offers and what it requires.
-  - Each run's [`README.md`](../../README.md) says where it was fetched from.
+  - Each run's `README.md` says where it was fetched from.
 - **[`evidence/yemen/derived/`](../../evidence/yemen/derived).** OCR text of scanned PDFs. When you quote one:
   - cite the OCR text file;
   - name the PDF and its run in `locator`;

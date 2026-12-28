@@ -1,6 +1,6 @@
 # Pass 1, part E: notes
 
-**Part E** is the cited-sources run, [`evidence/yemen/runs/20261010T050304Z-cited-sources/`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources), items whose `n` in its `manifest.tsv` is 132 to 280. Its [`README.md`](../../../README.md) says it was fetched from a container outside Yemen on 10 October 2026, so every citation here has `fetched_from` = `outside Yemen`. Each item was read from the file named in its `text_file` column and, where the reading log says so, from its raw HTML.
+**Part E** is the cited-sources run, [`evidence/yemen/runs/20261010T050304Z-cited-sources/`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources), items whose `n` in its `manifest.tsv` is 132 to 280. Its [`README.md`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources/README.md) says it was fetched from a container outside Yemen on 10 October 2026, so every citation here has `fetched_from` = `outside Yemen`. Each item was read from the file named in its `text_file` column and, where the reading log says so, from its raw HTML.
 
 **Commit** in every `source`: [`9d0de523f1852ebf7716f0da01b6b619edc5e8fc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d0de523f1852ebf7716f0da01b6b619edc5e8fc).
 
