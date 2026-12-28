@@ -6,6 +6,12 @@
 
 **Resume here (28 December 2026).** The work is on `capability-map` (draft PR #10).
 
+**Where things stand (28 December, end of day).**
+- **In force:** the frame, each need fitted against Shopify first (`founder-decisions.tsv` row 59; `PLAN.md` section 1); the checks gate (`.githooks/`, set with `git config core.hooksPath .githooks`); the findings register (`studies/class-model/findings.tsv`); the roles (`PLAN.md` section 3).
+- **The model in force:** the domain's tables in `studies/class-model/domain/` on `capability-map`, unchanged since step 6. Its statuses still come from the agreement rule until part 3 lands. No pilot or migration branch exists; when they do, neither writes these tables, and the migration changes them only by one checked cutover (C-16).
+- **A proposal, not in force:** `architecture/adr/0001-document-with-published-standards.md` (ADR-0001), amended on its review (`studies/class-model/review-adr-0001.md`).
+- **The one next step, on the founder's word:** ADR-0001's re-check by its reviewer, by diff; then the pilot's brief, step (d2) below.
+
 **The next gate: the baseline gate** (the founder, 28 December: the work brought to a point where it is healthy, with a clear path, and the founder's decisions at stage gates can start). It comes before the domain's migration at scale, the work's largest spend, as a stage gate comes before the heaviest investment (Cooper's Stage-Gate; a configuration audit at a baseline: IEEE 828, ISO 10007). **Its exit criteria, each checked, none asserted:**
 1. **The frame on the whole agents' path:** the old frame's terms appear nowhere outside history, by a script over every working file, not by reading.
 2. **Every finding disposed:** `studies/class-model/findings.tsv` (one register, from every review: 126 findings at `c10a2dec`, 7 blocking open and 24 in part) has no blocking finding open, unverified or in part, unless its remainder is accepted with its risk, by name (`reports/method-assessment.md`, mechanism 3).
@@ -23,7 +29,7 @@
 - (a) the standards check and the findings register, running now;
 - (b) the gate's mechanism (the method's step 2), small, guarding what follows;
 - (c) the upward pull (criterion 5);
-- (d1) **The documentation standards adopted as published:** `architecture/adr/0001-document-with-published-standards.md` (MADR, proposed, 28 December), each tailoring choice citing its standard's own clause; it replaces a framework of the work's own (left the tree: `HISTORY.md`). Its independent review is next; it stays proposed until the first capability's documents confirm it;
+- (d1) **The documentation standards adopted as published:** ADR-0001 (MADR, proposed), each tailoring choice citing its standard's own clause; it replaces a framework of the work's own (left the tree: `HISTORY.md`). Reviewed (5 blocking: `review-adr-0001.md`); D3 and D4 taken in `PLAN.md` section 3, the rest in the record, now about 3,000 words. Its re-check by diff is next; it stays proposed until the first capability's documents confirm the parts they can, and item 1b the rest;
 - (d2) part 3, the design, and the pilot capability, carried through the adopted forms as a vertical slice. **The pilot is a test, not part of the model:** it runs on its own branch (`pilot/<record>`), never merged; the domain's tables on `capability-map` stay the model in force, unchanged by it; what the pilot finds is recorded here, in `findings.tsv` and in ADR-0001's status. The slice is its acceptance fixed before it runs and able to fail (criterion 6). The pilot's record is chosen in its brief by measured representativeness; the record nearest the medians of all 51 was DR-ORD-10, the carrier or fulfilment service (measured 28 December, to be re-measured there). Part 3 must make the model's relations name their target records: 225 of 243 relation fields name none, so impact sets can't yet be followed (`findings.tsv`, F-1);
 - (e) part 4 (criterion 7);
 - (f) the gate's audit: each criterion run, the cold read, then the founder's go.
