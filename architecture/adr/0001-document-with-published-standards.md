@@ -65,6 +65,8 @@ Chosen option: 4, because option 3 has no form for a capability, a need or a lin
 
 Confirmed when the first capability's documents and item 1b's system-level documents are built in these forms and pass each part's checks, fixed before they run ([PL-acceptance.md](../../studies/class-model/briefs/PL-acceptance.md)), under an independent review. Section 1 of that file is this confirmation: the pilot's brief takes its checks whole, and changing or dropping one amends this record first.
 
+*Amended on 28 December 2026*, on the inspection of the pilot's brief ([PL-1 and PL-32](../../studies/class-model/inspection-PL.md)): five checks of that section now read as it marks them. A capability's parent is in the map, or the map holds it as a top one; a requirement is one entry a need, with every row accounted for; "well-formed" is judged by four stated points, 29148's own being unreached; only a relation that crosses two contexts is typed by a pattern; and an event may say `not stated` for a state its source leaves open, with its question, if at least one move names both.
+
 ## Pros and Cons of the Options
 
 ### A documentation framework of the work's own

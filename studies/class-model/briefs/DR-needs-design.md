@@ -1,0 +1,192 @@
+# The model's design under the frame: needs, their fit, and the links
+
+**What this is.** Part 3's design (`STATE.md`, "Resume here"). It becomes section 16 of `DR-domain-design.md`, which will point here. **Not in force:** the pilot tests it (`PL-pilot.md`), and the domain's tables stay as they are until the one cutover. It stands alone, so an agent needs nothing else to apply it. Rules marked (**R1**) and so on are this work's own, listed for the founder's veto in `PL-pilot.md`, section 8.
+
+## 1. One cardinality
+
+- **A need is one row of `needs.tsv`.** Each row of the model today (a record, field, state, event, extension point, setting, rule or actor) is a **mechanism**, and is under exactly one need. A need has one or more mechanisms (**R1**).
+- **How a need is stated:** "A row naming one platform's mechanism is restated by asking why the mechanism exists … stop at the first statement that names no platform's mechanism and covers every platform's item for it" ([PLAN][P-need]).
+- **Two rows state one need** when one statement, unchanged, passes that rule for both. If the statement has to widen to cover the second, they are two needs.
+- **A need is well stated** when it holds one goal; says who needs it; names no mechanism; and lets a reader say whether a given platform meets it. ISO/IEC/IEEE 29148's own characteristics were not reached ([catalog][C-520]), so these four are ours.
+- **An event row** is under the need its change serves, or the need it lets someone meet, and not under a need to be told of it: the change is what the row states, and the message is how an outside system learns of it (**R2**).
+- **A row that states no need of the class** gets a row of `needs.tsv` of another `kind`, with its reason: `outside the class`, an operating model the class doesn't have, "neither a gap nor a misfit" ([PLAN][P-outside]); `no need behind it`, such as a vendor's own support arrangement; or `not known`, where the row's sources don't say what it is for, with the question that would settle it. Such a row is never placed under a need because its name resembles another's.
+  - It fills `id`, `kind`, `record`, `need` (what its rows are, in a phrase) and `reason`, and nothing else: it has no fit and no status. Each kind is counted apart.
+
+## 2. The tables
+
+All are tab-separated, in one folder. The model's own tables are read where they stand and never copied or edited. *c* marks a column the script computes, and refuses if anyone else wrote it.
+
+| Table | Columns |
+| --- | --- |
+| `needs.tsv` | `id` (`DN-<hub>-<n>`), `kind` (`need`, `outside the class`, `no need behind it`, `not known`), `record`, `capability`, `need`, `why`, `reason`, `shopify`, `salla`, `zid`, `woocommerce`, `bigcommerce`, `unmet`, `unmet_kind`, `unmet_met_by`, `variability`, `variability_reason`, `alternative_to`, `evidence`, `scope` *c*, `status` *c*, `unmet_status` *c* |
+| `rows.tsv` | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
+| `moves.tsv` | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
+| `terms.tsv` | `id`, `context`, `term`, `definition`, `synonyms` (each with its platform), `source` |
+| `searches.tsv` | `need`, `route`, `phrasings` (three or more), `read`, `found` |
+| `links.tsv` | `child`, `child_version`, `parent`, `parent_version`, `rule`, `standing`, `by`, `date`; the script writes all but the verdicts |
+| `design/capabilities.tsv` | `capability`, `name` (as an ability), one line for each page to write: the capability being modelled, and each one beneath it in the map that a need names |
+| `design/contexts.tsv`, `design/context_map.tsv`, `design/decision-<n>.md` | a context and its records; two contexts, the pattern, the fields that cross; the decision record. What is in `design/` is design, so it stays out of the model's folder |
+
+- **`capability`** is one of the record's own `cap_ids`, chosen need by need. `reason` says why.
+- **`evidence`** holds only keys no row holds yet, in today's form: `<platform> <item> <- <key>`.
+- **`target`** is required on a field of kind relation: the ids of the records it points to, or `none: <the platform's own type>` where no record holds it. A field of another record that points at this one also gets a line, with `need` empty.
+- **`basis` and `meanings`** stay on the model's rows: they say on what ground platforms' items were joined.
+
+## 3. The fit
+
+**A platform's cell:** `<layer> | <degree> | <row ids>`. The degree is `full`, `partial`, `none` or `not read`. Buildable and none are always degree `none`. A cell with no layer is `- | not read | -`. That is refused for Shopify; for another platform it is allowed, always shown, and never taken as an absence.
+
+**The layers, tried in this order.** Take the first that meets the need in full. Where none does, take the one that meets most of it, and the degree is partial (**R3**).
+
+| Layer | It holds when | Example |
+| --- | --- | --- |
+| core | the platform does it for every store as it comes: a record, field, state, screen or automatic behaviour | an order's total (DRF-ORD-1) |
+| configuration | it is met once the merchant or staff sets, switches on or builds something in the platform's own admin: a setting, a Flow workflow, custom data, a theme | new orders fulfilled automatically (DRT-ORD-1); old customers deleted by a Flow workflow (DRT-CUS-19) |
+| extension it names | an app, the platform's own or a partner's, that the platform's pages name for this need | delivery drivers, by the Local Delivery app (DRF-ORD-532) |
+| buildable | none of these, and a named boundary resource (an API, a Function, an app extension) on which someone could write it | *made up:* a loyalty scheme no page names, written against an API |
+| none | none of these, and no such resource is found | |
+
+- **An API field or a webhook topic is a window, not a layer.** It shows that the platform holds something, so the layer is that of what holds it. "Buildable" is only for what someone would still have to write.
+- **Flow is configuration,** as the plan lists it ([PLAN][P-fit]), though today's rows call it an extension.
+- **A plan is not a layer.** A need met only on some paid plans is met, with the plan named in `reason`.
+- **Evidence:** core, configuration and extension each need a key where the platform's own page, or a capture, shows that mechanism serving *this* need.
+- **Another platform's cell** is read from the rows under the need, with no new search:
+  - `not held` in every one of them gives `not read`, since nobody has searched for it;
+  - `none | none` only where every row under the need says `absent from a complete list`;
+  - where its rows were joined by role alone (`basis`), the cell ends ` | by role`.
+
+**What is unmet.** A partial, buildable or none fit states it in `unmet`, with `unmet_kind`: `part`, or `region` where the platform meets the need only in some countries, with the platform's own list of them and its key (**R4**). `unmet_met_by` names each other platform that meets the unmet part, or some of it and which, with the rows that show it. A platform whose cell is `full` is always among them.
+
+**Before a fit is partial, buildable or none,** its line in `searches.tsv` shows the route: "the repository's guides, then the help center's tree under the topic, then the lookup in Shopify's words as well as the need's, in three phrasings or more" ([PLAN][P-route]). What the lookup is known to miss is printed beside every such fit: asked in the model's words, it found the item in the first 10 results for 2 of 20 held-out rows; in Shopify's words, 16 of the 18 misses came in the first 20, an upper bound ([design, section 15][dd-why]).
+
+**The status, computed.** The first that applies:
+1. `unread`: Shopify's fit is partial, buildable or none, and has no line in `searches.tsv`.
+2. `fitted`: Shopify's degree is full, in core, configuration or an extension it names.
+3. `fitted in part`: Shopify's degree is partial, in one of those three. The unmet part has its own `unmet_status`.
+4. Otherwise (buildable or none), Shopify does not meet the need, and the status is the unmet part's (**R5**).
+
+The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread` where any other platform's cell is anything but `none`, since nobody has shown that it lacks this part; else a `candidate gap`, which becomes a product gap only "after a second reader's search in Shopify's words as well as the need's" ([PLAN][P-out]). Where the platforms named leave some of it unmet, `unmet_status` is `misfit in part`, and what is left is one of the document's questions. No rule counts platforms.
+
+## 4. Scope and variability
+
+- **`scope`** is `general` if any row under the need is, else every market the rows name, in alphabetical order, joined by commas.
+- **Variability** says who needs it, never how platforms meet it. Two platforms meeting one need in two ways is a question for architecture (section 6), "a variant only with a market cause, a named rule or a market's practice that a source shows" ([PLAN][P-vote]). Tried in this order (**R6**):
+  1. **optional, by market:** the scope is a market, or a source shows a market's rule or practice behind the need;
+  2. **alternative:** a source shows that one store can't have it together with another need, which `alternative_to` names;
+  3. **optional, by the merchant:** a source shows stores of the class running without it, because it is switched, bought or left unset;
+  4. **common:** every store of the class needs it, and the reason says what it could not do without it.
+- The reason cites a row. A reason that counts or lists platforms is refused.
+
+## 5. States and moves
+
+- **`moves.tsv` has one line for each move an event reports, by platform.** An event that reports two directions has two lines. An end is a state's id, `before creation`, `after deletion`, or `not stated`, which carries its `question`.
+  - **An end names the model's state** where the event's own words say that state is reached or left, even where that platform stores no such value.
+  - **An event that says something *becomes* a state,** and not from which, starts from the other states that the same platform's own words name and that exclude it, their ids joined by commas. Where its words name none, the start is `not stated`. A start found this way is a reading: its `basis` is `by rule`, any other move's is `stated`, and the reviewer checks it (**R15**). *Made up:* on a platform whose words name only open, pending and closed tickets, 'a ticket becomes closed' starts from open and from pending.
+  - `not stated` is only for an end the words leave open. **A move is complete when both ends are named,** and the complete ones are counted.
+- **An event that moves no state has no line,** and its line in `rows.tsv` says `none: <reason>` in `move_of`.
+- **A state row that is itself a move** ("open → closed") names in `move_of` the event that reports it, or `no event`. It is not drawn as a state.
+
+## 6. Terms, contexts, questions
+
+- **A need marks each domain term in braces,** `{order}`. Each term has one entry, whose definition quotes a source. A mechanism's name is not made a term by its braces.
+- **Two records share a context while every term they share has one definition.** A boundary falls where one word needs two ([catalog][C-158]). A record placed only because a relation reaches it has no terms yet, so the test is applied to the words of its own rows, and the result is marked as a reading. "No boundary found" is a result, and is reported.
+- **A relation that crosses contexts** is typed by one of the catalog's patterns ([catalog][C-162]).
+- **Every row whose meanings differ or conflict raises one question,** and so does each `not stated`, each `none:` target and each unread cell. The questions close the document they concern.
+
+## 7. Links
+
+- **Every link a view shows is a row of `links.tsv`,** and the views read links from nowhere else. The rules, a closed list, child first:
+
+| Rule | Child rests on parent | Rule | Child rests on parent |
+| --- | --- | --- | --- |
+| `of` | row, on its record | `moves` | event, on a state it names |
+| `evidence` | row, on a key | `uses` | need, on a term |
+| `serves` | need, on a row under it | `defined by` | term, on its source's key |
+| `fit` | need, on a key of Shopify's | `placed in` | record, on its context |
+| `capability` | need, on its capability | `crosses` | map line, on a field |
+| `target` | field, on the record it points to | `affects` | decision, on a need or row |
+| `names` | row, on a record or row its text names by id | | |
+
+- **A version** is the sha256 of the item's written columns, without the computed ones. A key's is the sha256 it carries, or that of the value it resolves to.
+- **Standing.** A new link is `suspect`, and so is one whose parent has changed since its verdict; no other link is ([catalog][C-346]). A link with no verdict yet has an empty `by`, and is shown as not yet reviewed, apart from one that changed. Only a reader who wrote neither end sets `valid` or `invalid` ([PLAN][P-suspect]).
+- **A mark travels only as far as contents change.** A changed key makes its row's link suspect. If the reader finds the row still right, it stops there. If the row is corrected, the row's own children become suspect, and so on to the decision.
+- **Each rule's standing** is printed: it holds, or its violations are listed ([catalog][C-42]).
+- **What a change reaches** (the impact set) is every item reached from parent to child, printed with its paths.
+- **What a decision reaches** starts from its need and the rows under it, and follows children to the end. A relation field also reaches the record it points to, since changing a relation changes both ends; a record met only that way is counted and not entered, so none of its rows follow.
+  - **A record is reached** when it, or a row of it, is in the set. The need's own record always is.
+  - **A capability is reached** when a need in the set names it.
+- **Decisions are ranked by the records reached, then the capabilities, then the needs, never by rows,** since rows show how deeply an area was read (**R7**). A tie is reported, and the lower id written.
+
+## 8. The scripts and the views
+
+Two scripts, beside today's and importing their cell, key and quote functions (**R8**). Both take `--dir <folder>` and `--model <the model's folder>`, exit 0 when all is well, 1 on a problem and 2 on wrong usage, and print one line a problem: `<file> <id>: <check>: <what is wrong>`.
+
+| Command | What it does |
+| --- | --- |
+| `needs_model.py compute` | writes the computed columns and refreshes `links.tsv`, keeping each verdict whose two versions are unchanged |
+| `needs_model.py check`, with `--only <checks>` for some of them | the M checks of section 9, each with a last line `<check> tested <n>: pass`, `fail` or `not tested` |
+| `needs_model.py suspects <file>` | L2: for each item the file says is changed, takes a shadow copy, sets every link in it `valid`, changes that one item, and compares the links marked with those the file expects. The file's columns are `changed`, `child`, `parent`, `rule` |
+| `needs_model.py verdict <child> <parent> <rule> <valid or invalid> --by <who>` | records a reader's verdict |
+| `needs_model.py impact <id>`, `rank` | what a change reaches; the candidate decisions, ranked, with their paths |
+| `needs_model.py blind <file>`, with `--also <folder>` for a second folder of needs | the second reader's file, both folders in one order drawn by a seed: each need, its `why`, its rows' names, and Shopify's items with their keys as the model's rows hold them; never a key the first reader added, a layer, a degree, a status, a search, or how a cell says it is realized |
+| `needs_model.py kappa <the second reader's file>`, with `--also <folder>` | the two readers' layers as a table; Cohen's kappa with its 95% interval and the number of needs; and the agreement in each folder apart |
+| `needs_views.py write`, `verify` | writes the views; fails if any differs from what the tables give |
+
+| View | What it shows, and from what |
+| --- | --- |
+| `views/capability-<id>.md`, one for each line of `design/capabilities.tsv` | the name, as an ability; its place in the map; **People** (actor rows), **Processes** (states and moves), **Information** (the record and its relations); its needs with their fit; the record's needs under other capabilities, listed apart; the other records that serve it and aren't restated yet |
+| `views/requirements.md` | one entry a need: statement, parent capability, origin, fit, variability; under StRS's content headings ([catalog][C-242]), each of the rest kept as "not in this extract" |
+| `views/domain.md` | the entity diagram, the state diagram, the moves, and the needs by variability, which is FODA's features model kept as a table |
+| `views/dictionary.md` | the terms, their synonyms by platform, their sources |
+| `views/context-map.md` | the contexts, the crossings and their patterns |
+
+Each view begins by saying it is generated, gives each source as a permalink at its commit, marks what rests on a link that changed since its verdict, says once how many of its links are not yet reviewed, and ends with its known issues as questions. Diagrams are Mermaid text, each parsed by the `mermaid` package, version 13.0.0.
+
+## 9. The checks
+
+**M** is a script's check, **R** a reader's who wrote none of it. **A check with nothing to test is "not tested", never a pass** (**R9**).
+
+| Check | Product | Clause applied | M | R |
+| --- | --- | --- | --- | --- |
+| C1 | the capability page | BIZBOK's capability and map ([catalog][C-273], [L274][C-274]) | generated from ids; its parent is in the map, or the map holds it as a top one | its name states an ability |
+| C2 | its three headings | TOGAF chapter 10, headings only ([catalog][C-266]) | each filled from ids, or a known issue | for a known issue: nothing in the model fills it |
+| N1 | the requirements | 29148's StRS ([catalog][C-242]) | every row of the record is under exactly one row of `needs.tsv`, and those of each kind are counted; each need has one entry, with its capability, its origin at a commit and its fit | each row of the three other kinds is right; for `not known`, the row's sources do leave it open |
+| N2 | the needs' wording | "well-formed" ([catalog][C-253]), by section 1's four points | no platform's name, and no name from the need's evidence written as code (joined words, underscores, dots) | the four points; one step less would name a mechanism; no braced term is one |
+| N3 | the fit | section 3 | layers and degrees from the lists; a Shopify key at a commit for any layer but buildable or none; status recomputed; where there is an unmet part, every platform in `unmet_met_by` has a cell that meets something, and every one whose cell is `full` is there | each Shopify key shows the mechanism serving this need; each other platform's cell that decides a status is right |
+| N4 | the searches | section 3 | each partial, buildable or none has its line, with three phrasings | none |
+| N5 | variability | FODA ([catalog][C-191]) | a kind from the list; its reason cites a row and counts no platform; a market's need is never common | the source shows that kind |
+| D1 | entities, states, moves | FODA's domain models ([catalog][C-188]) | every relation names its target or is a known issue; every event has a move or a reason; every end is a state, an outside end, or `not stated` with its question; at least one move is complete, else "not tested" | each `none:`, each "moves nothing", each `not stated`, and each end the event's words, or the rule for *becomes*, are said to give |
+| D2 | the dictionary | FODA, with sources ([catalog][C-197]) | each braced term resolves to one entry; its quote is at its source; every row whose meanings differ has its question | none |
+| D3 | the context map | DDD ([catalog][C-162]) | each record is in one context; each relation that crosses is typed, and how many do is reported: none is a result | the boundary passes section 6's test; the pattern's words fit |
+| L1 | the links | 42010's correspondences ([catalog][C-28]) | both versions stored; each rule's standing printed; no view shows an unrecorded link | verdicts on every `fit`, `target` and `affects` link, every key behind another platform's deciding cell, and a seeded 20 of the rest |
+| L2 | suspect links, and the chain | child links only ([catalog][C-346]); "re-propagated through this chain" ([catalog][C-321]) | the command `suspects`: in a copy whose links all start `valid`, the links marked are exactly the expected ones | writes the file of expected links, before running it |
+| I1 | what a change reaches | impact sets ([catalog][C-352]) | the set is computed, with paths | lists the record's dependents before seeing the set: none missing, and none in the set without a path the reader accepts |
+| A1 | one decision, proposed | MADR 4.0.0 ([catalog][C-118]); what it affects ([catalog][C-40]) | sections in order; a listed status; evidence for each option; every affected id resolves | the options are real alternatives; each candidate left out was left out rightly |
+| V1 | all documents | ADR-0001's conventions | every view of section 8 rebuilds byte for byte; every diagram parses; every citation resolves at its commit; each document ends in its questions | none |
+
+[P-need]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L20
+[P-fit]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L21
+[P-out]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L25
+[P-route]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L26
+[P-vote]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L28
+[P-outside]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L27
+[P-suspect]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/PLAN.md?plain=1#L99
+[C-28]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L28
+[C-40]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L40
+[C-42]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L42
+[C-118]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L118
+[C-158]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L158
+[C-162]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L162
+[C-188]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L188
+[C-191]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L191
+[C-197]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L197
+[C-242]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L242
+[C-253]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L253
+[C-266]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L266
+[C-273]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L273
+[C-274]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L274
+[C-321]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L321
+[C-346]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L346
+[C-352]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L352
+[C-520]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L520
+[dd-why]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/briefs/DR-domain-design.md?plain=1#L308

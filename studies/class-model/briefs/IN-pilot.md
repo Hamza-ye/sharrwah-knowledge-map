@@ -42,3 +42,21 @@ Run Python with `python3 -I`, from the repository's root. Every claim is a fact 
 ## 6. Cost
 
 At most 25 tool calls, about 4 million tokens: the design's two earlier inspections took 3.2 and 3.4 million.
+
+## 7. The re-check (28 December)
+
+The inspection stopped the brief ([`inspection-PL.md`](../inspection-PL.md)). Its findings were taken as [`inspection-PL-taken.tsv`](../inspection-PL-taken.tsv) says, one of them in part. The brief is now three files: the design (`DR-needs-design.md`), the pilot (`PL-pilot.md`) and the task sheets (`PL-pilot-tasks.md`); the record changed to DR-INV-1; and four adopted checks are amended (`PL-acceptance.md`, ADR-0001).
+
+You re-check, as the inspector:
+1. **Each of PL-1 to PL-26:** closed, or open with what remains. A disposition that says "taken" is checked against the text, not believed.
+2. **The new text, as section 2 above asks,** the design most of all. Take six of DR-INV-1's rows through it by hand, among them DRF-INV-6, DRF-INV-9, DRS-INV-3, DRE-INV-3, DRT-INV-3 and DRR-INV-3. New findings run on from PL-27.
+3. **The four amendments:** does each keep what the adopted check was for?
+4. **The six questions,** written again in `pilot-cold-read.md` for DR-INV-1.
+
+Add the result to `inspection-PL.md` as its section 7, with a verdict: stopped, or cleared. At most 20 tool calls, about 3 million tokens.
+
+## 8. The second re-check (28 December)
+
+The first re-check stopped the brief on PL-27 to PL-32 ([`inspection-PL.md`](../inspection-PL.md), section 7). All fifteen new findings were taken, as [`inspection-PL-taken.tsv`](../inspection-PL-taken.tsv) says.
+
+You re-check only the lines that answer PL-27 to PL-41, in the design, the pilot, the task sheets, `PL-acceptance.md` and ADR-0001: is each closed, and does the new line break another? Two go beyond the fix you asked for, so read them hardest: the rule for an event that says something *becomes* a state (PL-32), and what a platform that meets only some of the unmet part does (PL-28). Change `pilot-cold-read.md` only if a line there no longer fits. Add the result to `inspection-PL.md` as its section 8, with a verdict: stopped, or cleared. At most 8 tool calls, about 1.5 million tokens.
