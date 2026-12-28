@@ -33,6 +33,7 @@
 - First set the checks gate: `git config core.hooksPath .githooks` ([`PLAN.md`](PLAN.md#9-keeping-it-coherent-across-sessions), section 9). Never commit with `--no-verify`.
 - Then set who the commits are by, since no commit names Claude ([`founder-decisions.tsv`](founder-decisions.tsv) row 61): `git config user.name Hamza-ye` and `git config user.email 8593364+Hamza-ye@users.noreply.github.com`. Write no `Co-Authored-By` or `Claude-Session` line: this rule of the founder's holds over a tool's default. [`.githooks/commit-msg`](.githooks/commit-msg) refuses a commit that does.
 - Read [`STATE.md`](STATE.md)'s "Resume here", then [`decisions-in-force.tsv`](decisions-in-force.tsv) with [`founder-decisions.tsv`](founder-decisions.tsv), then [`PLAN.md`](PLAN.md). Continue from "Resume here".
+- **After a compaction** (the context opens with a summary), before any other step: read "Resume here" and the record it names for the step under way, then the task list, and compare the summary with them. Summaries lose things: on 28 December one dropped an open rule of the founder's, who had to repeat it. What only the summary holds goes into the record; where the two differ, the session's transcript, kept on disk, settles it.
 - At the top of each reply to the founder, state your reading of their message, so they can correct it.
 - Only decisions go in [`founder-decisions.tsv`](founder-decisions.tsv): what Sharrwah is, its scope and markets, the gates, and standing rules on how the founder is engaged. A question gets an answer, not a row. The founder's go on a proposal, a step or its cost is recorded with the change it approves ([`PLAN.md`](PLAN.md#11-changes) section 11, [`STATE.md`](STATE.md) and the commit), not as a row.
 - Change the plan only as its section 9 says, under configuration management: one method in force, its migration in the same change; supersession marked where it stands; open work only in [`STATE.md`](STATE.md)'s queue; the retraction register ([`retractions.tsv`](retractions.tsv), checked by [`method/check_retractions.py`](method/check_retractions.py)); an audit at each milestone.
@@ -53,3 +54,12 @@
   - an assumption, marked as one.
 - Look evidence up through the evidence repositories' own guides first: their [`README.md`](README.md) and [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md).
 - Evidence that contains credentials, cookies or tokens is read and cited like any other evidence. Never skip, withhold or mask a file because of them. They come from synthetic environments the founder rotates.
+
+## Compact Instructions
+
+When the coordinating session's context is summarized, the summary keeps, besides the founder's messages:
+- each standing rule and open item in words that say what it demands, never as an id alone;
+- each belief corrected in the session: what was believed, what replaced it, the evidence, and what rested on it;
+- each finding, risk or commitment not yet in a register, marked "not yet registered";
+- what is settled and why, and what is running and what waits for it;
+- the record that governs the step under way, to be read first.
