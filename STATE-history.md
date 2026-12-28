@@ -386,3 +386,25 @@ At phase A's end, the checker found every quote, 3,193 of them, and no error. Wi
 
 **For later:** "depth over speed" isn't decided. It was the coordinator's reading, not the founder's decision, and it comes back when a second market is near (`founder-messages/2026-10-29-intent-handoff.md`).
 
+## Moved from "Resume here" on 28 December 2026
+
+Items 1 to 5 as they stood, before the baseline gate replaced them (GM as the go on `architecture/plan.md`, which left the working tree on 28 December):
+
+1. **Done on 26 December: the configuration audit** (`PLAN.md`, section 9).
+   - The main checkout is on `main`, so the 3 November line's instructions no longer load. That line stays on GitHub as `attempt/5-reset-of-3-november`.
+   - `CLAUDE.md` is brought up to date.
+   - `decisions-in-force.tsv` accounts for every founder row, with `method/check_decisions.py`.
+   - This file's history is moved to `STATE-history.md`, a record.
+   - Risk F2 is restated.
+   - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
+2. **First, before GM:** the queue's items 1 to 1e, under "After GM".
+   - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
+   - Item 1d is done: the framing agreed, and its three points decided (the founder, 26 December).
+   - Then items 1b, 1c and 1e.
+   - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
+3. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. *All three, built on the agreement rule, left the working tree (the veto list and `reports/GM.md` on 27 December, at `1dad73be`; the plan on 28 December, at `3c157cb6`: `HISTORY.md`). Item 1b re-derives them.* The pages:
+   - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
+   - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
+   Both are pinned to `29aaf8ac`.
+4. **On the go:** architecture starts as `architecture/plan.md` page one orders it, and the queue below continues from its item 2.
+5. **Nothing else is open.** The queue and its sources of truth are listed under "After GM".

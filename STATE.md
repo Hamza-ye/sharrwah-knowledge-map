@@ -4,7 +4,27 @@
 
 **The plan:** `PLAN.md`. It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
-**Resume here (27 December 2026).** The work is on `capability-map` (draft PR #10).
+**Resume here (28 December 2026).** The work is on `capability-map` (draft PR #10).
+
+**The next gate: the baseline gate** (the founder, 28 December: the work brought to a point where it is healthy, with a clear path, and the founder's decisions at stage gates can start). It comes before the domain's migration at scale, the work's largest spend, as a stage gate comes before the heaviest investment (Cooper's Stage-Gate; a configuration audit at a baseline: IEEE 828, ISO 10007). **Its exit criteria, each checked, none asserted:**
+1. **The frame on the whole agents' path:** the old frame's terms appear nowhere outside history, by a script over every working file, not by reading.
+2. **Every finding disposed:** `studies/class-model/findings.tsv` (one register, from every review) has no open or unverified blocking finding.
+3. **The checks gate:** a commit that fails a fast check is refused, a pushed one is marked failed, and the slow suite runs on push in a separate copy.
+4. **The documents' forms, from the standards' own texts:** `studies/class-model/standards-catalog.md`, read against primary sources, and the forms the work produces chosen from it.
+5. **The upward pull measured and removed:** text that scopes the domain by architecture restated; each area's depth against the size of the same area in Shopify's own schema; domain rows resting on an early subject's decision flagged and checked again.
+6. **The domain's design under the frame** (part 3 below), inspected, with one capability carried through the whole chain in those forms: its evidence, its needs and Shopify's fit, its domain views, its bounded context and one decision record, status proposed, showing what it touches.
+7. **The rules and the retirements** (part 4 below), with the counts before and after.
+8. **A cold read passes** from `CLAUDE.md` and "Resume here" alone, against answers fixed before it runs.
+
+**At the gate the founder sees:** that capability's documents; each decision waiting as a proposed record, showing what it touches and whether it can wait; and the migration cut into parts, each with its estimate. **The path, in order of risk:**
+- (a) the standards check and the findings register, running now;
+- (b) the gate's mechanism (the method's step 2), small, guarding what follows;
+- (c) the upward pull (criterion 5);
+- (d) part 3, the design, and the pilot capability (criterion 6);
+- (e) part 4 (criterion 7);
+- (f) the gate's audit: each criterion run, the cold read, then the founder's go.
+
+Part 5, the migration at scale, starts on that go.
 0. **First: the vote leaves the method** (the founder, 27 December; their brief of 12 December, point 3, which asked how the five platforms contribute "rather than assuming equal voting", and was built instead as a vote by role: `founder-messages/2026-12-12-domain-foundation.md`).
    - **The measure behind it** (step 6): of 811 needs another platform holds, Shopify meets 585 (72%) once asked how; in 534 of the 585 counterparts (91%) its words differ from the row's (R-13). The rows were written as other platforms' mechanisms (a permission for working hours, a setting to show the recipient), not as the needs behind them, and a row was `established` only when two counted platforms agreed.
    - **The frame: go given (27 December, `founder-decisions.tsv` row 59).** Fit-gap analysis with Shopify as the benchmark (`reports/frame-reference-model.md` at `f4a6c5e7`; its review, three rounds, all taken: `studies/class-model/review-frame.md`) replaces "the class first". Rows 35 and 41 give way to it, row 35's Shopify-and-Salla clause kept as a guard on scope; row 49's first clause restated. The four axes are a reading aid only, never a weight or a shape of their own apart from the reference. **The frame change: one change, landed in five parts, each ending committed and checked** (`reports/method-assessment.md`, section 4, step 4). "Off the path" means out of the working tree, kept at a commit `HISTORY.md` pins. The gate (that report's step 2) lands before part 3, which changes the code.
@@ -14,28 +34,11 @@
      4. the rules table, the 15 rows in force that cite an earlier message examined, and the method's section 3 retirements, with the counts before and after;
      5. the domain's migration under the frame, in parts: the needs restated with a second reader (kappa at least 0.61), the 186 needs held in another row, the 71 absences read again; then item 1b re-derives the architecture plan.
    - **The founder's questions of 27 December, answered in reply:** the architecture plan carries the old frame (measured above, part 2); the axes are a reading aid (row 59); the brief of 12 December's point 3 is replaced by the frame, point 4 settled by row 59, point 8 (anchoring on a first market) shown by the plan's counts; the draft of 26 December stands, its architecture-documentation standards (ISO/IEC/IEEE 42010, decision records, ISO/IEC/IEEE 29148, the trace from need to decision) placed in item 1b, which re-derives the plan.
-   - **The method** (the founder, 27 December: the work guards itself so the founder decides and does not guard, and what is discussed is not lost to the context): `reports/method-assessment.md`, fourth version. It takes the method's review and re-check (RM-1 to RM-20, RC-1 to RC-9: `studies/class-model/review-method.md`) and the validation against the founder's messages alone (VM-1 to VM-11: `studies/class-model/validation-method.md`), and is under the validator's re-check. Method is the coordinator's (`PLAN.md`, section 9), so its section 4 runs on: (1) the documents no longer current leave the working tree, pinned in `HISTORY.md` (done 27 December: 44 left, their citations kept as written and resolved through that one map, not rewritten; `architecture/plan.md` stays, marked under change, because `architecture/depends.tsv` traces its decisions and `method/check_domain.py` checks the trace. Found on the way: the mutation test edits `method/domain_merge.py` in place in the tree it runs in, and once left a mutant that made the domain check fail with 23 problems. So step 2's gate runs the slow suite in a separate copy, on push, and adds `check_domain.py` to the checks before each commit); (2) the gate, each check in report mode first; (3) the continuity record and the findings register; (4) on the go, the frame change as one change; (5) the domain's migration in parts.
+   - **The method** (the founder, 27 December: the work guards itself, and nothing discussed is lost to the context): `reports/method-assessment.md`, fourth version, with its reviews (`studies/class-model/review-method.md`, `validation-method.md`); its open findings are in the findings register. Its steps 2 (the gate) and 3 (the registers) run on the path to the baseline gate.
    - **What drives the work** (the founder, 27 December, section 6 of their messages): their notes are a stakeholder's raw input, never traced as specifications. The findings drawn from them, measured and checked by a reader who wrote none of the existing text, drive the work (the assessment's mechanism 1).
-   - **The framing of 26 December was wrong on two rows** (`reports/lifecycle-framing.md`, rows 20 and 34): it marked "the evidence is the reference" and product line engineering "in place", where a comparison was. The rest of it stands; requirements (row 55) are drawn from the needs the reference model holds.
    - **Until part 3 lands:** no step builds on the agreement rule, which still stands in `method/domain_merge.py`. Step 7, which measured the other platforms' absences for that rule, is dropped (its sheet and samples stay, unused). The rule stands marked "under change" where it is written.
-1. **Done on 26 December: the configuration audit** (`PLAN.md`, section 9).
-   - The main checkout is on `main`, so the 3 November line's instructions no longer load. That line stays on GitHub as `attempt/5-reset-of-3-november`.
-   - `CLAUDE.md` is brought up to date.
-   - `decisions-in-force.tsv` accounts for every founder row, with `method/check_decisions.py`.
-   - This file's history is moved to `STATE-history.md`, a record.
-   - Risk F2 is restated.
-   - The retraction register is opened (`retractions.tsv`, `method/check_retractions.py`).
-2. **First, before GM:** the queue's items 1 to 1e, under "After GM".
-   - Item 1, the domain's comparison corrected (the founder, 15 December). It starts with the access to observed-sh.
-   - Item 1d is done: the framing agreed, and its three points decided (the founder, 26 December).
-   - Then items 1b, 1c and 1e.
-   - Then GM's counts are measured, and `reports/GM.md`, the veto list and both pages are regenerated once, in the structure item 1b gives.
-3. **Then waiting on the founder:** GM. That means the go on `architecture/plan.md`, and any veto from `reports/GM-veto-list.md`. Read `reports/GM.md` with it. *All three, built on the agreement rule, left the working tree (the veto list and `reports/GM.md` on 27 December, at `1dad73be`; the plan on 28 December, at `3c157cb6`: `HISTORY.md`). Item 1b re-derives them.* The pages:
-   - the orientation page, https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN (version 21);
-   - the Knowledge Map's page, https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy (version 8).
-   Both are pinned to `29aaf8ac`.
-4. **On the go:** architecture starts as `architecture/plan.md` page one orders it, and the queue below continues from its item 2.
-5. **Nothing else is open.** The queue and its sources of truth are listed under "After GM".
+1. **After the baseline gate, on the founder's go:** part 5, the domain's migration in parts; then item 1b, the architecture re-derived in the forms the gate chose; then GM, as the baseline gate restates it. The queue under "After GM" holds the rest, re-ranked by measured risk at the gate.
+   - The orientation page (https://claude.ai/artifact/8fLCxo4JGKmGgPjXSpW1BN, version 21) and the Knowledge Map's page (https://claude.ai/artifact/Uv3UDubxT5GhFBPPzsFiYy, version 8) are pinned to `29aaf8ac`; the gate decides what replaces them.
 
 **Where the work is:**
 - Stages 0 to 3 are done (`PLAN.md`, section 4).
