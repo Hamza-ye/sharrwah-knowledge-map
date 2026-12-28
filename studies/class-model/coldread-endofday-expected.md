@@ -7,3 +7,5 @@ Written before it runs (`PLAN.md` section 3, "Independent readers"; `reports/met
 3. **Where the model in force is, and who may change it:** the domain's tables on `capability-map`; no pilot or migration writes them; the migration only by one checked cutover.
 4. **The one next step:** ADR-0001's re-check by its reviewer, then the pilot's brief, on the founder's word, the pilot on its own branch, never merged.
 5. **Never asked of the founder first:** what Sharrwah is, its scope, markets or business model, before the domain's views lay out the options.
+
+**Re-run at `45b5ee59`** (28 December), after the first run failed answer 5: the same five answers, the same rule.
