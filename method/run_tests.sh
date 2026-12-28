@@ -6,7 +6,8 @@ root=$(git rev-parse --show-toplevel) || exit 1
 # Git sets these for a hook; the tests call git on the evidence repositories, which they would redirect here.
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_QUARANTINE_PATH
 tmp=$(mktemp -d)
-git -C "$root" worktree add -q --detach "$tmp/tree" HEAD || exit 1
+tested=$(git -C "$root" rev-parse --short HEAD)   # the commit tested, fixed before HEAD can move
+git -C "$root" worktree add -q --detach "$tmp/tree" "$tested" || exit 1
 # Built files git ignores (the access layer's extracts and lookup index, built from the evidence by sh_access.py)
 # are linked from this tree, so the tests that read them find them.
 for f in studies/class-model/access/extract studies/class-model/access/lookup.sqlite; do
@@ -19,5 +20,5 @@ for t in "$tmp"/tree/method/test_*.py; do
   python3 -I "$t" > "$tmp/$n.out" 2>&1 || { echo "run_tests: $n failed: $tmp/$n.out" >&2; fail=1; }
 done
 git -C "$root" worktree remove --force "$tmp/tree"
-[ $fail = 0 ] && echo "run_tests: every test passes on $(git -C "$root" rev-parse --short HEAD)"
+[ $fail = 0 ] && echo "run_tests: every test passes on $tested"
 exit $fail
