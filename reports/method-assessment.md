@@ -20,9 +20,9 @@ Each number is computed by `method/method_measures.py` and quoted with its name 
 - Give the go on a change to the frame.
 - Write to us in any form, at any length. A message that something is not going well is enough: we treat it as a problem report and find the cause ourselves.
 
-**What no longer needs your watch:**
+**What no longer needs your watch,** once each control is built. *At 28 December only the commit gate is built (`PLAN.md`, section 9); each other row holds from the step of `STATE.md`'s path to the baseline gate that builds it, and the gate's audit checks that it does.*
 
-| What went wrong | What catches it now |
+| What went wrong | What will catch it |
 | --- | --- |
 | Your remark absorbed by what was already written (the platform vote, 12 to 27 December) | A reader who wrote none of the existing text checks every "already addressed" against your words |
 | Stale documents steering agents | Documents that are no longer current leave the folders agents read, and a test fails any that stays |
