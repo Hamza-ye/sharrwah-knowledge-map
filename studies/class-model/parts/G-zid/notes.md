@@ -1,6 +1,6 @@
 # G-zid: notes
 
-**What this part is.** Domain G's mapping part for Zid, onto the model so far: G-anchor, G-woocommerce and G-backfill-woocommerce (13 capabilities: CM-MIG-001 to 006, CM-OPS-001 to 005, CM-EVO-001, CM-SRF-001). `scope.tsv` gives Zid one concern of domain G, ZD-C-044 (Export requests / طلبات التصدير), and no concern of another domain names G under `also`.
+**What this part is.** Domain G's mapping part for Zid, onto the model so far: G-anchor, G-woocommerce and G-backfill-woocommerce (13 capabilities: CM-MIG-001 to 006, CM-OPS-001 to 005, CM-EVO-001, CM-SRF-001). [`scope.tsv`](../../scope.tsv) gives Zid one concern of domain G, ZD-C-044 (Export requests / طلبات التصدير), and no concern of another domain names G under `also`.
 
 **What it holds.** No new capability, 1 landing, 13 cells (one per capability, Zid's), 10 evidence rows, no quality, no slot filler, no ruling (Zid has no unclear candidates). Every statement of ZD-C-044 is cited, and its one placed inventory entry (ZD-I-0132). Each row below is a reading unless it quotes a statement.
 

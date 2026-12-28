@@ -1,6 +1,6 @@
 # Measurements, 11 October 2026
 
-These measurements were taken on the paused Q1 outputs in `platforms/`. They are why Q1's placement step is being reshaped before the work resumes. Each was taken with a read-only script, and nothing in the outputs was changed.
+These measurements were taken on the paused Q1 outputs in [`platforms/`](platforms). They are why Q1's placement step is being reshaped before the work resumes. Each was taken with a read-only script, and nothing in the outputs was changed.
 
 ## 1. The placement labels are our vocabulary, not the platforms'
 
@@ -50,9 +50,9 @@ Q1 asks for each concern to be placed with a fixed set of values: where it lives
 
 **WooCommerce.** No plans, 9 capability entries and 35 settings.
 
-## 3. observed-sh at `e49840729`, against the Q1 Shopify run
+## 3. observed-sh at [`e49840729`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a), against the Q1 Shopify run
 
-The Q1 Shopify run read observed-sh at `b46731d0`, using 24 of its structures. Since then, observed-sh has added the following.
+The Q1 Shopify run read observed-sh at [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5), using 24 of its structures. Since then, observed-sh has added the following.
 
 **Admin answers.** 110,945 GraphQL answers as received (`raw/runs/<run>/answers/`), indexing 526,753 calls of 2,011 operations.
 
@@ -65,11 +65,11 @@ The Q1 Shopify run read observed-sh at `b46731d0`, using 24 of its structures. S
 - `app-store-built-in-features`.
 
 **Joins, on identifiers Shopify states:**
-- `derived/eligibility-by-store.tsv`: route eligibility × store values, 11,418 rows;
-- `derived/help-admin-links.tsv`: help pages × admin routes, 4,704 rows;
-- `derived/intents.tsv`, 126 rows;
-- `derived/admin-route-operations.tsv`, 32,928 rows;
-- `derived/staff-gates/`: per role and route, the permissions stated and whether the role holds them.
+- [`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv): route eligibility × store values, 11,418 rows;
+- [`derived/help-admin-links.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/help-admin-links.tsv): help pages × admin routes, 4,704 rows;
+- [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv), 126 rows;
+- [`derived/admin-route-operations.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/admin-route-operations.tsv), 32,928 rows;
+- [`derived/staff-gates/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/staff-gates): per role and route, the permissions stated and whether the role holds them.
 
 **Shopify's entitlements differ by plan.** The shop carries 70 named entitlements, and 29 of them differ between the recording stores by plan. For example:
 - `maximumLocations` is 2, 10 or 200;
@@ -79,7 +79,7 @@ The Q1 Shopify run read observed-sh at `b46731d0`, using 24 of its structures. S
 
 When `fake-demo-sharrwah` moved from trial to Advanced, `abandonedCartRecovery` went from false to true and `maximumLocations` from 2 to 10.
 
-**The router's eligibility was available to Q1, and the placements barely used it.** The admin router at `b46731d0` already stated eligibility on 494 of its 1,364 routes. It used 12 kinds of condition:
+**The router's eligibility was available to Q1, and the placements barely used it.** The admin router at [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5) already stated eligibility on 494 of its 1,364 routes. It used 12 kinds of condition:
 - permissions (282);
 - oneOf (98);
 - features (89);

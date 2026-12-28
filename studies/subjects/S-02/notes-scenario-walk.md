@@ -1,16 +1,16 @@
 # S-02, the scenario walk (step 3, SW-1): notes
 
-**What this is:** the scenario walk of `PLAN.md` section 6, step 7, done from the brief `briefs/F-scenario-walk.md`. Each of S-02's seven decisions for the founder (S02-D1 to S02-D7) and five engineering constraints (S02-E1 to S02-E5) goes through three scenarios: a second market, the company based elsewhere, and the first market dropped. The rows are in `scenario-walk.tsv`: 39 rows, 12 items × 3 scenarios, with two second-market rows for S02-D1 and S02-D3 and two company-elsewhere rows for S02-E2. The walk tests the recommendations. It chooses nothing.
+**What this is:** the scenario walk of [`PLAN.md`](../../../PLAN.md#6-the-rules-this-plan-adopts) section 6, step 7, done from the brief [`briefs/F-scenario-walk.md`](briefs/F-scenario-walk.md). Each of S-02's seven decisions for the founder (S02-D1 to S02-D7) and five engineering constraints (S02-E1 to S02-E5) goes through three scenarios: a second market, the company based elsewhere, and the first market dropped. The rows are in [`scenario-walk.tsv`](scenario-walk.tsv): 39 rows, 12 items × 3 scenarios, with two second-market rows for S02-D1 and S02-D3 and two company-elsewhere rows for S02-E2. The walk tests the recommendations. It chooses nothing.
 
 **Re-walked three times:** after the register's second pass (f4d3d4c6), after the independent review and the register's third pass (47847720), and after its fourth pass (fe86177f). The table now holds 51 rows. Where they differ, a later section supersedes an earlier one.
 
 ## What was read
 
-- The brief; `PLAN.md` section 1 and section 6, step 7; `founder-decisions.tsv`, the row of 28 October; `register.tsv` and `decisions.md`.
-- Phase C's files: `c/RD1/`, `c/RD2/`, `c/RD3/` (`answers.tsv`, `points.tsv`).
-- Statements by id, through `python3 -I method/subject_slice.py studies/subjects/S-02 --print RD<n> --ids ...`.
-- Nine rows of `variants.tsv`, for the platform and statements behind a variant id: S02-V-153, 154, 186, 228, 229, 230, 649, 650 and 1048.
-- **Not read:** S-01's register, Stage 1, Q2, and YR-1's `yemen-row.tsv`, which was being written at the same time. So A and B, the holding arrangements, are known here only from S02-R4's words ("A and B off under the guard").
+- The brief; [`PLAN.md`](../../../PLAN.md#1-the-aim-and-the-safe-shore) section 1 and section 6, step 7; [`founder-decisions.tsv`](../../../founder-decisions.tsv), the row of 28 October; [`register.tsv`](register.tsv) and [`decisions.md`](decisions.md).
+- Phase C's files: [`c/RD1/`](c/RD1), [`c/RD2/`](c/RD2), [`c/RD3/`](c/RD3) ([`answers.tsv`](answers.tsv), [`points.tsv`](points.tsv)).
+- Statements by id, through [`python3 -I method/subject_slice.py studies/subjects/S-02 --print RD<n> --ids ...`](../../../method/subject_slice.py).
+- Nine rows of [`variants.tsv`](variants.tsv), for the platform and statements behind a variant id: S02-V-153, 154, 186, 228, 229, 230, 649, 650 and 1048.
+- **Not read:** S-01's register, Stage 1, Q2, and YR-1's [`yemen-row.tsv`](yemen-row.tsv), which was being written at the same time. So A and B, the holding arrangements, are known here only from S02-R4's words ("A and B off under the guard").
 
 ## How to read the table
 
@@ -35,7 +35,7 @@
   - `Hypothesis:` marks an assumption about a market;
   - `Reading:` marks an interpretation;
   - `unknown` marks a fact S-02's evidence lacks.
-- **Assumption:** "the company" in scenario 2 is Sharrwah's own company, as `PLAN.md` section 6, step 0 uses the word ("the product, the market context, or the company").
+- **Assumption:** "the company" in scenario 2 is Sharrwah's own company, as [`PLAN.md`](../../../PLAN.md#6-the-rules-this-plan-adopts) section 6, step 0 uses the word ("the product, the market context, or the company").
 
 ## Findings for the founder, most important first
 
@@ -46,7 +46,7 @@
 **What the walk finds.** As written, it is not a setting.
 - S02-E2 and S02-D3 read every such rule through one interface "keyed on the store's business-entity country". That names one business.
 - With two businesses, the rules applied to an order need to know whose order it is: payments, invoices and order attribution, the selling business's tax and checks. That interface can't say.
-- Adding the order or the market later changes every part that asks for an order. Orders made before then need their business recorded. That is a change to several parts: a redesign (`scenario-walk.tsv`, the Egypt rows of S02-D1 and S02-E2).
+- Adding the order or the market later changes every part that asks for an order. Orders made before then need their business recorded. That is a change to several parts: a redesign ([`scenario-walk.tsv`](scenario-walk.tsv), the Egypt rows of S02-D1 and S02-E2).
 
 **The evidence**, from Shopify, whose model S02-D1 follows:
 - Market objects can be assigned to a business entity "to determine payment processing and Order attribution" (S02-SH-280).
@@ -133,7 +133,7 @@ These values are S-03's, S-05's, S-07's, S-08's and S-09's. An Omani or Egyptian
 
 ### 5. The first market dropped: settings throughout; no `one market` flag
 
-- No recommendation names a market. The register made each from the five references alone (`decisions.md`, opening), and no register row ties a recommendation to Yemen.
+- No recommendation names a market. The register made each from the five references alone ([`decisions.md`](decisions.md), opening), and no register row ties a recommendation to Yemen.
 - Dropping the first market changes values only:
   - S-07's list;
   - the places of the stores' main markets;
@@ -196,7 +196,7 @@ The source shown is each statement's first citation, as the slice prints it. A U
 | S02-ZD-383; S02-ZD-384 | official page | https://zid.eg/ar/legal/privacy-policy/ |
 | S02-ZD-120 | stated | https://help.zid.sa/jahez/ |
 | S02-SA-134 | stated | observed-sa@4ca2e896a729215f422a137a364e7e9488610ba3:structures/salla/help-articles/en/texts.jsonl |
-| S02-BC-128; S02-BC-081 | stated | through S02-V-230 and S02-V-228 (`variants.tsv`) |
+| S02-BC-128; S02-BC-081 | stated | through S02-V-230 and S02-V-228 ([`variants.tsv`](variants.tsv)) |
 | S02-SH-109 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/getting-started/market-types.md |
 | S02-SH-198 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/rollouts/managing-rollouts.md |
 | S02-SH-183 | stated | observed-sh@29a7f3e31769662e5cabd6d0421c7bf1e7f577ed:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/markets/customizations/local-currencies.md |
@@ -208,14 +208,14 @@ The source shown is each statement's first citation, as the slice prints it. A U
 | S02-SH-621 | official page | https://www.shopify.com/legal/dpa |
 | S02-ZD-468; S02-ZD-471 | observed | other-product-class@f44be3f3c97f5863cd58e56d1bf40f41ea3bf45f:zid/raw/runs/20261028T170107Z-devstore-markets-en/: the business address saved as Kuwait (S02-ZD-468); the Main Market, primary, SAR, `"countries": ["SA"]` (S02-ZD-471) |
 
-**Checks run:** every row has 12 fields. Each of the 12 items has its three scenarios. Costs and flags take only the brief's values. All 127 ids cited resolve in S-02's slices, `variants.tsv`, the register or phase C's files. The script is in the scratchpad, outside the repository.
+**Checks run:** every row has 12 fields. Each of the 12 items has its three scenarios. Costs and flags take only the brief's values. All 127 ids cited resolve in S-02's slices, [`variants.tsv`](variants.tsv), the register or phase C's files. The script is in the scratchpad, outside the repository.
 
 ## Re-walk after the register's second pass
 
 **What was re-walked.** The register's second pass (f4d3d4c6) changed S02-D1, S02-D3, S02-D5, S02-D6, S02-D7, S02-E1, S02-E2, S02-E4 and S02-E5, and added S02-D8.
 - Each was walked again through the three scenarios, and its rows were replaced: 35 rows. Of these, 16 are new, and 19 were re-walked, found unchanged and kept word for word.
 - The 9 rows of S02-D2, S02-D4 and S02-E3 are untouched.
-- `python3 -I method/check_scenario_walk.py studies/subjects/S-02` reports 44 rows and 0 problems.
+- [`python3 -I method/check_scenario_walk.py studies/subjects/S-02`](../../../method/check_scenario_walk.py) reports 44 rows and 0 problems.
 
 **My first findings, against the change:**
 
@@ -266,11 +266,11 @@ The source shown is each statement's first citation, as the slice prints it. A U
 
 ## Re-walk after the review
 
-**What was re-walked.** The independent review (`review.md`) and the register's third pass (47847720) changed S02-D1, S02-D2, S02-D4, S02-D5, S02-D6, S02-D7, S02-D8, S02-E1, S02-E2, S02-E3 and S02-E4. They added S02-D9, two currency areas under one currency code.
+**What was re-walked.** The independent review ([`review.md`](review.md)) and the register's third pass (47847720) changed S02-D1, S02-D2, S02-D4, S02-D5, S02-D6, S02-D7, S02-D8, S02-E1, S02-E2, S02-E3 and S02-E4. They added S02-D9, two currency areas under one currency code.
 - Each was walked again through the three scenarios, and its rows were replaced.
 - S02-D3 and S02-E5 didn't change, and keep their 7 rows byte for byte.
 - The table holds 49 rows: 22 new, 20 re-walked and kept word for word, and 7 untouched.
-- `python3 -I method/check_scenario_walk.py studies/subjects/S-02` reports 49 rows, 14 decisions and constraints, 1 redesign, 0 flagged and 0 problems.
+- [`python3 -I method/check_scenario_walk.py studies/subjects/S-02`](../../../method/check_scenario_walk.py) reports 49 rows, 14 decisions and constraints, 1 redesign, 0 flagged and 0 problems.
 
 **The review's findings on the walk:**
 - **Finding 5 (D4's second-market row, line 23 before): resolved.**

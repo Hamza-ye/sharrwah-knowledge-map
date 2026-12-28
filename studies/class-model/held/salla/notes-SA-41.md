@@ -1,11 +1,11 @@
 # Held pass, Salla, batch SA-41: notes
 
 85 entries (effort high), evidence at observed-sa@b0bd0b16:
-- 1 to 21: the last of `portal-help-center-article` (`partner@en`), the articles of three categories, by their line in `structures/salla/portal-help-center-article/partner@en/items.jsonl`:
+- 1 to 21: the last of `portal-help-center-article` (`partner@en`), the articles of three categories, by their line in [`structures/salla/portal-help-center-article/partner@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-help-center-article/partner@en/items.jsonl):
   - 1 to 4: Influencers Service Information (line 11);
   - 5 to 9: Influencers Services Listing (line 12);
   - 10 to 21: Ready Stores (line 13), a category with no entry of its own (SA-39's check: the concern map cites it).
-- 22 to 85: the first 64 of `portal-help-center-resource` (`partner@en`), the Partners Resources tree at `/help/resources`, by its line in `structures/salla/portal-help-center-resource/partner@en/items.jsonl`:
+- 22 to 85: the first 64 of `portal-help-center-resource` (`partner@en`), the Partners Resources tree at `/help/resources`, by its line in [`structures/salla/portal-help-center-resource/partner@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-help-center-resource/partner@en/items.jsonl):
   - 22 to 38: Get Started (line 1), its resource and all its sections and articles;
   - 39 to 61: Apps Support (line 2), all of it;
   - 62 to 77: Themes Support (line 3), all of it;
@@ -32,13 +32,13 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 - SA-39's and SA-40's notes, with the coordinator's checks, and their placements;
 - the rulings, with their last section;
 - the evidence map, and B-extent's "Cells and evidence" and conventions;
-- observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and the register's rows for the two structures;
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), and the register's rows for the two structures;
 - the selection rows and `show --meta`;
 - both structures' `source.json` and `meta.json`, and the concern map's citations of the FAQ (SA-S-5107 to SA-S-5113, SA-S-5131, SA-S-5137) and of the portal's navigation (SA-S-1945, the Help Center's Partners Resources);
 - the cells of every lead, and of every capability the entries' words name;
 - for alignment, SA-35's, SA-37's and SA-44's lines on private apps (CM-APP-009).
 
-`held_index.py` finds none of the tree's salla.dev links held: the blog, the tutorials, the posts on trusted IP, private apps' payment, shipping apps' payment cycle and ready stores. The YouTube videos aren't held either. The docs.salla.dev links are held only as the docs' page itself (below, for the second stage).
+[`held_index.py`](../../../../method/held_index.py) finds none of the tree's salla.dev links held: the blog, the tutorials, the posts on trusted IP, private apps' payment, shipping apps' payment cycle and ready stores. The YouTube videos aren't held either. The docs.salla.dev links are held only as the docs' page itself (below, for the second stage).
 
 ## Rules my lines follow
 
@@ -103,7 +103,7 @@ Subsections have no entries of their own. Their titles are in their section's en
 
 1. **Trusted IP Address**, entry 42, `shows`.
    - What the entry states: a post of the section Public Apps, 'Secure your Apps with the Trusted IP Address now!' (the Arabic title is the same English).
-   - Place of its own: none held. The entry is only a post's title. The app's own record carries a field `trusted_ip` (an empty list) in `structures/salla/portal-app-scopes/partner@en/source.json`, the partner's app as the portal answers it. That is a field, not a place of its own, and I didn't read it beyond the field's name.
+   - Place of its own: none held. The entry is only a post's title. The app's own record carries a field `trusted_ip` (an empty list) in [`structures/salla/portal-app-scopes/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-app-scopes/partner@en/source.json), the partner's app as the portal answers it. That is a field, not a place of its own, and I didn't read it beyond the field's name.
    - Proposed: domain F, area API, parent CM-API-002 (app authorization: a restriction on where an app's calls may come from). CM-APP-002 is the alternative, as a setting of a developer's app.
    - Names: Trusted IP Address (English only; the Arabic field repeats the English).
    - Searched: trusted IP; IP address; whitelist; allowlist; trusted; IP; security; secure; app security; authorization; OAuth; app keys; client secret. The hits (CM-API-002, CM-API-003, CM-TRU-001, CM-TRU-018, CM-SFR-010 and others) don't hold it.
@@ -129,7 +129,7 @@ Subsections have no entries of their own. Their titles are in their section's en
   - the subsection 'Get paid for Private Apps with Salla' holds the same link twice (articles 629223846 and 1486630979); only the first has an entry (44);
   - the subsections 'How to customise Themes for Salla stores' and 'How to create and update Private Apps' hold no article, so they have no entry (30, 43 place them).
 - **Duplicates:** the Ready Stores question 'Can I edit the store after purchase?' is held twice (articles 10 and 11, entries 20 and 21), with answers that differ by one comma. One line places both.
-- **Salla's numbers recur** (observed-sa's `docs/READING.md`):
+- **Salla's numbers recur** (observed-sa's [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md)):
   - the subsections of the section Get Started carry the FAQ's category ids: 2080834032 (Influencers Service Information), 318898285 (Influencers Services Listing) and 1176306442 (Ready Stores);
   - the resource Influencers Support's id, 1731593753, is the section Blogs' id too.
 
@@ -137,9 +137,9 @@ Subsections have no entries of their own. Their titles are in their section's en
 
 ## For the second stage: what the sources state that no entry holds
 
-- **`trusted_ip`**, a field of the partner's app record (`structures/salla/portal-app-scopes/partner@en/source.json`), for the new thing Trusted IP Address.
-- **The docs.salla.dev links** (50 to 52, 69, 70: `?nav=01HNA8MH78MVX1S0DRXDHE3A1K`, `01HNA8M216X4HFNGWM9TWSTCKQ`, `01J1Y9KTRRDA57Q8ZSW95TTVDB`, `01HNFTD5Y5ESFQS3P9MJ0721VM`, `01HNA8QHCPJTCY5VSEZ616JCAK`). `held_index.py` resolves each to the docs' page itself (`structures/salla/docs-sidebar/merchant-api@20261008T095742Z`; `raw/runs/20261008T095742Z-stage0-entry-points/fetch.warc.gz@398441`), since the query is the docs' own navigation. The nav ids would name the folders (Shipment APIs, App APIs, Merchant APIs, Twilight, Salla CLI) in `docs-navigation`. That would settle 50 and 51.
-- **Not held** (`held_index.py`):
+- **`trusted_ip`**, a field of the partner's app record ([`structures/salla/portal-app-scopes/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-app-scopes/partner@en/source.json)), for the new thing Trusted IP Address.
+- **The docs.salla.dev links** (50 to 52, 69, 70: `?nav=01HNA8MH78MVX1S0DRXDHE3A1K`, `01HNA8M216X4HFNGWM9TWSTCKQ`, `01J1Y9KTRRDA57Q8ZSW95TTVDB`, `01HNFTD5Y5ESFQS3P9MJ0721VM`, `01HNA8QHCPJTCY5VSEZ616JCAK`). [`held_index.py`](../../../../method/held_index.py) resolves each to the docs' page itself ([`structures/salla/docs-sidebar/merchant-api@20261008T095742Z`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/docs-sidebar/merchant-api@20261008T095742Z); `raw/runs/20261008T095742Z-stage0-entry-points/fetch.warc.gz@398441`), since the query is the docs' own navigation. The nav ids would name the folders (Shipment APIs, App APIs, Merchant APIs, Twilight, Salla CLI) in `docs-navigation`. That would settle 50 and 51.
+- **Not held** ([`held_index.py`](../../../../method/held_index.py)):
   - salla.dev's blog and tutorials, and the posts on trusted IP, private apps' payment, shipping apps' payment cycle and ready stores;
   - the YouTube tutorials.
 
@@ -179,6 +179,6 @@ The checker's last line, for SA-41: `85 of 85 entries placed; 0 problems`.
   - entry 22, Get Started, on CM-PTN-001 `shows`, the page it is a tab of;
   - entry 44 on CM-PTN-003 `core`;
   - entry 47 on CM-PAY-031 `core`.
-- **Trusted IP Address** is decided with the other new things in `held/new.tsv`.
+- **Trusted IP Address** is decided with the other new things in [`held/new.tsv`](../new.tsv).
 - **SA-42 keeps to the tree's rules** in these notes and to the ruling after SA-41.
 - **Cost:** 12.3 million tokens over 63 requests, about 145,000 an entry. The resource tree's sections carry all their children's titles, so the entries are long.

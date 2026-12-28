@@ -1,11 +1,11 @@
 # SH-22: notes (Shopify, the held pass)
 
-**The batch:** 110 entries of five structures, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads):
+**The batch:** 110 entries of five structures, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (the clone is at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), which changes no structure the pass reads):
 - `app-store-built-in-features`, entries 1 to 20, the last 20 of its 201: the end of Shopify Tax for the United States (its card 'Set up automated filing'), and the pages Shopify Theme Store, Sidekick and Store credit;
-- `app-store-registration`, entries 21 to 34: the form 'Register for the Shopify App Store' at partners.shopify.com/5236935/apps/register, in its two states (run `20261007T010009Z-journey-partner-dashboard`, steps 079 and 080);
-- `billing-charge-categories`, entries 35 to 69: the 35 options of the expense report's picker 'Charge categories' that nothing cites, at settings/organization-billing/expense-report on fake-demo-sharrwah (run `20261005T102756Z-journey-organization-billing`, step 12);
-- `billing-subscription-downgrades`, entries 70 to 73: the four subscription downgrades of the trial store 2jiwxs-gr, in the answer NewAccountPricing (run `20261006T232216Z-journey-signup-new-account`);
-- `bulk-editor-columns`, entries 74 to 110: the Columns panels of the collection and variant bulk editors on capture-plus (run `20261005T133736Z-journey-bulk-editors`, steps 016 and 002).
+- `app-store-registration`, entries 21 to 34: the form 'Register for the Shopify App Store' at partners.shopify.com/5236935/apps/register, in its two states (run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard), steps 079 and 080);
+- `billing-charge-categories`, entries 35 to 69: the 35 options of the expense report's picker 'Charge categories' that nothing cites, at settings/organization-billing/expense-report on fake-demo-sharrwah (run [`20261005T102756Z-journey-organization-billing`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T102756Z-journey-organization-billing), step 12);
+- `billing-subscription-downgrades`, entries 70 to 73: the four subscription downgrades of the trial store 2jiwxs-gr, in the answer NewAccountPricing (run [`20261006T232216Z-journey-signup-new-account`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T232216Z-journey-signup-new-account));
+- `bulk-editor-columns`, entries 74 to 110: the Columns panels of the collection and variant bulk editors on capture-plus (run [`20261005T133736Z-journey-bulk-editors`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T133736Z-journey-bulk-editors), steps 016 and 002).
 
 **Counts:** all 110 entries are on capabilities: none `out`, none `new`. They take 117 lines:
 
@@ -20,7 +20,7 @@
 **Effort:** high, as the message names.
 
 **Twins:** `held_entries.py earlier` prints no earlier line and no twin for any of the 110 entries. Two kinds of twin are held outside the held pass, and I took their lines:
-- the charges table's filter (step 042) holds the same charge categories, which the concern map holds as inventory entries SH-I-1322 to SH-I-1358; 14 of them are placed in the model (`merged/evidence.tsv`);
+- the charges table's filter (step 042) holds the same charge categories, which the concern map holds as inventory entries SH-I-1322 to SH-I-1358; 14 of them are placed in the model ([`merged/evidence.tsv`](../../merged/evidence.tsv));
 - SH-86's line on the registration's route (SH-E-97246369, CM-APP-002 `core`), and earlier lines on the bulk editor's fields (SH-14, SH-34, SH-36, SH-37, SH-43, SH-46, SH-96), each named in its reading.
 
 ## `app-store-built-in-features` (entries 1 to 20): what I kept
@@ -165,8 +165,8 @@ Each found an existing capability or a homonym, or nothing (the charge categorie
 
 ## Items and sources that disagree
 
-- **`bulk-editor-columns`, capture-plus@product_variant:** the item list leaves out the switch 'Show bin names' under 'Bin names by location'. It is an `s-internal-switch` (`raw/runs/20261005T133736Z-journey-bulk-editors/steps/002.html`; `002.text.txt`, line 85), and the extractor takes `s-checkbox` elements, by the register. The source governs: I read the heading with its switch.
-- **The items leave out the source's `disabled` marks:** 'Title' in both editors, which the text shows checked and so always chosen, and 'Catalog for Canada' (`002.html`, `016.html`). R22.10 reads the second.
+- **`bulk-editor-columns`, capture-plus@product_variant:** the item list leaves out the switch 'Show bin names' under 'Bin names by location'. It is an `s-internal-switch` ([`raw/runs/20261005T133736Z-journey-bulk-editors/steps/002.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T133736Z-journey-bulk-editors/steps/002.html); [`002.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T133736Z-journey-bulk-editors/steps/002.text.txt#L85), line 85), and the extractor takes `s-checkbox` elements, by the register. The source governs: I read the heading with its switch.
+- **The items leave out the source's `disabled` marks:** 'Title' in both editors, which the text shows checked and so always chosen, and 'Catalog for Canada' ([`002.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T133736Z-journey-bulk-editors/steps/002.html), [`016.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T133736Z-journey-bulk-editors/steps/016.html)). R22.10 reads the second.
 - **`billing-charge-categories`:** the picker and the filter label two values differently, as the register says:
   - MANAGED_MARKETS_SHIPPING_FEE is 'Managed Markets' in the picker and 'Managed Markets shipping fees' in the filter;
   - the picker labels both SHOPIFY_FULFILLMENT and SHOPIFY_LOGISTICS 'Shopify Fulfillment Network charges', and the filter labels the second 'Shopify Logistics'.
@@ -175,13 +175,13 @@ Each found an existing capability or a homonym, or nothing (the charge categorie
 
 ## What a source states that no entry holds (leads for the second stage)
 
-- **The registration page** (`20261007T010009Z-journey-partner-dashboard/steps/079.text.txt`; SH-86's notes hold the same from step 041):
+- **The registration page** ([`20261007T010009Z-journey-partner-dashboard/steps/079.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard/steps/079.text.txt); SH-86's notes hold the same from step 041):
   - 'Register for the Shopify App Store' and 'Unlock 0% revenue sharing (15% on additional sales over $1 million USD annually) and create unlimited public apps.': the revenue share is a quality for CM-PTN-003 (SH-S-0287), and 'unlimited public apps' is a lead for CM-APP-002's distribution;
   - 'One-time app store registration fee: $19' and 'Add payment method': a fee for CM-APP-002, and for CM-PTN-004, whose bill covers 'paying to register' (SH-86's line 135);
   - the 'Add credit card' modal (step 073): card number, expiry, CVV and a billing address whose Country reads Yemen.
-- **The expense report itself** (`20261005T102756Z-journey-organization-billing/steps/012.text.txt`): 'Create expense report', 'Customize your report by selecting specific stores, charge categories, and dates.', with a date range. CM-PLN-004's cell lists the billing routes it holds, and no expense report is among them. The page and its route, settings/organization-billing/expense-report, are a lead for that cell.
+- **The expense report itself** ([`20261005T102756Z-journey-organization-billing/steps/012.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T102756Z-journey-organization-billing/steps/012.text.txt)): 'Create expense report', 'Customize your report by selecting specific stores, charge categories, and dates.', with a date range. CM-PLN-004's cell lists the billing routes it holds, and no expense report is among them. The page and its route, settings/organization-billing/expense-report, are a lead for that cell.
 - **The picker's other options**, 'All' and 'Taxes' (TAXES, SH-I-1358), aren't entries. 'Taxes' is CM-PLN-007's, the tax on the platform's charges.
-- **The downgrades' answer, NewAccountPricing** (`structures/shopify/billing-subscription-downgrades/2jiwxs-gr/source.0.json`), states plan summaries that no entry holds:
+- **The downgrades' answer, NewAccountPricing** ([`structures/shopify/billing-subscription-downgrades/2jiwxs-gr/source.0.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/billing-subscription-downgrades/2jiwxs-gr/source.0.json)), states plan summaries that no entry holds:
   - the plans Starter (starter_2022, 'For selling on social', $5 a month), Basic, Grow, Advanced and Plus, with monthly and annual prices;
   - **biennial and triennial monthly prices** on every plan: Basic 20 and 18, Grow 56 and 52, Advanced 235 and 219, Plus 2,500 and 2,300 USD. CM-PLN-002's Shopify cell holds Pay monthly, Pay yearly and Plus's 3-year term only, so this is its lead for two- and three-year terms below Plus;
   - a paid trial of 3 months at $1;
@@ -195,7 +195,7 @@ Each found an existing capability or a homonym, or nothing (the charge categorie
 
 ## Problems with the brief or the scripts
 
-- **`held_entries.py earlier` finds no twin outside the held pass.** The charges filter's twins are concern-map inventory entries (SH-I-1322 to SH-I-1358), and I found their placements in `merged/evidence.tsv`. The variant editor's route statements (SH-S-5177) I found with `class_slice.py search`.
+- **`held_entries.py earlier` finds no twin outside the held pass.** The charges filter's twins are concern-map inventory entries (SH-I-1322 to SH-I-1358), and I found their placements in [`merged/evidence.tsv`](../../merged/evidence.tsv). The variant editor's route statements (SH-S-5177) I found with `class_slice.py search`.
 - **The brief has no rule for a field that a store's own data names** (R22.10), or for a control the source marks `disabled` (entry 109). I read both as the nearest rules have them.
 
 ## The coordinator's check
@@ -203,5 +203,5 @@ Each found an existing capability or a homonym, or nothing (the charge categorie
 Measured: 26.6 million tokens over 104 requests, about 242,000 an entry. The checker prints no problem.
 - **Kept:** R22.1 to R22.10, every `CHANGES` line (Flow `own-service`; the loyalty apps' store credit on CM-LOY-001 `extension-point`, a reading; the variant editor's customs columns on CM-SHP-020 `core`, as five earlier batches placed them), Sidekick `core` as the admin's own assistant, and the first-party products' charge categories `shows`, since a charge line states no feature.
 - **The downgrades' scope, aligned:** BASIC, PROFESSIONAL and UNLIMITED are named Basic, Grow and Advanced, as the same answer maps them and as SH-88's check has the plans; DORMANT keeps the source's name.
-- **The bins:** SH-64's `new:Bin locations` against SH-36's and this batch's CM-INV-001 goes to `amendment-notes.md` with the other differing lines. The open choices (Tap to Pay's twin `core`, Pricing on CM-CAT-001, General and the location columns, the partner charges by their names) are kept as placed.
+- **The bins:** SH-64's `new:Bin locations` against SH-36's and this batch's CM-INV-001 goes to [`amendment-notes.md`](amendment-notes.md) with the other differing lines. The open choices (Tap to Pay's twin `core`, Pricing on CM-CAT-001, General and the location columns, the partner charges by their names) are kept as placed.
 - `app-store-built-in-features`, `app-store-registration`, `billing-charge-categories`, `billing-subscription-downgrades` and `bulk-editor-columns` are placed whole.

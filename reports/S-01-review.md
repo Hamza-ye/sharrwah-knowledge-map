@@ -18,7 +18,7 @@ Arabic quotes carry my translation in brackets. An independent reviewer tried to
   - 9 points that follow by rule;
   - 4 constraints for the design.
 
-  `python3 -I method/check_register.py studies/subjects/S-01/register.tsv` checks its 201 citations, and finds no problem.
+  [`python3 -I method/check_register.py studies/subjects/S-01/register.tsv`](../method/check_register.py) checks its 201 citations, and finds no problem.
 - **The five checks, one line each:**
   1. **Trace:** every decision has its drivers, evidence, alternatives, trade-off and recorded rationale.
   2. **Comparison:** *my reading* is that Sharrwah's launch path is the one the references also offer: sellers' own providers, and payment outside any provider. The one architectural difference is that every reference also has a payment service of its own, and Sharrwah doesn't at launch. That is deliberate.
@@ -158,7 +158,7 @@ What each option needs in Yemen today, and what the evidence shows, with dates. 
 | Outside providers, and payment outside any provider | All five (section 2) | **On** | | |
 | Refunds by whoever holds the money | Shopify's interface for outside providers lets them resolve or reject refunds ([refundSessionResolve](https://shopify.dev/docs/api/payments-apps/2026-10/mutations/refundSessionResolve); held: [observed-sh, line 26](https://github.com/Hamza-ye/observed-sh/blob/29a7f3e31769662e5cabd6d0421c7bf1e7f577ed/structures/shopify/payments-apps-graphql-schema/2026-10/items.jsonl?plain=1#L26)). In Salla, Tamara refunds come "من تمارا وليس من رصيد مدفوعات سلة" [from Tamara, not from Salla Payments' balance] [S01-SA-106](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e4d5cee3aaea9a12b3e27c1e641075a01d88052c/studies/subjects/S-01/salla/statements.tsv?plain=1#L107) | **On** (E4) | | |
 
-**Shopify's shipped schema shows a shape that keeps A and B open.** These are facts from Shopify's own API definition, held in observed-sh at `29a7f3e` as taken from Shopify on 30 September 2026:
+**Shopify's shipped schema shows a shape that keeps A and B open.** These are facts from Shopify's own API definition, held in observed-sh at [`29a7f3e`](https://github.com/Hamza-ye/observed-sh/commit/29a7f3e31769662e5cabd6d0421c7bf1e7f577ed) as taken from Shopify on 30 September 2026:
 - **One payment record per order, whichever provider:** there is one record type for an order's payment ([OrderTransaction](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/OrderTransaction); held: [line 2447](https://github.com/Hamza-ye/observed-sh/blob/29a7f3e31769662e5cabd6d0421c7bf1e7f577ed/structures/shopify/admin-graphql-schema/2026-10/items.jsonl?plain=1#L2447)). It has the provider as a field (`gateway`) and a flag for manual payments (`manualPaymentGateway`). Shopify Payments' own details sit in an optional part (`shopifyPaymentsSet`).
 - **A separate account for its own service:** money held through Shopify Payments, by its processors, is tracked in a separate account object, with its balance, balance entries, payouts, payout schedule and disputes ([ShopifyPaymentsAccount](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ShopifyPaymentsAccount); held: [line 3193](https://github.com/Hamza-ye/observed-sh/blob/29a7f3e31769662e5cabd6d0421c7bf1e7f577ed/structures/shopify/admin-graphql-schema/2026-10/items.jsonl?plain=1#L3193)).
 - **That account's entries point back to the order's payment** ([ShopifyPaymentsBalanceTransaction](https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ShopifyPaymentsBalanceTransaction), `sourceOrderTransactionId`; held: [line 3197](https://github.com/Hamza-ye/observed-sh/blob/29a7f3e31769662e5cabd6d0421c7bf1e7f577ed/structures/shopify/admin-graphql-schema/2026-10/items.jsonl?plain=1#L3197)).
@@ -250,7 +250,7 @@ What each option needs in Yemen today, and what the evidence shows, with dates. 
 | --- | --- |
 | The pilot, for reference | about 1.03 billion |
 | The independent review of this pack | 0.27 million |
-| My own session | not metered by `method/count_tokens.py` |
+| My own session | not metered by [`method/count_tokens.py`](../method/count_tokens.py) |
 
 ## What I need from you
 

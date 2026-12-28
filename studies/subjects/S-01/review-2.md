@@ -1,6 +1,6 @@
 # S-01: the independent review of its outcome, and what was done with each finding
 
-**What this file is:** the record of the second independent review of S-01, run on 26 October 2026 after Decision 1 was answered. It reviewed `reports/S-01-review.md` and `register.tsv` at [commit `2d014cf`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/2d014cf9a7e0ee1f76214f166d8f83b8ff140de0). The reviewer wrote neither, and was asked to refute them against their sources ([`PLAN.md`, section 3](../../../PLAN.md#3-who-does-what)). It used 28 tool calls and 0.27 million tokens.
+**What this file is:** the record of the second independent review of S-01, run on 26 October 2026 after Decision 1 was answered. It reviewed [`reports/S-01-review.md`](../../../reports/S-01-review.md) and [`register.tsv`](register.tsv) at [commit `2d014cf`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/2d014cf9a7e0ee1f76214f166d8f83b8ff140de0). The reviewer wrote neither, and was asked to refute them against their sources ([`PLAN.md`, section 3](../../../PLAN.md#3-who-does-what)). It used 28 tool calls and 0.27 million tokens.
 
 **The result:**
 - **71 claims checked against their sources.**
@@ -50,7 +50,7 @@
 | 37 | The defaults' scope framed inconsistently | should | yes | The recorded answer is at launch; only default 2's "never" is put to the founder |
 | 38 | D12 cited the Yemen marks, a derived document | should | yes | D12 cites S01-SH-023, S01-WC-112 and S01-SH-135 |
 | 39 | R3 marked as a decision in force; it is the plan's rule | should | yes | Status corrected |
-| 40 | Minor wordings; "a script checked" with no script | optional | yes | Fixed; `method/check_register.py` added |
+| 40 | Minor wordings; "a script checked" with no script | optional | yes | Fixed; [`method/check_register.py`](../../../method/check_register.py) added |
 
 **Found by me while applying them:**
 - **The courier behind cash on delivery** (YK-203). Its page doesn't state its area, and says connecting an online store is still to come. The pack now leads with a store in Sana'a that takes cash on delivery (YE-C536), and investigation I7 asks which couriers collect for online sellers, and where. *Corrected after the quote check, below:* I had first written that the page doesn't name its country. Its description says "في اليمن" [in Yemen].

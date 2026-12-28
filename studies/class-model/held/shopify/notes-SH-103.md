@@ -1,10 +1,10 @@
 # SH-103: notes
 
 **Batch:** 42 entries the concern map didn't cite, of two of Shopify's structures:
-- `translatable-resources` (33): Translate & Adapt's home in the admin, held from run `20261007T131249Z-journey-shopify-apps-2`, step 11's frame (`steps/011.frame-0.aria.yaml`). The page is at `admin.shopify.com/store/capture-plus/apps/translate-and-adapt/?shopLocale=en&market=canada`, its frame `app-iframe` at `store-localization.shopifyapps.com` (`actions.jsonl`, step 11).
+- `translatable-resources` (33): Translate & Adapt's home in the admin, held from run [`20261007T131249Z-journey-shopify-apps-2`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T131249Z-journey-shopify-apps-2), step 11's frame ([`steps/011.frame-0.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T131249Z-journey-shopify-apps-2/steps/011.frame-0.aria.yaml)). The page is at [`admin.shopify.com/store/capture-plus/apps/translate-and-adapt/?shopLocale=en&market=canada`](https://admin.shopify.com/store/capture-plus/apps/translate-and-adapt/?shopLocale=en&market=canada), its frame `app-iframe` at `store-localization.shopifyapps.com` (`actions.jsonl`, step 11).
 - `ui-extension-targets` (9): the admin and POS targets of `@shopify/ui-extensions`, by the selection's rule `latest:target`.
 
-Evidence cited at observed-sh `3cae5171c`, as the entries are.
+Evidence cited at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), as the entries are.
 
 **Count by placement:** 42 entries in 48 lines.
 - `capability`: 36 entries, 42 lines. Six entries take two lines each: SH-E-b9fd7154, SH-E-a21f1e24, SH-E-0dbd2476, SH-E-d2531436, SH-E-1e0ccd75 and SH-E-c84a6808.
@@ -96,7 +96,7 @@ No batch had placed these two structures, so the rules below are this batch's ow
 
 - **SH-E-9c76fc30, `Playground`:** I placed it `out` as a scaffold for no place. If a held statement says what the Playground target is, it could be `shows` instead: on CM-APP-008, or on CM-DVT-001 if it is a developer tool's playground. Shopify.dev's admin extensions reference would settle it, if it names the target.
 - **SH-E-c84a6808, CM-CHK-005 line:** I read a `paymentvalidations` interceptor's validation as app-written validation at the POS's checkout, CM-CHK-005's thing. Its words say only that the target 'Renders the remediation interface when a `paymentvalidations` interceptor returns a validation.'
-  - The package's POS `events` module (`./events`, imported at `point-of-sale@2026.10.2/source.d.ts`, line 4: `CartValidationsEventData, PaymentValidationsEventData`) would say what each interceptor validates. Its `.d.ts` is in dev-mcp 1.18.0's package, run `20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`, and isn't extracted as a structure.
+  - The package's POS `events` module (`./events`, imported at `point-of-sale@2026.10.2/source.d.ts`, line 4: `CartValidationsEventData, PaymentValidationsEventData`) would say what each interceptor validates. Its `.d.ts` is in dev-mcp 1.18.0's package, run [`20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0), and isn't extracted as a structure.
   - If it says the validation doesn't stop the payment, the line would go.
 - **SH-E-feb59e10:**
   - Its `core` part rests on reading 'Your default language' as the store's language setting. The app's text doesn't say where that setting is, and the Manage button has no address in the HTML.
@@ -112,17 +112,17 @@ None found:
 
 ## What a source or run step states that no entry holds (M-12), for the second stage
 
-- **The app's onboarding modal,** which the Quick start guide button opens (`raw/runs/20261007T131249Z-journey-shopify-apps-2/steps/011.frame-0.html`, line 20, in the modal `get-started-onboarding-modal`).
+- **The app's onboarding modal,** which the Quick start guide button opens ([`raw/runs/20261007T131249Z-journey-shopify-apps-2/steps/011.frame-0.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T131249Z-journey-shopify-apps-2/steps/011.frame-0.html#L20), line 20, in the modal `get-started-onboarding-modal`).
   - Its heading is 'Get started with Translate &amp; Adapt' (HTML-escaped).
   - Its first slide reads 'Localize everywhere', then 'Localize right from where you create content, across Shopify', then 'Access the editor by finding Localize under More actions for any resources like products or collections, and in your Online Store sections. You can also access the editor by selecting a resource from the app home page.', with '1 of 5'.
   - It holds only the first of five slides. It names the app's editor, reached from More actions > Localize on a resource and from the Online Store sections. That is a lead for CM-MKS-008's places in the admin.
-- **The admin frame of the same step** (`steps/011.aria.yaml`, lines 76 to 80 and 95) names the app 'Translate & Adapt' in the navigation, with 'Pin to your navigation', and in the breadcrumbs. These are the admin's navigation and are probably held by its own structures; I didn't check.
+- **The admin frame of the same step** ([`steps/011.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T131249Z-journey-shopify-apps-2/steps/011.aria.yaml#L76-L80), lines 76 to 80 and 95) names the app 'Translate & Adapt' in the navigation, with 'Pin to your navigation', and in the breadcrumbs. These are the admin's navigation and are probably held by its own structures; I didn't check.
 - **The page was opened with `shopLocale=en&market=canada`.** No held step shows the list for another language or market, or the editor of any resource. Those would show whether the list differs by market or plan. capture-plus is on Plus, per the page's title, 'capture plus · Translate & Adapt · Shopify Plus'.
 - **POS 2026.10.2's `./events` module,** for what the two interceptors validate (above).
 
 ## Problems with the brief or the script
 
-- **`held_entries.py earlier` found no twin for any of the 18 resource headings,** though each is the heading inside a button that Q1 cited, one line above it in the same `items.jsonl` (SH-I-2066 to SH-I-2084, the concern map's `citations.tsv`). The twin search seems to cover held-pass entries only, not Q1's inventory entries at an adjacent locator.
+- **`held_entries.py earlier` found no twin for any of the 18 resource headings,** though each is the heading inside a button that Q1 cited, one line above it in the same `items.jsonl` (SH-I-2066 to SH-I-2084, the concern map's [`citations.tsv`](../../../yemen-cases/citations.tsv)). The twin search seems to cover held-pass entries only, not Q1's inventory entries at an adjacent locator.
   - I found them with `class_slice.py search`.
   - A later batch of an ARIA structure, where a button wraps its heading, would be helped if `earlier` printed the inventory entry of the enclosing node.
 - **The checker printed no container note for the five group headings,** though the brief says it notes each container. Their readings say 'a container'.

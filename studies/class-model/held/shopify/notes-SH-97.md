@@ -1,14 +1,14 @@
 # SH-97: Shopify's `pos-settings` (last 7), `return-reasons` (9), `settings-panel` (23) and `shop-request-details` (first 41) (notes)
 
-**The batch:** platform `shopify`, batch `SH-97`, effort `high`, 80 entries in 77 lines, at observed-sh `3cae5171c`.
-- `pos-settings`: the Screen lock page's last items (`structures/shopify/pos-settings/fake-demo-sharrwah/items.jsonl`, lines 646 to 652; run `20261005T021253Z-android-pos-walk`, step 34).
-- `return-reasons`: the Return reason select of the admin's Return and exchange form, for order #1001's item The Complete Snowboard on capture-plus (`structures/shopify/return-reasons/capture-plus@the-complete-snowboard/`, lines 2 to 10; run `20261005T130823Z-journey-order-return-label`, step 7).
-- `settings-panel`: the Settings panel of demo-fake-dev-store, its organization menu (nav1) and its store menu (nav2) (run `20260930T103225Z-sweep-dev`, step 363).
+**The batch:** platform `shopify`, batch `SH-97`, effort `high`, 80 entries in 77 lines, at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4).
+- `pos-settings`: the Screen lock page's last items ([`structures/shopify/pos-settings/fake-demo-sharrwah/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pos-settings/fake-demo-sharrwah/items.jsonl#L646-L652), lines 646 to 652; run [`20261005T021253Z-android-pos-walk`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T021253Z-android-pos-walk), step 34).
+- `return-reasons`: the Return reason select of the admin's Return and exchange form, for order #1001's item The Complete Snowboard on capture-plus ([`structures/shopify/return-reasons/capture-plus@the-complete-snowboard/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/return-reasons/capture-plus@the-complete-snowboard), lines 2 to 10; run [`20261005T130823Z-journey-order-return-label`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T130823Z-journey-order-return-label), step 7).
+- `settings-panel`: the Settings panel of demo-fake-dev-store, its organization menu (nav1) and its store menu (nav2) (run [`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T103225Z-sweep-dev), step 363).
 - `shop-request-details`: fields of the admin's `RequestDetails` answer about the shop, each standing for every store whose answers state the same value. SH-98 holds the rest of this structure.
 
 **Count by placement:** 72 entries on a capability, 1 `new`, 7 `out`.
 
-**What I read:** the brief; the evidence map; B-extent's "Cells and evidence" and "Conventions from the dry run"; the rulings, their last section; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, `REGISTER.tsv` rows 6, 74, 81 and 131, and `index/ledger-summary.tsv`. No `index/ledger/` file enumerates these four structures. I also read `selection.tsv`'s rows 50 to 53; each structure's `meta.json`, items and source; `notes-SH-96.md`; `amendment-notes.md`; H25 in `notes-SH-33.md`; and the router digest (`held/rules/admin-router.md`).
+**What I read:** the brief; the evidence map; B-extent's "Cells and evidence" and "Conventions from the dry run"; the rulings, their last section; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), `REGISTER.tsv` rows 6, 74, 81 and 131, and [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv). No [`index/ledger/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger) file enumerates these four structures. I also read [`selection.tsv`](../selection.tsv)'s rows 50 to 53; each structure's `meta.json`, items and source; [`notes-SH-96.md`](notes-SH-96.md); [`amendment-notes.md`](amendment-notes.md); H25 in [`notes-SH-33.md`](notes-SH-33.md); and the router digest ([`held/rules/admin-router.md`](../rules/admin-router.md)).
 
 ## `pos-settings`: SH-96's lines, kept
 
@@ -26,7 +26,7 @@ The concern map read this list whole (SH-S-2860, 'from line 1 (one option per li
 - the label as its term, the value (`gid://shopify/ReturnReasonDefinition/<n>`) in `reading`;
 - no filler and no scope, as H25 placed the adjustment reasons. The list is one product's on one store, as captured, and the source states no condition for it.
 
-Too short, Color and Flex come before the reasons that begin with Changed my mind. I read them as this product's own reasons, as the changelog's suggested return reasons specific to the product returned (SH-E-cd206824) describe them. This is a reading; the list itself doesn't say so. As `amendment-notes.md` has it, these lines repeat the model's own reading of the list.
+Too short, Color and Flex come before the reasons that begin with Changed my mind. I read them as this product's own reasons, as the changelog's suggested return reasons specific to the product returned (SH-E-cd206824) describe them. This is a reading; the list itself doesn't say so. As [`amendment-notes.md`](amendment-notes.md) has it, these lines repeat the model's own reading of the list.
 
 ## `settings-panel`: the rules I set (S97.1 to S97.5), for the coordinator to check and SH-98 to keep
 
@@ -81,7 +81,7 @@ Too short, Color and Flex come before the reasons that begin with Changed my min
 - **Entry:** SH-E-f5d1ecb7, `entitlements.ignoreReviewModalCooldown: true` on the seven development stores, `shows`. It is `false` on the trial and Advanced stores (the concern map's SH-I-2521, unplaced).
 - **A place of its own:** none. It is one entitlement, and no held statement here says what the modal asks or who shows it.
 - **Proposed:** domain F, area APP, parent CM-APP-002, a reading. The alternative, if the modal is Shopify's own request for the merchant's review, is domain A.
-- **Names:** English only, the key. The admin isn't held in Arabic (`docs/GAPS.md`).
+- **Names:** English only, the key. The admin isn't held in Arabic ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)).
 - **Searched:** `caps --terms` for review modal, app review, app reviews, review, reviews, rating and ratings. The nearest are CM-APP-002 (the platform's review of the apps it lists, another sense) and CM-SUP-001 and CM-SUP-002 (buyers' reviews).
 
 ## The checker's lines
@@ -119,12 +119,12 @@ Too short, Color and Flex come before the reasons that begin with Changed my min
   - nav2: the store's name 'demo fake dev store' and its domain link 'demo-fake-dev-store.myshopify.com' (`s-internal-link` to settings/domains).
 
   Both are one organization's or store's own data, so no cell loses a thing.
-- **`shop-request-details`:** the sets of seven items have rows with key and value `null` for plan, resourceLimits and entitlements. Their answers hold no such keys (as capture-advanced's set 2, `raw/runs/20261002T003931Z-sweep-capture-advanced/answers/admin.shopify.com/RequestDetails/25a659e974aae7e8bf544df2a653f0d0be2c3a6733ed194ada8eed9c43d67205.json`). The source governs: the rows state nothing (S97.12).
-- **`show`** prints a structure's labels cut with '…' even at `--width 4000`. I read this structure's labels in `entries.tsv`.
+- **`shop-request-details`:** the sets of seven items have rows with key and value `null` for plan, resourceLimits and entitlements. Their answers hold no such keys (as capture-advanced's set 2, [`raw/runs/20261002T003931Z-sweep-capture-advanced/answers/admin.shopify.com/RequestDetails/25a659e974aae7e8bf544df2a653f0d0be2c3a6733ed194ada8eed9c43d67205.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261002T003931Z-sweep-capture-advanced/answers/admin.shopify.com/RequestDetails/25a659e974aae7e8bf544df2a653f0d0be2c3a6733ed194ada8eed9c43d67205.json)). The source governs: the rows state nothing (S97.12).
+- **`show`** prints a structure's labels cut with '…' even at `--width 4000`. I read this structure's labels in [`entries.tsv`](entries.tsv).
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **The return form** (`raw/runs/20261005T130823Z-journey-order-return-label/steps/007.text.txt`, lines 47 to 60):
+- **The return form** ([`raw/runs/20261005T130823Z-journey-order-return-label/steps/007.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T130823Z-journey-order-return-label/steps/007.text.txt#L47-L60), lines 47 to 60):
   - 'Exchange items', with 'Items to be sent to the customer. Items will not be reserved until you process the return.';
   - 'Return shipping options': 'Upload a return label', 'Use return label URL instead', 'Tracking number', 'Shipping carrier' and 'No shipping required'.
 
@@ -135,9 +135,9 @@ Too short, Color and Flex come before the reasons that begin with Changed my min
 
 ## Problems with this brief or the script
 
-- **`earlier` doesn't find a twin in another structure.** The settings-panel links are the twins of `admin-settings-nav`'s items on the same store (same title and address). I found them by grepping `entries.tsv`. Matching a link's `href` against a nav item's `url` would print them.
+- **`earlier` doesn't find a twin in another structure.** The settings-panel links are the twins of `admin-settings-nav`'s items on the same store (same title and address). I found them by grepping [`entries.tsv`](entries.tsv). Matching a link's `href` against a nav item's `url` would print them.
 - **The checker's brand note (line 67)** reads a plan named for Shopify Plus as a product. A plan name could be exempted.
-- **No rule of the brief read differently from B-extent.md here.**
+- **No rule of the brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) here.**
 
 ## The coordinator's check
 
@@ -145,5 +145,5 @@ Measured: 22.0 million tokens over 103 requests, about 275,000 an entry. The che
 - **Kept:** S97.1 to S97.16, which SH-98 keeps for the rest of `shop-request-details`, and the one `CHANGES` line, CM-DVT-004 `core`, which line 50 settles alone. The rule-4 `NOTE` on line 67 names a plan of the platform, so `core` stands.
 - **Taxes and duties:** the link's second line, CM-TAX-008, stands by S97.2. SH-18's route keeps CM-TAX-001 alone, since its own sub-route `settings/taxes/duties` carries CM-TAX-008 (SH-18:81).
 - **`checkoutExtensibility`:** CM-CHK-004 `extension-point` stands; CM-CHK-004's definition names Checkout Extensibility, apps' blocks in the checkout.
-- **`partialOrderPayments` and the review modal:** kept as placed, and both go to `amendment-notes.md`: partial payments stand on two capabilities across batches, and no held statement says what the review modal asks (a search of observed-sh found none).
+- **`partialOrderPayments` and the review modal:** kept as placed, and both go to [`amendment-notes.md`](amendment-notes.md): partial payments stand on two capabilities across batches, and no held statement says what the review modal asks (a search of observed-sh found none).
 - **SH-20's `admin-settings-nav`:** its entries on demo-fake-dev-store are this batch's twins. SH-20 was running when this batch reported, and was told to take these lines.

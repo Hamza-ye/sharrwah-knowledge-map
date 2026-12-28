@@ -1,6 +1,6 @@
 # Notes on ZD-10 (Zid: `store-plan-policies`, items 102 to 231)
 
-**What the batch holds:** 130 entries, at `high` effort, all of `store-plan-policies` (`zid/structures/store-plan-policies/items.jsonl`, lines 102 to 231, `coupons.multiple_coupons` to `marketing.greenbill`). All evidence is at other-product-class@0d79b794f. The policies are the Demo Store's (store 127604), on `new_professional.yearly` (`meta.json` `of`), from the answer `meta.json` names under `source`: `GET /v1/managers/account/profile`, run 20261028T144855Z-dashboard-routes-en.
+**What the batch holds:** 130 entries, at `high` effort, all of `store-plan-policies` ([`zid/structures/store-plan-policies/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/items.jsonl#L102-L231), lines 102 to 231, `coupons.multiple_coupons` to `marketing.greenbill`). All evidence is at other-product-class@0d79b794f. The policies are the Demo Store's (store 127604), on `new_professional.yearly` ([`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/meta.json) `of`), from the answer [`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/meta.json) names under `source`: `GET /v1/managers/account/profile`, run 20261028T144855Z-dashboard-routes-en.
 
 **Where the rest is.** ZD-9 placed items 1 to 101 and I read its lines and notes, with the coordinator's check, first. ZD-11 to ZD-13 hold the rest (from item 232 on). They haven't run.
 
@@ -11,7 +11,7 @@
 I kept ZD-9's rules, as the coordinator checked them:
 - **Enabled policies.** A policy with `enabled: true`, a plan in `available_in` and `policies: true` is `core`. Its `scope` is the plan's `package_key`, and its `reading` gives the plan's English and Arabic names and the store's value.
 - **Disabled policies.** A policy with `enabled: false`, `available_in: []` and `policies: null` is `shows`. Its scope is the store, `Demo Store (store_id 127604)`.
-- **Terms and readings.** The only term is the key. No item has a label, and the dashboard's locales key no string on a policy key (I grepped `dashboard-locales/items.jsonl` for `live_analytics`, `extended_caching`, `customizable_reports`, `faq_page`, `customer_care`, `block_cod` and `corner_ribbon`, and found none). So every line is a reading from the key's words, and says so.
+- **Terms and readings.** The only term is the key. No item has a label, and the dashboard's locales key no string on a policy key (I grepped [`dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl) for `live_analytics`, `extended_caching`, `customizable_reports`, `faq_page`, `customer_care`, `block_cod` and `corner_ribbon`, and found none). So every line is a reading from the key's words, and says so.
 - **Keys named for a product.** A part named for a product takes its group's capability, read with the App Market category the cell cites, as ZD-9 did. Where the key's own part names a thing, it takes that thing's capability instead (as ZD-9's `lableb_search`). No key names a maker, and a key is a flag's name, so no line has a filler.
 - **Exports and imports.** An export or import takes a CM-MIG-001 line beside its thing's line, as ZD-9's `.export`.
 
@@ -113,7 +113,7 @@ None found. Each entry's text matches its item at `items.jsonl` lines 102 to 231
 
 ## What a source states that no entry holds (leads for the second stage)
 
-- `dashboard-locales/items.jsonl`, namespace `charity-fostering`, lines 13475 to 13487 (en) and from 30338 (ar). These are the Charity fostering page's strings: its campaign form, its message content, and its opportunities' periods ('Permanent opportunity', 'Period expired'). They are leads for CM-SEL-007, which ZD-5 placed.
+- [`dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl), namespace `charity-fostering`, lines 13475 to 13487 (en) and from 30338 (ar). These are the Charity fostering page's strings: its campaign form, its message content, and its opportunities' periods ('Permanent opportunity', 'Period expired'). They are leads for CM-SEL-007, which ZD-5 placed.
 - **No page or locale string of the App Market apps** that the disabled policies name (customer_support, inventory_management, finding_products, marketing) is held, as far as this batch read. So which apps each policy gates isn't held. That is a gap for CM-SUP-004, CM-SUP-005, CM-INV-001, CM-CAT-010, CM-MKT-005, CM-SFR-007 and CM-CHN-004.
 
 ## The checker's other lines

@@ -1,14 +1,14 @@
 # S-01 phase D: notes
 
 Status: redone on two updated inputs:
-- Stage 1 as rebuilt at `4e3f3dd` (228 axes, 515 constants, 345 cases);
-- `variants.tsv` after phase B's re-check (613 variants).
+- Stage 1 as rebuilt at [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff) (228 axes, 515 constants, 345 cases);
+- [`variants.tsv`](variants.tsv) after phase B's re-check (613 variants).
 
-Then followed up after phase B placed Salla's statements on agent (commit `4fff36c`). S01-VP-03, 04, 06, 11, 13 and 19 were re-marked; see the last section. The other variation points' rows are as they were.
+Then followed up after phase B placed Salla's statements on agent (commit [`4fff36c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4fff36c113c628f909f9202bd8a66231b2a3cbc5)). S01-VP-03, 04, 06, 11, 13 and 19 were re-marked; see the last section. The other variation points' rows are as they were.
 
-`bears-on.tsv` has the 23 variation points. `yemen-marks.tsv` has 183 rows in 30 cases: `YC-00` and every case whose `name` lists an axis that a variation point bears on. The other 29 cases are `YC-120` to `YC-123`, `YC-156`, `YC-164`, `YC-191` to `YC-194`, `YC-196` to `YC-205`, `YC-294`, `YC-299`, `YC-310`, `YC-311`, `YC-329`, `YC-338`, `YC-341`, `YC-343` and `YC-344`.
+[`bears-on.tsv`](bears-on.tsv) has the 23 variation points. [`yemen-marks.tsv`](yemen-marks.tsv) has 183 rows in 30 cases: `YC-00` and every case whose `name` lists an axis that a variation point bears on. The other 29 cases are `YC-120` to `YC-123`, `YC-156`, `YC-164`, `YC-191` to `YC-194`, `YC-196` to `YC-205`, `YC-294`, `YC-299`, `YC-310`, `YC-311`, `YC-329`, `YC-338`, `YC-341`, `YC-343` and `YC-344`.
 
-The checker reports no errors, both after the redo (`s01-check-d2`) and after the follow-up (`s01-check-d3`). Its one review line is about `variants.tsv`, phase B's file.
+The checker reports no errors, both after the redo (`s01-check-d2`) and after the follow-up (`s01-check-d3`). Its one review line is about [`variants.tsv`](variants.tsv), phase B's file.
 
 ## The marks
 
@@ -105,7 +105,7 @@ Added after the review (findings 30 and 31, which I agree with):
 
 Other changes:
 - **YA-130** stays, for its sellers' cash-on-delivery parts. Its Torod part, "on pickup, on delivery, or by Jaib, Jawali, Floosak or Kuraimi wallet", is about Torod's own charges, so the carrier marks no longer cite it (review finding 7). They rest on YK-203, whose quote is the courier collecting money from recipients (YE-E613).
-- **Quoted labels** are those at `4e3f3dd`, including YA-129's relabelled states.
+- **Quoted labels** are those at [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff), including YA-129's relabelled states.
 - **YK-206** (a carrier's app linked to a store):
   - It left S01-VP-06, 08, 09 and 18 with the carrier-app variants that phase B removed.
   - It came into S01-VP-19, where S01-V-601 now cites the carrier app (S01-SA-125, S01-SA-126).
@@ -216,7 +216,7 @@ The other 20 marks are unchanged.
   - YA-62's WooPayments part, "a request to add it open" (YE-E641, YE-E642, YE-E645), is a feature request on WooCommerce's site. That is not a consultation, partnership, licence or regulator's action.
   - YA-28's general licences are licences, but no mark rests on S01-SH-047 or on Zid Pay's prohibited-activity conditions.
 
-## Follow-up: Salla's statements on agent (commit `4fff36c`)
+## Follow-up: Salla's statements on agent (commit [`4fff36c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4fff36c113c628f909f9202bd8a66231b2a3cbc5))
 
 **What changed in the inputs.** Phase B placed Salla's new statements:
 - S01-VP-06 gained an answer, S01-V-660: a charity connects its own gateway account and authorises Salla to use it (S01-SA-195). The (e) statement S01-SA-072 conditions S01-SA-195: charities can't use Salla's gateway and must connect an outside one, "pay tabs".
@@ -241,7 +241,7 @@ The other 20 marks are unchanged.
 
 For S01-SA-198: YA-128 gives online sellers in Yemen taking cash on delivery, but not who collects it. So it doesn't show the merchant's own delegate taking the role, and the mark is the partner one.
 
-**`bears-on.tsv`.** The rows of the six variation points now quote the new conditions. No row gained an axis or a constant, so the cases to mark are the same.
+**[`bears-on.tsv`](bears-on.tsv).** The rows of the six variation points now quote the new conditions. No row gained an axis or a constant, so the cases to mark are the same.
 
 **What I revisited.** I re-marked S01-VP-03, 04, 06, 11, 13 and 19 in every case their rows cover: 13, 11, 6, 19, 24 and 6 cases. No other row changed.
 

@@ -1,12 +1,12 @@
 # Brief: S-02, designs beyond the references, for D8 and D9
 
-This is `PLAN.md` section 6, "Options beyond the references": "Where a recommendation needs more than the references show, established designs and engineering writing are read for that decision. Each is weighed by its kind of source." S-02's register recommends two options that no reference shows. You read what established designs and engineering writing say on those two questions. You are one agent with one task. You decide nothing, and the coordinator checks your rows.
+This is [`PLAN.md`](../../../../PLAN.md#6-the-rules-this-plan-adopts) section 6, "Options beyond the references": "Where a recommendation needs more than the references show, established designs and engineering writing are read for that decision. Each is weighed by its kind of source." S-02's register recommends two options that no reference shows. You read what established designs and engineering writing say on those two questions. You are one agent with one task. You decide nothing, and the coordinator checks your rows.
 
 **Read only:**
 - this brief;
-- `PLAN.md`, section 6: "Options beyond the references" and "Evidence";
-- in `studies/subjects/S-02/register.tsv`, the rows S02-D8, S02-D9, S02-D7, S02-E2 and S02-M6, and in `decisions.md`, the section "Needs no reference meets";
-- `method/capture/README.md`, for how a page is captured;
+- [`PLAN.md`](../../../../PLAN.md#6-the-rules-this-plan-adopts), section 6: "Options beyond the references" and "Evidence";
+- in [`studies/subjects/S-02/register.tsv`](../register.tsv), the rows S02-D8, S02-D9, S02-D7, S02-E2 and S02-M6, and in [`decisions.md`](../decisions.md), the section "Needs no reference meets";
+- [`method/capture/README.md`](../../../../method/capture/README.md), for how a page is captured;
 - the sources you find, as you capture them.
 
 Leave out every `notes*.md` file and every `note` column.
@@ -30,7 +30,7 @@ Leave out every `notes*.md` file and every `note` column.
    - a company's engineering blog, which is that company's own account.
 
    At most six sources per question. A source you can't fetch is noted, not guessed.
-2. **Capture each page** with the capture tools, into one run: `evidence/designs/runs/<UTC time>-s02-designs/`. Add a short `README.md` to the run, saying what it holds and why. Cite each quote by the captured file's path and line.
+2. **Capture each page** with the capture tools, into one run: `evidence/designs/runs/<UTC time>-s02-designs/`. Add a short [`README.md`](../../README.md) to the run, saying what it holds and why. Cite each quote by the captured file's path and line.
 3. **Record each source in a row:**
    - what it shows on the question, quoted word for word;
    - its kind;
@@ -44,10 +44,10 @@ Leave out every `notes*.md` file and every `note` column.
 - **Word for word.** Quotes are copied exactly. A reading is marked as one.
 - **Your own files only.** Make no commits; the coordinator commits. Run Python with `python3 -I`.
 
-## Output, in `studies/subjects/S-02/`
+## Output, in [`studies/subjects/S-02/`](..)
 
-- `designs.tsv`: tab-separated, with a header row and no quoting. Columns: `decision_id` · `source` (title, and its address) · `kind` · `quote` · `locator` (the captured file's path and line) · `bears_on` (an option letter of the decision's `alternatives`) · `reading` · `note`.
-- `notes-designs.md`: what you searched, what you couldn't fetch, and problems with the brief.
+- [`designs.tsv`](../designs.tsv): tab-separated, with a header row and no quoting. Columns: `decision_id` · `source` (title, and its address) · `kind` · `quote` · `locator` (the captured file's path and line) · `bears_on` (an option letter of the decision's `alternatives`) · `reading` · `note`.
+- [`notes-designs.md`](../notes-designs.md): what you searched, what you couldn't fetch, and problems with the brief.
 
 **Size:** about 40 requests. At about 60, write what you have and stop.
 

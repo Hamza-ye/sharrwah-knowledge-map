@@ -1,8 +1,8 @@
 # Review of Stage 1's axes, part 1: YA-01 to YA-126
 
-- **Reviewed:** `studies/yemen-cases/axes.tsv`, sha256 `cad03aa375e97aec1a93580485ecd80051db70852690c60fa8d32add1acdca79`, axes YA-01 to YA-126. Each rests on one group (YG-001 to YG-223).
-- **Read:** `brief.md` (Pass 2), `axes.tsv`, `groups.tsv`, `states.tsv`, `conditions.tsv`, `places.tsv`, `notes.md`, `pass2/notes-1.md` to `notes-4.md`, and the quotes in `citations.tsv` where a row left a question open. No evidence file was opened. No file under `studies/` or `evidence/` was changed.
-- **Returned:** 82 rows on 70 groups, in `returns-1.tsv`:
+- **Reviewed:** [`studies/yemen-cases/axes.tsv`](../axes.tsv), sha256 `cad03aa375e97aec1a93580485ecd80051db70852690c60fa8d32add1acdca79`, axes YA-01 to YA-126. Each rests on one group (YG-001 to YG-223).
+- **Read:** [`brief.md`](../brief.md) (Pass 2), [`axes.tsv`](../axes.tsv), [`groups.tsv`](../groups.tsv), [`states.tsv`](../states.tsv), [`conditions.tsv`](../conditions.tsv), [`places.tsv`](../places.tsv), [`notes.md`](../notes.md), [`pass2/notes-1.md`](../pass2/notes-1.md) to [`notes-4.md`](../pass2/notes-4.md), and the quotes in [`citations.tsv`](../citations.tsv) where a row left a question open. No evidence file was opened. No file under [`studies/`](../..) or [`evidence/`](../../../evidence) was changed.
+- **Returned:** 82 rows on 70 groups, in [`returns-1.tsv`](returns-1.tsv):
 
   | Rule | Rows |
   | --- | --- |
@@ -36,7 +36,7 @@ The build takes the latest state at each place as today. Where states add up, to
   - YA-98: wallets named;
   - YA-121: offers.
 
-  `notes.md` already names the problem. The brief's rules leave no clean fix:
+  [`notes.md`](../notes.md) already names the problem. The brief's rules leave no clean fix:
   - cumulative labels would need a source that states the whole list (no inference);
   - one condition per barred party is close to the per-institution naming that rule 1 warns against. Here, though, the party is what is barred, not a service.
 
@@ -176,19 +176,19 @@ Users' reviews dated before the capture date become earlier states of a service,
 
 ## Second review
 
-- **Reviewed:** `studies/yemen-cases/axes.tsv` at commit `71ab056`, sha256 `0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa`: the 71 axes in `changed-1.txt`, whose rows come from the groups of my first review (YG-001 to YG-223) and their splits.
+- **Reviewed:** [`studies/yemen-cases/axes.tsv`](../axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), sha256 `0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa`: the 71 axes in `changed-1.txt`, whose rows come from the groups of my first review (YG-001 to YG-223) and their splits.
 - **Read:**
-  - `brief.md` (Pass 2, with rule 2's new sub-bullets and step 2b's new label line);
-  - `axes.tsv`, `groups.tsv`, `states.tsv`, `conditions.tsv`, `places.tsv` and `constants.tsv`;
-  - `notes.md`, the review round;
-  - quotes in `citations.tsv`.
+  - [`brief.md`](../brief.md) (Pass 2, with rule 2's new sub-bullets and step 2b's new label line);
+  - [`axes.tsv`](../axes.tsv), [`groups.tsv`](../groups.tsv), [`states.tsv`](../states.tsv), [`conditions.tsv`](../conditions.tsv), [`places.tsv`](../places.tsv) and [`constants.tsv`](../constants.tsv);
+  - [`notes.md`](../notes.md), the review round;
+  - quotes in [`citations.tsv`](../citations.tsv).
 - **Evidence opened** (read only):
-  - `evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/001-ymp.ye/raw.json`: the Cash wallet's about text, in both languages (YA-61);
+  - [`evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/001-ymp.ye/raw.json`](../../../evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/001-ymp.ye/raw.json): the Cash wallet's about text, in both languages (YA-61);
   - `.../20261010T072550Z-sanaa-operators-search/items/015-play.google.com/text.txt`, lines 25 to 45: Cash's app listing (YA-225);
-  - `evidence/yemen/runs/20261010T050304Z-cited-sources/items/154-sanaacenter.org/text.txt`: lines 1190 to 1250 (YA-70), and a search for the names it gives the new-rial area (YA-214).
-- **Files and code:** no file under `studies/` or `evidence/` was changed. Python ran with `-I`, and nothing ran from inside `evidence/`.
-- **Rows:** all 2,532 rows sit in exactly one group. The moves between groups match `notes.md`.
-- **Returned:** 22 rows on 21 axes, in `returns-1b.tsv`:
+  - [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/154-sanaacenter.org/text.txt`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/154-sanaacenter.org/text.txt): lines 1190 to 1250 (YA-70), and a search for the names it gives the new-rial area (YA-214).
+- **Files and code:** no file under [`studies/`](../..) or [`evidence/`](../../../evidence) was changed. Python ran with `-I`, and nothing ran from inside [`evidence/`](../../../evidence).
+- **Rows:** all 2,532 rows sit in exactly one group. The moves between groups match [`notes.md`](../notes.md).
+- **Returned:** 22 rows on 21 axes, in [`returns-1b.tsv`](returns-1b.tsv):
 
   | Rule | Rows | Axes |
   | --- | --- | --- |
@@ -287,9 +287,9 @@ The unnamed restorations (YK-371, YK-372) can't be tied to any ban, since their 
   - YG-040: YQ-E606;
   - YG-114: YQ-D478.
 - **Why it holds:**
-  - Step 2b's last branch gives a row that is no rule, no party's service and not across Yemen its pass 1 place, as `places.tsv` groups it.
+  - Step 2b's last branch gives a row that is no rule, no party's service and not across Yemen its pass 1 place, as [`places.tsv`](../places.tsv) groups it.
   - Rule 5 groups no authority's area or named area into `place not stated`.
-- **What remains:** market facts sit at an authority's area, against rule 4's kinds. This is the brief's problem, as `notes.md` records.
+- **What remains:** market facts sit at an authority's area, against rule 4's kinds. This is the brief's problem, as [`notes.md`](../notes.md) records.
 
 **Routes and the corridor: the reason holds.**
 - **The returns:** YG-113, YG-120 and YG-123.
@@ -353,8 +353,8 @@ The unnamed restorations (YK-371, YK-372) can't be tied to any ban, since their 
 
 ## Third review
 
-- **Reviewed:** `studies/yemen-cases/axes.tsv` at commit `f3ed2df`, sha256 `02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375`: the 15 axes in `changed-3-1.txt`. I read `notes.md`, "Second review round". All 2,532 rows sit in exactly one group. No evidence was opened, and nothing under `studies/` or `evidence/` was changed.
-- **Returned:** nothing. `returns-1c.tsv` has its header only.
+- **Reviewed:** [`studies/yemen-cases/axes.tsv`](../axes.tsv) at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507), sha256 `02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375`: the 15 axes in `changed-3-1.txt`. I read [`notes.md`](../notes.md), "Second review round". All 2,532 rows sit in exactly one group. No evidence was opened, and nothing under [`studies/`](../..) or [`evidence/`](../../../evidence) was changed.
+- **Returned:** nothing. [`returns-1c.tsv`](returns-1c.tsv) has its header only.
 
 ### Each axis
 

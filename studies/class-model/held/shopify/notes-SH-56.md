@@ -1,6 +1,6 @@
 # SH-56: Winter '24, from Operations' Financial Services to Developer's App Development (high)
 
-**What the batch is.** 83 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 6, `routes/($lang).editions.winter2024`), in the page's order:
+**What the batch is.** 83 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl#L6), line 6, `routes/($lang).editions.winter2024`), in the page's order:
 - Operations (`pageSections/3`), its last twelve `sectionGroups`, 5 to 16: Financial Services (entries 1, 2), Tax and Tax updates (3 to 6), Admin/Mobile App (7 to 9), Admin (10 to 14), Flow (15 to 18), Ship like a pro and the two Shipping/Fulfillment groups (19 to 27), Exchanges (28), App Store and Apps (29 to 32). SH-55 held groups 0 to 4.
 - Developer (`pageSections/4`), its groups 1 to 16 (5 and 15 hold no product): OS 3.0 and Liquid Dev (33 to 40), Hydrogen and Hydrogen/CA API (41 to 51), Customer Accounts (52), the two Checkout Extensions groups (53 to 62), Variants (63), Shipping Functions/Discounts/Reducer (64 to 66), Discount/Fulfillment/Marketing APIs (67 to 72), Store Credit (73), Shopify Flow (74 to 76), UI extensions (77 to 79) and App Development (80 to 83). SH-57 begins with group 17, 'Developer - DevX - M - Webhooks and Functions'.
 
@@ -11,7 +11,7 @@ I read each entry against its product in the page data (line 6, by its pointer).
 - 80 entries are only on capabilities. None is only `new`. 3 are on both: SH-E-1d061b2f (Saved views), SH-E-4dcb5dea (Admin search) and SH-E-b8c4bf95 (Web performance dashboard).
 - Supports over the lines, a line with two supports counting in each: `core` 81, `extension-point` 27, `shows` 25, `own-service` 8.
 
-**E1 to E41 are kept,** with the rulings in `review-H-rulings.md`'s last section. The ruling after SH-55 makes Shopify Flow's own features `own-service`. Its maker statement is 'Today we’re introducing test runs in Shopify Flow' (SH-E-0678ff26, printed by `held_entries.py makers`). `makers` found none for Bill Pay. Shopify Balance and Shopify Tax have 'we’ve added' posts, but earlier batches placed them as the platform's own admin services, `core`, and I kept to that.
+**E1 to E41 are kept,** with the rulings in [`review-H-rulings.md`](../review-H-rulings.md)'s last section. The ruling after SH-55 makes Shopify Flow's own features `own-service`. Its maker statement is 'Today we’re introducing test runs in Shopify Flow' (SH-E-0678ff26, printed by `held_entries.py makers`). `makers` found none for Bill Pay. Shopify Balance and Shopify Tax have 'we’ve added' posts, but earlier batches placed them as the platform's own admin services, `core`, and I kept to that.
 
 `held_entries.py earlier` printed no earlier line for any of the 83 entries. No batch had placed these groups. I read SH-55's last lines (Lending and Balance) and kept to them on Balance (SH-E-22226326).
 
@@ -147,7 +147,7 @@ Each line was read again against its source.
 
 - **The four Developer headings above.** They are layout titles, a lead for no cell.
 - **Release states in the cards' link addresses.** The links point under `unstable` (`admin-graphql/unstable/queries/performanceMetrics`, `checkout-ui-extensions/unstable/apis/customer-privacy`, `checkout-ui-extensions/unstable/components`) or to `release-notes/developer-previews#…` (the variants, the discounts allocator, store credit). Each line names the state in `reading`, and the support stays the card's (SH-51's E13).
-- **The Discounts allocator.** observed-sh's `docs/GAPS.md` ('Shopify Functions the platform does not offer or accept from the capture app') holds its release refused to the capture app: 'API not found for target: `purchase.discounts-allocator.run`'. This agrees with entry 66's developer preview, `shows`.
+- **The Discounts allocator.** observed-sh's [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) ('Shopify Functions the platform does not offer or accept from the capture app') holds its release refused to the capture app: 'API not found for target: `purchase.discounts-allocator.run`'. This agrees with entry 66's developer preview, `shows`.
 - **Held changelog posts on this batch's features,** from `makers`. Their own batches place them, and the coordinator may align them:
   - 'New release: On September 14, 2023, we released the ability to set aside sales tax on Shopify Balance.' (SH-E-d7795c30), entry 2's feature;
   - 'We're thrilled to announce the launch of the Shopify Tax Platform, a robust infrastructure that can integrate your preferred tax service with Shopify.' (SH-E-2308aaa9), entry 4's;

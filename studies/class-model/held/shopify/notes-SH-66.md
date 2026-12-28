@@ -1,19 +1,19 @@
 # SH-66: Shopify `editions-page-data`, Spring '26 from Online's B2B to Operations' Shipping
 
-83 entries, observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl` (page 11, `https://www.shopify.com/editions/spring2026`). Effort `high`. The sections are Online > B2B (8), Retail (18, with POS XXL's 1), Marketing (12), Operations > Plugins (3), Admin (21), Inventory (9) and Shipping (11). No earlier batch had placed a Spring '26 entry, so `earlier` found only one key (UPS return labels, SH-34's changelog line).
+83 entries, observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl) (page 11, `https://www.shopify.com/editions/spring2026`). Effort `high`. The sections are Online > B2B (8), Retail (18, with POS XXL's 1), Marketing (12), Operations > Plugins (3), Admin (21), Inventory (9) and Shipping (11). No earlier batch had placed a Spring '26 entry, so `earlier` found only one key (UPS return labels, SH-34's changelog line).
 
 ## What I read
 
-- The brief, the digest `held/rules/editions-page-data.md` whole (section 6 included), and `review-H-rulings.md`'s last section.
-- The evidence map, observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`, `REGISTER.tsv`'s rows 137 and 138, `selection.tsv`'s rows 34 and 35, and B-extent's "Cells and evidence" and "Conventions from the dry run".
+- The brief, the digest [`held/rules/editions-page-data.md`](../rules/editions-page-data.md) whole (section 6 included), and [`review-H-rulings.md`](../review-H-rulings.md)'s last section.
+- The evidence map, observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), `REGISTER.tsv`'s rows 137 and 138, [`selection.tsv`](../selection.tsv)'s rows 34 and 35, and B-extent's "Cells and evidence" and "Conventions from the dry run".
 - The source: the spring2026 row of `items.jsonl`, for its collections' titles and descriptions. The sections in my range have none: every `descriptionHtml` is empty, so no section text, such as a 'We're rolling out' (E69), limits a card. Three items are spot-checked in `rows.jsonl` (positions 1623, 1694 and 1696).
 - Batch notes, only for the cases the digest names and sends to:
-  - `notes-SH-58.md`, line 67 (E66);
-  - `notes-SH-59.md`'s E74 line;
-  - `notes-SH-60.md`, lines 51 to 56 (E80), with its E78 and E81 lines;
-  - `notes-SH-63.md`'s E110 line;
-  - `notes-SH-64.md`, lines 49, 53 and 54 (E119, E123 and E124);
-  - `notes-SH-47.md`, line 9 (R47.3). This digest doesn't hold R47.3, and the Plugins cards needed it (below).
+  - [`notes-SH-58.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/51ea0da9158e0b7508bdfd92fff26771afa572ef/studies/class-model/held/shopify/notes-SH-58.md?plain=1#L67), line 67 (E66);
+  - [`notes-SH-59.md`](notes-SH-59.md)'s E74 line;
+  - [`notes-SH-60.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/51ea0da9158e0b7508bdfd92fff26771afa572ef/studies/class-model/held/shopify/notes-SH-60.md?plain=1#L51-L56), lines 51 to 56 (E80), with its E78 and E81 lines;
+  - [`notes-SH-63.md`](notes-SH-63.md)'s E110 line;
+  - [`notes-SH-64.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/51ea0da9158e0b7508bdfd92fff26771afa572ef/studies/class-model/held/shopify/notes-SH-64.md?plain=1#L49), lines 49, 53 and 54 (E119, E123 and E124);
+  - [`notes-SH-47.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/51ea0da9158e0b7508bdfd92fff26771afa572ef/studies/class-model/held/shopify/notes-SH-47.md?plain=1#L9), line 9 (R47.3). This digest doesn't hold R47.3, and the Plugins cards needed it (below).
 - Other batches' placements, read with `grep` only, for twins and alignment: SH-34, SH-35, SH-41, SH-46, SH-50, SH-53, SH-54 and SH-57 to SH-64. The changelog posts on the same features are twins by meaning (rule 4; E61). I kept their capabilities:
   - SH-E-0840c816, scannable discounts;
   - SH-E-37f4156a, the POS editor;
@@ -36,7 +36,7 @@
 
 ## The new things
 
-- **`new:Admin search`, `core`** (SH-E-4a75fd05, 'Filtering and saved views from one search bar across admin'). This is the name SH-36 gave the admin's own search (the digest's section 4). It is decided in `held/new.tsv` with Zid's and Salla's admin search (the ruling after SH-37). Its place of its own, domain and parent are as SH-36 proposed. The name is English only, since the Editions are English only. I searched no new terms: the digest keeps the name.
+- **`new:Admin search`, `core`** (SH-E-4a75fd05, 'Filtering and saved views from one search bar across admin'). This is the name SH-36 gave the admin's own search (the digest's section 4). It is decided in [`held/new.tsv`](../new.tsv) with Zid's and Salla's admin search (the ruling after SH-37). Its place of its own, domain and parent are as SH-36 proposed. The name is English only, since the Editions are English only. I searched no new terms: the digest keeps the name.
   - Its leads are homonyms: CM-SFR-013 is the storefront's search for buyers, and CM-PAY-014 is buyers' saved checkout details (the checker's NOTE on line 109).
   - `core`: the card offers it now, 'Search, filter, and save views from one search bar across sections in the admin.' (rule 22).
 - **`new:Saved views`, `core`** (the same entry). This is the name SH-35 gave, decided with Admin search. It is `core` for the same reason.
@@ -46,7 +46,7 @@ Batches wrote both `core` and `shows` for these two before (4 and 6 lines of Adm
 ## Rules I followed that the digest doesn't hold (from E135)
 
 - **E135. Outside AI assistants under the group Plugins.** SH-47's R47.3 applies: the platform's connector or plugin, shown by its words or a held link, is CM-AIA-004 `core`, the assistant its filler. With neither, it is `shows`.
-  - 'Store management with agents like Claude, ChatGPT, or Perplexity' (SH-E-43b0ddff) names no connector in its words, and its link (`www.shopify.com/build-with-ai#chat-connectors`) isn't held. It is CM-AIA-004 `shows`, with Claude, ChatGPT and Perplexity as fillers.
+  - 'Store management with agents like Claude, ChatGPT, or Perplexity' (SH-E-43b0ddff) names no connector in its words, and its link ([`www.shopify.com/build-with-ai#chat-connectors`](https://www.shopify.com/build-with-ai#chat-connectors)) isn't held. It is CM-AIA-004 `shows`, with Claude, ChatGPT and Perplexity as fillers.
   - The eyebrow 'Plugins' repeats its subsection's title, so it is read as the group's title (the digest's rule 2).
   - The platform's own Shopify AI Toolkit (SH-E-80bdfc5c) is CM-DVT-001 `core` (rule 17). It is also CM-AIA-004 `core`, the AI platforms after 'like' its fillers (rule 54).
 - **E136. Discounts limited to a sales channel are CM-MKT-001 `core`,** as the Winter ’23 card on the same help page (`discounts/sales-channel-discounts`, SH-E-f1ba98a4). Each kind of discount the card names takes its own line: code-based on CM-MKT-002, automatic on CM-MKT-003 (rule 47). 'In person' takes CM-POS-001 (SH-E-36cdd9b0).
@@ -73,15 +73,15 @@ Batches wrote both `core` and `shows` for these two before (4 and 6 lines of Adm
 1. **SH-E-736fbd3e, QuickBooks and Mailchimp.** The lines are `extension-point`, with QuickBooks and Mailchimp named as the work's source (E124).
    - If the two are read only as the apps' names, the ruling after SH-43 makes them `shows`, the maker a gap.
    - The CM-CUS-002 line reads 'Create B2B segments to send targeted emails with Mailchimp' as segments made with Mailchimp's app. If they are the admin's own customer segments, it is `core`.
-   - The App Store listings (`apps.shopify.com/qbconnector`, `/mailchimp`) would settle both. I didn't read them.
+   - The App Store listings ([`apps.shopify.com/qbconnector`](https://apps.shopify.com/qbconnector), `/mailchimp`) would settle both. I didn't read them.
 2. **SH-E-43b0ddff and SH-E-a1f29ae9, the Plugins cards.** If the coordinator reads 'Plugins' as naming the platform's plugins, the first becomes CM-AIA-004 `core`. The second becomes CM-SFR-011 `extension-point`, not `outside`. E113's Lovable card (Winter '26, Online) wasn't under Plugins.
-   - `www.shopify.com/build-with-ai` would settle it. It isn't held.
-   - The held help pages on connecting AI tools (`raw/runs/20261016T213535Z-help-en-ar-html-md`, R47.3's source) name the Shopify connector for Claude and the plugin for ChatGPT. I read them only as R47.3 cites them, and they don't name Perplexity.
+   - [`www.shopify.com/build-with-ai`](https://www.shopify.com/build-with-ai) would settle it. It isn't held.
+   - The held help pages on connecting AI tools ([`raw/runs/20261016T213535Z-help-en-ar-html-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261016T213535Z-help-en-ar-html-md), R47.3's source) name the Shopify connector for Claude and the plugin for ChatGPT. I read them only as R47.3 cites them, and they don't name Perplexity.
 3. **SH-E-d5671a72, fixed bundles.** The Google line's `own-service` is a reading (E142). If the venues are read as named in passing, the two CM-CHN-004 lines drop.
 4. **SH-E-992a2d7a, 'Pricing on returns and upsells…'.** What an upsell is here isn't stated: an order edit adding items (CM-ORD-002) or an upsell offer (CM-MKT-021). It is CM-MKT-021 `shows`, giving its terms only. The card has no link.
 5. **SH-E-acefd612, Collective's tax-inclusive pricing.** Its taxes are kept in CM-CHN-005, as Collective's supplier rates and price lists are (the ruling after SH-57). If the coordinator reads the calculation as the platform's tax engine, it adds CM-TAX-001 `core` ('how its prices show them'). 'B2B taxes' is Collective's trade between suppliers and retailers, so CM-B2B-001 takes no line, as SH-64 read the B2B section's Collective cards.
 6. **SH-E-3c0d606f, Verifone Victa Mobile.** It is CM-POS-002 `shows`: no maker is named, and the brand Verifone in its name is no maker statement (E109; B-extent). The countries of the pre-order are its scope, `US;Canada`.
-   - Its page, `hardware.shopify.com/products/verifone-victa-mobile`, isn't in the sources.
+   - Its page, [`hardware.shopify.com/products/verifone-victa-mobile`](https://hardware.shopify.com/products/verifone-victa-mobile), isn't in the sources.
    - Whether 'Pre-order available' is also a release marker (rule 32) changes nothing, since it is `shows` either way.
 7. **SH-E-292ba015 and SH-E-a2706e5e (E137).** If multi-entity is read only as the condition, the CM-ACC-005 lines drop. SH-E-a2706e5e's 'Transaction limits are inherited across all stores.' is recorded as a quality with no value.
 8. **SH-E-a220c00b, the 'not required' fulfillment status.** It is CM-SHP-009 and CM-ORD-003, by E119 (SH-E-2efda9ff). The status is the platform's, not one the merchant customizes, so CM-ORD-003 is the weaker of the two.

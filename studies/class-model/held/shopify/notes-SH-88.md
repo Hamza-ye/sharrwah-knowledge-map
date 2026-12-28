@@ -1,8 +1,8 @@
 # Notes on SH-88 (shopify, effort high)
 
-85 entries of three structures, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-88`).
+85 entries of three structures, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (the clone is at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-88`).
 - **1 to 4, `partners-dashboard-routes`:** the label `@source-maps`, its items at positions 123, 124, 125 and 127 (`items.jsonl`, lines 124 to 126 and 128), with their files in `source.jsonl`. Position 126 is SH-87's (its SH-E-594777b0).
-- **5, `plan-comparison-admin`:** the header container of the admin's plan table at `settings/subscribe/select-plan`, held the same on the trial stores fake-demo-sharrwah and ibx5bt-xy (step 100 of runs `20260930T002940Z-sweep-trial` and `20260930T045741Z-sweep-trial2`). It is the structure's only entry: its 73 other items (11 section containers and 62 rows) have none, as the selection's note reads ('the rows not cited').
+- **5, `plan-comparison-admin`:** the header container of the admin's plan table at `settings/subscribe/select-plan`, held the same on the trial stores fake-demo-sharrwah and ibx5bt-xy (step 100 of runs [`20260930T002940Z-sweep-trial`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T002940Z-sweep-trial) and [`20260930T045741Z-sweep-trial2`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T045741Z-sweep-trial2)). It is the structure's only entry: its 73 other items (11 section containers and 62 rows) have none, as the selection's note reads ('the rows not cited').
 - **6 to 85, `plan-feature-set`:** the first 80 of its 109 entries: the sections Pricing to Sell globally of `planFeatureSet`, each section with its features, in the answer's order. They come from the answer `raw/runs/20261027T175456Z-journey-signup-located-us/answers/admin.shopify.com/PlanFeatureSetQuery/7bd0c74d….json`, the selection's latest. SH-89 holds the rest: Finance, Tax and Just for Plus, and the add-on set In-person selling (`planAddOnFeatureSet`, 7 features).
 
 **Placed:** 85 entries in 96 lines.
@@ -12,18 +12,18 @@
 - **Other columns:** 6 lines carry fillers and 34 qualities. 34 lines, of 27 entries, take the store tuu1u4-v0 in their scope (R88.4).
 
 **Sources read:** the brief and what it names, and the evidence map. Then:
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`, and `REGISTER.tsv`'s rows for the three structures;
-- `selection.tsv`'s rows and `show --meta`;
-- B-extent.md's "Cells and evidence" and "Conventions from the dry run";
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), and `REGISTER.tsv`'s rows for the three structures;
+- [`selection.tsv`](../selection.tsv)'s rows and `show --meta`;
+- [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run";
 - the rulings' last section;
 - SH-86's and SH-87's notes (R86.1 to R86.12, and both coordinator's checks), and SH-68's and SH-92's notes (R0 to R11, P1 to P12, and both checks).
 
 The answer itself, and to clarify only:
 - the run's `answers.jsonl` row, giving the store, step 30 and the variables;
-- `index/instruments.json` for the store;
+- [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json) for the store;
 - the same run's BillingPlans answer;
 - the other 120 PlanFeatureSetQuery answers, compared by a scratch script (R88.4);
-- the pricing pages' `pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`, line 162, for the plan names.
+- the pricing pages' [`pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl#L162), line 162, for the plan names.
 
 For the routes, `source.jsonl`'s three section files, and the routes runs' steps 7, 10 and 11 and the from-source run's step 5.
 
@@ -61,7 +61,7 @@ The pricing batches' rules (SH-68's R0 to R11, SH-92's P1 to P12) are taken wher
   - **Qualities.** A price, rate, fee, count, limit, or a level in words that bounds the thing, is a quality (SH-68's R7). It is written `<value> (<planName>, …)`, plans with the same value together, in the answer's order. `true`, `false`, 'Add on' and a level of support or of a profile in words (Live chat, Simple, Full-featured, At purchase location) are not qualities: they go in `reading`.
   - **Starter.** A value for Starter states what the public table has no column for: its 2 inventory locations, its card rates of 5% + 30¢, its 5% third-party fee.
 - **R88.4: the store.** The selection reads the latest answer.
-  - **Whose it is:** the store tuu1u4-v0's, from step 30 of run `20261027T175456Z-journey-signup-located-us`, with the variables planNames STARTER_2022, BASIC, PROFESSIONAL, UNLIMITED, SHOPIFY_PLUS and includeAddOns true. It is a store in the United States: `index/instruments.json` gives it "business entity 'My Store - entity, United States'" and US Dollar.
+  - **Whose it is:** the store tuu1u4-v0's, from step 30 of run [`20261027T175456Z-journey-signup-located-us`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261027T175456Z-journey-signup-located-us), with the variables planNames STARTER_2022, BASIC, PROFESSIONAL, UNLIMITED, SHOPIFY_PLUS and includeAddOns true. It is a store in the United States: [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json) gives it "business entity 'My Store - entity, United States'" and US Dollar.
   - **The other answers:** 120, all from the capture account's twelve other stores, from 21 September to 7 October. Each section and feature was compared with each store's latest answer (scratch `status.py`): its words, `requiresShopifyPayments`, and its values on the plans both answers list.
   - **No store:** a line whose section or feature every other store's answer states the same takes no store, as SH-68's R0 takes no site for a line that every read site states. That is 53 of the 80 entries.
   - **The store:** a line that only this answer holds, or whose words or values differ elsewhere, takes the store after its plans, `…;tuu1u4-v0`, as R0 lists sites after plans. That is 27 entries:
@@ -116,12 +116,12 @@ No new thing is proposed. Two entries join earlier batches' new things:
 ## A structure whose items and sources disagree
 
 - **`REGISTER.tsv` counts 120 answers in 46 runs on 12 stores.** 121 are held, in 47 runs on 13 stores (the runs' `answers.jsonl`): the US store's answer of 27 October is the 121st. It is the selection's latest, and the only one with the Shopify Payments, Shipping and Tax sections. The register's row is older than the run (an assumption, from its count).
-- **The plan feature set's prices differ from the public table's** (8, above). Plus's monthly value is 'Starts at $2,300 USD/mo' in both. The same run's BillingPlans answer states shopify_plus at monthlyPrice 2500.0 and annualPrice 30000.0 USD (`answers/admin.shopify.com/BillingPlans/2db78a22….json`). That may be a price before Plus's variable part, which the admin table writes as 'Starts at $2,300 USD/mo+ variable fees' (`plan-comparison-admin/fake-demo-sharrwah/items.jsonl`, line 3). This is a reading.
-- **`plan-comparison-admin` has one entry for 74 items** (above). Its items and `source.html` agree. The two stores' `items.jsonl` are identical.
+- **The plan feature set's prices differ from the public table's** (8, above). Plus's monthly value is 'Starts at $2,300 USD/mo' in both. The same run's BillingPlans answer states shopify_plus at monthlyPrice 2500.0 and annualPrice 30000.0 USD (`answers/admin.shopify.com/BillingPlans/2db78a22….json`). That may be a price before Plus's variable part, which the admin table writes as 'Starts at $2,300 USD/mo+ variable fees' ([`plan-comparison-admin/fake-demo-sharrwah/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-comparison-admin/fake-demo-sharrwah/items.jsonl#L3), line 3). This is a reading.
+- **`plan-comparison-admin` has one entry for 74 items** (above). Its items and [`source.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-comparison-admin/fake-demo-sharrwah/source.html) agree. The two stores' [`items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-comparison-admin/fake-demo-sharrwah/items.jsonl) are identical.
 
 ## What a source states that no entry holds (for the second stage)
 
-- **The BillingPlans answer of the same run** (`raw/runs/20261027T175456Z-journey-signup-located-us/answers/admin.shopify.com/BillingPlans/2db78a22b9d7315d3a329899dc0b46396f5f7f866f0f8bd01c1147cdaa950f27.json`) holds each plan's monthly and annual price as an amount, in USD:
+- **The BillingPlans answer of the same run** ([`raw/runs/20261027T175456Z-journey-signup-located-us/answers/admin.shopify.com/BillingPlans/2db78a22b9d7315d3a329899dc0b46396f5f7f866f0f8bd01c1147cdaa950f27.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261027T175456Z-journey-signup-located-us/answers/admin.shopify.com/BillingPlans/2db78a22b9d7315d3a329899dc0b46396f5f7f866f0f8bd01c1147cdaa950f27.json)) holds each plan's monthly and annual price as an amount, in USD:
 
   | Plan | Monthly | Annual |
   | --- | --- | --- |
@@ -133,12 +133,12 @@ No new thing is proposed. Two entries join earlier batches' new things:
   | retail | 89.0 | 948.0 |
 
   These are qualities for CM-PLN-001 and CM-PLN-002, the Retail plan among them.
-- **The admin table's Plus cell** 'Starts at $2,300 USD/mo+ variable fees' (`plan-comparison-admin/fake-demo-sharrwah/items.jsonl`, line 3): a variable fee on Plus, a lead for CM-PLN-001 and CM-PLN-003. Its container 'Sell globally*Requires Shopify Payments' (line 53) holds the footnote.
+- **The admin table's Plus cell** 'Starts at $2,300 USD/mo+ variable fees' ([`plan-comparison-admin/fake-demo-sharrwah/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-comparison-admin/fake-demo-sharrwah/items.jsonl#L3), line 3): a variable fee on Plus, a lead for CM-PLN-001 and CM-PLN-003. Its container 'Sell globally*Requires Shopify Payments' (line 53) holds the footnote.
 - **The other twelve stores' answers,** for the market subjects (prices by market): the plans' prices ($27 and $72 USD/mo on basic and professional monthly; $19, $54 and $299 yearly), the credits' maximums, and the sections they don't hold (R88.4). Each store's latest answer is named in the scratch script's output.
 
 ## Problems with the brief or the scripts
 
-- **`earlier` prints no twin** across the feature set and the pricing pages: neither has the other's `name` key. The twins were matched by heading and tooltip with a scratch script that reads `entries.tsv` and the placements, listed in the report.
+- **`earlier` prints no twin** across the feature set and the pricing pages: neither has the other's `name` key. The twins were matched by heading and tooltip with a scratch script that reads [`entries.tsv`](entries.tsv) and the placements, listed in the report.
 - **`show` lists CM-MKS-006 and CM-PAY-017 as leads of every feature** by the field name `requiresShopifyPayments` alone. That is no lead (the brief), and the readings don't name them.
 - **The coordinator's rule on a plan that lacks a feature** can be read two ways (above). R88.3 says which this batch took.
 - **No B-extent conflict** was found, beyond the two the brief states itself (qualities wider than B-extent's list; the rulings).

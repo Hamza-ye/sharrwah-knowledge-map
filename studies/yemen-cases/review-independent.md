@@ -2,20 +2,20 @@
 
 An independent review, 17 October 2026, by an agent that produced none of Stage 1.
 
-**Reviewed.** The files at commit `e894f8d`. HEAD is now `f913355`, which changes only `STATE.md` and the capture list, so the study files are the same.
-- `axes.tsv`: sha256 `47b5c642765d2e25db20f0795fceebbce3e175a6ffdfa884271f005dadf8c735`, the file the third axes review let through.
-- `cases.tsv`: sha256 `74ed252adb0287885a9afce407751378f1b50d2ef65b62009f442981289dfd74`.
+**Reviewed.** The files at commit [`e894f8d`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e894f8dfd445706faaeb7cfcea82ece7d8db933d). HEAD is now [`f913355`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f9133558db6d3f7c851b16f7d3eaec4f7c85609a), which changes only [`STATE.md`](../../STATE.md) and the capture list, so the study files are the same.
+- [`axes.tsv`](axes.tsv): sha256 `47b5c642765d2e25db20f0795fceebbce3e175a6ffdfa884271f005dadf8c735`, the file the third axes review let through.
+- [`cases.tsv`](cases.tsv): sha256 `74ed252adb0287885a9afce407751378f1b50d2ef65b62009f442981289dfd74`.
 
 **What I read.**
-- `brief.md` and `questions/Q2-yemen-stress-test.md`.
-- The outputs: `axes.tsv`, `constants.tsv`, `cases.tsv`, `unknowns.tsv`, `notes.md` and `review-axes.md`.
-- What they rest on: `conditions.tsv`, `citations.tsv`, `groups.tsv`, `states.tsv` and `places.tsv`.
-- Evidence under `evidence/yemen/`, wherever a quote left a question open. Each opening is named in the finding it supports.
+- [`brief.md`](brief.md) and [`questions/Q2-yemen-stress-test.md`](../../questions/Q2-yemen-stress-test.md).
+- The outputs: [`axes.tsv`](axes.tsv), [`constants.tsv`](constants.tsv), [`cases.tsv`](cases.tsv), [`unknowns.tsv`](unknowns.tsv), [`notes.md`](notes.md) and [`review-axes.md`](review-axes.md).
+- What they rest on: [`conditions.tsv`](conditions.tsv), [`citations.tsv`](citations.tsv), [`groups.tsv`](groups.tsv), [`states.tsv`](states.tsv) and [`places.tsv`](places.tsv).
+- Evidence under [`evidence/yemen/`](../../evidence/yemen), wherever a quote left a question open. Each opening is named in the finding it supports.
 
 **What I did not read:**
-- `PLAN.md` and `STATE.md`;
-- `method/`, `pass1/`, `pass2/`, `review/` and `first-run-stopped/`;
-- `evidence/yemen/README.md` and `finding-aids/`.
+- [`PLAN.md`](../../PLAN.md) and [`STATE.md`](../../STATE.md);
+- [`method/`](../../method), [`pass1/`](pass1), [`pass2/`](pass2), [`review/`](review) and [`first-run-stopped/`](first-run-stopped);
+- [`evidence/yemen/README.md`](../../evidence/yemen/README.md) and `finding-aids/`.
 
 All checks were scripts of my own, kept outside the repository and run with `python3 -I`. No file but this one was changed.
 
@@ -162,7 +162,7 @@ YQ-D351/D352 label the first as "companies". A later report restating it says "e
 
 The NFC row (YQ-C043) is `proposed`. The transfers row (YQ-C041, YE-C028: "with the possibility of International Transfers across the largest global transfers companies like (Money Gram or Western Union)") is `held` "Named as a possibility". That makes the dispute at Cash's service, and in-force case YC-154. Make YQ-C041 `proposed`.
 
-`review-axes.md` says each disputed part left in `today` "is made by its sources, or is a tie under the precision rule". That does not hold for YA-59 or YA-60, and holds only loosely for YA-64.
+[`review-axes.md`](review-axes.md) says each disputed part left in `today` "is made by its sources, or is a tie under the precision rule". That does not hold for YA-59 or YA-60, and holds only loosely for YA-64.
 
 ### 8. Held evidence not recorded, which changes a `today` or an unknown
 
@@ -175,7 +175,7 @@ Lines 1304-1305 add: "different currency notes in the North and South have fragm
 **YA-40's unknown can be closed from held evidence.** The House of Representatives in Sana'a passed the anti-usury bill (YQ-B063). Item 073, line 7226, held and readable, says: "In light of the 2023 Anti-usury law issued by the Sana’a parliament".
 - The same report says the law "came into effect in early 2023" (YE-D433).
 - The unknown's `why_not_held` itself names line 7226, but gives `who_can` as `founder`.
-- Commit `f913355` has queued a capture from inside Yemen for it.
+- Commit [`f913355`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f9133558db6d3f7c851b16f7d3eaec4f7c85609a) has queued a capture from inside Yemen for it.
 - A pass-1 row from line 7226 would serve. "Sana’a parliament" translates "مجلس النواب بصنعاء", so under step 2a's rule 5 the two names group as a `variant`, and the House's area would no longer be `unknown`.
 
 **What can be cut off overnight: internet shutdowns.** No row records the concrete shutdowns, only "frequent outages" (YK-355, from two general sentences):
@@ -210,7 +210,7 @@ A disagreement between a report and its own source reads as a change over time, 
 
 **Where the best list went.** The founder's capture from inside Yemen of the central bank's list of 16 wallets, YQ-A003 (10 October 2026), is grouped into YA-214, "How many phone wallets there are". Rule 1 puts it on the axis whose question it answers by name.
 
-**The seat.** YQ-A003's place is kept seatless, although `unknowns.tsv` itself calls `centralbank.gov.ye` "the Sana'a central bank's pages".
+**The seat.** YQ-A003's place is kept seatless, although [`unknowns.tsv`](unknowns.tsv) itself calls `centralbank.gov.ye` "the Sana'a central bank's pages".
 
 ### 13. Axes with no alternatives
 
@@ -254,9 +254,9 @@ None of these changes YC-00 except YA-205. They add axes that a marker will look
 - **Constants and cases.** 512 constants and 350 cases: each carries cite ids, all of which exist.
 - **YC-00.** It equals every axis's `today` (227 of 227).
 - **Rows.** All 2,532 pass-1 rows have a state, sit in exactly one group, and sit on exactly one axis or constant.
-- **Unknowns.** The 5 `unknown` parts are the 5 rows of `unknowns.tsv`.
+- **Unknowns.** The 5 `unknown` parts are the 5 rows of [`unknowns.tsv`](unknowns.tsv).
 - **Quotes.** See finding 15.
-- **The build.** I re-derived each place's latest state from `states.tsv` and `conditions.tsv`. It agrees with the build everywhere I modelled the rules. I checked across-Yemen supersession and the proposed-only places by hand (YA-20, YA-41, YA-56).
+- **The build.** I re-derived each place's latest state from [`states.tsv`](states.tsv) and [`conditions.tsv`](conditions.tsv). It agrees with the build everywhere I modelled the rules. I checked across-Yemen supersession and the proposed-only places by hand (YA-20, YA-41, YA-56).
 
 **By reading, mostly.** The sampled citations exist and say what is quoted. Where they fail, it is labels that say more than their quotes (finding 10) and `holds` values that the quotes contradict (findings 1, 3, 7).
 
@@ -343,7 +343,7 @@ These are findings 2 (places), 7 (disputes no source makes), 9 (dates of time-li
 
 ## Check of S-01's axes
 
-**Checked, 17 October 2026.** The axes and constants that phase D's `studies/subjects/S-01/bears-on.tsv` names, at commit `900c24a` (`axes.tsv` sha256 `ef7e2d6c70aae0e46218cc95c1dd9e14c15a8beec43428f7fe1e69d1f4837f06`):
+**Checked, 17 October 2026.** The axes and constants that phase D's [`studies/subjects/S-01/bears-on.tsv`](../subjects/S-01/bears-on.tsv) names, at commit [`900c24a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/900c24a4977768063fd2e2360b0a9bd2ea8d56fb) ([`axes.tsv`](axes.tsv) sha256 `ef7e2d6c70aae0e46218cc95c1dd9e14c15a8beec43428f7fe1e69d1f4837f06`):
 - axes YA-27, YA-62, YA-126, YA-128, YA-130 and YA-131;
 - constants YK-22, YK-23, YK-24, YK-161, YK-167, YK-184, YK-203, YK-206 and YK-513.
 
@@ -357,7 +357,7 @@ These are findings 2 (places), 7 (disputes no source makes), 9 (dates of time-li
    - `today` reads "Sending from Yemen @ PayPal's service". YQ-D634 and YQ-E728 share that label, and the source's "only" stays in YQ-D634's `note`.
    - YE-D997: "الدول العربية التي تستطيع إرسال الأموال فقط (أي لا تستطيع استقبال الأموال) عن طريق هذه الخدمة هي: جزر القمر، جيبوتي، موريتانيا، الصومال، اليمن."
    - "Can't receive" is not the same thing at more detail. YQ-E728's page says nothing of receiving (YE-E842: "يلزم وجود حساب لإرسال وتلقي المدفوعات."). It is a second fact of the same source, which step 2a's rule 2 ("parts of one source") makes its own condition.
-   - **Fix:** split it off, as YK-513 was for Wise: a condition "whether a PayPal account in Yemen can receive payments", holding YQ-D634's "not received" at PayPal's service. Add it to `bears-on.tsv` for the PayPal value propositions. YA-62's `what_varies` still names "send only", which no state now carries.
+   - **Fix:** split it off, as YK-513 was for Wise: a condition "whether a PayPal account in Yemen can receive payments", holding YQ-D634's "not received" at PayPal's service. Add it to [`bears-on.tsv`](../subjects/S-01/bears-on.tsv) for the PayPal value propositions. YA-62's `what_varies` still names "send only", which no state now carries.
    - YC-155 ("Available @ PayPal's service", `occurred`) rests on the Wise guide's "Is PayPal available in Yemen? Yes, PayPal is accepted in Yemen." (YE-E634). Its label follows its quote, but a marker must not read it as receiving.
 2. **YK-23: the label drops the source's purpose limit.**
    - Label: "allowed if the recipient is not on a sanctions list".
@@ -403,15 +403,15 @@ These are findings 2 (places), 7 (disputes no source makes), 9 (dates of time-li
 
 ### Anything else
 
-`bears-on.tsv` still quotes YA-62's old labels, "Available @ PayPal's service" (today) and "Send only @ PayPal's service". The rebuild replaced both, so its basis needs redoing against `900c24a`.
+[`bears-on.tsv`](../subjects/S-01/bears-on.tsv) still quotes YA-62's old labels, "Available @ PayPal's service" (today) and "Send only @ PayPal's service". The rebuild replaced both, so its basis needs redoing against [`900c24a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/900c24a4977768063fd2e2360b0a9bd2ea8d56fb).
 
 ## Check of the S-01 entry's axes
 
-**Checked, 17 October 2026,** at commit `b9928d9`:
-- `axes.tsv` sha256 `5e2efc31910483b7732065d96bf88306d0194cdee34014746185532c346581f4`;
-- `cases.tsv` sha256 `eeb0a6e9a589e962ca1d9dbac0e155dfabf9067f89462434b712c38855eeae8c`.
+**Checked, 17 October 2026,** at commit [`b9928d9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/b9928d9cd59153823ad175ac0e9114ea8007ca1c):
+- [`axes.tsv`](axes.tsv) sha256 `5e2efc31910483b7732065d96bf88306d0194cdee34014746185532c346581f4`;
+- [`cases.tsv`](cases.tsv) sha256 `eeb0a6e9a589e962ca1d9dbac0e155dfabf9067f89462434b712c38855eeae8c`.
 
-**What.** The Stage 1 items that `studies/subjects/S-01/review.md` (findings 13, 14 and 18) says the register entry rests on unchecked:
+**What.** The Stage 1 items that [`studies/subjects/S-01/review.md`](../subjects/S-01/review.md) (findings 13, 14 and 18) says the register entry rests on unchecked:
 - axes YA-01, YA-15, YA-26, YA-44, YA-68, YA-86, YA-102, YA-103, YA-105, YA-106, YA-109, YA-116, YA-118, YA-126, YA-129 and YA-217;
 - constant YK-87.
 
@@ -501,7 +501,7 @@ These are findings 2 (places), 7 (disputes no source makes), 9 (dates of time-li
   - Its article places the launch "بمقر شركة يمن موبايل بصنعاء" (item 033, line 51) and names the Council's head, bin Habtoor (line 23).
   - As placed, `today` has no part at the Houthis' area. The entry's "licensed by two central banks" (line 23) still holds, through YA-102's YQ-E114 and through YA-217.
 
-### What the evidence says of wallet licences (`review.md` finding 18)
+### What the evidence says of wallet licences ([`review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/review.md) finding 18)
 
 The entry's "licensed local wallets" (line 24) and "licensed wallets" (line 80) rest on YA-26 and YA-217. Both are faithful, and each `today` part is the latest the evidence shows:
 - **YA-217.** CBY-Sana'a licensed ONE Cash: an initial licence in July 2020 and a final one in early 2022. For the government's area the latest row is from March 2022. YE-E235: "CBY-Aden has not yet accepted its request to obtain the license." Nothing later says that it did.

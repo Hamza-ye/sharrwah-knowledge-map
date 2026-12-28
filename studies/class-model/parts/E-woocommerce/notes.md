@@ -1,7 +1,7 @@
 # E-woocommerce: notes
 
 WooCommerce's concerns of domain E, mapped onto the model E-anchor built. The part runs in two batches. Read through
-`class_slice.py` only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search` and
+[`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search` and
 `candidates`. Searches are in English, WooCommerce's only language in the concern map. Every placement below is a reading
 of the statements cited. Context read in the WooCommerce release at `/home/user/woocommerce-release/11.2.1` informs
 readings and is never cited.
@@ -107,7 +107,7 @@ U-013, U-051 and U-063, for WC-C-107 and WC-C-111 against each Shopify and Salla
 ### Earlier rows of other parts that no longer hold
 
 The cells here cite keys that turn rulings of other parts from `apart` to joined. For the coordinator:
-- **D-woocommerce, U-063, WC-C-110 against SA-C-033** (rulings.tsv line 34, `apart`): CM-CNT-007 now cites WC-C-110's SEO
+- **D-woocommerce, U-063, WC-C-110 against SA-C-033** ([rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f77a699fd36d8da0fb1ac16ff954cfb2a256af56/studies/class-model/parts/E-woocommerce/rulings.tsv?plain=1#L34) line 34, `apart`): CM-CNT-007 now cites WC-C-110's SEO
   and SEM (WC-S-0760) and SA-C-033's keys: joined:CM-CNT-007. Against SH-C-193 (line 33): CM-CNT-007 cites Shopify's SEO
   apps by inventory id SH-I-1934, an entry Q1 placed in SH-C-193; a ruling's keys must be statements, so the coordinator
   decides whether it becomes joined.
@@ -153,7 +153,7 @@ The cells here cite keys that turn rulings of other parts from `apart` to joined
 
 - **Your concerns:** WC-C-030, WC-C-046, WC-C-051, WC-C-052, WC-C-053, WC-C-089, WC-C-099 and WC-C-108; WC-C-014 (C)
   names E under `also`. Your unclear candidates: U-028, U-033, U-065, U-074 (WC-C-014's, not yours to rule), U-079.
-- **The files:** all eight exist with their headers. `capabilities.tsv` is empty: batch 1 added no capability, so number
+- **The files:** all eight exist with their headers. [`capabilities.tsv`](capabilities.tsv) is empty: batch 1 added no capability, so number
   new ones from the anchor's highest in each area. Append; don't rewrite these rows.
 - **WC-C-108's category** International and localization sits under Extensions > Store content and customizations, the
   category WC-C-107 lands in CM-SFR-005 (WC-S-0703). If you land WC-C-108 in an MKS capability, it is in another tree
@@ -164,8 +164,8 @@ The cells here cite keys that turn rulings of other parts from `apart` to joined
 
 ## The coordinator's corrections after batch 1 (30 October)
 
-- **The pairs this batch's cells join, which other parts ruled apart from their own cells,** now have E's side in `rulings.tsv`: U-063 (WC-C-110 against SA-C-033, joined:CM-CNT-007), U-054 (WC-C-110 against SH-C-135 and SA-C-097, joined:CM-CHN-001) and U-051 (WC-C-017 against SH-C-029 and SA-C-208, joined:CM-SFR-003). Each domain rules from its own cells; the merge flags each pair ruled differently, for one answer at the final review.
-- **scope.tsv:** WC-C-107 names C under `also` (its cart and checkout categories, for domain C), and WC-C-050, WC-C-072 and WC-C-071 name E.
+- **The pairs this batch's cells join, which other parts ruled apart from their own cells,** now have E's side in [`rulings.tsv`](rulings.tsv): U-063 (WC-C-110 against SA-C-033, joined:CM-CNT-007), U-054 (WC-C-110 against SH-C-135 and SA-C-097, joined:CM-CHN-001) and U-051 (WC-C-017 against SH-C-029 and SA-C-208, joined:CM-SFR-003). Each domain rules from its own cells; the merge flags each pair ruled differently, for one answer at the final review.
+- **[scope.tsv](../../scope.tsv):** WC-C-107 names C under `also` (its cart and checkout categories, for domain C), and WC-C-050, WC-C-072 and WC-C-071 name E.
 - **WC-S-0644 counts once:** `own-service` in CM-SFR-003, where WooCommerce's cell rests on it, and `shows` in F's CM-APP-011.
 
 
@@ -174,7 +174,7 @@ The cells here cite keys that turn rulings of other parts from `apart` to joined
 Eight concerns: WC-C-089, WC-C-030, WC-C-046, WC-C-051, WC-C-052, WC-C-053, WC-C-099 and WC-C-108; WC-C-014 (C) read
 under `also`. WooCommerce's cell is written for all 13 capabilities of the two areas: 4 POS, 9 MKS. 8 cells cite
 statements, 5 are `none-held` (CM-POS-003, CM-POS-004, CM-MKS-002, CM-MKS-003, CM-MKS-008). All eight concerns joined
-existing capabilities; none made a new one, so `capabilities.tsv` stays empty. Before deciding that, I searched every
+existing capabilities; none made a new one, so [`capabilities.tsv`](capabilities.tsv) stays empty. Before deciding that, I searched every
 domain's capabilities (`caps`) for selling and shipping locations, geolocation, currency, translation, point of sale and
 cash: nothing outside E holds them, and no capability of the model fits selling countries better than CM-MKS-001.
 
@@ -263,7 +263,7 @@ Each a reading; no statement held says what WordPress does.
 - **U-079:** WC-C-046 joined:CM-MKS-004 with SH-C-111 (M-087 already joins them); apart from SA-C-065 (domain D, names E
   under `also`; no capability of E cites its keys: its Geolocation apps are D's CM-CUS-009, map services for addresses).
   The pair WC-C-046 against WC-C-047, both WooCommerce's, isn't ruled: the checker takes one row per pair across
-  platforms, and scope.tsv gives WC-C-047 domain C.
+  platforms, and [scope.tsv](../../scope.tsv) gives WC-C-047 domain C.
 - **U-028:** WC-C-051 joined:CM-MKS-007 with SH-C-109; apart from SH-C-069 (domain C) and SA-C-164 (domain C, names E;
   no capability of E cites its keys; its settlement currency is what WC-C-051's uncited payout statements are about).
 - **U-074** is WC-C-014's (domain C): not ruled here. For C's part: CM-POS-002 cites WC-C-014's keys with Shopify's
@@ -323,7 +323,7 @@ flags:
 ## The coordinator's corrections after batch 2 (30 October)
 
 - **U-074 has E's side:** joined:CM-POS-002 for WC-C-014 against SH-C-143 and SA-C-095, since CM-POS-002's cells cite all three. Domain C's WooCommerce part rules the pair from C's cells, and the merge flags any difference.
-- **scope.tsv:** WC-C-051 names C under `also`, for its payout currencies; WC-C-006 names E, since its statement naming WooPayments' provider (WC-S-0476) supports `own-service` in CM-POS-002, CM-MKS-006 and CM-MKS-007.
+- **[scope.tsv](../../scope.tsv):** WC-C-051 names C under `also`, for its payout currencies; WC-C-006 names E, since its statement naming WooPayments' provider (WC-S-0476) supports `own-service` in CM-POS-002, CM-MKS-006 and CM-MKS-007.
 - **A maker statement may count for each feature of its service.** WC-S-0476 says who provides WooPayments; each cell that cites it as `own-service` shows a different feature of WooPayments by its own statements. If domain C counts it too, the merge flags it, and the final review weighs it as maker evidence, not as a feature counted twice.
 - **The part is complete,** with no capability added: domain E needs no WooCommerce back-fill. Zid and BigCommerce map next.
 - **Counted once (the coordinator, at E's merge):** WC-C-046/where/WC-S-0008 is `shows` in CM-MKS-004: core in F's CM-APP-010, whose WooCommerce cell rests on it.

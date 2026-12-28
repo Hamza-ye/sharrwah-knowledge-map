@@ -1,7 +1,7 @@
 # Notes on SH-86 (shopify, effort high)
 
-130 entries of four structures, read at observed-sh `3cae5171c`:
-- `partner-api-client-permissions` (2): the Create API client form's marks, at `settings/partner_api_clients/new` (run `20261007T010009Z-journey-partner-dashboard`, step 135). Its four permission sets are the concern map's (SH-I-1133 to SH-I-1136).
+130 entries of four structures, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4):
+- `partner-api-client-permissions` (2): the Create API client form's marks, at `settings/partner_api_clients/new` (run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard), step 135). Its four permission sets are the concern map's (SH-I-1133 to SH-I-1136).
 - `partner-dashboard-nav` (12): the Partner Dashboard's navigation before and after the business email was verified (steps 24 and 25). Home, Stores, Sales, App distribution, Catalogs, Themes, Payouts, Partner settings, Organization and Dev dashboard are the concern map's (SH-I-2085 to SH-I-2094).
 - `partner-focus-options` (5): the sign-up's question “What’s your main focus as a Shopify partner?” (step 9).
 - `partners-dashboard-routes` (111): the bundle label's path literals 0 to 110 (`partners.shopify.com@20261007T065956Z-published-partners-dashboard-js`). The other 12 path literals and the 128 routes of the label `@source-maps` are SH-87's and SH-88's.
@@ -27,7 +27,7 @@ The admin router digest's rules are taken where they fit; where they don't, the 
   - entries 105 to 109 are 26 to 30 (Ads' route configs);
   - entries 110 to 127 are 105 to 122 (Settings).
 
-  The element names stand where the digest's rule 2 puts a module's name, as a reading. They aren't the entry's text, so `terms` take only the path's own segments; an index (`/`) or a parameter takes none. The routes' visits are the runs `index/runs.tsv` joins to them: `20261007T070336Z-journey-partner-dashboard-routes`, `20261007T213930Z-journey-partner-dashboard-routes-from-source` and the partner run. Where this differs from the digest: the dashboard's routes have no title, resource, actionType or eligibility, so its rules 22 to 31 have nothing to read.
+  The element names stand where the digest's rule 2 puts a module's name, as a reading. They aren't the entry's text, so `terms` take only the path's own segments; an index (`/`) or a parameter takes none. The routes' visits are the runs [`index/runs.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/runs.tsv) joins to them: [`20261007T070336Z-journey-partner-dashboard-routes`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T070336Z-journey-partner-dashboard-routes), [`20261007T213930Z-journey-partner-dashboard-routes-from-source`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T213930Z-journey-partner-dashboard-routes-from-source) and the partner run. Where this differs from the digest: the dashboard's routes have no title, resource, actionType or eligibility, so its rules 22 to 31 have nothing to read.
 - **R86.3: apps managed in the Dev Dashboard.** `AppsRoutes` (the source map's `sections/Apps/routes/Routes.tsx`) renders NotFound, or goes to a Dev Dashboard address, for an app whose path `app.dev_dash_app_allowed_routes` doesn't allow. That is a condition on the partner's own app, written in `reading`. A route with its own page component keeps its own capability and support, whatever its visit landed on, as R14.1 has it. Only a route whose own element is a `Navigate` (SH-88's `sandbox_organizations/new`) would be a redirect, `shows` on its target.
 - **R86.4: containers.** A section's wrapper (`/:orgId/<section>/*`, a pathless wrapper, an element over a `<Routes>`) goes on the capability its navigation title names, as the cells hold it:
   - App distribution: CM-APP-002;
@@ -50,14 +50,14 @@ The admin router digest's rules are taken where they fit; where they don't, the 
   - **A section gated by the partner's beta flag** (`useFlags`) whose page renders nothing for the held partner is `shows` on its line, the flag as its scope in the source's words: `FLAG_PAYMENTS_PARTNER_CERT_MGT` (PartnerCertificates). The routes inside it name the flag in `reading` and take `shows`, by the digest's rules 28 and 29.
   - **A gate on the partner's user** (`rbacPermitted`, `rbacPermittedOrLegacyOwner`, an Ads config's `canAccess` and `permission`) goes in `reading`. Examples are view_partner_financials on billing, develop_apps on Activity, and view_partner_ads and manage_partner_ads on Ads.
   - **A condition on the organization's kind** that only picks which page renders (PartnerLeads' `prmOrganization` and `prmMembership`, Referrals against PRMReferrals) is no gate, and goes in `reading`.
-- **R86.9: path literals that aren't routes.** The extractor takes any `path:` literal (`capture/structure_jsroutes.py`, by the register). There are three kinds:
+- **R86.9: path literals that aren't routes.** The extractor takes any `path:` literal ([`capture/structure_jsroutes.py`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/capture/structure_jsroutes.py), by the register). There are three kinds:
   - **A component's match pattern** (AppsNav's `/:orgId/apps/:appId/*`) is a container of the pages it matches.
   - **A third party's widget path** (Hyperwallet's `rest/widgets/transfer-methods`, script `hyperwallet-src`) is that party's thing: `outside`, the party its filler.
   - **A link to the platform's docs on Built for Shopify's category criteria** (`docs/apps/launch/built-for-shopify/requirements#…-apps`) takes CM-APP-002 `core;extension-point`, Built for Shopify marking third parties' apps (as SH-E-c3291129). It also takes the category's capability, `extension-point`: product bundles apps on CM-SEL-006 and subscription apps on CM-SEL-001.
 
   SH-87 holds the other twelve such links: discount, product reviews, returns and exchanges, invoices and receipts, fulfillment services, carrier services, affiliate program, analytics, ads, email marketing, forms and SMS marketing apps.
 - **R86.10: the navigation's secondary links.** The icons beside an item (`Polaris-Navigation__SecondaryAction`, an aria_label only, `target=_blank`) take their item's line. Where the address's page is a second thing, they also take its line (the ruling after SA-19): the Dev Dashboard's Stores, whose Dev stores give CM-DVT-004 (R23.5).
-- **R86.11: the navigation before verification.** It holds items the later navigation drops: Shopify POS, Partner docs, Product docs, Support, Team and Settings. After verification their addresses land on the Home (`pos_dashboard`, both docs, `support`), on the Dev Dashboard's Stores (`stores`), or on the admin organization's Users (`memberships`), as run `20261007T022232Z-journey-partner-dashboard-earlier-nav` shows. Each item is placed by its title. A landing on another capability's page through a redirect takes `shows` on the target: Team on CM-STF-001, and `memberships/*` by R14.4.
+- **R86.11: the navigation before verification.** It holds items the later navigation drops: Shopify POS, Partner docs, Product docs, Support, Team and Settings. After verification their addresses land on the Home (`pos_dashboard`, both docs, `support`), on the Dev Dashboard's Stores (`stores`), or on the admin organization's Users (`memberships`), as run [`20261007T022232Z-journey-partner-dashboard-earlier-nav`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T022232Z-journey-partner-dashboard-earlier-nav) shows. Each item is placed by its title. A landing on another capability's page through a redirect takes `shows` on the target: Team on CM-STF-001, and `memberships/*` by R14.4.
 - **R86.12: the sign-up's focus options.**
   - Each option is a value of a field of the partner organization that the platform's own sign-up asks, 'to recommend resources, training, and more': CM-PTN-002 `core`. This follows WooCommerce's onboarding profile fields (WC-E-30807e24).
   - Each also takes a line on the work it names. It is `extension-point` where that cell holds third parties doing the work through the platform:
@@ -71,7 +71,7 @@ The admin router digest's rules are taken where they fit; where they don't, the 
 ## New things
 
 - **`new:Bug Bounty`** (SH-E-2a714fdd, `/:orgId/bugbounty`):
-  - **What it is:** 'Bug Bounty', 'Find vulnerabilities. Get paid.', “Shopify’s Bug Bounty program is our way to reward security researchers for finding serious security vulnerabilities in our core application.”, with 'Report Vulnerabilities' (`20261007T070336Z-journey-partner-dashboard-routes/steps/001.text.txt`).
+  - **What it is:** 'Bug Bounty', 'Find vulnerabilities. Get paid.', “Shopify’s Bug Bounty program is our way to reward security researchers for finding serious security vulnerabilities in our core application.”, with 'Report Vulnerabilities' ([`20261007T070336Z-journey-partner-dashboard-routes/steps/001.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T070336Z-journey-partner-dashboard-routes/steps/001.text.txt)).
   - **Place of its own:** the Partner Dashboard's route `/:orgId/bugbounty`, element Bugbounty, in the route manifest its bundles declare.
   - **Proposed:** domain F, area PTN, parent CM-PTN-001, a programme the platform offers in the partner's dashboard. Domain A, area TRU, is the other reading, by its subject, the platform's own security.
   - **Name:** in English only, as the dashboard isn't held in Arabic.
@@ -147,7 +147,7 @@ The admin router digest's rules are taken where they fit; where they don't, the 
 
 ## What a source or run step states that no entry holds (for the second stage)
 
-- **CM-PTN-008's terms and rates**, on the Leads page (`20261007T010009Z-journey-partner-dashboard/steps/030.text.txt`):
+- **CM-PTN-008's terms and rates**, on the Leads page ([`20261007T010009Z-journey-partner-dashboard/steps/030.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard/steps/030.text.txt)):
   - Plus: 'Earn $2,500 USD one-time referral when you submit an eligible Plus lead', and 20% of the base platform fee plus 0.1% of eligible online GMV for 4 years;
   - POS: a POS Pro activation bonus and 20% Shopify POS payments profit-share for 4 years;
   - Plus B2B: 20% of B2B Payments profit for 4 years.
@@ -174,11 +174,11 @@ The admin router digest's rules are taken where they fit; where they don't, the 
 
 ## Problems with the brief or the scripts
 
-- **`show --code` prints nothing for this structure**, since its bundle items are only paths. The elements come from the other label's source maps (R86.2), and the code at each offset from the bundles. I read the bundles from their archive records with a reader of my own in my scratchpad, as `method/warc_text.py` failed on the PartnerLeads bundle: `gzip.decompress` raised on both its records, `20261007T065956Z-published-partners-dashboard-js/fetch.warc.gz@892444` and `20261007T205317Z-published-partners-dashboard-sections/fetch.warc.gz@620785`. Its output also starts with the record's HTTP headers, so offsets into it are shifted.
+- **`show --code` prints nothing for this structure**, since its bundle items are only paths. The elements come from the other label's source maps (R86.2), and the code at each offset from the bundles. I read the bundles from their archive records with a reader of my own in my scratchpad, as [`method/warc_text.py`](../../../../method/warc_text.py) failed on the PartnerLeads bundle: `gzip.decompress` raised on both its records, `20261007T065956Z-published-partners-dashboard-js/fetch.warc.gz@892444` and `20261007T205317Z-published-partners-dashboard-sections/fetch.warc.gz@620785`. Its output also starts with the record's HTTP headers, so offsets into it are shifted.
 - **`earlier` matches bare paths** (`/new`, `/:id`, `/bills`, `/:payoutId`, `/:appId/overview`) to the admin's routes, another app's. The readings say so where they matched.
 - **The checker's container note fires on sibling routes** whose paths begin others' (R86.4). The digest's rule 8 counts these as containers by their path alone, keeping their own lines.
-- **No notes file is held for SH-23**, whose placements this batch follows (R23.4 to R23.8): `held/shopify/notes-SH-23.md` isn't in the tree.
-- **The observed-sh clone moved** to `07c5d8131` during the batch, as the evidence map now says. `git diff 3cae5171c 07c5d8131` is empty for the four structures and the four runs read here, so the citations hold at either commit.
+- **No notes file is held for SH-23**, whose placements this batch follows (R23.4 to R23.8): [`held/shopify/notes-SH-23.md`](notes-SH-23.md) isn't in the tree.
+- **The observed-sh clone moved** to [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc) during the batch, as the evidence map now says. `git diff 3cae5171c 07c5d8131` is empty for the four structures and the four runs read here, so the citations hold at either commit.
 
 ## The coordinator's check
 

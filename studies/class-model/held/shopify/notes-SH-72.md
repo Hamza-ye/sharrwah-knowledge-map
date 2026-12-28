@@ -1,7 +1,7 @@
 # Held pass, Shopify, batch SH-72: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-72`).
-- **1 to 12:** the rest of www.shopify.com/ae's plans page (items.jsonl line 5, https://www.shopify.com/ae/pricing):
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in [`structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-72`).
+- **1 to 12:** the rest of www.shopify.com/ae's plans page ([items.jsonl](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl#L5) line 5, https://www.shopify.com/ae/pricing):
   - the eight FAQs (`content.faqs.accordion.accordionItems`, 1 to 8);
   - the disclaimer `apyDisclaimer` (9) and its list of three footnotes (10 Balance, 11 Credit, 12 Capital).
 - **13 to 80:** www.shopify.com/ae's POS page (line 6, https://www.shopify.com/ae/pos/pricing):
@@ -16,7 +16,7 @@
 **Placed:** 80 entries in 187 lines, all on capabilities: no `new`, no `out`. 65 entries take more than one line. Supports: 168 `core`, 14 `shows`, 5 `outside`; no `own-service` or `extension-point`. Five filler lines, the disclaimer's providers. 61 lines carry qualities.
 
 **Sources read:**
-- the brief and what it names: the evidence map; the rulings, the last section; B-extent.md's "Cells and evidence" and "Conventions from the dry run"; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` (nothing on these pages), `structures/README.md`; `structures/REGISTER.tsv` row 141; the ledger `index/ledger/sitemap--shopify-com-sitemaps.tsv` (the ae pages /pricing, /pos/pricing and /international/pricing captured by run 20261031T003815Z-shopify-com-pricing-by-country); `selection.tsv`'s row; `show --meta`;
+- the brief and what it names: the evidence map; the rulings, the last section; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run"; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) (nothing on these pages), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md); [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv) row 141; the ledger [`index/ledger/sitemap--shopify-com-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/sitemap--shopify-com-sitemaps.tsv) (the ae pages /pricing, /pos/pricing and /international/pricing captured by run 20261031T003815Z-shopify-com-pricing-by-country); [`selection.tsv`](../selection.tsv)'s row; `show --meta`;
 - SH-68's, SH-69's, SH-70's and SH-71's notes and placements first, with their coordinator's checks, and kept to their R0 to R11, SH-69's rules 1 to 7, SH-70's rules 1 to 9 and SH-71's rules 1 to 3;
 - items.jsonl lines 5 and 6 only for the parts of my sections that no entry holds (below). Every line's terms and quotes are its own entry's;
 - the model: `earlier`; `cells` (name, note and cell) for every capability placed on and for the leads; no `caps --terms` search was needed, since every entry has a twin placed and checked.
@@ -98,8 +98,8 @@ Two of mine:
 - **The POS page's sales contact flow,** `loaderData.*.content.posContactModal`, items.jsonl line 6 (www.shopify.com/ae/pos/pricing).
   - Its words: “Let's talk about Shopify Point of Sale”; 'Answer a few questions about your business to learn if you qualify for sales support.'; 'A member of our sales team will reach out within one business day.'; 'Share your store address for customized market support.'
   - Its heading names the point of sale, and its other cards offer a free trial.
-  - No entry holds it: no locator in `entries.tsv` points into `posContactModal`, on any site. Every one of the 62 POS pages carries it, the ae-ar one included.
-  - It is a lead for CM-ONB-003 (the platform's support and sales help for merchants) and CM-POS-001. The selection's rule (`selection.tsv`, `wrap:` and `nested:`) names none of its keys.
+  - No entry holds it: no locator in [`entries.tsv`](entries.tsv) points into `posContactModal`, on any site. Every one of the 62 POS pages carries it, the ae-ar one included.
+  - It is a lead for CM-ONB-003 (the platform's support and sales help for merchants) and CM-POS-001. The selection's rule ([`selection.tsv`](../selection.tsv), `wrap:` and `nested:`) names none of its keys.
 - **The plans page's FAQ heading,** `content.faqs.headingHtml` 'FAQs' (line 5): CM-ONB-003 `shows` elsewhere (SH-68's R6).
 - **The POS page's image text,** `sideBySideGridContent.image.alt` and `sideBySideProps.image.alt` 'Woman using POS device' (line 6), pruned (`image`): `out` in any case.
 - **The footnotes' and disclaimer's links** (in the entries; their pages aren't in this structure): help.shopify.com/en/manual/finance/shopify-balance/rewards/earning-rewards ('Reward Terms', 10); /ae/legal/shopify-credit-program-terms (11, 9) and /ae/legal/shopify-credit-issuing-bank-terms (9). They are leads for CM-PAY-023's and CM-PAY-025's terms, which the cells already cite, as SH-69 noted for ae-ar.
@@ -137,13 +137,13 @@ Two of mine:
 
 - **`earlier` finds a twin only by a key the two languages share:** the FAQs' ids and the lists' names. The plan summaries carry `display_name` and English-only feature keys, and the sections' items carry no key at all, so their twins aren't found. A lookup by pointer, on the other language's page of the same kind, found all 80 here, as SH-71 asked.
 - **Quotes with a straight apostrophe** (“What's POS Pro?”, “What's included”, “isn't”, “don't”) are quoted around those words in the placements, or the words are given in mine.
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief states (qualities wider than B-extent's list; the rulings).
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief states (qualities wider than B-extent's list; the rulings).
 
 ## The coordinator's check (31 October 2026, after the batch)
 
 - **No cell changes beyond earlier batches'.** CM-INV-004 and CM-POS-002 repeat SH-69's.
 - **Every entry takes its Arabic twin's line,** matched by pointer, all 80 confirmed. The agent's two departures follow the rulings made after the twins, so the twins are aligned to them:
-  - **The POS Pro plan itself** takes only its site (the ruling after SH-70). SH-69's line 164 and SH-70's line 9 now write `www.shopify.com/ae-ar`.
+  - **The POS Pro plan itself** takes only its site (the ruling after SH-70). SH-69's line 164 and SH-70's line 9 now write [`www.shopify.com/ae-ar`](https://www.shopify.com/ae-ar).
   - **WebBank's country** is a condition that must also hold (the ruling after SA-53). SH-69's line 37 now writes `www.shopify.com/ae-ar and الولايات المتحدة`.
 - **`held_entries.py earlier` now prints an entry's twins:** the platform's other entries at the same place in their own source, with their lines. SH-73 to SH-79 find their twins with it, and the brief names it.
 - **Leads:**

@@ -2,8 +2,8 @@
 
 ## Identifiers used
 
-From `select/inv.tsv`, part INV, for this record:
-- Shopify `admin-graphql-schema/2026-10:InventoryTransfer`, `InventoryShipment`, `InventoryAdjustmentGroup`, `InventoryChange` (1 hop: their line items, `LocationSnapshot`, `InventoryShipmentTracking`), the list `inventory-adjustment-reasons/capture-plus@adjust-available`, and the transfer and shipment topics (cited at their `WebhookSubscriptionTopic` values).
+From [`select/inv.tsv`](../../select/inv.tsv), part INV, for this record:
+- Shopify `admin-graphql-schema/2026-10:InventoryTransfer`, `InventoryShipment`, `InventoryAdjustmentGroup`, `InventoryChange` (1 hop: their line items, `LocationSnapshot`, `InventoryShipmentTracking`), the list [`inventory-adjustment-reasons/capture-plus@adjust-available`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available), and the transfer and shipment topics (cited at their `WebhookSubscriptionTopic` values).
 - Salla `GET /products/quantities/audit`, `GET /products/quantities/quantity-change-reason`, `POST /products/quantities/bulk` (its mode and reason); the answers `.../products/quantities/audit` (two runs) and `.../quantity-change-reason`.
 - Zid the answers `GET hermod.zid.sa/v2/stock-history`, `.../v2/stocks/adjustment-reasons`, `.../v1/stocks-transfers`, `.../v1/stocktakings`.
 - BigCommerce `rest/admin/management/inventory.md` (its Adjustments heading).
@@ -32,8 +32,8 @@ CM-INV-002 (history: DRF-INV-23 to DRF-INV-28), CM-INV-003 (counts: DRF-INV-35 t
 ## Question 3 (the run sheet)
 
 **What moves stock, who the records say may move it, which reasons they list, and which events report it.**
-- A sale: Shopify's adjustment group can reference the order as why a change happened: when a merchant creates an order from a draft order whose units were reserved, the adjustment's `referenceDocumentUri` references the order (DRF-INV-27), and its quantities include units committed to orders (DRF-INV-3, DRA-INV-1); BigCommerce's stock events fire only when stock changes through an order (DRE-INV-3, DRE-INV-4), and its webhooks page states that, by the store's inventory settings, stock can change when an order is placed, or completed or shipped, and when it is refunded or cancelled (089 L63, sharrwah-knowledge-map@7b7cc6cf `evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/089-docs.bigcommerce.com/text.txt` L63); Salla's log shows an order created through the store decreasing stock, and an unpaid order reserving it (DRA-INV-2, one store); setting an order paid reduces stock in WooCommerce (DRR-ORD-3). Zid: not stated.
-- A return or cancellation: Salla's log shows stock returned when an order is cancelled, by the platform for unpaid orders (DRA-INV-3); return-to-stock by order status is DRT-ORD-9; Shopify's adjustment reasons include return restock (DRF-INV-23); WooCommerce's refund takes `api_restock`, "When true, refunded items are restocked." (woocommerce-11.2.1 `includes/rest-api/Controllers/Version3/class-wc-rest-order-refunds-controller.php` L622, left at its key: a refund's field is DR-ORD's); BigCommerce: refunding or cancelling an order can change stock (089 L63, above).
+- A sale: Shopify's adjustment group can reference the order as why a change happened: when a merchant creates an order from a draft order whose units were reserved, the adjustment's `referenceDocumentUri` references the order (DRF-INV-27), and its quantities include units committed to orders (DRF-INV-3, DRA-INV-1); BigCommerce's stock events fire only when stock changes through an order (DRE-INV-3, DRE-INV-4), and its webhooks page states that, by the store's inventory settings, stock can change when an order is placed, or completed or shipped, and when it is refunded or cancelled (089 L63, sharrwah-knowledge-map@7b7cc6cf [`evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/089-docs.bigcommerce.com/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/bd8aad363fd9c39cd0c33d79564b3049a98fe5e9/evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/089-docs.bigcommerce.com/text.txt#L63) L63); Salla's log shows an order created through the store decreasing stock, and an unpaid order reserving it (DRA-INV-2, one store); setting an order paid reduces stock in WooCommerce (DRR-ORD-3). Zid: not stated.
+- A return or cancellation: Salla's log shows stock returned when an order is cancelled, by the platform for unpaid orders (DRA-INV-3); return-to-stock by order status is DRT-ORD-9; Shopify's adjustment reasons include return restock (DRF-INV-23); WooCommerce's refund takes `api_restock`, "When true, refunded items are restocked." (woocommerce-11.2.1 [`includes/rest-api/Controllers/Version3/class-wc-rest-order-refunds-controller.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/rest-api/Controllers/Version3/class-wc-rest-order-refunds-controller.php#L622) L622, left at its key: a refund's field is DR-ORD's); BigCommerce: refunding or cancelling an order can change stock (089 L63, above).
 - A transfer: Shopify (`InventoryTransfer` and its shipments: DRF-INV-29 to DRF-INV-34, DRS-INV-8 to DRS-INV-17) and Zid (its transfers, one store: DRF-INV-29 to DRF-INV-31, DRS-INV-11, DRS-INV-13). Salla's dashboard has an inventory transfer page; no record of it is held.
 - An adjustment: Shopify's adjustment group, Salla's quantity change (a mode, DRF-INV-28, and a reason id), Zid's stock-history entry, BigCommerce's absolute or relative adjustments (DR-INV-3). A purchase order brings stock in through its transfers (DRF-INV-48).
 - A count: Zid's stocktaking (DRF-INV-35 to DRF-INV-37, DRS-INV-18), and Shopify's stock count, stated on its help pages (read again on 27 December: DRF-INV-35, DRF-INV-36, DRS-INV-18, DRA-INV-6). Shopify gates counts behind permissions and an entitlement, but no count record is in its schema held; Salla's "Inventory audit" page holds no count record either.
@@ -47,7 +47,7 @@ None. Zid's auto-restock rules (a transfer request raised by a rule, by its perm
 
 ## Corrections after review
 
-From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-cus-corrections.tsv`. Each was verified at its key first.
+From [`review/inv-cus.tsv`](../../review/inv-cus.tsv); the corrections, one per finding, are in [`review/inv-cus-corrections.tsv`](../../review/inv-cus-corrections.tsv). Each was verified at its key first.
 - **DRF-INV-31:** meanings `same`. Zid's `transferred_quantities` is an instance with no description, and one number against Shopify's lines is shape.
 - **DRA-INV-4:**
   - Shopify's cell is now `not held`: its only item, `InventoryAdjustmentGroup.createdAt`, states a time, not who adjusts.
@@ -60,11 +60,11 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** DRF-INV-23, DRF-INV-25 and DRF-INV-26, WooCommerce (no stock movement record; `inventory_delta` is a request parameter in no item schema). These rows now vary.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-INV-001`: held by DRR-INV-7 (Q3 rows CHK-06).

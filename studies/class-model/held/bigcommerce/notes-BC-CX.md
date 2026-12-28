@@ -1,8 +1,8 @@
 # Held pass, BigCommerce, batch BC-CX: notes
 
-**What this batch is:** the 40 entries of BigCommerce's control panel Settings list (`settings-list`, other-product-class@0d79b794f), placed under `briefs/H-held.md` at 657cd861, at effort xhigh, as a calibration of the brief. Read only the brief and what it names; the earlier batch's placements and the review files were not read.
+**What this batch is:** the 40 entries of BigCommerce's control panel Settings list (`settings-list`, other-product-class@0d79b794f), placed under [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) at 657cd861, at effort xhigh, as a calibration of the brief. Read only the brief and what it names; the earlier batch's placements and the review files were not read.
 
-**The source:** each entry is read with its source step, `bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml` (other-product-class@0d79b794f), cited in the readings as `002.frame-0.aria.yaml:<line>`, and the run steps that opened the sections (steps 3, 4, 41 to 45, 62, cited as `20261029T012951Z-store-settings-en/steps/<NNN>.text.txt`). Each line's address is the source's own, never the item's (handoff H-009).
+**The source:** each entry is read with its source step, [`bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml) (other-product-class@0d79b794f), cited in the readings as `002.frame-0.aria.yaml:<line>`, and the run steps that opened the sections (steps 3, 4, 41 to 45, 62, cited as `20261029T012951Z-store-settings-en/steps/<NNN>.text.txt`). Each line's address is the source's own, never the item's (handoff H-009).
 
 **Counts:** 40 entries, 77 lines: 75 on capabilities, 2 new, none out.
 
@@ -87,37 +87,37 @@ Notes on the two:
   - MCP (002.frame-0.aria.yaml:227).
 
   Each is offered to the store, and its badge is in the line's reading (lines 26, 78).
-- **Addresses outside the store's control panel:** Domain name and SSL certificates are at the account's `manage.bigcommerce.com/account/stores/1003524922/...` (lines 134, 149), and Account-level API accounts at `https://accounts.bigcommerce.com/tokens` (line 220). The Storefront API Playground is at `gql-playground.bigcommerce.com` with the store's hostname and a `storefront_token` (line 205), cited like any evidence.
+- **Addresses outside the store's control panel:** Domain name and SSL certificates are at the account's [`manage.bigcommerce.com/account/stores/1003524922/...`](https://manage.bigcommerce.com/account/stores/1003524922/...) (lines 134, 149), and Account-level API accounts at `https://accounts.bigcommerce.com/tokens` (line 220). The Storefront API Playground is at `gql-playground.bigcommerce.com` with the store's hostname and a `storefront_token` (line 205), cited like any evidence.
 
 ## What the run steps state that no entry holds (for the second stage)
 
-All are in `bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/`:
-- **`062.text.txt` lines 34 to 38:** the Shipping page's section Shipping labels, with "ShipStation: Native label printing powered by ShipStation. Manage orders, create and print shipping labels from within BigCommerce." and Install. This bears on CM-SHP-002 (labels bought through the platform), which holds nothing. The page names ShipStation as the label service.
-- **`062.text.txt`, more of the Shipping page:**
+All are in [`bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps):
+- **[`062.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/062.text.txt#L34-L38) lines 34 to 38:** the Shipping page's section Shipping labels, with "ShipStation: Native label printing powered by ShipStation. Manage orders, create and print shipping labels from within BigCommerce." and Install. This bears on CM-SHP-002 (labels bought through the platform), which holds nothing. The page names ShipStation as the label service.
+- **[`062.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/062.text.txt), more of the Shipping page:**
   - line 7: "print shipping labels and get real time shipping quotes";
   - line 27: ShipperHQ's advanced shipping rules (CM-SHP-023);
   - lines 20 to 25: the shipping address form display.
-- **`042.text.txt`, the Currencies page:**
+- **[`042.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/042.text.txt), the Currencies page:**
   - line 4, "Default Currency": where the store's default currency is set, which CM-MKS-005's cell says isn't held;
   - line 10, "set a fixed conversion rate to your default currency or set individual prices through Price Lists (only on supported plans)": CM-MKS-007, with a plan condition;
   - line 11, a payment provider per currency, "(Stripe, PayPal by Braintree and more)".
-- **`004.text.txt` lines 8 and 9:** "Default country", "Determines available payment options.": the store's country, which no capability holds as such (CM-ONB-001 is the country given at sign-up).
-- **`004.text.txt` line 21:** the physical dimension format "presented to shoppers", with autoconversion.
-- **`003.text.txt`:**
+- **[`004.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/004.text.txt#L8) lines 8 and 9:** "Default country", "Determines available payment options.": the store's country, which no capability holds as such (CM-ONB-001 is the country given at sign-up).
+- **[`004.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/004.text.txt#L21) line 21:** the physical dimension format "presented to shoppers", with autoconversion.
+- **[`003.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/003.text.txt):**
   - line 13: "All emails to customers will be sent from this address.", the store's sender address (CM-NTF-001 or CM-NTF-004);
   - line 1: country and language moved to Localization.
-- **`041.text.txt`, the Payments page:**
+- **[`041.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/041.text.txt), the Payments page:**
   - line 6: "Online payment methods are disabled for this store. Please switch to a paid plan to activate online payments.", a plan condition on online payments (CM-PAY-001);
   - line 8: "Offline payment methods" (CM-PAY-016);
   - lines 10 and 11: test card payments.
-- **`043.text.txt`, the Tax page:**
+- **[`043.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/043.text.txt), the Tax page:**
   - lines 9 to 11: Basic Tax;
   - lines 21 and 22: the fallback tax, "A flat rate of 10% tax applies when your automatic tax service is unreachable." (a quality for CM-TAX-004);
   - lines 23 and 24: tax inclusive pricing.
-- **`045.text.txt` line 19:** "CCH® SureTax®", a tax service the store is offered. Its other services' names are not in the step's text.
+- **[`045.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/045.text.txt#L19) line 19:** "CCH® SureTax®", a tax service the store is offered. Its other services' names are not in the step's text.
 
 ## Problems with the brief or the script
 
 - **The brief's parenthetical "(its section is the parent's term)"** fits a field named `section`. In `settings-list` that field is the item's own title and the parent is `group`, so I read `group` as the section (above). The brief could say which field a structure's parent is in.
 - **The checker's first lead isn't stable between runs.** Line 50's first lead was CM-NTF-004 in one run and CM-MKT-007 in the next. Line 78's was CM-AIA-005 in `show` and CM-AIA-004 in a `check`. Its candidates seem to tie and come out in set order, so a `NOTE` about the first lead can come and go.
-- **B-extent.md and the brief read alike on everything this batch needed.**
+- **[B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) and the brief read alike on everything this batch needed.**

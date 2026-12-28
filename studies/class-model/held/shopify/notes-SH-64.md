@@ -1,20 +1,20 @@
 # SH-64: notes
 
-Batch SH-64: 82 entries of Shopify's `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 10, Winter 2026). They run from Marketing's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) through Checkout, Operations, Shop app, B2B, Finance and Shipping, to the Developer collection's Agentic Commerce, Sidekick and Apps + Themes (SH-E-28c61fba). SH-65 to SH-67 hold the rest.
+Batch SH-64: 82 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl#L10), line 10, Winter 2026). They run from Marketing's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) through Checkout, Operations, Shop app, B2B, Finance and Shipping, to the Developer collection's Agentic Commerce, Sidekick and Apps + Themes (SH-E-28c61fba). SH-65 to SH-67 hold the rest.
 
 What I read:
-- the brief (`briefs/H-held.md`);
-- the digest, `held/rules/editions-page-data.md`, whole, its section 6 included;
-- the last section of `held/review-H-rulings.md`;
-- observed-sh's `README.md` and `structures/README.md`, `docs/READING.md` by its sections on fetch runs and structures, and `docs/GAPS.md` and `structures/REGISTER.tsv` by their Editions rows;
+- the brief ([`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md));
+- the digest, [`held/rules/editions-page-data.md`](../rules/editions-page-data.md), whole, its section 6 included;
+- the last section of [`held/review-H-rulings.md`](../review-H-rulings.md);
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md) by its sections on fetch runs and structures, and [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv) by their Editions rows;
 - the selection rows for `editions` and `editions-page-data`;
 - B-extent's "Cells and evidence" and "Conventions from the dry run";
 - the evidence map's Shopify line.
 
 Earlier batches' notes, only where a case needed it:
-- `notes-SH-53.md`, E23: Shop Pay apart from the platform, for the Shop Pay cards;
-- `notes-SH-57.md`, E54: Collective's sourcing side, CM-CAT-010 `shows`;
-- `notes-SH-63.md`, its opening lines: where SH-63 ended.
+- [`notes-SH-53.md`](notes-SH-53.md), E23: Shop Pay apart from the platform, for the Shop Pay cards;
+- [`notes-SH-57.md`](notes-SH-57.md), E54: Collective's sourcing side, CM-CAT-010 `shows`;
+- [`notes-SH-63.md`](notes-SH-63.md), its opening lines: where SH-63 ended.
 
 Precedent lines, read with `earlier`, `makers` and `grep` on the placements:
 - the changelog's lines on Product Network, local payment methods, packages, DDP labels, HS codes, Shop Campaigns and Sidekick app extensions (SH-34 to SH-41);

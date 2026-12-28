@@ -20,7 +20,7 @@
 ## The options (50 entries)
 
 **Read as WC-3 read them.**
-- Each option is one store's value of a setting. I read each setting's title and description where the release's settings classes declare it, to clarify the entry only. The release is the one `evidence/product-class/woocommerce-11.2.1/` fixes, unpacked at `/home/user/woocommerce-release/11.2.1/woocommerce/`.
+- Each option is one store's value of a setting. I read each setting's title and description where the release's settings classes declare it, to clarify the entry only. The release is the one [`evidence/product-class/woocommerce-11.2.1/`](../../../../evidence/product-class/woocommerce-11.2.1) fixes, unpacked at [`/home/user/woocommerce-release/11.2.1/woocommerce/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce).
 - Each reading cites `woocommerce-11.2.1:<path>, lines …` and quotes the release exactly.
 - The store's value goes in `reading`, never in `quality`. Scope is empty, as in WC-3: the structure has no labels, and every line is the capture's one test store.
 
@@ -43,7 +43,7 @@
 | Store id, WooCommerce's and WooPayments' versions | out | |
 
 **WooPayments' options (18 entries).**
-- **The maker.** The options `woocommerce_woocommerce_payments_*_settings` are the settings of the gateway `woocommerce_payments`. The release keeps a gateway's settings under `'woocommerce_' . id . '_settings'` (`includes/abstracts/abstract-wc-settings-api.php`, line 106). It maps the id `woocommerce_payments` to its WooPayments provider (`src/Internal/Admin/Settings/PaymentsProviders.php`, line 114). WooPayments' maker is the cell's own evidence: 'designed by Woo for Woo' (WC-S-0557, M-1). So the lines are `own-service`.
+- **The maker.** The options `woocommerce_woocommerce_payments_*_settings` are the settings of the gateway `woocommerce_payments`. The release keeps a gateway's settings under `'woocommerce_' . id . '_settings'` ([`includes/abstracts/abstract-wc-settings-api.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/abstracts/abstract-wc-settings-api.php#L106), line 106). It maps the id `woocommerce_payments` to its WooPayments provider ([`src/Internal/Admin/Settings/PaymentsProviders.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/Settings/PaymentsProviders.php#L114), line 114). WooPayments' maker is the cell's own evidence: 'designed by Woo for Woo' (WC-S-0557, M-1). So the lines are `own-service`.
 - **Each method's settings take two lines:**
   - the parent's, on CM-PAY-002: the option names the method as one of WooPayments' gateways (M-6). Entries 33 to 47 share one grouped line; WeChat Pay (50) has its own, since the version (49) sits between them;
   - the method's own line, on its capability, by the cells' own evidence:
@@ -95,7 +95,7 @@ The scope of each line is the entry's `within`, the location the call asked for 
 
 **The tags `made_in_woo`: a maker statement I didn't take, for the coordinator.**
 - The items' `tags`, which the selection drops, mark these with `made_in_woo`: WooPayments, PayPal Payments, Stripe and Square.
-- The release defines the tag as 'For extensions developed by Woo.' (`src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`, line 105).
+- The release defines the tag as 'For extensions developed by Woo.' ([`src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/evidence/product-class/woocommerce-11.2.1/files/src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php#L105), line 105).
 - That is a code comment. No file of the release's admin assets uses the tag, so the admin doesn't show it to merchants. The ruling counts a field as a maker statement only where the admin shows it, as `is_built_by_wc` shows as Built by WooCommerce. So I placed PayPal Payments, Stripe and Square by what the entries show, as third parties' solutions (`extension-point`). WooPayments is `own-service` on other evidence.
 - **It conflicts with held statements:** CM-PAY-013 cites 'PayPal Payments by PayPal' (WC-S-0911), and CM-PAY-011 cites a "Stripe by Stripe" extension.
 - **What would settle it:** a ruling on whether a release's code comment that defines a tag counts as maker evidence (M-1). If it does, Stripe's, Square's and PayPal Payments' lines would also take `own-service` on CM-PAY-011 and CM-APP-011.
@@ -140,7 +140,7 @@ The scope of each line is the entry's `within`, the location the call asked for 
 
 ## A structure whose items and sources disagree, and a problem with the selection
 
-- **The offline methods aren't entries.** `selection.tsv`'s rule for `payments-providers` names `nested:providers,offline_methods,suggestions,payment_methods`. The items' keys are `providers`, `offline_payment_methods`, `suggestions` and `suggestion_categories`. So `offline_methods` and `payment_methods` match nothing, and the 58 entries are only `providers` (27) and `suggestions` (31).
+- **The offline methods aren't entries.** [`selection.tsv`](../selection.tsv)'s rule for `payments-providers` names `nested:providers,offline_methods,suggestions,payment_methods`. The items' keys are `providers`, `offline_payment_methods`, `suggestions` and `suggestion_categories`. So `offline_methods` and `payment_methods` match nothing, and the 58 entries are only `providers` (27) and `suggestions` (31).
   - **What no entry holds:** each location's Direct bank transfer, Check payments and Cash on delivery (`offline_payment_methods`), and the four categories (`suggestion_categories`): 'Wallets &amp; Express checkouts', 'Buy Now, Pay Later', 'Crypto Payments' and 'Payment Providers'.
   - Their cells already hold the offline methods (CM-PAY-029, CM-PAY-030, CM-PAY-016), so nothing is lost but their scope by location.
   - For the coordinator: the rule's key would be `offline_payment_methods`.
@@ -172,8 +172,8 @@ The scope of each line is the entry's `within`, the location the call asked for 
 ## The coordinator's check (30 October 2026, after the batch)
 
 - **The selection rule missed two lists, now built.** `payments-providers`' rule named `offline_methods`, where the items' key is `offline_payment_methods`, and didn't name `suggestion_categories` at all. With both in the rule, the build adds 56 entries, each location's offline methods and its suggestion categories, and loses none placed. They join WC-5, which the coordinator cut again with the structure's rest.
-- **`made_in_woo` is not taken as a maker statement,** as the batch decided (ruling). The release defines it only in a constant's comment, `const TAG_MADE_IN_WOO = 'made_in_woo'; // For extensions developed by Woo.` (`src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`, line 105). No admin asset shows it to merchants, which is what made `is_built_by_wc` a maker statement. For PayPal Payments it contradicts what merchants are shown, 'PayPal Payments by PayPal' (WC-S-0911). The brief says so (3.4), for WC-5.
-- **This structure's EG is Egypt's own list,** with its own answer and a request for `{"location":"EG"}`, unlike the free extensions' EG item. So its entries are scoped EG (`evidence-map.md`).
+- **`made_in_woo` is not taken as a maker statement,** as the batch decided (ruling). The release defines it only in a constant's comment, `const TAG_MADE_IN_WOO = 'made_in_woo'; // For extensions developed by Woo.` ([`src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/evidence/product-class/woocommerce-11.2.1/files/src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php#L105), line 105). No admin asset shows it to merchants, which is what made `is_built_by_wc` a maker statement. For PayPal Payments it contradicts what merchants are shown, 'PayPal Payments by PayPal' (WC-S-0911). The brief says so (3.4), for WC-5.
+- **This structure's EG is Egypt's own list,** with its own answer and a request for `{"location":"EG"}`, unlike the free extensions' EG item. So its entries are scoped EG ([`evidence-map.md`](../../evidence-map.md)).
 - **Direct Debit** (GoCardless: 'Accept Direct Debit, ACH Pull, and open banking payments.') holds no capability of the model. It is decided with WooCommerce's other new things.
 - **The four cells that gain a placement stand as readings,** each from the provider's or the setting's own words: manual capture (CM-PAY-020), Square's inventory (CM-INV-001), Airwallex's FX (CM-MKS-007) and Kustom's checkout (CM-CHK-001).
 - **Aligned after WC-5:** WooPayments' EG line is `shows`, not `own-service`, since its onboarding in EG's item states 'WooPayments is not supported in the selected business location.' (items.jsonl, line 2), as in OM, SA and YE (WC-5's notes).

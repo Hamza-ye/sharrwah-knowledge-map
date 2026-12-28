@@ -23,7 +23,7 @@ I followed the coordinator's two rulings:
 - **Direct bank transfer** (`bacs`): CM-PAY-030, `core`, whose cell cites the same gateway and words (WC-S-0032, WC-S-0603). Also CM-PAY-016, `core`, the parent: the method is in the list `offline_payment_methods`, of type `offline_pm`, a child of the group Take offline payments. So it is a kind of the parent's thing (M-6, refined after the calibration: Bank deposit under OFFLINE PAYMENT METHODS).
 - **Check payments** (`cheque`): CM-PAY-016, `core`, alone. The cell cites the same gateway and words (WC-S-0033, WC-S-0606), and no child capability holds checks (`caps --terms "cheque; check payments"` finds only CM-PAY-016).
 - **Cash on delivery** (`cod`): CM-PAY-029, `core` (WC-S-0031, WC-S-0605), and CM-PAY-016, `core`, the parent, as for `bacs`.
-- **WooCommerce's own:** the release maps `bacs`, `cheque` and `cod` to WooCommerce core's provider (`woocommerce-11.2.1:src/Internal/Admin/Settings/PaymentsProviders.php`, lines 110 to 112). Each item's plugin is `woocommerce`, active, and its settings link is `path=/offline/<id>`. Each reading cites these.
+- **WooCommerce's own:** the release maps `bacs`, `cheque` and `cod` to WooCommerce core's provider ([`woocommerce-11.2.1:src/Internal/Admin/Settings/PaymentsProviders.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/Settings/PaymentsProviders.php), lines 110 to 112). Each item's plugin is `woocommerce`, active, and its settings link is `path=/offline/<id>`. Each reading cites these.
 - **The store's state is in the reading:** `cod` enabled, `bacs` and `cheque` not.
 - **The same at every location:** the three methods have the same titles, descriptions and state at all eight locations. Only `_order` differs: SA's are 22 to 24, the others' 23 to 25.
 
@@ -61,14 +61,14 @@ Every entry's thing is a capability the model holds. Terms searched with `caps -
 
 ## Entries I couldn't tell, and what would settle each
 
-- **The categories `express_checkout`, `bnpl` and `crypto` hold no suggestion at any held location.** Every suggestion is category `psp`. I placed them `extension-point` (a reading), as the model reads the Marketplace's subcategories of the same names, one of which (Crypto payments) names no extension either. Whether the admin shows an empty category isn't held. If the coordinator reads an empty category as showing only a topic, its lines become `shows`. No cell changes either way: CM-PAY-012, CM-PAY-015, CM-PAY-018 and CM-CHK-008 already hold `extension-point` on WooCommerce. What would settle it: the Payments settings page as rendered for a location, which the run's steps may hold (`20261029T023051Z-country-change-en/steps/`), read in the second stage.
+- **The categories `express_checkout`, `bnpl` and `crypto` hold no suggestion at any held location.** Every suggestion is category `psp`. I placed them `extension-point` (a reading), as the model reads the Marketplace's subcategories of the same names, one of which (Crypto payments) names no extension either. Whether the admin shows an empty category isn't held. If the coordinator reads an empty category as showing only a topic, its lines become `shows`. No cell changes either way: CM-PAY-012, CM-PAY-015, CM-PAY-018 and CM-CHK-008 already hold `extension-point` on WooCommerce. What would settle it: the Payments settings page as rendered for a location, which the run's steps may hold ([`20261029T023051Z-country-change-en/steps/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/raw/runs/20261029T023051Z-country-change-en/steps)), read in the second stage.
 - **WooPayments where it isn't supported** (OM, SA, YE, and WC-4's EG): above.
 - **KOMOJU's konbini and PayPay:** above. What would settle it: a held statement that names what they are.
 
 ## A structure whose items and sources disagree
 
 - **The items and their answer files agree.** I compared each item's four lists with the answer file it names: all eight are equal.
-- **The run holds two answers each for SA and YE.** The items for SA and YE take the answers of steps 24 and 28 (`6b32ad80…`, `f6b7b6621…`). The same run's step 37 holds a second answer for each, with the same body (`e529bdfd…` for SA, `97abe98b…` for YE; `raw/runs/20261029T023051Z-country-change-en/answers.jsonl`). They differ only in `_order`:
+- **The run holds two answers each for SA and YE.** The items for SA and YE take the answers of steps 24 and 28 (`6b32ad80…`, `f6b7b6621…`). The same run's step 37 holds a second answer for each, with the same body (`e529bdfd…` for SA, `97abe98b…` for YE; [`raw/runs/20261029T023051Z-country-change-en/answers.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/raw/runs/20261029T023051Z-country-change-en/answers.jsonl)). They differ only in `_order`:
   - SA's Mastercard Merchant Cloud is 2 against 19, PayPal Payments 20 against 21, the offline group 21 against 22, and its offline methods 22 to 24 against 23 to 25;
   - YE's Visa Acceptance Solutions is 2 against 18.
 

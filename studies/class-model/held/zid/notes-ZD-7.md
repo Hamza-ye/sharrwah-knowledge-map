@@ -16,7 +16,7 @@
 - the value is in `reading`;
 - a `pilot`, `demo` or `dev` name supports `shows`, because its value is `false`.
 
-The scope is the store the answer was received for, `Demo Store (store_id 127604)`. The answer itself names no store. The store comes from `store-permissions`' `meta.json` (`of.store_id`, `of.store_title`), taken in the same run, and from `index/instruments.json`.
+The scope is the store the answer was received for, `Demo Store (store_id 127604)`. The answer itself names no store. The store comes from `store-permissions`' `meta.json` (`of.store_id`, `of.store_title`), taken in the same run, and from [`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/instruments.json).
 
 None of the 73 flags had a lead. Each was placed from its key's words, so every line is a reading. Where an earlier batch had placed the page listed under the same condition, I kept to that line's capability:
 - `must_use_markets_pricing` (mustUseMarketsPricing): CM-MKS-001;
@@ -24,7 +24,7 @@ None of the 73 flags had a lead. Each was placed from its key's words, so every 
 - `customer_wallets` (customerWallets): CM-LOY-001;
 - `show_new_zones` (showNewZones): CM-SHP-001.
 
-The dashboard's locales (`zid/structures/dashboard-locales/items.jsonl`) clarified some keys. Each reading that rests on them quotes the string and gives its line:
+The dashboard's locales ([`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl)) clarified some keys. Each reading that rests on them quotes the string and gives its line:
 - 2572, 19412: `serviceFee` is "Zid assurance" / "ضمان زد";
 - 6299, 6309: `orderDue`;
 - 6349: reverse order;
@@ -114,7 +114,7 @@ None:
 
 ## Problems with the brief or the script
 
-**Permission lists.** The brief says a staff permission "takes a line on CM-STF-002 only where the entry names the permission as its own thing". In a permission list, every entry is a permission. I followed CM-STF-002's own note, which keeps the permissions on the capabilities they gate. This is the reading B-extent.md supports ("cite the staff permission for `core`"). The coordinator may want to state it in the brief for ZD-8 and ZD-9, and for Salla's and Shopify's permission lists.
+**Permission lists.** The brief says a staff permission "takes a line on CM-STF-002 only where the entry names the permission as its own thing". In a permission list, every entry is a permission. I followed CM-STF-002's own note, which keeps the permissions on the capabilities they gate. This is the reading [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) supports ("cite the staff permission for `core`"). The coordinator may want to state it in the brief for ZD-8 and ZD-9, and for Salla's and Shopify's permission lists.
 
 **`faqs.manage` relies on itself** (`relies_on: [faqs.manage]`, `items.jsonl` line 25), as the source states. This is likely meant to be `faqs.view`, but that is not a fact.
 
@@ -126,7 +126,7 @@ None:
 
 ## The coordinator's check (30 October 2026, after the batch)
 
-- **CM-AIA-003 rests on more than the flag's name.** The dashboard's home page names it: 'Enhance your store with Zid AI: better descriptions, sharper visuals, and a persuasive tone.', with the action 'Optimize with Zid AI' (`dashboard-locales/source/en/home.json`, `fiveSalesJourney.steps.optimizationTrust`). The line cites it.
+- **CM-AIA-003 rests on more than the flag's name.** The dashboard's home page names it: 'Enhance your store with Zid AI: better descriptions, sharper visuals, and a persuasive tone.', with the action 'Optimize with Zid AI' ([`dashboard-locales/source/en/home.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/source/en/home.json), `fiveSalesJourney.steps.optimizationTrust`). The line cites it.
 - **`package_restrictions` lists the plans a permission is open to,** as the batch read it. The lists hold only higher plans: Manage Abandoned carts holds Growth and up, and its Export starts at Professional, as the plan policies place abandoned carts' analytics in Growth. A list of plans the permission is closed to would hold Starter and Rise.
 - **The cashback flags are Zid's cashback to merchants,** as the batch read them. The same page reads 'Reinvest your earned cashback into purchasing shipping labels to keep orders moving smoothly.' (`fiveSalesJourney.steps.description_shippingLabel`). Not CM-LOY-003, buyers' cashback. The new thing is decided with Zid's others.
 - **A list of permissions is placed as this batch placed it:** each permission `core` on the capability it gates, and CM-STF-002 only for the permissions that manage staff permissions. That is CM-STF-002's own note, and the brief now says so (3.3), for ZD-8 and ZD-9.

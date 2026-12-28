@@ -1,12 +1,12 @@
 # Held pass, Shopify, batch SH-92: notes
 
-74 entries of `plan-page-public` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/plan-page-public/www.shopify.com_pricing/items.jsonl`, lines 1 to 93. The structure is read from its `source.html`: the WARC record `<urn:uuid:f99eeb48-c5ed-41b2-896a-c48a8f20db04>` of https://www.shopify.com/pricing, run `20260930T001507Z-published-indexes`, as served on 30 September 2026. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-92`).
+74 entries of `plan-page-public` (effort high), evidence at observed-sh@3cae5171c, in [`structures/shopify/plan-page-public/www.shopify.com_pricing/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-page-public/www.shopify.com_pricing/items.jsonl#L1-L93), lines 1 to 93. The structure is read from its [`source.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-page-public/www.shopify.com_pricing/source.html): the WARC record `<urn:uuid:f99eeb48-c5ed-41b2-896a-c48a8f20db04>` of https://www.shopify.com/pricing, run [`20260930T001507Z-published-indexes`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T001507Z-published-indexes), as served on 30 September 2026. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-92`).
 - **1 to 4:** the hero: its heading, the trial, the switch Pay yearly and the link Compare all features.
 - **5 to 41:** the four plan cards, each as its name, price, description, button and features: Basic 5 to 13, Grow 14 to 21, Advanced 22 to 30, Plus 31 to 41.
 - **42 to 58:** the block Always included: its heading, and five cards, each an image, a heading and a text, with the assistant's greeting (49, 50).
 - **59 to 74:** the heading “But wait, there’s more”, the POS Pro card (60 to 69) and the Agentic card up to its button (70 to 74). SH-93 begins with the Agentic card's four features (items.jsonl lines 94 to 97).
 
-**Items with no entry of their own:** items.jsonl lines 17 and 26 (the Grow and Advanced cards' 'Start for free', entry 8's words and link), line 44 (the second link Compare all features, entry 4's) and lines 62 to 77 (the always-included block a second time, entries 43 to 58's words). The build makes one entry of a repeated text, and `entries.tsv` names its first line only. That an entry stands for each of its places is a reading.
+**Items with no entry of their own:** items.jsonl lines 17 and 26 (the Grow and Advanced cards' 'Start for free', entry 8's words and link), line 44 (the second link Compare all features, entry 4's) and lines 62 to 77 (the always-included block a second time, entries 43 to 58's words). The build makes one entry of a repeated text, and [`entries.tsv`](entries.tsv) names its first line only. That an entry stands for each of its places is a reading.
 
 **Placed:** 74 entries in 90 lines. 67 entries are on capabilities, 3 are `new` (SH-68's new thing) and 4 are `out`. 14 entries take more than one line.
 - Supports, by line: 75 `core`, 11 `shows`, 1 `extension-point` (the Agentic image, `core;extension-point`); no `own-service` or `outside`.
@@ -14,8 +14,8 @@
 - The checker raises no `CHANGES`.
 
 **Sources read:**
-- **The brief and what it names:** the evidence map; the rulings, the last section most; B-extent.md's "Cells and evidence" and "Conventions from the dry run", with "What a place of its own is"; observed-sh's `README.md` (Starting points), `docs/READING.md` (fetch runs, structures, indexes), `docs/GAPS.md` (nothing on this page) and `structures/README.md`; `structures/REGISTER.tsv`'s rows 40 (`plan-comparison-public`) and 129 (this structure); `index/ledger-summary.tsv` and `index/ledger/sitemap--shopify-com-sitemap.tsv`, line 405 (https://www.shopify.com/pricing, captured, its evidence the 31 October run); `selection.tsv`'s row 47; `show --meta` and `meta.json`'s source.
-- **The earlier batches:** SH-68's rules R0 to R11 and SH-78's notes, whole. The twins' lines, by number: SH-70's lines 95 to 148, SH-71's 2 to 12, SH-73's 2 to 5 and 44 to 68, SH-74's 4, 5 and 209, SH-75's 181, SH-78's 146 to 170, and SH-68's lines on SH-E-39133966 and SH-E-3add0529. Also SH-34's line on SH-E-2178ade3 and SH-1's on SH-E-093e0005. The twins' texts in `entries.tsv`: SH-E-f44f3d56, SH-E-fcfc1ed1, SH-E-6e2449a7, SH-E-f5f29b9a, SH-E-b4d10049, SH-E-ebb0a3a5, SH-E-bd947ff2.
+- **The brief and what it names:** the evidence map; the rulings, the last section most; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run", with "What a place of its own is"; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md) (Starting points), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md) (fetch runs, structures, indexes), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) (nothing on this page) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md); [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv)'s rows 40 (`plan-comparison-public`) and 129 (this structure); [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv) and [`index/ledger/sitemap--shopify-com-sitemap.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/sitemap--shopify-com-sitemap.tsv?plain=1#L405), line 405 (https://www.shopify.com/pricing, captured, its evidence the 31 October run); [`selection.tsv`](../selection.tsv)'s row 47; `show --meta` and `meta.json`'s source.
+- **The earlier batches:** SH-68's rules R0 to R11 and SH-78's notes, whole. The twins' lines, by number: SH-70's lines 95 to 148, SH-71's 2 to 12, SH-73's 2 to 5 and 44 to 68, SH-74's 4, 5 and 209, SH-75's 181, SH-78's 146 to 170, and SH-68's lines on SH-E-39133966 and SH-E-3add0529. Also SH-34's line on SH-E-2178ade3 and SH-1's on SH-E-093e0005. The twins' texts in [`entries.tsv`](entries.tsv): SH-E-f44f3d56, SH-E-fcfc1ed1, SH-E-6e2449a7, SH-E-f5f29b9a, SH-E-b4d10049, SH-E-ebb0a3a5, SH-E-bd947ff2.
 - **`source.html`, by script, to clarify only:**
   - the hero's and the cards' HTML (line 4): the switch's `aria-checked` and label, and the features' `data-tooltip`;
   - the always-included region and the images' `alt`;
@@ -27,7 +27,7 @@
   - `cells` for every capability placed on, and for the leads CM-PAY-021, CM-INV-005, CM-SFR-003, CM-POS-002, and for CM-ACC-003, CM-AIA-003, CM-AIA-004 and CM-ONB-004;
   - `caps --terms` for signup, sign up, sign-up, create store, free trial, trial, prompt, website builder, store builder and tokens;
   - `class_slice.py key` for SH-S-7018 and SH-S-7007, and `search` for 'Earn 1% back', 'Millions of tokens' and 'Tokens power';
-  - the held entries, by grep over `entries.tsv` and the placements, for the twins, the tooltips' words, 'Included in every plan', the cards' buttons and the toggle (no `pricing-page-data` entry holds the cards' buttons or the switch).
+  - the held entries, by grep over [`entries.tsv`](entries.tsv) and the placements, for the twins, the tooltips' words, 'Included in every plan', the cards' buttons and the toggle (no `pricing-page-data` entry holds the cards' buttons or the switch).
 
 ## Rules my lines follow, for SH-93 and SH-94
 
@@ -151,9 +151,9 @@ No other `new` thing: every other entry's thing has a capability whose cell hold
 ## Problems with the brief or the script
 
 - **`earlier` finds no twin across structures.** This structure's items have no `name` or `within`, so the 31 October twins were matched by hand, by element (P2). Its label lookup needs two words or more, so the plan names and prices had no lead; I found the cards' lines by SH-78's line numbers.
-- **`entries.tsv` gives a repeated text's first line only,** so an entry's other places are read from items.jsonl: entry 8's three cards, for instance.
+- **[`entries.tsv`](entries.tsv) gives a repeated text's first line only,** so an entry's other places are read from items.jsonl: entry 8's three cards, for instance.
 - **The selection's rule leaves the table's second rendering in** (above).
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief states itself.
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief states itself.
 
 ## The coordinator's check (31 October 2026, after the batch)
 

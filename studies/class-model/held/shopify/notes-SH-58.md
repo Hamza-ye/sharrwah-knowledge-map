@@ -1,8 +1,8 @@
 # SH-58: notes
 
-**The batch:** Shopify, `editions-page-data`, 96 entries of the Summer 2024 Edition (`www.shopify.com/editions/summer2024`). They run from the collection World's best checkout (collection 6, `formattedCollections[6]`) through AI for commerce, Connect with customers, Ship & fulfill, Centralize operations and Developer: Storefronts, to Developer: Extensions & APIs up to its Shopify Planet API card (`SH-E-2b35bff7`). SH-59 takes the rest of that collection. The evidence is observed-sh at `3cae5171c`. Effort: high.
+**The batch:** Shopify, `editions-page-data`, 96 entries of the Summer 2024 Edition ([`www.shopify.com/editions/summer2024`](https://www.shopify.com/editions/summer2024)). They run from the collection World's best checkout (collection 6, `formattedCollections[6]`) through AI for commerce, Connect with customers, Ship & fulfill, Centralize operations and Developer: Storefronts, to Developer: Extensions & APIs up to its Shopify Planet API card (`SH-E-2b35bff7`). SH-59 takes the rest of that collection. The evidence is observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). Effort: high.
 
-**What I read:** the brief and the structure's rules digest (`held/rules/editions-page-data.md`). I read the last section of `review-H-rulings.md` twice, since it changed during the run. The new ruling after SH-30 ('A help page's plan requirement is its feature's condition, not a plan line') bears on entry 2 and agrees with its line. I also read:
+**What I read:** the brief and the structure's rules digest ([`held/rules/editions-page-data.md`](../rules/editions-page-data.md)). I read the last section of [`review-H-rulings.md`](../review-H-rulings.md) twice, since it changed during the run. The new ruling after SH-30 ('A help page's plan requirement is its feature's condition, not a plan line') bears on entry 2 and agrees with its line. I also read:
 - the guides named in the brief;
 - SH-53's E23, for Commerce Components;
 - SH-57's E58, for Sidekick and Inbox;
@@ -83,8 +83,8 @@ The Editions are in English only, so no Arabic name is held. Terms searched for 
 8. **Entry 28, Unified ad insights.** I placed it on CM-MKT-008, the report titled Attribution at `marketing/reports/channels` (SH-E-b8faa2bb). SH-E-84ceca21 placed 'channel performance reports' on CM-ANL-002. Google and TikTok are its fillers, the channels whose campaign data it syncs.
 9. **Entry 17, Checkout Sheet Protocol.** CM-CHK-001, or CM-CHN-001, whose sales channel apps connect the store to outside surfaces.
 10. **Entries 45 and 47, Marketplace Connect.** Rule 13 gives different supports for one app in one collection:
-    - 45 links `admin.shopify.com/apps/shopify-marketplace-connect`, so it is `shows` with CM-APP-007 `core`;
-    - 47 links only `apps.shopify.com/marketplace-connect`, so it is `core`, the maker a gap.
+    - 45 links [`admin.shopify.com/apps/shopify-marketplace-connect`](https://admin.shopify.com/apps/shopify-marketplace-connect), so it is `shows` with CM-APP-007 `core`;
+    - 47 links only [`apps.shopify.com/marketplace-connect`](https://apps.shopify.com/marketplace-connect), so it is `core`, the maker a gap.
 
     I kept to the rule. The coordinator may want one support for the app.
 11. **Entry 96, Planet and CM-APP-011.** The card calls the program 'our', not the app, so it takes no CM-APP-011 line (the digest's rule 14). Its productType is 'Planet App'.
@@ -93,11 +93,11 @@ The Editions are in English only, so no Arabic name is held. Terms searched for 
 
 - **The Pixel Helper (entry 38).** The digest lists it under 'none held'. `makers` finds SH-E-0a66f16d: 'We've added error messages to the Shopify Pixel Helper…' (SH-39). I kept CM-MKT-009 `core`, as SH-39 and the digest have it, for another reason. The help page shows it as the admin's own test, opened from Settings > Customer events > Test: 'The Shopify Pixel Helper lets you test your custom pixel on your online store to view the events being received in real-time, alongside the data for those events.' (`raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@7624721`). So it is a built-in tool, and a 'we've added' post about it makes it no separate product, as one about Shopify Payments doesn't (the digest's rule 25). The digest's 'none held' could read 'not a separate product'.
 - **Shopify Forms (entry 35).** `makers` finds only 'refer to our help docs' (SH-E-ee2ee993), which names no maker (the digest's rule 10). So the app takes `shows` and CM-APP-007 `core` (rule 13).
-- **Shopify Subscriptions: a maker statement no entry holds.** The help page entry 12 links calls it 'the free first-party Shopify Subscriptions app' (the page above, `fetch.warc.gz@7054363`, line 4 as `warc_text.py` prints it). Entry 12 places the platform's own checkout behaviour, not the app's, so no line rests on this.
+- **Shopify Subscriptions: a maker statement no entry holds.** The help page entry 12 links calls it 'the free first-party Shopify Subscriptions app' (the page above, `fetch.warc.gz@7054363`, line 4 as [`warc_text.py`](../../../../method/warc_text.py) prints it). Entry 12 places the platform's own checkout behaviour, not the app's, so no line rests on this.
 
 ## What a source states that no entry holds (for the second stage)
 
-Both pages are in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`; line numbers are as `warc_text.py` prints them.
+Both pages are in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`; line numbers are as [`warc_text.py`](../../../../method/warc_text.py) prints them.
 - **CM-MKT-009, the Pixel Helper's limits** (`@7624721`):
   - line 49: 'You can test only 1 custom pixel at a time using the Shopify Pixel Helper.';
   - line 53: “The Shopify Pixel Helper isn't compatible with” headless commerce stores 'or stores in private mode.'

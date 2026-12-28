@@ -1,6 +1,6 @@
 # Held pass, Salla, batch SA-46: notes
 
-81 entries (effort high), evidence at observed-sa@b0bd0b163, all of one structure: `report-widgets` (`demo@en`), its items 27 to 110 of 124, the elements Salla offers for Create report (`/reports/create`), answered at `api.salla.dev/reports/widgets` (run `20261008T212405Z-journey-reports-create-demo`, step 2; `meta.json`: `raw/runs/20261008T212405Z-journey-reports-create-demo/responses/0051.json`).
+81 entries (effort high), evidence at observed-sa@b0bd0b163, all of one structure: `report-widgets` (`demo@en`), its items 27 to 110 of 124, the elements Salla offers for Create report (`/reports/create`), answered at [`api.salla.dev/reports/widgets`](https://api.salla.dev/reports/widgets) (run [`20261008T212405Z-journey-reports-create-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T212405Z-journey-reports-create-demo), step 2; `meta.json`: [`raw/runs/20261008T212405Z-journey-reports-create-demo/responses/0051.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T212405Z-journey-reports-create-demo/responses/0051.json)).
 
 - Entries 1 to 31 (items 27 to 60): publisher `null`, type `agrid`, each carrying one of the report catalog's reports.
 - Entries 32 to 81 (items 61 to 110): publisher `salla`, types `pipe` (1), `distribution` (14), `ranking` (19), `unit` (16).
@@ -23,8 +23,8 @@ The text the three share is `config: {container: {type: container}}`, since thei
 - the brief and what it names;
 - SA-45's notes and its placements (its `report-catalog` lines 2 to 35 and its `report-widgets` lines 55 to 80);
 - the rulings, their last section included;
-- observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md` (its reports row), `structures/README.md`, the register's rows for `report-widgets`, `report-widget-categories`, `report-widgets-legacy` and `portal-report-builder-widgets`, and `index/ledger-summary.tsv`'s report rows;
-- `selection.tsv`'s rows; the evidence map; B-extent's "Cells and evidence" and "Conventions from the dry run";
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md) (its reports row), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), the register's rows for `report-widgets`, `report-widget-categories`, `report-widgets-legacy` and `portal-report-builder-widgets`, and [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger-summary.tsv)'s report rows;
+- [`selection.tsv`](../selection.tsv)'s rows; the evidence map; B-extent's "Cells and evidence" and "Conventions from the dry run";
 - the structure's `meta.json` and `items.jsonl`, each item whole, `config.component` included;
 - to clarify only:
   - the titles and descriptions, which are translation keys, in `structures/salla/dashboard-translations/{en,ar}/reportsv2.json`;
@@ -86,7 +86,7 @@ Rule 1 keeps report kinds off cells that already hold. These three entries name 
 
 ## For the second stage: what the sources state that no entry holds
 
-All of these are in `structures/salla/report-widgets/demo@en/items.jsonl`, at the item's line, unless another file is named.
+All of these are in [`structures/salla/report-widgets/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/report-widgets/demo@en/items.jsonl), at the item's line, unless another file is named.
 
 - **CM-ANL-002 / CM-MKT-009:**
   - item 61, Conversion funnel: its stages `visit_store`, `addition_to_cart`, `view_cart`, `start_checkout`, `complete_purchase`;

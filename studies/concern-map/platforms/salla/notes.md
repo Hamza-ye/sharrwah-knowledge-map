@@ -6,54 +6,54 @@ Run on 2026-10-10 (UTC). Platform: Salla. Ids are prefixed `SA`.
 
 | File | Rows |
 | --- | --- |
-| `inventory.tsv` | 2,620 entries from 20 lists (2,357 placed in a concern, 263 out of scope with a reason) |
-| `concerns.tsv` | 148 concerns |
-| `placements.tsv` | 740 placements (148 concerns × 5): 431 shown, 309 not shown |
-| `citations.tsv` | 2,828 citations: 218 hand-picked (`SA-S-0001` to `SA-S-0218`) and 2,610 generated, one per inventory entry built from the held lists (`SA-S-1001` to `SA-S-3610`) |
-| `not-reached.tsv` | 85 URLs (84 on salla.com, 1 on salla.sa) |
+| [`inventory.tsv`](inventory.tsv) | 2,620 entries from 20 lists (2,357 placed in a concern, 263 out of scope with a reason) |
+| [`concerns.tsv`](concerns.tsv) | 148 concerns |
+| [`placements.tsv`](placements.tsv) | 740 placements (148 concerns × 5): 431 shown, 309 not shown |
+| [`citations.tsv`](citations.tsv) | 2,828 citations: 218 hand-picked (`SA-S-0001` to `SA-S-0218`) and 2,610 generated, one per inventory entry built from the held lists (`SA-S-1001` to `SA-S-3610`) |
+| [`not-reached.tsv`](not-reached.tsv) | 85 URLs (84 on salla.com, 1 on salla.sa) |
 
-Working copies of fetched pages are in `fetched/` (rendered text from `page_text.mjs`, or the `.md` and raw files as served); every fetch is logged in `fetched/log.tsv`. There were 112 requests: 49 docs.salla.dev, 52 help.salla.sa, 7 partners.salla.com, 1 salla.dev, 1 status.salla.sa (redirected to status.salla.com), and 1 each to salla.com and salla.sa, both refused. Requests were sequential, at least 1.5 seconds apart per host. These copies are working copies, not captures. The held page `observed-sa/salla.com/ai-info` has no file extension; it was copied to `fetched/local-copies/salla.com-ai-info.html`, which has the same sha256, and rendered offline with `saved_page_text.mjs` so it could be read. Its quotes are cited against the held file, where each one appears verbatim.
+Working copies of fetched pages are in `fetched/` (rendered text from [`page_text.mjs`](../../../../method/capture/page_text.mjs), or the `.md` and raw files as served); every fetch is logged in `fetched/log.tsv`. There were 112 requests: 49 docs.salla.dev, 52 help.salla.sa, 7 partners.salla.com, 1 salla.dev, 1 status.salla.sa (redirected to status.salla.com), and 1 each to salla.com and salla.sa, both refused. Requests were sequential, at least 1.5 seconds apart per host. These copies are working copies, not captures. The held page [`observed-sa/salla.com/ai-info`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/salla.com/ai-info) has no file extension; it was copied to `fetched/local-copies/salla.com-ai-info.html`, which has the same sha256, and rendered offline with [`saved_page_text.mjs`](../../../../method/capture/saved_page_text.mjs) so it could be read. Its quotes are cited against the held file, where each one appears verbatim.
 
-Scripts are in `scripts/`. `build_inventory.py` builds the inventory from the held lists. `assemble.py` writes the four main tables and refuses any quote that is not a verbatim substring of its file. `check.py` re-reads the outputs and checks every quote, id and status. `not_reached.py` takes the salla.com URLs from the held sitemaps. The last run of `check.py` reported 0 errors.
+Scripts are in [`scripts/`](scripts). [`build_inventory.py`](scripts/build_inventory.py) builds the inventory from the held lists. [`assemble.py`](scripts/assemble.py) writes the four main tables and refuses any quote that is not a verbatim substring of its file. [`check.py`](scripts/check.py) re-reads the outputs and checks every quote, id and status. [`not_reached.py`](scripts/not_reached.py) takes the salla.com URLs from the held sitemaps. The last run of [`check.py`](scripts/check.py) reported 0 errors.
 
 ## Lists used and their sizes
 
-All lists come from `observed-sa@145f137:structures/salla/` unless a URL is given.
+All lists come from [`observed-sa@145f137:structures/salla/`](https://github.com/Hamza-ye/observed-sa/tree/145f13781334d4f9d6e1c1fb4c9cc1806dcce700/structures/salla) unless a URL is given.
 
-| `list` in inventory.tsv | Source | Size of the source list | Rows |
+| `list` in [inventory.tsv](inventory.tsv) | Source | Size of the source list | Rows |
 | --- | --- | --- | --- |
-| api-resources | `docs-sidebar/merchant-api@20261009T033553Z` (Merchant API navigation) | 56 folders under "APIs", 14 top-level docs, the Webhooks folder and its 14 event pages | 72 |
+| api-resources | [`docs-sidebar/merchant-api@20261009T033553Z`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/docs-sidebar/merchant-api@20261009T033553Z) (Merchant API navigation) | 56 folders under "APIs", 14 top-level docs, the Webhooks folder and its 14 event pages | 72 |
 | api-resources | `docs-sidebar/<nav>` for App API, App Functions, Checkout APIs, Ecommerce Events, Embedded SDK, Partners Agent Kit, Recurring Payments API, Salla Apps Playbook, Salla AWB, Salla CLI, Shipments & Fulfillment APIs, Twilight Engine, Twilight SDK, Web Components | folders (`apiDetailFolder`) only | 83 |
-| extension-points | `docs-navigation/v2@20261009T001017Z` (the docs navbar) | 28 | 28 |
-| extension-points | `portal-app-categories/partner@en` (app types: General, Shipping, Communication) | 3 | 3 |
-| extension-points | `app-categories/api@en` and `api-app-impact@en` (App Store categories and goals) | 19 and 15 | 34 |
+| extension-points | [`docs-navigation/v2@20261009T001017Z`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/docs-navigation/v2@20261009T001017Z) (the docs navbar) | 28 | 28 |
+| extension-points | [`portal-app-categories/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-app-categories/partner@en) (app types: General, Shipping, Communication) | 3 | 3 |
+| extension-points | [`app-categories/api@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/app-categories/api@en) and `api-app-impact@en` (App Store categories and goals) | 19 and 15 | 34 |
 | extension-points | `portal-categories/` app, app_impact, theme | 10, 14, 18 | 42 |
-| extension-points | `docs-event-lists/app-functions.supported-events` | 76 | 76 |
+| extension-points | [`docs-event-lists/app-functions.supported-events`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/docs-event-lists/app-functions.supported-events) | 76 | 76 |
 | extension-points | `docs-event-lists/ecommerce-events.*` and `ecommerc-events.*` (10 lists) | 64 | 64 |
-| extension-points | `twilight-components/docs-json@2.14.587` | 142 | 142 |
-| access-scopes | `portal-app-scopes/partner@en` | 24 | 24 |
-| webhook-topics | union of `portal-webhook-events/partner@en` (79), `docs-event-lists/webhooks` (58, all also in the portal list), `partner-apis.app-events` (13), `recurring-payments.webhook-events` (5), `webhook-events.communciation-apps` (18) and `comm-apps.event-payload-reference` (3) | 176 rows, 107 distinct topics | 107 |
-| settings | `dashboard-settings-menu/merchant@en` | 23 pages and 4 group headings | 27 |
-| settings | `settings-center/merchant@en` sub-pages and Markets, named by `dashboard-translations/en/settings.json` | 67 | 67 |
-| admin-navigation | `dashboard-main-navigation/merchant@en` | 133 | 133 |
-| admin-navigation | `partners-portal-navigation/partner@en` | 45 | 45 |
-| plan-features | `merchant-plans/merchant@ar` (Salla Plus and Salla Pro, features and sub-features) | 206 lines | 206 |
-| plan-features | `com-plans/ar-sa`, `com-plans/ar-ae` ("المزايا الأساسية" block and table sections) | 19 and 15 | 34 |
-| plan-features | `com-specialplan/ar-sa` (feature headings; the ar-ae page is identical) | 13 chosen lines | 13 |
-| legal-agreements | `salla.com/sitemap_*.xml` (held), policy and terms URLs | 9 per sitemap × 4 | 36 |
-| legal-agreements | salla.com footer (`com-plans/ar-sa` text) | 4 | 4 |
+| extension-points | [`twilight-components/docs-json@2.14.587`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/twilight-components/docs-json@2.14.587) | 142 | 142 |
+| access-scopes | [`portal-app-scopes/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-app-scopes/partner@en) | 24 | 24 |
+| webhook-topics | union of [`portal-webhook-events/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-webhook-events/partner@en) (79), [`docs-event-lists/webhooks`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/docs-event-lists/webhooks) (58, all also in the portal list), `partner-apis.app-events` (13), `recurring-payments.webhook-events` (5), `webhook-events.communciation-apps` (18) and `comm-apps.event-payload-reference` (3) | 176 rows, 107 distinct topics | 107 |
+| settings | [`dashboard-settings-menu/merchant@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-settings-menu/merchant@en) | 23 pages and 4 group headings | 27 |
+| settings | [`settings-center/merchant@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/settings-center/merchant@en) sub-pages and Markets, named by [`dashboard-translations/en/settings.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/settings.json) | 67 | 67 |
+| admin-navigation | [`dashboard-main-navigation/merchant@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-main-navigation/merchant@en) | 133 | 133 |
+| admin-navigation | [`partners-portal-navigation/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/partners-portal-navigation/partner@en) | 45 | 45 |
+| plan-features | [`merchant-plans/merchant@ar`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/merchant-plans/merchant@ar) (Salla Plus and Salla Pro, features and sub-features) | 206 lines | 206 |
+| plan-features | [`com-plans/ar-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-plans/ar-sa), [`com-plans/ar-ae`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-plans/ar-ae) ("المزايا الأساسية" block and table sections) | 19 and 15 | 34 |
+| plan-features | [`com-specialplan/ar-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-specialplan/ar-sa) (feature headings; the ar-ae page is identical) | 13 chosen lines | 13 |
+| legal-agreements | [`salla.com/sitemap_*.xml`](https://salla.com/sitemap_*.xml) (held), policy and terms URLs | 9 per sitemap × 4 | 36 |
+| legal-agreements | salla.com footer ([`com-plans/ar-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-plans/ar-sa) text) | 4 | 4 |
 | legal-agreements | agreements named on pages read: help.salla.sa (3), partners.salla.com legal pages (5), dashboard translations (1), Partners portal app record (1) | 10 | 10 |
-| other:staff-permissions | `staff-permission-groups/demo@en` | 16 groups, 201 permissions | 217 |
-| other:partner-access-permissions | `portal-stores-access-requests-permissions/partner@en` | 15 groups, 195 permissions | 210 |
-| other:order-statuses | `order-statuses/merchant@ar` | 13 | 13 |
-| other:store-payment-methods | `showcase-store-payments/com-en-sa` (methods on 51 showcased stores) | 14 distinct methods | 14 |
-| other:app-supported-countries | `portal-apps-supported-countries/partner@en` | 7 | 7 |
-| other:portal-countries | `portal-countries/partner@en` | 240 | 240 |
-| other:partner-payout-statuses | `portal-payouts-filters/partner@en`, status options | 7 | 7 |
+| other:staff-permissions | [`staff-permission-groups/demo@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/staff-permission-groups/demo@en) | 16 groups, 201 permissions | 217 |
+| other:partner-access-permissions | [`portal-stores-access-requests-permissions/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-stores-access-requests-permissions/partner@en) | 15 groups, 195 permissions | 210 |
+| other:order-statuses | [`order-statuses/merchant@ar`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/order-statuses/merchant@ar) | 13 | 13 |
+| other:store-payment-methods | [`showcase-store-payments/com-en-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/showcase-store-payments/com-en-sa) (methods on 51 showcased stores) | 14 distinct methods | 14 |
+| other:app-supported-countries | [`portal-apps-supported-countries/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-apps-supported-countries/partner@en) | 7 | 7 |
+| other:portal-countries | [`portal-countries/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-countries/partner@en) | 240 | 240 |
+| other:partner-payout-statuses | [`portal-payouts-filters/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-payouts-filters/partner@en), status options | 7 | 7 |
 | other:partner-id-types, other:partner-id-statuses | `portal-settings-verification-id[-profile]/partner@en` | 2 and 7 | 9 |
-| other:dashboard-features | `dashboard-features/merchant@en` (feature flags with plans and countries) | 568 | 568 |
-| other:dashboard-apps | `dashboard-apps/prod` (the dashboard's registry of its bundles) | 82 | 82 |
-| other:footer-markets | salla.com footer "مدعوم في:" list (`com-plans/ar-sa`) | 3 | 3 |
+| other:dashboard-features | [`dashboard-features/merchant@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/merchant@en) (feature flags with plans and countries) | 568 | 568 |
+| other:dashboard-apps | [`dashboard-apps/prod`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-apps/prod) (the dashboard's registry of its bundles) | 82 | 82 |
+| other:footer-markets | salla.com footer "مدعوم في:" list ([`com-plans/ar-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-plans/ar-sa)) | 3 | 3 |
 
 ## Where the inventory stops
 
@@ -86,7 +86,7 @@ All lists come from `observed-sa@145f137:structures/salla/` unless a URL is give
 
 ## How placements were made
 
-- **Overrides.** Each placement is either `shown`, with citations, or `not shown`; no other status is used. For 81 concerns at least one placement is written by hand from the sources read; `scripts/placements_spec.py` holds these.
+- **Overrides.** Each placement is either `shown`, with citations, or `not shown`; no other status is used. For 81 concerns at least one placement is written by hand from the sources read; [`scripts/placements_spec.py`](scripts/placements_spec.py) holds these.
 - **Defaults.** The other placements are filled from the concern's own inventory rows, as readings of Salla's own lists:
   - **software: core.** The concern is a group of Salla's Merchant API (api.salla.dev/admin/v2), a bundle in the merchant dashboard's registry of its own bundles, or a page of the merchant dashboard or settings.
   - **decides: merchant.** The concern is a page of the merchant's own settings or dashboard.
@@ -163,10 +163,10 @@ Arabic sources were read in Arabic and quoted in Arabic: help.salla.sa articles,
 
 ## Problems with method, and facts about the sites
 
-- **salla.com and salla.sa.** Both answer HTTP 403 with a bot-challenge page ("Just a moment..."). I tested one URL on each, logged both, and went no further. Every needed salla.com page is listed in `not-reached.tsv` with its exact URL from the held sitemaps. Two more URLs, `/uae` and `/uae/store-checklist`, are named in the held llms-full.txt but missing from the sitemaps.
+- **salla.com and salla.sa.** Both answer HTTP 403 with a bot-challenge page ("Just a moment..."). I tested one URL on each, logged both, and went no further. Every needed salla.com page is listed in [`not-reached.tsv`](not-reached.tsv) with its exact URL from the held sitemaps. Two more URLs, `/uae` and `/uae/store-checklist`, are named in the held llms-full.txt but missing from the sitemaps.
 - **Text addressed to AI systems.** Some text is aimed at AI systems; it was read as data and not followed.
-  - **`salla.com/llms-full.txt`:** answer guidance and a source hierarchy for AI answers.
-  - **`salla.com/ai-info`:** a section "إرشادات مساعدي الذكاء الاصطناعي" with a prescribed summary and citation format.
+  - **[`salla.com/llms-full.txt`](https://salla.com/llms-full.txt):** answer guidance and a source hierarchy for AI answers.
+  - **[`salla.com/ai-info`](https://salla.com/ai-info):** a section "إرشادات مساعدي الذكاء الاصطناعي" with a prescribed summary and citation format.
   - **help.salla.sa's `llms.txt`:** a section-link convention.
 - **Quotes.** Quotes are verbatim, including no-break spaces (U+00A0) that help.salla.sa pages use inside sentences. While matching, the assembler treated a no-break space as a space and compared Arabic diacritics in canonical order; it then copied the exact original characters from the file. The capture step should compare against the page text as rendered.
 - **Dates.**
@@ -178,34 +178,34 @@ Arabic sources were read in Arabic and quoted in Arabic: help.salla.sa articles,
 - **Help article versions.** Some help articles exist in an old and a new version; an old page carries "هذه المقالة قديمة". Both are cited where they disagree.
 - **The capture account's own data.** Some Partners portal records belong to the account used for capture. One is the app's contract record, named "SaaS contract _ individual _.docx_…". They are cited only to show that the record type exists.
 - **Mid-run change.** The coordinator relayed a rule change during the run: sources dated before 2023 are no longer treated as historical, and the status is only `shown` or `not shown`. No placement used `historical`. No cited source in this map is dated before 2023 anyway; the oldest is 2025-11.
-- **Capture tools changed on disk.** `ocr.sh`, `finalize.py`, `render.mjs` and `fetch_raw.py` changed during the run. This run used only `page_text.mjs` and `saved_page_text.mjs`.
+- **Capture tools changed on disk.** [`ocr.sh`](../../../../method/capture/ocr.sh), [`finalize.py`](../../../../method/capture/finalize.py), [`render.mjs`](../../../../method/capture/render.mjs) and [`fetch_raw.py`](../../../../method/capture/fetch_raw.py) changed during the run. This run used only [`page_text.mjs`](../../../../method/capture/page_text.mjs) and [`saved_page_text.mjs`](../../../../method/capture/saved_page_text.mjs).
 
 ## Where this run stopped
 
-- **Split pass on `salla-multi-party.tsv`: paused before any row was changed.** Done: none (0 split, 0 kept as joint, 0 false hits). The six files are as they were after the previous fixes, and `check.py` reports 0 errors (148 concerns, 740 placements).
+- **Split pass on [`salla-multi-party.tsv`](../../checks/salla-multi-party.tsv): paused before any row was changed.** Done: none (0 split, 0 kept as joint, 0 false hits). The six files are as they were after the previous fixes, and [`check.py`](scripts/check.py) reports 0 errors (148 concerns, 740 placements).
 - **Remaining: all 100 rows.**
   - `decides` (93 rows): SA-C-001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 040, 041, 042, 043, 044, 045, 047, 048, 060, 061, 062, 063, 064, 065, 066, 070, 071, 072, 073, 074, 075, 076, 077, 078, 079, 081, 082, 090, 091, 093, 094, 095, 096, 097, 110, 111, 112, 113, 115, 117, 118, 120, 121, 123, 124, 140, 142, 143, 144, 146, 150, 160, 161, 163, 165, 179, 191, 192, 194, 195, 196, 199, 200, 205, 220, 231, 232.
   - `software` (2 rows): SA-C-063, 194.
   - `legal` (5 rows): SA-C-146, 176, 190, 194, 231.
 - **Also remaining from the same request.** SA-C-116/legal's `other:` value is still an English rendering; it is to be replaced with the source's own words. The `decides` values that begin with "app developer" (SA-C-091, 124, 191, 192, 196, 199, 200) are among the listed rows above.
-- **Working files.** `scripts/build/prev2/` holds a copy of the outputs and scripts taken when the pass began. `scripts/split/analyse.py` prints each listed concern's inventory rows and placements; it writes nothing.
+- **Working files.** [`scripts/build/prev2/`](scripts/build/prev2) holds a copy of the outputs and scripts taken when the pass began. [`scripts/split/analyse.py`](scripts/split/analyse.py) prints each listed concern's inventory rows and placements; it writes nothing.
 
 ## Re-pass, 11 October 2026
 
-This section records the re-pass of the placement step under "Changed on 11 October 2026: the placement step" in `questions/Q1-concern-map.md`, with `studies/concern-map/measurements-2026-10-11.md` as its background. The sections above are the first run's notes, kept as they were; where they describe placements with our fixed values, `placements.tsv` is now a record only. Its values were not reused. The split pass named under "Where this run stopped" was withdrawn and was not done.
+This section records the re-pass of the placement step under "Changed on 11 October 2026: the placement step" in [`questions/Q1-concern-map.md`](../../../../questions/Q1-concern-map.md), with [`studies/concern-map/measurements-2026-10-11.md`](../../measurements-2026-10-11.md) as its background. The sections above are the first run's notes, kept as they were; where they describe placements with our fixed values, [`placements.tsv`](placements.tsv) is now a record only. Its values were not reused. The split pass named under "Where this run stopped" was withdrawn and was not done.
 
 ### Files
 
 | File | Rows | What |
 | --- | --- | --- |
-| `inventory.tsv` | 2,627 | the first run's 2,620 entries, unchanged, and 7 new entries (SA-I-2621 to SA-I-2627) for the new concerns |
-| `concerns.tsv` | 152 | the first run's 148, unchanged, and SA-C-301 to SA-C-304 |
-| `citations.tsv` | 2,982 | the first run's 2,828, unchanged, and 154 new (SA-S-5001 to SA-S-5154) |
-| `statements.tsv` | 2,560 | 2,393 from the reviewed candidates and 167 new |
-| `gaps.tsv` | 230 | one row for every concern × placement with no statement |
-| `review-log.tsv` | 272 | every candidate moved (48) or dropped (224) |
-| `not-reached.tsv` | 96 | the first run's 85 rows and the salla.com pages and one partners page the gaps route to |
-| `placements.tsv` | 740 | the first run's file, copied unchanged as a record; the checker reads it |
+| [`inventory.tsv`](inventory.tsv) | 2,627 | the first run's 2,620 entries, unchanged, and 7 new entries (SA-I-2621 to SA-I-2627) for the new concerns |
+| [`concerns.tsv`](concerns.tsv) | 152 | the first run's 148, unchanged, and SA-C-301 to SA-C-304 |
+| [`citations.tsv`](citations.tsv) | 2,982 | the first run's 2,828, unchanged, and 154 new (SA-S-5001 to SA-S-5154) |
+| [`statements.tsv`](statements.tsv) | 2,560 | 2,393 from the reviewed candidates and 167 new |
+| [`gaps.tsv`](gaps.tsv) | 230 | one row for every concern × placement with no statement |
+| [`review-log.tsv`](review-log.tsv) | 272 | every candidate moved (48) or dropped (224) |
+| [`not-reached.tsv`](not-reached.tsv) | 96 | the first run's 85 rows and the salla.com pages and one partners page the gaps route to |
+| [`placements.tsv`](placements.tsv) | 740 | the first run's file, copied unchanged as a record; the checker reads it |
 
 Concern × placement cells: 152 × 5 = 760. Cells with at least one statement: 530. Cells with a gap: 230. Every cell has one or the other, never both.
 
@@ -220,15 +220,15 @@ Concern × placement cells: 152 × 5 = 760. Cells with at least one statement: 5
 
 ### Sources used
 
-- **Held lists and records, observed-sa@145f137.** The first run's citations to the held lists stand. New citations add the dashboard's own text (`structures/salla/dashboard-translations/ar/*.json`: payments, apps, shipping, orders, customers, domain, settings, manage, chat, merchant-services, themes-marketplace-monorepo, devstore, app-maker, reminders, marketing, ads-meta, channel); the Partners portal's help-centre answers (`portal-help-center-article/partner@en`); the Partners portal menu (`portal-menu-definitions/layout-mf@prod`); the communication-app event list and Twilight components already cited by the first run; the held sitemaps of salla.com and partners.salla.com; help.salla.sa's `llms.txt`; and one request line of a recorded Partners portal sweep (`raw/runs/20261008T145200Z-sweep-partner-portal-routes-en/responses.jsonl`).
-- **Pages read live on 2026-10-11.** 134 requests, logged in `fetched/log.tsv`: 99 help.salla.sa, 23 docs.salla.dev, 10 partners.salla.com, 2 raw.githubusercontent.com. help.salla.sa articles were rendered with `page_text.mjs` and read in Arabic; docs.salla.dev pages were read as `.md`; partners.salla.com pages were rendered. Requests were sequential, at least 1.5 seconds apart per host, start to start (the log records times to the second). The two raw.githubusercontent.com requests looked for the Salla CLI licence and returned 404; nothing from them is cited. One docs URL (`ecommerce-events/overview.md`) returned 404; the section's real path is `ecommerc-events/`, which was read.
-- **First-run captures.** Statements from pages the first run captured are checked against `evidence/product-class/runs/20261010T235130Z-q1-salla-sources/`.
-- **New captures.** The 60 web pages newly cited were captured into `fetched/capture/20261011T091854Z-q1r-salla-more/` with `method/capture/run.sh`, `CAPTURE_LANG='en,ar;q=0.8'`, two workers and 1.5 seconds between requests per host. New statements from these pages are checked against these captures; new statements from the 3 newly cited pages the first run had already captured are checked against the first run's capture.
-- **salla.com and salla.sa.** Not requested in the re-pass; they refused this session in the first run. Every cell only those pages could show is a gap for the founder: save a page from a browser, with the exact URL as the route (22 URLs, all in `not-reached.tsv`).
+- **Held lists and records, observed-sa@145f137.** The first run's citations to the held lists stand. New citations add the dashboard's own text (`structures/salla/dashboard-translations/ar/*.json`: payments, apps, shipping, orders, customers, domain, settings, manage, chat, merchant-services, themes-marketplace-monorepo, devstore, app-maker, reminders, marketing, ads-meta, channel); the Partners portal's help-centre answers ([`portal-help-center-article/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-help-center-article/partner@en)); the Partners portal menu ([`portal-menu-definitions/layout-mf@prod`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-menu-definitions/layout-mf@prod)); the communication-app event list and Twilight components already cited by the first run; the held sitemaps of salla.com and partners.salla.com; help.salla.sa's `llms.txt`; and one request line of a recorded Partners portal sweep ([`raw/runs/20261008T145200Z-sweep-partner-portal-routes-en/responses.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T145200Z-sweep-partner-portal-routes-en/responses.jsonl)).
+- **Pages read live on 2026-10-11.** 134 requests, logged in `fetched/log.tsv`: 99 help.salla.sa, 23 docs.salla.dev, 10 partners.salla.com, 2 raw.githubusercontent.com. help.salla.sa articles were rendered with [`page_text.mjs`](../../../../method/capture/page_text.mjs) and read in Arabic; docs.salla.dev pages were read as `.md`; partners.salla.com pages were rendered. Requests were sequential, at least 1.5 seconds apart per host, start to start (the log records times to the second). The two raw.githubusercontent.com requests looked for the Salla CLI licence and returned 404; nothing from them is cited. One docs URL (`ecommerce-events/overview.md`) returned 404; the section's real path is `ecommerc-events/`, which was read.
+- **First-run captures.** Statements from pages the first run captured are checked against [`evidence/product-class/runs/20261010T235130Z-q1-salla-sources/`](../../../../evidence/product-class/runs/20261010T235130Z-q1-salla-sources).
+- **New captures.** The 60 web pages newly cited were captured into `fetched/capture/20261011T091854Z-q1r-salla-more/` with [`method/capture/run.sh`](../../../../method/capture/run.sh), `CAPTURE_LANG='en,ar;q=0.8'`, two workers and 1.5 seconds between requests per host. New statements from these pages are checked against these captures; new statements from the 3 newly cited pages the first run had already captured are checked against the first run's capture.
+- **salla.com and salla.sa.** Not requested in the re-pass; they refused this session in the first run. Every cell only those pages could show is a gap for the founder: save a page from a browser, with the exact URL as the route (22 URLs, all in [`not-reached.tsv`](not-reached.tsv)).
 
 ### How the candidates were reviewed
 
-- **Candidates.** 2,617 candidates from `candidates.tsv`: 2,163 from list entries and 454 from the first run's citations. 2,393 were kept as statements, 48 of them under another placement; 224 were dropped. Every move and drop is in `review-log.tsv` with its reason. No statement's text was edited; identifiers were tidied to the platform's own key or heading.
+- **Candidates.** 2,617 candidates from `candidates.tsv`: 2,163 from list entries and 454 from the first run's citations. 2,393 were kept as statements, 48 of them under another placement; 224 were dropped. Every move and drop is in [`review-log.tsv`](review-log.tsv) with its reason. No statement's text was edited; identifiers were tidied to the platform's own key or heading.
 - **List entries.** A list entry answers `where` or `boundary` only when its list is one of Salla's location or boundary structures: navigation, settings pages, the dashboard's bundle registry, API groups, scopes, webhook topics, extension points. It answers `decides` only when the item states availability or control: a plan line, a feature flag (with its plans and countries, or the answering store's values when it has none), a staff permission or a partner access permission. Order statuses were moved to `boundary`, as records the Merchant API returns. Comparison-table rows of the plans page were dropped, because the held text has the row titles but not which plans have them. App Store categories were dropped as statements about the App Store itself.
 - **First-run candidates.** Each was decided one by one (`scripts/review.py` holds the decisions). Navigation and settings entries cited under `boundary` were moved to `where`. Quotes that state a condition, limit or value were moved to `decides`; terms clauses and named contracts to `responsible`; API operations to `boundary`. A quote already kept under one placement for a concern was not kept again under another.
 
@@ -295,7 +295,7 @@ Concern × placement cells: 152 × 5 = 760. Cells with at least one statement: 5
 - **Dashboard text as Salla's words.** The dashboard's translation files are Salla's own UI text, held as structures. Statements from them carry the key as identifier, and a note says where the text shows when the key makes it clear. They are dated by the files' capture (2026-10-08) because the text carries no date.
 - **Text with markup.** Docs statements are quoted as the page reads, without Markdown markers or link targets; the checker's markup-removed comparison matches them to the `.md` captures.
 - **Help pages with two versions.** The App Maker publishing policy exists as two articles (sxfhz2u8o03sfkimbkmcs71x, 2026-08-22, and l6e8bqm8vm89arp4krr40cdm, 2026-08-29) with the same clauses; the later one is cited.
-- **The nd96 policy (SA-C-180).** Inference: by its path it may be the terms of a National Day 96 campaign, like `partners.salla.com/legal/nd-packages` for National Day 95. Its content was not reached, so nothing is recorded from this guess.
+- **The nd96 policy (SA-C-180).** Inference: by its path it may be the terms of a National Day 96 campaign, like [`partners.salla.com/legal/nd-packages`](https://partners.salla.com/legal/nd-packages) for National Day 95. Its content was not reached, so nothing is recorded from this guess.
 - **Sweply.** The dashboard's Meta ads screens name Sweply (processing fees, an ads wallet, no responsibility for results). Who Sweply is is not stated in anything read.
 - **(سلة بي).** The shipping translation of the postpaid-labels terms says amounts are taken "من مبيعاتك القادمة عبر (سلة بي)"; the orders translation of the same clause says "مستحقاتك القادمة عبر سلة". Recorded as text; nothing is concluded about a product or entity named سلة بي.
-- **Check.** `method/check_concern_map.py` was run on `check/run/salla` (a link to `final/`) with the first-run capture and the new capture run; the result is in `check/out/`.
+- **Check.** [`method/check_concern_map.py`](../../../../method/check_concern_map.py) was run on `check/run/salla` (a link to `final/`) with the first-run capture and the new capture run; the result is in `check/out/`.

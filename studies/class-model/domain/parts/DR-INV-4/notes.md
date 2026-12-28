@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/inv.tsv`, part INV, for this record: Shopify `admin-graphql-schema/2026-10:InventoryItem` (1 hop), the delivery `inventory_items/update` and the topics `inventory_items/create`, `inventory_items/delete` (cited at their `WebhookSubscriptionTopic` values); BigCommerce `rest/admin/management/inventory.md` (its Items heading). The cost fields (CM-CAT-012, moved here) were read in `extract/<platform>.tsv`: Salla `GET /products/{product}` `ProductDetails.cost_price` and `ProductVariant.cost_price`, Zid `GET /v1/products/ ProductItemObject.cost`, WooCommerce's cost of goods sold (its statements `WC-S-5445` to `WC-S-5447`, cited at the release's code). Tracking: Shopify `Product.tracksInventory`, WooCommerce `manage_stock`.
+From [`select/inv.tsv`](../../select/inv.tsv), part INV, for this record: Shopify `admin-graphql-schema/2026-10:InventoryItem` (1 hop), the delivery `inventory_items/update` and the topics `inventory_items/create`, `inventory_items/delete` (cited at their `WebhookSubscriptionTopic` values); BigCommerce `rest/admin/management/inventory.md` (its Items heading). The cost fields (CM-CAT-012, moved here) were read in `extract/<platform>.tsv`: Salla `GET /products/{product}` `ProductDetails.cost_price` and `ProductVariant.cost_price`, Zid `GET /v1/products/ ProductItemObject.cost`, WooCommerce's cost of goods sold (its statements `WC-S-5445` to `WC-S-5447`, cited at the release's code). Tracking: Shopify `Product.tracksInventory`, WooCommerce `manage_stock`.
 
 ## cap_ids (a reading)
 
@@ -31,7 +31,7 @@ None.
 
 ## Corrections after review
 
-From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-cus-corrections.tsv`.
+From [`review/inv-cus.tsv`](../../review/inv-cus.tsv); the corrections, one per finding, are in [`review/inv-cus-corrections.tsv`](../../review/inv-cus-corrections.tsv).
 - **DRF-INV-40:**
   - WooCommerce moves to its own `role` group: its description only restates the field's name. The row stays established on Shopify, Salla and Zid.
   - "Off by default" is now cited at the code item of statement `WC-S-5445`, `CostOfGoodsSoldController::add_feature_definition` L57-L59 (`'enabled_by_default' => false`).
@@ -39,7 +39,7 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** the record, Salla (no inventory item among its operations); DRF-INV-39, Salla and Zid (no tracking flag; each holds an unlimited flag, DRF-INV-5, kept apart). Both now vary. Zid's record cell is unchanged: its per-file list cannot show a record absent.
 - **BigCommerce:** "Inventory Tracking" in DRF-INV-39 and "Cost Price" in DRF-INV-40 (088 L1004, L1025), by role.

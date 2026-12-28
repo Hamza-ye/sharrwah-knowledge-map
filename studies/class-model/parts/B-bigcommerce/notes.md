@@ -1,7 +1,7 @@
 # B-bigcommerce: notes
 
 The mapping part of domain B, Catalog and inventory (areas CAT, SEL, INV), for BigCommerce: its 6 concerns that
-`scope.tsv` gives the domain (BC-C-001, BC-C-002, BC-C-003, BC-C-004, BC-C-005, BC-C-008), mapped onto the model of
+[`scope.tsv`](../../scope.tsv) gives the domain (BC-C-001, BC-C-002, BC-C-003, BC-C-004, BC-C-005, BC-C-008), mapped onto the model of
 `B-anchor`, `B-woocommerce`, `B-backfill-woocommerce`, `B-zid` and `B-backfill-zid` (33 capabilities: CAT 15, SEL 8,
 INV 10). BigCommerce was never matched by Q1, so every landing is my join, by terms, and every join is a reading. Every
 row is a reading of the statements its keys cite; a fact is only what a cited statement says. Where the brief left a
@@ -9,8 +9,8 @@ choice to me, this file says so ("my judgment").
 
 Result: no new capabilities, so the model stays CAT 15, SEL 8, INV 10. 6 landings, all in capabilities of the model so
 far (2 strained), 33 cells (8 held, 25 none-held), 43 evidence rows, 2 qualities, no slot fillers, no rulings
-(BigCommerce has no unclear candidates). `python3 -I method/check_class_part.py
-studies/class-model/parts/B-bigcommerce`: 0 problems, 16 flags, each answered under "What the checker flagged".
+(BigCommerce has no unclear candidates). [`python3 -I method/check_class_part.py
+studies/class-model/parts/B-bigcommerce`](../../../../method/check_class_part.py): 0 problems, 16 flags, each answered under "What the checker flagged".
 
 ## How I mapped, and why
 
@@ -100,7 +100,7 @@ studies/class-model/parts/B-bigcommerce`: 0 problems, 16 flags, each answered un
 
 ## What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/B-bigcommerce`, each flag answered:
+[`python3 -I method/check_class_part.py studies/class-model/parts/B-bigcommerce`](../../../../method/check_class_part.py), each flag answered:
 
 - **`none-held`, and statements match the searched terms or the other platforms' terms** (CM-CAT-004, CM-CAT-006,
   CM-CAT-007, CM-CAT-010, CM-CAT-014, CM-CAT-015, CM-INV-002, CM-INV-003, CM-INV-006, CM-INV-008, CM-INV-010,
@@ -140,7 +140,7 @@ Final run: 0 problems, 16 flags for the reviewer.
 ## Problems with the brief or the evidence
 
 - The script's `key` prints an inventory entry without the concern Q1 placed it in, so I read `inventory.tsv` and
-  `concerns.tsv` by `grep` on my concern ids, not whole.
+  [`concerns.tsv`](../../../subjects/S-02/concerns.tsv) by `grep` on my concern ids, not whole.
 - BigCommerce's plan names differ between its pricing page (Core, Growth, Scale, Performance) and the locations list
   (Standard, Plus, Pro, Enterprise), as Q1's note on BC-S-0039 records. The qualities keep each as stated; which plan
   is which isn't stated.

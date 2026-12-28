@@ -1,15 +1,15 @@
-# DR-CFG-1, the store's setting, with its scope (part CFG, run sheet `DR-run-cfg.md`)
+# DR-CFG-1, the store's setting, with its scope (part CFG, run sheet [`DR-run-cfg.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cfg.md))
 
 ## Identifiers used
 
-From `select/cfg.tsv`, part CFG, the rows whose `named_in` begins with DR-CFG-1:
-- Shopify `admin-graphql-schema/2026-10:Shop` (its setting fields only; its identity, addresses, owner and status are DR-STO-2's), `:ShopPolicy` (read, not written: see below), and the list `admin-settings-nav/fake-demo-sharrwah`.
+From [`select/cfg.tsv`](../../select/cfg.tsv), part CFG, the rows whose `named_in` begins with DR-CFG-1:
+- Shopify `admin-graphql-schema/2026-10:Shop` (its setting fields only; its identity, addresses, owner and status are DR-STO-2's), `:ShopPolicy` (read, not written: see below), and the list [`admin-settings-nav/fake-demo-sharrwah`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-settings-nav/fake-demo-sharrwah).
 - Salla `GET /settings`, `GET /settings/fields/{slug}`, `PUT /settings/fields/{slug}` (OpenAPI); the answers `GET api.salla.dev/admin/v2/settings`, `.../settings-center/settings/`, `.../settings-center/settings/general`, `.../settings/basic`.
 - Zid the answers `GET` and `POST hermod.zid.sa/v1/managers/store/settings/`, `GET .../account/settings`; the page `051-docs.zid.sa` (OneSignal store settings).
 - WooCommerce `WC_REST_Settings_Controller`, `WC_REST_Setting_Options_Controller`; the answers `wc/v3/settings/general`, `wc-admin/options`, `wp/v2/settings`; the list `woocommerce/options`.
 - BigCommerce the lists `settings-list`; the page `rest/admin/management/settings.md`; the answers `controlpanel/config` (its plan, trial and experiments are read under DR-CFG-2 and DR-CFG-3) and `v3/settings/storefront/status`.
-- Outside the part's extract: Zid `GET /v1/managers/account/store StoreCorePresenter.timezone` (in `extract/zid.tsv`, found while searching before writing `not held` for the time zone; DRT-CFG-1).
-- Statements of `select/cfg-CFG-statements.tsv` on CM-ACC-006 and CM-ACC-009.
+- Outside the part's extract: Zid `GET /v1/managers/account/store StoreCorePresenter.timezone` (in [`extract/zid.tsv`](../../extract/zid.tsv), found while searching before writing `not held` for the time zone; DRT-CFG-1).
+- Statements of [`select/cfg-CFG-statements.tsv`](../../select/cfg-CFG-statements.tsv) on CM-ACC-006 and CM-ACC-009.
 
 ## cap_ids (a reading)
 
@@ -19,12 +19,12 @@ CM-ACC-006 (the store's general settings: DR-CFG-1, DRF-CFG-1, DRF-CFG-2, DRT-CF
 
 - Rows: 1 record, 2 fields, 4 settings, 3 rules, 3 events (DRE-CFG-2 and DRE-CFG-3 added after review), 1 extension point.
 - Class items Shopify alone holds: 0.
-- Extract rows of this record's identifiers (by the source each comes from, a reading): about 1,729, of which 36 are cited; about 1,693 stay in `extract/` at their keys. Most are WooCommerce's options table (576), BigCommerce's control panel configuration (402, most of it staff permissions, which are DR-STO-4's), Salla's settings answers and Zid's OneSignal page. The grain kept relation fields and the settings themselves; the settings' value fields (type, value, default, label) stay at their keys.
+- Extract rows of this record's identifiers (by the source each comes from, a reading): about 1,729, of which 36 are cited; about 1,693 stay in [`extract/`](../../extract) at their keys. Most are WooCommerce's options table (576), BigCommerce's control panel configuration (402, most of it staff permissions, which are DR-STO-4's), Salla's settings answers and Zid's OneSignal page. The grain kept relation fields and the settings themselves; the settings' value fields (type, value, default, label) stay at their keys.
 
 ## Readings, for the review
 
 - **Root types:** Shopify: the settings are fields of `Shop` (DR-STO-2's root type, so not cited again as this record); the cell cites the admin's settings sections (`admin-settings-nav`), a role. Salla: `GET /settings Settings` (slug, type, value), each setting by its slug. Zid: a store setting record (id, namespace `code`, `key`, `value`), as the OneSignal operation states and the store settings answer shows. WooCommerce: a setting (`WC_REST_Setting_Options_Controller`, its id and `group_id`) inside a setting group (`WC_REST_Settings_Controller`). BigCommerce: the Settings V3 resources, one per area. `declared meaning: salla, zid, woocommerce, bigcommerce; role: shopify`, meanings `differ` (one object of fields against a list of keyed settings).
-- **DRF-CFG-1** `declared meaning: zid, woocommerce`, `same`: Zid "Settings namespace code" and WooCommerce "An identifier for the group this setting belongs to." both group a setting. DRF-CFG-1 is open only because WooCommerce is outside this record's role (roles.tsv).
+- **DRF-CFG-1** `declared meaning: zid, woocommerce`, `same`: Zid "Settings namespace code" and WooCommerce "An identifier for the group this setting belongs to." both group a setting. DRF-CFG-1 is open only because WooCommerce is outside this record's role ([roles.tsv](../../roles.tsv)).
 - **DRF-CFG-2** (Salla only): every setting in the settings answer carries `feature`. It is null on the orders settings and on most products settings, and names a feature on nine products settings (`products.show_sku` → `product-show-sku`, `products.default_weight` → `product-default-weight` and seven others, 0316.json). Each named feature is a key of the features map (DR-CFG-3), which lists its plans.
 - **DRT-CFG-1** `declared meaning: shopify; role: zid, woocommerce, bigcommerce`, `same`: Zid's store record has a `timezone` field with no description, WooCommerce's is the WordPress site setting `timezone`, and BigCommerce's stub page names the time zone among the store's global settings without describing it.
 - **DRT-CFG-2** `declared meaning: shopify; role: salla, woocommerce, bigcommerce`, `same`: BigCommerce's description ("Identifies and updates units of measurement settings.") only repeats the resource's name; Salla's is the unit of its default product weight setting, seen in an instance.
@@ -66,7 +66,7 @@ None.
 
 ## Corrections after review
 
-From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
+From [`review/mks-cfg.tsv`](../../review/mks-cfg.tsv); each is listed in [`review/mks-cfg-corrections.tsv`](../../review/mks-cfg-corrections.tsv).
 
 - **DRT-CFG-1:** BigCommerce moved to `role`. Its phrase ("including status, domain, and timezone", 043-docs.bigcommerce.com L9, a 344-byte stub page) names the time zone and describes nothing of it.
 - **DRT-CFG-2:** BigCommerce moved to `role`, since its description only repeats the resource's name. Salla's cell is filled: `products.default_weight`, value `{"unit": "kg", "weight": 0.1}`, 0316.json /data/12, cited at its unit. The earlier note that Salla's units are not held is withdrawn. DRT-CFG-2 is open now, no longer established.
@@ -79,25 +79,25 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Regrouped by the check's new rule:** DRR-CFG-1, WooCommerce to `role` (its items are option names only).
 - Statements left as they were: Storefront Status (040 L32) is DRT-CFG-4's already. Store Profile (040 L25) is the store's identity, DR-STO-2's.
 
 ## Corrections after review: statements passed on (custom data, discounts and the sales channel)
 
-Two statements were passed to this record; each outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+Two statements were passed to this record; each outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
 - **BC-S-0099** (`BC-C-016/boundary/BC-S-0099`, 087 L494), the checkout area's topic, `store/channel/{channel_id}/settings/checkout/updated`: "Fires when checkout settings that affect a specified channel are updated. The corresponding endpoint is Update channel cart settings." No row held it; DRE-CFG-2's delivery terms named its area only. It is now cited in DRE-CFG-2's BigCommerce cell (the topic, its description and its endpoint's name), and the delivery terms say so.
 - **BC-S-0407** (`BC-C-074/boundary/BC-S-0407`, 087 L486), the currency area's topic: DRE-MKS-14 (DR-MKS-1) already holds it whole, the topic and its description, at the same key. Citing it in DRE-CFG-2 would write one platform item in two parts, which the merge refuses. DRE-CFG-2's delivery terms point to DRE-MKS-14.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRE-CFG-1 and DRE-STO-1** each name the other in their text. BigCommerce's `store/information/updated` is described as firing "when changes are made to store settings"; Shopify's `shop/update` is seen in a delivery and named in the CLI's topic list, with no description, on the `Shop` record (DR-STO-2's). They are not joined: a join would be by role only, across two records, and whether to hold them as one row is the coordinator's ruling.
 - **DRT-CFG-6, the store's languages** (added, for CM-MKS-008): Shopify `ShopLocale` ("A locale that's been enabled on a shop.") and `ShopLocale.primary` ("Whether the locale is the default locale for the shop."); Zid `GET /v1/managers/account/store/localization` `StoreLocalizationPresenter.languages` ("List of languages supported by the store.") and `.language` ("Current language configured for the store."); WooCommerce `WC_Email::setup_locale`, whose docblock states "Set the locale to the store locale for customer emails to make sure emails are in the store language." (the statement S02-WC-423 cites the docblock's line, L427; the row cites the function's line, L429, where the check resolves the item). `declared meaning: shopify, zid; role: woocommerce`, `same` (a reading: Shopify and Zid each describe the languages a store offers and its default or current one; WooCommerce holds one store locale, so it joins by role). Salla: `not held` as a store setting; its `supported_languages` is held on the market's scope (DRT-MKS-22), and Salla's extract was searched for languages beyond the scopes and the products' translations. BigCommerce: `not held`; its locales are per channel (DRT-MKS-22, DRE-MKS-11 to DRE-MKS-13). Zid's operation description, "Retrieves the store's supported languages and currencies", is DRT-PAY-8's cell; this row cites the operation's response fields instead, at their own keys.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-TAX-001`: held by DRT-CFG-3 (Q3 rows TAX-01).
 - `CM-NTF-001`: held by DRT-CFG-6 (Q3 rows NTF-02).

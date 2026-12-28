@@ -2,9 +2,9 @@
 
 First pass. Phase A2 has not run, so no `a2.tsv` was read and no row was revisited.
 
-Read: this brief; the five platforms' `statements.tsv`, `terms.tsv`, `absences.tsv` and `gaps.tsv`; `kinds.tsv`. No `notes.md` file and no `note` column was read. `citations.tsv` was not needed.
+Read: this brief; the five platforms' `statements.tsv`, `terms.tsv`, `absences.tsv` and `gaps.tsv`; [`kinds.tsv`](kinds.tsv). No `notes.md` file and no `note` column was read. `citations.tsv` was not needed.
 
-Result: 23 variation points, 10 under (a), 3 under (b) and 10 under (c), within rule 7's limit of 25. There are 531 variant rows: 491 answers, 2 `absent`, 28 `gap` and 10 `not covered`. `method/check_subject.py` reports no issue.
+Result: 23 variation points, 10 under (a), 3 under (b) and 10 under (c), within rule 7's limit of 25. There are 531 variant rows: 491 answers, 2 `absent`, 28 `gap` and 10 `not covered`. [`method/check_subject.py`](../../../method/check_subject.py) reports no issue.
 
 ## Merges
 
@@ -565,7 +565,7 @@ Read: BigCommerce's new statements and terms; its `a2.tsv` as it now reads; its 
 
 # After the independent review
 
-This pass applies the coordinator's ruling on `answers` (17 October 2026, now in the brief's rule 4) to every row of `variants.tsv`, with the review's findings 25, 26, 27, 8 and 16 (`review.md`). It also copies the new kinds from finding 28. No variation point was added, split or merged.
+This pass applies the coordinator's ruling on `answers` (17 October 2026, now in the brief's rule 4) to every row of [`variants.tsv`](variants.tsv), with the review's findings 25, 26, 27, 8 and 16 ([`review.md`](review.md)). It also copies the new kinds from finding 28. No variation point was added, split or merged.
 
 ## How the ruling was applied
 
@@ -723,7 +723,7 @@ The 11 named in the earlier sections stay as they were. Finding 24 noted that S0
 
 ## Kinds (finding 28)
 
-The checker rewrote `kinds.tsv`. 32 rows had `stated` (S01-V-158 had `official page;stated`) and now copy `official page`:
+The checker rewrote [`kinds.tsv`](kinds.tsv). 32 rows had `stated` (S01-V-158 had `official page;stated`) and now copy `official page`:
 - S01-V-087, S01-V-109, S01-V-147, S01-V-148, S01-V-158, S01-V-220;
 - S01-V-255, S01-V-257, S01-V-258, S01-V-275, S01-V-307;
 - S01-V-422, S01-V-423, S01-V-436, S01-V-472, S01-V-495, S01-V-504;
@@ -744,11 +744,11 @@ S01-VP-05 has one more statement for an answer it already had (S01-V-106). S01-V
 
 There are 616 rows: 578 answers, 35 `gap`, 2 `absent` and 1 `not covered`.
 
-`s01-check-b4` reports no error in `variants.tsv` or `variation-points.tsv`. Its review line lists the 36 statements under no variation point, all named in these notes.
+`s01-check-b4` reports no error in [`variants.tsv`](variants.tsv) or [`variation-points.tsv`](variation-points.tsv). Its review line lists the 36 statements under no variation point, all named in these notes.
 
-Its errors are all in `yemen-marks.tsv`, phase D's file, which this pass does not change:
+Its errors are all in [`yemen-marks.tsv`](yemen-marks.tsv), phase D's file, which this pass does not change:
 - Six marks for S01-VP-01 (YC-00, YC-120 to YC-123 and YC-155) name the removed S01-V-024.
-- The other 51 errors say a variation point has no mark for a case in `studies/yemen-cases/cases.tsv`, which another session rebuilt during this pass.
+- The other 51 errors say a variation point has no mark for a case in [`studies/yemen-cases/cases.tsv`](../../yemen-cases/cases.tsv), which another session rebuilt during this pass.
 
 ## Problems with the ruling
 
@@ -796,10 +796,10 @@ S01-V-601 (S01-VP-19) now also holds S01-SA-126 and S01-SA-125, which take the s
 
 **Under no variation point:** 40 statements. New since the section above: S01-SA-120, S01-SA-121, S01-SA-123, S01-WC-080, S01-ZD-059 and S01-ZD-064, for the reasons given under "Removed". S01-SA-125 and S01-SA-171 are placed again.
 
-**Result:** 613 rows: 575 answers, 35 `gap`, 2 `absent` and 1 `not covered`. `s01-check-b5` reports no error in `variants.tsv` or `variation-points.tsv`. Its 70 errors are in `yemen-marks.tsv`, phase D's file:
+**Result:** 613 rows: 575 answers, 35 `gap`, 2 `absent` and 1 `not covered`. `s01-check-b5` reports no error in [`variants.tsv`](variants.tsv) or [`variation-points.tsv`](variation-points.tsv). Its 70 errors are in [`yemen-marks.tsv`](yemen-marks.tsv), phase D's file:
 - 6 marks for S01-VP-01 name the removed S01-V-024;
 - 13 marks for S01-VP-11 name the removed S01-V-194;
-- 51 are for cases of the rebuilt `cases.tsv`.
+- 51 are for cases of the rebuilt [`cases.tsv`](../../yemen-cases/cases.tsv).
 
 # Salla follow-up on S01-VP-06, after Salla's A2 and A3
 

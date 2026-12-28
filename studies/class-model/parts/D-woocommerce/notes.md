@@ -1,7 +1,7 @@
 # D-woocommerce: notes
 
 WooCommerce's concerns of domain D, mapped onto the model D-anchor built. The part runs in two batches. Read through
-`class_slice.py` only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search`,
+[`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search`,
 `candidates` and `homonyms`. Searches are in English, WooCommerce's only language in the concern map. Every placement
 below is a reading of the statements cited.
 
@@ -32,7 +32,7 @@ WC-C-105, which lands in CM-MKT-021.
 **New capability: CM-MKT-022, abandoned cart and order recovery.** WooCommerce gives it a Marketplace category of its
 own, Extensions > Conversion > Recovering orders (WC-S-0719). That is an app category, the dry run's test for a
 capability. Nothing in the model held it: Shopify's abandoned checkouts (SH-C-050) and Salla's abandoned carts (SA-C-048)
-are domain C in scope.tsv. Both name D under `also`, and both have a recovery part: Shopify's plan includes "abandoned
+are domain C in [scope.tsv](../../scope.tsv). Both name D under `also`, and both have a recovery part: Shopify's plan includes "abandoned
 cart recovery features" (SH-S-7224), and Salla's plan line استهداف السلات المتروكة sends reminder messages to customers
 who left a cart (SA-S-2099), at the link /marketing/carts (SA-S-1814). The back-fill may cite them in CM-MKT-022's Shopify
 and Salla cells. The capability rests on a category name: no WooCommerce statement held says what recovering an order
@@ -117,7 +117,7 @@ upsells and cross-sells, and the other two concerns are domain C's.
   - Google for WooCommerce's sync to Google Merchant Center (WC-S-5492, WC-S-5494): product feeds. D-anchor left them to
     domain E (its notes: "Product feeds stay out of this model").
 
-  scope.tsv gives WC-C-110 no `also`, so domain E can't cite these without a flag. The coordinator may add E to WC-C-110's
+  [scope.tsv](../../scope.tsv) gives WC-C-110 no `also`, so domain E can't cite these without a flag. The coordinator may add E to WC-C-110's
   `also`.
 - **WC-C-103:** the B2B payments category is WC-C-005's (WC-S-0710, domain C) and is not cited. The setting Enable B2B
   Transactions, which forces checkout with a VAT number (WC-S-5463), is WC-C-118's (domain C) and is not cited either.
@@ -161,7 +161,7 @@ concern:
 | U-078 | joined:CM-LOY-004 (twice) |
 | U-083 | two apart |
 
-- **U-083,** which F-anchor's notes left to domain D, is apart for both WC-C-110 and WC-C-113: scope.tsv gives Shopify
+- **U-083,** which F-anchor's notes left to domain D, is apart for both WC-C-110 and WC-C-113: [scope.tsv](../../scope.tsv) gives Shopify
   Flow (SH-C-151) domain F, without D under `also`.
 - **U-001's** two joins are on CM-MKT-022, which this batch adds. They hold once the back-fill writes Shopify's and
   Salla's cells from SH-C-050 and SA-C-048 (the checker's two flags).
@@ -335,7 +335,7 @@ All five joined existing capabilities, and none made a new one.
 
 The whole part's final check: `0 problems, 40 flags for the reviewer`.
 
-- **cells.tsv line 61, CM-ANL-006, `core` resting only on boundary statements.** These are WooCommerce's own REST
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/0b939f444d806bff58843b53c01fca1e5b0df363/studies/class-model/parts/D-woocommerce/cells.tsv?plain=1#L61) line 61, CM-ANL-006, `core` resting only on boundary statements.** These are WooCommerce's own REST
   resources for its own reports. WC-S-0679 says the API allows you to view all types of reports. That is the dry run's
   convention for `core`.
 - **`none-held` with matching statements:** each hit was read, and each cell's `reading` names what it is.

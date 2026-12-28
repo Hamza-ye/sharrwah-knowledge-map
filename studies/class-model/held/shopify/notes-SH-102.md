@@ -2,7 +2,7 @@
 
 **What the batch is.** All 203 entries of Shopify's `tracking-carriers`: the options of the tracking carrier field on the return form (`capture-plus@return-form`), each a carrier's label and its value (`gid://shopify/TrackingCarrier/<handle>`), the last one Other.
 
-**How it was placed.** The coordinator placed it by script (`method/held_tracking_carriers.py`), not by an agent, in the re-plan of 31 October (method report, section 18).
+**How it was placed.** The coordinator placed it by script ([`method/held_tracking_carriers.py`](../../../../method/held_tracking_carriers.py)), not by an agent, in the re-plan of 31 October (method report, section 18).
 - **The list is already a cell's:** CM-SHP-017, shipment tracking, 'the carriers it can name', cites the platform's value list Tracking carriers, 204 options, as a whole (SH-I-2095).
 - **So each option takes the list's line** (M-6): CM-SHP-017 `core`, its label the term and the carrier its filler. Other names no carrier, so it has no filler.
 - A carrier the list names is not placed on CM-SHP-015 (the carriers a store ships with): the field names the carriers the tracking can name, and the ruling after SA-41 gives a thing a list names no line of its own.

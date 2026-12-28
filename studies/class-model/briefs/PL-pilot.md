@@ -4,7 +4,7 @@
 
 **What the pilot decides:** whether these forms and this reading hold on real rows, and what a row costs. It is a test, never part of the model: "it runs on its own branch (`pilot/<record>`), never merged" ([STATE][S-pilot]).
 
-An unmarked sentence is a fact with its source or command. *A reading* and *an assumption* are marked. Counts are at `6d9f54b0`.
+An unmarked sentence is a fact with its source or command. *A reading* and *an assumption* are marked. Counts are at [`6d9f54b0`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6d9f54b0a8454c37646fae295e755dc52ead20d8).
 
 ## 1. The steps
 
@@ -18,13 +18,13 @@ An unmarked sentence is a fact with its source or command. *A reading* and *an a
 | 5 | **R** | the review, the expected sets, the links' verdicts | R |
 | 6 | the file's own agent, then **R** | one round of corrections; R again, on what they changed; the checks again | R |
 | 7 | **Q** | six questions, from the documents alone | Q |
-| 8 | the coordinator | findings to `findings.tsv`, measures to `STATE.md`, the report to the founder | |
+| 8 | the coordinator | findings to [`findings.tsv`](../findings.tsv), measures to [`STATE.md`](../../../STATE.md), the report to the founder | |
 
-Each runs at `high` or above, at most four at once ([PLAN][P-effort]). The pilot's folder is `studies/class-model/pilot/DR-INV-1/`. `migration/frame` is made from `main` and receives the design, the scripts and the tests; `pilot/DR-INV-1` is made from it. **`studies/class-model/domain/` is never written,** and the coordinator checks before each commit that it equals `main`'s.
+Each runs at `high` or above, at most four at once ([PLAN][P-effort]). The pilot's folder is `studies/class-model/pilot/DR-INV-1/`. `migration/frame` is made from `main` and receives the design, the scripts and the tests; `pilot/DR-INV-1` is made from it. **[`studies/class-model/domain/`](../domain) is never written,** and the coordinator checks before each commit that it equals `main`'s.
 
 ## 2. The record: DR-INV-1, the stock of an item at a place
 
-Chosen by `python3 -I method/pilot_select.py --measures`, which prints this section's numbers.
+Chosen by [`python3 -I method/pilot_select.py --measures`](../../../method/pilot_select.py), which prints this section's numbers.
 
 **The conditions.** Seven come from the adopted checks and the review that carries terms into this brief ([m6][m6]): a relation, two states, an event that moves one of them, an actor row, a capability with a parent, a row whose meanings differ, and a row Shopify is not shown to hold. The eighth is this brief's own: no row that rests on a suspect source. 10 of the 51 records meet all of them.
 
@@ -41,7 +41,7 @@ Chosen by `python3 -I method/pilot_select.py --measures`, which prints this sect
 - **Two readings decide it.** Without the actor condition the choice is DR-INV-2, the location, which this brief first took: its page would have had no People ([PL-12][insp]). DR-ORD-7, the draft order, stands nearer the medians (9th) and is out only because its events are created, updated and deleted, read as moving none of its three states.
 - **The conditions were first written after a look at the ranking.**
 - **It is light on relations:** three of its own, and few that point at it.
-- **STATE.md's candidate, DR-ORD-10, does not hold.** No command for its measure was kept, it stands between 8th and 38th over those orders, and it has no states.
+- **[STATE.md](../../../STATE.md)'s candidate, DR-ORD-10, does not hold.** No command for its measure was kept, it stands between 8th and 38th over those orders, and it has no states.
 
 **The capability** is CM-INV-001, inventory tracking, with the two beneath it that this record serves: CM-INV-004 (low stock) and CM-INV-008 (stock held for unpaid orders). Two other records serve CM-INV-001 (DR-INV-3 and DR-INV-4), so its page shows what a page looks like while some of its records are not restated. The record's fourth capability, notifications (CM-NTF-001), belongs to another area.
 
@@ -68,7 +68,7 @@ Every product, its clause and its check are in **D, section 9**. PL-acceptance s
 
 ## 4. What the checks can't judge, measured beside them
 
-- **Can a newcomer use the documents** ([VM-12.D3][F-D3], in part): Q answers six questions, fixed by the inspector before the run (`pilot-cold-read.md`). Fewer than five right is a failure (section 6). *That the model grows easily is not claimed.*
+- **Can a newcomer use the documents** ([VM-12.D3][F-D3], in part): Q answers six questions, fixed by the inspector before the run ([`pilot-cold-read.md`](../pilot-cold-read.md)). Fewer than five right is a failure (section 6). *That the model grows easily is not claimed.*
 - **What the trace costs to keep** ([m8][m8]): links a need; links made suspect by each change of L2; R's requests to clear them.
 - **Fits by region** ([VM-12.D1][F-D1]): how many needs used `region`. If none, it is reported as not tested.
 
@@ -82,7 +82,7 @@ Every product, its clause and its check are in **D, section 9**. PL-acceptance s
 
 ## 6. Ready, and finished
 
-**Before step 1,** each checked, with its result in `STATE.md`:
+**Before step 1,** each checked, with its result in [`STATE.md`](../../../STATE.md):
 - the inspection has no open stop, and the founder has said go;
 - the hooks path is set, and the five checks pass at HEAD;
 - the Shopify extract and index are built by `method/sh_access.py build`, and its `coverage` passes. A new container starts without them, and the build takes about 5 minutes and 7 GB;
@@ -127,7 +127,7 @@ Where two apply, the lower one in the table holds.
 | **Total** | | **47 to 115** |
 | Only if the layers are sharpened | up to 62 needs again | 6.8 to 12.4 more |
 
-- **It stops** at 115 million, or 128 with a sharpening. After A's first 10 rows `method/count_tokens.py` measures the row's cost; above 200 thousand, the run stops and comes back ([PLAN][P-stop]).
+- **It stops** at 115 million, or 128 with a sharpening. After A's first 10 rows [`method/count_tokens.py`](../../../method/count_tokens.py) measures the row's cost; above 200 thousand, the run stops and comes back ([PLAN][P-stop]).
 - **Other costs:** of the founder's attention, one go and one report; captures, none; running time, not estimated, since no unit was measured. If the design fails here, what is redone is two scripts and one record; after the migration it would be 1,960 rows.
 - **Routes weighed:** *scripts first:* links, checks and views are scripts; restating and fitting can't be. *Without the 25 extra rows:* 5.5 to 10 million less, but the plan's measure would rest on one record. *One reader:* cheaper, and it removes that measure. Both are weaker, so refused. *All three records of CM-INV-001:* it would test a whole capability, for 49 more rows, more than double the reading; the migration's first part can test that instead.
 

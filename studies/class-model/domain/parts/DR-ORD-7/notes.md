@@ -39,14 +39,14 @@ CM-ORD-005 (orders the merchant creates).
 
 - Rows of these answers, rows whose status is open: DRF-ORD-85, DRF-ORD-89, DRF-ORD-90, DRF-ORD-91, DRF-ORD-92, DRF-ORD-94, DRS-ORD-46, DRS-ORD-47, DRE-ORD-25, DRE-ORD-26, DRE-ORD-27, DRR-ORD-26, DRR-ORD-27, DRR-ORD-28, DRR-ORD-29, DRA-ORD-11, DRA-ORD-12, DRA-ORD-15.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - Question 2 no longer reads the draft status enum as a sequence; it names the one stated move (DRR-ORD-26).
 - DRA-ORD-15 added: Shopify's automation app sends a draft order's invoice (`SH-E-8e058f0b`), the review's missed item.
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-ORD-87 and DRF-ORD-88: WooCommerce `draft_order`, absent, established to varies. Salla stays `not held`: its draft is the order in the Draft status, whose customer and lines are DRF-ORD-34's and DRF-ORD-33's keys.
 - Label rule: DRF-ORD-86 Shopify moves to `role`.

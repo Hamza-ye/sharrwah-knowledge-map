@@ -1,14 +1,14 @@
-# DR-CFG-2, the plan and its limits (part CFG, run sheet `DR-run-cfg.md`)
+# DR-CFG-2, the plan and its limits (part CFG, run sheet [`DR-run-cfg.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cfg.md))
 
 ## Identifiers used
 
-From `select/cfg.tsv`, part CFG, the rows whose `named_in` begins with DR-CFG-2:
-- Shopify `admin-graphql-schema/2026-10:ShopPlan` and `:ShopResourceLimits` (with `Shop.plan`, `Shop.resourceLimits`, `Shop.entitlements`); the lists `plan-feature-set/admin.shopify.com@2026-09-21_2026-10-27`, `billing-plans/2jiwxs-gr`, `dev-store-plans/org-239421532@store-create`, `shop-request-details/capture-grow` and `capture-advanced`.
+From [`select/cfg.tsv`](../../select/cfg.tsv), part CFG, the rows whose `named_in` begins with DR-CFG-2:
+- Shopify `admin-graphql-schema/2026-10:ShopPlan` and `:ShopResourceLimits` (with `Shop.plan`, `Shop.resourceLimits`, `Shop.entitlements`); the lists [`plan-feature-set/admin.shopify.com@2026-09-21_2026-10-27`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/plan-feature-set/admin.shopify.com@2026-09-21_2026-10-27), [`billing-plans/2jiwxs-gr`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/billing-plans/2jiwxs-gr), [`dev-store-plans/org-239421532@store-create`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-store-plans/org-239421532@store-create), [`shop-request-details/capture-grow`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/shop-request-details/capture-grow) and `capture-advanced`.
 - Salla the answers `GET api.salla.dev/admin/v2/settings-center/settings/plan` and `.../marketplace/plans`; the list `com-plans-comparison`.
 - Zid the answers `GET hermod.zid.sa/v1/managers/purchasables/core-packages/packages`, `.../store/license` (an empty payload in the store seen), the profile answer within `user.store.subscription` (its policies_v2 left out by the selection); the list `zid/store-plan-policies`.
 - BigCommerce the list `plan-comparison`; the page `rest/admin/management/store-information/v2.md` (its extract holds only its heading); from `controlpanel/config` (selected for DR-CFG-1), its `plan_level`, `is_trial` and `trial_days_remaining`.
 - WooCommerce: none selected for this record.
-- Statements of `select/cfg-CFG-statements.tsv` on CM-PLN-001, CM-PLN-002 and CM-API-005.
+- Statements of [`select/cfg-CFG-statements.tsv`](../../select/cfg-CFG-statements.tsv) on CM-PLN-001, CM-PLN-002 and CM-API-005.
 
 ## cap_ids (a reading)
 
@@ -58,7 +58,7 @@ CM-PLN-001 (the plans: DR-CFG-2, DRF-CFG-3, DRF-CFG-4, DRF-CFG-7, DRS-CFG-1, DRS
 
 ## Corrections after review
 
-From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
+From [`review/mks-cfg.tsv`](../../review/mks-cfg.tsv); each is listed in [`review/mks-cfg-corrections.tsv`](../../review/mks-cfg-corrections.tsv).
 
 - **DRF-CFG-4:** the located-us answer of the admin's comparison is now cited beside the $27 one (features.jsonl, at `raw/runs/20261027T175456Z-journey-signup-located-us/.../7bd0c74d….json#/data/planFeatureSet/0/features/0`: Basic "$39 USD/mo"). The run's 33 captures from 29 September to 7 October 2026 answer $27 and the one located-us capture answers $39. Shopify's cell and the shape say that the admin's price is answered per store. `meanings` is `same`, and the row is inferred, not disputed. The earlier sentence "both are cited" was wrong: the located-us answer had not been cited.
 - **DRS-CFG-2:** Shopify moved to `role`, and its cell says Paused is a plan name in a list of plan names. With one declared holder, DRS-CFG-2 is open, no longer established.
@@ -70,10 +70,10 @@ From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **New row:** DRS-CFG-6, a change of the store's plan, from BigCommerce's Powered By (beta) operation "Create Store Plan Change" (096 L1013); who changes it is not stated.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRR-CFG-13** (added, for CM-API-005): WooCommerce's Store API rate limiting "is available for Store API endpoints. This is optional and disabled by default." (`WC-C-031/where/WC-S-5358`). It is not set by a plan, so WooCommerce stays `not held` in DRR-CFG-6 and DRR-CFG-7. WooCommerce alone; the page's default numbers (25 requests in 10 seconds, L22) were not selected as statements and are left at their key.

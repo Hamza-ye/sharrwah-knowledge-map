@@ -1,6 +1,6 @@
 # Q3's check, batch Q-04: checkout, orders and tax (17 rows)
 
-Rows: km:CHK-01 to CHK-06, km:ORD-01 to ORD-07, km:TAX-01 to TAX-04. The check is in `check-Q-04.tsv`; `q3.py check` prints "17 of 17 rows placed; 0 problems".
+Rows: km:CHK-01 to CHK-06, km:ORD-01 to ORD-07, km:TAX-01 to TAX-04. The check is in [`check-Q-04.tsv`](check-Q-04.tsv); `q3.py check` prints "17 of 17 rows placed; 0 problems".
 
 Counts: 14 covered, 3 partly (CHK-02 with a held rest, CHK-06 and TAX-04 with a rest beyond the class), no whole-row miss, none unclear.
 

@@ -1,37 +1,37 @@
 # Review of `sto` and `ext` (EXT-B): notes
 
-The independent review of the store's part and of the app installation, read together as route B pairs them. It was made under `briefs/DR-review.md` against the worktree at `76f2ad30`. The findings are in `review/sto-ext.tsv`, one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
+The independent review of the store's part and of the app installation, read together as route B pairs them. It was made under [`briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md) against the worktree at [`76f2ad30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/76f2ad3071288e693882c89baad5206aa2022d72). The findings are in [`review/sto-ext.tsv`](sto-ext.tsv), one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
 
 ## What was reviewed
 
-- **`sto`, run sheet `DR-run-sto.md`:**
+- **`sto`, run sheet [`DR-run-sto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-sto.md):**
   - DR-STO-1: the store run's two rows, DRF-STO-36 and DRF-STO-37, and its section of `notes.md`. Money's rows were not re-reviewed. Its established rows were checked only against the role rule (below).
-  - DR-STO-2 to DR-STO-5: whole, with DR-STO-2's `references.tsv`.
-- **`ext`, run sheet `DR-run-ext.md`:** DR-EXT-4 and DR-EXT-5, whole, with DR-EXT-5's `references.tsv`.
-- **The axes:** the 20 rows of `references.tsv` in DR-STO-2 (10), DR-EXT-5 (5) and DR-MKS-1 (5).
+  - DR-STO-2 to DR-STO-5: whole, with DR-STO-2's [`references.tsv`](../references.tsv).
+- **`ext`, run sheet [`DR-run-ext.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ext.md):** DR-EXT-4 and DR-EXT-5, whole, with DR-EXT-5's [`references.tsv`](../references.tsv).
+- **The axes:** the 20 rows of [`references.tsv`](../references.tsv) in DR-STO-2 (10), DR-EXT-5 (5) and DR-MKS-1 (5).
 
 ## What was read
 
 - **The rules:**
-  - `briefs/DR-domain.md`;
-  - `briefs/DR-run-sto.md` and `briefs/DR-run-ext.md`;
-  - `briefs/DR-domain-design.md`, section 3;
-  - `parts/_template/EXAMPLE.md`;
-  - `roles.tsv`.
+  - [`briefs/DR-domain.md`](../../briefs/DR-domain.md);
+  - [`briefs/DR-run-sto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-sto.md) and [`briefs/DR-run-ext.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ext.md);
+  - [`briefs/DR-domain-design.md`](../../briefs/DR-domain-design.md#3-what-a-row-holds), section 3;
+  - [`parts/_template/EXAMPLE.md`](../parts/_template/EXAMPLE.md);
+  - [`roles.tsv`](../roles.tsv).
 - **The rows:** every file and `notes.md` of the seven folders. The merged files were read for the computed status.
 - **The evidence, through the rows' keys:**
   - `method/domain_extract.py --show sto --part-name STO`: 3,549 rows;
   - `method/domain_extract.py --show ext --part-name EXT-B`: 2,329 rows;
   - `extract/<platform>.tsv`;
   - `select/sto-STO-*` and `select/ext-EXT-B-*`;
-  - `matrix.tsv`.
+  - [`matrix.tsv`](../matrix.tsv).
 - **Sources read at their keys:**
-  - observed-sa `ef100c5d`: Salla's permission groups;
-  - observed-sa `b0bd0b16`: the help-centre article behind Salla's extension locus;
-  - other-product-class `0d79b794`: Zid's profile answer (`c9cbd4a4…json`, the permissions' own `description`) and the grouped-permissions answer;
+  - observed-sa [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6): Salla's permission groups;
+  - observed-sa [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96): the help-centre article behind Salla's extension locus;
+  - other-product-class [`0d79b794`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4): Zid's profile answer (`c9cbd4a4…json`, the permissions' own `description`) and the grouped-permissions answer;
   - sharrwah-knowledge-map:
     - BigCommerce's `091-docs.bigcommerce.com` (the OAuth scope tables) and `001-docs.bigcommerce.com`;
-    - Zid's API reference pages under `20261012T045101Z-q1-zid-sources`, among them 003 (User Roles and Permissions);
+    - Zid's API reference pages under [`20261012T045101Z-q1-zid-sources`](../../../../evidence/product-class/runs/20261012T045101Z-q1-zid-sources), among them 003 (User Roles and Permissions);
     - the market-scope and tenancy lines the axes cite.
 - **The tools:**
   - `method/check_domain.py --part` ran on all seven folders, with 0 problems each. Its one note is DR-STO-1's statement shared with DR-MKS-1.
@@ -102,7 +102,7 @@ The independent review of the store's part and of the app installation, read tog
 
 ## The role rule
 
-The rule is in `roles.tsv`: STO and DR-EXT-5 are a platform-operated service's, and WooCommerce counts only on WooPayments evidence.
+The rule is in [`roles.tsv`](../roles.tsv): STO and DR-EXT-5 are a platform-operated service's, and WooCommerce counts only on WooPayments evidence.
 
 - **The 36 established rows of these hubs were checked:**
   - DR-STO-2, DR-STO-3 and DR-STO-1's DRR-STO-1 and DRA-STO-4;
@@ -117,7 +117,7 @@ The rule is in `roles.tsv`: STO and DR-EXT-5 are a platform-operated service's, 
 
 | Platform | Where the list is | Scopes held | In any actor row | Gate this round's records, not written |
 | --- | --- | --- | --- | --- |
-| Salla | STO's extract: `structures/salla/portal-app-scopes/partner@en` (24 areas) | 48 | 16 | 18 (6 in carts, shippings and special offers, which no Salla cell holds; `orders.read_write`; the rest `read_write` or `read` variants of areas held) |
+| Salla | STO's extract: [`structures/salla/portal-app-scopes/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-app-scopes/partner@en) (24 areas) | 48 | 16 | 18 (6 in carts, shippings and special offers, which no Salla cell holds; `orders.read_write`; the rest `read_write` or `read` variants of areas held) |
 | BigCommerce | matrix: `091-docs.bigcommerce.com` (`api-accounts.md`), L196–L271; STO's extract holds its 6 account rows from `001-docs.bigcommerce.com` | 60 | 11 | 32 (carts, checkouts, fulfilments, pickup methods, marketing, B2B companies, storefront tokens, the modify variants, and the account scopes on users, stores, apps and subscriptions), besides 4 payment scopes that are money's |
 | Zid | no list: each API reference page states its operation's scopes; STO's extract holds 3 (pages 012, 049, 060) | 35 distinct keys | 6 | 24 (products, orders, customers, categories, inventories, abandoned carts, coupons and bundle offers, VAT, store details, business, identity, customer wallet); 5 others (loyalty, push notifications, countries) |
 

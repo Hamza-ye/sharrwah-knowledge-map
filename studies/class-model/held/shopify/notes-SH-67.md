@@ -2,8 +2,8 @@
 
 ## What I read
 
-- The brief (`briefs/H-held.md`), the structure's digest (`held/rules/editions-page-data.md`, section 6 included) and the last section of `held/review-H-rulings.md`.
-- observed-sh at `3cae5171c`: `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `shopify/editions` and `shopify/editions-page-data`, and the selection rows. The evidence map's Shopify part and its faults; B-extent's "Cells and evidence" and "Conventions from the dry run".
+- The brief ([`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)), the structure's digest ([`held/rules/editions-page-data.md`](../rules/editions-page-data.md#6-rules-added-since-the-digest-as-the-coordinator-kept-them), section 6 included) and the last section of [`held/review-H-rulings.md`](../review-H-rulings.md).
+- observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4): [`README.md`](../../../../README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), the register's rows for [`shopify/editions`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions) and [`shopify/editions-page-data`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data), and the selection rows. The evidence map's Shopify part and its faults; B-extent's "Cells and evidence" and "Conventions from the dry run".
 - Earlier batches' notes, only where the digest sends a case:
   - SH-66, its rules E135 to E144 and the coordinator's check, since my Developer cards repeat its merchant cards;
   - SH-62's E102 (Shop's own features), SH-61's E94 and SH-64's E117 (Managed Markets lists), SH-58's E67 (an API's field).
@@ -16,8 +16,8 @@
   - App versions (SH-E-9e317cee, SH-E-db88ed0f), nested cart lines (SH-E-8953e070), Dev MCP (SH-E-cefadf35, SH-E-e66eb919, SH-E-d1b018d2);
   - Shopify Tax (SH-E-29144b11, SH-E-b0925063), address autocomplete (SH-E-4969a4d9) and Admin languages.
 - Twins named in the prompt: SH-66's 'Shopify AI Toolkit' (SH-E-80bdfc5c) and 'WhatsApp marketing consent' (SH-E-aa06fc7c).
-- One linked page, where the card left the support open (R47.6): the Help Center's USDC page, held at observed-sh `structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`, lines 201 to 205 (the card links `…/shopify-payments/usdc-payments`, which `held_index.py` doesn't hold).
-- For the new things' places only: observed-sh `structures/shopify/admin-router/items.jsonl`, lines 358 and 1178.
+- One linked page, where the card left the support open (R47.6): the Help Center's USDC page, held at observed-sh [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md?plain=1#L201-L205), lines 201 to 205 (the card links `…/shopify-payments/usdc-payments`, which [`held_index.py`](../../../../method/held_index.py) doesn't hold).
+- For the new things' places only: observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L358), lines 358 and 1178.
 - `earlier` printed no earlier line for any of the 99 entries. The twins are cards in other words (E61, E79). I found the ones inside this batch by reading it: 16 and 72, 19 and 83, 35 and 73.
 
 ## Counts
@@ -34,12 +34,12 @@
 Both are names earlier batches gave, kept as they wrote them. The Editions are English only, so no Arabic name is held. Each has a place of its own, so each line takes the support of what the platform does (rule 22): `core`.
 
 - **Tipping** (SH-50's name): SH-E-0f6f1cd5, 'Collect tips' in the Shopify app's Quick Sale.
-  - **Its place of its own:** the admin router's anchor `{"title":"Tipping","path":"tipping"}` in the route `checkout-settings:index`, section Checkout (observed-sh `structures/shopify/admin-router/items.jsonl`, line 358). B-extent counts an anchor with its own title and path as a place of its own.
+  - **Its place of its own:** the admin router's anchor `{"title":"Tipping","path":"tipping"}` in the route `checkout-settings:index`, section Checkout (observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L358), line 358). B-extent counts an anchor with its own title and path as a place of its own.
   - **Proposed:** SH-50's domain E, POS, under CM-POS-001 (SH-50's notes, line 191). That anchor puts tipping in the checkout too, so CM-CHK-001 is a candidate parent. The coordinator decides with SH-50's entries.
   - **Searched:** tipping; tips. No capability holds them.
 - **Admin languages** (SH-34's name on Shopify): SH-E-5d78ff45, the Dev Dashboard's UI and navigation 'in your preferred language'.
   - It is the one new thing across the platforms, the admin's or a portal's own interface language (the ruling after SA-49). The digest calls it `العربية / English`; Shopify's lines name it `new:Admin languages` (SH-E-c4c8d76b, SH-E-19b0178e), and I kept that name.
-  - **A place of its own on Shopify:** the admin route `accountLanguage:redirect` at `settings/account_language`, 'Account language', section Settings (`admin-router/items.jsonl`, line 1178). It only redirects, so its target governs (the ruling after SH-8). This is a lead, not a placement.
+  - **A place of its own on Shopify:** the admin route `accountLanguage:redirect` at `settings/account_language`, 'Account language', section Settings ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L1178), line 1178). It only redirects, so its target governs (the ruling after SH-8). This is a lead, not a placement.
   - **Proposed:** domain A, the account. The Dev Dashboard's language is a partner's, under CM-PTN-001.
 
 ## Rules I followed that the digest doesn't hold (from E145)
@@ -79,7 +79,7 @@ Both are names earlier batches gave, kept as they wrote them. The Editions are E
   - **The doubt:** the card defines it as apps sending their own events to Shopify to watch their performance in the Dev Dashboard. CM-APP-004's thing is the platform notifying an app of its lifecycle, and its note reads SH-I-0075 as the Partner API's.
   - **What would settle it:** the API reference's page for App Events API, not read. If SH-I-0075 is this new API, CM-APP-004's reading of it needs correcting, and the entry is a new thing ('App Events API', domain F, under CM-PTN-001 or CM-APP-001).
 - **SH-E-a833fd34, card testing blocked by Shopify Payments.** It is on CM-ORD-006, fraud analysis, the nearest capability. No capability holds a payment service's blocking of fraud at the transaction. The decision would be whether to make one, or to keep fraud analysis broad.
-- **SH-E-5cae98ba, Shop skill.** 'approve purchases through' Shop is on CM-CHN-002 `own-service`, since the link is Shop's (`www.shopify.com/shop`). If Shop's approval is Shop Pay, it is CM-PAY-014 `own-service`, as SH-47's twin had Shop Pay. Shop's help on the skill (`shop.app/skill`, not read) would settle it.
+- **SH-E-5cae98ba, Shop skill.** 'approve purchases through' Shop is on CM-CHN-002 `own-service`, since the link is Shop's ([`www.shopify.com/shop`](https://www.shopify.com/shop)). If Shop's approval is Shop Pay, it is CM-PAY-014 `own-service`, as SH-47's twin had Shop Pay. Shop's help on the skill ([`shop.app/skill`](https://shop.app/skill), not read) would settle it.
 - **SH-E-dd71d54a, Shop's 'Personalized search'.** Its CM-AIA-005 line reads 'through conversation' as AI, which the card doesn't name.
 - **SH-E-dd0966ca, demand indicators.** CM-SUP-003 or a new thing: a definition of social proof, which no held statement gives.
 - **SH-E-ad43b9bb, Shop to the retail store.** I placed no POS line for 'your retail store', since the card doesn't name POS (a lead).
@@ -121,10 +121,10 @@ Each stands, read against its sources:
 
 ## For the second stage
 
-- **What the USDC help page states that no entry holds** (observed-sh `structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`):
+- **What the USDC help page states that no entry holds** (observed-sh [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md)):
   - line 203: 'A gift icon is displayed next to the USDC payment option at checkout to indicate that cashback is available.';
   - line 205: 'Cashback is distributed automatically to your customer's connected crypto wallet on Base 30 days after their purchase. Cashback rewards are capped at 100 USDC per transaction.' This is a quality of CM-PAY-018 if a statement is read for it.
-- **What the admin router holds that this batch's entries don't:** the route 'Account language' at `settings/account_language` (`admin-router/items.jsonl`, line 1178), a lead for the interface language's new thing; and the anchor Tipping in the checkout settings (line 358).
+- **What the admin router holds that this batch's entries don't:** the route 'Account language' at `settings/account_language` ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L1178), line 1178), a lead for the interface language's new thing; and the anchor Tipping in the checkout settings (line 358).
 
 ## The structure against its source
 

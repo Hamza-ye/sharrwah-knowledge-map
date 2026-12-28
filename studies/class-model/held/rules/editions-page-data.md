@@ -4,7 +4,7 @@ This digest serves SH-58 to SH-67; where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one feature card of one edition's Editions page, in observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, read with the edition and section in its `within` (E1, SH-50). The card's words are its title (`heading`, `title`, `cardTitle`, `headlineTitle`, `shortTitle`), subheading, description (`body`, `bodyHtml`, `description`, `descriptionHtml`, `cardBody`, `richText`), `highlights`, list items, `bodyLinks`, CTAs and `signUpModal`, tooltips, footnotes, `tags` and the Dev Mode `tray` (E51, SH-57). SH-58 to SH-67 hold the last 874 entries: Summer '24 from its collection 6, "World's best checkout" (line 7), then Winter '25, Summer '25, Winter '26 and Spring '26 (lines 8 to 11).
+Each entry is one feature card of one edition's Editions page, in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl), read with the edition and section in its `within` (E1, SH-50). The card's words are its title (`heading`, `title`, `cardTitle`, `headlineTitle`, `shortTitle`), subheading, description (`body`, `bodyHtml`, `description`, `descriptionHtml`, `cardBody`, `richText`), `highlights`, list items, `bodyLinks`, CTAs and `signUpModal`, tooltips, footnotes, `tags` and the Dev Mode `tray` (E51, SH-57). SH-58 to SH-67 hold the last 874 entries: Summer '24 from its collection 6, "World's best checkout" (line 7), then Winter '25, Summer '25, Winter '26 and Spring '26 (lines 8 to 11).
 
 ## 2. The rules in force
 
@@ -129,11 +129,11 @@ The Editions are in English only, so no Arabic name is held. The names to keep:
 - Saved views (SH-35) and Admin search (SH-36), decided with Zid's and Salla's admin search (the ruling after SH-37);
 - the admin's own interface language, `العربية / English`, one new thing across the platforms (the ruling after SA-49; SH-34).
 
-Batches wrote different supports for Staff sales attribution, Saved views, Admin search, App versions and Sanity integration; each is decided with its thing in `held/new.tsv` (the checks after SH-55 to SH-57).
+Batches wrote different supports for Staff sales attribution, Saved views, Admin search, App versions and Sanity integration; each is decided with its thing in [`held/new.tsv`](../new.tsv) (the checks after SH-55 to SH-57).
 
 ## 5. Where to look for more
 
-Each batch's notes (`shopify/notes-SH-50.md` to `notes-SH-57.md`) hold the cases behind its rules, the cases left open and the leads no line takes, and `review-H-rulings.md` holds each ruling in full. Read a batch's notes only where a case is needed.
+Each batch's notes ([`shopify/notes-SH-50.md`](../shopify/notes-SH-50.md) to [`notes-SH-57.md`](../shopify/notes-SH-57.md)) hold the cases behind its rules, the cases left open and the leads no line takes, and [`review-H-rulings.md`](../review-H-rulings.md) holds each ruling in full. Read a batch's notes only where a case is needed.
 
 ## 6. Rules added since the digest, as the coordinator kept them
 

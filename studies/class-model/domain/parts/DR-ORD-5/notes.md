@@ -2,12 +2,12 @@
 
 ## Identifiers used
 
-From `select/ord.tsv`, part ORD-B, for this record:
+From [`select/ord.tsv`](../../select/ord.tsv), part ORD-B, for this record:
 - Shopify `Fulfillment` (1 hop), `FulfillmentEvent`, `ShippingLabel`; the deliveries `fulfillments/create`, `fulfillments/update`, `fulfillment_events/create`, `orders/fulfilled`, `orders/partially_fulfilled` (`fulfillment_events/delete` has no delivery held).
 - Salla `POST /shipments`, `GET /shipments`, `GET /shipments/{shipment_id}`, `PUT /shipments/{shipment_id}`, `POST /shipments/{shipment_id}/cancel`, `GET /shipments/{shipment_id}/tracking` (two documents each); the answers `GET api.salla.dev/admin/v2/shipments`, `.../orders/{id}/shipments`, `.../shipping/shipments-history`; the topics `order.shipment.*` and `shipment.*`.
 - Zid the answer `GET hermod.zid.sa/v1/managers/store/zidship/shipments` (its result list was empty: no shipment fields are seen).
 - BigCommerce `rest/admin/management/pickup.md`.
-- Statements of `select/ord-ORD-B-statements.tsv` on CM-SHP-009, CM-SHP-002, CM-SHP-006, CM-SHP-007, CM-SHP-008, CM-SHP-017, CM-SHP-024.
+- Statements of [`select/ord-ORD-B-statements.tsv`](../../select/ord-ORD-B-statements.tsv) on CM-SHP-009, CM-SHP-002, CM-SHP-006, CM-SHP-007, CM-SHP-008, CM-SHP-017, CM-SHP-024.
 
 ## cap_ids (a reading)
 
@@ -39,14 +39,14 @@ CM-SHP-009 (the shipment), CM-SHP-002 (the label: DRF-ORD-525, DRS-ORD-525, DRT-
 **Question 2, states, moves and events.**
 - Shopify: the fulfilment's status (DRS-ORD-516 to DRS-ORD-519) and a display status (DRS-ORD-521, DRS-ORD-522, DRS-ORD-524 to DRS-ORD-526), both the platform's enums.
 - Salla: the shipment's status, an enum of the platform (DRS-ORD-517, DRS-ORD-519 to DRS-ORD-523), with two documents stating different sets (DRF-ORD-519, disputed).
-- WooCommerce: its release's `FulfillmentUtils` holds the order's fulfilment statuses (Fulfilled, Partially fulfilled, Unfulfilled, No fulfillments) and the fulfilment's (Fulfilled, Unfulfilled), each list passed through a filter an extension can use (`woocommerce_fulfillment_order_fulfillment_statuses`, `woocommerce_fulfillment_fulfillment_statuses`; `src/Admin/Features/Fulfillments/FulfillmentUtils.php`, lines 365 to 404 and 465 to 514). The extract does not take them, so no row cites them: a gap of the extract.
+- WooCommerce: its release's `FulfillmentUtils` holds the order's fulfilment statuses (Fulfilled, Partially fulfilled, Unfulfilled, No fulfillments) and the fulfilment's (Fulfilled, Unfulfilled), each list passed through a filter an extension can use (`woocommerce_fulfillment_order_fulfillment_statuses`, `woocommerce_fulfillment_fulfillment_statuses`; [`src/Admin/Features/Fulfillments/FulfillmentUtils.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Admin/Features/Fulfillments/FulfillmentUtils.php#L365-L404), lines 365 to 404 and 465 to 514). The extract does not take them, so no row cites them: a gap of the extract.
 - Zid, BigCommerce: the shipment's states are not stated in their selected sources.
 - Moves: none is stated as `from → to`. Who moves it: Salla's carrier updates the shipment, its first update firing `shipment.created` (DRA-ORD-505, DRE-ORD-525); Salla lets carriers change the order's status from the shipment's (DRT-ORD-506); Shopify's automation app creates a fulfilment or buys its label (DRA-ORD-506). Otherwise not stated.
 - Who defines the statuses: the platform, in Shopify and Salla; a store adding or renaming shipment statuses is not stated.
 - What is tied to a status: events (DRE-ORD-521 to DRE-ORD-531), messages (Salla's tracking link in order notifications, DRT-ORD-507, and whether that link is the platform's or the carrier's, DRT-ORD-526; WooCommerce's emails to the buyer when a fulfilment is created, updated or deleted, named above; Zid's message to carriers when the order is ready, DRR-ORD-509). Permissions on shipments are STO's: Zid's `manage.zidship.orders`, `zidship.view.shipment`; BigCommerce's `store_order_fulfillment_manage`; Salla's `shipment_history_management`; Shopify's `FULFILL_AND_SHIP_ORDERS`.
 
 **Question 4, relations.**
-- Order to shipment: Shopify's fulfilment points to its order and fulfilment orders (DRF-ORD-516, DRF-ORD-517); Salla's shipment to its order (DRF-ORD-516). Salla generates a pending shipment when the order is created (DRR-ORD-505). Zid's order holds a shipping method with tracking and a courier (`OrderShippingMethodPresenter.tracking`, `.courier` in `extract/skeleton/zid.tsv`): the order's fields, ORD-A's, not written here.
+- Order to shipment: Shopify's fulfilment points to its order and fulfilment orders (DRF-ORD-516, DRF-ORD-517); Salla's shipment to its order (DRF-ORD-516). Salla generates a pending shipment when the order is created (DRR-ORD-505). Zid's order holds a shipping method with tracking and a courier (`OrderShippingMethodPresenter.tracking`, `.courier` in [`extract/skeleton/zid.tsv`](../../extract/skeleton/zid.tsv)): the order's fields, ORD-A's, not written here.
 - Checkout to shipment: Salla's shipment names the shipping route it came through (DRF-ORD-531, seen in one store); Shopify's fulfilment order keeps the delivery method from checkout (DRF-ORD-510, DR-ORD-4).
 - Shipment to return: Salla's return is a shipment naming the shipment it returns (DRR-ORD-506, DRF-ORD-534); see DR-ORD-6.
 - A draft order: not stated here.
@@ -71,7 +71,7 @@ CM-SHP-009 (the shipment), CM-SHP-002 (the label: DRF-ORD-525, DRS-ORD-525, DRT-
 - **The shipping label** (Shopify `ShippingLabel`, with its own id; Salla's label within the shipment): held here as DRF-ORD-525.
 - **The tracking event** (Shopify `FulfillmentEvent`, with its own id): held here as DRF-ORD-524.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DR-ORD-5: `differ` (now varies, not established). DRF-ORD-519: Salla's 19-value list cited, `conflict` (now disputed); Salla moved to role. DRS-ORD-517 and DRS-ORD-519 to DRS-ORD-523 cite both lists; DRS-ORD-521 keeps `delivering` only.
 - DRE-ORD-522, DRE-ORD-523, DRE-ORD-526: WooCommerce's emails taken out (named above).
@@ -82,12 +82,12 @@ CM-SHP-009 (the shipment), CM-SHP-002 (the label: DRF-ORD-525, DRS-ORD-525, DRT-
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - WooCommerce's fulfilments are in `src/` (OrderFulfillmentsRestController and the v4 fulfilments schema), outside the REST controllers list. Filled from them, `role`: DRF-ORD-516 (entity_type and entity_id, under the order's route), DRF-ORD-521 (shipping_provider) and DRF-ORD-523 (tracking_number, tracking_url), both from the controller's tracking-number lookup, read as the fulfilment's carrier and tracking (a reading). DRF-ORD-524 to DRF-ORD-526 stay `not held`: no `src/` controller holds them.
 - Label rule: Salla moves to `role` in DRF-ORD-524 and DRF-ORD-525, established to inferred.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-NTF-001`: held by DRT-ORD-507 (Q3 rows NTF-01).

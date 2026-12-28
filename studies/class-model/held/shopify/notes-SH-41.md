@@ -1,11 +1,11 @@
 # SH-41: Shopify's merchant changelog, posts 911 to 1040 (notes)
 
-**The batch:** platform `shopify`, batch `SH-41`, effort `high`. Its 130 entries are posts 911 to 1040 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 911 to 1040 (positions 910 to 1039), at observed-sh `3cae5171c`. They are dated 28 August 2023 back to 23 March 2023, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`.
+**The batch:** platform `shopify`, batch `SH-41`, effort `high`. Its 130 entries are posts 911 to 1040 of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L911-L1040), lines 911 to 1040 (positions 910 to 1039), at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They are dated 28 August 2023 back to 23 March 2023, and all come from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261030T234414Z-merchant-changelog-feed-posts).
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and its `REGISTER.tsv` row for `shopify/merchant-changelog`. The changelog has no ledger denominator ('no sitemap: 404');
-- `show --meta` (the `@posts` label: 1,646 posts) and `selection.tsv`'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), and its `REGISTER.tsv` row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog). The changelog has no ledger denominator ('no sitemap: 404');
+- `show --meta` (the `@posts` label: 1,646 posts) and [`selection.tsv`](../selection.tsv)'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
 - B-extent's "Cells and evidence" and its conventions, with "What a place of its own is";
 - the coordinator's rulings, their last section included. One ruling was added while I worked, after SH-57: a first-party app's feature takes another capability's line only where the app itself provides that capability's thing. I applied it to the lines I had written (below);
 - SH-34's notes, its rules and its check, and SH-35's to SH-40's rules, new things and checks. I read earlier batches' placements by line only where an entry of mine was of the same kind (the lookups are named in the readings).
@@ -87,7 +87,7 @@ All four are earlier batches' new things, and keep their names. `caps --terms` (
   - It has no place of its own in the post.
   - Its leads are CM-B2B-003 (placed), CM-B2B-007, CM-CAT-001, CM-ONB-003 and CM-INV-004 (by name); none is it.
 
-No Arabic name is held for any of them: the admin in Arabic isn't captured (`docs/GAPS.md`).
+No Arabic name is held for any of them: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)).
 
 ## CHANGES, each read again against its source
 
@@ -177,7 +177,7 @@ Four are this batch's own:
 ## The coordinator's check (31 October 2026, after the batch)
 
 - **The checker passes:** 130 of 130 entries, no problem, after the changes below.
-- **The ruling after SH-41** (`review-H-rulings.md`): the first-party rule holds for a separate product or service too, as B-extent has it.
+- **The ruling after SH-41** ([`review-H-rulings.md`](../review-H-rulings.md)): the first-party rule holds for a separate product or service too, as B-extent has it.
   - **Fraud Control's lines are `own-service`,** lines 37 and 38. 'We're thrilled to announce the introduction of Checkout Rules for Fraud Control' names Shopify as the feature's maker, and the post is filed under Apps. CM-CHK-005 so gains `own-service`, not `core`, which fits its 'app-written rules'.
   - **Shopify Credit's features are `own-service`,** as line 32 reads 'we built Shopify Credit'. SH-35's, SH-36's, SH-37's and SH-39's five lines are aligned. The admin's Credit routes (SH-11) and the plan rows stay `core`.
 - **The other cell changes stand:**

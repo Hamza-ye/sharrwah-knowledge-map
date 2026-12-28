@@ -1,7 +1,7 @@
 # Held pass, Shopify, batch SH-70: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-70`).
-- **1 to 24:** the rest of www.shopify.com/ae-ar's POS page (items.jsonl line 3):
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in [`structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-70`).
+- **1 to 24:** the rest of www.shopify.com/ae-ar's POS page ([items.jsonl](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl#L3) line 3):
   - `posLiteVsProPlans`, PosLite and PosPro with their features (1 to 13);
   - 'كيفية البدء' and its three blocks (14 to 17);
   - the two promo cards (18, 19);
@@ -12,8 +12,8 @@
 **Placed:** 80 entries in 147 lines: 76 entries on capabilities, 3 `new` (the new thing SH-68 named), 1 `out` (the heading 'كيفية البدء'). 42 entries take more than one line. Supports: 120 `core`, 25 `shows`, 1 `own-service`; no `extension-point` or `outside`; no filler. 47 lines carry qualities.
 
 **Sources read:**
-- the brief and what it names: the evidence map; the rulings, the last section; B-extent.md's "Cells and evidence" and "Conventions from the dry run"; observed-sh's `README.md`, `docs/READING.md` (fetch runs, structures, indexes), `docs/GAPS.md` (nothing on these pages), `structures/README.md`;
-- `structures/REGISTER.tsv` row 141; `index/ledger-summary.tsv`'s shopify-com-sitemaps rows; `selection.tsv`'s row; `show --meta`;
+- the brief and what it names: the evidence map; the rulings, the last section; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run"; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md) (fetch runs, structures, indexes), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) (nothing on these pages), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md);
+- [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv) row 141; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv)'s shopify-com-sitemaps rows; [`selection.tsv`](../selection.tsv)'s row; `show --meta`;
 - SH-68's and SH-69's notes and placements first, with their coordinator's checks, and kept to their R0 to R11 and rules 1 to 7;
 - items.jsonl line 3 (the ae-ar POS page) for the pruned parts of my entries' sections, and the www.shopify.com/ae POS page (`howToGetStartedContent`, `promoCardsContent`, `faqContent`) to clarify only. Every line's terms and quotes are its own entry's;
 - the model: `earlier`; `cells` for every capability placed on and the leads; `caps --terms` for migration, getting started, experts, transfers, pickup, discounts, returns and exchanges, reports, inventory reports, lifetime value.
@@ -102,9 +102,9 @@
 
 ## Problems with the brief or the script
 
-- **`earlier` printed no line for 1 to 13,** though SH-69's lines 157 to 180 hold the same lists, and SH-69's terms hold the label 'البيع الشخصي العادي' (its line 157). The message said `earlier` prints them. I read SH-69's placements for its entries 71 to 83 directly (`held/batches/SH-69.txt`, lines 71 to 83).
+- **`earlier` printed no line for 1 to 13,** though SH-69's lines 157 to 180 hold the same lists, and SH-69's terms hold the label 'البيع الشخصي العادي' (its line 157). The message said `earlier` prints them. I read SH-69's placements for its entries 71 to 83 directly ([`held/batches/SH-69.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/73b382fa750f32337477bed0a2b8f24ce4f73da6/studies/class-model/held/batches/SH-69.txt#L71-L83), lines 71 to 83).
 - **A quote can't hold a straight apostrophe** inside single quotes without ending the quote. The English entries' 'buyer's', 'You've', 'World's' and 'You're' are therefore quoted around those words or not quoted (29, 39, 41, 44), and 75's term is 'best checkout'.
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief states (qualities wider than B-extent's list; the rulings).
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief states (qualities wider than B-extent's list; the rulings).
 
 ## The coordinator's check (31 October 2026, after the batch)
 

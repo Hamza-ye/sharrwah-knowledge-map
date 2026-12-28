@@ -1,6 +1,6 @@
 # Q3's check, batch Q-06: notes
 
-The rows: km:CUS-01 to CUS-04, B2B-01, B2B-02, MKT-01 to MKT-04, LOY-01, SUP-01 to SUP-03, ANL-01, ANL-02, NTF-01 to NTF-03 (19). The placements are in `check-Q-06.tsv`. `q3.py check` printed: "19 of 19 rows placed; 0 problems".
+The rows: km:CUS-01 to CUS-04, B2B-01, B2B-02, MKT-01 to MKT-04, LOY-01, SUP-01 to SUP-03, ANL-01, ANL-02, NTF-01 to NTF-03 (19). The placements are in [`check-Q-06.tsv`](check-Q-06.tsv). `q3.py check` printed: "19 of 19 rows placed; 0 problems".
 
 Count by result: covered 17; partly 1 (NTF-03); beyond the class 1 (ANL-02). There are no candidate misses, held or not held.
 
@@ -31,7 +31,7 @@ Count by result: covered 17; partly 1 (NTF-03); beyond the class 1 (ANL-02). The
 - **km:ANL-02** asks what data architecture serves analytics at scale. The references' evidence holds what their analytics show, not the architecture behind it, so I placed the row `beyond the class`, answered by `engineering:build`. Its words name neither the platforms nor Sharrwah. By the brief's rule, such a row asks the model, which can't answer it, so it carries `wrong party`. It also carries `wrong time`: its `needed_by` is `later`, but engineering's architecture decision is `before build`.
 - **km:NTF-03** is `partly`:
   - The channels and the slot for their providers are CM-NTF-004.
-  - Each market's sender rules (SMS sender registration, WhatsApp Business) are a market's fact, and no subject in `subjects.tsv` covers them. So the answerer is `subject:none`; the subject it needs is one on messaging channels and sender rules in each market, for Stage 3's list. The regulators and providers are `outside`.
+  - Each market's sender rules (SMS sender registration, WhatsApp Business) are a market's fact, and no subject in [`subjects.tsv`](../../subjects/subjects.tsv) covers them. So the answerer is `subject:none`; the subject it needs is one on messaging channels and sender rules in each market, for Stage 3's list. The regulators and providers are `outside`.
   - Which providers Sharrwah partners with is the founder's (commercial agreements and partners: `founder-decisions` 2026-10-29, Intent (standing)).
 
   It carries `bundles`: the model's part is due before build, the founder's and outside parts before release.

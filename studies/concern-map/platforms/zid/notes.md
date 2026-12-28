@@ -3,24 +3,24 @@
 Run of 12 October 2026, at declaration level only. The sources were:
 
 - docs.zid.sa: the developer docs, read as `.md` pages through its `llms.txt`;
-- help.zid.sa: the merchant help centre, in Arabic, rendered with `page_text.mjs`;
-- zid.sa: product, pricing, legal and country pages, plus `zid.sa/llms.txt`;
+- help.zid.sa: the merchant help centre, in Arabic, rendered with [`page_text.mjs`](../../../../method/capture/page_text.mjs);
+- zid.sa: product, pricing, legal and country pages, plus [`zid.sa/llms.txt`](https://zid.sa/llms.txt);
 - zid.eg;
 - apps.zid.sa, read through the public categories endpoint it calls;
 - help-partner.zid.sa.
 
-No account was used. Every quote was copied from a file fetched with curl or rendered with `page_text.mjs`. The fetch log is in `fetched/log.tsv`.
+No account was used. Every quote was copied from a file fetched with curl or rendered with [`page_text.mjs`](../../../../method/capture/page_text.mjs). The fetch log is in `fetched/log.tsv`.
 
 ## Files
 
 | File | Rows |
 | --- | --- |
-| inventory.tsv | 543 |
-| concerns.tsv | 96 |
-| citations.tsv | 1087 |
-| statements.tsv | 654 |
-| gaps.tsv | 156 |
-| not-reached.tsv | 4 |
+| [inventory.tsv](inventory.tsv) | 543 |
+| [concerns.tsv](concerns.tsv) | 96 |
+| [citations.tsv](citations.tsv) | 1087 |
+| [statements.tsv](statements.tsv) | 654 |
+| [gaps.tsv](gaps.tsv) | 156 |
+| [not-reached.tsv](not-reached.tsv) | 4 |
 
 Citations come from 202 web sources.
 
@@ -38,7 +38,7 @@ Concern ids are not consecutive (ZD-C-001 to ZD-C-116, with numbers left free be
 | plan-features | 182 | The compare-plans data of the pricing page (script chunk `2501-f29c20b24ab64821.js`), in groups, with keys starter, launch, growth, pro. |
 | other:plan-cards | 38 | The plan cards of zid.sa/en/pricing. |
 | legal-agreements | 23 | 7 `/legal/` pages in zid.sa/sitemap.xml; the footer link "Zid Stores' Customer Complaints"; 11 service sections of the Arabic Terms; the Zid App Activation & OAuth Policy; and 3 agreements named in the developer pages (App Partner terms, Theme Partner terms, Theme commercial policy). |
-| other:app-market-categories | 35 | `api.zid.sa/v1/market/public/categories`, categories and subcategories. |
+| other:app-market-categories | 35 | [`api.zid.sa/v1/market/public/categories`](https://api.zid.sa/v1/market/public/categories), categories and subcategories. |
 | other:product-lines | 14 | zid.sa header menu, Solutions. |
 | other:countries | 5 | zid.sa/llms.txt, "Other countries". |
 | other:staff-permissions | 57 | docs.zid.sa User Roles and Permissions, List of Available Permissions. |
@@ -134,11 +134,11 @@ Elsewhere:
   - The script chunk: its HTTP Last-Modified header (2026-10-11).
 - **The App Market.** apps.zid.sa is a client-rendered app, so its categories were taken from the public JSON endpoint it calls.
 - **Fetch rate.** Own fetches ran at about one request per second per host. No host refused a request.
-- **Pages behind a login.** partner.zid.sa/partnership-details renders the partner dashboard login. It is listed in not-reached.tsv and was not attempted further.
+- **Pages behind a login.** partner.zid.sa/partnership-details renders the partner dashboard login. It is listed in [not-reached.tsv](not-reached.tsv) and was not attempted further.
 
 ## Capture and check
 
-All 202 cited web sources were captured with `method/capture/run.sh` (CAPTURE_LANG `en,ar;q=0.8`) into `capture/20261012T045101Z-q1-zid-sources`. Every source returned HTTP 200 and rendered.
+All 202 cited web sources were captured with [`method/capture/run.sh`](../../../../method/capture/run.sh) (CAPTURE_LANG `en,ar;q=0.8`) into `capture/20261012T045101Z-q1-zid-sources`. Every source returned HTTP 200 and rendered.
 
 The checker found 0 errors. All 1087 citation quotes were found (3 of them with markup removed), and all 654 statements were found verbatim in their first citation's captured source. One review item remains: ZD-C-011 is in none of the lists.
 
@@ -154,7 +154,7 @@ The checker found 0 errors. All 1087 citation quotes were found (3 of them with 
 
 These were recorded as facts and did not limit what was read.
 
-Both `zid.sa/llms.txt` (Arabic, then English) and `docs.zid.sa/llms.txt` exist. They were used as page indexes.
+Both [`zid.sa/llms.txt`](https://zid.sa/llms.txt) (Arabic, then English) and [`docs.zid.sa/llms.txt`](https://docs.zid.sa/llms.txt) exist. They were used as page indexes.
 
 Four pages address AI agents or assistants:
 

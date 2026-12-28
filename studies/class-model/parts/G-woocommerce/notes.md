@@ -1,6 +1,6 @@
 # G-woocommerce: notes
 
-**What this part is.** Domain G's mapping part for WooCommerce, onto G-anchor's model (7 capabilities: CM-MIG-001 to 005, CM-OPS-001 and 002). `scope.tsv` gives WooCommerce nine concerns of domain G: WC-C-034 (hosting), WC-C-036 (remote logging), WC-C-037 (store logs), WC-C-067 (product import and export), WC-C-083 (status and tools), WC-C-088 (feature settings), WC-C-090 (mobile app), WC-C-094 (Blueprint) and WC-C-109 (Store management extensions). Five concerns of other domains name G under `also`: WC-C-032, WC-C-035 and WC-C-043 (A), WC-C-033 (C) and WC-C-081 (A).
+**What this part is.** Domain G's mapping part for WooCommerce, onto G-anchor's model (7 capabilities: CM-MIG-001 to 005, CM-OPS-001 and 002). [`scope.tsv`](../../scope.tsv) gives WooCommerce nine concerns of domain G: WC-C-034 (hosting), WC-C-036 (remote logging), WC-C-037 (store logs), WC-C-067 (product import and export), WC-C-083 (status and tools), WC-C-088 (feature settings), WC-C-090 (mobile app), WC-C-094 (Blueprint) and WC-C-109 (Store management extensions). Five concerns of other domains name G under `also`: WC-C-032, WC-C-035 and WC-C-043 (A), WC-C-033 (C) and WC-C-081 (A).
 
 **What it holds.** 6 new capabilities (MIG 1, OPS 3, EVO 1, SRF 1), 9 landings, 13 cells (one per capability of the model, WooCommerce's), 44 evidence rows, 9 rulings, 1 quality, no slot fillers. Every statement of the nine concerns is cited, except WC-C-109's categories that aren't G's (see "Strained fits"). Each row below is a reading unless it quotes a statement.
 
@@ -14,7 +14,7 @@
   - **Remote Logging (WC-C-036)** is one feature flag (WC-S-5371), listed among the Features (WC-I-0335), with an endpoint (WC-S-0611). Convention 2 says a single feature flag isn't enough for a capability, so it lands in CM-OPS-005, strained.
 - **EVO.** CM-EVO-001, feature settings (WC-C-088): its own section, Features, under Settings > Advanced (WC-S-5432), and WooCommerce's definition, "the WooCommerce features that can be enabled and disabled by admin users" (WC-S-5433). The anchor found no EVO capability: Shopify's betas and Salla's released flags scope the features they gate. Those flags are leads for the back-fill to read against this definition. Each Shopify or Salla flag gates one feature, and none of them is a section where the merchant turns features on or off. Unless a statement of theirs shows such a section, the back-fill's cells are likely `none-held` (an assumption).
 - **SRF.** CM-SRF-001, the mobile app (WC-C-090): the onboarding task for it (WC-S-0422), its push notifications setting (WC-S-0939) and its wc-admin mobile-app routes (WC-S-0203, WC-S-0204). Push notifications are one feature flag (WC-S-5437), so they stay in this capability.
-- **WC-C-109 (Store management extensions).** `scope.tsv`'s reason puts it in SRF, but no SRF capability fits a group of Marketplace categories, and the channel doesn't set the area. Only one of its categories is G's: Import and export (WC-S-0747). So it lands in CM-MIG-001 by terms, strained, as B's part landed the Merchandising group WC-C-104.
+- **WC-C-109 (Store management extensions).** [`scope.tsv`](../../scope.tsv)'s reason puts it in SRF, but no SRF capability fits a group of Marketplace categories, and the channel doesn't set the area. Only one of its categories is G's: Import and export (WC-S-0747). So it lands in CM-MIG-001 by terms, strained, as B's part landed the Merchandising group WC-C-104.
 - **The 33 features listed under WC-C-088** (WC-I-0325 to WC-I-0356) are each another concern's subject (analytics, POS, cost of goods, HPOS and others) and aren't cited. Blueprint (beta) (WC-I-0339) and Push Notifications (WC-I-0348) are among them, and their concerns' statements are cited instead.
 
 ## Grains chosen
@@ -120,10 +120,10 @@
 
 ## Problems with the brief or the evidence
 
-- **`scope.tsv` places WC-C-109 in SRF.** Its own categories go to A, C, D and G's MIG, and none is an admin surface. The coordinator may want its reason corrected, or the concern split.
-- **U-068's pair is the same thing by both platforms' words** (the store management app), but `scope.tsv` gives SA-C-001 domain A without G under `also`, so the brief's rule makes the ruling apart.
+- **[`scope.tsv`](../../scope.tsv) places WC-C-109 in SRF.** Its own categories go to A, C, D and G's MIG, and none is an admin surface. The coordinator may want its reason corrected, or the concern split.
+- **U-068's pair is the same thing by both platforms' words** (the store management app), but [`scope.tsv`](../../scope.tsv) gives SA-C-001 domain A without G under `also`, so the brief's rule makes the ruling apart.
 
 
 ## The coordinator's corrections (30 October)
 
-- **U-068:** `scope.tsv` now names G under SA-C-001's `also`, as this part's notes asked, so the ruling is `joined:CM-SRF-001`, waiting for the back-fill to cite SA-S-2082 in CM-SRF-001's Salla cell.
+- **U-068:** [`scope.tsv`](../../scope.tsv) now names G under SA-C-001's `also`, as this part's notes asked, so the ruling is `joined:CM-SRF-001`, waiting for the back-fill to cite SA-S-2082 in CM-SRF-001's Salla cell.

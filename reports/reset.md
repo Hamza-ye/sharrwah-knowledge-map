@@ -1,6 +1,6 @@
 # The reset
 
-**What this file is:** a report to the founder at a planned pause (`PLAN.md`, section 9). It was written on 25 October 2026.
+**What this file is:** a report to the founder at a planned pause ([`PLAN.md`](../PLAN.md#9-keeping-it-coherent-across-sessions), section 9). It was written on 25 October 2026.
 
 ## In short
 

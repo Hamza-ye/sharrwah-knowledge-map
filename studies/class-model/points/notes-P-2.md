@@ -1,6 +1,6 @@
 # Notes on batch P-2: S-01's points S01-VP-11 to S01-VP-23
 
-Drafted for the coordinator, from `studies/class-model/briefs/P-points.md`, against the model at commit 9d204b46. No `show` view printed a warning that a domain's files had changed after the merge. Every landing and every comparison below is a reading unless it quotes a statement or a cell's key. 13 points: 11 `landed`, 2 `conflict` (S01-VP-18 and S01-VP-22, two conflicts each). `land_points.py check --batch P-2` ends: `# 13 points in P-2, 0 problems`.
+Drafted for the coordinator, from [`studies/class-model/briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md), against the model at commit 9d204b46. No `show` view printed a warning that a domain's files had changed after the merge. Every landing and every comparison below is a reading unless it quotes a statement or a cell's key. 13 points: 11 `landed`, 2 `conflict` (S01-VP-18 and S01-VP-22, two conflicts each). `land_points.py check --batch P-2` ends: `# 13 points in P-2, 0 problems`.
 
 ## Points that were hard to land, and why
 

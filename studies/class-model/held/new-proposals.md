@@ -1,13 +1,13 @@
 # The held pass's new things: proposals across the platforms
 
-Written by the agent of `briefs/N-new.md`, 31 October 2026, for the coordinator's decisions in `held/new.tsv`. One row per new thing per platform is in `held/new-proposals.tsv`. Its `reading` column holds, for each thing: the facts first, each cited; the count of lines and their supports, and the entries; then the group's grounds. A fact is traced to its source at a commit (a placement line `batch:line`, whose entry gives the evidence repository and commit, or a file named). A reading says so.
+Written by the agent of [`briefs/N-new.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/N-new.md), 31 October 2026, for the coordinator's decisions in [`held/new.tsv`](new.tsv). One row per new thing per platform is in [`held/new-proposals.tsv`](new-proposals.tsv). Its `reading` column holds, for each thing: the facts first, each cited; the count of lines and their supports, and the entries; then the group's grounds. A fact is traced to its source at a commit (a placement line `batch:line`, whose entry gives the evidence repository and commit, or a file named). A reading says so.
 
 ## What is listed
 
 - **84 new things in 426 lines**: Shopify 40, Salla 22, Zid 14, WooCommerce 8. They are every `new:<name>` of `held/<platform>/placements-*.tsv` as the files stand now, less:
-  - BigCommerce's five things decided in `held/new.tsv` (Display, Share, URL structure, Extensions, Professional Services). No other platform's new thing is any of them, so none is listed.
+  - BigCommerce's five things decided in [`held/new.tsv`](new.tsv) (Display, Share, URL structure, Extensions, Professional Services). No other platform's new thing is any of them, so none is listed.
   - Zid's two things decided there (Customer Referrals, Similar products). Salla's Recently Viewed Products (N65) is proposed onto CM-MKT-023, where Similar products was decided, but it isn't the same thing.
-  - The calibration batches BC-CH, BC-CX, ZD-CH and ZD-CX. They "aren't listed in `batches.tsv`, so they never reach the model" (`held/calibration.md`). Their new things are BigCommerce's Social sharing (the decided Share again) and Throttler, and Zid's Customer Referrals again. BC-1 places Throttler's entry on CM-ACC-006 and CM-ORD-001.
+  - The calibration batches BC-CH, BC-CX, ZD-CH and ZD-CX. They "aren't listed in [`batches.tsv`](batches.tsv), so they never reach the model" ([`held/calibration.md`](calibration.md)). Their new things are BigCommerce's Social sharing (the decided Share again) and Throttler, and Zid's Customer Referrals again. BC-1 places Throttler's entry on CM-ACC-006 and CM-ORD-001.
 - **Shopify's batches still running.** SH-27, SH-90 and SH-91 hold no placements yet. SH-89's file holds 7 lines of N04's Earn 1% back, listed as they stand. Any new thing those batches name is the coordinator's to add.
 
 ## How the decisions were made
@@ -21,7 +21,7 @@ Written by the agent of `briefs/N-new.md`, 31 October 2026, for the coordinator'
 
 **N01, Search in the admin.** New, domain G, area SRF (admin surfaces and navigation), no parent, G-amend.
 - Members: Shopify's Admin search (25 lines) and Saved views (7), Zid's Search (1) and Salla's quick search (1).
-- Places of its own: Zid's dashboard route `search` (`zid/structures/dashboard-route-manifest/items.jsonl` line 413 at other-product-class@0d79b794f). Shopify's app tab 'Search the app' (`structures/shopify/mobile-app-navigation/tabs-and-more/items.jsonl` line 44 at observed-sh@3cae5171c).
+- Places of its own: Zid's dashboard route `search` ([`zid/structures/dashboard-route-manifest/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest/items.jsonl#L413) line 413 at other-product-class@0d79b794f). Shopify's app tab 'Search the app' ([`structures/shopify/mobile-app-navigation/tabs-and-more/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/mobile-app-navigation/tabs-and-more/items.jsonl#L44) line 44 at observed-sh@3cae5171c).
 - Grounds:
   - The ruling after SH-37 keeps the admin's search and its saved views as new things, to be decided with Zid's and Salla's.
   - Shopify's own post puts 'Filters, search, and saved views ... in one bar' (SH-35:24). So saved views are part of the admin's search here, not a capability apart: they have no place of its own.
@@ -47,7 +47,7 @@ Written by the agent of `briefs/N-new.md`, 31 October 2026, for the coordinator'
 - Members: Shopify's Earn 1% back on all sales as subscription credits (68) and Zid's cashback campaigns (2).
 - Place of its own: Shopify's plan table row 'Earn 1% back on all sales' (SH-76:124).
 - Grounds:
-  - The amendment notes ask whether CM-PLN-001 already holds it, by the concern map's SH-I-1141. It doesn't. CM-PLN-001's note makes each plan line evidence for the capability it names, and no cell cites SH-I-1141 (`merged/evidence.tsv`).
+  - The amendment notes ask whether CM-PLN-001 already holds it, by the concern map's SH-I-1141. It doesn't. CM-PLN-001's note makes each plan line evidence for the capability it names, and no cell cites SH-I-1141 ([`merged/evidence.tsv`](../merged/evidence.tsv)).
   - A reading on role: Zid's strings pair cashback with campaigns only for Zid's offer to merchants, 'earn a free year subscription and / or cashback' (ZD-7's notes). That is the platform's reward to the merchant for its orders, as Shopify's credit is.
 - Alternative parent: CM-PLN-006, the prepaid balance, for Zid's wallet.
 - Not CM-LOY-003, which is buyers' cashback. Zid's nd2026 (N59) may belong here (see the open cases).

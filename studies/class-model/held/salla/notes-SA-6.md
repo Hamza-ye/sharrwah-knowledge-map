@@ -2,12 +2,12 @@
 
 **What I read** (effort `high`):
 - the brief and what it names:
-  - observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`;
-  - the register's rows for `com-specialplan` and `com-plans`, and `selection.tsv`'s row;
+  - observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md);
+  - the register's rows for `com-specialplan` and `com-plans`, and [`selection.tsv`](../selection.tsv)'s row;
   - the evidence map, and the coordinator's rulings, their last section most closely;
 - SA-5's placements and notes, with the coordinator's check that ends them. My lines keep to SA-5's corrected lines wherever the English is the same thing;
 - the four labels' `meta.json` and `text.txt`. en-ae and en-sa differ only in the KPI block's currency (en-ae lines 56, 58 and 60: 'AED'; en-sa: 'SAR', 'Saudi Riyal'). So the readings cite en-ae, the locator of most entries, and en-sa only for its own two entries (111, 112);
-- the page itself, the archive record its `meta.json` names: en-ae at `raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@367339` (sha256 `80016716…`, as `meta.json` states), printed with `warc_text.py`. I read its links, the comparison table's marks, the button under the table and the FAQ's state there. They are the same as in SA-5's Arabic record:
+- the page itself, the archive record its `meta.json` names: en-ae at `raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@367339` (sha256 `80016716…`, as `meta.json` states), printed with [`warc_text.py`](../../../../method/warc_text.py). I read its links, the comparison table's marks, the button under the table and the FAQ's state there. They are the same as in SA-5's Arabic record:
   - the hero's 'Get in touch' and the banner's 'Apply now' open the same share.hsforms.com form, tagged `utm_content=hero_book_appointment` and `cta_apply_now`;
   - the rows Integration with global shopping platforms, Dedicated Account Manager and Full store customization without code are marked `Included (Check)` in both columns, Salla and Other;
   - 'View all comparisons' is a `<button>` with no address;
@@ -85,7 +85,7 @@ These are SA-5's open cases, in their English:
   - the public site's headings and the sector links are `out`;
   - Salla News and the footer's Resources and support are CM-ONB-003 `core`, and the Prompt Library is CM-ONB-003 `shows`;
   - the data migration card is `own-service` on CM-MIG-005.
-- **The ruling after SA-3 gives no line here a market.** The Special page's Saudi and UAE texts are the same but for one counter's currency, '1 Billion SAR +' against '1 Billion AED +' (`com-specialplan/en-sa` and `en-ae/text.txt`).
+- **The ruling after SA-3 gives no line here a market.** The Special page's Saudi and UAE texts are the same but for one counter's currency, '1 Billion SAR +' against '1 Billion AED +' ([`com-specialplan/en-sa`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-specialplan/en-sa) and [`en-ae/text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/com-specialplan/en-ae/text.txt)).
 - **The English page's own lines stand:** the three slogans `out`, and the card text's `shows` on CM-SHP-020 for 'ship globally', which the Arabic doesn't say.
 - **The checker's brand NOTE** on the plan's name and on Salla's learning sites asks a question these lines answer: a plan line and the platform's own learning are `core`.
 - **Cost:** 5.0 million tokens over 37 requests, about 45,000 an entry, the cheapest Salla batch so far: its entries are the English of SA-5's. No cell changes beyond SA-5's.

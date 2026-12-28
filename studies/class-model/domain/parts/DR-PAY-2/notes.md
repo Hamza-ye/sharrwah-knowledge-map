@@ -36,7 +36,7 @@
 
 ## Extract rows left at their keys
 
-- 61 of the 1391 extract rows counted to this record are cited (nine Salla wallet rows added after the review). DRF-PAY-60 and DRF-PAY-62 also cite five values of the second and third wallets by keys built in `domain_keys.py`'s form, since the extract keeps one path for `wallets[]` with the first wallet's value.
+- 61 of the 1391 extract rows counted to this record are cited (nine Salla wallet rows added after the review). DRF-PAY-60 and DRF-PAY-62 also cite five values of the second and third wallets by keys built in [`domain_keys.py`](../../../../../method/domain_keys.py)'s form, since the extract keeps one path for `wallets[]` with the first wallet's value.
 - The other 1330 stay at their keys: Shopify 176, Salla 261, Zid 268 and WooCommerce 625.
 - The largest groups are these:
   - the 114 values of `ShopifyPaymentsTransactionType`, of which four are cited, in DR-PAY-2 and DR-PAY-4;
@@ -106,7 +106,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 
 ## What the added pass read and found
 
-- The added pass read every (b′) statement of `select/money-PAY-statements.tsv`: 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
+- The added pass read every (b′) statement of [`select/money-PAY-statements.tsv`](../../select/money-PAY-statements.tsv): 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
 - Across DR-PAY-1 to DR-PAY-5 it cited 106 statements: 30 fill a cell of an existing row (24 rows), and 76 support the 39 rows it added. The other 1,237 were left: most concern payment methods, wallets, providers' lists, point of sale, cards, credit, bill pay, accounting apps, the providers' connection, the money events and the scopes, which belong to other records or to none of this run.
 - A `not held` in a BigCommerce or WooCommerce cell now says that neither the extract rows nor the (b′) statements hold the item. It still says nothing of what those platforms hold beyond both.
 - For this record:
@@ -131,7 +131,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 
 ## Shopify's not-held cells read again (part 5 of the not-held reading)
 
-Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run5.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part5.tsv`. Every basis and `meanings` below is a reading, for the review.
+Each row's outcome, steps and note are in [`studies/class-model/domain/review/shopify-not-held-run5.tsv`](../../review/shopify-not-held-run5.tsv); where each row left `not held` was looked for, in [`studies/class-model/domain/review/not-held-reads-part5.tsv`](../../review/not-held-reads-part5.tsv). Every basis and `meanings` below is a reading, for the review.
 
 - **Held as itself:** DRA-PAY-5 (a staff member with permission to view payouts; the permission's own row is STO's), DRF-PAY-19 (the billing account's balance, used against Shopify's own bills: `declared meaning: salla, shopify`, `differ`), DRF-PAY-57 (the types of billing account credits), DRF-PAY-61 (the fee on each balance transaction), DRR-PAY-10 (a manual payment method, arranged outside Shopify), DRR-PAY-12 (Bank Deposit, its details shown at checkout; Shopify in a `role` group beside Salla's and Zid's declared meaning, `same`), DRR-PAY-64 (a negative balance cleared by a debit of the bank account: `declared meaning: woocommerce, shopify`, `same`; the country pages that state no debit are read as a narrower scope, not a contradiction), DRS-PAY-27 (the Shopify Payments account on hold). Each other basis is `role`; `meanings` `differ` except DRS-PAY-27 (`same`).
 - **Held another way:** Shopify Collective's debits and payments to suppliers are balance transaction types, `elsewhere in its model`: DRF-PAY-28 (SHOPIFY_COLLECTIVE_DEBIT, `same`), DRS-PAY-15 (SHOPIFY_COLLECTIVE_CREDIT, `same`), DRS-PAY-16 (SHOPIFY_COLLECTIVE_DEBIT_REVERSAL, `differ`: its cause is not stated); DRS-PAY-13 is the Collective order's payment status Payment pending (`differ`: not yet debited); DRR-PAY-17 is a Shopify Balance account's daily transfer limit (`differ`). DRA-PAY-4 is held as itself: installing Shopify Collective, Shopify's own app, turns on its automatic payments, a difference of meaning from a partner's app (settled after step 6's second reader; it was logged as an extension it names). All `role`.

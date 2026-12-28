@@ -1,6 +1,6 @@
 # Pass 1, part C: the operators run
 
-Run: `evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/`, 99 items. Its README says it was fetched from a cloud container outside Yemen on 10 October 2026, so every citation has `fetched_from` = `outside Yemen`. Every `source` uses commit 9d0de523f1852ebf7716f0da01b6b619edc5e8fc. For items whose manifest gives no `text_file` (001, 040, 043: JSON answers), the JSON file itself was read and cited, with the JSON path in `locator`.
+Run: [`evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/`](../../../evidence/yemen/runs/20261010T072550Z-sanaa-operators-search), 99 items. Its README says it was fetched from a cloud container outside Yemen on 10 October 2026, so every citation has `fetched_from` = `outside Yemen`. Every `source` uses commit 9d0de523f1852ebf7716f0da01b6b619edc5e8fc. For items whose manifest gives no `text_file` (001, 040, 043: JSON answers), the JSON file itself was read and cited, with the JSON path in `locator`.
 
 ## What was read, item by item
 

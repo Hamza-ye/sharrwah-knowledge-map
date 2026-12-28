@@ -1,6 +1,6 @@
 # Notes on SH-87 (shopify, effort high)
 
-130 entries of one structure, `partners-dashboard-routes`, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads):
+130 entries of one structure, `partners-dashboard-routes`, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (the clone is at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), which changes no structure the pass reads):
 - entries 1 to 12: the bundle label's last twelve path literals (`partners.shopify.com@20261007T065956Z-published-partners-dashboard-js`, literals 111 to 122), all links to shopify.dev's Built for Shopify requirements by app category;
 - entries 13 to 130: the label `@source-maps`, its items at positions 0 to 122 (`items.jsonl`, lines 1 to 123), with their files' text in `source.jsonl`. Positions 123 to 127 are SH-88's, except 126 (below).
 
@@ -17,7 +17,7 @@ That is 139 lines: 130 on a capability, 7 new, 2 out.
 - **SH-86's rules R86.1 to R86.12 and its coordinator's check are kept.** No rule of this batch departs from them.
 - **A source-map entry is the twin of SH-86's bundle entry for the same route,** by R86.2's mapping (SH-86's batch positions 20 to 45, 47 to 50, 51 to 100, 101 to 104, 105 to 109 and 110 to 127 against source-map positions 0 to 25, 94 to 97, 33 to 82, 101 to 104, 26 to 30 and 105 to 122). The mapping was checked path by path (a script in the scratchpad, `twins.py`). Each such entry takes its twin's placement, cap_id, supports, scope, terms and filler, and its reading cites the twin. The lines on the source map's catch-alls follow SH-86's lines on their twins.
 - **Terms** take the path's own segments, as the twins do, though these entries' text also holds the element's name. The element is named in `reading`, as R86.2 and the admin router digest's rule 2 put a module's name.
-- **Routes with no twin** were placed one by one, from their own file in `source.jsonl` and the runs' visits (`index/runs.tsv` joins them; the routes runs `20261007T070336Z-journey-partner-dashboard-routes` and `20261007T213930Z-journey-partner-dashboard-routes-from-source`, and the partner run `20261007T010009Z-journey-partner-dashboard`). These are positions 31 and 32 (Ads), 83 to 88 (Stores), 90 to 92 (Partner Directory), 98 to 100 (Invitations, Memberships) and 126 (SandboxOrganizations' `/new`):
+- **Routes with no twin** were placed one by one, from their own file in `source.jsonl` and the runs' visits ([`index/runs.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/runs.tsv) joins them; the routes runs [`20261007T070336Z-journey-partner-dashboard-routes`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T070336Z-journey-partner-dashboard-routes) and [`20261007T213930Z-journey-partner-dashboard-routes-from-source`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T213930Z-journey-partner-dashboard-routes-from-source), and the partner run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard)). These are positions 31 and 32 (Ads), 83 to 88 (Stores), 90 to 92 (Partner Directory), 98 to 100 (Invitations, Memberships) and 126 (SandboxOrganizations' `/new`):
   - **Ads' two generic Routes** (SH-E-aed458b9, SH-E-7495c720). `Ads/index.tsx` makes one Route per route config, spreading the config's `routeProps`. It renders the config's component inside `UserPreferencesProvider` (RouteWithProvider) where `route.canAccess` holds, and `NoAccessPage` with `route.permission` where it doesn't. Both are the five ad routes themselves, so both lines are CM-APP-002 `core` (E86). The user's permission is in `reading` (R86.8).
   - **Stores' sub-pages:**
     - `/:id/team-members` is CM-DVT-003 `core`, a page of one partner store (rule 3);
@@ -95,16 +95,16 @@ All three are SH-86's new things. This batch adds entries to them and proposes n
   - The text also loses the elements of PartnerLeads' `/success` and `/` (`referralsSection`), and NoAccessPage's `permission` (`route.permission`).
   - The item and `source.jsonl` hold them, and the source governs.
 - **Visits that landed elsewhere:**
-  - `stores/new?store_type=client_store` landed on `admin.shopify.com/store-create/organization/239421532` (partner run, step 39);
+  - `stores/new?store_type=client_store` landed on [`admin.shopify.com/store-create/organization/239421532`](https://admin.shopify.com/store-create/organization/239421532) (partner run, step 39);
   - `invitations/new_member` landed on the admin's `settings/organization-account/new` (from-source run, step 3).
 
   Both routes keep their own lines (R86.3).
 
 ## What a source or run step states that no entry holds (for the second stage)
 
-- **The kinds of store a partner creates** (`20261007T010009Z-journey-partner-dashboard/steps/039.text.txt`): 'Dev', 'Testing, dev, or staging environments', and 'Client transfer', 'Manage and transfer stores for clients'.
+- **The kinds of store a partner creates** ([`20261007T010009Z-journey-partner-dashboard/steps/039.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard/steps/039.text.txt)): 'Dev', 'Testing, dev, or staging environments', and 'Client transfer', 'Manage and transfer stores for clients'.
   - CM-DVT-005's cell holds nothing on Shopify, and names the seed's “client transfer” only as a lead.
-  - The client transfer runs (`20261007T152806Z-journey-client-transfer`, `20261007T154445Z-journey-store-transfer-accept`, by observed-sh's GAPS.md) would say whether a transferred store is CM-DVT-005's (a store a partner prepares for merchants) or only CM-DVT-003's.
+  - The client transfer runs ([`20261007T152806Z-journey-client-transfer`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T152806Z-journey-client-transfer), [`20261007T154445Z-journey-store-transfer-accept`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T154445Z-journey-store-transfer-accept), by observed-sh's [GAPS.md](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)) would say whether a transferred store is CM-DVT-005's (a store a partner prepares for merchants) or only CM-DVT-003's.
 - **Built for Shopify's category review** (the AppDistribution bundle, module `.../BuiltForShopifyRequirements/components/CategorySpecificCriteria/translations/en.json`). Its states are 'unselected', 'assigned', 'reviewer_selected' ('This decision was made during Shopify's review and can't be changed'), 'in_review' ('Shopify will double-check this during our review and apply all related criteria. …') and 'after_review'. They show Shopify's review assigning an app's category criteria, for CM-APP-002's review.
 - **The categories this batch's links don't hold, but the same list names:** product bundles and subscriptions are SH-86's links (SH-E-e0f235d8, SH-E-b1a17e2b).
 
@@ -112,8 +112,8 @@ All three are SH-86's new things. This batch adds entries to them and proposes n
 
 - **`show` prints no items under an entry for this structure,** as it does for Salla's `dashboard-app-routes`. So an entry that stands for several items is found only by matching its text against `items.jsonl`, as this batch did.
 - **`earlier` matches the Ads route configs' ids** (index, create, report, details, edit) as `name` keys to hundreds of other batches' lines, besides the bare paths ('/new', '/:id', '/bills') the coordinator named. Twins were taken from SH-86's lines.
-- **`warc_text.py` read the AppDistribution bundle's record** (`@1721194`) without fault. Its output starts with the record's headers, so offsets into it are shifted, as SH-86 found.
-- **The clone's commit:** citations are at `3cae5171c`, as the entries are. `git diff --stat 3cae5171c 07c5d8131` is empty for the structure and the six runs this batch read.
+- **[`warc_text.py`](../../../../method/warc_text.py) read the AppDistribution bundle's record** (`@1721194`) without fault. Its output starts with the record's headers, so offsets into it are shifted, as SH-86 found.
+- **The clone's commit:** citations are at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), as the entries are. `git diff --stat 3cae5171c 07c5d8131` is empty for the structure and the six runs this batch read.
 
 ## The `CHANGES` lines, read again
 
@@ -128,4 +128,4 @@ Measured: 15.3 million tokens over 80 requests, about 118,000 an entry, SH-86's 
 - **Kept:** every line, R86's rules and the check's corrections, the twelve Built for Shopify links on CM-APP-002 `core;extension-point` with each category's capability `extension-point` (CM-MKT-005 for forms apps, a reading), every `CHANGES` line (the same SH-86's check kept) and the new things' added entries.
 - **The uncertain placements** (NoAccessPage `core`, a store's team members on CM-DVT-003, the three app-billing routes read from their names, forms on CM-MKT-005): kept as placed, each a marked reading.
 - **An entry standing for several items** (one entry per distinct text): SH-E-594777b0 and SH-E-8f500f09 carry a line for each item they stand for; SH-88 holds positions 123 to 125 and 127.
-- **The create-store page's 'Client transfer'** goes to `amendment-notes.md`, with the store transfer already there.
+- **The create-store page's 'Client transfer'** goes to [`amendment-notes.md`](amendment-notes.md), with the store transfer already there.

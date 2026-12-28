@@ -1,13 +1,13 @@
 # SH-36: Shopify's merchant changelog, posts 261 to 390 (notes)
 
-**The batch:** platform `shopify`, batch `SH-36`, effort `high`. Its 130 entries are posts 261 to 390 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 261 to 390 (positions 260 to 389), at observed-sh `3cae5171c`. They come from two runs:
-- entries 1 to 45 (positions 260 to 304): 13 November 2025 back to 7 October 2025, the last posts of the run `20261007T071251Z-published-changelog-posts`;
-- entries 46 to 130 (positions 305 to 389): the run `20261030T234414Z-merchant-changelog-feed-posts`. Entries 46 to 83 are its 38 posts of 29 October 2026 back to 8 October 2026; entries 84 to 130 are 47 posts of 3 October 2025 back to 20 August 2025. This is the order SH-34's notes describe.
+**The batch:** platform `shopify`, batch `SH-36`, effort `high`. Its 130 entries are posts 261 to 390 of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L261-L390), lines 261 to 390 (positions 260 to 389), at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They come from two runs:
+- entries 1 to 45 (positions 260 to 304): 13 November 2025 back to 7 October 2025, the last posts of the run [`20261007T071251Z-published-changelog-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T071251Z-published-changelog-posts);
+- entries 46 to 130 (positions 305 to 389): the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261030T234414Z-merchant-changelog-feed-posts). Entries 46 to 83 are its 38 posts of 29 October 2026 back to 8 October 2026; entries 84 to 130 are 47 posts of 3 October 2025 back to 20 August 2025. This is the order SH-34's notes describe.
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and its `REGISTER.tsv` row for `shopify/merchant-changelog`. The changelog has no ledger denominator: `index/ledger-summary.tsv` and the `shopify.com` sitemap ledgers hold no `changelog.shopify.com` row (the register: 'no sitemap: 404');
-- `show --meta`, `selection.tsv`'s row (`placement` `where`) and `@posts/meta.json`;
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), and its `REGISTER.tsv` row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog). The changelog has no ledger denominator: [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv) and the `shopify.com` sitemap ledgers hold no `changelog.shopify.com` row (the register: 'no sitemap: 404');
+- `show --meta`, [`selection.tsv`](../selection.tsv)'s row (`placement` `where`) and `@posts/meta.json`;
 - B-extent's "Cells and evidence" and its conventions, with "What a place of its own is";
 - the coordinator's rulings, again at the end (unchanged during the batch);
 - SH-34's and SH-35's notes with the coordinator's checks, and their placements, summed by capability and support.
@@ -56,15 +56,15 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 10. **The bulk editor**, named in a What's new list as where a feature is used, takes CM-CAT-001's line, whose cell cites the bulk editor (SH-E-a285f61d, SH-E-5669dc6b).
 11. **The Knowledge base** (SH-E-a50b68cc) is `core` on CM-AIA-005 (a reading). It is kept at 'Sales channels > Agentic > Knowledge base', the Agentic channel this cell holds. The ruling on a store's llms.txt (CM-CNT-007, `shows` on CM-AIA-005) rests on llms.txt being kept in the SEO pages, which this isn't.
 12. **The admin's own search** (SH-E-5d688e6e) takes a `new` line. SH-34's rule 13 gives the admin's whole look no line because the post's other things take theirs; this post's only thing is a feature, and a post that names a feature is never `out`. It stands beside SH-35's Saved views.
-13. **A setting named by a post's admin link** takes the line of the capability whose cell cites that place: the Shopify Catalog mapping (`admin.shopify.com/mappings/shopify-catalog-mapping`) is CM-CHN-004's mappings (SH-E-92dbfbaf).
+13. **A setting named by a post's admin link** takes the line of the capability whose cell cites that place: the Shopify Catalog mapping ([`admin.shopify.com/mappings/shopify-catalog-mapping`](https://admin.shopify.com/mappings/shopify-catalog-mapping)) is CM-CHN-004's mappings (SH-E-92dbfbaf).
 
 ## The new things
 
 **`new:Admin search`** (SH-E-5d688e6e, line 102, `shows`): the admin's own search across its pages.
 - **The post:** 'In the redesigned desktop admin, search has been improved to be significantly faster, helping you find admin pages, resources, settings, and installed apps from one seamless flow', opened by command+k or control+k.
-- **A place of its own:** none in the post. It is a bar of the admin, opened by a key. Its help page is `help.shopify.com/en/manual/shopify-admin/admin-search` (the link).
+- **A place of its own:** none in the post. It is a bar of the admin, opened by a key. Its help page is [`help.shopify.com/en/manual/shopify-admin/admin-search`](https://help.shopify.com/en/manual/shopify-admin/admin-search) (the link).
 - **Proposed:** domain F, beside the admin's AI and SH-35's Saved views, with no parent. Or no capability at all, if the coordinator reads it as the admin itself (the ruling after SA-21), as SH-34's new admin look.
-- **Its name:** English 'search', in the post's title 'Improved search for Shopify’s admin'. No Arabic is held: the admin in Arabic isn't captured (`docs/GAPS.md`).
+- **Its name:** English 'search', in the post's title 'Improved search for Shopify’s admin'. No Arabic is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)).
 - **The terms I searched** (`caps --terms`): admin search, search the admin, keyboard shortcut, knowledge base (no hit for the first three). `search` alone finds the storefront's search (CM-SFR-013) and customer saved searches (CM-CUS-002), neither of them this.
 - **Its leads:** CM-APP-001 (by 'installed apps'), CM-ONB-003 and CM-API-013 (by name). None is the admin's search.
 
@@ -81,7 +81,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 - **A place of its own:** the post says the signatures are managed in the admin, but names no page or route. So `shows`. A route of the admin router might hold that page: a lead for the second stage.
 - **Proposed:** domain E, parent CM-SFR-001 (the online store), or domain A beside CM-TRU-004.
 - **Its name:** English, Web Bot Auth, signatures. No Arabic is held.
-- **The terms I searched:** crawler, bot, web bot auth, message signatures, robots. The hits are CM-CNT-007 (by robots), CM-CUS-012 (reCAPTCHA at sign-in) and CM-TRU-004 ('Bot protection at checkout': blocking known bots from the checkout, on Plus). None is this. Its help page sits under SEO (`help.shopify.com/en/manual/promoting-marketing/seo/crawling-your-store`), and SEO audits are one of its use cases, named in a list.
+- **The terms I searched:** crawler, bot, web bot auth, message signatures, robots. The hits are CM-CNT-007 (by robots), CM-CUS-012 (reCAPTCHA at sign-in) and CM-TRU-004 ('Bot protection at checkout': blocking known bots from the checkout, on Plus). None is this. Its help page sits under SEO ([`help.shopify.com/en/manual/promoting-marketing/seo/crawling-your-store`](https://help.shopify.com/en/manual/promoting-marketing/seo/crawling-your-store)), and SEO audits are one of its use cases, named in a list.
 - **Its leads:** CM-OPS-004 (by 'tools': WooCommerce's System status and Tools), CM-SFR-001, CM-API-009 and CM-ORD-003 (by name). None is it.
 
 ## CHANGES, each read again against its source
@@ -99,7 +99,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
   - B2B checkout rules are written as functions on the platform's Function API. SH-34's line on B2B APIs and B2B-compatible apps also gives this cell `extension-point`. Kept.
 - **CM-ONB-004** (store setup in the admin) holds nothing and becomes held, `core` (line 176, SH-E-25748df9).
   - The post: 'The new Shopify Launch Check app eliminates the guesswork by giving you a comprehensive pre-launch validation in under 2 minutes', with 'personalized recommendations based on your actual store data—covering everything that needs to be in place for a successful launch'.
-  - The checks and tasks of a store's setup before its launch are this capability's setup tasks (a reading). The app's maker isn't stated (`apps.shopify.com/launch-check`, `not-attempted`), so `core` by what the post shows (rule 2 above). Kept, with the doubt below.
+  - The checks and tasks of a store's setup before its launch are this capability's setup tasks (a reading). The app's maker isn't stated ([`apps.shopify.com/launch-check`](https://apps.shopify.com/launch-check), `not-attempted`), so `core` by what the post shows (rule 2 above). Kept, with the doubt below.
 - **CM-DVT-004** (development stores) gains `core` (line 185, SH-E-3c35603a).
   - The post: 'Create dev stores to build and test your apps using any Shopify plan', managed in the Dev Dashboard.
   - The cell held only a theme guide's mention of 'the development store' (`not-stated`). This shows Shopify giving developers dev stores. Kept.
@@ -126,11 +126,11 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 2. **SH-E-25748df9, Shopify Launch Check,** on CM-ONB-004 and CM-AIA-001, `core`.
    - CM-ACC-009, the store's launch, is the alternative for the first line.
    - If an App Store app with no maker statement is read by M-10 (`shows` on what it does), CM-ONB-004 stays empty.
-   - To settle: the listing `apps.shopify.com/launch-check`, for its maker, and the coordinator's reading of CM-ONB-004's 'in the admin'.
+   - To settle: the listing [`apps.shopify.com/launch-check`](https://apps.shopify.com/launch-check), for its maker, and the coordinator's reading of CM-ONB-004's 'in the admin'.
 3. **SH-E-5d688e6e, admin search:** `new`, or no capability, like the admin's own look. To settle: the coordinator's decision with SH-35's Saved views.
 4. **SH-E-ba6f7728, waived order balances,** on CM-ORD-015, an order's paid or unpaid state (a reading). The alternatives are CM-ORD-001, or a new Waived balances; the post gives it no place of its own, only a control on the order page and a staff permission. Its write-off report is CM-ANL-002's. To settle: the coordinator's reading of CM-ORD-015.
 5. **SH-E-0e48bd8a, unit pricing,** on CM-CAT-001, a price kept on the product record (a reading). The alternatives are a new Unit pricing (`shows`, no place of its own), or CM-SFR-015, the storefront's display. CM-CAT-013 is the platform's automatic pricing (the coordinator's check of SH-34). To settle: the coordinator's reading.
-6. **SH-E-7f90c4d0, fulfillable inventory,** on CM-SHP-001, the store's shipping zones (a reading). The alternative is CM-INV-001, stock quantities. To settle: the help page `help.shopify.com/manual/fulfillment/setup/fulfillable-inventory`, not read here.
+6. **SH-E-7f90c4d0, fulfillable inventory,** on CM-SHP-001, the store's shipping zones (a reading). The alternative is CM-INV-001, stock quantities. To settle: the help page [`help.shopify.com/manual/fulfillment/setup/fulfillable-inventory`](https://help.shopify.com/manual/fulfillment/setup/fulfillable-inventory), not read here.
 7. **SH-E-1a1ee996, automated fraud settings,** on CM-PAY-002 (Shopify Payments' settings) and CM-ORD-006 ('the new fraud model, which uses over 400 fraud signals'). The alternative is CM-ORD-006 alone. To settle: the coordinator's reading of where payment-level fraud declines belong.
 8. **SH-E-bf3916cd, Meta's tax liability:** CM-TAX-001 `core;shows` (rule 3 above). If a third party's role that still holds for older orders is to show, it takes an `outside` line with Meta as filler. CM-TAX-003, 'tracking where it is liable', is the alternative capability. To settle: the coordinator's reading of SH-34's rule 9 for a third party's retired role.
 9. **SH-E-577d93a6, Autopilot's ads:** CM-MKT-010 `core` (the CHANGES). If the ad platforms are read as doing the advertising through Shopify's tool, it is `extension-point`. To settle: the coordinator's reading.
@@ -145,11 +145,11 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 
 - **The entries agree with the page I read.** I read one record whole: entry 46's, `raw/runs/20261030T234414Z-merchant-changelog-feed-posts/fetch.warc.gz@529483`. It is the first post of the 30 October run in this batch; SH-34 and SH-35 read only records of the 7 October run. Its `h2` title, `post__content`, status tag 'Improvement' and area 'Admin' are the entry's. I read no other page and no run step.
 - **`show --meta` prints the feed's descriptive keys** (`changelog.shopify.com@feed`, 1,645 items), not those of `@posts`, as SH-34 and SH-35 found.
-- **SH-E-e8fefbca** links Ireland's help page (`help.shopify.com/en/manual/finance/shopify-capital/ireland`) under the words 'For more information on Shopify Capital in Germany'. Its line keeps the post's words in its reading.
+- **SH-E-e8fefbca** links Ireland's help page ([`help.shopify.com/en/manual/finance/shopify-capital/ireland`](https://help.shopify.com/en/manual/finance/shopify-capital/ireland)) under the words 'For more information on Shopify Capital in Germany'. Its line keeps the post's words in its reading.
 
 ## For the second stage: stated, or named in passing, and not placed
 
-- **The API 2025-10 changes SH-E-a9d99f63 lists,** each a developer changelog post linked from it (`shopify.dev/changelog/...`, the `dev-changelog` structure):
+- **The API 2025-10 changes SH-E-a9d99f63 lists,** each a developer changelog post linked from it ([`shopify.dev/changelog/...`](https://shopify.dev/changelog/...), the `dev-changelog` structure):
   - the mutation `fulfillmentOrdersReroute`, for CM-SHP-005 (order routing);
   - PaymentSchedule's `balanceDue`, `totalBalance` and `due`, for CM-PAY-008;
   - inventory shipment timestamps, for CM-INV-006;
@@ -159,7 +159,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 - **Shop Minis:** 'our Shop Minis platform', and 'Some shoppable post providers may become available as new standalone Shop Minis in the future' (SH-E-e32e80c8).
 - **Autopilot's channel list** (SH-E-577d93a6): Shop and Shopify Messaging, named in a list; 'soon X Ads'; and SEO updates asked of Sidekick.
 - **Coming soon:** 'Support for headless and Hydrogen stores' for the bot traffic filter (SH-E-759b4012).
-- **App listings that would give maker statements,** each `not-attempted` in `index/ledger/sitemap--apps-shopify-sitemaps.tsv`: `apps.shopify.com/launch-check`, `translate-and-adapt`, `simgym`, `shopify-subscriptions`, `shopify-forms` and `collective-supplier`.
+- **App listings that would give maker statements,** each `not-attempted` in [`index/ledger/sitemap--apps-shopify-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/sitemap--apps-shopify-sitemaps.tsv): [`apps.shopify.com/launch-check`](https://apps.shopify.com/launch-check), `translate-and-adapt`, `simgym`, `shopify-subscriptions`, `shopify-forms` and `collective-supplier`.
   - They are exists-not-captured, for the coordinator to decide. They would settle `core` against `own-service` for those apps' lines.
   - Translate & Adapt, Shopify's own by rule 1, is a lead for CM-APP-011, the platform's own apps.
 - **Web Bot Auth's admin page** for signatures (SH-E-7e85e227): not named in the post; the admin router may hold it.

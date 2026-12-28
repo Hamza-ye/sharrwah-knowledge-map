@@ -16,9 +16,9 @@
 
 Entry numbers below are the batch's order (`held_entries.py show --batch SA-9`). Bundles are cited by their record:
 - the app maker editor: `raw/runs/20261008T115555Z-dashboard-bundles/fetch.warc.gz@35701216`;
-- the other four: `raw/runs/20261008T120306Z-dashboard-bundles-chunks1/fetch.warc.gz`, at 43645 (bridge-sdk), 606957 (themes-editor), 2149888 (ads-app-notification) and 4195591 (ads-google).
+- the other four: [`raw/runs/20261008T120306Z-dashboard-bundles-chunks1/fetch.warc.gz`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T120306Z-dashboard-bundles-chunks1/fetch.warc.gz), at 43645 (bridge-sdk), 606957 (themes-editor), 2149888 (ads-app-notification) and 4195591 (ads-google).
 
-`held_index.py` gives the offsets. Both editors read the locale `editor` (`structures/salla/dashboard-translations/en/editor.json`); its `page_headers` give each route's title and description.
+[`held_index.py`](../../../../method/held_index.py) gives the offsets. Both editors read the locale `editor` ([`structures/salla/dashboard-translations/en/editor.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/editor.json)); its `page_headers` give each route's title and description.
 
 ## How I read the entries
 
@@ -45,7 +45,7 @@ The app editor's own screens took no second line: splash, onboarding, tabs, prod
 
 **Store gates read from the bundle, as scope:**
 - **App maker editor, `has_editor_enhancements`:** its menus, app background and loader routes render only where `initialData?.feature?.has_editor_enhancements`. CM-CHN-006's cell holds the released flag app-editor-enhancements, which this reads as.
-- **Themes editor, `landing-pages` and `internal-pages`:** it guards its landing pages and its product, categories, pages and page-content routes with these flags (`window.Salla?.flags?.getObjectValue?.(…)`). In the demo store's features (`structures/salla/dashboard-features/demo@en/items.jsonl`), landing-pages is released for Plus, Pro and Special, and internal-pages on every plan.
+- **Themes editor, `landing-pages` and `internal-pages`:** it guards its landing pages and its product, categories, pages and page-content routes with these flags (`window.Salla?.flags?.getObjectValue?.(…)`). In the demo store's features ([`structures/salla/dashboard-features/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en/items.jsonl)), landing-pages is released for Plus, Pro and Special, and internal-pages on every plan.
 - **Themes editor, `kyc_country SA`:** it renders `footer/sbc` only where the merchant's `kyc_country` is SA, or not set (the function `hP`). The condition has no name of its own, so I named it by what it is computed from (M-11).
 - **Themes editor, `plan not basic`:** it renders `app-settings` only where `initialData.store.plan` isn't `basic`.
 - **Google app, `plan not basic`:** it sends a basic store to /billing, as the YouTube app does (SA-8). Its breadcrumb labels (88 to 94) sit outside that gate and carry no scope, as SA-8's did.
@@ -64,13 +64,13 @@ The app editor's own screens took no second line: splash, onboarding, tabs, prod
 ## Entries I couldn't tell, and what would settle each
 
 - **76 and 78, `ui-merchant-ads-app-notification` v0.4.0.**
-  - The import map names this module, but the registry serves /marketing/ads/app-notification-ads with another module, `@salla.sa/ui-merchant-app-notification` (import map v0.10.1). That is the one CM-MKT-007's cell cites (SA-S-3575), and the one the sweeps opened (`derived/map-steps.tsv`, e.g. `20261008T133523Z-sweep-demo-store-en` step 195).
+  - The import map names this module, but the registry serves /marketing/ads/app-notification-ads with another module, `@salla.sa/ui-merchant-app-notification` (import map v0.10.1). That is the one CM-MKT-007's cell cites (SA-S-3575), and the one the sweeps opened ([`derived/map-steps.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/derived/map-steps.tsv), e.g. [`20261008T133523Z-sweep-demo-store-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en) step 195).
   - So this module's routes are listed and not served. I placed them `shows` on CM-MKT-007, as SA-7 placed `marketing-camping`.
   - Its locale (`ads-app-notification.json`) holds app-notification campaigns ('App notification', 'Scheduling & frequency') beside a scaffold's 'Create Item'.
   - The alternative is `core`. A statement of which module serves the address would settle it.
 - **67 to 69, the themes editor's marketplace suggestions:**
-  - Merchant Services, read from `api.salla.dev/experts/v1/services`;
-  - Recommended apps, from `api.salla.dev/marketplace/v1/search`;
+  - Merchant Services, read from [`api.salla.dev/experts/v1/services`](https://api.salla.dev/experts/v1/services);
+  - Recommended apps, from [`api.salla.dev/marketplace/v1/search`](https://api.salla.dev/marketplace/v1/search);
   - the Section Store of bundles, 'Purchased add-on section'.
 
   Each name no maker or provider. By M-3, as refined after WC-3, a suggestion to buy or install from the platform's marketplace that names no maker is `shows`, so each second line is `shows`, and each first line is `core` on CM-SFR-002, as the editor's own page. My first write had them `core`, which gave CM-SFR-005 a core it doesn't hold; I changed it.
@@ -90,7 +90,7 @@ The app editor's own screens took no second line: splash, onboarding, tabs, prod
 
 ## What a source or run step states that no entry holds (for the second stage)
 
-- **CM-AIA-001:** the released flag `ai-bundles`, plans special, pro and plus (`structures/salla/dashboard-features/demo@en/items.jsonl`, position 425); the locale's 'Available on Plus & Pro' and 'AI-created sections' (`editor.json`, `ai.*`).
+- **CM-AIA-001:** the released flag `ai-bundles`, plans special, pro and plus ([`structures/salla/dashboard-features/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en/items.jsonl), position 425); the locale's 'Available on Plus & Pro' and 'AI-created sections' (`editor.json`, `ai.*`).
 - **CM-SFR-002:**
   - the locale's plan alerts 'Design your store with more freedom using CSS' and 'Build more powerful stores with JavaScript' (`css_pro_alert`, `js_pro_alert`);
   - the custom font notice, 'By uploading a custom font to your store, you confirm that you have the license or permission required to use it for commercial purposes.', which makes the merchant responsible (`shows`);

@@ -1,6 +1,6 @@
 # SH-54: Summer '23 from Full-stack marketing, and Winter '24's first 22 features (high)
 
-**What the batch is.** 82 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
+**What the batch is.** 82 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - entries 1 to 60: the Summer '23 Edition (line 5, `routes/($lang).editions.summer2023._index`), its collections `displayCollections/5` to `/9`:
   - Full-stack marketing (19 cards, entries 1 to 19);
   - B2B selling (11, entries 20 to 30);
@@ -14,7 +14,7 @@
 - 77 entries are only on capabilities, 1 only `new` (SH-E-62f84891, Quick order lists), 4 on both (SH-E-ef05c168, SH-E-1a4f382c, SH-E-708cd142, SH-E-2679b6b1).
 - Supports over the lines (a line with two counts in each): `core` 99, `shows` 30, `own-service` 16, `extension-point` 12, `outside` 1.
 
-**E1 to E25 are kept,** with the rulings in `review-H-rulings.md`'s last section, the free themes' ruling after SH-53 among them. Two rulings were added while I worked (after SH-37), and I revised my first chunk to them:
+**E1 to E25 are kept,** with the rulings in [`review-H-rulings.md`](../review-H-rulings.md)'s last section, the free themes' ruling after SH-53 among them. Two rulings were added while I worked (after SH-37), and I revised my first chunk to them:
 - **An app whose maker the platform's own words name, in any held post, takes `own-service` on every line about it.** Shopify Email's two lines (entries 1 and 10) and Collabs' four (entries 15 and 16) moved to `own-service`. I applied it to every app of my batch whose maker a held card names. The list is in E29 below.
 - **The admin's own frame is no capability's thing, and the admin's search stays a new thing.** Entry 51's search takes `new:Admin search`, the name earlier batches used. Entry 56's bottom bar and menu take no line.
 
@@ -67,7 +67,7 @@ A plan named in the text is the scope in its words: 'Basic plan' (SH-E-f8d1f2a1)
 ### E30. Winter '24's section groups
 
 Winter '24's `within` has a second part, the `sectionGroups` title, such as 'Conversion - L - Products 2.0'. That is the page data's layout group: L, M and S match its `productSize`, and every group's `description` is empty.
-- The rendered page shows the section 'Conversion' (h2), the card's `productType` as a label ('Product merchandising') and its `headlineTitle` (h3) (`structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl`, lines 1 to 5).
+- The rendered page shows the section 'Conversion' (h2), the card's `productType` as a label ('Product merchandising') and its `headlineTitle` (h3) ([`structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl#L1-L5), lines 1 to 5).
 - So I read each card with 'Conversion', its `productType` and its `headlineTitle`, and give the group title no line or scope.
 
 ### E31. A group's lead card that names the next cards' things

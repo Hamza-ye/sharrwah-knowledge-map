@@ -1,16 +1,16 @@
 # The held pass's dry run, review part R5a: ZD-1, lines 63 to 103
 
-**What this is.** Part R5a of the review the brief `studies/class-model/briefs/H-review.md` (at `f0dd52bd`) sets: ZD-1's placements at `33946dbc`, lines 63 to 103. These are the dashboard-page-index's entries 59 to 100, from Communications to the shipping Transactions log. Line 103 is the first of entry 100's two lines; its second, line 104, belongs to R5b. The rows are in `review-H-R5a.tsv`. The review was read at `max`.
+**What this is.** Part R5a of the review the brief [`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-review.md) (at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)) sets: ZD-1's placements at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43), lines 63 to 103. These are the dashboard-page-index's entries 59 to 100, from Communications to the shipping Transactions log. Line 103 is the first of entry 100's two lines; its second, line 104, belongs to R5b. The rows are in [`review-H-R5a.tsv`](review-H-R5a.tsv). The review was read at `max`.
 
 **Pins:**
-- H-held.md and `held/selection.tsv` at `dc1e6414`;
-- the model at `13205959`;
-- other-product-class at `0d79b794f`.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6);
+- the model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670);
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4).
 
 **Abbreviations in the rows:**
-- `source.js@N` is the character offset N in `other-product-class@0d79b794f:zid/structures/dashboard-page-index/source.js`. That file is the source `meta.json` names: sha256 `b950901d…`, 36,136 bytes, one line.
+- `source.js@N` is the character offset N in [`other-product-class@0d79b794f:zid/structures/dashboard-page-index/source.js`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/source.js). That file is the source [`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/meta.json) names: sha256 `b950901d…`, 36,136 bytes, one line.
 - `rest-en#N`, `gaps-en#N`, `en-2#N` and `en-3#N` are `zid/raw/runs/<run>/steps/NNN.text.txt`, with the run labels ZD-1's notes define.
-- "ledger" is `zid/index/ledger/dashboard-routes.tsv`.
+- "ledger" is [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv).
 
 Every claim below that isn't a quoted fact is a reading.
 
@@ -76,7 +76,7 @@ Of the 10 missing lines, 4 capabilities were leads the agent didn't place: CM-AC
 **Pages with a release badge.** In this part, badge `new` on 76, 83, 85, 87, 91, 92 (the `new-qitaf` path) and 96, and `beta` on 90. The agent kept `core` and put each badge in the reading; every reading here names its badge. That stands.
 - B-extent makes `shows` only of a flag stated as not released (`"released": false`).
 - A route the source lists to the stores with a badge is the platform's own route, released to them. The demo store can activate Customer referrals: "Activate" (rest-en#195).
-- H-held.md rule 4 sends a help page's release marker to the reading. Its flag clause also counts "a beta" as not released, which reads two ways for a route.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 4 sends a help page's release marker to the reading. Its flag clause also counts "a beta" as not released, which reads two ways for a route.
 - This stays within B-extent. It is fix F4.
 
 **Store conditions.** The source lists several pages only under a store condition:
@@ -115,8 +115,8 @@ B-extent speaks of flags, not of a page's listing condition. So this is **a meth
 
 **Readings that rest on a file beyond the item and its source.**
 - 39 of the 41 lines cite a run's page ("page text …"), reached through the ledger. Lines 68 and 101 cite only `source.js` and the cell. None in this part cites `dashboard-locales`.
-- H-held.md rule 1 names only the item and its source. Its reading list names `index/`, where the ledger names the steps, but not `raw/runs/`.
-- The checker already searches "the platform's run pages" for a reading's quotes (`held_entries.py`, `run_text`). So the tools allow what the brief doesn't name.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 1 names only the item and its source. Its reading list names `index/`, where the ledger names the steps, but not [`raw/runs/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs).
+- The checker already searches "the platform's run pages" for a reading's quotes ([`held_entries.py`](../../../method/held_entries.py), `run_text`). So the tools allow what the brief doesn't name.
 - Of the 10 missing lines:
   - 66, 72, 87 and 92 rest on the pages alone: the settings landing gaps-en#2, which the agent quoted, or the page itself;
   - 91 rests on its page and on CM-LOY-004's note;
@@ -124,7 +124,7 @@ B-extent speaks of flags, not of a page's listing condition. So this is **a meth
 
 This is fix F1.
 
-## Fixes to H-held.md, the build and the checker
+## Fixes to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), the build and the checker
 
 | # | Fix, in words the coordinator can paste | Within B-extent? | Checker test |
 | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ These are things the source states between `source.js@20876` (`settings.communic
    - `donors` "Donors" / المتبرعون;
    - `donorsGroups` (locales lines 7282, 7339 to 7341, 7397, 24134, 24193 to 24195, 24252).
 
-   With them goes the catalog's `donationOpportunities` (`ot()`, @9713). The manifest holds their routes, `orders`, `orders/drafts`, `customers` and `customers/groups` (ledger), but no titles, and no Zid entry names a donation (`held/zid/entries.tsv`). **So the evidence map's reading that "the model loses nothing" fails here.** CM-SEL-007, Donations, is `none-held` on Zid; its cell's only hit is "a charity (جمعية خيرية) as a type of business". A reading: Zid's own admin titles a donation store's orders, customers and products as donations, donors and donation opportunities. That supports `core`, and would make the cell held. The build left it out: the extractor drops a conditional title. R4 tests the 18 pages as a whole.
+   With them goes the catalog's `donationOpportunities` (`ot()`, @9713). The manifest holds their routes, `orders`, `orders/drafts`, `customers` and `customers/groups` (ledger), but no titles, and no Zid entry names a donation ([`held/zid/entries.tsv`](zid/entries.tsv)). **So the evidence map's reading that "the model loses nothing" fails here.** CM-SEL-007, Donations, is `none-held` on Zid; its cell's only hit is "a charity (جمعية خيرية) as a type of business". A reading: Zid's own admin titles a donation store's orders, customers and products as donations, donors and donation opportunities. That supports `core`, and would make the cell held. The build left it out: the extractor drops a conditional title. R4 tests the 18 pages as a whole.
 2. **What a donation store isn't given:** stock notifications, bundle offers and the Logistics section (@25239, @26202, @27925). No entry states it. It would change readings or scopes only (`column`), but with (1) it is part of what Zid shows for donation stores. Left out by the build, which doesn't carry conditions, and by the agent's readings.
 3. **Each object's permission, badge and condition.** The evidence map already names these. In this stretch, the permissions are the dashboard's constants for the staff permissions the cells hold, such as `ABANDONED_CARTS.view`, `COUPONS.view`, `SMS_CAMPAIGNS.manage` and `ZIDSHIP.viewShipment`. None would change a cell here: each cell cites the matching staff permission or holds `core` already.
 4. **The computed objects** `x` (Zid Voice), `O` (catalog), `b` (Zid Ads), `A` (online store) and `j` (analytics) are defined elsewhere in the module. Their items are R4's, except catalog, which is dropped (see 1). Nothing else here is a thing: icons, `analyticsEvent` names and `hasPulseDot` are the interface.

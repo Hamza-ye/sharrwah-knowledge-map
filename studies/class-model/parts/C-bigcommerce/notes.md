@@ -1,6 +1,6 @@
 # C-bigcommerce: notes
 
-**What this part is.** Domain C's mapping part for BigCommerce, onto the model so far: C-anchor, C-woocommerce and C-zid (with their back-fills). It runs in three batches: batch 1 maps CHK and ORD, batch 2 PAY and TAX, batch 3 SHP and RET and checks the whole part. `scope.tsv` gives BigCommerce 20 concerns of domain C, and 3 concerns of other domains name C under `also` (BC-C-005 B, BC-C-028 A, BC-C-074 E). Q1 never matched BigCommerce, so there are no matches or unclear candidates, and no rulings. Each row is a reading unless it quotes a statement.
+**What this part is.** Domain C's mapping part for BigCommerce, onto the model so far: C-anchor, C-woocommerce and C-zid (with their back-fills). It runs in three batches: batch 1 maps CHK and ORD, batch 2 PAY and TAX, batch 3 SHP and RET and checks the whole part. [`scope.tsv`](../../scope.tsv) gives BigCommerce 20 concerns of domain C, and 3 concerns of other domains name C under `also` (BC-C-005 B, BC-C-028 A, BC-C-074 E). Q1 never matched BigCommerce, so there are no matches or unclear candidates, and no rulings. Each row is a reading unless it quotes a statement.
 
 ## Batch 1: CHK and ORD
 

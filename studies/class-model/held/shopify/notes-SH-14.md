@@ -1,16 +1,16 @@
 # SH-14: notes (Shopify, `admin-router`, entries 1 to 81: Markets, MerchantCheckout, MetafieldDefinitions, Notifications, OnlineStore)
 
-Effort `high`. Evidence: observed-sh at `3cae5171c`; the router's items are `structures/shopify/admin-router/items.jsonl`, lines 734 to 830.
+Effort `high`. Evidence: observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4); the router's items are [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L734-L830), lines 734 to 830.
 
 ## 1. What I read
 
-- The brief, the digest `held/rules/admin-router.md` and the last section of `held/review-H-rulings.md`; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`, the register's rows for `admin-router` and `admin-betas`, `index/ledger-summary.tsv` and `index/ledger/admin-route.tsv` (by route id), the selection rows and `show --meta`; the evidence map.
+- The brief, the digest [`held/rules/admin-router.md`](../rules/admin-router.md) and the last section of [`held/review-H-rulings.md`](../review-H-rulings.md); observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), the register's rows for `admin-router` and `admin-betas`, [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv) and [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv) (by route id), the selection rows and `show --meta`; the evidence map.
 - Earlier batches' notes, only where the digest sends me to a case:
-  - `notes-SH-9.md`, rule 11 (lines 67 to 69) and its table (lines 26, 29): the POS Pro offer in the subscribe flow;
-  - `notes-SH-10.md`, A7 and A8 (lines 57, 58): metafield lists and app-controlled metafields;
-  - `notes-SH-11.md`, B1 and B4 to B7 (lines 44 to 50): redirects whose target no run shows, read-only metaobject entries;
-  - `notes-SH-12.md`, C9 (line 55): a page with modal children;
-  - `notes-SH-13.md`, D1, D3 to D5 and D10 (lines 32 to 48): redirects and legacy twins.
+  - [`notes-SH-9.md`](notes-SH-9.md), rule 11 (lines 67 to 69) and its table (lines 26, 29): the POS Pro offer in the subscribe flow;
+  - [`notes-SH-10.md`](notes-SH-10.md), A7 and A8 (lines 57, 58): metafield lists and app-controlled metafields;
+  - [`notes-SH-11.md`](notes-SH-11.md), B1 and B4 to B7 (lines 44 to 50): redirects whose target no run shows, read-only metaobject entries;
+  - [`notes-SH-12.md`](notes-SH-12.md), C9 (line 55): a page with modal children;
+  - [`notes-SH-13.md`](notes-SH-13.md), D1, D3 to D5 and D10 (lines 32 to 48): redirects and legacy twins.
 - Earlier lines: SH-11's lines 28 to 30 (Content's URL redirects, the twins of my `redirects` routes), SH-9's 'Try POS Pro' lines, and the lines on Shopify Email and on the sender email (SH-34 to SH-55), by grep.
 - `makers` wasn't run: the only first-party products my routes name, Shopify Email (now Shopify Messaging) and POS Pro, are in the digest's section 3.
 
@@ -28,14 +28,14 @@ None.
 
 ## 4. The `CHANGES` line
 
-- **CM-CNT-003@shopify gains `extension-point`** (lines 78 and 79: SH-E-70e42a11 `page:create`, SH-E-9d4a6792 `page:update`). Their intents, create and edit `shopify/Page`, release public, have Intents API pages (`derived/intents.tsv`, the table's Page row). By the ruling after SH-8 and the digest's rule 19 they are `core;extension-point`, as SH-10 placed Catalog's and Collection's. The concern map holds the admin's create page intent as `core` (SH-S-7241). Kept.
+- **CM-CNT-003@shopify gains `extension-point`** (lines 78 and 79: SH-E-70e42a11 `page:create`, SH-E-9d4a6792 `page:update`). Their intents, create and edit `shopify/Page`, release public, have Intents API pages ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv), the table's Page row). By the ruling after SH-8 and the digest's rule 19 they are `core;extension-point`, as SH-10 placed Catalog's and Collection's. The concern map holds the admin's create page intent as `core` (SH-S-7241). Kept.
 
 While line 41 read `own-service` (section 5, R14.6), the checker also printed 'CM-MKT-007@shopify gains own-service'. It now reads `core`, and that line is gone.
 
 ## 5. Rules I followed where the digest is silent (for the coordinator to add)
 
-- **R14.1. A page route that sends ineligible stores back to its section is no redirect.** Managed Markets' routes at `markets/managed/*` have components of their own (ManagedMarketsApply, ManagedMarketsActivate, ManagedMarketsDeactivate, ManagedMarketsConfiguration, ManagedMarketsLanding). Six stores' sweeps were sent on to `markets`. `docs/GAPS.md` records Managed Markets answering INELIGIBLE with MISSING_SHOPIFY_PAYMENTS on capture-us-plus. I read the landing as the store not being eligible, so the routes stay `core` on CM-MKS-003, the landing in `reading`. The digest's rule 11 covers loader-only routes, and rule 10 needs a redirect marker. A staff user's sweep met 'You need permission to view this feature', a gate on the user.
-- **R14.2. A callback whose component is named for a redirect, but whose page does work of its own, is `core` on its page's capability.** `notification-settings:email-domain-connect-callback` (EmailDomainRedirect, with the email domain page's action) shows 'Completing authentication' and 'Shopify is starting email domain validation.' (`derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/559.html.txt`). A trial store's visit was then sent on to `email-domain`, 'Propagation in progress'. This extends rule 12, "a page titled for a redirect with content of its own is `core`", to a component named for a redirect.
+- **R14.1. A page route that sends ineligible stores back to its section is no redirect.** Managed Markets' routes at `markets/managed/*` have components of their own (ManagedMarketsApply, ManagedMarketsActivate, ManagedMarketsDeactivate, ManagedMarketsConfiguration, ManagedMarketsLanding). Six stores' sweeps were sent on to `markets`. [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) records Managed Markets answering INELIGIBLE with MISSING_SHOPIFY_PAYMENTS on capture-us-plus. I read the landing as the store not being eligible, so the routes stay `core` on CM-MKS-003, the landing in `reading`. The digest's rule 11 covers loader-only routes, and rule 10 needs a redirect marker. A staff user's sweep met 'You need permission to view this feature', a gate on the user.
+- **R14.2. A callback whose component is named for a redirect, but whose page does work of its own, is `core` on its page's capability.** `notification-settings:email-domain-connect-callback` (EmailDomainRedirect, with the email domain page's action) shows 'Completing authentication' and 'Shopify is starting email domain validation.' ([`derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/559.html.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/559.html.txt)). A trial store's visit was then sent on to `email-domain`, 'Propagation in progress'. This extends rule 12, "a page titled for a redirect with content of its own is `core`", to a component named for a redirect.
 - **R14.3. A route rendered inside its parent's component is `core` on its title's capability, where none of its names says redirect, even if its visit didn't render.** These routes have no loader or component of their own, so the Online Store's frame renders them: `link` and `link-list` ('Navigation'), `online-store` ('Online store'), `online-store:preferences` and the `themes` routes.
 - **R14.4. A container whose own loader a visit shows sent elsewhere keeps its own support,** `shows` on its target's capability (rule 8's "keeps its own support", with rule 11). `menu`, titled 'Navigation', has `menus-loader` only, and a visit was sent to `content/menus`. `articles:redirect`, `blogs:redirect` and `blogs:redirect:id` are the same, their ids naming a redirect.
 - **R14.5. Two betas in one eligibility object are joined with ` and `** (rule 24): `beta 4e79d5b1 and beta 2847a1c7` for `editor:labs`. Both are false in both held stores, so the line is `shows` (rule 29).
@@ -59,18 +59,18 @@ While line 41 read `own-service` (section 5, R14.6), the checker also printed 'C
 
 ## 7. What run steps state that no entry holds (for the second stage, M-12)
 
-- **Market details,** `raw/runs/20261027T202345Z-journey-checkout-address-per-country/steps/078.text.txt`. A market's other customizations, each another capability's:
+- **Market details,** [`raw/runs/20261027T202345Z-journey-checkout-address-per-country/steps/078.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261027T202345Z-journey-checkout-address-per-country/steps/078.text.txt). A market's other customizations, each another capability's:
   - Catalogs (line 42), Currency (48), Domain / language (52);
   - Taxes and duties (56), Returns and cancellations (58);
   - Checkout and accounts (62), Parent market (64);
   - Customer privacy, 'Cookie banner, Data sharing opt-out' (67), Policies (69).
-- **The subscribe flow on a trial store,** `raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/`:
-  - **POS Pro** (`322.text.txt`): 'POS ProAdd-On' (line 40), 'Unlimited staff roles & permissions' (44), 'Customer loyalty insights' (46), 'In-store pickup & flexible delivery' (48), '$79' and '/mo after trial' (50 and 51). These are POS Pro's price and features, for CM-POS-001's qualities.
-  - **The checkout** (`323.text.txt`): 'Build without bills' (26), '0.5% back on sales' (28), '$20 USD back for domain' (29), and the renewal line (44).
-  - **The plan picker** (`321.text.txt`): the plans' trial prices and lines.
-- **Customer notifications,** `raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt`: 'Shopify Messaging', 'Installed' (lines 157 and 158), and 'Remarketing with Shop' (160) with its Cart reminder (162), Back in Stock (165), Price drop (168) and Browse abandonment (171). These are Shop's own reminders, `own-service` by the ruling after SH-34.
-- **Settings > Notifications,** `raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/332.text.txt`, line 61: a public domain such as Gmail can't send as the store, and customers see a shopifyemail.com address. This is a statement for CM-NTF-004.
-- **Online Store > Preferences,** `derived/step-text-from-html/20261004T115543Z-storefront-page-types/001.frame-0.html.txt`, five sections:
+- **The subscribe flow on a trial store,** [`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps):
+  - **POS Pro** ([`322.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/322.text.txt)): 'POS ProAdd-On' (line 40), 'Unlimited staff roles & permissions' (44), 'Customer loyalty insights' (46), 'In-store pickup & flexible delivery' (48), '$79' and '/mo after trial' (50 and 51). These are POS Pro's price and features, for CM-POS-001's qualities.
+  - **The checkout** ([`323.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/323.text.txt)): 'Build without bills' (26), '0.5% back on sales' (28), '$20 USD back for domain' (29), and the renewal line (44).
+  - **The plan picker** ([`321.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/321.text.txt)): the plans' trial prices and lines.
+- **Customer notifications,** [`raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt): 'Shopify Messaging', 'Installed' (lines 157 and 158), and 'Remarketing with Shop' (160) with its Cart reminder (162), Back in Stock (165), Price drop (168) and Browse abandonment (171). These are Shop's own reminders, `own-service` by the ruling after SH-34.
+- **Settings > Notifications,** [`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/332.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/332.text.txt#L61), line 61: a public domain such as Gmail can't send as the store, and customers see a shopifyemail.com address. This is a statement for CM-NTF-004.
+- **Online Store > Preferences,** [`derived/step-text-from-html/20261004T115543Z-storefront-page-types/001.frame-0.html.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html/20261004T115543Z-storefront-page-types/001.frame-0.html.txt), five sections:
   - Store access (line 4), the storefront's password;
   - Social sharing image and SEO (17), CM-CNT-007;
   - Automatic redirection (34), CM-MKS-004;
@@ -93,7 +93,7 @@ While line 41 read `own-service` (section 5, R14.6), the checker also printed 'C
     - `page:update`, over the page metafield routes;
     - `themes:code-editor`, over `theme-editor` and `theme-settings`;
     - `themes`, over `editor`.
-- **No structure's items and sources disagree.** The in-store receipt's routes land at `email_templates/store_receipt/…` (`index/ledger/admin-route.tsv`). That is the template's id, not a disagreement.
+- **No structure's items and sources disagree.** The in-store receipt's routes land at `email_templates/store_receipt/…` ([`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv)). That is the template's id, not a disagreement.
 
 ## The coordinator's check (31 October 2026, after the batch)
 

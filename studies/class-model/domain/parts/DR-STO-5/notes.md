@@ -1,13 +1,13 @@
-# DR-STO-5, the organization above the store (part STO, run sheet `DR-run-sto.md`)
+# DR-STO-5, the organization above the store (part STO, run sheet [`DR-run-sto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-sto.md))
 
 ## Identifiers used
 
-From `select/sto.tsv`, part STO, the rows whose `named_in` begins with DR-STO-5:
-- Shopify the lists `account-organization/accounts.shopify.com@security` and `admin-roles/org-239421532` (an organization's roles).
+From [`select/sto.tsv`](../../select/sto.tsv), part STO, the rows whose `named_in` begins with DR-STO-5:
+- Shopify the lists [`account-organization/accounts.shopify.com@security`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/account-organization/accounts.shopify.com@security) and [`admin-roles/org-239421532`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-roles/org-239421532) (an organization's roles).
 - Salla the answer `settings-center/settings/stores` (the owner's other stores).
 - BigCommerce the page `graphql/account/overview.md` (the account above the stores).
-- Statements of `select/sto-STO-statements.tsv` on CM-ACC-003, and SH-S-0249 (CM-ACC-004), S02-BC-346 (CM-STF-002).
-- Zid and WooCommerce had no identifier for this record. `sto-STO-misses.tsv` counts no Zid evidence row on CM-ACC-003 at all, so Zid's cell rests on nothing selected; WooCommerce's rests on its code statements (WC-S-5450).
+- Statements of [`select/sto-STO-statements.tsv`](../../select/sto-STO-statements.tsv) on CM-ACC-003, and SH-S-0249 (CM-ACC-004), S02-BC-346 (CM-STF-002).
+- Zid and WooCommerce had no identifier for this record. [`sto-STO-misses.tsv`](../../select/sto-STO-misses.tsv) counts no Zid evidence row on CM-ACC-003 at all, so Zid's cell rests on nothing selected; WooCommerce's rests on its code statements (WC-S-5450).
 
 ## cap_ids (a reading)
 
@@ -51,7 +51,7 @@ No finding named this record's rows. The scope-list correction in DR-EXT-5 adds 
 
 ## Shopify's not-held cells read again (part 13 of the not-held reading)
 
-Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run13.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part13.tsv`. Every basis and `meanings` below is a reading, for the review.
+Each row's outcome, steps and note are in [`studies/class-model/domain/review/shopify-not-held-run13.tsv`](../../review/shopify-not-held-run13.tsv); where each row left `not held` was looked for, in [`studies/class-model/domain/review/not-held-reads-part13.tsv`](../../review/not-held-reads-part13.tsv). Every basis and `meanings` below is a reading, for the review.
 
 - **Held as itself:** DRR-STO-34 (one Shopify ID's email address and password sign in to all stores that use that email; signing in to the last store visited is not stated: `declared meaning: shopify, salla`, `differ`).
 - **Held in another row:** DRR-STO-35 (DRA-STO-10, the Organization administrator role).

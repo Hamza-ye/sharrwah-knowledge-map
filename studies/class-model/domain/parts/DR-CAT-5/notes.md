@@ -34,6 +34,6 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cat.tsv`); each finding's outcome is in `review/cat-corrections.tsv`.
+From the independent review ([`review/cat.tsv`](../../review/cat.tsv)); each finding's outcome is in [`review/cat-corrections.tsv`](../../review/cat-corrections.tsv).
 
 - **BigCommerce's pre-order fields** are named above, at `sharrwah-knowledge-map@7b7cc6cf86694e37ea917bc175c2eaf123456eb4:evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/``088-docs.bigcommerce.com/text.txt L1020-L1022`. No row changes.

@@ -1,6 +1,6 @@
 # Pass 1, part D: notes
 
-Part D is the cited-sources run, `evidence/yemen/runs/20261010T050304Z-cited-sources/`, items 1 to 131 by the `n` column of its `manifest.tsv`. The run's README says it was fetched outside Yemen, so every citation has `fetched_from` = `outside Yemen`. Every `source` uses commit 9d0de523f1852ebf7716f0da01b6b619edc5e8fc.
+Part D is the cited-sources run, [`evidence/yemen/runs/20261010T050304Z-cited-sources/`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources), items 1 to 131 by the `n` column of its `manifest.tsv`. The run's README says it was fetched outside Yemen, so every citation has `fetched_from` = `outside Yemen`. Every `source` uses commit 9d0de523f1852ebf7716f0da01b6b619edc5e8fc.
 
 ## Status
 
@@ -10,7 +10,7 @@ Complete. All 115 items of the part were read, in order of `n`. The files hold 6
 
 - The manifest has 115 rows with `n` from 1 to 131. The numbers 29, 30 and 94 to 107 have no row in `manifest.tsv` and no folder in `items/`.
 - Every citation quotes the item's `text.txt`, the file the manifest names in `text_file`. Where `text.txt` held only a block or error page, `raw.html`, and `raw-browser.html` where there is one, were read too (items 18, 19, 20, 24, 75, 111, 130).
-- Items 49 to 53, 55, 56 and 58 are scanned PDFs whose `text.txt` holds no text. Their OCR text in `evidence/yemen/derived/` belongs to part F and was not read here.
+- Items 49 to 53, 55, 56 and 58 are scanned PDFs whose `text.txt` holds no text. Their OCR text in [`evidence/yemen/derived/`](../../../evidence/yemen/derived) belongs to part F and was not read here.
 
 ## Read, by item
 
@@ -136,9 +136,9 @@ Complete. All 115 items of the part were read, in order of `n`. The files hold 6
 
 ## Conventions used in this part
 
-- `date_basis` in `conditions-D.tsv`: `stated` (the source says when it held); `still holds (source date)`; `range end`; `source date (effective)`, `source date (published)`, `source date (shown)`; `live page (capture date)`; `no date`.
+- `date_basis` in [`conditions-D.tsv`](conditions-D.tsv): `stated` (the source says when it held); `still holds (source date)`; `range end`; `source date (effective)`, `source date (published)`, `source date (shown)`; `live page (capture date)`; `no date`.
 - `held_at` is `no date` when `date_basis` is `no date`, and `before <date>` where the source says only that a state held before a dated one.
-- `date_basis` in `citations-D.tsv` says what `source_date` is: `effective`, `published`, `shown`, `capture date (live page)`, or `none` (an undated source, with `source_date` empty).
+- `date_basis` in [`citations-D.tsv`](citations-D.tsv) says what `source_date` is: `effective`, `published`, `shown`, `capture date (live page)`, or `none` (an undated source, with `source_date` empty).
 - A live page is one in which a party describes its own current service or rule; the state it presents as current is dated 2026-10-10, the capture date. Where such a page shows its own date (items 72 and 109), its citations carry that date as `shown`.
 - `locator` is the line in the cited file where the quote starts. Quotes from two-column PDFs (items 74 and 91) are taken line by line, one column at a time.
 - The place is as the source names it; where the source names only the authority, it is `<authority>'s area`, with the authority named as that source names it (so `Central Bank in Aden's area`, `CBY-Aden's area` and `Aden-CBY's area` come from different sources; see the groupings below).

@@ -1,18 +1,18 @@
 # Inspection RS2: the run sheet for parts 2 to 9
 
-**Inspector:** an agent that made none of the sheet, working from `studies/class-model/briefs/IN-run-shopify-2.md` and the files it names, at commit `95a14d26` (branch `capability-map`). I changed no file but this one, and committed nothing.
+**Inspector:** an agent that made none of the sheet, working from [`studies/class-model/briefs/IN-run-shopify-2.md`](briefs/IN-run-shopify-2.md) and the files it names, at commit [`95a14d26`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95a14d269ff67524fe431c56f36e40f499b07d93) (branch `capability-map`). I changed no file but this one, and committed nothing.
 
 **What I read:**
-- the diff from `studies/class-model/briefs/DR-run-shopify-not-held.md` to `studies/class-model/briefs/DR-run-shopify-not-held-2.md`, and the new sheet whole;
-- `studies/class-model/domain/review/shopify-not-held-run1.tsv`;
-- `check_run_log` in `method/check_domain.py` (lines 860 to 907), the constants it uses, and where `check` calls it (lines 982 to 984: every log matched by `review/shopify-not-held-run*.tsv`);
-- the part files `studies/class-model/domain/review/shopify-not-held-part1.tsv` to `part9.tsv`.
+- the diff from [`studies/class-model/briefs/DR-run-shopify-not-held.md`](briefs/DR-run-shopify-not-held.md) to [`studies/class-model/briefs/DR-run-shopify-not-held-2.md`](briefs/DR-run-shopify-not-held-2.md), and the new sheet whole;
+- [`studies/class-model/domain/review/shopify-not-held-run1.tsv`](domain/review/shopify-not-held-run1.tsv);
+- `check_run_log` in [`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a5b61b2ba9dfef0a966a9ba96c65a4ff19dd1239/method/check_domain.py#L860-L907) (lines 860 to 907), the constants it uses, and where `check` calls it (lines 982 to 984: every log matched by `review/shopify-not-held-run*.tsv`);
+- the part files [`studies/class-model/domain/review/shopify-not-held-part1.tsv`](domain/review/shopify-not-held-part1.tsv) to `part9.tsv`.
 
-To say which rows "remain", I read the domain's rows as the checker reads them (the merge of `method/domain_merge.py`), and only the `id` column of `review/shopify-not-held-sample.tsv` and `review/shopify-not-held-population.tsv`. I did not read `DR-domain.md`, the design, part 1's inspection or its readers' files: my brief doesn't name them.
+To say which rows "remain", I read the domain's rows as the checker reads them (the merge of [`method/domain_merge.py`](../../method/domain_merge.py)), and only the `id` column of [`review/shopify-not-held-sample.tsv`](domain/review/shopify-not-held-sample.tsv) and [`review/shopify-not-held-population.tsv`](domain/review/shopify-not-held-population.tsv). I did not read [`DR-domain.md`](briefs/DR-domain.md), the design, part 1's inspection or its readers' files: my brief doesn't name them.
 
 **Verdict:** no blocking finding, and seven minor ones (RS2-1 to RS2-7). The sheet can go to agents as it is. Two of the fixes change what agents write, so they are best made before the agents start: RS2-1 (one sentence) and RS2-7 (the shared reads file).
 
-Every statement below is a fact, at `95a14d26`, unless it is marked as a reading.
+Every statement below is a fact, at [`95a14d26`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95a14d269ff67524fe431c56f36e40f499b07d93), unless it is marked as a reading.
 
 ## Check 1: does the change presuppose an answer, or leave an agent unsure what to write?
 
@@ -41,7 +41,7 @@ Every statement below is a fact, at `95a14d26`, unless it is marked as a reading
 - any other held row: `found_by` is `lookup`;
 - `absent` and `not held` rows: `tree` and `lookup` are `missed`, and `found_by` is `none`.
 
-I ran `check_run_log` on the rewritten log against the current cells and `not-held-reads.tsv`, and it found no problems for any of the five outcomes:
+I ran `check_run_log` on the rewritten log against the current cells and [`not-held-reads.tsv`](domain/review/not-held-reads.tsv), and it found no problems for any of the five outcomes:
 
 | Outcome | Rows | Found by |
 |---|---|---|
@@ -88,30 +88,30 @@ So the sheet's sentence "in the first part it found no item the other two missed
 
 **What didn't:**
 - RS2-6: the earlier sample and the rows no architecture decision rests on are now included, and the sheet doesn't say so.
-- RS2-7: every agent writes the same `not-held-reads.tsv`.
+- RS2-7: every agent writes the same [`not-held-reads.tsv`](domain/review/not-held-reads.tsv).
 
 ## Findings
 
 ### RS2-1 (minor): an `absent` row shown from a schema's list. What does the agent log, and does it read the schema?
 
 **Evidence:**
-- Sheet 2, line 18: the schema "is not a search step"; "use `method/schema_type.py` to cite a schema item a step found, and log `schema` as `not read`".
+- Sheet 2, line 18: the schema "is not a search step"; "use [`method/schema_type.py`](../../method/schema_type.py) to cite a schema item a step found, and log `schema` as `not read`".
 - Line 23 keeps the schemas' types, and the Admin API's webhook topic enum, among the lists an `absent` cell cites.
 - In run1, 7 rows are `absent`. Their notes cite:
   - the topic enum: 4 rows (`DRE-CFG-2`, `DRE-CUS-10`, `DRE-MKS-6`, `DRE-ORD-5`);
   - the permission tree: 2 rows;
   - the Dev Dashboard's scopes: 1 row.
-- An agent that shows an item absent from a schema's list reads the schema. The sheet doesn't say whether that read is the `schema` step. Line 18 also covers only "a schema item a step found", so it doesn't say that a list's entry is cited with `method/schema_type.py`.
+- An agent that shows an item absent from a schema's list reads the schema. The sheet doesn't say whether that read is the `schema` step. Line 18 also covers only "a schema item a step found", so it doesn't say that a list's entry is cited with [`method/schema_type.py`](../../method/schema_type.py).
 
 **Reading:** an agent might:
 - log `schema` as `found` or `missed` (the checker accepts both: RS2-2); or
 - take "not a search step" to mean "don't read the schema", and leave `not held` a row that a schema's list shows absent. That would shift the outcome shares the coordinator measures.
 
-**Fix:** add to line 18: "Reading a complete list to show an item absent, a schema's types or an enum included, is not a route step: cite the list's entry with `method/schema_type.py`, and still log `schema` as `not read`."
+**Fix:** add to line 18: "Reading a complete list to show an item absent, a schema's types or an enum included, is not a route step: cite the list's entry with [`method/schema_type.py`](../../method/schema_type.py), and still log `schema` as `not read`."
 
 ### RS2-2 (minor): `check_run_log` doesn't test sheet 2's conventions
 
-**What it checks** (`method/check_domain.py`, lines 880 to 902):
+**What it checks** ([`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a5b61b2ba9dfef0a966a9ba96c65a4ff19dd1239/method/check_domain.py#L880-L902), lines 880 to 902):
 - the closed values;
 - the outcome against the cell;
 - the kind;
@@ -144,11 +144,11 @@ Then confirm that run1 refilled as above still passes. The refilled file I teste
 **Evidence:**
 - Sheet 2, line 30, added by the diff: "A sentence of Shopify's help center, cited by its lines, is Shopify's own description."
 - This changes which basis a holder gets. Where a sentence of the help center states the purpose and the party, the basis becomes `declared meaning` rather than `role`. That holds for parts 2 to 9 only, unless part 1 already applied it.
-- I did not read `DR-domain.md`'s "The bases" (my brief doesn't name it), so I cannot say whether it agrees.
+- I did not read [`DR-domain.md`](briefs/DR-domain.md)'s "The bases" (my brief doesn't name it), so I cannot say whether it agrees.
 
 **Fix:**
 - Cite where the rule comes from.
-- If `DR-domain.md` doesn't already say it, make the change there, where the bases are defined, and check part 1's rows against it, so all parts apply one rule.
+- If [`DR-domain.md`](briefs/DR-domain.md) doesn't already say it, make the change there, where the bases are defined, and check part 1's rows against it, so all parts apply one rule.
 
 ### RS2-4 (minor): line 3 says the sheet changed "only where that part's measure showed a cheaper route". It changed more.
 
@@ -181,8 +181,8 @@ Then confirm that run1 refilled as above still passes. The refilled file I teste
 **Evidence:**
 - **Part 1's population** was the rows an architecture decision rests on, less the earlier sample's 50: 572 rows (old sheet, lines 9 to 11).
 - **Parts 2 to 9** hold 761 rows. That is the 777 rows now `not held` with another holder, less part 1's 16. The appendix tests that the 761 are exactly those rows.
-- **The 50 rows beyond the 711.** The first 10 of them that I printed are ids in `shopify-not-held-sample.tsv`, and each is still `- | not held` in Shopify with another platform holding the item.
-- **Lines of reads.** `not-held-reads.tsv` has 16 lines, all part 1's.
+- **The 50 rows beyond the 711.** The first 10 of them that I printed are ids in [`shopify-not-held-sample.tsv`](domain/review/shopify-not-held-sample.tsv), and each is still `- | not held` in Shopify with another platform holding the item.
+- **Lines of reads.** [`not-held-reads.tsv`](domain/review/not-held-reads.tsv) has 16 lines, all part 1's.
 
 **Reading:**
 - Including these rows is what line 9 of sheet 2 says, and what complete reads need, so the files are right.
@@ -192,10 +192,10 @@ Then confirm that run1 refilled as above still passes. The refilled file I teste
 - In line 9, say that the rows include the earlier sample's 50 and the rows no architecture decision rests on.
 - In line 51, say that the shares are reported per part, and not pooled with part 1's as one sample.
 
-### RS2-7 (minor): all eight agents write one `not-held-reads.tsv`
+### RS2-7 (minor): all eight agents write one [`not-held-reads.tsv`](domain/review/not-held-reads.tsv)
 
 **Evidence:**
-- `NOT_HELD_READS = "review/not-held-reads.tsv"` in `method/check_domain.py`: one file.
+- `NOT_HELD_READS = "review/not-held-reads.tsv"` in [`method/check_domain.py`](../../method/check_domain.py): one file.
 - Sheet 2, line 24, tells each agent to write its `not held` lines there.
 - Line 9 splits the parts "so no two agents write one part file".
 
@@ -214,12 +214,12 @@ Then confirm that run1 refilled as above still passes. The refilled file I teste
 - **The cap.** Parts 2 to 9 hold 65 to 107 rows each, against part 1's 50 rows under 60 calls. Sheet 2 allows 70 calls and says the starting message gives each part's estimate. I didn't have part 1's cost per row, so whether 70 calls cover about 100 rows is the coordinator's estimate to state. If an agent reaches the cap, the sheet's "stop and report" keeps it safe.
 - **The population file.** Its ids are compared with the current rows in the appendix.
 
-## Appendix: computed by the call that wrote this report (`python3 -I`, the merge of the current parts at `95a14d26`)
+## Appendix: computed by the call that wrote this report (`python3 -I`, the merge of the current parts at [`95a14d26`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95a14d269ff67524fe431c56f36e40f499b07d93))
 
 - Rows now `not held` in Shopify with another platform holding the item: 777. Of them, part 1's: 16; the earlier sample's: 50. The sample file has 50 ids, 0 of them shared with part 1.
 - Parts 2 to 9 are exactly those rows less part 1's: True (761 rows; 0 missing, 0 extra).
 - The rows of parts 2 to 9 beyond the 711 are exactly the earlier sample's: True (50 rows).
-- `shopify-not-held-population.tsv`: 813 ids. 36 of them are no longer `not held` with another holder, and 34 of those are part 1's rows. The others:
+- [`shopify-not-held-population.tsv`](domain/review/shopify-not-held-population.tsv): 813 ids. 36 of them are no longer `not held` with another holder, and 34 of those are part 1's rows. The others:
   - `DRF-INV-6` (fields, DR-INV-1): shopify `ProductVariant.availableForSale; Product.hasOutOfStockVariants | stated in a complete list`; holders: salla not held, zid not held, woocommerce stated in a complete list, bigcommerce stated on a page
   - `DRS-CAT-6` (states, DR-CAT-1): shopify `ProductStatus.OUT_OF_STOCK | absent from a complete list at its commit`; holders: salla stated in a complete list, zid not held, woocommerce not held, bigcommerce not held
 - Of those others, in parts 2 to 9: 0. Reading: they are not remaining rows by line 9's definition, so their absence from parts 2 to 9 is right, but why their cells changed since the population was drawn is not shown here.

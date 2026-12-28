@@ -1,14 +1,14 @@
 # SH-26: notes
 
-**The batch:** 81 entries of two Shopify structures (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`). Effort `high`.
-- **`dev-docs-nav`, entries 1–33, the last 33 of its 119:** `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, lines 28 to 48: the Payments Apps API (1–3), POS UI extensions (4), Shop (5–8), Shop Minis (9), Shop SDK (10), Shopify App React Router (11), Shopify App Remix (12), Shopify CLI (13), ShopifyQL (14), Storefront events and actions (15), Storefront web components (16), the Storefront API (17–22), the Web Pixels API (23), the Apps docs' headings (24–30, line 47) and the Storefronts docs' headings (31–33, line 48).
-- **`dev-nav`, entries 34–81, the first 48 of its 102:** `structures/shopify/dev-nav/`: the top bar of `https://shopify.dev/docs/agents` (`shopify.dev_docs_agents.top`, 34–46), the Agents sidebar (`shopify.dev_docs_agents`, 47–71) and the first ten items of the Apps sidebar (`shopify.dev_docs_apps_build`, lines 1–10, entries 72–81).
+**The batch:** 81 entries of two Shopify structures (observed-sh, cited at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) as the entries are; read at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc)). Effort `high`.
+- **`dev-docs-nav`, entries 1–33, the last 33 of its 119:** [`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl#L28-L48), lines 28 to 48: the Payments Apps API (1–3), POS UI extensions (4), Shop (5–8), Shop Minis (9), Shop SDK (10), Shopify App React Router (11), Shopify App Remix (12), Shopify CLI (13), ShopifyQL (14), Storefront events and actions (15), Storefront web components (16), the Storefront API (17–22), the Web Pixels API (23), the Apps docs' headings (24–30, line 47) and the Storefronts docs' headings (31–33, line 48).
+- **`dev-nav`, entries 34–81, the first 48 of its 102:** [`structures/shopify/dev-nav/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-nav): the top bar of `https://shopify.dev/docs/agents` (`shopify.dev_docs_agents.top`, 34–46), the Agents sidebar (`shopify.dev_docs_agents`, 47–71) and the first ten items of the Apps sidebar (`shopify.dev_docs_apps_build`, lines 1–10, entries 72–81).
 
 **Counts:** 81 entries: 65 on a capability, 1 `new`, 15 `out`. They make 95 lines (79 capability, 1 new, 15 out).
 
 **What I read beyond each entry's item, to clarify it** (as SH-25's check accepted: held evidence read where a label leaves its thing open, each reading citing its file):
 - the pages of `dev-docs-nav`'s own source run, `raw/runs/20261007T125415Z-published-dev-docs-nav/fetch.warc.gz`, at the offsets each reading cites (their meta description and first paragraph);
-- `structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`, by position;
+- [`structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl), by position;
 - the `dev-nav` sources' own pages: `raw/runs/20261004T193106Z-shopify-dev-agents/fetch.warc.gz@84547` (`/docs/agents`) and `raw/runs/20261004T193432Z-shopify-dev-sections/fetch.warc.gz@1137` and `@100964` (`/docs/apps/build`, `/docs/storefronts`);
 - the Agents docs' `.md` pages, which `docs-front-matter` doesn't hold (the register: 'the agents section is not in sitemap_standard.xml.gz'), in `raw/runs/20261004T193247Z-shopify-dev-agents-md/fetch.warc.gz` (18 records);
 - the Shop Partners and Shop Users API pages, `raw/runs/20260930T012759Z-shopify-dev-md-robots-disallowed/fetch.warc.gz@385798` and `@523835`;
@@ -37,7 +37,7 @@
 
 ## `dev-nav`: the rules I set (R26.1 to R26.8), for the coordinator to check and SH-27 to keep
 
-`dev-nav` is shopify.dev's navigation as its pages render it: the top bar (`<nav>` index 0) and the sidebar (`<nav>` index 1) of each section page, from `capture/structure_nav.py` (each `meta.json`). Its items are links, buttons and text. A collapsed group renders as a button without its children, and the register says those children are in the page's embedded router JSON. The same page's `dev-docs-nav` loader data holds them as children.
+`dev-nav` is shopify.dev's navigation as its pages render it: the top bar (`<nav>` index 0) and the sidebar (`<nav>` index 1) of each section page, from [`capture/structure_nav.py`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/capture/structure_nav.py) (each `meta.json`). Its items are links, buttons and text. A collapsed group renders as a button without its children, and the register says those children are in the page's embedded router JSON. The same page's `dev-docs-nav` loader data holds them as children.
 
 - **R26.1: a rendered twin takes its loader data item's line.** A sidebar's heading text (`kind: text`) is the rendered form of a `dev-docs-nav` heading of the same page and label. It takes that heading's lines and names the heading in `reading`:
   - the Agents sidebar's Getting started, Negotiate and authenticate and Discover products take CM-AIA-005 `extension-point` (SH-25's SH-E-e745379d, SH-E-10f5abb8, SH-E-db9cba48);
@@ -56,7 +56,7 @@
   - The Changelog link is shopify.dev's developer changelog, “Shopify’s developer changelog documents all changes to Shopify’s platform.” (its page, `fetch.warc.gz@148544` of the `dev-docs-nav` run). That is CM-API-006's 'record of changes', so the link is `core` there. It isn't the merchants' changelog, which the ruling after SA-2 and SA-5 puts on CM-ONB-003.
   - Help (`/support`) is CM-PTN-001 `shows`, as SH-86 read the Partner Dashboard's Support for developers. The page isn't held, so the link names only a topic.
 - **R26.5: a sidebar's link or button is placed by its own label, read with its page where the label leaves its thing open.**
-  - A link's page is read through its front matter (`docs-front-matter`), or for the Agents docs through its `.md` record in run `20261004T193247Z-shopify-dev-agents-md`.
+  - A link's page is read through its front matter (`docs-front-matter`), or for the Agents docs through its `.md` record in run [`20261004T193247Z-shopify-dev-agents-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T193247Z-shopify-dev-agents-md).
   - A collapsed button is a container (R25.1), read with its children from `dev-docs-nav`'s loader data for the same page. Its children's own things take no line.
 - **R26.6: the Agents docs' links** are CM-AIA-005 `extension-point` (R25.2, E122). A link whose own words name the platform's own thing offered to agents also takes that thing's capability, `core`:
   - carts: CM-CHK-002, for Build a cart, About carts and checkout and Cart MCP, as SH-65 placed the Cart MCP;
@@ -95,7 +95,7 @@ I kept them:
 
 ## Entries I couldn't tell, and what would settle each
 
-- **Deployment (SH-E-6f6e31d0):** `new:App versions` `core`, or `out` as a grouping of hosting (the developer's own server, 'Learn how to choose a hosting service and deploy your Shopify app.') and the platform's app versions. Deciding `new:App versions` in `held/new.tsv` would settle it: if it becomes a capability, this line follows it.
+- **Deployment (SH-E-6f6e31d0):** `new:App versions` `core`, or `out` as a grouping of hosting (the developer's own server, 'Learn how to choose a hosting service and deploy your Shopify app.') and the platform's app versions. Deciding `new:App versions` in [`held/new.tsv`](../new.tsv) would settle it: if it becomes a capability, this line follows it.
 - **The logo link 'Docs page' (SH-E-9ed7ee34):** CM-DVT-001 `core`, since its label names the docs, or `out` as chrome. What would settle it: a ruling on whether a site logo is chrome.
 - **Full index (SH-E-69ebb72b):** `out`, a hidden anchor with no address. The alternative is CM-DVT-001 `core`, as a label naming the docs' index. What would settle it: the page that index stands for, which no held source names.
 - **Help (SH-E-1257a4c9):** CM-PTN-001 `shows`. The alternatives are `out` as chrome, or CM-PTN-001 `core` as SH-86:14's Support. What would settle it: shopify.dev's `/support` page, which isn't held.
@@ -122,7 +122,7 @@ I found no disagreement that changes a placement. What I noted:
 
 ## What the sources state that no entry holds, for the second stage
 
-All `dev-docs-nav` lines are in `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`.
+All `dev-docs-nav` lines are in [`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl).
 - **Line 28, the Payments Apps API's mutations:** payment, refund, capture, void and verification sessions, and `paymentsAppConfigure`. They lead to CM-PAY-011's refunds and captures.
 - **Line 32, the POS UI extensions' targets:** App background, Cart details, Customer details, Draft order details, Home screen (smart grid), Order details, Post-purchase, Product details and Register details, with the Platform APIs (Camera, Cash Drawer, PinPad, Print, Scanner). They lead to CM-POS-004.
 - **Line 33, Shop's use cases:**
@@ -154,10 +154,10 @@ All `dev-docs-nav` lines are in `structures/shopify/dev-docs-nav/shopify.dev@202
   - Headless: Bring your own stack > Shopify Plugin for WordPress, Headless with B2B;
   - Mobile: Checkout Kit (CM-CHK-001), Accelerated checkouts with Shop Pay and Apple Pay (CM-CHK-008, CM-PAY-012, CM-PAY-014), the iOS and Android Buy SDKs.
 - **`dev-nav`, the References menu:** its items aren't in the structure. The register says they are in the page's router JSON, not extracted.
-- **The Agents docs' `.md` records** (run `20261004T193247Z-shopify-dev-agents-md`):
+- **The Agents docs' `.md` records** (run [`20261004T193247Z-shopify-dev-agents-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T193247Z-shopify-dev-agents-md)):
   - Checkout MCP, Global Catalog MCP, Storefront Catalog MCP and Auth and rate limiting have no entries;
   - the Agents section's other pages aren't held there: Checkout WebMCP, Checkout errors, Checkout Kit, Embedded Checkout Protocol, Shop Pay payment handler, Promoted placements, the Catalog extensions, Policy and FAQs MCP and Buyer-linked tokens.
-- **Not held:** `https://shopify.dev/support` (`held_index.py`: not held), the target of the top bar's Help.
+- **Not held:** `https://shopify.dev/support` ([`held_index.py`](../../../../method/held_index.py): not held), the target of the top bar's Help.
 
 ## Problems with the brief or the script
 
@@ -183,5 +183,5 @@ The entries are the Apps sidebar's items 11 to 45 (`shopify.dev_docs_apps_build`
 
 Measured: 29.2 million tokens over 122 requests, about 360,000 an entry, much of it in the linked pages read where a label left its thing open. The checker prints no problem.
 - **Kept:** SH-25's rules for `dev-docs-nav`'s last 33, so that structure is placed whole; R26.1 to R26.8, which SH-27 keeps; the `CHANGES` line, CM-CHN-002 `extension-point`, by the Editions digest's rule 11 (others' Minis in Shop) and R49.2 (Shop's APIs and SDKs for developers' storefronts); and `new:App versions` with the Deployment button.
-- **Changelog on CM-API-006:** kept, as the developer changelog of the API's versions; CM-API-006's note, which says Shopify holds no change log, goes to the amendment with it (`amendment-notes.md`).
+- **Changelog on CM-API-006:** kept, as the developer changelog of the API's versions; CM-API-006's note, which says Shopify holds no change log, goes to the amendment with it ([`amendment-notes.md`](amendment-notes.md)).
 - **The reads beyond the selection** are accepted as SH-25's were, each reading citing what it read. The entries left open are kept as placed.

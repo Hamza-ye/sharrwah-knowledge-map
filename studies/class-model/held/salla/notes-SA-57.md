@@ -1,13 +1,13 @@
 # Held pass, Salla, batch SA-57: notes
 
 67 entries (effort high), evidence at observed-sa@b0bd0b16, the last of Salla's held pass. Entry numbers below are the batch's order (`held_entries.py show --platform salla --batch SA-57`):
-- 1 to 25 `shipping-carriers`: the shipping companies a store is offered, GET `api.salla.dev/admin/v2/shipping/carriers`, on the public demo (giftshop2024, 16 of 17: `public-demo@en`, run `20261009T022751Z-sweep-public-demo-en` step 68) and the real store (dandye-dandy-ksa, 15: `real-merchant@en`, run `20261012T010906Z-sweep-real-merchant-full-en` step 269). An entry held under both labels (7 to 11, 15) has the same item on both stores.
-- 26 to 41 `theme-design-components`: `data.blocks`, the 16 section types the theme editor offers for the demo store's theme رائد (`raed@demo-en`, run `20261008T200413Z-journey-themes-demo` step 9).
-- 42 to 49 `theme-marketplace` `all-page1@demo-en`: page 1 (8 themes) of the Theme Marketplace's list of 287; 50 to 67 `tags@demo-en`: its 18 tags (run `20261008T201238Z-journey-theme-marketplace-demo` step 1).
+- 1 to 25 `shipping-carriers`: the shipping companies a store is offered, GET [`api.salla.dev/admin/v2/shipping/carriers`](https://api.salla.dev/admin/v2/shipping/carriers), on the public demo (giftshop2024, 16 of 17: `public-demo@en`, run [`20261009T022751Z-sweep-public-demo-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T022751Z-sweep-public-demo-en) step 68) and the real store (dandye-dandy-ksa, 15: `real-merchant@en`, run [`20261012T010906Z-sweep-real-merchant-full-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261012T010906Z-sweep-real-merchant-full-en) step 269). An entry held under both labels (7 to 11, 15) has the same item on both stores.
+- 26 to 41 `theme-design-components`: `data.blocks`, the 16 section types the theme editor offers for the demo store's theme رائد (`raed@demo-en`, run [`20261008T200413Z-journey-themes-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T200413Z-journey-themes-demo) step 9).
+- 42 to 49 `theme-marketplace` `all-page1@demo-en`: page 1 (8 themes) of the Theme Marketplace's list of 287; 50 to 67 `tags@demo-en`: its 18 tags (run [`20261008T201238Z-journey-theme-marketplace-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T201238Z-journey-theme-marketplace-demo) step 1).
 
 **Placed:** all 67 entries on capabilities; one (7, Prolo) also takes a new thing. None `out`. 139 lines: 138 on capabilities, 1 `new`; 76 `core`, 58 `extension-point`, 5 `shows`; no `own-service` or `outside`. Fillers on 79 lines (the carriers and the theme developers), qualities on 40 (the carriers' prices, durations and reach; the themes' prices), scope on the 89 carrier lines (the store: `giftshop2024`, `dandye-dandy-ksa`, or both).
 
-**Sources read:** the brief and what it names; the evidence map; observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for the three structures and `index/ledger-summary.tsv`; the selection rows; B-extent's "Cells and evidence" and conventions; the rulings to their last section; `show --meta`; each structure's `meta.json`, `source.json` and `items.jsonl`. To clarify only, each cited where a line rests on it: the two stores' shipping pages (`20261009T022751Z-sweep-public-demo-en/steps/068.text.txt`, `20261012T010906Z-sweep-real-merchant-full-en/steps/269.text.txt`); the App Store listing, `structures/salla/marketplace-apps/api@ar/items.jsonl`, for the carriers' `app_id` (lines 518, 521, 573, 580, 718, 761, 765, 773, 804); the themes journey's steps 001, 009 and 010 (text and tree); the marketplace journey's step 001; the locale `structures/salla/dashboard-translations/en/themes-marketplace-monorepo.json` (one JSON line, cited by key); the cells of every capability placed on.
+**Sources read:** the brief and what it names; the evidence map; observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), the register's rows for the three structures and [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger-summary.tsv); the selection rows; B-extent's "Cells and evidence" and conventions; the rulings to their last section; `show --meta`; each structure's `meta.json`, `source.json` and `items.jsonl`. To clarify only, each cited where a line rests on it: the two stores' shipping pages ([`20261009T022751Z-sweep-public-demo-en/steps/068.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T022751Z-sweep-public-demo-en/steps/068.text.txt), [`20261012T010906Z-sweep-real-merchant-full-en/steps/269.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261012T010906Z-sweep-real-merchant-full-en/steps/269.text.txt)); the App Store listing, [`structures/salla/marketplace-apps/api@ar/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/marketplace-apps/api@ar/items.jsonl), for the carriers' `app_id` (lines 518, 521, 573, 580, 718, 761, 765, 773, 804); the themes journey's steps 001, 009 and 010 (text and tree); the marketplace journey's step 001; the locale [`structures/salla/dashboard-translations/en/themes-marketplace-monorepo.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/themes-marketplace-monorepo.json) (one JSON line, cited by key); the cells of every capability placed on.
 
 ## The run decisions
 
@@ -54,7 +54,7 @@ SA-2:82's `core` for SPL on CM-SHP-015 rests on Salla's changelog post. Entries 
   - **Place of its own:** none. It is a type in a carrier's list and an option of a page's filter.
   - **Proposed:** domain C, area SHP, parent CM-SHP-015 (or CM-SHP-001).
   - **Names:** 'Refrigerated shipping' in English, 'مبرد' in Arabic (the type's label); key `cold`.
-  - **Searched:** refrigerated; cold; مبرد; تبريد; chilled; cold chain (`caps --terms`); `held/new.tsv`: nothing. SA-2:82's reading records that SPL's changelog post names no refrigerated shipping.
+  - **Searched:** refrigerated; cold; مبرد; تبريد; chilled; cold chain (`caps --terms`); [`held/new.tsv`](../new.tsv): nothing. SA-2:82's reading records that SPL's changelog post names no refrigerated shipping.
   - **Leads:** the entry's only lead, CM-MKS-006, comes by 'salla' and 'عمل', words every carrier entry holds: no lead (the checker's NOTE on line 29).
 
 ## The `CHANGES` lines, and what I decided on each
@@ -114,7 +114,7 @@ SA-2:82's `core` for SPL on CM-SHP-015 rests on Salla's changelog post. Entries 
 
 ## What sources state that no entry holds (for the second stage)
 
-- **The editor's bundles,** `theme-design-components/raed@demo-en/source.json`, `data.bundles`: six ready-made sets of sections with their blocks, which step 010 lists at lines 40 to 75 with Arabic names such as بنر إعلاني متحرك, عداد تنازلي and الأسئلة الشائعة:
+- **The editor's bundles,** [`theme-design-components/raed@demo-en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/theme-design-components/raed@demo-en/source.json), `data.bundles`: six ready-made sets of sections with their blocks, which step 010 lists at lines 40 to 75 with Arabic names such as بنر إعلاني متحرك, عداد تنازلي and الأسئلة الشائعة:
   - Bedaya (`is_landing_page_template: true`);
   - Creative & Visual Excellence;
   - Attraction and impact bundle;
@@ -135,12 +135,12 @@ SA-2:82's `core` for SPL on CM-SHP-015 rests on Salla's changelog post. Entries 
   - 'Suggested themes', 'Popular themes', 'Latest themes', 'Discounts', 'Free themes' (lines 19 to 23);
   - 'Discover section bundles that give you more control over your store design.' (line 143), with eight bundles priced (lines 146 to 185): CM-SFR-005;
   - 'Themes created by Salla partners' (line 186): CM-SFR-003.
-- **The marketplace's locale,** `dashboard-translations/en/themes-marketplace-monorepo.json`:
+- **The marketplace's locale,** [`dashboard-translations/en/themes-marketplace-monorepo.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/themes-marketplace-monorepo.json):
   - `faqs.question2` 'Are all themes developed by Salla?' and `faqs.answer2` 'Some themes are developed by Salla, and others by Salla partners.';
   - the filter `filters.developer`: 'Developed by', with 'Salla' and 'Salla Partners'.
 
   This is maker evidence for Salla's own themes, `core` on CM-SFR-001 by the ruling after SH-53, and for partners' themes, `extension-point` on CM-SFR-003.
-- **The App Store's carrier apps,** `marketplace-apps/api@ar/items.jsonl`:
+- **The App Store's carrier apps,** [`marketplace-apps/api@ar/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/marketplace-apps/api@ar/items.jsonl):
   - Aramex's 'أسعار حصرية لتجار سلة' (line 804);
   - Logistiq's 'رسوم شحن تنافسية تبدأ من 25 ريال سعودي' (line 573);
   - Naqel's 'تغطي جميع أنحاء المملكة' (line 518).
@@ -151,7 +151,7 @@ SA-2:82's `core` for SPL on CM-SHP-015 rests on Salla's changelog post. Entries 
 ## Problems with the brief or the script
 
 - **The checker's quote finder reads a plural possessive's apostrophe as a quote mark.** In 'the carriers' ratings', following a quote, it took the text between the quote and the possessive as a quote and reported it found nowhere. I rephrased the readings ('the ratings of the carriers').
-- **No rule of this brief reads differently from B-extent.md here.**
+- **No rule of this brief reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) here.**
 
 ## The coordinator's check (31 October 2026, after the batch)
 

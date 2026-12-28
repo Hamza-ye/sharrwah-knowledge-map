@@ -1,11 +1,11 @@
 # S-02, the Yemen row (YR-1): notes
 
-**What this is:** the notes to `yemen-row.tsv`, S-02's Yemen row (`PLAN.md` section 6, step 6), made from the brief `briefs/E-yemen-row.md`. For each option of S02-D1 to S02-D7, the row says what the option needs in Yemen today and whether that exists. It decides nothing, and it is no reason for a recommendation: Yemen is one of the founder's markets, and its circumstances may change (`founder-decisions.tsv`, 28 October).
+**What this is:** the notes to [`yemen-row.tsv`](yemen-row.tsv), S-02's Yemen row ([`PLAN.md`](../../../PLAN.md#6-the-rules-this-plan-adopts) section 6, step 6), made from the brief [`briefs/E-yemen-row.md`](briefs/E-yemen-row.md). For each option of S02-D1 to S02-D7, the row says what the option needs in Yemen today and whether that exists. It decides nothing, and it is no reason for a recommendation: Yemen is one of the founder's markets, and its circumstances may change ([`founder-decisions.tsv`](../../../founder-decisions.tsv), 28 October).
 
 ## How to read the row
 
 - **`needs`** is a reading of what the option itself requires. "Nothing particular in any market" marks an option that only chooses how the platform is modelled.
-- **`exists`, `evidence` and `as_of`** come from Stage 1's records. Each fact was checked against its quote in `citations.tsv`, read with its date and with `corrections.md`. Six sources were also opened at the cited lines: exrye.com (Aden's rates), wise.com, ACAPS's YETI page, Arab News, the World Bank's report (lines 6655-6690) and the IGC report (lines 1525-1550).
+- **`exists`, `evidence` and `as_of`** come from Stage 1's records. Each fact was checked against its quote in `citations.tsv`, read with its date and with [`corrections.md`](../../yemen-cases/corrections.md). Six sources were also opened at the cited lines: exrye.com (Aden's rates), wise.com, ACAPS's YETI page, Arab News, the World Bank's report (lines 6655-6690) and the IGC report (lines 1525-1550).
 - **Cases (`YC`)** are cited only where an option depends on a condition that changes (the split's rules for S02-D3, the notes and rates for S02-D7), and only cases whose quotes were checked.
 - **`note`** holds facts, each cited in `evidence`, and readings, each marked "a reading".
 - **Split rows.** An option has two or three rows where its needs have different answers: S02-D4 (a), S02-D6 (d) and S02-D7 (c). S02-D2's gap applies to every option, so it has a row of its own.
@@ -28,10 +28,10 @@
 ## Facts that were hard to read
 
 1. **YA-44.**
-   - The axis's own state map puts YE-D435 and YE-D436 at the government's area. `corrections.md` moves them to place not stated, so the row cites them there.
+   - The axis's own state map puts YE-D435 and YE-D436 at the government's area. [`corrections.md`](../../yemen-cases/corrections.md) moves them to place not stated, so the row cites them there.
    - It uses only these: the Sana'a bank's licence in the Houthis' area (YE-A005, YE-A088), and nationwide institutions answering to both banks (YE-D423).
 2. **YA-102.**
-   - Following `corrections.md`'s caution, the row states the rule per area: the Aden bank's rules for payment-service providers (YE-D113), and non-banks made eligible for e-rial services on the Sana'a side (YE-E193).
+   - Following [`corrections.md`](../../yemen-cases/corrections.md)'s caution, the row states the rule per area: the Aden bank's rules for payment-service providers (YE-D113), and non-banks made eligible for e-rial services on the Sana'a side (YE-E193).
    - The `today` part "banks only @ Central Bank of Yemen's area" doesn't say which bank, and is not used.
 3. **YK-124, as corrected.**
    - The quote (YE-D521) gives one direction only: Sana'a providers "are not authorized to operate in Aden without investing in separate infrastructures located in the South".
@@ -61,7 +61,7 @@
     - The 30-day rule is on a page the records place in the Houthis' area (YE-B253, captured 2026-10-10).
     - For the government's area, the records hold only the 1991 law.
 13. **YE-F356.** A registered seller invoicing in a foreign currency must show the rial value at "the prevailing exchange rate". The decision took effect in 2002, before the split, and names no currency area.
-14. **The Sana'a central bank's pages.** That the capture could not read them from outside Yemen ("connection reset") comes from `unknowns.tsv`, YA-88's read. It has no `YE` id, so the row cites it by that file and axis. The pages were the bank's decisions and circulars, not its rate statement.
+14. **The Sana'a central bank's pages.** That the capture could not read them from outside Yemen ("connection reset") comes from [`unknowns.tsv`](../../yemen-cases/unknowns.tsv), YA-88's read. It has no `YE` id, so the row cites it by that file and axis. The pages were the bank's decisions and circulars, not its rate statement.
 15. **YA-169.**
     - Al-Mahra's local authority keeps local sales taxes and 70 percent of customs (2025-11). Areas below the two currency areas may therefore differ too.
     - The row doesn't use this: it bears on who collects revenue, not on a store's settings.
@@ -72,20 +72,20 @@
 1. **The areas have no bounds in the records.**
    - Stage 1's records name the areas by authority or direction: "Houthis' area", "the internationally recognized government's area", "the north", "the south and east". They never list them as governorates or districts, and hold no axis for who holds which place.
    - So the options that need an area's bounds can't be tested (S02-D4 (a) and (c), S02-D5 (b)), and Q2 has no case of the bounds moving.
-   - Stage 1's `places.tsv` may say how the records' places nest. The brief doesn't name it, so it wasn't read.
+   - Stage 1's [`places.tsv`](../../yemen-cases/places.tsv) may say how the records' places nest. The brief doesn't name it, so it wasn't read.
 2. **No case varies YK-12,** one currency and one central bank for the whole country. It is a constant, so Q2 holds no case of the split ending. That scenario is outside the row's cases.
-3. **Gaps against the references.** Whether a reference meets a product gap couldn't be checked from what the brief names: `register.tsv`'s options alone. These would show it:
+3. **Gaps against the references.** Whether a reference meets a product gap couldn't be checked from what the brief names: [`register.tsv`](register.tsv)'s options alone. These would show it:
    - for gaps 1 and 2, a seller's key below the country: S02-VP-17 and S02-VP-18;
    - for gap 3, a currency or rate held per area or per market: S02-VP-41 and S02-VP-50;
 
-   each in `variation-points.tsv` and `variants.tsv`.
-4. **A commonality, not an option.** `register.tsv`'s S02-D2 alternatives end with "the seller changes it in the admin on all five", so it has no row. S02-D4 (b) bundles six variants in one row, since none needs anything particular.
+   each in [`variation-points.tsv`](variation-points.tsv) and [`variants.tsv`](variants.tsv).
+4. **A commonality, not an option.** [`register.tsv`](register.tsv)'s S02-D2 alternatives end with "the seller changes it in the admin on all five", so it has no row. S02-D4 (b) bundles six variants in one row, since none needs anything particular.
 5. **Only checked cases are cited.** YA-01 has 80 cases and YA-03 has 24. The row cites the ones whose quotes were checked; the others were not needed to show that the rate moves.
 6. **Cases have no column of their own.** The brief's columns don't include one, so cases are cited in `evidence` and described in `note`.
 
 ## After the register's second pass
 
-The register's second pass (`register.tsv` at f4d3d4c6) added two things and reworded two decisions. The row now has 44 rows: 31 `yes`, 7 `no`, 6 `unknown`. The counts above are the first pass's. `method/check_yemen_row.py` passes, with 0 problems and 0 warnings.
+The register's second pass ([`register.tsv`](register.tsv) at f4d3d4c6) added two things and reworded two decisions. The row now has 44 rows: 31 `yes`, 7 `no`, 6 `unknown`. The counts above are the first pass's. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **S02-D8, new.** Four rows:
   - (a) is `no`, as S02-D3 (a);
   - (b) is `yes`, and leaves payment services and the currency keyed on the country;
@@ -99,7 +99,7 @@ The register's second pass (`register.tsv` at f4d3d4c6) added two things and rew
 
 ## After the register's third pass
 
-The independent review (`review.md`, findings 6 and 19) and the register's third pass (`register.tsv` at 47847720) changed the row. It now has 48 rows: 33 `yes`, 8 `no`, 7 `unknown`. `method/check_yemen_row.py` passes, with 0 problems and 0 warnings.
+The independent review ([`review.md`](review.md), findings 6 and 19) and the register's third pass ([`register.tsv`](register.tsv) at 47847720) changed the row. It now has 48 rows: 33 `yes`, 8 `no`, 7 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **Finding 6: gap 3 is not met.** No reference sells two areas of one country under one currency code at two rates. A sub-region market inherits its parent's currency (S02-SH-104), and Salla converts at the currency's rate (S02-SA-103). The register drafts the gap as S02-D9, and the row now points to it:
   - S02-D7 (a)'s gap (line 35) is S02-D9's, in full;
   - S02-D7 (e)'s per-market row (line 40) names Shopify only, and its note says why two areas of one country can't sell at two rates under it;
@@ -114,7 +114,7 @@ The independent review (`review.md`, findings 6 and 19) and the register's third
 
 ## After the register's fourth pass
 
-The fourth pass (`register.tsv` at fe86177f) reworded S02-D9's options and changed S02-D8's recommendation. The row now has 49 rows: 33 `yes`, 8 `no`, 8 `unknown`. `method/check_yemen_row.py` passes, with 0 problems and 0 warnings.
+The fourth pass ([`register.tsv`](register.tsv) at fe86177f) reworded S02-D9's options and changed S02-D8's recommendation. The row now has 49 rows: 33 `yes`, 8 `no`, 8 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **S02-D9's rows are rewritten to match its options.**
   - (a), one rate per code, is `no`, as before.
   - (b), a market per area with its own rate, is `yes` for each area's published rate, and `unknown` for which buyers are in which area, as S02-D4 (a).

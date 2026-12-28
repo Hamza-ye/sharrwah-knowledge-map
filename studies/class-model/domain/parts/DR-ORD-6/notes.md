@@ -2,11 +2,11 @@
 
 ## Identifiers used
 
-From `select/ord.tsv`, part ORD-B, for this record:
-- Shopify `Return`, `ReturnLineItem`, `ReverseFulfillmentOrder`, `ReverseDelivery`, `ExchangeV2` (1 hop each), `ReturnReasonDefinition`; the list `return-reasons/capture-plus@the-complete-snowboard`; the deliveries `returns/*`, `reverse_deliveries/attach_deliverable`, `reverse_fulfillment_orders/dispose` (`returns/update` has no delivery held).
+From [`select/ord.tsv`](../../select/ord.tsv), part ORD-B, for this record:
+- Shopify `Return`, `ReturnLineItem`, `ReverseFulfillmentOrder`, `ReverseDelivery`, `ExchangeV2` (1 hop each), `ReturnReasonDefinition`; the list [`return-reasons/capture-plus@the-complete-snowboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/return-reasons/capture-plus@the-complete-snowboard); the deliveries `returns/*`, `reverse_deliveries/attach_deliverable`, `reverse_fulfillment_orders/dispose` (`returns/update` has no delivery held).
 - Salla `POST /shipments/{shipment_id}/return` (and `POST /shipments` with `shipment_type = return`); the answer `GET api.salla.dev/admin/v2/orders/items/refunded` (empty in the instance); the topics `order.shipment.return.*`.
 - Zid `020-docs.zid.sa` (`POST /v1/managers/store/reverse-orders`); the answers `GET hermod.zid.sa/v1/managers/store/return-policy` (empty payload) and `.../refund-exchange-policy/`.
-- Statements of `select/ord-ORD-B-statements.tsv` on CM-RET-001 to CM-RET-004.
+- Statements of [`select/ord-ORD-B-statements.tsv`](../../select/ord-ORD-B-statements.tsv) on CM-RET-001 to CM-RET-004.
 
 ## cap_ids (a reading)
 
@@ -39,7 +39,7 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 - Who defines the return's statuses: the platform, in Shopify; a store's own return statuses: not stated. Salla lets the store choose the order statuses in which a refund can be issued (DRT-PAY-1, money's).
 
 **Question 4, relations.**
-- Return to order: Shopify, Zid (DRF-ORD-533). Order to return: Zid's order holds its reverse order label requests (`DefaultOrderSerializer.reverse_order_label_request(s)` in `extract/skeleton/zid.tsv`, ORD-A's field).
+- Return to order: Shopify, Zid (DRF-ORD-533). Order to return: Zid's order holds its reverse order label requests (`DefaultOrderSerializer.reverse_order_label_request(s)` in [`extract/skeleton/zid.tsv`](../../extract/skeleton/zid.tsv), ORD-A's field).
 - Return to shipment: Salla's return names the shipment it returns (DRF-ORD-534); Shopify's returned lines link to fulfilment line items (DRF-ORD-535); the shipment back is DRF-ORD-538.
 - Return to refund: Shopify's refunds and transactions, Zid's refund (DRF-ORD-540); the refund record is DR-PAY-1's; money's event DRE-EXT-6 (refund created). Exchanges: Shopify (DRF-ORD-546).
 
@@ -61,7 +61,7 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 - **The exchange** (Shopify `ExchangeV2`, with its own id): held here within DRF-ORD-546.
 - **The return reason definition** (Shopify's taxonomy, each with an id and handle): held here as DRF-ORD-536 and DRT-ORD-510.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DR-ORD-6: Salla moves to role; the record's status stays `varies`.
 - DRT-ORD-509: BigCommerce's own phrase is its description; with Shopify's own page sentence the basis is `declared meaning: shopify, bigcommerce; role: zid`, `same`. DRT-ORD-510: `declared meaning: bigcommerce; role: shopify`, `differ`.
@@ -69,12 +69,12 @@ CM-RET-001 and CM-RET-002 (the return and its refund outcome: DRF-ORD-540 to DRF
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-ORD-533: Salla filled, `POST /shipments shipment_request_body.order_id` (a return is a shipment of type return), `declared meaning` beside Shopify; Zid's description restates its name and moves to `role`; WooCommerce `return.order_id` absent. DRF-ORD-536: Salla and WooCommerce `return_reason`, absent. DRF-ORD-538: WooCommerce `return_shipment`, absent. Each established to varies. No `src/` controller holds a return.
 - Label rule: DRF-ORD-537 Shopify moves to `role`.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-CNT-008`: held by DRT-ORD-511 (Q3 rows CNT-02, CNT-04).

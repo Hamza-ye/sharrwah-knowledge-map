@@ -2,9 +2,9 @@
 
 What five reference platforms hold about a country, read from their evidence: Shopify (observed-sh), BigCommerce,
 Zid and WooCommerce (other-product-class, and the WooCommerce 11.2.1 release), and Salla (observed-sa). Every fact
-here is a row of `evidence.tsv`, beside this file. Each row gives the platform's own words, a key that resolves to them,
+here is a row of [`evidence.tsv`](evidence.tsv), beside this file. Each row gives the platform's own words, a key that resolves to them,
 and how the country is held. Each row is cited below by its platform and a few of its words in quotation marks. Of the
-120 rows, 96 carry a key in the form `method/domain_keys.py` documents. Each of those resolves at its pinned commit to
+120 rows, 96 carry a key in the form [`method/domain_keys.py`](../../../method/domain_keys.py) documents. Each of those resolves at its pinned commit to
 the sha256 it gives. The other 24 rows cite a domain row (`DRF-…`, `DRR-…`, `DRT-…`, `DRA-…`) whose evidence column
 holds the key. A sentence marked *(reading)* is my reading. Anything else is what a row shows. "Not stated" means
 nothing held states it.
@@ -256,7 +256,7 @@ In detail:
   - Zid Pay (2);
   - WooPayments (39).
 - Each holds a full list of countries for addresses: Shopify 245, BigCommerce 245, Salla 242, WooCommerce's
-  `i18n/countries.php` (Yemen included), and Zid's `GET /v1/managers/countries`.
+  [`i18n/countries.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/i18n/countries.php) (Yemen included), and Zid's `GET /v1/managers/countries`.
 - Each states countries it serves, or refuses, as a list or a clause.
 - In what was observed on four platforms, changing the store's country left the store's currency as it was:
   - Shopify: the run note's Yemeni Rial;

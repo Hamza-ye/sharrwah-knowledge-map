@@ -77,7 +77,7 @@ Rulings made in this batch: U-014 joined:CM-SFR-010; U-063 (SH-C-193 against SA-
 
 ### What the checker flagged
 
-- **cells.tsv line 23 (CM-SFR-011, Salla, none-held):** the 8 statements that match are these.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/aee6db4ed32c4b665f2171c67e7c9fad02fce0e6/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L23) line 23 (CM-SFR-011, Salla, none-held):** the 8 statements that match are these.
   - SA-S-2101 and SA-I-1101 (تصميم واجهة المتجر) and SA-S-2153: the theme's design, cited in CM-SFR-001's tree.
   - SA-S-5140 and SA-S-5141: the Twilight JS SDK for the storefront APIs, used by Salla's themes, cited in CM-SFR-012.
   - SA-S-5139: a domain C statement on checkout APIs, not cited (see above).
@@ -143,7 +143,7 @@ I appended evidence rows only; **the cells' `reading` and `terms` are batch 1's 
 
 ### What the checker flagged
 
-`0 problems, 1 flags`. The flag is batch 1's: cells.tsv line 23, CM-SFR-011's Salla cell none-held, with 8 Salla statements matching. Batch 1's notes answer it. None of my rows changes it: the statements it lists are theme-design and storefront-API statements, none showing a storefront built apart from Salla's themes.
+`0 problems, 1 flags`. The flag is batch 1's: [cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/499ba197e3c4611944b5377d1328d9da5a1fa00e/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L23) line 23, CM-SFR-011's Salla cell none-held, with 8 Salla statements matching. Batch 1's notes answer it. None of my rows changes it: the statements it lists are theme-design and storefront-API statements, none showing a storefront built apart from Salla's themes.
 
 ## The coordinator's corrections after batch 2 (30 October)
 
@@ -175,7 +175,7 @@ Capabilities CM-CNT-001 to CM-CNT-008 are new, with a Shopify and a Salla cell e
 ### Homonyms and terms kept apart
 
 - **"Custom fields" (Salla) against "metafields" and "custom data" (Shopify), U-005.** They are not joined.
-  - Salla's product custom fields (SA-S-2134, SA-C-020) and order custom fields (SA-S-1780, SA-S-2131, SA-C-042) are titles with no definition. scope.tsv reads SA-C-042's as fields the buyer fills at checkout.
+  - Salla's product custom fields (SA-S-2134, SA-C-020) and order custom fields (SA-S-1780, SA-S-2131, SA-C-042) are titles with no definition. [scope.tsv](../../scope.tsv) reads SA-C-042's as fields the buyer fills at checkout.
   - Shopify's metafields are shown only as data attached to resources (SH-S-5915, SH-S-7257).
   - Both U-005 pairs are ruled apart.
   - Salla's Meta Data scope (SA-S-1562), Twilight SDK Metadata folder (SA-S-1143), salla-metadata component (SA-S-1470, with a prop entity) and customer-metadata flag (SA-S-3169) are also undefined. They are leads, not cited: a statement defining Salla's metadata would settle whether it is custom data.
@@ -184,13 +184,13 @@ Capabilities CM-CNT-001 to CM-CNT-008 are new, with a Shopify and a Salla cell e
 ### Strained fits
 
 - **SA-C-093 in CM-CNT-003,** as above.
-- **For the coordinator: batch 1's SH-C-193 in CM-SFR-005 now has a statement cited in another tree.** CM-CNT-007 cites its SEO apps (SH-I-1934). Batch 1 left the SEO apps for area CNT. The checker flags the row (landings.tsv line 9): by S1 it is now strained, with a reading naming CM-CNT-007.
+- **For the coordinator: batch 1's SH-C-193 in CM-SFR-005 now has a statement cited in another tree.** CM-CNT-007 cites its SEO apps (SH-I-1934). Batch 1 left the SEO apps for area CNT. The checker flags the row ([landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/landings.tsv?plain=1#L9) line 9): by S1 it is now strained, with a reading naming CM-CNT-007.
 
 ### Rulings
 
 - U-063 (SH-C-193 against SA-C-033): joined:CM-CNT-007.
 - U-005 (SH-C-028 against SA-C-042; SH-C-028 against SA-C-020): apart, two rows. Both Salla concerns name E under also, so the ruling follows the cells, and CM-CNT-002's Salla cell is none-held.
-- U-012 (SH-C-034 against SA-C-093): joined:CM-CNT-008. SH-C-034 against SA-C-066: apart, because scope.tsv gives SA-C-066 domain A, not naming E.
+- U-012 (SH-C-034 against SA-C-093): joined:CM-CNT-008. SH-C-034 against SA-C-066: apart, because [scope.tsv](../../scope.tsv) gives SA-C-066 domain A, not naming E.
 - No pair is left for a later batch: every candidate holding my concerns has both sides landed.
 
 ### Matches
@@ -220,13 +220,13 @@ Capabilities CM-CNT-001 to CM-CNT-008 are new, with a Shopify and a Salla cell e
 ### What the checker flagged
 
 `0 problems, 8 flags`.
-- **cells.tsv line 23 (CM-SFR-011, Salla):** batch 1's flag, answered in its notes.
-- **cells.tsv line 29 (CM-CNT-001, Salla, none-held, 24 matches):** product images and GIF uploads (SA-C-020), review media (SA-C-030), marketing assets (SA-C-072), the storefront components salla-file-upload, salla-attachments and salla-attachment-view (SA-C-091), and the docs page Files and Folders Structure (SA-I-0135, a theme's files). None is a store's file library.
-- **cells.tsv line 31 (CM-CNT-002, Salla, none-held, 26 matches):** the custom fields and metadata statements above, and permission lists that match on custom_fields (SA-C-010's export logs). Not cited, for the reasons under homonyms.
-- **cells.tsv line 38 (CM-CNT-006, Shopify, none-held, 7 matches):** redirects in payments, billing, finance and agentic routes, and the help section on storefront redirection by market (SH-I-2152). None is a store's URLs.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L23) line 23 (CM-SFR-011, Salla):** batch 1's flag, answered in its notes.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L29) line 29 (CM-CNT-001, Salla, none-held, 24 matches):** product images and GIF uploads (SA-C-020), review media (SA-C-030), marketing assets (SA-C-072), the storefront components salla-file-upload, salla-attachments and salla-attachment-view (SA-C-091), and the docs page Files and Folders Structure (SA-I-0135, a theme's files). None is a store's file library.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L31) line 31 (CM-CNT-002, Salla, none-held, 26 matches):** the custom fields and metadata statements above, and permission lists that match on custom_fields (SA-C-010's export logs). Not cited, for the reasons under homonyms.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L38) line 38 (CM-CNT-006, Shopify, none-held, 7 matches):** redirects in payments, billing, finance and agentic routes, and the help section on storefront redirection by market (SH-I-2152). None is a store's URLs.
 - **SA-S-2100 cited in CM-CNT-003 and CM-CNT-008:** the plan line's title is information pages, and its description says they introduce the brand and the policies (from about us to the return policy). The description doesn't narrow the title to policies, so both cite it. See the alternative of nesting CM-CNT-008 under CM-CNT-003, above.
 - **M-015's concerns in more than one tree:** a difference of grain (above).
-- **landings.tsv line 9 (SH-C-193 clean in CM-SFR-005, cited in CM-CNT-007):** batch 1's row, for the coordinator (above).
+- **[landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5f3c0292ffc3df1f3a8d0467fc71b0296e6faefc/studies/class-model/parts/E-anchor/landings.tsv?plain=1#L9) line 9 (SH-C-193 clean in CM-SFR-005, cited in CM-CNT-007):** batch 1's row, for the coordinator (above).
 - **CM-CNT-006 has no concern landed in its tree:** SA-C-093, the concern behind it, is coarser and lands in CM-CNT-003, strained. A reviewer may move SA-C-093 here; it would stay strained either way.
 
 ## The coordinator's correction after batch 3 (30 October)
@@ -246,7 +246,7 @@ Capabilities CM-CHN-001 to CM-CHN-006 are new, with a Shopify and a Salla cell e
   - Salla's plan puts منصة محلي, صانع التطبيقات and سوق الجملة under its sales-channels group knoat-albyaa (SA-S-2067, SA-S-2068, SA-S-2069), and its routes for Mahally, the mobile app, Salla Point, the wholesale market and chat are all under /channel/ (SA-S-3551's path).
   - So: CM-CHN-002 (the platform's own shopping app or marketplace for buyers: Shop, Mahally), CM-CHN-003 (connecting external marketplaces and syncing their orders), CM-CHN-005 (Shopify Collective), CM-CHN-006 (the store's own branded mobile app).
 - **CM-CHN-006's parent follows Salla's grouping.** Shopify's statements show only an App Store category and API scopes for mobile apps, with no grouping.
-- **CM-CHN-004 (product listings and feeds for channels) is a root.** No held statement puts Shopify's Listings section or product feeds under sales channels. Salla's feed flags sit in its Pixels & feeds concern (SA-C-074), under marketing. scope.tsv's reason for SH-C-138 ("publishing products to sales channels") is a reading, not a statement. A reviewer may nest it under CM-CHN-001 if a statement ties product listings to sales channel apps.
+- **CM-CHN-004 (product listings and feeds for channels) is a root.** No held statement puts Shopify's Listings section or product feeds under sales channels. Salla's feed flags sit in its Pixels & feeds concern (SA-C-074), under marketing. [scope.tsv](../../scope.tsv)'s reason for SH-C-138 ("publishing products to sales channels") is a reading, not a statement. A reviewer may nest it under CM-CHN-001 if a statement ties product listings to sales channel apps.
 - **SA-C-174 (App Maker publishing policy) lands in CM-CHN-006.** It is a legal page with no admin place, plan line or API of its own, so by the dry run's rule it isn't a capability. It is a finer part of App Maker. Its join is written as `definition`: the store's own app in Apple's and Google's stores (SA-S-5079 against SH-S-6059).
 - **CM-CHN-003 and the qualities.** Shopify's plan rows on synced marketplace orders give two qualities: 50 a month free, and 1% up to $99/mo above that (SH-S-7050, SH-S-7051).
 
@@ -288,7 +288,7 @@ Capabilities CM-CHN-001 to CM-CHN-006 are new, with a Shopify and a Salla cell e
   - WC-C-110's side is WooCommerce's part's.
 - U-016, two rows:
   - SH-C-141 against SA-C-098: apart. SA-C-098 names E, so a capability here could cite it, but its role differs on its words: a wholesale sale to retail merchants (SA-S-5047), against stores selling each other's products (SH-S-0729).
-  - SH-C-141 against SA-C-124: apart. scope.tsv gives SA-C-124 domain C, not naming E.
+  - SH-C-141 against SA-C-124: apart. [scope.tsv](../../scope.tsv) gives SA-C-124 domain C, not naming E.
   - D-anchor ruled the first pair apart too, from its side.
 - No pair is left for a later batch.
 
@@ -314,7 +314,7 @@ Capabilities CM-CHN-001 to CM-CHN-006 are new, with a Shopify and a Salla cell e
   - SH-S-2756: its scope names the publisher, Shopify Inc.
   - SH-S-0244: "Shopify Consumer Services, such as Shop ... Shopify is directly engaged by the customer".
   - SA-S-0002, twice (Mahally in CM-CHN-002, the app maker in CM-CHN-006): "Salla also offers connected products such as Salla Point, Salla Ads, Mahally, an app maker". I read "Salla" there as the company offering separate products. **A reviewer may read it as the platform's name only;** then it becomes shows. Domain F's CM-APP-002 cites it as shows, for the app marketplace.
-- **cells.tsv line 53 (CM-CHN-005, Salla, none-held, 4 matches):** the wholesale market (SA-S-5047) and the Drop shipping app type and settlements (SA-S-1193, SA-S-0179, SA-I-0193). See U-016 above: neither is stores selling each other's products.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/0a4afbb61125e696bb883ae872591666b77220f7/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L53) line 53 (CM-CHN-005, Salla, none-held, 4 matches):** the wholesale market (SA-S-5047) and the Drop shipping app type and settlements (SA-S-1193, SA-S-0179, SA-I-0193). See U-016 above: neither is stores selling each other's products.
 - **The other seven flags are batches 1 to 3's,** answered in their notes. No problem on earlier batches' rows.
 - **Not flagged, for the merge:** SH-S-0729 and SH-S-7013 (Shopify Collective) are core in CM-CHN-005 and in domain B's CM-CAT-010. SH-C-141 is E's concern, and B cites it under also. On Shopify's plan row ("Sell and source"), the selling side is E's and the sourcing side is B's. The coordinator may make one of the two `shows`.
 
@@ -372,7 +372,7 @@ A reading, and the weakest call in this batch. I put it under CM-CHN-001 by conv
 ### Concerns read under `also`, and other domains' statements
 
 - **SH-C-086** (in-person card payments, domain C, naming E): read for the parent and for CM-POS-002. Its route apps/point-of-sale-channel (SH-S-6329) is named in CM-POS-001's capability note, and is not cited in a cell. The card rates, offline payments and Shopify Payments rule (SH-S-0047, SH-S-7027, SH-S-0585) are domain C's.
-  - **For domain C:** Salla's card payment in Salla Point through Geidea (SA-S-5038 to SA-S-5040) is cited here as `outside` in CM-POS-002, as the device's side. Domain C's in-person card payments may want them. scope.tsv gives SA-C-095 no `also`, so C can't cite them now.
+  - **For domain C:** Salla's card payment in Salla Point through Geidea (SA-S-5038 to SA-S-5040) is cited here as `outside` in CM-POS-002, as the device's side. Domain C's in-person card payments may want them. [scope.tsv](../../scope.tsv) gives SA-C-095 no `also`, so C can't cite them now.
 - **SA-C-026 and SH-C-024** (branches and locations, domain B, naming E): read for "Retail stores", and not cited. salla_point_assign_branch (SA-S-2448), changing the branch, ties Salla Point to branches; it is cited in CM-POS-001 only.
 - **Not cited:**
   - SH-C-184/responsible/SH-S-0089 (domain A, not naming E): "This P2PE Service is provided, managed, and processed exclusively by Stripe", in the POS Equipment terms. It is a lead for CM-POS-002's Shopify cell, and a slot filler (Stripe), if the coordinator adds E to SH-C-184's also.
@@ -456,8 +456,8 @@ Capabilities CM-MKS-001 to CM-MKS-009 are new, with a Shopify and a Salla cell e
 ### For the coordinator: earlier batches' rows
 
 - **CM-CNT-007, Shopify (batch 3's cell):** I added SH-C-111/boundary/SH-S-7458 as core. The cell's derived placement is now core;extension-point. Its reading, and batch 3's gap note, still say that no statement shows SEO built into Shopify's admin. The added statement is an API object, not an admin setting; the reading should name it.
-- **SA-C-090 in CM-SFR-001 (batch 2's row, landings.tsv line 12):** its plan line SA-S-2034 is now cited in CM-MKS-002. By S1 it is strained; the checker flags it.
-- **U-076 has two rulings.** Domain F's part ruled SH-C-110 against SA-C-304 apart, on the basis that scope.tsv gives SH-C-110 domain E without F under also. Here, SA-C-304 names E under also, so CM-MKS-003 may cite it, and the ruling follows the cells: joined:CM-MKS-003. Each part ruled by its own rule. The coordinator reconciles; nothing in F's cells changes.
+- **SA-C-090 in CM-SFR-001 (batch 2's row, [landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/67441a8ade65f79fd6d4ace8b02ef7ee04d6d58b/studies/class-model/parts/E-anchor/landings.tsv?plain=1#L12) line 12):** its plan line SA-S-2034 is now cited in CM-MKS-002. By S1 it is strained; the checker flags it.
+- **U-076 has two rulings.** Domain F's part ruled SH-C-110 against SA-C-304 apart, on the basis that [scope.tsv](../../scope.tsv) gives SH-C-110 domain E without F under also. Here, SA-C-304 names E under also, so CM-MKS-003 may cite it, and the ruling follows the cells: joined:CM-MKS-003. Each part ruled by its own rule. The coordinator reconciles; nothing in F's cells changes.
 - No problem on earlier batches' rows from the checker.
 
 ### Concerns read under `also`, and other domains' statements
@@ -517,13 +517,13 @@ Capabilities CM-MKS-001 to CM-MKS-009 are new, with a Shopify and a Salla cell e
 ### What the checker flagged
 
 `0 problems, 29 flags`. Mine:
-- **cells.tsv line 80 (CM-MKS-009, Shopify, none-held, 70 matches):** the matches are Shopify Payments', Balance's, Capital's and Tax's country eligibility, unsupported countries, regions in eligibility rules, and a legal entity's country code. None is a list of countries, cities or districts that the store reads.
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/67441a8ade65f79fd6d4ace8b02ef7ee04d6d58b/studies/class-model/parts/E-anchor/cells.tsv?plain=1#L80) line 80 (CM-MKS-009, Shopify, none-held, 70 matches):** the matches are Shopify Payments', Balance's, Capital's and Tax's country eligibility, unsupported countries, regions in eligibility rules, and a legal entity's country code. None is a list of countries, cities or districts that the store reads.
 - **SA-S-2034 in CM-MKS-002 and CM-SFR-001:** a join on role (above). SA-C-090's strain is for the coordinator.
 - **SA-S-0154 in CM-MKS-004, -005 and -006:** one sentence names both the default currency in the settings and the currency shown by location. It is cited where each part bears; SA-C-163's strain is batch 7's.
 - **SH-S-7458 in CM-CNT-007 and CM-MKS-004:** SH-C-111 is strained (above).
 - **SH-I-1916 in CM-MKS-006 and CM-MKS-008:** SH-C-032 and SH-C-108 are strained (above).
 - **M-044's concerns in more than one tree:** a difference of grain (above).
-- **landings.tsv line 12 (SA-C-090):** batch 2's row, for the coordinator.
+- **[landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/67441a8ade65f79fd6d4ace8b02ef7ee04d6d58b/studies/class-model/parts/E-anchor/landings.tsv?plain=1#L12) line 12 (SA-C-090):** batch 2's row, for the coordinator.
 - **CM-MKS-009 has no concern landed in its tree:** SA-C-166 lands there in batch 7.
 
 The other flags are batches 1 to 5's, answered in their notes.
@@ -585,7 +585,7 @@ With batch 6's rows, U-065's four Shopify–Salla pairs are all ruled.
 
 ### What the whole part's check flagged
 
-`0 problems, 27 flags for the reviewer` (`python3 -I method/check_class_part.py studies/class-model/parts/E-anchor`). My flags:
+`0 problems, 27 flags for the reviewer` ([`python3 -I method/check_class_part.py studies/class-model/parts/E-anchor`](../../../../method/check_class_part.py)). My flags:
 - **SA-C-163/decides/SA-S-0154 in CM-MKS-004, -005 and -006:** SA-C-163 is strained (above).
 - **M-044's concerns land in more than one tree:** a difference of grain, batch 6's cut. SA-C-163 lands with SH-C-108, the pair Q1's note names.
 - **SH-I-1916 in CM-MKS-006 and CM-MKS-008:** batch 6's; it bears on U-065 (above).

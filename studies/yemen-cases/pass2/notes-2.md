@@ -2,9 +2,9 @@
 
 ## What was done
 
-- **Inputs:** `brief.md`, `conditions.tsv`, `citations.tsv`, `groups.tsv`, `places.tsv` and `notes.md`. The quotes in `citations.tsv` were read where a row left its place, party or date open.
+- **Inputs:** [`brief.md`](../brief.md), [`conditions.tsv`](../conditions.tsv), [`citations.tsv`](../citations.tsv), [`groups.tsv`](../groups.tsv), [`places.tsv`](../places.tsv) and [`notes.md`](../notes.md). The quotes in [`citations.tsv`](../citations.tsv) were read where a row left its place, party or date open.
 - **Evidence opened:** one source, `runs/20261010T050304Z-cited-sources/items/154-sanaacenter.org/text.txt`, lines 1190-1212. I opened it to see whether YQ-E207's "the bank" is a named party. It isn't: the passage describes bank e-wallets in general, so the row keeps `place not stated`.
-- **`states-2.tsv`:** 650 rows over 89 groups. 646 are `held`, 2 `ended` (YQ-D626, YQ-A036) and 2 `proposed`, both plans (YQ-C435, YQ-E006). No row is `provided for`, and no row has `now`.
+- **[`states-2.tsv`](states-2.tsv):** 650 rows over 89 groups. 646 are `held`, 2 `ended` (YQ-D626, YQ-A036) and 2 `proposed`, both plans (YQ-C435, YQ-E006). No row is `provided for`, and no row has `now`.
 - **Estimates.** Under the coordinator's corrected ruling, a source's estimate of a present value is `held`. That covers:
   - YQ-A039 and YQ-E895 ("يُقدر عددها بالآلاف");
   - YQ-D356 and YQ-E770 ("an estimated 800 unlicensed");
@@ -16,9 +16,9 @@
   - 370 rows are at a party's or a product's service.
   - 41 rows moved to an authority's area (listed below).
   - No row is `across Yemen`.
-- **`places-2.tsv`:** 23 services added, each grouped with itself:
+- **[`places-2.tsv`](places-2.tsv):** 23 services added, each grouped with itself:
   - 14 products, named `<product> (<party>)'s service`: Aden Cash, BYES, Cash Pay, Hasseb, Ki Bank, Kuraimi Express, Kuraimi Jawal, M Floos, Mahfathati, Mobile Money, National Wallet (MEPS Yemen), OnTime, Shamil Money, Tadhamon Pay and Yemen Wallet;
-  - 9 parties that `places.tsv` lacks: CoinGate, Stripe, WooPayments, Rho, Zid Pay, the Yemeni Store for E-Payment, MB wallet and the National Wallet Company.
+  - 9 parties that [`places.tsv`](../places.tsv) lacks: CoinGate, Stripe, WooPayments, Rho, Zid Pay, the Yemeni Store for E-Payment, MB wallet and the National Wallet Company.
 
 ## How rows were labelled and placed
 

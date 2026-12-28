@@ -1,4 +1,4 @@
-# DR-MKS-3, the market's web presence (part MKS, run sheet `DR-run-mks.md`)
+# DR-MKS-3, the market's web presence (part MKS, run sheet [`DR-run-mks.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-mks.md))
 
 Rows: DR-MKS-3 (record), DRF-MKS-15 and DRF-MKS-16, DRT-MKS-22 to DRT-MKS-25, DRR-MKS-18 to DRR-MKS-22, DRE-MKS-11 to DRE-MKS-13 (added after review).
 
@@ -39,24 +39,24 @@ Rows: DR-MKS-3 (record), DRF-MKS-15 and DRF-MKS-16, DRT-MKS-22 to DRT-MKS-25, DR
 
 ## Corrections after review
 
-From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
+From [`review/mks-cfg.tsv`](../../review/mks-cfg.tsv); each is listed in [`review/mks-cfg-corrections.tsv`](../../review/mks-cfg-corrections.tsv).
 
-- **DRR-MKS-19:** the rule states its condition. The quoted sentence is the article's example under "أولاً- ضبط إعادة التوجيه". The article's conditions follow it at the same key (help article /755): the market's own domain, and the setting turned on; otherwise the store's main domain. The rule stays in `rules.tsv`, with its id. A reading: the redirection is a setting the store turns on, and it may belong in `settings.tsv`. Whether it is the same setting as DRT-MKS-25 (`scope_domain_redirection`, the redirect when a subdomain can't be browsed) is not stated in what is held.
+- **DRR-MKS-19:** the rule states its condition. The quoted sentence is the article's example under "أولاً- ضبط إعادة التوجيه". The article's conditions follow it at the same key (help article /755): the market's own domain, and the setting turned on; otherwise the store's main domain. The rule stays in [`rules.tsv`](rules.tsv), with its id. A reading: the redirection is a setting the store turns on, and it may belong in [`settings.tsv`](settings.tsv). Whether it is the same setting as DRT-MKS-25 (`scope_domain_redirection`, the redirect when a subdomain can't be browsed) is not stated in what is held.
 - **DRR-MKS-20:** the rule says only what the page holds. "Required for markets" (`/domains#link.multi-market`) and "Nameserver (Recommended)" (`/domains#link.method-nameserver`) are separate keys, beside "CNAME" (`/domains#link.method-cname`). No key ties the first to the nameserver method. "By its nameservers" is dropped.
 - **Questions 1 and 4:** both answers state the condition and the label as above.
 - **Missed (from DR-CFG-1's finding):** BigCommerce's channel locale events (087-docs.bigcommerce.com L488-L490) are written here, DRE-MKS-11 to DRE-MKS-13, beside DRT-MKS-22. DRE-MKS-11 to DRE-MKS-13 are BigCommerce's, joined since step 6 by Shopify's shop-locale topics (LOCALES_CREATE, LOCALES_UPDATE, LOCALES_DESTROY), which name the shop's locales rather than a channel's.
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** WooCommerce in DRF-MKS-15. The row now varies.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRT-MKS-22:** WooCommerce's cell is `market | absent from a complete list at its commit`, at WC_REST_Setting_Options_Controller's schema (L169), as in DRF-MKS-15 and DR-MKS-1's field rows. The row computes varies. The store's own languages (not a market's) are DR-CFG-1's DRT-CFG-6.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-SFR-001`: held by DRT-MKS-24 (Q3 rows SFR-01).

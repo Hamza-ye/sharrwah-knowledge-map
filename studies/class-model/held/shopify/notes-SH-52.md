@@ -2,7 +2,7 @@
 
 **What the batch is.** All 98 entries are headings of Winter '23's Product list (`productList/solutions/N/collections/M/products/K`) in Shopify's `editions-page-data`. The Product list repeats the edition's solution items, each under a heading of its own. SH-50 and SH-51 placed those items. SH-51's E18 maps each Product list entry to its item by collection and order, and each entry takes the item's line.
 
-**How it was placed.** The coordinator placed it by script (`method/held_productlist.py`), not by an agent. The rule is mechanical and the items' lines were already checked.
+**How it was placed.** The coordinator placed it by script ([`method/held_productlist.py`](../../../../method/held_productlist.py)), not by an agent. The rule is mechanical and the items' lines were already checked.
 - Each entry takes its item's first line: its placement, capability, support and scope.
 - Its terms are the heading's own words, and its reading names the item and the rule.
 - An item's further lines aren't copied. A heading takes them only where it names their thing too (E18), and the item holds them already.

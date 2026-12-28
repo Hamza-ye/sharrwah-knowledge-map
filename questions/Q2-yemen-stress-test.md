@@ -1,6 +1,6 @@
 # Q2. The Yemen stress test
 
-**Status:** waits for Q1, the concern map, and for the founder's go after reviewing it. Since 12 October 2026, `PLAN.md` runs step 1 on its own (Stage 1) and the marks per subject.
+**Status:** waits for Q1, the concern map, and for the founder's go after reviewing it. Since 12 October 2026, [`PLAN.md`](../PLAN.md) runs step 1 on its own (Stage 1) and the marks per subject.
 
 This question was agreed with the founder on 10 October 2026, together with Q1. It runs against the map that Q1 produces.
 
@@ -34,15 +34,15 @@ This question was agreed with the founder on 10 October 2026, together with Q1. 
 ## Inputs
 
 **Read, and cite:**
-- the Yemen evidence in `evidence/yemen/`, including the founder's captures from inside Yemen;
-- founder attestations made with `evidence/yemen/attestations/TEMPLATE.md`;
+- the Yemen evidence in [`evidence/yemen/`](../evidence/yemen), including the founder's captures from inside Yemen;
+- founder attestations made with [`evidence/yemen/attestations/TEMPLATE.md`](../evidence/yemen/attestations/TEMPLATE.md);
 - the Q1 map.
 
 Each source's date is recorded. The founder removed the rule "Sources dated before 2023 are historical" on 10 October 2026: an older source can still be a legitimate one.
 
 **Use only to find sources; never cite:**
 - `yemen-setup-options/`;
-- the finding aids in `evidence/yemen/finding-aids/`.
+- the finding aids in [`evidence/yemen/finding-aids/`](../evidence/yemen/finding-aids).
 
 These are derived documents.
 

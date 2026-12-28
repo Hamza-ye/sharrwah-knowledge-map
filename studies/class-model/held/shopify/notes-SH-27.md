@@ -1,16 +1,16 @@
 # SH-27: notes
 
-**The batch:** 90 entries of three Shopify structures (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`). Effort `high`.
-- **`dev-nav`, entries 1–54, the last 54 of its 102:** the Apps sidebar's items 11 to 44 (`structures/shopify/dev-nav/shopify.dev_docs_apps_build/`, Building blocks to Marketing and growth) and the Storefronts sidebar's first 20 (`shopify.dev_docs_storefronts/`). Both sidebars' Full index are SH-26's SH-E-69ebb72b, which stands for all three.
-- **`dev-store-feature-previews`, entries 55–60, all:** the list 'Select feature preview' on the organization's store-create page (run `20261007T010009Z-journey-partner-dashboard`, step 65).
-- **`document-template-config`, entries 61–90, all:** the Pick list template's editor on capture-plus, by order (step 1) and by product (step 4) of run `20261007T225846Z-journey-document-template`.
+**The batch:** 90 entries of three Shopify structures (observed-sh, cited at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) as the entries are; read at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc)). Effort `high`.
+- **`dev-nav`, entries 1–54, the last 54 of its 102:** the Apps sidebar's items 11 to 44 ([`structures/shopify/dev-nav/shopify.dev_docs_apps_build/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-nav/shopify.dev_docs_apps_build), Building blocks to Marketing and growth) and the Storefronts sidebar's first 20 ([`shopify.dev_docs_storefronts/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-nav/shopify.dev_docs_storefronts)). Both sidebars' Full index are SH-26's SH-E-69ebb72b, which stands for all three.
+- **`dev-store-feature-previews`, entries 55–60, all:** the list 'Select feature preview' on the organization's store-create page (run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard), step 65).
+- **`document-template-config`, entries 61–90, all:** the Pick list template's editor on capture-plus, by order (step 1) and by product (step 4) of run [`20261007T225846Z-journey-document-template`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T225846Z-journey-document-template).
 
 **Counts:** 90 entries: 85 on a capability, 0 `new`, 5 `out`. They make 99 lines: 94 on a capability (52 `core`, 7 `core;extension-point`, 25 `extension-point`, 10 `shows`) and 5 `out`.
 
 **What I read beyond each entry's item, to clarify it** (the reads SH-25's and SH-26's checks accepted; each reading cites what it rests on):
-- for a `dev-nav` button, its children in `dev-docs-nav`'s loader data for the same docs (`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, line 47 for the Apps docs, line 48 for the Storefronts docs), and its first page's description in `structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`, by position;
+- for a `dev-nav` button, its children in `dev-docs-nav`'s loader data for the same docs ([`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl#L47), line 47 for the Apps docs, line 48 for the Storefronts docs), and its first page's description in [`structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl), by position;
 - where a description left the thing open, the page itself in `raw/runs/20260930T003705Z-shopify-dev-md/fetch.warc.gz`: AI and agents (`@21409058`), Analytics (`@21416260`), App quality (`@21854326`) and About marketing your app (`@24612743`);
-- for the feature previews, the step's own text (`steps/065.text.txt`, `065.html`), shopify.dev's Feature previews page (`fetch.warc.gz@24315784` of the same `-shopify-dev-md` run), and `derived/eligibility-by-store.tsv` for whether a held store has the feature;
+- for the feature previews, the step's own text (`steps/065.text.txt`, `065.html`), shopify.dev's Feature previews page (`fetch.warc.gz@24315784` of the same `-shopify-dev-md` run), and [`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv) for whether a held store has the feature;
 - for the document template, the run's steps 1, 4 and 10 (`.text.txt`, the preview frame `001.frame-0.text.txt`) and its `actions.jsonl`.
 
 ## `dev-nav` (entries 1–54): SH-25's and SH-26's rules, kept
@@ -49,7 +49,7 @@ The list stands under 'Test a feature preview on this store' and “Preview chan
 
 - **R27.1, the feature's own line.** A preview is a feature in early access: `shows` on each capability its description names, the preview's words in `reading` (the brief's flags rule; R48.5). Its scope is the store type, `Dev`. A condition the label states for the feature is that line's own scope: 'available to Plus merchants' gives `Dev and Plus merchants` (the ruling after SH-69). Where a held store has the feature, the preview is a second line beside the released feature's own lines (E150).
   - **Ship and pickup in one order:** CM-SHP-007, beside SH-30's feature test drive for Plus and Enterprise (SH-E-0e1c25b9, `core`). No held store's eligibility names the feature.
-  - **Market-driven shipping** ('Moves shipping configuration into Markets…') takes CM-SHP-001 and CM-MKS-001, as SH-14 and SH-19 placed its routes. Its routes' feature `marketDrivenShipping` is true on 2jiwxs-gr, capture-client-store-vny2vy5w and capture-plus-dev, and false on the other held stores (`derived/eligibility-by-store.tsv`).
+  - **Market-driven shipping** ('Moves shipping configuration into Markets…') takes CM-SHP-001 and CM-MKS-001, as SH-14 and SH-19 placed its routes. Its routes' feature `marketDrivenShipping` is true on 2jiwxs-gr, capture-client-store-vny2vy5w and capture-plus-dev, and false on the other held stores ([`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv)).
   - **The pair** (`market_driven_split_delivery`) takes all three lines. The docs' table of 30 September doesn't list it.
   - **Physical inventory** ('Adds bins, counts, and purchase orders to the unstable GraphQL Admin API.') takes CM-INV-003 (counts, beside SH-36's released Stock counts), CM-INV-007 (purchase orders) and CM-INV-005 (bins, a reading: no capability names bins).
   - **Liquid July '26 changes** is CM-SFR-002, the theme's code (its term Liquid).
@@ -121,14 +121,14 @@ I read the order (CM-ORD-001), fulfilment (CM-SHP-009, CM-SHP-010), invoice (CM-
   - Increased variants: 'Raises the number of variants that a product can have.', a lead for CM-CAT-002's variant limit;
   - the timeline: a feature tied to a backwards-incompatible change reaches users nine months after its stable API version, a lead for CM-API-006;
   - 'Only one feature preview may be enabled on a dev store.'
-- **The store-create page** (`raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt`, lines 1–19):
+- **The store-create page** ([`raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt#L1), lines 1–19):
   - the store types Dev and Client transfer ('Manage and transfer stores for clients');
   - the Shopify plan picker ('Test plan features for free');
   - 'Generate test data for store' ('Preload your store with a bogus gateway and sample data').
 
   These lead to CM-DVT-004.
-- **The Documents table** (`raw/runs/20261007T225846Z-journey-document-template/steps/010.text.txt`, lines 91–99): Pick list, Packing Slip and Invoice. A built-in Invoice template would be `core` evidence for CM-ORD-008, whose Shopify cell holds only the App Store's Invoice and receipt apps. The register: 'Packing slip and Invoice not yet held'.
-- **The template editor** (`steps/001.text.txt`): 'Name' [Pick list], 'Design', and the button 'Add metafield' after Columns, a column from a metafield, a lead for CM-CNT-002.
+- **The Documents table** ([`raw/runs/20261007T225846Z-journey-document-template/steps/010.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T225846Z-journey-document-template/steps/010.text.txt#L91), lines 91–99): Pick list, Packing Slip and Invoice. A built-in Invoice template would be `core` evidence for CM-ORD-008, whose Shopify cell holds only the App Store's Invoice and receipt apps. The register: 'Packing slip and Invoice not yet held'.
+- **The template editor** ([`steps/001.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T225846Z-journey-document-template/steps/001.text.txt)): 'Name' [Pick list], 'Design', and the button 'Add metafield' after Columns, a column from a metafield, a lead for CM-CNT-002.
 - **The Apps docs' pages:**
   - Analytics (`@21416260`): 'App Events in Analytics is in developer preview. The preview is available to approved apps…', a release marker for CM-ANL-001 and the App Events API;
   - AI and agents (`@21409058`): Sidekick's two kinds of app extension, app data and app actions (CM-AIA-002).
@@ -143,7 +143,7 @@ I read the order (CM-ORD-001), fulfilment (CM-SHP-009, CM-SHP-010), invoice (CM-
 - **`held_entries.py earlier` prints no twin for a `dev-nav` heading.** The rendered headings' loader-data twins (R26.1) are found by label in SH-26's placements, not by the script.
 - **The checker's first-lead `NOTE` persists** where a line's reading names that capability and says why it isn't the thing (line 78, CM-ORD-003).
 - **SH-26's forecast for Built for Shopify** ('no capability found') was written before `earlier` was consulted for it. The 14 earlier lines govern, as the brief says, so I followed them.
-- **'shows where the held stores don't have it'** in the coordinator's message can be read two ways; my reading is above. Holding a feature is read here from `derived/eligibility-by-store.tsv`, the repository's own table from the router's eligibility and the RequestDetails answers. It is cited as a reading, not quoted.
+- **'shows where the held stores don't have it'** in the coordinator's message can be read two ways; my reading is above. Holding a feature is read here from [`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv), the repository's own table from the router's eligibility and the RequestDetails answers. It is cited as a reading, not quoted.
 
 ## The coordinator's check
 

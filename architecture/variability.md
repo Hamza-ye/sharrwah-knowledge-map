@@ -1,6 +1,6 @@
 # Where the class varies: the architecture's reading of the domain's records
 
-**What this is.** For each hub whose records have landed, the places where the reference platforms differ in a way that cuts across several of the hub's rows, read for architecture. The domain's rows hold the facts, each platform's cell at its evidence. This file holds the architect's reading of them. It sits on architecture's side, and nothing in it is written back into the domain's rows (`studies/class-model/briefs/DR-domain-design.md`, section 6).
+**What this is.** For each hub whose records have landed, the places where the reference platforms differ in a way that cuts across several of the hub's rows, read for architecture. The domain's rows hold the facts, each platform's cell at its evidence. This file holds the architect's reading of them. It sits on architecture's side, and nothing in it is written back into the domain's rows ([`studies/class-model/briefs/DR-domain-design.md`](../studies/class-model/briefs/DR-domain-design.md#6-traceability), section 6).
 
 **What each variation point gives** (Pohl, Böckle & van der Linden 2005, variation points and variants; Svahnberg, van Gurp & Bosch 2005, how variability is realised and when it is bound):
 - **What varies,** and **the rows** it rests on.
@@ -16,17 +16,17 @@
 - **What it couples:** the models one choice here would shape together (the records' data, their states, the permissions, the events, the money's path).
 - **The platform's reach,** where the point turns on it: a platform built for one country may fix that country's common case in its core.
 
-**How it is used.** It is a source for `architecture/plan.md`:
+**How it is used.** It is a source for [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md):
 - section 1, "what varies";
 - section 4, the options kept and their binding times;
 - section 5, the change scenarios.
 
 The choice among variants is made there, on the decision side, never here.
 
-**What it is not, and what it reads for.** It is not a verdict on which platform is better. It reads for the property that `architecture/plan.md`, section 5, sets as change scenarios. Stores, in any country, differ in their order workflow, their money's path and their integrations. Through all of that, the core stays the same, and no store's choice reaches another store. The platform's reach is a second, weaker signal. Both are tested against the rows at each point, never assumed. Each point says what the rows show, and where they don't say.
+**What it is not, and what it reads for.** It is not a verdict on which platform is better. It reads for the property that [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md), section 5, sets as change scenarios. Stores, in any country, differ in their order workflow, their money's path and their integrations. Through all of that, the core stays the same, and no store's choice reaches another store. The platform's reach is a second, weaker signal. Both are tested against the rows at each point, never assumed. Each point says what the rows show, and where they don't say.
 
 **Words.** This file avoids "market", because the word means three things here:
-- the plan's sense: a country Sharrwah serves (`PLAN.md`, section 1);
+- the plan's sense: a country Sharrwah serves ([`PLAN.md`](../PLAN.md#1-the-aim-and-the-safe-shore), section 1);
 - Shopify's sense: a selling region inside a store;
 - the founder's axis: a platform's reach.
 
@@ -34,7 +34,7 @@ So a country is written as a country, a store's selling region is named so, and 
 
 **When.** It is written after each hub's rows are merged and checked. The hub's runs don't wait for it. Each judgement is *a reading*, citing the rows and their status at the commit given. The independent review of the architecture plan before GM checks it.
 
-## Money (DR-PAY-1 to DR-PAY-5, DR-ORD-1, DR-STO-1, DR-MKS-1, DR-EXT-1 to DR-EXT-3), at `d6e65a76`
+## Money (DR-PAY-1 to DR-PAY-5, DR-ORD-1, DR-STO-1, DR-MKS-1, DR-EXT-1 to DR-EXT-3), at [`d6e65a76`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/d6e65a7603d94b8b68659903f70662757eb540b1)
 
 ### V-PAY-1. The money's path: who holds the proceeds before they reach the merchant
 
@@ -108,7 +108,7 @@ So a country is written as a country, a store's selling region is named so, and 
 - **Binds at:** a store's setting, the shipping zone (Salla), and the plan (Zid's plan policies, CFG's).
 - **Realised as:** a separate platform service at Salla and Zid; nothing on the platform at Shopify and WooCommerce.
 - **Couples:** the order's payment status, the shipment and the carrier (ORD-B), the balance and the payout.
-- *A reading:* this is where stores most need to differ, and where the platforms differ most. At Salla and Zid, a store can switch on a whole platform-run flow; at Shopify and WooCommerce, it gets an offline method and nothing more. Neither is the class's default. For a model that lets each store differ, the order and the payment need a cash-on-delivery path that assumes neither. The flow's own states are not yet held; the order's run reads them (`DR-run-ord.md`, question 7).
+- *A reading:* this is where stores most need to differ, and where the platforms differ most. At Salla and Zid, a store can switch on a whole platform-run flow; at Shopify and WooCommerce, it gets an offline method and nothing more. Neither is the class's default. For a model that lets each store differ, the order and the payment need a cash-on-delivery path that assumes neither. The flow's own states are not yet held; the order's run reads them ([`DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ord.md), question 7).
 
 ### V-PAY-5. Currency: one amount, or the store's and the buyer's
 
@@ -125,7 +125,7 @@ So a country is written as a country, a store's selling region is named so, and 
 - **Binds at:** a store's setting, and the buyer's location for what is shown (DRR-PAY-50, Salla).
 - **Realised as:** settings, with conversion done by the payment side.
 - **Couples:** every amount, the prices, the payouts and the reports.
-- `architecture/plan.md`, section 7, carries the ISO 4217 code with every amount, Shopify's shape, held by Shopify, Salla and Zid, with the code ISO 4217 on all five; section 4 keeps the currency record only as a product gap's option (`studies/class-model/product-gaps.tsv`, PG-2; the founder, 14 December).
+- [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md), section 7, carries the ISO 4217 code with every amount, Shopify's shape, held by Shopify, Salla and Zid, with the code ISO 4217 on all five; section 4 keeps the currency record only as a product gap's option ([`studies/class-model/product-gaps.tsv`](../studies/class-model/product-gaps.tsv), PG-2; the founder, 14 December).
 
 ### V-PAY-6. The merchant of record: the merchant, or a service that takes it over
 
@@ -145,9 +145,9 @@ So a country is written as a country, a store's selling region is named so, and 
   - tax, which is not read before GM.
 - *A reading:* a global and a regional platform both state this. A store selling to other countries can hand the seller's role to a service, and with it the order's attribution and where the money sits.
 
-## The order (DR-ORD-1 to DR-ORD-10), at `a65cff18`
+## The order (DR-ORD-1 to DR-ORD-10), at [`a65cff18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/a65cff18ddc7d42c701cbaac4ba9898a899f7d3d)
 
-Read after the order's review and its corrections. The statuses are the merge's, before the role rule (`domain/roles.tsv`), which doesn't touch the order's rows.
+Read after the order's review and its corrections. The statuses are the merge's, before the role rule ([`domain/roles.tsv`](../studies/class-model/domain/roles.tsv)), which doesn't touch the order's rows.
 
 ### V-ORD-1. The order's lifecycle: one status a store can extend, or separate tracks
 
@@ -254,7 +254,7 @@ This completes V-PAY-4.
 - **Couples:** the order's lifecycle (V-ORD-1), tax, numbering and the events.
 - *A reading:* Zid's notes linked to an unchanged invoice are the practice that money is never changed in place. The invoice's submission to a tax authority is S-05's, on the model's path.
 
-## The store (DR-STO-2 to DR-STO-5), at `281fb501`
+## The store (DR-STO-2 to DR-STO-5), at [`281fb501`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/281fb5011802d0c8e91693e8869b9e10b04b59b0)
 
 Read after the store's review and its corrections. DR-STO-1, the business entity and its verification, is money's, read under V-PAY-6.
 
@@ -270,7 +270,7 @@ Read after the store's review and its corrections. DR-STO-1, the business entity
   - **Shopify:** an organization. It holds the users and their roles (DRA-STO-10), gives collaborators access to its stores (DRA-STO-11), and manages its stores (DRA-STO-107) and business entities (DRR-STO-36).
   - **BigCommerce:** an account. It holds the stores, the users and each store's users (DRF-STO-14, DRF-STO-34, DRF-STO-35), with an Account Administrators group (DRR-STO-35). An app's account scopes reach the account's stores and users (DRA-EXT-62, DRA-EXT-65).
   - **Salla:** no record above the store. A user holds the stores it can sign in to (DRF-STO-24), and the user's accounts are merged under one email (DRR-STO-34).
-  - **WooCommerce:** one store per WordPress site. Each site of a multisite network is an independent store (the tenancy row, `references.tsv`).
+  - **WooCommerce:** one store per WordPress site. Each site of a multisite network is an independent store (the tenancy row, [`references.tsv`](../studies/class-model/domain/references.tsv)).
   - **Zid:** not stated.
 - **Can a store differ?** No. The platform fixes this for all its stores.
 - **Couples:** sign-in, the staff and their permissions, the app scopes at account level, and the business entities.
@@ -305,7 +305,7 @@ Read after the store's review and its corrections. DR-STO-1, the business entity
 - **Couples:** the plan's billing (DR-CFG-2), the business's verification (DR-STO-1), and the storefront.
 - *A reading:* the platform holds the store's operating state, and the merchant holds only whether the storefront is open to buyers. The two are kept apart on every platform that states both.
 
-## The app installation and the webhook (DR-EXT-4, DR-EXT-5), at `281fb501`
+## The app installation and the webhook (DR-EXT-4, DR-EXT-5), at [`281fb501`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/281fb5011802d0c8e91693e8869b9e10b04b59b0)
 
 Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
 
@@ -378,7 +378,7 @@ Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
     - a script the app adds to the store's pages (DRX-EXT-15).
   - **BigCommerce:** apps through the APIs, installed and opened through their own URLs (DRX-EXT-12).
   - **WooCommerce:** a plugin installed into the store itself.
-  - The extension-locus rows (`references.tsv`) hold these as their lines state them, each `inferred`.
+  - The extension-locus rows ([`references.tsv`](../studies/class-model/domain/references.tsv)) hold these as their lines state them, each `inferred`.
 - **Can a store differ?** Yes, by the apps it installs.
 - **Binding:** per installation.
 - **Realised as:** three kinds of extension point on the hosted four:
@@ -388,7 +388,7 @@ Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
 
   WooCommerce's plugin is code inside the store, the self-hosted case (the operating-model rows).
 - **Couples:** the checkout's and the fulfilment's flows (the order's extension rows), the payment methods (DRX-EXT-6), and the storefront.
-- *A reading:* the four hosted platforms keep the app's code outside the store, and run or show it only at named points. A store adds its own behaviour and its own outside systems there, and the core doesn't change. That is the third store-level change scenario of `architecture/plan.md`, section 5. No cited line states where an app's own code runs, so this stays a reading.
+- *A reading:* the four hosted platforms keep the app's code outside the store, and run or show it only at named points. A store adds its own behaviour and its own outside systems there, and the core doesn't change. That is the third store-level change scenario of [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md), section 5. No cited line states where an app's own code runs, so this stays a reading.
 
 ### V-EXT-4. Access apart from an app in the app store
 
@@ -402,7 +402,7 @@ Read after their review and corrections. DR-EXT-1 to DR-EXT-3 are money's.
 - **Couples:** the scopes (V-EXT-2) and the plan (DR-CFG-2).
 - *A reading:* every platform lets a store connect its own system without listing an app, under the same scopes as an app.
 
-## The markets (DR-MKS-1 to DR-MKS-3), at `8ac3bf0b`
+## The markets (DR-MKS-1 to DR-MKS-3), at [`8ac3bf0b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8ac3bf0bbf7c962698b28ec8c21d58c22f1599f0)
 
 Read after the markets' review, corrections and sweep. DR-MKS-1's money rows are read under V-PAY-5.
 
@@ -422,7 +422,7 @@ Read after the markets' review, corrections and sweep. DR-MKS-1's money rows are
 - **Can a store differ?** Yes. Each store defines its own markets. How many it may have is bounded by plan (DRR-MKS-10, DRT-MKS-14).
 - **Binding:** by the store's setting.
 - **Couples:** currency (V-PAY-5), prices and catalogs (V-MKS-3), domains, languages, tax, shipping (V-ORD-4) and the sales channel (V-CHN).
-- *A reading:* the class's market is an overlay of buyer-facing values, keyed by where the buyer is, that a store draws for itself. It is no country of the platform's. The platform holds its countries apart from it: the store's country on its business entity, each platform-run service's list of the countries it is open to, and a short list of countries refused, read as data by the platform's services (`studies/class-model/country/reading.md`, sections 1 and 3, and "What a country is in the class"; `architecture/plan.md`, section 3). A market is the store's own, set without the platform's involvement.
+- *A reading:* the class's market is an overlay of buyer-facing values, keyed by where the buyer is, that a store draws for itself. It is no country of the platform's. The platform holds its countries apart from it: the store's country on its business entity, each platform-run service's list of the countries it is open to, and a short list of countries refused, read as data by the platform's services ([`studies/class-model/country/reading.md`](../studies/class-model/country/reading.md#1-where-a-country-appears), sections 1 and 3, and "What a country is in the class"; [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md), section 3). A market is the store's own, set without the platform's involvement.
 
 ### V-MKS-2. How a market's value relates to the store's
 
@@ -449,14 +449,14 @@ Read after the markets' review, corrections and sweep. DR-MKS-1's money rows are
   - **WooCommerce:** not stated.
   - A market's products (DRF-MKS-12) and its prices (DRF-MKS-13) are each established by the platforms that hold them. Each is `varies` once WooCommerce's absence is written.
 - **Can a store differ?** Yes, in what each market offers and at what price.
-- **Couples:** products (V-CAT), the order's prices, the sales channel (V-CHN), and the catalogs for business buyers (`studies/class-model/discovery.tsv`, SC-7).
+- **Couples:** products (V-CAT), the order's prices, the sales channel (V-CHN), and the catalogs for business buyers ([`studies/class-model/discovery.tsv`](../studies/class-model/discovery.tsv), SC-7).
 - *A reading:* two shapes:
   - a catalog record assigned to markets;
   - values carried on the product.
 
   The record form also serves Shopify's catalogs for companies, so it covers more of the class.
 
-## Configuration (DR-CFG-1 to DR-CFG-3), at `8ac3bf0b`
+## Configuration (DR-CFG-1 to DR-CFG-3), at [`8ac3bf0b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8ac3bf0bbf7c962698b28ec8c21d58c22f1599f0)
 
 Read after configuration's review, corrections and sweep.
 
@@ -524,7 +524,7 @@ Read after configuration's review, corrections and sweep.
 
   Keeping the two apart lets the platform roll a feature out without a store's setting changing, and a store switch it without the platform's.
 
-## Products (DR-CAT-1 to DR-CAT-7), at `8ac3bf0b`
+## Products (DR-CAT-1 to DR-CAT-7), at [`8ac3bf0b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8ac3bf0bbf7c962698b28ec8c21d58c22f1599f0)
 
 Read after products' review, corrections and sweep.
 
@@ -595,7 +595,7 @@ Read after products' review, corrections and sweep.
 
   Salla folds stock's state into the status. Keeping the three apart lets each change without the others.
 
-## Inventory (DR-INV-1 to DR-INV-5), at `8ac3bf0b`
+## Inventory (DR-INV-1 to DR-INV-5), at [`8ac3bf0b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8ac3bf0bbf7c962698b28ec8c21d58c22f1599f0)
 
 Read after inventory's review, corrections and sweep.
 
@@ -658,7 +658,7 @@ Read after inventory's review, corrections and sweep.
 - **Couples:** fulfilment routing (V-ORD-3), pickup (V-ORD-4), the market's branches, and the channel.
 - *A reading:* the place is one record that inventory and fulfilment share. Its flags decide which flows use it, so adding a flow (a pickup point, a store's counter) is a flag on the place, not a record of its own.
 
-## Customers (DR-CUS-1 and DR-CUS-2), at `8ac3bf0b`
+## Customers (DR-CUS-1 and DR-CUS-2), at [`8ac3bf0b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8ac3bf0bbf7c962698b28ec8c21d58c22f1599f0)
 
 Read after customers' review, corrections and sweep.
 
@@ -720,9 +720,9 @@ Read after customers' review, corrections and sweep.
 
   Removal is a platform mechanism a store or an app is told of.
 
-## Custom data (DR-CNT-1 and DR-CNT-2), at `dfd52f67`
+## Custom data (DR-CNT-1 and DR-CNT-2), at [`dfd52f67`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dfd52f675b79beaa37d3ffae7cab57d08b3f0ac9)
 
-Read after custom data's review and corrections. It is read before GM because a store's own data on the core records is half of how stores differ while the core stays the same: the data half, beside the behaviour half of V-EXT-3 (`studies/class-model/discovery.tsv`, SC-1).
+Read after custom data's review and corrections. It is read before GM because a store's own data on the core records is half of how stores differ while the core stays the same: the data half, beside the behaviour half of V-EXT-3 ([`studies/class-model/discovery.tsv`](../studies/class-model/discovery.tsv), SC-1).
 
 **The shape the rows show,** before what varies: every platform lets a store put its own values on the platform's records, each under a key (DRF-CNT-1, established by the platforms that state it). Whether a value has a definition, with a type and an access level, is what varies.
 
@@ -751,7 +751,7 @@ Read after custom data's review and corrections. It is read before GM because a 
 - **Can a store differ?** At Shopify, in record types of its own.
 - *A reading:* this is the furthest reach of a store's own data. It rests on the same definition as V-CNT-1, with the definition owning entries instead of attaching to a platform record. So a model with typed definitions can add it without a new mechanism.
 
-## Discounts (DR-MKT-1 and DR-MKT-2), at `dfd52f67`
+## Discounts (DR-MKT-1 and DR-MKT-2), at [`dfd52f67`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dfd52f675b79beaa37d3ffae7cab57d08b3f0ac9)
 
 Read after discounts' review and corrections.
 
@@ -798,7 +798,7 @@ Read after discounts' review and corrections.
   - Salla contradicts itself on a coupon's and an offer's statuses (DRF-MKT-17, DRS-MKT-4);
   - created, updated, deleted, restored, and a coupon applied (DRE-MKT-1 to DRE-MKT-5).
 
-## The sales channel (DR-CHN-1 and DR-CHN-2), at `dfd52f67`
+## The sales channel (DR-CHN-1 and DR-CHN-2), at [`dfd52f67`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dfd52f675b79beaa37d3ffae7cab57d08b3f0ac9)
 
 Read after the channel's review and corrections.
 
@@ -830,5 +830,5 @@ Read after the channel's review and corrections.
 
 ## What the reading doesn't cover yet
 
-- **Each platform's reach** (the founder's axis, "market scope") is recorded, with the other three axes: 20 rows in the records' `references.tsv` (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read where it bears, in V-STO-1, V-EXT-3 and V-MKS-1.
-- **The hubs and the three discovered records are all read here.** What else discovery finds is routed in `studies/class-model/discovery.tsv`. A record read later gets its section here when its rows are reviewed and corrected.
+- **Each platform's reach** (the founder's axis, "market scope") is recorded, with the other three axes: 20 rows in the records' [`references.tsv`](../studies/class-model/domain/references.tsv) (DR-STO-2, DR-EXT-5, DR-MKS-1), each `inferred` but Zid's tenancy, which its lines don't state. It is read where it bears, in V-STO-1, V-EXT-3 and V-MKS-1.
+- **The hubs and the three discovered records are all read here.** What else discovery finds is routed in [`studies/class-model/discovery.tsv`](../studies/class-model/discovery.tsv). A record read later gets its section here when its rows are reviewed and corrected.

@@ -1,12 +1,12 @@
 # SH-3: notes (Shopify, the last 6 entries of `admin-main-nav`, the 42 of `admin-metafield-types` and the first 39 of `admin-permission-tree`)
 
-Batch SH-3, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SH-2. Evidence: observed-sh at `3cae5171c`. 87 entries, 97 lines in `placements-SH-3.tsv`:
+Batch SH-3, effort `high`, read under [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and the coordinator's rulings to the one after SH-2. Evidence: observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). 87 entries, 97 lines in [`placements-SH-3.tsv`](placements-SH-3.tsv):
 - 86 entries placed on capabilities, 1 `out`, none `new`;
 - 96 capability lines, 1 out line.
 
 ## `admin-main-nav`: the new trial store's last six items (SH-2's split)
 
-The entries are the end of `ibx5bt-xy@home`'s navigation (run `20260930T074710Z-m0-account`, step 3, `source.html` beside the items). I kept SH-2's N1 to N9 as the coordinator's check after SH-2 kept them, with its two alignments.
+The entries are the end of `ibx5bt-xy@home`'s navigation (run [`20260930T074710Z-m0-account`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T074710Z-m0-account), step 3, `source.html` beside the items). I kept SH-2's N1 to N9 as the coordinator's check after SH-2 kept them, with its two alignments.
 - **The Inbox link** (`apps/shopify-inbox`) takes the three lines the check names: CM-SUP-004 `own-service` (the cell's Google Play publisher, Shopify Inc., SH-S-2758; the ruling after SH-2), CM-CHN-001 `core` (N5), and CM-APP-007 `core` for the app handler's page (SH-8's SH-E-55ef27b1).
 - **Pin to your navigation** is `out`: a control of the admin's own navigation (an `s-internal-icon` pin in the Inbox item), the admin's own frame (the ruling after SH-37).
 - **Apps** is a container on CM-APP-001, the capability its title names, as the concern map placed the same item (SH-S-1535). On this new store it holds only its button **Add** (a `plus-circle` icon), which I read as adding an app to the store, CM-APP-001, its target not held (SH-1's H5).
@@ -15,7 +15,7 @@ The entries are the end of `ibx5bt-xy@home`'s navigation (run `20260930T074710Z-
 
 ## `admin-metafield-types`: the rules I followed
 
-The structure is the Type list of the page Add product metafield definition (Settings > Metafields and metaobjects > Product metafield definitions, `settings/custom_data/product/metafields/create`), on capture-plus, from run `20261008T035518Z-journey-metafield-definition`, step 4 (`004.aria.yaml`, line 188 on; `004.text.txt`, lines 72 to 119). The list holds 1 listbox, 9 groups and 37 options. Five options stand in Recommended and again in their own group, and each of those five is one entry.
+The structure is the Type list of the page Add product metafield definition (Settings > Metafields and metaobjects > Product metafield definitions, `settings/custom_data/product/metafields/create`), on capture-plus, from run [`20261008T035518Z-journey-metafield-definition`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261008T035518Z-journey-metafield-definition), step 4 (`004.aria.yaml`, line 188 on; `004.text.txt`, lines 72 to 119). The list holds 1 listbox, 9 groups and 37 options. Five options stand in Recommended and again in their own group, and each of those five is one entry.
 - **T1.** Every entry is CM-CNT-002 `core`. The list is the platform's own setting of its custom data: the types a metafield definition can take. No other capability's cell cites the page, a metafield type or these terms (`caps --terms` on metafield, metaobject, custom field, definition, and the options' words; `search` on the concern map's statements found none).
 - **T2.** The listbox, named by its search field (Search), is a container (M-13). Its title names nothing, so it goes on the capability of its page. It isn't the ruling after SA-28's grouping, since it holds one capability's things.
 - **T3.** Each group (Recommended, Text, Media, Reference, Number, Link, Date and time, Other, Advanced) is a container whose title names a grouping of types, on CM-CNT-002 (M-13). 'Other' is a grouping over one capability's types, so it is placed, not `out`. Media isn't product media (CM-CAT-007), and Advanced isn't the API or the plan (CM-API-001, CM-PLN-001): their leads are by a word only.
@@ -26,7 +26,7 @@ The structure is the Type list of the page Add product metafield definition (Set
 
 ## `admin-permission-tree`: the rules I followed (for SH-4)
 
-The structure is the staff permission list in the admin chunk `use-store-options-f948ecd551d0.js` (run `20260929T235133Z-admin-chunks-all`, `source.js`): the categories' permission objects (`xe()`) and the title maps. My 39 entries are the categories Home, Orders, Drafts and Products, positions 0 to 40 of `items.jsonl`. Positions 5 and 24, Set payment terms for orders and drafts, have no entry: the concern map cites them in CM-PAY-008 (SH-S-7152, SH-S-7153). SH-4 holds the rest, from View purchase orders (position 41). It hasn't run, as far as I know: the coordinator aligns the two.
+The structure is the staff permission list in the admin chunk `use-store-options-f948ecd551d0.js` (run [`20260929T235133Z-admin-chunks-all`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260929T235133Z-admin-chunks-all), `source.js`): the categories' permission objects (`xe()`) and the title maps. My 39 entries are the categories Home, Orders, Drafts and Products, positions 0 to 40 of `items.jsonl`. Positions 5 and 24, Set payment terms for orders and drafts, have no entry: the concern map cites them in CM-PAY-008 (SH-S-7152, SH-S-7153). SH-4 holds the rest, from View purchase orders (position 41). It hasn't run, as far as I know: the coordinator aligns the two.
 - **P1. Each permission is `core` on the capability it gates** (the ruling after ZD-7). I read its title with its category's and subcategory's titles, as a list item is read with its heading (rule 1): 'Manage' under Abandoned checkouts is CM-CHK-007, and 'View' under Drafts is CM-ORD-005. No permission of mine is over the staff's permissions themselves, so none is on CM-STF-002.
 - **P2. Read the cell first.** Nearly every permission here is already cited by the cell of the capability it gates, as a placed inventory entry or by its id (C2, S7): CM-ANL-003, CM-ORD-001, CM-ORD-002, CM-ORD-004, CM-ORD-005, CM-ORD-012, CM-MKT-001, CM-PAY-009, CM-PAY-016, CM-PAY-020, CM-PAY-022, CM-SHP-002, CM-SHP-009, CM-RET-002, CM-RET-003, CM-CHK-007, CM-MIG-001, CM-LOY-001, CM-CAT-001, CM-CAT-012, CM-INV-001 and CM-INV-006. Where a cell cites the same permission, the entry takes that capability, with the cell's support.
   - That includes CM-RET-002's note: Refund to store credit is `core` on CM-LOY-001 and `shows` on CM-RET-002.
@@ -80,8 +80,8 @@ None.
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **The metafield definition page's other fields** (for CM-CNT-002): Definition pinned, the type's One (one value or a list), Add description, Category assignments with Select categories, Options and Storefront API access (`20261008T035518Z-journey-metafield-definition/steps/004.text.txt`, lines 59 to 69).
-- **Single line text's validations** (for CM-CNT-002): Validation, Minimum character count, Maximum character count, Regular expression, Unique values only (`steps/010.text.txt`, lines 75 to 86); the run then saves and deletes a definition (steps 13 to 22).
+- **The metafield definition page's other fields** (for CM-CNT-002): Definition pinned, the type's One (one value or a list), Add description, Category assignments with Select categories, Options and Storefront API access ([`20261008T035518Z-journey-metafield-definition/steps/004.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261008T035518Z-journey-metafield-definition/steps/004.text.txt#L59-L69), lines 59 to 69).
+- **Single line text's validations** (for CM-CNT-002): Validation, Minimum character count, Maximum character count, Regular expression, Unique values only ([`steps/010.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261008T035518Z-journey-metafield-definition/steps/010.text.txt#L75-L86), lines 75 to 86); the run then saves and deletes a definition (steps 13 to 22).
 - **The permission chunk's options enum** (`source.js`, offsets 7,762 to 9,206): `shopifyPlus`, `refundToStoreCreditEnabled`, `balanceViewOnly`, `creditViewOnly`, `organizationBilling`, `userAccessResourceRestriction` and others. The chunk computes `unavailablePermissions` from them, but no permission object of my batch is conditioned by `refundToStoreCreditEnabled`. A deeper read of the code that uses them would say whether Refund to store credit is listed only where the store has it on.
 - **The navigation's sortable channels**: the Sales channels items are `aria-roledescription="sortable"`, with the drag instructions 'To pick up a draggable item, press the space bar.' (`ibx5bt-xy@home/source.html`). That is the admin's own frame, for no cell.
 
@@ -89,7 +89,7 @@ None.
 
 - **The checker's container note** counts a permission with nested permissions as a container (rule 3). In a permission list, the nesting follows a dependency, not a menu.
 - **`held_entries.py earlier`** found earlier lines for only four of the 39 permission ids. The router batches name a route's permission in `reading` only now and then, so the cells (P2) were the lookup that found the places.
-- Nothing in this brief read differently from B-extent.md for these entries.
+- Nothing in this brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) for these entries.
 
 ## The coordinator's check (31 October 2026, after the batch)
 

@@ -111,7 +111,7 @@ Part RD1-1: bullets (a) and (d), for shopify, salla, zid, woocommerce, bigcommer
 ### S02-VP-03, raised by salla: shopify (d)
 
 1. Printed the stmt_id and identifier of shopify's (d) statements: S02-SH-012 'restrictions that apply to all users', S02-SH-259 'combobox "I'm located in:"', S02-SH-273 'Unsupported countries and regions', S02-SH-274, S02-SH-275 '3. Shopify Rights', S02-SH-285 'CountryCode', S02-SH-289 'MarketUserErrorCode.UNSUPPORTED_COUNTRY_REGION'. None names where Shopify serves merchants.
-2. Searched their statements, and notes-b.md's shopify (d) lines, for: available, support, serve, merchant, located, countries, متاح, مدعوم, Saudi, United Arab Emirates, Kuwait, Qatar.
+2. Searched their statements, and [notes-b.md](notes-b.md)'s shopify (d) lines, for: available, support, serve, merchant, located, countries, متاح, مدعوم, Saudi, United Arab Emirates, Kuwait, Qatar.
 3. Found: 'available' in S02-SH-275 (noted: names no country); 'support' and 'countries' in S02-SH-012, S02-SH-273, S02-SH-274 (S02-V-011, the countries kept out, under S02-VP-02) and S02-SH-289 (noted); the country names only in S02-SH-259 (noted: its words don't say the countries are where Shopify serves merchants).
 4. Row: `not covered` (S02-V-026). Shopify has no gap under (d).
 
@@ -224,7 +224,7 @@ None: (b) has no kinds.
 3. `gap` rows kept beside the new answers, each asking for an answer they don't give: S02-V-058 (S02-SH-G01), S02-V-077 (S02-ZD-G02) and S02-V-084 (S02-WC-G02); under S02-VP-06, S02-V-074 (S02-SA-G01) and S02-V-090 (S02-BC-G02). Their notes say so.
 4. `who changes` (S02-VP-06): the admin's Edit and Switch controls join S02-V-059 (S02-SH-330, S02-SH-333, S02-SH-335, S02-SH-337, S02-SH-338, S02-SH-347 to S02-SH-351, S02-SH-397, S02-SH-427, S02-SH-428, S02-SH-430, S02-SH-431, S02-SH-437, S02-SH-438, S02-SH-450, and the switch's S02-SH-261 and S02-SH-339 to S02-SH-343); the store's settings' controls join S02-V-078 (S02-ZD-083, S02-ZD-084) and S02-V-085 (S02-WC-017, S02-WC-113, S02-WC-170, S02-WC-221); new seller rows for Salla (S02-SA-179) and BigCommerce (S02-BC-110).
 5. Unchanged, as the coordinator ruled: rows for permissions, roles and the account owner (S02-V-055, S02-V-060 to S02-V-063, S02-V-079), and S02-V-086, 'it cannot be changed later'.
-6. Ids: the 39 earlier rows keep theirs; the new rows are S02-V-092 onward, at the end of variants.tsv. No `not covered` row is left.
+6. Ids: the 39 earlier rows keep theirs; the new rows are S02-V-092 onward, at the end of [variants.tsv](variants.tsv). No `not covered` row is left.
 
 Part RD1-3: bullet (c), for shopify and salla.
 
@@ -359,8 +359,8 @@ Zid's, WooCommerce's and BigCommerce's (c) statements were all read and placed u
 
 Shopify and Salla were covered under (c) by part RD1-3, and Zid earlier in this part.
 1. Printed their (c) statements' stmt_id and identifier, and read those naming data, privacy or personal information: S02-SH-354 ('Add personal information', a person's identification numbers), S02-SH-443 to S02-SH-445 (the API's identifier and document types by country code), S02-SA-114, S02-SA-115 (the store owner's data at verification), S02-SA-122, S02-SA-123, S02-SA-129, S02-SA-130 (the bank details) and S02-ZD-003 (the company's name, 'لتقنية المعلومات'). None names where the store's data is held, a privacy law that applies to it, or its controller.
-2. Searched their (c) statements, and notes-b.md, for: privacy, personal information, personal data, information about you, your information, data, controller, processing, stored, data protection, GDPR, transfer, hosted, data center; الخصوصية, البيانات الشخصية, بياناتك, البيانات, بيانات, المعلومات, معلوماتك, سرية, معالجة, تخزين, حماية البيانات, نقل البيانات; and the point's x_words, 'personal information', 'the information about you that we process'.
-3. Found and read: S02-SH-572 and S02-SH-573 ('information about you and your business', what the banking partners verify, under S02-VP-10); S02-SH-525 ('processing fee', a fee); S02-SA-013, S02-SA-014, S02-SA-207, S02-SA-215 ('تقنية المعلومات' in the companies' names); S02-SA-115, S02-SA-120, S02-SA-121, S02-SA-127 (verification data and documents, under S02-VP-10); S02-SA-209 ('وسياسة الخصوصية وسرية المعلومات المعمول بها لدى منصة سلة'; my translation: and the privacy and information-confidentiality policy in force at Salla), which binds the merchant to Salla's policy and Saudi Arabia's laws, under S02-VP-09, and says nothing of what decides the store's data; S02-SA-270 (shipping); and S02-ZD-004 ('the collection, processing, and use of your personal data by Al Qudrah Technical for Information and Communication Technology Company L.L.C'), which answers. notes-b.md: no match.
+2. Searched their (c) statements, and [notes-b.md](notes-b.md), for: privacy, personal information, personal data, information about you, your information, data, controller, processing, stored, data protection, GDPR, transfer, hosted, data center; الخصوصية, البيانات الشخصية, بياناتك, البيانات, بيانات, المعلومات, معلوماتك, سرية, معالجة, تخزين, حماية البيانات, نقل البيانات; and the point's x_words, 'personal information', 'the information about you that we process'.
+3. Found and read: S02-SH-572 and S02-SH-573 ('information about you and your business', what the banking partners verify, under S02-VP-10); S02-SH-525 ('processing fee', a fee); S02-SA-013, S02-SA-014, S02-SA-207, S02-SA-215 ('تقنية المعلومات' in the companies' names); S02-SA-115, S02-SA-120, S02-SA-121, S02-SA-127 (verification data and documents, under S02-VP-10); S02-SA-209 ('وسياسة الخصوصية وسرية المعلومات المعمول بها لدى منصة سلة'; my translation: and the privacy and information-confidentiality policy in force at Salla), which binds the merchant to Salla's policy and Saudi Arabia's laws, under S02-VP-09, and says nothing of what decides the store's data; S02-SA-270 (shipping); and S02-ZD-004 ('the collection, processing, and use of your personal data by Al Qudrah Technical for Information and Communication Technology Company L.L.C'), which answers. [notes-b.md](notes-b.md): no match.
 4. Rows: shopify `not covered` (S02-V-218); salla `not covered` (S02-V-219); zid S02-ZD-004, every store (S02-V-220). S02-ZD-004 was first placed under S02-VP-08 in this part, read as the company the merchant contracts with; it was moved to S02-VP-19, which its words answer, and taken out of S02-V-169 and S02-VP-08's x_words. Neither Shopify nor Salla has a gap under (c) that asks for it (Salla's S02-SA-G02 asks for the payment services contract's party).
 
 ## `not covered` rows (part RD1-4, for phase A2)
@@ -397,7 +397,7 @@ None. S02-VP-19 is raised for a kind of rule 1's list, the store's data, which n
 
 ## Second pass, RD1-S2
 
-Part RD1-S2 of the second pass: the tasks of `b/second-pass/RD1/worklist.tsv` under (c) for Shopify and Salla.
+Part RD1-S2 of the second pass: the tasks of [`b/second-pass/RD1/worklist.tsv`](b/second-pass/RD1/worklist.tsv) under (c) for Shopify and Salla.
 
 ### Revisit S02-V-164 (salla, S02-VP-16, the store's taxes)
 
@@ -496,7 +496,7 @@ Rows compared with a statement of their own platform were rechecked under rule 5
 
 ## Second pass, RD1-S1
 
-Part RD1-S1 of the second pass: the tasks of `b/second-pass/RD1/worklist.tsv` under (a), (b) and (d), for Shopify, Salla, Zid, WooCommerce and BigCommerce.
+Part RD1-S1 of the second pass: the tasks of [`b/second-pass/RD1/worklist.tsv`](b/second-pass/RD1/worklist.tsv) under (a), (b) and (d), for Shopify, Salla, Zid, WooCommerce and BigCommerce.
 
 ### Revisits S02-V-089, S02-V-090 and S02-V-091 (bigcommerce, S02-VP-05, S02-VP-06 and S02-VP-07)
 
@@ -557,7 +557,7 @@ Left noted (their earlier notes stand):
 
 ### Note task (zid, (a))
 
-- S02-ZD-180 (a): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words (`method-report.md`, section 9). The statements recorded from the page as shown take their place.
+- S02-ZD-180 (a): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words ([`method-report.md`](method-report.md#9-phase-a2-gap-closing-27-october), section 9). The statements recorded from the page as shown take their place.
 
 ### Place tasks: bigcommerce (a) and (b)
 
@@ -649,7 +649,7 @@ Noted (b):
 
 ## Second pass, RD1-S3
 
-Part RD1-S3 of the second pass: the tasks of `b/second-pass/RD1/worklist.tsv` under (c) for Zid, WooCommerce and BigCommerce.
+Part RD1-S3 of the second pass: the tasks of [`b/second-pass/RD1/worklist.tsv`](b/second-pass/RD1/worklist.tsv) under (c) for Zid, WooCommerce and BigCommerce.
 
 ### Revisit S02-V-226 (bigcommerce, S02-VP-10, documents and checks)
 
@@ -780,8 +780,8 @@ Placed: S02-WC-246 joined S02-V-212 (S02-VP-17) and S02-V-217 (S02-VP-18), and i
 
 ### Note tasks: zid (c)
 
-- S02-ZD-179 (c): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words (`method-report.md`, section 9). The statements recorded from the page as shown take their place.
-- S02-ZD-180 (c): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words (`method-report.md`, section 9). The statements recorded from the page as shown take their place.
+- S02-ZD-179 (c): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words ([`method-report.md`](method-report.md#9-phase-a2-gap-closing-27-october), section 9). The statements recorded from the page as shown take their place.
+- S02-ZD-180 (c): They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words ([`method-report.md`](method-report.md#9-phase-a2-gap-closing-27-october), section 9). The statements recorded from the page as shown take their place.
 
 ### Correction: S02-WC-253 (woocommerce, (c))
 
@@ -890,7 +890,7 @@ The subsections '### Place tasks: zid (a), (b) and (d)', '### Candidates for a n
 
 ### Check (part RD1-S3)
 
-On a copy holding only `b/RD1`: `merge_slices.py` merged 19 points and 297 rows; `check_subject.py` gave no line of level `error`, 17 warnings (phase A's quote lengths) and 14 reviews (quotes found only in a page's source, the coordinator's; and RD2's and RD3's statements, whose folders the copy leaves out); its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
+On a copy holding only [`b/RD1`](b/RD1): [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 297 rows; [`check_subject.py`](../../../method/check_subject.py) gave no line of level `error`, 17 warnings (phase A's quote lengths) and 14 reviews (quotes found only in a page's source, the coordinator's; and RD2's and RD3's statements, whose folders the copy leaves out); its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
 
 ## Second pass, RD1-S4
 
@@ -970,7 +970,7 @@ Each joined row was compared with the Zid statements already in it: its basis, `
 
 ### Check (part RD1-S4)
 
-On a copy holding only `b/RD1`: `merge_slices.py` merged 19 points and 300 rows. `check_subject.py` gave no line of level `error`, 17 warnings (phase A's citations) and 14 reviews: 12 quotes found only in a page's source, the coordinator's, and RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. Its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
+On a copy holding only [`b/RD1`](b/RD1): [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 300 rows. [`check_subject.py`](../../../method/check_subject.py) gave no line of level `error`, 17 warnings (phase A's citations) and 14 reviews: 12 quotes found only in a page's source, the coordinator's, and RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. Its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
 
 ## Second pass, RD1-S5
 
@@ -1065,7 +1065,7 @@ Each row joined was compared with its own platform's statements already in it: S
 
 ### Check (part RD1-S5)
 
-On a copy holding only `b/RD1`, `merge_slices.py` merged 19 points and 301 rows. `check_subject.py` gave no line of level `error`. It gave 17 warnings, on phase A's citations (16 of Shopify's, 1 of WooCommerce's), and 14 reviews: 12 quotes found only in a page's source, which are the coordinator's, and the statements of RD2 and RD3, whose folders the copy leaves out. None names this part's rows or statements. Its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
+On a copy holding only [`b/RD1`](b/RD1), [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 301 rows. [`check_subject.py`](../../../method/check_subject.py) gave no line of level `error`. It gave 17 warnings, on phase A's citations (16 of Shopify's, 1 of WooCommerce's), and 14 reviews: 12 quotes found only in a page's source, which are the coordinator's, and the statements of RD2 and RD3, whose folders the copy leaves out. None names this part's rows or statements. Its `unplaced.tsv` holds no row of RD1. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`.
 
 ## Second pass, RD1-S6
 
@@ -1073,7 +1073,7 @@ Part RD1-S6 does, in RD1's work list, the capture round's 71 tasks, whose `why` 
 
 ### The slice this part read (part RD1-S6)
 
-RD1's slice, `slices/RD1/`, was cut at 19:21 on 27 October, before the capture round's statements reached Shopify's phase A files (statements at 23:39, gaps at 23:42), and holds none of them: the printer named S02-SH-1035 as not in RD1's slice, and `variants_edit.py` refuses an id outside the slice. `kinds.tsv` (23:25) had no kind for 68 of the round's ids. This part writes only in its scratch folder and `b/RD1/`, so it cut the slice again on a copy of S-02 in its scratch folder: `check_subject.py` on the copy, which writes the copy's `kinds.tsv`, then `subject_slice.py` on the copy. It printed from that cut, and ran `variants_edit.py` on a scratch folder whose `slices` is that cut and whose `b` is the repository's own `b`, so every row was written to `b/RD1/` under the tool's lock. The cut reads the same phase A files the coordinator's would.
+RD1's slice, [`slices/RD1/`](slices/RD1), was cut at 19:21 on 27 October, before the capture round's statements reached Shopify's phase A files (statements at 23:39, gaps at 23:42), and holds none of them: the printer named S02-SH-1035 as not in RD1's slice, and [`variants_edit.py`](../../../method/variants_edit.py) refuses an id outside the slice. [`kinds.tsv`](kinds.tsv) (23:25) had no kind for 68 of the round's ids. This part writes only in its scratch folder and [`b/RD1/`](b/RD1), so it cut the slice again on a copy of S-02 in its scratch folder: [`check_subject.py`](../../../method/check_subject.py) on the copy, which writes the copy's [`kinds.tsv`](kinds.tsv), then [`subject_slice.py`](../../../method/subject_slice.py) on the copy. It printed from that cut, and ran [`variants_edit.py`](../../../method/variants_edit.py) on a scratch folder whose `slices` is that cut and whose `b` is the repository's own `b`, so every row was written to [`b/RD1/`](b/RD1) under the tool's lock. The cut reads the same phase A files the coordinator's would.
 
 ### Revisit S02-V-058 (shopify, S02-VP-05, who checks), a third time (part RD1-S6)
 
@@ -1196,13 +1196,13 @@ Each row joined was compared with its own platform's statements already in it (r
 
 ### Problems (part RD1-S6)
 
-1. RD1's slice, cut at 19:21 on 27 October, held none of the capture round's statements, and `kinds.tsv` had no kind for 68 of them, though the work list, written at 23:50, names them. The printer named them as outside RD1's slice, which the brief reads as "under none of your root decision's bullets"; read so, all 70 place tasks would have been left. This part cut the slice again on a copy (above).
+1. RD1's slice, cut at 19:21 on 27 October, held none of the capture round's statements, and [`kinds.tsv`](kinds.tsv) had no kind for 68 of them, though the work list, written at 23:50, names them. The printer named them as outside RD1's slice, which the brief reads as "under none of your root decision's bullets"; read so, all 70 place tasks would have been left. This part cut the slice again on a copy (above).
 2. The task message points to Shopify's `notes.md` sections "Part A2-SH-R1" and "Part A2-SH-R2", and to the statements' `note` column ("answers S02-SH-Gnn"), which the brief says not to read. This part read neither: it read `a2.tsv` and the gaps' own words in the slice, and left the checker to name rows that name a settled gap.
 3. `second_pass_list.py --check` keys on (task, id, bullet), so RD1-S5's ledger line for the same revisit satisfied it before this part ran: the check can't show whether this part's revisit was done. The ledger holds a second line for it.
 
 ### Check (part RD1-S6)
 
-On a copy holding only `b/RD1`, `merge_slices.py` merged 19 points and 303 rows. `check_subject.py` gave 247 lines of level `error`, all in `answers.tsv`, each 'not a variation point' for a point of RD2 or RD3 (S02-VP-26 to S02-VP-92), which the copy leaves out; none names this part's rows or statements. Before this part wrote, the checker run on the copy that cut the slice named S02-V-058 ('gap S02-SH-G09 was narrowed into S02-SH-G14'), which the revisit replaced; that line is gone. It gave 17 warnings, on phase A's citations (16 of Shopify's, 1 of WooCommerce's), and 33 reviews: 12 quotes found only in a page's source, which are the coordinator's; the statements of RD2 and RD3, whose folders the copy leaves out; and 19 points with no phase C row yet. Its `unplaced.tsv` holds no row of RD1: the place tasks and the revisit's leads are gone from it. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`, as before this part (problem 3).
+On a copy holding only [`b/RD1`](b/RD1), [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 303 rows. [`check_subject.py`](../../../method/check_subject.py) gave 247 lines of level `error`, all in [`answers.tsv`](answers.tsv), each 'not a variation point' for a point of RD2 or RD3 (S02-VP-26 to S02-VP-92), which the copy leaves out; none names this part's rows or statements. Before this part wrote, the checker run on the copy that cut the slice named S02-V-058 ('gap S02-SH-G09 was narrowed into S02-SH-G14'), which the revisit replaced; that line is gone. It gave 17 warnings, on phase A's citations (16 of Shopify's, 1 of WooCommerce's), and 33 reviews: 12 quotes found only in a page's source, which are the coordinator's; the statements of RD2 and RD3, whose folders the copy leaves out; and 19 points with no phase C row yet. Its `unplaced.tsv` holds no row of RD1: the place tasks and the revisit's leads are gone from it. `second_pass_list.py --check`: RD1 has no revisit, reread or note task without a row in `done.tsv`, as before this part (problem 3).
 
 ## Second pass, RD1-S7
 
@@ -1329,11 +1329,11 @@ Each row joined was compared with its own platform's statements already in it (r
 
 ### Check (part RD1-S7)
 
-This part ran the check on a copy holding only `b/RD1`. `merge_slices.py` merged 19 points and 306 rows. `check_subject.py` (3,073 statements, as phase A3 ran beside it) gave 5 lines of level `error`. All five are on Zid's rows of this round, which another part revisits: S02-V-038, S02-V-077, S02-V-170, S02-V-173 and S02-V-291, each naming a gap that was narrowed into another. None names this part's rows or statements. It gave 17 warnings, on phase A's citations, and 38 reviews, among them the quotes found only in a page's source, which are the coordinator's. In its `unplaced.tsv`, RD1's only Salla rows are S02-SA-504 to S02-SA-509 (c), for which the work list has no task (problem 1). This part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1's open tasks are four revisits of Zid's (S02-V-077, S02-V-170, S02-V-173, S02-V-291). This part's five revisits are gone from it.
+This part ran the check on a copy holding only [`b/RD1`](b/RD1). [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 306 rows. [`check_subject.py`](../../../method/check_subject.py) (3,073 statements, as phase A3 ran beside it) gave 5 lines of level `error`. All five are on Zid's rows of this round, which another part revisits: S02-V-038, S02-V-077, S02-V-170, S02-V-173 and S02-V-291, each naming a gap that was narrowed into another. None names this part's rows or statements. It gave 17 warnings, on phase A's citations, and 38 reviews, among them the quotes found only in a page's source, which are the coordinator's. In its `unplaced.tsv`, RD1's only Salla rows are S02-SA-504 to S02-SA-509 (c), for which the work list has no task (problem 1). This part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1's open tasks are four revisits of Zid's (S02-V-077, S02-V-170, S02-V-173, S02-V-291). This part's five revisits are gone from it.
 
 ## Second pass, RD1-S8
 
-Part RD1-S8: the Salla and Zid round's Zid tasks under RD1 (bullets a to d), from A2-ZD-R and A3-ZD-R (other-product-class f44be3f, folder `zid/`); Salla's revisit of S02-V-148, which the round's first task list dropped; and six tasks of the coordinator's rulings on RD1-S7's calls (b/second-pass.md). Zid's statements are observations of two stores on 28 October: the development store 3277610 (plan new_professional.lifetime) and the public demo 127604 (Professional), both with the feature flag `must_use_markets_pricing` false. Each row keeps the store, its plan, the flag, and the run and step, in its scope or evidence.
+Part RD1-S8: the Salla and Zid round's Zid tasks under RD1 (bullets a to d), from A2-ZD-R and A3-ZD-R (other-product-class f44be3f, folder [`zid/`](zid)); Salla's revisit of S02-V-148, which the round's first task list dropped; and six tasks of the coordinator's rulings on RD1-S7's calls ([b/second-pass.md](b/second-pass.md)). Zid's statements are observations of two stores on 28 October: the development store 3277610 (plan new_professional.lifetime) and the public demo 127604 (Professional), both with the feature flag `must_use_markets_pricing` false. Each row keeps the store, its plan, the flag, and the run and step, in its scope or evidence.
 
 ### Revisit S02-V-077 (zid, S02-VP-05, who checks the store's country) (part RD1-S8)
 
@@ -1367,7 +1367,7 @@ x_words took 'VAT %15' under S02-VP-15, and 'Rise - Monthly; VAT Subjected Amoun
 
 ### Revisit S02-V-038 (zid, S02-VP-02, the countries kept out) (part RD1-S8)
 
-S02-V-038, was gap S02-ZD-G09: replaced with gap S02-ZD-G33, in place of S02-ZD-G09. S02-ZD-G33 asks which countries, if any, Zid keeps out of creating a store at its public sign-up. The work list also names absence S02-ZD-N17: Iran, Cuba, Korea (North or South), Russia and Israel are not among the 162 countries a store can take as its Business address's country. Its audit contradicts it (zid/absence-audit.tsv). The cities endpoint, GET /v1/settings/cities?per_page=3000 (run 20261028T190952Z-devstore-country-checkout-en, step 74), names cities of 43 countries outside the 162, among them the five of S02-ZD-495 to S02-ZD-499. So the 162 are not all the countries Zid's API holds, and the list isn't shown complete. What still stands: none of the five is among the 162 that the Business address page lists (step 48) and the countries endpoint answers; whether a store can take any of them as its country isn't shown. An `absent` row needs a complete list (rule 4), so none rests on S02-ZD-N17. The row's note says so.
+S02-V-038, was gap S02-ZD-G09: replaced with gap S02-ZD-G33, in place of S02-ZD-G09. S02-ZD-G33 asks which countries, if any, Zid keeps out of creating a store at its public sign-up. The work list also names absence S02-ZD-N17: Iran, Cuba, Korea (North or South), Russia and Israel are not among the 162 countries a store can take as its Business address's country. Its audit contradicts it ([zid/absence-audit.tsv](zid/absence-audit.tsv)). The cities endpoint, GET /v1/settings/cities?per_page=3000 (run 20261028T190952Z-devstore-country-checkout-en, step 74), names cities of 43 countries outside the 162, among them the five of S02-ZD-495 to S02-ZD-499. So the 162 are not all the countries Zid's API holds, and the list isn't shown complete. What still stands: none of the five is among the 162 that the Business address page lists (step 48) and the countries endpoint answers; whether a store can take any of them as its country isn't shown. An `absent` row needs a complete list (rule 4), so none rests on S02-ZD-N17. The row's note says so.
 
 Lead noted under (d):
 - S02-ZD-475 (d): the options of Business address's Country, 162 countries, from 'Saudi Arabia UAE Kuwait Oman Bahrain Egypt Qatar Jordan' to 'Palestinian South Sudan Isle of Man', Yemen and the Syrian Arab Republic among them (development store 3277610; run 20261028T170107Z-devstore-markets-en, step 48; 'GET /v1/settings/countries gives the same 162 names in the same order', its scope): their words don't say the countries are where Zid serves merchants, or name any it keeps out, as S02-SH-259's and S02-SA-312's options were read under (d)
@@ -1387,7 +1387,7 @@ Leads noted under (c):
 
 ### Revisit S02-V-074, S02-V-307 and S02-V-095 (salla, S02-VP-06, who changes the store's country), by the coordinator's ruling on RD1-S7's call 1 (part RD1-S8)
 
-The coordinator ruled on 28 October (b/second-pass.md, RD1-S7's call 1) that S02-SA-483, the reply of Salla's dashboard assistant under the notice that responses are AI-generated, is a lead to S02-SA-G16, not an answer. So:
+The coordinator ruled on 28 October ([b/second-pass.md](b/second-pass.md), RD1-S7's call 1) that S02-SA-483, the reply of Salla's dashboard assistant under the notice that responses are AI-generated, is a lead to S02-SA-G16, not an answer. So:
 - S02-V-074, was 'As the store owner, you can make this change.' (S02-SA-483): replaced with gap S02-SA-G16.
 - S02-V-307, the second gap row of S02-SA-G16 under the point: removed, since S02-V-074 now holds the gap.
 - S02-V-095 (the seller): replaced without S02-SA-483, keeping S02-SA-179 and S02-SA-311, its excerpt 'اضغط (تحديد الموقع) لتحديد موقع المتجر من الخريطة', their basis `answers` and their evidence. Its note now names S02-SA-G16's row, S02-V-074, beside it.
@@ -1459,11 +1459,11 @@ Each row joined was compared with its own platform's statements already in it (r
 
 ### Check (part RD1-S8)
 
-This part ran the check on a copy holding only `b/RD1`. `merge_slices.py` merged 19 points and 311 rows. `check_subject.py` (3,073 statements, 90 gaps) gave no line of level `error`; the five errors RD1-S7's check gave, on Zid's rows naming a gap narrowed into another (S02-V-038, S02-V-077, S02-V-170, S02-V-173, S02-V-291), are gone. It gave 17 warnings, on the length of phase A's quotes (Shopify's and WooCommerce's citations), and 33 reviews: 19 on points with no phase C row yet, 12 on quotes found only in a page's source (WooCommerce's and Zid's citations), which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. In its `unplaced.tsv`, RD1 has no row: this part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1 has no open revisit, reread or note task.
+This part ran the check on a copy holding only [`b/RD1`](b/RD1). [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 311 rows. [`check_subject.py`](../../../method/check_subject.py) (3,073 statements, 90 gaps) gave no line of level `error`; the five errors RD1-S7's check gave, on Zid's rows naming a gap narrowed into another (S02-V-038, S02-V-077, S02-V-170, S02-V-173, S02-V-291), are gone. It gave 17 warnings, on the length of phase A's quotes (Shopify's and WooCommerce's citations), and 33 reviews: 19 on points with no phase C row yet, 12 on quotes found only in a page's source (WooCommerce's and Zid's citations), which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. In its `unplaced.tsv`, RD1 has no row: this part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1 has no open revisit, reread or note task.
 
 ## Second pass, RD1-S9
 
-Part RD1-S9: the BigCommerce and WooCommerce round's tasks under RD1 (bullets a to d), from A2-BC-R and A2-WC-R (other-product-class 3f2438f3, folders `bigcommerce/` and `woocommerce/`): 9 revisits and 12 place tasks. BigCommerce's new statements are observations of the free trial store w5pamplexj (Capture Test Store NA: online payments off, one storefront, hosted in North America; default country Oman as made, and Saudi Arabia during the plan checkout). WooCommerce's are observations of a test store (WordPress 7.1.4, WooCommerce 11.2.1, WooPayments 11.2.0, WooCommerce Tax 3.7.3), whose WooPayments onboarding stopped before an account existed. Each row keeps the store, its plan or versions, and the run and step, in its scope or evidence.
+Part RD1-S9: the BigCommerce and WooCommerce round's tasks under RD1 (bullets a to d), from A2-BC-R and A2-WC-R (other-product-class 3f2438f3, folders [`bigcommerce/`](bigcommerce) and [`woocommerce/`](woocommerce)): 9 revisits and 12 place tasks. BigCommerce's new statements are observations of the free trial store w5pamplexj (Capture Test Store NA: online payments off, one storefront, hosted in North America; default country Oman as made, and Saudi Arabia during the plan checkout). WooCommerce's are observations of a test store (WordPress 7.1.4, WooCommerce 11.2.1, WooPayments 11.2.0, WooCommerce Tax 3.7.3), whose WooPayments onboarding stopped before an account existed. Each row keeps the store, its plan or versions, and the run and step, in its scope or evidence.
 
 ### Revisit S02-V-250 (bigcommerce, S02-VP-05, who checks the store's country) (part RD1-S9)
 
@@ -1637,7 +1637,7 @@ Each row joined was compared with its own platform's statements already in it (r
 
 ### Check (part RD1-S9)
 
-This part ran the check on a copy holding only `b/RD1`. `merge_slices.py` merged 19 points and 314 rows. `check_subject.py` (3,116 statements, 97 gaps) gave no line of level `error`: the rows naming a settled gap that the checker named for RD1 (S02-V-044, S02-V-087, S02-V-237, S02-V-250, S02-V-255, S02-V-281, S02-V-286 and S02-V-288) no longer do. It gave 17 warnings, on the length of phase A's quotes (Shopify's and WooCommerce's citations), and 14 reviews: 12 on quotes found only in a page's source (WooCommerce's and Zid's citations), which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. In its `unplaced.tsv`, RD1 has no row: this part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1 has no open revisit, reread or note task.
+This part ran the check on a copy holding only [`b/RD1`](b/RD1). [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 314 rows. [`check_subject.py`](../../../method/check_subject.py) (3,116 statements, 97 gaps) gave no line of level `error`: the rows naming a settled gap that the checker named for RD1 (S02-V-044, S02-V-087, S02-V-237, S02-V-250, S02-V-255, S02-V-281, S02-V-286 and S02-V-288) no longer do. It gave 17 warnings, on the length of phase A's quotes (Shopify's and WooCommerce's citations), and 14 reviews: 12 on quotes found only in a page's source (WooCommerce's and Zid's citations), which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. In its `unplaced.tsv`, RD1 has no row: this part's place tasks and its revisits' leads are gone from it. In `second_pass_list.py --check`, RD1 has no open revisit, reread or note task.
 
 ### The coordinator's rulings on calls 1 and 10 (part RD1-S9)
 
@@ -1653,11 +1653,11 @@ x_words took 'tax services' under S02-VP-16. 'Default Zone', which this part add
 
 Rows: replaced S02-V-228 (S02-VP-11, without S02-BC-385) and S02-V-237 (S02-VP-16, now S02-BC-369's answer); none removed or added. `done` took a line for each of the two revisits these change (S02-V-226 and S02-V-237).
 
-Check, after the rulings: on a fresh copy holding only `b/RD1`, `merge_slices.py` merged 19 points and 314 rows. `check_subject.py` (3,116 statements, 97 gaps) gave no line of level `error`, 17 warnings on the length of phase A's quotes, and 14 reviews: 12 on quotes found only in a page's source, which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names S02-V-228, S02-V-237, S02-BC-369, S02-BC-371 or S02-BC-385. RD1 has no row in its `unplaced.tsv`, and no open task in `second_pass_list.py --check`.
+Check, after the rulings: on a fresh copy holding only [`b/RD1`](b/RD1), [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 314 rows. [`check_subject.py`](../../../method/check_subject.py) (3,116 statements, 97 gaps) gave no line of level `error`, 17 warnings on the length of phase A's quotes, and 14 reviews: 12 on quotes found only in a page's source, which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names S02-V-228, S02-V-237, S02-BC-369, S02-BC-371 or S02-BC-385. RD1 has no row in its `unplaced.tsv`, and no open task in `second_pass_list.py --check`.
 
 ## Second pass, RD1-S10
 
-Part RD1-S10: the WooPayments round's tasks under RD1, from A2-WC-R2 (other-product-class 0d79b794, folder `woocommerce/`): 2 revisits (S02-V-044, S02-V-314) and 1 place task (S02-WC-537 under (a)). The new statements are observations of the same test store (WordPress 7.1.4, WooCommerce 11.2.1, WooPayments 11.2.0, WooCommerce Tax 3.7.3), with a WooPayments test account (acct_1UVpISFsC4iMV32G, test mode) and, later, live accounts (status restricted). Each row keeps the account, test or live, and the run and step, in its scope or evidence. RD1's files were as committed (HEAD 9eefdb01, after c96cb71b) when this part began.
+Part RD1-S10: the WooPayments round's tasks under RD1, from A2-WC-R2 (other-product-class 0d79b794, folder [`woocommerce/`](woocommerce)): 2 revisits (S02-V-044, S02-V-314) and 1 place task (S02-WC-537 under (a)). The new statements are observations of the same test store (WordPress 7.1.4, WooCommerce 11.2.1, WooPayments 11.2.0, WooCommerce Tax 3.7.3), with a WooPayments test account (acct_1UVpISFsC4iMV32G, test mode) and, later, live accounts (status restricted). Each row keeps the account, test or live, and the run and step, in its scope or evidence. RD1's files were as committed (HEAD 9eefdb01, after c96cb71b) when this part began.
 
 ### Revisit S02-V-044 (woocommerce, S02-VP-01, what fills the store's country), again (part RD1-S10)
 
@@ -1705,7 +1705,7 @@ No point was raised, so no earlier platform's rows were searched for. This part 
 
 ### Check (part RD1-S10)
 
-This part ran the check on a fresh copy holding only `b/RD1`. `merge_slices.py` merged 19 points and 313 rows. `check_subject.py` (3,123 statements, 98 gaps) gave no line of level `error`: S02-V-044 no longer names S02-WC-G10, and S02-V-314, which named S02-WC-G09, is gone. It gave 17 warnings, on the length of phase A's quotes, and 14 reviews: 12 on quotes found only in a page's source, which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. RD1 has no row in its `unplaced.tsv`, and no open task in `second_pass_list.py --check`.
+This part ran the check on a fresh copy holding only [`b/RD1`](b/RD1). [`merge_slices.py`](../../../method/merge_slices.py) merged 19 points and 313 rows. [`check_subject.py`](../../../method/check_subject.py) (3,123 statements, 98 gaps) gave no line of level `error`: S02-V-044 no longer names S02-WC-G10, and S02-V-314, which named S02-WC-G09, is gone. It gave 17 warnings, on the length of phase A's quotes, and 14 reviews: 12 on quotes found only in a page's source, which are the coordinator's, and 2 on RD2's and RD3's statements, whose folders the copy leaves out. None names this part's rows or statements. RD1 has no row in its `unplaced.tsv`, and no open task in `second_pass_list.py --check`.
 
 # RD2
 
@@ -2562,7 +2562,7 @@ Salla is the second platform placed under RD3. Its statements are placed under R
 
 ### Points raised (rule 3), and the searches for Shopify's rows
 
-Each point below is its own: no earlier point asks its question of its kind (rule 3: two points never share a question and a kind). For each, Shopify's statements under (f) were printed by `stmt_id` and `identifier` (`| cut -f1,4,7`) and those whose identifier names X or its kind were read; then Shopify's statements under (f) and this notes-b.md were searched for the words listed, in English and Arabic (the Arabic words find nothing in Shopify's English statements).
+Each point below is its own: no earlier point asks its question of its kind (rule 3: two points never share a question and a kind). For each, Shopify's statements under (f) were printed by `stmt_id` and `identifier` (`| cut -f1,4,7`) and those whose identifier names X or its kind were read; then Shopify's statements under (f) and this [notes-b.md](notes-b.md) were searched for the words listed, in English and Arabic (the Arabic words find nothing in Shopify's English statements).
 
 **S02-VP-78, who sets "الفروع" (locations).** S02-VP-67 asks what locations take their value per; no point asked who sets them. Raised by S02-SA-033.
 - Searched: location, inventory, fulfil, warehouse, pickup, pick up, stock, branch, allocat, priorit; الفروع, المستودعات, المخزون, and my translations branches, warehouses, stock; Shopify's 'inventory and fulfillment priorities' (S02-VP-67's x_words).
@@ -2673,7 +2673,7 @@ Back to BigCommerce for gap-closing (phase A2): S02-VP-63 and S02-VP-64 (who sel
 
 ### Points raised (rule 3), and the searches for the earlier platforms' rows
 
-Each point below is its own: no earlier point asks its question of its kind, and none of rule 1's kinds fits its X (rule 1: a thing that fits none raises a new kind). For each, Shopify's, Salla's and Zid's statements under (f), and under (g) for a point that asks what a value is taken per (rule 4), were printed by `stmt_id` and `identifier` (`| cut -f1,4,7`), those whose identifier names X or its kind were read, and their statements and this notes-b.md were searched for the words listed, in English and Arabic.
+Each point below is its own: no earlier point asks its question of its kind, and none of rule 1's kinds fits its X (rule 1: a thing that fits none raises a new kind). For each, Shopify's, Salla's and Zid's statements under (f), and under (g) for a point that asks what a value is taken per (rule 4), were printed by `stmt_id` and `identifier` (`| cut -f1,4,7`), those whose identifier names X or its kind were read, and their statements and this [notes-b.md](notes-b.md) were searched for the words listed, in English and Arabic.
 
 **S02-VP-85, what "country" takes its value per (the store's country).** Raised by S02-BC-109, whose localization settings set 'the country' per storefront, and S02-BC-100, whose store_country is 'inherently global'.
 - Read by identifier: Shopify's Settings > General captures (S02-SH-246, S02-SH-398 to S02-SH-404) and business details forms (S02-SH-324, S02-SH-342, S02-SH-349, S02-SH-357, S02-SH-359).
@@ -2759,7 +2759,7 @@ WooCommerce is the fifth and last platform placed under RD3. Its statements are 
 - S02-WC-165 (f): the values the release's file i18n/locale-info.php holds for one country code, 'AD' (among them 'currency_code' => 'EUR', 'weight_unit' => 'kg', 'default_locale' => 'ca_AD'), without saying whose country it is or which setting of the store takes them; the gap S02-WC-G05 asks, and stands as a `gap` row under S02-VP-41 to S02-VP-44 and S02-VP-77
 - S02-WC-166 (f): Bulgaria's change from BGN to EUR on 2026-01-01 in the same file (scope 'BG'), without saying whose country it is or which setting takes it; as S02-WC-165
 - S02-WC-167 (f): the package the release's postcode patterns are generated from ('postcode-validator', version '3.9.2'); names no setting's value per market, and not who sets it
-- S02-WC-168 (f): the per-country postcode patterns of the release's file i18n/postcode-validation-rules.json, without saying where they apply; the gap S02-WC-G05 asks, and stands as a `gap` row under S02-VP-69
+- S02-WC-168 (f): the per-country postcode patterns of the release's file [i18n/postcode-validation-rules.json](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/i18n/postcode-validation-rules.json), without saying where they apply; the gap S02-WC-G05 asks, and stands as a `gap` row under S02-VP-69
 - S02-WC-161 (f): a rule for writing the release's states file ('States should be defined in English and translated native through localisation files'); names neither what the states take their value per in one of rule 4's roles nor who sets them
 - S02-WC-162 (f): a rule for naming the release's countries and states after the Unicode CLDR recommendation: a third party's recommendation, not who sets them (rule 4: a party that requires a value without setting it isn't who sets it); names no value per market
 - S02-WC-140 (f): the article the release's code puts before a country's name ('to the' or 'to', its 'shipping country prefix'), by the country's code, by default the customer's shipping country: the wording of a text, not a setting whose value the seller or the platform sets for the store (rule 1's role)
@@ -2807,11 +2807,11 @@ None.
 - **The wording of a text.** S02-WC-140 and S02-WC-141 are noted as not a setting of the store. The coordinator may read them as a setting of a kind instead: the buyer's address (S02-WC-140's country is the customer's shipping country) or a new kind.
 - **(c)'s kinds under (f).** Payouts, the platform's fees, and the platform's suggestions and recommendations to the merchant are noted, as RD3-1 and RD3-3 noted payouts and fees; phase A put them under (c) and (f) both.
 - **The store's country.** WooCommerce's row under S02-VP-85 rests on S02-WC-017's 'business address', read through WooCommerce's terms 'store country' ('The store country comes from WooCommerce > Settings > General > Store Address.') and 'Store address'; it is marked as a reading.
-- **Writes.** No write was refused. The rows were written with scripts in this part's scratch folder, which validate each excerpt, and each quote attributed to a statement or a term, against the slice with the checker's normalization, and which append rows or replace this part's own rows, never rebuilding the file: S02-V-912 (S02-VP-54) was appended as `not covered` and replaced in place by the seller's row after the search above found S02-WC-198. In variation-points.tsv, only the `x_words` of 16 points changed, by WooCommerce's words.
+- **Writes.** No write was refused. The rows were written with scripts in this part's scratch folder, which validate each excerpt, and each quote attributed to a statement or a term, against the slice with the checker's normalization, and which append rows or replace this part's own rows, never rebuilding the file: S02-V-912 (S02-VP-54) was appended as `not covered` and replaced in place by the seller's row after the search above found S02-WC-198. In [variation-points.tsv](variation-points.tsv), only the `x_words` of 16 points changed, by WooCommerce's words.
 
 ## Second pass, RD3-S5: bigcommerce, bullets f and g
 
-BigCommerce's tasks in `b/second-pass/RD3/worklist.tsv`: ten revisits, then the `place` tasks. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); every new row takes `answers`. A market is read as the first pass read it (BigCommerce's 'channel', a storefront among its types, `terms.tsv`); a storefront that takes the store's global value until the seller changes it takes its value per a market (rule 4).
+BigCommerce's tasks in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): ten revisits, then the `place` tasks. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); every new row takes `answers`. A market is read as the first pass read it (BigCommerce's 'channel', a storefront among its types, `terms.tsv`); a storefront that takes the store's global value until the seller changes it takes its value per a market (rule 4).
 
 ### Revisits: rows replaced, and what took their place
 
@@ -2876,14 +2876,14 @@ None: the second pass raises no point, so no search for earlier platforms' rows 
 
 ### Problems with the brief or the tools
 
-- **`done` prints nothing.** `method/variants_edit.py ... done` writes its row to `b/RD3/done.tsv` and prints nothing; the rows were checked in the file.
+- **`done` prints nothing.** `method/variants_edit.py ... done` writes its row to [`b/RD3/done.tsv`](b/RD3/done.tsv) and prints nothing; the rows were checked in the file.
 - **Joins to a row with `term`.** S02-BC-176 is under (f) and (g); joined to S02-V-832 and S02-V-834 for its (f) half, rows that take `answers;term`. Its (g) half is S02-V-978, `answers` alone.
 - **S02-BC-322 among S02-VP-73's leads.** It is a currency converter by the visitor's IP address; BigCommerce's market is a channel, so it is placed under currency, not market selection.
 - **Leads placed under several points.** The revisits placed leads under every point they answer, as rule 2 asks, so some rows of points without a task changed by a join or gained a row (listed above); no row was replaced or removed outside a revisit.
 
 ## Second pass, RD3-S1: shopify, bullets f and g
 
-Shopify's tasks in `b/second-pass/RD3/worklist.tsv`: eleven revisits, then the `place` tasks, then the rereads. A market is read as RD3-1 read it ('a set of customers that you define in your store', `terms.tsv`, with its types). Every new row takes `answers`: rows are compared with a statement of another platform in the point's `raised_by` where there is one (rule 5), and no term, identifier or definition is shared with it unless said.
+Shopify's tasks in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): eleven revisits, then the `place` tasks, then the rereads. A market is read as RD3-1 read it ('a set of customers that you define in your store', `terms.tsv`, with its types). Every new row takes `answers`: rows are compared with a statement of another platform in the point's `raised_by` where there is one (rule 5), and no term, identifier or definition is shared with it unless said.
 
 ### Revisit S02-V-662 (S02-VP-69, was `gap` S02-SH-G04)
 
@@ -3049,7 +3049,7 @@ None: the second pass raises no point, so no search for earlier platforms' rows 
 
 ## Second pass, RD3-S2: woocommerce, bullet f
 
-WooCommerce's tasks under (f) in `b/second-pass/RD3/worklist.tsv`: 37 revisits, then 4 `place` tasks. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); every new row takes `answers` alone. This part places the (f) half of statements under (f) and (g): where that half answers a point, it is placed there, and their (g) half is left to RD3-S3. Some rows that this part wrote under a point's `the whole store` hold statements under (f) and (g) (S02-V-911, S02-V-941, S02-V-950), so RD3-S3 will find them already placed.
+WooCommerce's tasks under (f) in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): 37 revisits, then 4 `place` tasks. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); every new row takes `answers` alone. This part places the (f) half of statements under (f) and (g): where that half answers a point, it is placed there, and their (g) half is left to RD3-S3. Some rows that this part wrote under a point's `the whole store` hold statements under (f) and (g) (S02-V-911, S02-V-941, S02-V-950), so RD3-S3 will find them already placed.
 
 How this part reads WooCommerce's new statements, beside the first pass's readings:
 - **A market.** A channel is among rule 1's markets, so the second pass reads three things as a market the store sells into: Point of Sale beside the online store (S02-WC-351 to S02-WC-355, S02-WC-380 to S02-WC-385); Google, by its 'Channel Visibility' (S02-WC-356, S02-WC-357, S02-WC-371); and the countries the store sells to, its allowed countries (S02-WC-278, S02-WC-279), as the first pass read 'define the regions you will sell ... to' as WooCommerce's market under (e). Each is a reading, marked in its row. The first pass's "no WooCommerce row takes `a market the store sells into`" no longer holds.
@@ -3186,7 +3186,7 @@ None. The second pass raises no point, so no search was run for the earlier plat
 
 ## Second pass, RD3-S4: zid, bullets f and g
 
-Zid's tasks in `b/second-pass/RD3/worklist.tsv`: 29 revisits, then 11 `place` tasks, in the list's order; revisits whose points share their leads were done together. Zid's statements are read as the first pass read them (Part RD3-3, 'How this part reads Zid's statements'): Zid's market is its 'السوق'; 'you', the merchant, an instruction to the merchant or a control of the dashboard is the seller; 'تلقائيًا' (automatically) or a default is the platform. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); `term` rests on Zid's own translations in `terms.tsv` or on mine, marked 'my translation'. Readings are marked in their rows.
+Zid's tasks in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): 29 revisits, then 11 `place` tasks, in the list's order; revisits whose points share their leads were done together. Zid's statements are read as the first pass read them (Part RD3-3, 'How this part reads Zid's statements'): Zid's market is its 'السوق'; 'you', the merchant, an instruction to the merchant or a control of the dashboard is the seller; 'تلقائيًا' (automatically) or a default is the platform. Each row is compared with the statement in its point's `raised_by` from another platform (rule 5); `term` rests on Zid's own translations in `terms.tsv` or on mine, marked 'my translation'. Readings are marked in their rows.
 
 ### Revisits: rows replaced or removed, and what took their place
 
@@ -3224,7 +3224,7 @@ Zid's tasks in `b/second-pass/RD3/worklist.tsv`: 29 revisits, then 11 `place` ta
 
 ## Second pass, RD3-S3: woocommerce, bullet g
 
-WooCommerce's tasks under (g) in `b/second-pass/RD3/worklist.tsv`: 127 `place` tasks, then 7 rereads. This part had no revisit of its own; the six rows RD3-S2 left `not covered` were read against its statements under (g). Every row or join this part wrote rests on (g) and takes `answers` alone (rule 4). A statement under (g) is placed under the whole store of each `what "X" takes its value per` point whose kind its setting is of, and under that kind's `who sets` point where it also names who sets (rule 4).
+WooCommerce's tasks under (g) in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): 127 `place` tasks, then 7 rereads. This part had no revisit of its own; the six rows RD3-S2 left `not covered` were read against its statements under (g). Every row or join this part wrote rests on (g) and takes `answers` alone (rule 4). A statement under (g) is placed under the whole store of each `what "X" takes its value per` point whose kind its setting is of, and under that kind's `who sets` point where it also names who sets (rule 4).
 
 How this part reads WooCommerce's statements under (g), beside the first pass's readings:
 - **The whole store.** Words that one value holds for the store or the site ('site-wide', 'throughout the store', 'your store's', 'in your store', 'the site's timezone', 'the entire site'), and one option of the store's settings (an option id such as 'woocommerce_enable_guest_checkout'), read as one value for every buyer, as the first pass read 'the store holds one value'; a reading where the words don't say so, marked in the row. A value for each product or each email is read the same way where the words name it (S02-WC-346, S02-WC-373, S02-WC-396).
@@ -3420,7 +3420,7 @@ None: the second pass raises no point, so no search for earlier platforms' rows 
 
 ### Problems with the brief, the work list or the tools
 
-- **S02-ZD-G01 (S02-VP-85).** The work list names it among the A2 gaps for S02-VP-85, but it is not in RD3's slice (`slices/RD3/gaps.tsv`): it is under none of RD3's bullets, so it gives no `gap` row (rule 4: a gap under the same bullet), and S02-V-870 stays `not covered`. `method/variants_edit.py` would have taken it: it checks a gap's id against nothing.
+- **S02-ZD-G01 (S02-VP-85).** The work list names it among the A2 gaps for S02-VP-85, but it is not in RD3's slice ([`slices/RD3/gaps.tsv`](slices/RD3/gaps.tsv)): it is under none of RD3's bullets, so it gives no `gap` row (rule 4: a gap under the same bullet), and S02-V-870 stays `not covered`. [`method/variants_edit.py`](../../../method/variants_edit.py) would have taken it: it checks a gap's id against nothing.
 - **S02-V-789 (S02-VP-65) stays `not covered`.** Gap-closing found leads for the point but recorded no gap, and no lead names a market, a buyer's country or the whole store for the return policy; S02-ZD-G18 asks this of the privacy policy on the same pages. The coordinator may want a gap recorded, or the leads read as the whole store.
 - **Readings of the whole store.** S02-V-787 (the establishment's name used in the invoices, S02-ZD-208) and S02-V-800 (the address from the store's basic information that the invoice shows, S02-ZD-223) rest on readings of one value for the store, marked in their rows; gap-closing recorded no gap for these points. The coordinator may prefer `not covered` for them, as for S02-V-789.
 - **A sales channel read as a market.** S02-V-791 reads S02-ZD-280's sales channel (Zid Cashier or the online store) as a market the store sells into, since bullet (e) names a channel among what defines a market; the first pass read only 'لكل سوق وقناة' so.
@@ -3433,7 +3433,7 @@ None: the second pass raises no point, so no search for earlier platforms' rows 
 
 ## Second pass, RD3-S6: salla, bullets f and g
 
-Salla's tasks in `b/second-pass/RD3/worklist.tsv`: 12 revisits, then 22 `place` tasks under (f) and 33 under (g), in the list's order; the statements under (g) that answer a revisited point were placed with its revisit. Salla's statements are read as the first pass read them (Part RD3-2, 'How this part reads Salla's statements'). Under (g), as RD3-S3 read WooCommerce's: words that one value holds for the store ('your store', 'the store's', 'per store') and one option of the store's settings are read as the whole store, marked a reading where the words don't say so; a statement under (g) goes under a `who sets` point only beside its whole-store answer (rule 4); a row resting only on statements under (g) takes `answers` alone. Each statement joined to a row is compared with the statement in its point's `raised_by` from another platform (rule 5), and its own basis is given in the row's evidence. Where I compared it with a Salla statement already in the row (S02-SA-382 with S02-SA-278, S02-SA-389 with S02-SA-243), the row's bases were rechecked against `raised_by`, and stand.
+Salla's tasks in [`b/second-pass/RD3/worklist.tsv`](b/second-pass/RD3/worklist.tsv): 12 revisits, then 22 `place` tasks under (f) and 33 under (g), in the list's order; the statements under (g) that answer a revisited point were placed with its revisit. Salla's statements are read as the first pass read them (Part RD3-2, 'How this part reads Salla's statements'). Under (g), as RD3-S3 read WooCommerce's: words that one value holds for the store ('your store', 'the store's', 'per store') and one option of the store's settings are read as the whole store, marked a reading where the words don't say so; a statement under (g) goes under a `who sets` point only beside its whole-store answer (rule 4); a row resting only on statements under (g) takes `answers` alone. Each statement joined to a row is compared with the statement in its point's `raised_by` from another platform (rule 5), and its own basis is given in the row's evidence. Where I compared it with a Salla statement already in the row (S02-SA-382 with S02-SA-278, S02-SA-389 with S02-SA-243), the row's bases were rechecked against `raised_by`, and stand.
 
 ### Revisits: rows replaced or removed, and what took their place
 
@@ -3553,7 +3553,7 @@ Each of these is under (f) and (g). RD3-S2 placed it under (f) in rows of the `w
 
 ## Second pass, RD3-S8: the two new who-sets points, S02-VP-91 and S02-VP-92, and rereads under (f) and (g)
 
-The 26 tasks of the coordinator's rulings when the parts ended (`b/second-pass.md`): a row for every platform under S02-VP-91 and S02-VP-92, and 24 rereads. No row was replaced or removed, and no statement was noted.
+The 26 tasks of the coordinator's rulings when the parts ended ([`b/second-pass.md`](b/second-pass.md)): a row for every platform under S02-VP-91 and S02-VP-92, and 24 rereads. No row was replaced or removed, and no statement was noted.
 
 ### New rows: S02-VP-91, who sets "measurement and weight units, and time zone" (S02-VP-77's twin)
 - S02-V-1100, shopify, the seller: S02-SH-246 (under (g): 'Store defaults: Manage your default currency, currency formatting, measurement and weight units, and time zone in this section.'), S02-SH-345 and S02-SH-398 (the section's controls in the store's admin: 'Unit system', 'Default weight unit', 'Time zone'), from S02-VP-77's row S02-V-675. S02-SH-345's 'user level time zone' is a setting of the user's account, not of the store (rule 1), and is not read as X.
@@ -3601,7 +3601,7 @@ None.
 ### Problems with the brief, the work list or the tools
 - The message that started this part arrived as the literal text `$(cat .../b2-parts/RD3-S8.txt)`, unexpanded; the part read that file for its tasks.
 - Rule 5 lets a statement's identifier or scope name what fills X, but not its source. S02-ZD-330's words, identifier and scope don't say it is a permission; only its source does. S02-V-1112 rests on that, as a reading.
-- `method/variants_edit.py` has a `rownote` command its usage doesn't list, and its usage doesn't say that `join` with a statement the row already holds adds only the evidence.
+- [`method/variants_edit.py`](../../../method/variants_edit.py) has a `rownote` command its usage doesn't list, and its usage doesn't say that `join` with a statement the row already holds adds only the evidence.
 
 ### After the check (RD3-S8)
 - S02-V-1100, S02-V-1101 and S02-V-1102 replaced, keeping their answers and statements: each rests only on statements under (g), so each takes the basis `answers` alone (rule 4, (g), Basis), where they first gave `answers;term`. The checker named S02-V-1101 and S02-V-1102; S02-V-1100's statements also carry RD1's or RD2's bullets, but under RD3 they are (g)'s alone.
@@ -3716,20 +3716,20 @@ None. Every task named its statements, each was printed by id, and no point was 
 - **No partly contradicted absence.** The second audit confirmed each absence these tasks name, S02-SA-N01 to S02-SA-N03; it partly contradicted none of them.
 
 ### Problems with the brief, the work list or the tools
-- The message that started this part says each platform's `notes.md` tells what the A2 and A3 parts found; the brief forbids reading the platforms' `notes.md`. This part didn't read them, and worked from `a2.tsv`, `absence-audit.tsv` and the slice. It did read one row of `shopify/gaps.tsv` (S02-SH-G13, under (h)), a file the brief doesn't name, while finding the gap that `a2.tsv` gives S02-SH-1030 and S02-SH-1034 with; it changed no placement.
+- The message that started this part says each platform's `notes.md` tells what the A2 and A3 parts found; the brief forbids reading the platforms' `notes.md`. This part didn't read them, and worked from `a2.tsv`, `absence-audit.tsv` and the slice. It did read one row of [`shopify/gaps.tsv`](shopify/gaps.tsv) (S02-SH-G13, under (h)), a file the brief doesn't name, while finding the gap that `a2.tsv` gives S02-SH-1030 and S02-SH-1034 with; it changed no placement.
 - `why` of S02-V-870 names S02-ZD-G01, which is under (a) and outside RD3's slice, so it can give no `gap` row under an (f) point; and `why` of S02-V-662 lists again the earlier revisit's leads (S02-SH-647 to S02-SH-688), which were placed or noted already.
 - The brief says a `gap` row may stand beside answers and a `not covered` row never does, but not whether an `absent` row may. S02-V-930 (`absent`, S02-WC-N02) stands beside S02-V-1118 (S02-WC-517), as the message's rule on partly contradicted absences reads: the absence 'still stands for the part its note says'.
-- This part first wrote its lines for S02-SH-1030, S02-SH-1034 and S02-WC-517 in '`place` tasks' in a note's form (the id, then a bullet in brackets), though they are placed. It reworded those three lines alone, in place, to 'under (f)', after checking that the file hadn't changed meanwhile; nothing else in `notes-b.md` was rewritten.
+- This part first wrote its lines for S02-SH-1030, S02-SH-1034 and S02-WC-517 in '`place` tasks' in a note's form (the id, then a bullet in brackets), though they are placed. It reworded those three lines alone, in place, to 'under (f)', after checking that the file hadn't changed meanwhile; nothing else in [`notes-b.md`](notes-b.md) was rewritten.
 
 ### After the check (RD3-S10)
-- The checker, on a copy holding only `b/RD3`, gave no `error` or `warning` on this part's ids. Its three errors are on salla's rows S02-V-1092, S02-V-1094 and S02-V-1097 (gaps narrowed since), RD3-S9's tasks. RD3's rows in `unplaced.tsv` are all salla's (S02-SA-437 to S02-SA-462), RD3-S9's. `second_pass_list.py --check` lists none of this part's tasks.
+- The checker, on a copy holding only [`b/RD3`](b/RD3), gave no `error` or `warning` on this part's ids. Its three errors are on salla's rows S02-V-1092, S02-V-1094 and S02-V-1097 (gaps narrowed since), RD3-S9's tasks. RD3's rows in `unplaced.tsv` are all salla's (S02-SA-437 to S02-SA-462), RD3-S9's. `second_pass_list.py --check` lists none of this part's tasks.
 
 ### After the check (RD3-S9)
 - The checker raised no error on this part's ids. Its `unplaced.tsv` listed one statement of this part's platform and bullets that no task names: S02-SA-440, under (f). Salla's `a2.tsv` names it for S02-VP-85, but the work list's only revisit of S02-V-869 (its first-round row) names S02-SA-426 to S02-SA-430, and no `place` task names it. It is a market's record, as the storefront at sa.aldakheeloud.com returns it ('"type": "scope"'), with its own languages, currencies and countries. It joined S02-V-676 (S02-VP-41, a market: '"currencies": ["SAR"]') and S02-V-680 (S02-VP-43, a market: '"languages": ["ar", "en"]'). It is not placed under S02-VP-85: its '"countries": ["SA"]' are the market's, and its words don't say they are the store's own country (rule 2's role test). S02-V-869 (`gap` S02-SA-G11), which no task of this round revisits, is left as it was.
 
 ## Second pass, RD3-S11: shopify, bullet f, the capture round's tasks
 
-**The slice.** The capture round's statements (A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f) were in no slice when this part started: `slices/` was last cut at 19:21 on 27 October, and `kinds.tsv` (23:25) held A2-SH-R1's statements but not A2-SH-R2's. `method/variants_edit.py` refuses a statement outside `slices/RD3/`. So this part ran the full check on a copy of S-02 in its scratch folder, which wrote the copy's `kinds.tsv`, and cut the copy's slices with `method/subject_slice.py`. The copy's `slices/RD3/` differs from the real one only by 58 added statements (this part's 38 `place` tasks and the revisit's 20 new leads) and 2 added terms: no line of the real slice changed or went. This part ran `variants_edit.py` on a scratch folder holding that slice, with `b/RD3` and `b/ranges.tsv` linked to the real ones, so every row was written to `b/RD3/` by the tool, under its lock. The real `slices/` and `kinds.tsv` are as they were: cutting them again is the coordinator's.
+**The slice.** The capture round's statements (A2-SH-R1 and A2-SH-R2, observed-sh f02a9da9f) were in no slice when this part started: [`slices/`](slices) was last cut at 19:21 on 27 October, and [`kinds.tsv`](kinds.tsv) (23:25) held A2-SH-R1's statements but not A2-SH-R2's. [`method/variants_edit.py`](../../../method/variants_edit.py) refuses a statement outside [`slices/RD3/`](slices/RD3). So this part ran the full check on a copy of S-02 in its scratch folder, which wrote the copy's [`kinds.tsv`](kinds.tsv), and cut the copy's slices with [`method/subject_slice.py`](../../../method/subject_slice.py). The copy's [`slices/RD3/`](slices/RD3) differs from the real one only by 58 added statements (this part's 38 `place` tasks and the revisit's 20 new leads) and 2 added terms: no line of the real slice changed or went. This part ran [`variants_edit.py`](../../../method/variants_edit.py) on a scratch folder holding that slice, with [`b/RD3`](b/RD3) and [`b/ranges.tsv`](b/ranges.tsv) linked to the real ones, so every row was written to [`b/RD3/`](b/RD3) by the tool, under its lock. The real [`slices/`](slices) and [`kinds.tsv`](kinds.tsv) are as they were: cutting them again is the coordinator's.
 
 ### Revisit S02-V-662 (shopify, S02-VP-69, the buyer's address form): was `gap` (S02-SH-G11)
 - The checker names S02-SH-1122 as answering S02-SH-G11, and `why` names no gap, so G11 is settled and goes.
@@ -3775,7 +3775,7 @@ None. Every task named its statements, each was printed by id, and no point was 
 
 ## Second pass, RD3-S12: zid, bullet f, the Salla and Zid round's tasks
 
-From A2-ZD-R and A3-ZD-R (other-product-class f44be3f, folder `zid/`). The new leads are observations of two stores, the public demo (127604, Professional) and the development store (3277610), which held a second market (Kuwait) for a time; both have the feature flag `must_use_markets_pricing` false. Each row written here keeps its statements' scope (store, plan, flag, run and step): what one store showed on one day isn't what every Zid store does. The absences S02-ZD-N05 to S02-ZD-N16, each that the dashboard's complete list of routes holds no page under a market for one setting, are confirmed by A3-ZD-R; where a lead gives the row's answer, the absence is cited in that row's `basis_evidence`, as RD3-S9 did for Salla's (S02-V-716, S02-V-886, S02-V-1093).
+From A2-ZD-R and A3-ZD-R (other-product-class f44be3f, folder [`zid/`](zid)). The new leads are observations of two stores, the public demo (127604, Professional) and the development store (3277610), which held a second market (Kuwait) for a time; both have the feature flag `must_use_markets_pricing` false. Each row written here keeps its statements' scope (store, plan, flag, run and step): what one store showed on one day isn't what every Zid store does. The absences S02-ZD-N05 to S02-ZD-N16, each that the dashboard's complete list of routes holds no page under a market for one setting, are confirmed by A3-ZD-R; where a lead gives the row's answer, the absence is cited in that row's `basis_evidence`, as RD3-S9 did for Salla's (S02-V-716, S02-V-886, S02-V-1093).
 
 ### Revisit S02-V-1067 (zid, S02-VP-67, locations): was `gap` (S02-ZD-G12)
 - Replaced by the whole store (a reading): S02-ZD-451 (the Priority for withdrawal from warehouse page: one ordered list of the store's locations, no market field) and S02-ZD-452 (the locations answer: one `fulfillment_priority` per location, no market field); absence S02-ZD-N07 cited there.
@@ -3868,7 +3868,7 @@ From A2-ZD-R and A3-ZD-R (other-product-class f44be3f, folder `zid/`). The new l
 - Gap S02-ZD-G29, which S02-V-870's why names, is under a bullet outside RD3's slice, so it gives no row here.
 
 ### After the check (RD3-S12)
-- `check_subject.py` on a copy holding only b/RD3: no `error` lines; 17 warnings (Shopify's and WooCommerce's quote lengths) and 15 reviews (quotes found only in a page's source, the coordinator's, among them zid's S02-ZD-C008, C086, C313, C314). RD3's rows in `unplaced.tsv`: 11 of Salla's (S02-SA-513 to S02-SA-537, RD3-S13's); none of Zid's.
+- [`check_subject.py`](../../../method/check_subject.py) on a copy holding only b/RD3: no `error` lines; 17 warnings (Shopify's and WooCommerce's quote lengths) and 15 reviews (quotes found only in a page's source, the coordinator's, among them zid's S02-ZD-C008, C086, C313, C314). RD3's rows in `unplaced.tsv`: 11 of Salla's (S02-SA-513 to S02-SA-537, RD3-S13's); none of Zid's.
 - `second_pass_list.py --check`: RD3's list holds only S02-V-1096 (salla, RD3-S13's).
 
 ## Second pass, RD3-S13: salla, bullet f, the Salla and Zid round's tasks
@@ -3932,12 +3932,12 @@ From A2-SA-R, which read the runs of 28 October for capture requests H-001 to H-
 - S02-SA-532 is noted, though A2-SA-R gave it as a lead of S02-VP-67: its words say activating markets affects how inventory is deducted 'in your store', not what it is taken per.
 
 ### After the check (RD3-S13)
-- `check_subject.py` on a copy holding only b/RD3: no `error` lines; 17 warnings (Shopify's and WooCommerce's quote lengths) and 14 reviews (quotes found only in a page's source, the coordinator's, and RD1's and RD2's statements, whose folders the copy leaves out). RD3's rows in `unplaced.tsv`: none.
+- [`check_subject.py`](../../../method/check_subject.py) on a copy holding only b/RD3: no `error` lines; 17 warnings (Shopify's and WooCommerce's quote lengths) and 14 reviews (quotes found only in a page's source, the coordinator's, and RD1's and RD2's statements, whose folders the copy leaves out). RD3's rows in `unplaced.tsv`: none.
 - `second_pass_list.py --check`: RD3's list holds no revisit, reread or note task without a row in done.tsv.
 
 ## Second pass, RD3-S14: bigcommerce and woocommerce, bullets f and g, the BigCommerce and WooCommerce round's tasks
 
-From A2-BC-R, which read the founder's local agent's captures of the free trial store w5pamplexj (other-product-class at 3f2438f3, folder `bigcommerce/`), and A2-WC-R, which read those of the test store (folder `woocommerce/`): two revisits of BigCommerce's `gap` rows whose gap S02-BC-G14 was narrowed into S02-BC-G18 (S02-V-843, S02-V-961), and nine place tasks (S02-BC-368 to S02-BC-371, S02-BC-375 to S02-BC-378, S02-WC-524). All eleven are under (f); none is under (g). Each new statement's scope (the store, its plan or versions, the run and step) is kept in the rows it joined, which take their scope again from all their statements (rule 6).
+From A2-BC-R, which read the founder's local agent's captures of the free trial store w5pamplexj (other-product-class at 3f2438f3, folder [`bigcommerce/`](bigcommerce)), and A2-WC-R, which read those of the test store (folder [`woocommerce/`](woocommerce)): two revisits of BigCommerce's `gap` rows whose gap S02-BC-G14 was narrowed into S02-BC-G18 (S02-V-843, S02-V-961), and nine place tasks (S02-BC-368 to S02-BC-371, S02-BC-375 to S02-BC-378, S02-WC-524). All eleven are under (f); none is under (g). Each new statement's scope (the store, its plan or versions, the run and step) is kept in the rows it joined, which take their scope again from all their statements (rule 6).
 
 ### Revisit S02-V-843 (bigcommerce, S02-VP-64, who sells to the buyer: who sets it): was `gap` (S02-BC-G14)
 - Replaced by `gap` S02-BC-G18, the one gap why names, which says it is 'in place of S02-BC-G14'. The row's earlier note is kept, and the revisit added to it.
@@ -3980,7 +3980,7 @@ From A2-BC-R, which read the founder's local agent's captures of the free trial 
 - S02-V-1128, the platform under S02-VP-58, rests on reading 'All stores contain a Default Zone' as a value set by default (rule 4). S02-BC-378's join to S02-V-984 rests on reading an unchanged value as one value for the whole store. Both are marked as readings in their rows.
 
 ### After the check (RD3-S14)
-- `merge_slices.py` on a copy holding only b/RD3: 52 variation points, 523 variants, no refusal.
-- `check_subject.py` on that copy: no `error` lines; 17 warnings (Shopify's and WooCommerce's citations) and 14 reviews (12 quotes found only in a page's source, the coordinator's; and RD1's and RD2's statements, whose folders the copy leaves out). RD3's rows in `unplaced.tsv`: none. The lines there that carry this part's statements are RD1's, under (a), (b) and (c).
+- [`merge_slices.py`](../../../method/merge_slices.py) on a copy holding only b/RD3: 52 variation points, 523 variants, no refusal.
+- [`check_subject.py`](../../../method/check_subject.py) on that copy: no `error` lines; 17 warnings (Shopify's and WooCommerce's citations) and 14 reviews (12 quotes found only in a page's source, the coordinator's; and RD1's and RD2's statements, whose folders the copy leaves out). RD3's rows in `unplaced.tsv`: none. The lines there that carry this part's statements are RD1's, under (a), (b) and (c).
 - `second_pass_list.py --check`: RD3's list holds no revisit, reread or note task without a row in done.tsv. RD1's seven are RD1-S9's, running beside this part.
 

@@ -1,17 +1,17 @@
 # Pass 1, part A: notes
 
-Part A covers the founder's pages from inside Yemen, `evidence/yemen/blocked-evidence-founder/`, and any attestation in `evidence/yemen/attestations/` besides `TEMPLATE.md`.
+Part A covers the founder's pages from inside Yemen, [`evidence/yemen/blocked-evidence-founder/`](../../../evidence/yemen/blocked-evidence-founder), and any attestation in [`evidence/yemen/attestations/`](../../../evidence/yemen/attestations) besides `TEMPLATE.md`.
 
 ## Commit
 
-Every `source` cites `sharrwah-knowledge-map@9d0de523f1852ebf7716f0da01b6b619edc5e8fc`, as the coordinator's message instructed. At the start of this run `git rev-parse HEAD` gave `95679091004737adae316fff6a38222d7bda5bc2`. `git diff` between the two commits shows no change under `evidence/`, `method/` or `studies/yemen-cases/brief.md`.
+Every `source` cites [`sharrwah-knowledge-map@9d0de523f1852ebf7716f0da01b6b619edc5e8fc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/tree/9d0de523f1852ebf7716f0da01b6b619edc5e8fc), as the coordinator's message instructed. At the start of this run `git rev-parse HEAD` gave [`95679091004737adae316fff6a38222d7bda5bc2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95679091004737adae316fff6a38222d7bda5bc2). `git diff` between the two commits shows no change under [`evidence/`](../../../evidence), [`method/`](../../../method) or [`studies/yemen-cases/brief.md`](../brief.md).
 
 ## What was read
 
-- `evidence/yemen/blocked-evidence-founder/`: `README.md`, `manifest.tsv` and all 15 pages, F01 to F15. All 15 were readable. Every quote is taken from the page's HTML file and checked against it.
-- As a reading aid, the visible-text file the manifest names for each page, `evidence/yemen/derived/blocked-evidence-founder/F01/text.txt` to `F15/text.txt`. Each page's HTML was also compared with its text file. Beyond the text file, it holds nothing bearing on Yemen except image alt text, which sits inside tags and so cannot be quoted: F15's alt text names the ون كاش app on Google Play and the Apple store. F06's icon cells have no text at all.
-- `evidence/yemen/attestations/` holds only `TEMPLATE.md`, so there was no attestation to read.
-- Nothing else was opened. `method/check_yemen_cases.py` was run, not read.
+- [`evidence/yemen/blocked-evidence-founder/`](../../../evidence/yemen/blocked-evidence-founder): [`README.md`](../../../README.md), `manifest.tsv` and all 15 pages, F01 to F15. All 15 were readable. Every quote is taken from the page's HTML file and checked against it.
+- As a reading aid, the visible-text file the manifest names for each page, [`evidence/yemen/derived/blocked-evidence-founder/F01/text.txt`](../../../evidence/yemen/derived/blocked-evidence-founder/F01/text.txt) to `F15/text.txt`. Each page's HTML was also compared with its text file. Beyond the text file, it holds nothing bearing on Yemen except image alt text, which sits inside tags and so cannot be quoted: F15's alt text names the ون كاش app on Google Play and the Apple store. F06's icon cells have no text at all.
+- [`evidence/yemen/attestations/`](../../../evidence/yemen/attestations) holds only `TEMPLATE.md`, so there was no attestation to read.
+- Nothing else was opened. [`method/check_yemen_cases.py`](../../../method/check_yemen_cases.py) was run, not read.
 
 Counts: 15 pages read, none unreadable; 54 condition rows (YQ-A001 to YQ-A054) on 35 distinct conditions; 112 citations (YE-A001 to YE-A112).
 

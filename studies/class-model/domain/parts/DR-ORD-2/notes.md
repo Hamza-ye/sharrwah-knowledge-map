@@ -41,23 +41,23 @@ CM-ORD-001 (the line, DRF-ORD-60 to DRF-ORD-72), CM-ORD-002 (editing lines, DRA-
 - **Question 6:** DRR-ORD-18; a cart line's quantity limits (DRR-ORD-19, WooCommerce).
 - **Question 7:** a line holds nothing of cash on delivery in these records: not stated.
 
-- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-75, DRR-ORD-18. DRF-ORD-73 and DRF-ORD-74 are established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15).
+- Rows of these answers, rows whose status is open: DRF-ORD-66, DRF-ORD-67, DRF-ORD-69, DRF-ORD-70, DRF-ORD-71, DRF-ORD-75, DRR-ORD-18. DRF-ORD-73 and DRF-ORD-74 are established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15).
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DRF-ORD-68: Shopify's custom attributes taken out; Salla's options cited by `options[].name` and `options[].product_option_id`, whose descriptions name size and colour; `declared meaning: salla, zid`, `same` (still established).
 - DRF-ORD-61: Zid in role, the reason in `shape` (still established on Shopify, Salla and WooCommerce).
-- DRF-ORD-73, DRF-ORD-74: WooCommerce's descriptions put it in the `declared meaning` group (established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15); Salla's cell, in role, is read again in the migration).
+- DRF-ORD-73, DRF-ORD-74: WooCommerce's descriptions put it in the `declared meaning` group (established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15); Salla's cell, in role, is read again in the migration).
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-ORD-64: WooCommerce `line_discount`, absent (a line holds subtotal before and total after discounts). DRF-ORD-68: Shopify `LineItem.options` and WooCommerce `product_options`, absent; each holds the variant (DRF-ORD-60), Shopify also `variantTitle`, a reading for the review. Both established to varies. No `src/` controller holds them.
 - Label rule: Salla moves to `role` in DRF-ORD-62 to DRF-ORD-65.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-TAX-001`: held by DRF-ORD-65 (Q3 rows TAX-01).
-- Read again in part 10 (`studies/class-model/domain/review/shopify-not-held-run10.tsv`): DRF-ORD-72 held another way, `elsewhere in its model`: Shopify's Sale.lineType, the line type of an order agreement's sale, not of LineItem (`role: woocommerce, shopify`, `differ`: the kinds differ). A reading.
+- Read again in part 10 ([`studies/class-model/domain/review/shopify-not-held-run10.tsv`](../../review/shopify-not-held-run10.tsv)): DRF-ORD-72 held another way, `elsewhere in its model`: Shopify's Sale.lineType, the line type of an order agreement's sale, not of LineItem (`role: woocommerce, shopify`, `differ`: the kinds differ). A reading.

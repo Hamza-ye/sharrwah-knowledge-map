@@ -1,13 +1,13 @@
-# DR-STO-4, the role and its permissions (part STO, run sheet `DR-run-sto.md`)
+# DR-STO-4, the role and its permissions (part STO, run sheet [`DR-run-sto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-sto.md))
 
 ## Identifiers used
 
-From `select/sto.tsv`, part STO, the rows whose `named_in` begins with DR-STO-4:
-- Shopify `admin-graphql-schema/2026-10:StaffMemberPermission`; the lists `admin-roles/ctcbwa-r1`, `admin-role-permissions/ctcbwa-r1`, `admin-assignable-permissions/ctcbwa-r1`, `collaborator-access-permissions/org-239421532@request-access`; the scopes reader (`admin-permission-tree/use-store-options-419712be79af`; its app scopes are EXT-B's).
-- Salla the answers `users/roles`, `users/roles/{id}`, `users/permissions/groups`, `users/restrictions`; the list `staff-permission-groups/demo@en` (through the scopes reader; its app scopes are EXT-B's).
+From [`select/sto.tsv`](../../select/sto.tsv), part STO, the rows whose `named_in` begins with DR-STO-4:
+- Shopify `admin-graphql-schema/2026-10:StaffMemberPermission`; the lists [`admin-roles/ctcbwa-r1`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-roles/ctcbwa-r1), [`admin-role-permissions/ctcbwa-r1`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-role-permissions/ctcbwa-r1), [`admin-assignable-permissions/ctcbwa-r1`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-assignable-permissions/ctcbwa-r1), [`collaborator-access-permissions/org-239421532@request-access`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/collaborator-access-permissions/org-239421532@request-access); the scopes reader ([`admin-permission-tree/use-store-options-419712be79af`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-permission-tree/use-store-options-419712be79af); its app scopes are EXT-B's).
+- Salla the answers `users/roles`, `users/roles/{id}`, `users/permissions/groups`, `users/restrictions`; the list [`staff-permission-groups/demo@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/staff-permission-groups/demo@en) (through the scopes reader; its app scopes are EXT-B's).
 - Zid the answers `permission-groups`, `permissions-grouped`; the list `store-permissions`; the profile page's `DefaultPermissionsSerializer` and `ManagerRoleObject`.
 - WooCommerce the function `WC_Install::create_roles` (with `get_core_capabilities`), and the capabilities of the `users/me` answer.
-- Statements of `select/sto-STO-statements.tsv` on CM-STF-002, CM-STF-003, CM-STF-005.
+- Statements of [`select/sto-STO-statements.tsv`](../../select/sto-STO-statements.tsv) on CM-STF-002, CM-STF-003, CM-STF-005.
 
 ## cap_ids (a reading)
 
@@ -41,7 +41,7 @@ CM-STF-002 (roles and permissions: every row here), CM-STF-003 (user groups: DRR
 
 - **Root types:** Shopify an `AccessRole` of the organization's roles list (`ctcbwa-r1 Customer support`, `access role (STORE, CUSTOM)`); Salla a role answer (`users/roles/{id}`); Zid `ManagerRoleObject`; WooCommerce the role `shop_manager` its install routine adds. All `role`, meanings `same`. BigCommerce: no role record is held; its statements name groups and permissions (DRR-STO-31, DRR-STO-32, DRR-STO-35).
 - **`role` groups:** DRF-STO-27 (`same`), DRF-STO-30 (`differ`: Shopify's SYSTEM or CUSTOM beside a scope; Salla only `default` seen), DRF-STO-31 (`same`: Shopify's `dependencies`, read on `ADD_REMOVE_STAFF`, and Zid's `relies_on`), DRF-STO-33 (`same`), DRR-STO-32 (`same`: Shopify's role scopes STORE and ORGANIZATION, BigCommerce's targets "a specific store, or the account itself").
-- **`declared meaning` with BigCommerce:** DRA-STO-104, editing a staff member's permissions: Shopify "the Store Owner can set permissions", BigCommerce "To edit user permissions, go to Settings › Users while logged in as the store owner or a user account with the Manage Users and Edit Users permissions enabled." Zid holds it (`users.permissions.edit`, and page 003's "granted to them by the store owner") in `role`. DRA-STO-104 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Zid's cell, in role, is read again in the migration.
+- **`declared meaning` with BigCommerce:** DRA-STO-104, editing a staff member's permissions: Shopify "the Store Owner can set permissions", BigCommerce "To edit user permissions, go to Settings › Users while logged in as the store owner or a user account with the Manage Users and Edit Users permissions enabled." Zid holds it (`users.permissions.edit`, and page 003's "granted to them by the store owner") in `role`. DRA-STO-104 is established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15), and Zid's cell, in role, is read again in the migration.
 
 ## The coordinator's questions
 
@@ -68,8 +68,8 @@ CM-STF-002 (roles and permissions: every row here), CM-STF-003 (user groups: DRR
 
 ## Corrections after review
 
-As `review/sto-ext-corrections.tsv` lists them:
-- **Bases:** every `declared meaning` group that rested on display names is now `role` (Salla's labels, Zid's names, Shopify's tree titles). No permission row was established before 27 December. DRA-STO-104 keeps a `declared meaning` group of Shopify and BigCommerce statements, and is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15).
+As [`review/sto-ext-corrections.tsv`](../../review/sto-ext-corrections.tsv) lists them:
+- **Bases:** every `declared meaning` group that rested on display names is now `role` (Salla's labels, Zid's names, Shopify's tree titles). No permission row was established before 27 December. DRA-STO-104 keeps a `declared meaning` group of Shopify and BigCommerce statements, and is established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15).
 - **Self-contradictions:** Shopify's tree against its `StaffMemberPermission` enum (DRA-STO-12, DRA-STO-41, DRA-STO-48, DRA-STO-79, DRA-STO-120), and Zid's abandoned-cart messages (DRA-STO-40), cite both sides with `meanings` `conflict`. GIFT_CARDS (DRA-STO-122) is the same case, found while applying the rule: the tree titles it View, the enum says "view, create, issue, and export".
 - **Actions:** DRA-STO-81 names the customer accounts' record beside the checkout; DRA-STO-92 adds Salla's own settings item, which gates deleting the store (DR-STO-2) with this permission; DRA-STO-115 names Shopify's Balance account by Shopify's name, no record of this round.
 - **Zid:** the nine virtual permissions and three left ones are written (above); the store owner grants staff permissions (page 003, DRA-STO-104). Zid's `products.edit.delete` ("Edit/Delete Products") gates deleting products too: it is DRA-STO-49's, so Zid's cell in DRA-STO-50 stays `not held`.
@@ -77,20 +77,20 @@ As `review/sto-ext-corrections.tsv` lists them:
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
-- The records added this round: DRA-STO-120 and DRA-STO-121 now name DR-MKT-1 (and DR-MKT-2 for coupons), DRA-STO-110 names DR-CHN-1. New: DRA-STO-126, custom fields (the custom field record of `DR-run-cnt.md`): Zid `metafields.view` and `metafields.manage`, Salla `custom_fields_management` and `register_fields_management` (the registration form's fields, the customer's custom fields of DRF-CUS-30), `role`, differ; DRA-STO-127, custom record types and entries (its custom record type record): Shopify's six metaobject permissions. Left at their keys from these: Zid `use.marketplace.connect` (a marketplace integration's use, not a channel's own record), Shopify's files permissions.
+- The records added this round: DRA-STO-120 and DRA-STO-121 now name DR-MKT-1 (and DR-MKT-2 for coupons), DRA-STO-110 names DR-CHN-1. New: DRA-STO-126, custom fields (the custom field record of [`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md)): Zid `metafields.view` and `metafields.manage`, Salla `custom_fields_management` and `register_fields_management` (the registration form's fields, the customer's custom fields of DRF-CUS-30), `role`, differ; DRA-STO-127, custom record types and entries (its custom record type record): Shopify's six metaobject permissions. Left at their keys from these: Zid `use.marketplace.connect` (a marketplace integration's use, not a channel's own record), Shopify's files permissions.
 - Counts now: Shopify's tree, 102 written; Salla 92; Zid 131.
 - New rows whose status is open: DRA-STO-127.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRA-STO-78** no longer says no record holds the domain: Shopify's `Domain` is held as the market's domain, DRF-MKS-15 (DR-MKS-3, `MarketWebPresence.domain`); no record holds the domain as its own.
 - **DRA-STO-71** points to what holds the store credit or wallet: the customer's relation DRF-CUS-17, the app scopes DRA-EXT-8 and the wallet transaction event DRE-EXT-12.
 - Money's permission rows moved within money (the line above): refunds in DRA-PAY-12, marking paid in DRA-ORD-1, payouts in DRA-PAY-7; DR-EXT-3's three rows for them are removed.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-TRU-003`: held by DRA-STO-103 (Q3 rows TRU-02).
 - `CM-MIG-001`: held by DRA-STO-53, DRA-STO-53, DRA-STO-67, DRA-STO-21, DRA-STO-53, DRA-STO-67 (Q3 rows CAT-04, MIG-01, MIG-02).

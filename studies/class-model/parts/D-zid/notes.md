@@ -20,7 +20,7 @@ for every capability of the four areas (46). No capability added.
   into one package' (ZD-S-0928), resting on the number of pieces (ZD-S-1032), 'ليست خصومات عادية' (ZD-S-1033). B-zid
   already cites all seven of its statements in CM-SEL-006 Product bundles, as core, beside Shopify's, Salla's and
   WooCommerce's bundles; D's model has no bundle capability. Landing it in D would make the same statements support core
-  in two domains. scope.tsv read it as MKT from its API group Marketing > Bundle Offers and its path /discounts/ (ZD-S-0026,
+  in two domains. [scope.tsv](../../scope.tsv) read it as MKT from its API group Marketing > Bundle Offers and its path /discounts/ (ZD-S-0026,
   ZD-S-0106). **For the coordinator:** an amendment of B (`B-amend`) can land it in CM-SEL-006; until then `uncited`
   lists its statements under D, though B cites them.
 
@@ -116,7 +116,7 @@ for every capability of the four areas (46). No capability added.
 ### Rulings
 
 None. Zid's concerns are in no Q1 match or unclear candidate (`concerns` prints none, and the brief says Zid has none), so
-`rulings.tsv` holds its header only.
+[`rulings.tsv`](rulings.tsv) holds its header only.
 
 ### Proposed renames (for the coordinator)
 

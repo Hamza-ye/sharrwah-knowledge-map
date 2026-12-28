@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/inv.tsv`, part INV, for this record:
+From [`select/inv.tsv`](../../select/inv.tsv), part INV, for this record:
 - Shopify `admin-graphql-schema/2026-10:Location` (1 hop: `LocationAddress`, `DeliveryLocalPickupSettings`, `FulfillmentService`), the deliveries `locations/create`, `locations/update`, `locations/delete`, the topics `locations/activate`, `locations/deactivate` (cited at their `WebhookSubscriptionTopic` values).
 - Salla `GET /branches`, `GET /branches/{branch}`, `POST /branches`, `GET /branches/allocation`, `GET /branches/allocation/{Id}`, `POST /branches/allocation/settings`; the answers `GET api.salla.dev/admin/v2/branches` and `.../branches/{id}/`; the topics `store.branch.created`, `.updated`, `.deleted`, `.activated`, `.setDefault`.
 - Zid `004-docs.zid.sa` (Create Location), `043-docs.zid.sa` (List Locations); the answers `GET hermod.zid.sa/v1/locations` and `.../v1/locations/settings`.
@@ -46,7 +46,7 @@ CM-INV-005 (locations: every row of this record).
 
 ## Corrections after review
 
-From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-cus-corrections.tsv`. Each was verified at its key first.
+From [`review/inv-cus.tsv`](../../review/inv-cus.tsv); the corrections, one per finding, are in [`review/inv-cus-corrections.tsv`](../../review/inv-cus-corrections.tsv). Each was verified at its key first.
 - **DRE-INV-6 to DRE-INV-8:** BigCommerce's location topics are added, cited at page 089's own lines (L99, L100, L101). Statement `BC-S-0042` is uncited only because its quote drops the endpoint's link text. BigCommerce is in a `role` group: the topics are described on the page, but the check credits a page line as a description only through an extract row or a statement's cite key, and these lines have neither. Zid's cells are absent from its webhooks page (070 L18-L62: no location, stock or inventory event). DRE-INV-7 carries BigCommerce's term that enabling and disabling are sent under the update.
 - **DRF-INV-12:** BigCommerce's enabled flag (066 L30-L33) is added by `role`.
 - **DRF-INV-49, new:** BigCommerce's `storefront_visibility` (066 L34).
@@ -60,7 +60,7 @@ From `review/inv-cus.tsv`; the corrections, one per finding, are in `review/inv-
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** DRF-INV-15, Zid (Create Location's own document holds no shipping flag). The row now varies.
 - **Not changed:** WooCommerce's cells in DRF-INV-12, DRF-INV-13, DRF-INV-15, DRF-INV-16 and DRS-INV-5. The WC REST controllers hold no inventory location, but WooCommerce registers wc/v3/pickup-locations outside the list's files (src/Blocks/Shipping/PickupLocationsRestController.php), each with a name, an address and an enabled flag; whether these are this record's places is a reading for the INV run. Zid's DRS-INV-5: its only form is `is_enabled` false, which DRF-INV-12 writes.
@@ -68,6 +68,6 @@ A sweep for three kinds of gap (absences a complete list shows, statements newly
 - **How held, the same error:** the Salla cell of DRR-INV-5, DRT-INV-10 and DRT-INV-11 cites dashboard translations only; set to stated on a page.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-POS-001`: held by DRF-INV-17 (Q3 rows POS-01).

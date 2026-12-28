@@ -1,11 +1,11 @@
 # SH-40: Shopify's merchant changelog, posts 781 to 910 (notes)
 
-**The batch:** platform `shopify`, batch `SH-40`, effort `high`. Its 130 entries are posts 781 to 910 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 781 to 910, at observed-sh `3cae5171c`. They are dated 1 March 2024 back to 30 August 2023, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`.
+**The batch:** platform `shopify`, batch `SH-40`, effort `high`. Its 130 entries are posts 781 to 910 of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L781-L910), lines 781 to 910, at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They are dated 1 March 2024 back to 30 August 2023, and all come from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261030T234414Z-merchant-changelog-feed-posts).
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and its `REGISTER.tsv` row for `shopify/merchant-changelog`. The changelog has no ledger denominator ('no sitemap: 404');
-- `show --meta` (the `@posts` label's keys: 1,646 posts) and `selection.tsv`'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), and its `REGISTER.tsv` row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog). The changelog has no ledger denominator ('no sitemap: 404');
+- `show --meta` (the `@posts` label's keys: 1,646 posts) and [`selection.tsv`](../selection.tsv)'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
 - B-extent's "Cells and evidence" and its conventions, with "What a place of its own is";
 - the coordinator's rulings, their last section included (after SH-2 and SH-55);
 - SH-34's notes in full, and SH-35's to SH-39's rules and the coordinator's checks. I read earlier batches' placements by line only where an entry of mine was of the same kind: POS custom discounts, test drives, the checkout customizations report, Checkout Extensibility, Shopify Forms, Shopify Bundles, Shopify Audiences, Stocky's extensions, Shop Pay, multiple captures, customs documents, the permissions posts.
@@ -67,7 +67,7 @@ One CHANGES line is this batch's own:
 ## Entries I couldn't tell, and what would settle each
 
 1. **SH-E-1b304b2b, gifting** (CM-LOY-006): is a gift card sent to a recipient the capability's 'product for someone else'? The coordinator's reading of the definition would settle it.
-2. **SH-E-04e0deb0, digital products for B2B** (CM-SEL-002 `shows`): the post shows digital downloads sold to business buyers, but not who delivers the files. Its help page (`help.shopify.com/en/manual/products/digital-service-product`) would settle whether the platform does.
+2. **SH-E-04e0deb0, digital products for B2B** (CM-SEL-002 `shows`): the post shows digital downloads sold to business buyers, but not who delivers the files. Its help page ([`help.shopify.com/en/manual/products/digital-service-product`](https://help.shopify.com/en/manual/products/digital-service-product)) would settle whether the platform does.
 3. **SH-E-6e5c5c9e, fulfillable inventory** (CM-INV-001 `shows`, 'available to select merchants'): the setting's place isn't named. Its help page sits under shipping, which could make it CM-SHP-001's too.
 4. **SH-E-3500567a and SH-E-5a5ae6a3, Collective's cancellations:** CM-CHN-005 alone (rule 4 above), or CM-ORD-004 too, since an order is cancelled. A ruling on Collective's order handling would settle it.
 5. **SH-E-9389043a, Markets Pro's order value limits:** whether they are a checkout's validation (CM-CHK-005 is app-written rules, by its name) and whether the values per country are qualities or the subjects' market data (rule 1 above).
@@ -80,7 +80,7 @@ One CHANGES line is this batch's own:
 ## Items and sources
 
 The one page I read (SH-E-22b71ca5) agrees with its item. Three things in the posts themselves, kept as they stand:
-- SH-E-dc107484 (Translate & Adapt) links its two 'Translate & Adapt app' texts, through a Google redirect, to the Search & Discovery app's listing (`apps.shopify.com/search-and-discovery/`). I placed the post by its words and its help link, the Translate & Adapt help page.
+- SH-E-dc107484 (Translate & Adapt) links its two 'Translate & Adapt app' texts, through a Google redirect, to the Search & Discovery app's listing ([`apps.shopify.com/search-and-discovery/`](https://apps.shopify.com/search-and-discovery/)). I placed the post by its words and its help link, the Translate & Adapt help page.
 - SH-E-a1fcc950's 'Shopify Plus Support' link is `http://https://help.shopify.com/en`.
 - SH-E-eb421742's text ends with '? Learn more … -->', an HTML comment's remnant in the post.
 
@@ -88,10 +88,10 @@ The one page I read (SH-E-22b71ca5) agrees with its item. Three things in the po
 
 - **CM-MKS-005's cell** reads that changing the store currency after the first sale needs Shopify Support (SH-S-0671, SH-S-0370). SH-E-a7a4b8e0 (23 February 2024) says 'Merchants can now make this change themselves from within the Shopify admin'. The cell's reading should be read again against the current help page.
 - **Package protection 'using third party apps'** for B2B orders (SH-E-04e0deb0) is named in a list of non-physical products. No capability holds third-party package protection; CM-SHP-003 is insurance on the platform's own labels.
-- **A legacy United States POS sales tax service** retired: only SH-E-1faed239's community link names it (`community.shopify.com/c/accounting-and-taxes/retiring-a-legacy-united-states-point-of-sale-sales-tax-service/td-p/2277016`).
+- **A legacy United States POS sales tax service** retired: only SH-E-1faed239's community link names it ([`community.shopify.com/c/accounting-and-taxes/retiring-a-legacy-united-states-point-of-sale-sales-tax-service/td-p/2277016`](https://community.shopify.com/c/accounting-and-taxes/retiring-a-legacy-united-states-point-of-sale-sales-tax-service/td-p/2277016)).
 - **Returns' accounting for apps:** SH-E-7daf6ca5 links the developer changelog's `return-mutation-will-update-sales-previously-unchanged-until-time-of-refund`, a lead in `dev-changelog`.
-- **The server pixel API** (`shopify.dev/docs/api/admin-graphql/2023-04/queries/serverPixel`, SH-E-ecf44c9b), a lead for CM-MKT-009's API.
-- **The Checkout Extensibility Hub** (`www.shopify.com/plus/upgrading-to-checkout-extensibility`, SH-E-78cdebe9), a lead for CM-CHK-004.
+- **The server pixel API** ([`shopify.dev/docs/api/admin-graphql/2023-04/queries/serverPixel`](https://shopify.dev/docs/api/admin-graphql/2023-04/queries/serverPixel), SH-E-ecf44c9b), a lead for CM-MKT-009's API.
+- **The Checkout Extensibility Hub** ([`www.shopify.com/plus/upgrading-to-checkout-extensibility`](https://www.shopify.com/plus/upgrading-to-checkout-extensibility), SH-E-78cdebe9), a lead for CM-CHK-004.
 - **Shop's reach,** 'over 100M engaged buyers who use Shop' (SH-E-710447f0): a count, not a quality, for CM-CHN-002's reading.
 - **Things named only in lists** that took no line, each a lead for its cell:
   - Hydrogen v2023.10's API client for the Customer Account API and its stable cart methods (SH-E-f16cd2ea);

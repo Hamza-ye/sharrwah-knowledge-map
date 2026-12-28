@@ -1,7 +1,7 @@
 # F-woocommerce: notes
 
 WooCommerce's ten concerns of domain F, mapped onto the model F-anchor built (41 capabilities). Read through
-`class_slice.py` only: `seed`, `model`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search` and
+[`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search` and
 `candidates`. Searches are in English, WooCommerce's only language in the concern map. Every placement below is a
 reading of the statements cited.
 
@@ -166,7 +166,7 @@ concern and each Shopify or Salla concern of the candidate (36 rows). Summary:
 - **U-046:** (WC-C-078, SH-C-171) and (WC-C-078, SA-C-190) `joined:CM-API-002`.
 - **U-048:** (WC-C-086, SH-C-164) and (WC-C-086, SA-C-197) `joined:CM-APP-007`; (WC-C-086, SA-C-199)
   `joined:CM-APP-010`.
-- **U-051:** (WC-C-017, SH-C-029) `apart`, scope.tsv gives SH-C-029 domain E; (WC-C-017, SA-C-208) `apart`: domain E
+- **U-051:** (WC-C-017, SH-C-029) `apart`, [scope.tsv](../../scope.tsv) gives SH-C-029 domain E; (WC-C-017, SA-C-208) `apart`: domain E
   with F under also, but no capability of F cites it or the Marketplace's Themes.
 - **U-052:** WC-C-017 against SH-C-156 `nested:CM-APP-002`, against SH-C-157 and SA-C-194 `joined:CM-APP-002`, against
   SH-C-168 `joined:CM-PTN-001`, against SA-C-195 `joined:CM-APP-003`. WC-C-050 against SH-C-156, SH-C-157 and SA-C-194
@@ -182,9 +182,9 @@ concern and each Shopify or Salla concern of the candidate (36 rows). Summary:
 cites SH-S-0738 there. The nested rulings on CM-APP-011 (SH-C-157, SA-C-194) change if the back-fill finds Shopify's or
 Salla's own apps as a category of their App Store.
 
-**U-083** (SH-C-151 against WC-C-110 and WC-C-113) holds no concern of mine: scope.tsv gives both WooCommerce concerns
+**U-083** (SH-C-151 against WC-C-110 and WC-C-113) holds no concern of mine: [scope.tsv](../../scope.tsv) gives both WooCommerce concerns
 domain D, without F under also, so D's WooCommerce part lands them and rules on it. By the brief's rule its ruling is
-`apart`, with the basis "scope.tsv gives WC-C-110 (and WC-C-113) domain D". I wrote no row, since the checker asks a
+`apart`, with the basis "[scope.tsv](../../scope.tsv) gives WC-C-110 (and WC-C-113) domain D". I wrote no row, since the checker asks a
 part to rule only on candidates holding concerns it lands, and a row here would duplicate D's. CM-AUT-001's WooCommerce
 cell is `none-held`; the Automation category (WC-S-0756) is the hit it answers (flags, line 31).
 

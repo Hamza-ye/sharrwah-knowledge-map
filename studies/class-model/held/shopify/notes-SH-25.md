@@ -1,6 +1,6 @@
 # SH-25: notes
 
-**The batch:** the first 86 of the 119 entries of Shopify's `dev-docs-nav` (observed-sh, cited at `3cae5171c` as the entries are; read at `07c5d8131`): `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`, the top-level items of each docs page's sidebar, as its loader data states them (`loaderData.*.navData.navItems`). The selection drops each item's `children` (`selection.tsv`: `nested:navItems;drop:children`), so a heading's children are read from the same item, to see what it groups. Effort `high`.
+**The batch:** the first 86 of the 119 entries of Shopify's `dev-docs-nav` (observed-sh, cited at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) as the entries are; read at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc)): [`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl), the top-level items of each docs page's sidebar, as its loader data states them (`loaderData.*.navData.navItems`). The selection drops each item's `children` ([`selection.tsv`](../selection.tsv): `nested:navItems;drop:children`), so a heading's children are read from the same item, to see what it groups. Effort `high`.
 
 The entries come from 25 of the structure's 48 pages: the Agents docs (1–5), the Admin Extensions reference (6), the GraphQL Admin API (7–34), the REST Admin API (35–55), the API references' sidebar (56–62), and the references of App Events, App home ui extension, App home, Checkout UI extensions, Shop Pay Wallet, Customer account UI extensions, the Customer Account API, Events, Function APIs, Hydrogen React, Hydrogen, Liquid and the Partner API (63–86).
 
@@ -44,7 +44,7 @@ The entries come from 25 of the structure's 48 pages: the Agents docs (1–5), t
     - Liquid's Tags aren't product tags;
     - the Partner API's Transactions are the partner's earnings, CM-PTN-003, not an order's;
     - the Partner API's App events aren't the App Events API.
-  - **A GraphQL Admin group's content** comes from the full navigation that the page's loader data names (`fullNavDataPath`, `/docs/api/admin-graphql/2026-10/nav`). That navigation is held as `structures/shopify/admin-graphql-reference-nav/shopify.dev@latest/`, which the selection doesn't read, and it is read only to clarify.
+  - **A GraphQL Admin group's content** comes from the full navigation that the page's loader data names (`fullNavDataPath`, `/docs/api/admin-graphql/2026-10/nav`). That navigation is held as [`structures/shopify/admin-graphql-reference-nav/shopify.dev@latest/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-reference-nav/shopify.dev@latest), which the selection doesn't read, and it is read only to clarify.
   - **Common objects:**
     - one that groups objects of several capabilities is `out`;
     - the Customer Account API's holds that API's whole content, so it is that API's container, on CM-CUS-010.
@@ -60,7 +60,7 @@ The entries come from 25 of the structure's 48 pages: the Agents docs (1–5), t
   - That is a release marker, so it goes in every REST line's `reading`. The support stays the thing's, `core`, since the API is still served.
 - **R25.8: a label that leaves its thing open** (Events, Marketing Event, Mobile Support, Plus, Sales Channels, Tender Transaction, Deprecated API Calls, Gift Cards).
   - Its items' pages are read by their own description, quoted:
-    - the front matter in `structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`, by position;
+    - the front matter in [`structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/docs-front-matter/shopify.dev@md/items.jsonl), by position;
     - or, for a version heading or the Shop Pay Wallet docs, the page's own meta description in the structure's source record.
   - A label that names a plan is its group's scope: Plus, for User, 'Retrieve the permissions on staff.'.
   - A group whose pages say an app does the work as a channel ('your sales channel') is `extension-point`.
@@ -126,7 +126,7 @@ I found no disagreement between the items and their sources. I noted the followi
 
 ## What the sources state that no entry holds, for the second stage
 
-All lines are in `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`.
+All lines are in [`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl).
 
 - **Line 2, the Agents docs' items:**
   - Promoted placements (`/docs/agents/catalog/promoted-placement`), which SH-49 and SH-65 hold as `new:Sponsored products`;
@@ -156,7 +156,7 @@ All lines are in `structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.j
 ## Problems with the brief or the script
 
 - **R25.8 reads beyond the brief's list of clarifying reads.** It reads two things:
-  - the `docs-front-matter` structure, which `selection.tsv` doesn't read;
+  - the `docs-front-matter` structure, which [`selection.tsv`](../selection.tsv) doesn't read;
   - the meta descriptions of the structure's own source pages, in their archive records.
 
   Without them, labels such as Events, Mobile Support, Plus or Tender Transaction would have been placed from what I know of the platform. The coordinator may prefer to leave these to the second stage.
@@ -188,6 +188,6 @@ The rules above apply as follows:
 ## The coordinator's check
 
 Measured: 23.6 million tokens over 106 requests, about 274,000 an entry. The checker prints no problem.
-- **Kept:** R25.1 to R25.8, which SH-26 keeps; the `CHANGES` line CM-PAY-014 `extension-point` (Shop Pay Wallet offered for a developer's own checkout, R49.2); the correction of Mobile Support to CM-CHN-006 `extension-point`, as the cell reads the same objects' scopes; and `new:Timeline events` on its places of its own, the two API groups (to `amendment-notes.md`).
+- **Kept:** R25.1 to R25.8, which SH-26 keeps; the `CHANGES` line CM-PAY-014 `extension-point` (Shop Pay Wallet offered for a developer's own checkout, R49.2); the correction of Mobile Support to CM-CHN-006 `extension-point`, as the cell reads the same objects' scopes; and `new:Timeline events` on its places of its own, the two API groups (to [`amendment-notes.md`](amendment-notes.md)).
 - **The reads beyond the selection** (`docs-front-matter`, `admin-graphql-reference-nav`, the source pages' descriptions): accepted, as held evidence read where a label leaves its thing open, the way R47.6 reads a card's linked page; each reading cites what it read. The second stage reads those structures whole.
 - **The entries left open** (App management, Common objects, Cart's CM-CHK-002, Monitor orders' CM-ORD-001, Plus, Storefronts, App home): kept as placed.

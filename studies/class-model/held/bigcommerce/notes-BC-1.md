@@ -1,12 +1,12 @@
 # Held pass, BigCommerce, batch BC-1: notes
 
-147 entries from six structures of other-product-class at `0d79b794f`: channel-catalog (1 to 19), contracting-entities (20 to 24), payment-gateways (25 to 81), plan-comparison (82 to 100), settings-list (101 to 140) and tax-services (141 to 147). Every entry is placed: 143 on capabilities, 4 new, none out. Where an entry is several capabilities' at once, it has several lines, so `placements-BC-1.tsv` has 175 lines. No batch before this one splits these structures.
+147 entries from six structures of other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4): channel-catalog (1 to 19), contracting-entities (20 to 24), payment-gateways (25 to 81), plan-comparison (82 to 100), settings-list (101 to 140) and tax-services (141 to 147). Every entry is placed: 143 on capabilities, 4 new, none out. Where an entry is several capabilities' at once, it has several lines, so [`placements-BC-1.tsv`](placements-BC-1.tsv) has 175 lines. No batch before this one splits these structures.
 
-Every placement is a reading of the entry, unless the line says it is a fact. Addresses and page text cited below are facts at `other-product-class@0d79b794f`, at the run and step named.
+Every placement is a reading of the entry, unless the line says it is a fact. Addresses and page text cited below are facts at [`other-product-class@0d79b794f`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), at the run and step named.
 
 ## New things
 
-All four are sections of the control panel's own Settings list (`bigcommerce/structures/settings-list`; source `bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml`). Each has a **place of its own** of the kind "an admin section": a settings item the platform's Settings list names with its own title and its own address. BigCommerce states them in English only, so each has one name. Three of them are tabs of one page, `/admin/index.php?ToDo=viewSettings`, under the group General. That page's other tabs are placed on existing capabilities: Website, Search, Security & Privacy and Miscellaneous.
+All four are sections of the control panel's own Settings list ([`bigcommerce/structures/settings-list`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/settings-list); source [`bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml)). Each has a **place of its own** of the kind "an admin section": a settings item the platform's Settings list names with its own title and its own address. BigCommerce states them in English only, so each has one name. Three of them are tabs of one page, `/admin/index.php?ToDo=viewSettings`, under the group General. That page's other tabs are placed on existing capabilities: Website, Search, Security & Privacy and Miscellaneous.
 
 | New thing | Entry | Address (source step) | Proposed domain, area, parent | Terms searched (`class_slice.py caps`, every domain) |
 | --- | --- | --- | --- | --- |
@@ -29,10 +29,10 @@ All four are sections of the control panel's own Settings list (`bigcommerce/str
    - the "app payment processors" (48 to 54): `extension-point`, as apps.
 
    One difference with the existing cell: CM-PAY-002's cell reads a similar row, BC-S-0148, as `shows`.
-2. **Gateways not given a second capability.** The entries don't say that Affirm, Afterpay, Clearpay, Klarna Payments, Sezzle and Zip are instalments or buy now, pay later, or that BitPay is cryptocurrency. So they aren't placed on CM-PAY-015 or CM-PAY-018, though CM-PAY-015's cell reads them that way by their names. Amazon Pay (29) has a second line on CM-PAY-012 because the article itself calls it one of the "leading digital wallets" (run `20261029T024758Z-help-center-en`, step 001). PayPal (39) has a second line on CM-PAY-013.
+2. **Gateways not given a second capability.** The entries don't say that Affirm, Afterpay, Clearpay, Klarna Payments, Sezzle and Zip are instalments or buy now, pay later, or that BitPay is cryptocurrency. So they aren't placed on CM-PAY-015 or CM-PAY-018, though CM-PAY-015's cell reads them that way by their names. Amazon Pay (29) has a second line on CM-PAY-012 because the article itself calls it one of the "leading digital wallets" (run [`20261029T024758Z-help-center-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T024758Z-help-center-en), step 001). PayPal (39) has a second line on CM-PAY-013.
 3. **The Feedonomics channel cards (1 to 5, and 9 to 13).**
    - Entries 1 to 5 sit in the region "Featured channels by Feedonomics". I placed them as `extension-point`, with Feedonomics and the channel as fillers.
-   - Entries 9 to 13 are the same five cards in "Ads and social". Their own text doesn't name Feedonomics, but the source gives each the same Learn more article, `support.bigcommerce.com/s/article/Feedonomics-for-<channel>` (run `20261029T023811Z-channels-en`, step 002.frame-0). So I placed them the same way, on the page read as a whole. A stricter reading of the entry text alone would make 9 to 13 `core`.
+   - Entries 9 to 13 are the same five cards in "Ads and social". Their own text doesn't name Feedonomics, but the source gives each the same Learn more article, `support.bigcommerce.com/s/article/Feedonomics-for-<channel>` (run [`20261029T023811Z-channels-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T023811Z-channels-en), step 002.frame-0). So I placed them the same way, on the page read as a whole. A stricter reading of the entry text alone would make 9 to 13 `core`.
    - Not `own-service`: no entry names Feedonomics as a company of Commerce's group. CM-CHN-004's cell reads BC-S-0366, the terms' row for Feedonomics Holdings, LLC, as maker evidence. If the coordinator keeps that reading, these cards could support `own-service`.
 4. **Amazon, Walmart, eBay (16 to 18) and Buy Buttons (14).** I placed them `core`: cards of the Channel Manager's own catalog, with no maker of the connection named. Who builds these connections isn't stated, as CM-CHN-003's cell already says. A statement naming the connector's maker would settle it. Buy Buttons has no capability of its own, so it is on CM-CHN-001. Its Learn more slug, `Buy-Buttons-app`, isn't words naming an app.
 5. **PayPal Zettle POS (15), DEITY (8), impact.com (19).** I placed them `extension-point` and not `core`. Each names a third party's solution doing the work through the catalog, and `core` would claim the platform does POS, storefront or affiliate marketing itself. impact.com is the first BigCommerce entry on CM-MKT-013, which was none-held.
@@ -83,7 +83,7 @@ All four are sections of the control panel's own Settings list (`bigcommerce/str
 
 - **settings-list.** As the brief says (handoff H-009): each item pairs its section with the next section's address. For example, item 1, Store profile, carries `/manage/microapps/localization-settings-ui`, while the source step gives it `/manage/microapps/store-profile-ui`. Every address in my readings is the section's own, taken from `steps/002.frame-0.aria.yaml`. The source also marks Search and MCP "new", which the items leave out.
 - **plan-comparison.** I checked every row against `source.html`. The entries, rendered from `feature_text` and the cells, match the source's rows. The items' `feature` field is wrong for rows 8 to 13, as the brief says. Each `[image]` is an SVG check mark in the source.
-- **channel-catalog.** The items leave out each card's Learn more link, which is what ties entries 9 to 13 to Feedonomics. They also leave out the Storefronts region's "Create more storefronts with paid plan" block and its "Upgrade plan" button, which has no entry, and the "View more storefront platforms" link (`developer.bigcommerce.com/tools-resources#headless-integrations`).
+- **channel-catalog.** The items leave out each card's Learn more link, which is what ties entries 9 to 13 to Feedonomics. They also leave out the Storefronts region's "Create more storefronts with paid plan" block and its "Upgrade plan" button, which has no entry, and the "View more storefront platforms" link ([`developer.bigcommerce.com/tools-resources#headless-integrations`](https://developer.bigcommerce.com/tools-resources#headless-integrations)).
 - **payment-gateways.** The items hold the tables only. The article's prose around them isn't an entry, though it bears on several of them:
   - its fee rules: no Open Payment Provider fees through Embedded Payment Provider integrations; Open Payment Provider fees for self-serve plans, offline methods included; Performance plan stores under contract exempt;
   - "Powered By" stores may not have every gateway;
@@ -108,7 +108,7 @@ All four are sections of the control panel's own Settings list (`bigcommerce/str
 
 ## Corrections after the review (the coordinator, 30 October 2026)
 
-The review (`held/review-H.md`, parts R1 to R3) and the coordinator's rulings (`held/review-H-rulings.md`) corrected this batch. 156 verdicts were applied as they stand, with the review's own values; the coordinator's hand pass did the rest. Line numbers below are the review's, at `ff50bbee`.
+The review ([`held/review-H.md`](../review-H.md), parts R1 to R3) and the coordinator's rulings ([`held/review-H-rulings.md`](../review-H-rulings.md)) corrected this batch. 156 verdicts were applied as they stand, with the review's own values; the coordinator's hand pass did the rest. Line numbers below are the review's, at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea).
 - **`own-service`:** the 16 Feedonomics card lines (2 to 9, 14 to 21). The terms page names Feedonomics Holdings, LLC among Commerce's affiliates and subsidiaries (M-1). Feedonomics is no filler; each card's channel is.
 - **`core`:** the 44 gateway rows of tables 1 and 3, the platform's own integrations (M-4), and Amazon Pay's wallet line, set up in Settings › Payments.
 - **`shows`:** BigCommerce Payments' row: a product named with the platform's brand names no maker.
@@ -131,8 +131,8 @@ The review (`held/review-H.md`, parts R1 to R3) and the coordinator's rulings (`
 
 ## Amended into the model (the coordinator, 30 October 2026)
 
-`held_amend.py apply --platform bigcommerce` wrote this batch's corrected placements: 193 evidence rows for 76 cells in 8 parts, after the coordinator decided its new things (`held/new.tsv`):
-- Display, Share and URL structure are capabilities made in `parts/E-amend` (CM-SFR-015, CM-SFR-016, CM-CNT-010);
+`held_amend.py apply --platform bigcommerce` wrote this batch's corrected placements: 193 evidence rows for 76 cells in 8 parts, after the coordinator decided its new things ([`held/new.tsv`](../new.tsv)):
+- Display, Share and URL structure are capabilities made in [`parts/E-amend`](../../parts/E-amend) (CM-SFR-015, CM-SFR-016, CM-CNT-010);
 - Extensions and Professional Services are out: no place of their own, and their rows stay on CM-ACC-002.
 
 Four cells were then edited by the coordinator from the review (R1) and the rulings M-1 and M-2:

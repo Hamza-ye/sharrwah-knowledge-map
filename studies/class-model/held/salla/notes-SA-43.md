@@ -1,7 +1,7 @@
 # Held pass, Salla, batch SA-43: notes
 
 100 entries (effort high), evidence at observed-sa@b0bd0b163. Entry numbers below are the batch's order (`held_entries.py show --platform salla --batch SA-43`).
-- **All 100 are `portal-menu-definitions`, `ui-partners-portal-layout@prod`:** `items.jsonl` lines 10 to 109, the rest of the other bundle's menu. Entry n is line n + 9 (position n + 8). The same item's permission row is SA-31's entry n + 23 (`derived/permission-gates.tsv`, line n + 231).
+- **All 100 are `portal-menu-definitions`, `ui-partners-portal-layout@prod`:** `items.jsonl` lines 10 to 109, the rest of the other bundle's menu. Entry n is line n + 9 (position n + 8). The same item's permission row is SA-31's entry n + 23 ([`derived/permission-gates.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/derived/permission-gates.tsv), line n + 231).
   - 1 to 45: the admin's menu (array `Li`), positions 9 to 53, from Apps Requests to the admin's Help Center and its Categories;
   - 46 to 100: the partner's menu (function `Oe`), positions 54 to 108, from Dashboard to Support.
 - **Each item's twin in layout-mf** is SA-42's (its entries 28 to 72 for the admin's items, and 18, 19 and 73 to 121 for the partner's), but for the partner's Domains and its three items (90 to 93 here, layout-mf's lines 90 to 93), which have no entries in layout-mf, since the concern map cites them (SA-S-5116, SA-S-5117, SA-S-5153, SA-S-5154).
@@ -30,11 +30,11 @@
 ## Sources read
 
 - **The brief and what it names:**
-  - `H-held.md`;
+  - [`H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md);
   - the evidence map;
   - B-extent's "Cells and evidence" and "Conventions from the dry run";
-  - the coordinator's rulings, `held/review-H-rulings.md`, to its last section (the ruling after SA-19).
-- **observed-sa's guides:** `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`; the register's rows for `portal-menu-definitions` and `portal-private-settings`; `index/ledger-summary.tsv` and `index/ledger/portal-app.tsv`.
+  - the coordinator's rulings, [`held/review-H-rulings.md`](../review-H-rulings.md), to its last section (the ruling after SA-19).
+- **observed-sa's guides:** [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md); the register's rows for `portal-menu-definitions` and `portal-private-settings`; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger-summary.tsv) and [`index/ledger/portal-app.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger/portal-app.tsv).
 - **The structure:** `show --meta` (it prints layout-mf's descriptive keys), so also `ui-partners-portal-layout@prod/meta.json`; the selection row (`where`, the note "the items not cited").
 - **The batches before mine:**
   - SA-42's notes (M1 to M13 and the coordinator's check) and its placements: the twins' lines, and its lines 151 to 159 for this bundle's first nine items;
@@ -47,8 +47,8 @@
   - a check that every item's words are the `Ii`/`Oi` strings for its key (all 100 agree) and that every word key, permission constant and feature constant is used by an item (all are);
   - `layout-mf@prod/items.jsonl` for each twin's title and route.
 - **The partner's features**, for the addresses the code chooses (M7):
-  - 8 October: `structures/salla/portal-private-settings/partner@en/source.json`, 68 features;
-  - 28 October: `raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`, 74 features (the evidence map; the ruling after SA-44).
+  - 8 October: [`structures/salla/portal-private-settings/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-private-settings/partner@en/source.json), 68 features;
+  - 28 October: [`raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json), 74 features (the evidence map; the ruling after SA-44).
 
   Both hold `temp-affiliates-profile` and `temp-affiliates-products`. Only the later holds `temp-services-redesign` and `temp-influencer-redesign`. Neither holds `temp-home-page`, `temp-ready-stores`, `temp-payments-billing`, `temp-unified-reviews-page` or `domain-purchase`.
 - **The model:**
@@ -59,7 +59,7 @@
   - `caps --terms` for narrower things the entries name: app review, service review, partner review, chat, conversation, محادث, domain transfer, domain assignment, التنازل, theme trial, trial, تجريبي, custom marketing, app store ad, marketing block.
 
   No search found a capability the earlier lines hadn't. CM-SUP-004 (Salla Chat) is a homonym for Chats (95).
-- The concern map's citations of `portal-menu-definitions` (`studies/concern-map/platforms/salla/citations.tsv`, lines 2945, 2946, 2982 and 2983), to confirm the four statements on layout-mf's Domains.
+- The concern map's citations of `portal-menu-definitions` ([`studies/concern-map/platforms/salla/citations.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a9f5e77cab3f45ff3751fbddaf8cb3dd62ab93af/studies/concern-map/platforms/salla/citations.tsv?plain=1#L2945), lines 2945, 2946, 2982 and 2983), to confirm the four statements on layout-mf's Domains.
 
 I read no run step. The one answer I read is the partner's features of 28 October, above.
 
@@ -185,7 +185,7 @@ Searched again: VIP; الشركاء الـVIP; app transfer; ownership transfer;
   - `Pt(Oe(u),{features:u,permissions:d??[],isAdmin:g})` (offset 97430) filters it, as SA-31 noted.
 
   The code around them isn't among the held declarations. It would say whether a group with no permission shows when any child is permitted (SA-31's R2), and how the admin's array `Li` is shown.
-- **Two redesign features of 28 October that no structure holds:** `temp-influencer-campaign-redesign` and `temp-service-orders-redesign` are in the partner's later answer (`raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`), not in the 8 October structure, and no item of this bundle (0.134.0) names them.
+- **Two redesign features of 28 October that no structure holds:** `temp-influencer-campaign-redesign` and `temp-service-orders-redesign` are in the partner's later answer ([`raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json)), not in the 8 October structure, and no item of this bundle (0.134.0) names them.
   - They are leads for which campaign-orders and service-orders pages a later portal shows. The other redesign features no item names (`temp-affiliate-marketplace`, `temp-affiliates-store-details`, `temp-affiliates-opportunity-creation`, `temp-account-settings-redesign`) are in the 8 October structure, which SA-44 placed.
   - The register says the 9 October bundles, layout-mf v0.0.344 and ui-partners-portal-layout 0.137.0, aren't held.
 

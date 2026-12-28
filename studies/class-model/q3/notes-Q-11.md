@@ -74,7 +74,7 @@ Some readings here can be argued:
 ## Problems with the brief or the scripts, for the coordinator before the other twelve batches
 
 1. **`search` and `outscope` split `--terms` on `;` only, and a comma list silently finds nothing.** My first search, `--terms "tip,tipping,tips"`, printed "0 statements … match". The same terms separated by `;` found `SH-I-2109`. Neither the brief nor `--help` says the separator. An agent who uses commas will call a held thing "not held". Document `;` in the brief and in the help, or split on commas too.
-2. **`class_slice.py model` doesn't print the cells' readings.** The first brief said it did. Before the revision, I looked once at the `reading` column of `merged/cells.tsv` for `CM-PAY-020`. The revised brief points to `land_points.py cell` instead, and I used it to confirm two cells, `CM-PAY-029@salla` and `CM-ORD-015@shopify`. This is settled by the revision.
+2. **`class_slice.py model` doesn't print the cells' readings.** The first brief said it did. Before the revision, I looked once at the `reading` column of [`merged/cells.tsv`](../merged/cells.tsv) for `CM-PAY-020`. The revised brief points to `land_points.py cell` instead, and I used it to confirm two cells, `CM-PAY-029@salla` and `CM-ORD-015@shopify`. This is settled by the revision.
 3. **`q3.py slice` for payment rows lists only the PAY area.** Its "elsewhere" leads, chosen by rarer words, missed most of what answers these rows:
    - `CM-INV-008` (stock held for unpaid orders) never appeared;
    - `CM-SEL-005` (pre-orders) didn't appear for PAY-05;

@@ -1,6 +1,6 @@
 # Q3's rows scored again against the domain's records
 
-**What this is.** The check that the domain's records are done asks for (`studies/class-model/briefs/DR-domain-design.md`, section 10; `reports/domain-foundation.md`, section 8, "Comprehension"): how many of Q3's 260 rows the domain's merged rows now answer with their *how* and evidence. Each row's scores are in [`domain-rescore.tsv`](domain-rescore.tsv), beside its earlier result. Every score is a reading, and its `why` names the rows it rests on.
+**What this is.** The check that the domain's records are done asks for ([`studies/class-model/briefs/DR-domain-design.md`](../briefs/DR-domain-design.md#10-done-when), section 10; [`reports/domain-foundation.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/reports/domain-foundation.md), section 8, "Comprehension"): how many of Q3's 260 rows the domain's merged rows now answer with their *how* and evidence. Each row's scores are in [`domain-rescore.tsv`](domain-rescore.tsv), beside its earlier result. Every score is a reading, and its `why` names the rows it rests on.
 
 Two scores are kept, so both counts can be read:
 - **`matched_only`:** each row read against the records whose `cap_ids` meet its capabilities. This is a floor.
@@ -8,11 +8,11 @@ Two scores are kept, so both counts can be read:
 
 ## What was read, at which commit
 
-All at `06fe4449` (branch `capability-map`, "Merged after the store's two gaps").
-- **Q3's rows:** the 14 batch files `check-Q-01.tsv` to `check-Q-14.tsv` (260 rows), read for `set`, `row_id`, `result`, `rest` and `cap_ids`. The questions' text is from `rows.tsv`, which holds each row's id, `needed_by` and question. The Knowledge Map's 179 come from `studies/class-model/seed/km-questions.tsv` (the seed at `e4d5cee`; `seed/README.md`). The 81 payment rows are read only through `rows.tsv` (`briefs/Q3-check.md`: the rows' original files are not opened).
-- **The domain's merged rows:** `studies/class-model/domain/records.tsv` (51 records), with their `fields`, `states`, `events`, `extensions`, `settings`, `rules` and `actors` (1,908 rows, each with its merged `status`), and `qualities.tsv` (67 rows, which carry no status).
-- **The capabilities' names,** for the gaps: `studies/class-model/merged/capabilities.tsv`.
-- **What "answer with their *how* and evidence" means:** `reports/domain-foundation.md`, section 8. A row's status is the one `method/domain_merge.py` computed (`DR-domain-design.md`, section 3).
+All at [`06fe4449`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/06fe444959050615bc86a39bc3703a25c2ed9ee9) (branch `capability-map`, "Merged after the store's two gaps").
+- **Q3's rows:** the 14 batch files [`check-Q-01.tsv`](check-Q-01.tsv) to [`check-Q-14.tsv`](check-Q-14.tsv) (260 rows), read for `set`, `row_id`, `result`, `rest` and `cap_ids`. The questions' text is from [`rows.tsv`](rows.tsv), which holds each row's id, `needed_by` and question. The Knowledge Map's 179 come from [`studies/class-model/seed/km-questions.tsv`](../seed/km-questions.tsv) (the seed at [`e4d5cee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e4d5cee3aaea9a12b3e27c1e641075a01d88052c); [`seed/README.md`](../seed/README.md)). The 81 payment rows are read only through [`rows.tsv`](rows.tsv) ([`briefs/Q3-check.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/Q3-check.md): the rows' original files are not opened).
+- **The domain's merged rows:** [`studies/class-model/domain/records.tsv`](../domain/records.tsv) (51 records), with their `fields`, `states`, `events`, `extensions`, `settings`, `rules` and `actors` (1,908 rows, each with its merged `status`), and `qualities.tsv` (67 rows, which carry no status).
+- **The capabilities' names,** for the gaps: [`studies/class-model/merged/capabilities.tsv`](../merged/capabilities.tsv).
+- **What "answer with their *how* and evidence" means:** [`reports/domain-foundation.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/reports/domain-foundation.md), section 8. A row's status is the one [`method/domain_merge.py`](../../../method/domain_merge.py) computed ([`DR-domain-design.md`](../briefs/DR-domain-design.md#3-what-a-row-holds), section 3).
 
 ## How each row was scored
 
@@ -25,7 +25,7 @@ All at `06fe4449` (branch `capability-map`, "Merged after the store's two gaps")
 4. **Qualities** hold one platform's commitment, bound or data keeping, and carry no status. They are named where they add to a row's *how*, and never make a row `answered`.
 5. **Checked by script** (in the scratchpad): every id a row names exists and has the status its `why` states. In `matched_only`, every id belongs to a record the row meets. For each cap_ids gap, the record's `cap_ids` lack the capability, the row names it, and each item cited is on that record.
 
-**The earlier result and the new one measure different things.** Q3's `covered` meant a capability exists for everything the row asks; its detail (states, fields, rules) was left to "the model's detail at that area" (`briefs/Q3-check.md`, step 1). The domain's records are that detail. So `covered` → `partly` isn't a loss: the capability is still there; the domain holds only part of its *how*, or holds it only in `open` rows.
+**The earlier result and the new one measure different things.** Q3's `covered` meant a capability exists for everything the row asks; its detail (states, fields, rules) was left to "the model's detail at that area" ([`briefs/Q3-check.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/Q3-check.md), step 1). The domain's records are that detail. So `covered` → `partly` isn't a loss: the capability is still there; the domain holds only part of its *how*, or holds it only in `open` rows.
 
 ## The counts
 
@@ -175,7 +175,7 @@ There are 51 gaps on 25 records. 23 rest on at least one row with a status other
 
 - **The search of all rows is by terms.** A row worded unlike any term searched may be missed. The search reached every row's own words, an actor's action, and the qualities, but not the platforms' cells or the evidence keys.
 - **A judgement call on the boundary.** Where a question lists many examples, whether the held part is its central *how* is a reading. The boundary cases, named in `why`, are PLN-01, PLN-03, CHN-01, APP-02 and APP-03 (scored `answered`), and STF-01, CAT-03, ACC-04 and PAY-09 (scored `partly`). Among the 27 moved rows, ANL-01's metrics are fields on records, not reports, and MKT-04 and POS-01 rest on channel rows whose kind is BigCommerce's or WooCommerce's: both readings are marked in their gaps.
-- **Rows that ask a choice.** Some rows ask what Sharrwah should do (APP-06, PAY-41, PAY-49, PAY-50; the single source of truth in PAY-35). The domain holds what the platforms do, never a product's choice (`DR-domain-design.md`, section 3). Those rows were scored on what the platforms do, and `why` says the choice isn't the domain's.
+- **Rows that ask a choice.** Some rows ask what Sharrwah should do (APP-06, PAY-41, PAY-49, PAY-50; the single source of truth in PAY-35). The domain holds what the platforms do, never a product's choice ([`DR-domain-design.md`](../briefs/DR-domain-design.md#3-what-a-row-holds), section 3). Those rows were scored on what the platforms do, and `why` says the choice isn't the domain's.
 - **Payloads aren't rows.** CAT-05 and ORD-07 ask for events' payloads. An event row names its topics and delivery terms, not the payload's fields, so payloads count as not held.
 - **PAY-36's test gateway has no gap to record:** no capability the row names is a test mode, which Q3 found as a held candidate miss.
 - **Nothing was left unscored:** all 260 rows have both scores.

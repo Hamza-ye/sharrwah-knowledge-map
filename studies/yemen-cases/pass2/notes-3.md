@@ -2,12 +2,12 @@
 
 ## What was done
 
-- 637 rows in 166 groups, each with one line in `states-3.tsv`. `holds`: 630 held, 2 ended, 5 proposed. `now` is empty on every row: no source in this range gives an earlier and a current state for one place at the same date.
+- 637 rows in 166 groups, each with one line in [`states-3.tsv`](states-3.tsv). `holds`: 630 held, 2 ended, 5 proposed. `now` is empty on every row: no source in this range gives an earlier and a current state for one place at the same date.
 - 74 groups have more than one label among their held and ended rows.
 - No row is placed `across Yemen`. The sources that say "all governorates", "all regions of Yemen", "anywhere in Yemen" or "all Yemeni cities" are describing one party's own service: Procorners, Wagbat, Yes Media, Awsan, Perfume Garden, Taiseer, Floosak, Cash and Hasseb. Those rows take the party's service.
-- 22 services were added in `places-3.tsv`, each grouped with itself:
+- 22 services were added in [`places-3.tsv`](places-3.tsv), each grouped with itself:
   - 16 products, under the brief's product rule: M Floos, Hasseb, Kuraimi Jawal, E-Pay and Kuraimi Pluto Debit (Kuraimi); Mobile Money and Mobile Money Business (CAC Bank); Shamil Money; Yemen Wallet (Yemen Post); Cash Mughtarib and Cash Pay (Cash e-wallet); National Wallet, e-payment gateway and e-invoicing (MEPS Yemen); e-sadad (Yemen Telecom); OnTime (Quality Connect).
-  - 6 parties not in `places.tsv`: Taiseer, WeNet, jeeey, Torod, Talqa and Market Yemen.
+  - 6 parties not in [`places.tsv`](../places.tsv): Taiseer, WeNet, jeeey, Torod, Talqa and Market Yemen.
 - Evidence opened: `runs/20261010T050304Z-cited-sources/items/154-sanaacenter.org/text.txt`, to find out who issued Circular No. 11 of 2014 and the context of YQ-E206. Line 516 says "the CBY issued Circular No. 11 of 2014" in late 2014, without a seat, so YQ-E191, YQ-E218, YQ-E219, YQ-E113, YQ-E175 and YQ-E203 take `Central Bank of Yemen's area`. YQ-E206 is a general description and stays at `place not stated`.
 
 ## Placement choices
@@ -79,5 +79,5 @@
 
 ## Problems with the brief
 
-- The product rule makes `<product> (<party>)'s service` places. It doesn't say which party name to use when `places.tsv` names the party by a brand, such as "Cash e-wallet" for Tamkeen. I used the name `places.tsv` uses.
+- The product rule makes `<product> (<party>)'s service` places. It doesn't say which party name to use when [`places.tsv`](../places.tsv) names the party by a brand, such as "Cash e-wallet" for Tamkeen. I used the name [`places.tsv`](../places.tsv) uses.
 - The brief gives no rule for a state that is held in part and announced in part. Quality Connect's On Time delivers food and has announced "anything at any time" as coming soon. I recorded it as `held` for what is offered.

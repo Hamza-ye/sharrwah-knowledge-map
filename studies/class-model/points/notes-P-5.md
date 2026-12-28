@@ -34,7 +34,7 @@ Outcome of the draft: **10 landed, 4 with conflicts** (S02-VP-43, S02-VP-44, S02
 
 1. **S02-VP-43: `count` (rows: S02-E1, model). WooCommerce, CM-MKS-008.**
    - The subject's side:
-     - S02-WC-423 is WooCommerce 11.2.1's own code. Its citation S02-WC-C524 is `includes/emails/class-wc-email.php`, line 427, `WC_Email::setup_locale()`: "Set the locale to the store locale for customer emails to make sure emails are in the store language."
+     - S02-WC-423 is WooCommerce 11.2.1's own code. Its citation S02-WC-C524 is [`includes/emails/class-wc-email.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/emails/class-wc-email.php#L427), line 427, `WC_Email::setup_locale()`: "Set the locale to the store locale for customer emails to make sure emails are in the store language."
      - S02-WC-325: "the shop displays in your locale if the language file exists".
      - Both show built-in behaviour, which the model's rules place `core`.
    - The model's side: the WooCommerce cell is none-held. Its reading says the site's language is WordPress's, "no statement held says so".
@@ -86,7 +86,7 @@ S02-M2 (moved to S-04) says each provider "converts" buyers' currencies. The cel
 
 ## Slot fillers and third parties the subject names that `cell` doesn't list
 
-All the landing capabilities are of the kind `class` (merged/kinds.tsv). The ones with `outside` cells are CM-MKS-003 (Shopify), CM-MKS-004 (WooCommerce), CM-MKS-006 (Shopify) and CM-MKS-007 (BigCommerce). Each item below is a lead, not a conflict:
+All the landing capabilities are of the kind `class` ([merged/kinds.tsv](../merged/kinds.tsv)). The ones with `outside` cells are CM-MKS-003 (Shopify), CM-MKS-004 (WooCommerce), CM-MKS-006 (Shopify) and CM-MKS-007 (BigCommerce). Each item below is a lead, not a conflict:
 - **CM-MKS-003, Shopify.** Global-e is listed as the merchant of record and tax registrant. The subject adds a role: Global-e's pricing configurations "can only be edited by Global-e" (S02-SH-290, `GLOBAL_E_PRICING_STRATEGY_NOT_PERMITTED`). The subject's S02-SH-498, S02-SH-526, S02-SH-537 and S02-SH-538 show Managed Markets restricting and hiding products by destination country, which the cell doesn't hold.
 - **CM-MKS-007.** Stripe (Adaptive Pricing) is listed for BigCommerce. The subject names no other converter. Zid's "partners" are placed `extension-point` (ZD-C-050/boundary/ZD-S-0812), and its gateway is unnamed.
 - **CM-MKS-008, BigCommerce.** PayPal (S02-BC-287), not listed. See conflicts 2 and 3.
@@ -97,5 +97,5 @@ All the landing capabilities are of the kind `class` (merged/kinds.tsv). The one
 
 - `reach` for "who sets" points. The brief defines reach by the point's thing. I read a setter as held through the configuration, so every "who sets" point here is `capability`, including S02-VP-42, whose pair S02-VP-41 is cross-cutting. The coordinator may prefer to give a pair one reach.
 - I added a capability for each platform whose answer sits in one of its own. The brief allows this ("Add another only where the platforms answer the question in different capabilities"), but it leaves S02-VP-47 with seven capabilities. If the coordinator prefers the main one alone, CM-B2B-003 is the main one, and the conflicts don't change.
-- To match the file format, I read the header and first row of `P-4.tsv`, which the brief doesn't name. I read nothing else of it, and I wrote nothing to batch P-4's files.
+- To match the file format, I read the header and first row of [`P-4.tsv`](P-4.tsv), which the brief doesn't name. I read nothing else of it, and I wrote nothing to batch P-4's files.
 - No script problem. `check --batch P-5` ends: `# 14 points in P-5, 0 problems`.

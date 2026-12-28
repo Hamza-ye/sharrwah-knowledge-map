@@ -1,6 +1,6 @@
 # SH-85: notes (Shopify, `notification-templates`, 80 entries)
 
-**What the batch is.** The structure's two pages, Settings > Notifications > Customer notifications and > Staff notifications, on fake-demo-sharrwah (run `20261007T102602Z-journey-notifications`, steps 1 and 2; observed-sh at `3cae5171c`). The batch holds the items the concern map doesn't cite: each template's line ('Sent when …'), the groups' buttons, the page's frame, the Shopify Messaging card, Remarketing with Shop and the staff page's recipients. The templates' names (the listitems' links) and the headings are the concern map's inventory entries (SH-I-1998 to SH-I-2065). Rule 1 reads each line with its listitem's link and its group, so each reading names its template. No batch had placed this structure before.
+**What the batch is.** The structure's two pages, Settings > Notifications > Customer notifications and > Staff notifications, on fake-demo-sharrwah (run [`20261007T102602Z-journey-notifications`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T102602Z-journey-notifications), steps 1 and 2; observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4)). The batch holds the items the concern map doesn't cite: each template's line ('Sent when …'), the groups' buttons, the page's frame, the Shopify Messaging card, Remarketing with Shop and the staff page's recipients. The templates' names (the listitems' links) and the headings are the concern map's inventory entries (SH-I-1998 to SH-I-2065). Rule 1 reads each line with its listitem's link and its group, so each reading names its template. No batch had placed this structure before.
 
 ## Rules set by this batch (R85.n), for the coordinator to check
 
@@ -129,8 +129,8 @@ So the structure holds the templates and their lines, but not which are turned o
 
 ## What the run steps state that no entry holds (for the second stage)
 
-- `raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt`, lines 63 to 173: the checkboxes listed above. They show which customer notifications the merchant can turn off: local delivery, tracking updates, the double opt-in and Shop's reminders. The others show none.
-- `…/steps/002.text.txt`, after each staff notification: '[x]', so each staff notification can be turned off.
+- [`raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T102602Z-journey-notifications/steps/001.text.txt#L63-L173), lines 63 to 173: the checkboxes listed above. They show which customer notifications the merchant can turn off: local delivery, tracking updates, the double opt-in and Shop's reminders. The others show none.
+- [`…/steps/002.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T102602Z-journey-notifications/steps/002.text.txt), after each staff notification: '[x]', so each staff notification can be turned off.
 - `notification-template-previews`, the same run's steps 8 to 55, not selected. These would settle:
   - whether Order invoice and Draft order invoice carry a link to pay (CM-PAY-032 holds nothing on Shopify; its note, U-018);
   - what New change request is about (returns or edits);

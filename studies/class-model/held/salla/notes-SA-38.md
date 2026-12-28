@@ -24,21 +24,21 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 Supports: 30 `core`, 79 `extension-point`, 4 `shows`. No `own-service` or `outside`, no filler, no quality.
 
 **Sources read:** the brief and what it names, and before the entries:
-- SA-34's to SA-37's notes, with each coordinator's check, and their placements for the same paths, which I read through `entries.tsv`;
-- observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `portal-app-routes` and `portal-apps`, `index/ledger-summary.tsv`;
+- SA-34's to SA-37's notes, with each coordinator's check, and their placements for the same paths, which I read through [`entries.tsv`](entries.tsv);
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), the register's rows for `portal-app-routes` and `portal-apps`, [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger-summary.tsv);
 - the selection row, and `show --meta`.
 
 Then, to clarify the routes only:
 - **the bundles above,** once each, for the route arrays, their guards and features (layout-mf's `io` and `Wi`; ui-partners-portal-affiliate's `Mt`, its route constants and its wrapper `dl`; the login app's `le`, `Ds`, `p0` and `x0`);
 - **partners-mf's bundle @1510962,** for its locale on the App Details Builder and the Service Workers;
 - **for the meaning of the apps' sub-pages:** four chunks of ui-partners-portal-apps in chunks2, @791855 (BuilderEditor), @796629 (BuilderHome), @822308 (the service workers' editor) and @866710 (the snippet editor);
-- **the registry,** `structures/salla/portal-apps/prod/items.jsonl`. I tested each pattern on each path, with its parameters replaced by a number;
-- **the React menu,** `structures/salla/portal-menu-definitions/ui-partners-portal-layout@prod/items.jsonl`, for the partner's groups Affiliates, Influencer and Marketing Tools, the agency items, and the admin's group Affiliater, in English and Arabic;
-- **the partner account:** `portal-me/partner@en/source.json` (type person, `is_admin` false, its permissions) and `portal-private-settings/partner@en/items.jsonl` (its 68 features);
+- **the registry,** [`structures/salla/portal-apps/prod/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-apps/prod/items.jsonl). I tested each pattern on each path, with its parameters replaced by a number;
+- **the React menu,** [`structures/salla/portal-menu-definitions/ui-partners-portal-layout@prod/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-menu-definitions/ui-partners-portal-layout@prod/items.jsonl), for the partner's groups Affiliates, Influencer and Marketing Tools, the agency items, and the admin's group Affiliater, in English and Arabic;
+- **the partner account:** [`portal-me/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-me/partner@en/source.json) (type person, `is_admin` false, its permissions) and [`portal-private-settings/partner@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-private-settings/partner@en/items.jsonl) (its 68 features);
 - **the sweeps the ledger joins to these apps:**
-  - `20261008T124250Z-sweep-partner-portal-en`, steps 012 to 017, 019, 020, 031, 039, 040, 043;
-  - `20261008T145200Z-sweep-partner-portal-routes-en`, steps 002, 003, 006 to 008, 033 to 035, 042, 048, 054 to 058, 061;
-  - the app page `20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt` (`/apps/list/1080110626`).
+  - [`20261008T124250Z-sweep-partner-portal-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T124250Z-sweep-partner-portal-en), steps 012 to 017, 019, 020, 031, 039, 040, 043;
+  - [`20261008T145200Z-sweep-partner-portal-routes-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T145200Z-sweep-partner-portal-routes-en), steps 002, 003, 006 to 008, 033 to 035, 042, 048, 054 to 058, 061;
+  - the app page [`20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt) (`/apps/list/1080110626`).
 
 `show --code 600` printed each entry's items and code. Entries 62 to 70 and 79 printed no code: they are child routes, which I read in their parent's array (items.jsonl positions 692 to 711, 805 to 807).
 
@@ -82,7 +82,7 @@ None. Every entry's thing is a capability the cells already hold.
 
 The two sub-pages no batch had placed were searched first, with `class_slice.py caps --terms "service worker; service-workers; app function; snippet; builder; app blocks; store builder; apps_store_builder"`:
 - **Builder** (66, `/apps/:appId/builder/block/:blockId`): partners-mf's locale has 'App Details Builder' and 'Customize your App details view for the merchants via the builder' (@1510962). The route's own chunks offer 'builder.home.add_component' and blocks. CM-APP-002's cell holds the App API's folder App Details Builder, so the entry goes there, `extension-point`.
-- **Service Workers** (68): the app page says “Use Service Workers to create Custom Logic that works on Merchant's Store.” (`20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt`, line 87). The editor's files are named 'service-worker.js' and 'serviceworker.js' (@822308). I read it as code the app adds to the storefront, so CM-SFR-004, `extension-point`. No capability is named for service workers.
+- **Service Workers** (68): the app page says “Use Service Workers to create Custom Logic that works on Merchant's Store.” ([`20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T003855Z-journey-portal-app-pages-en/steps/016.text.txt#L87), line 87). The editor's files are named 'service-worker.js' and 'serviceworker.js' (@822308). I read it as code the app adds to the storefront, so CM-SFR-004, `extension-point`. No capability is named for service workers.
 
 ## Entries I couldn't tell, and what would settle each
 
@@ -144,7 +144,7 @@ The checker's last line, for SA-38: `81 of 81 entries placed; 0 problems`.
 
 ## The coordinator's check (31 October 2026, after the batch)
 
-- **`show` now finds a child route's items.** An entry under a parent renders as `…; parent: <its path>`, and `show` had read the parent into the path, so it printed nothing for entries 62 to 70 and 79. It also listed, under an entry with no parent, the items of entries that have one, as SA-14's notes found. `show` now keys each item by its app, path and parent's path, and every one of the 1,321 route entries finds its items (`method/held_entries.py`). The lines it had misled agree with the earlier batches', as the notes on SA-14 and here say, so none changes.
+- **`show` now finds a child route's items.** An entry under a parent renders as `…; parent: <its path>`, and `show` had read the parent into the path, so it printed nothing for entries 62 to 70 and 79. It also listed, under an entry with no parent, the items of entries that have one, as SA-14's notes found. `show` now keys each item by its app, path and parent's path, and every one of the 1,321 route entries finds its items ([`method/held_entries.py`](../../../../method/held_entries.py)). The lines it had misled agree with the earlier batches', as the notes on SA-14 and here say, so none changes.
 - **The breadcrumb events (80, 81) stand** on the Affiliate Marketplace's cells. A page that announces its own address and title is placed where its page goes, as SA-7's rule 4 places breadcrumb labels with their routes. They are not SA-9's cookie objects.
 - **13 of ui-partners-portal-affiliate's 18 routes have no entry:** the extractor left their paths, constants in the same file, unresolved. The sweep's affiliate pages (steps 013 and 020) are placed here, so their things are held. The rest is a lead for the second stage, not a capture: the bundle is held, and only the extractor's reading is short.
 - **The other lines stand,** by SA-34's to SA-37's rules, with layout-mf's features as scope.

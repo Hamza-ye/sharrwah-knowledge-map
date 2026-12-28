@@ -1,14 +1,14 @@
 # SH-34: Shopify's merchant changelog, posts 1 to 130 (notes)
 
-**The batch:** platform `shopify`, batch `SH-34`, effort `high`. Its 130 entries are the first 130 posts of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 1 to 130 (positions 0 to 129), at observed-sh `3cae5171c`. They are dated 6 October 2026 back to 28 April 2026, and all come from the run `20261007T071251Z-published-changelog-posts`.
+**The batch:** platform `shopify`, batch `SH-34`, effort `high`. Its 130 entries are the first 130 posts of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L1-L130), lines 1 to 130 (positions 0 to 129), at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They are dated 6 October 2026 back to 28 April 2026, and all come from the run [`20261007T071251Z-published-changelog-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T071251Z-published-changelog-posts).
 
 **No batch had placed this structure before this one.** No placements of `merchant-changelog` existed. `held_entries.py earlier` printed no line for any key of the batch, at the start and again at the end, when SH-8's placements had appeared. So the rules below were made here. SH-35 to SH-46 hold the rest of the structure (about 1,500 posts, since 2018), and these rules are written for them.
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, its `REGISTER.tsv` row for `shopify/merchant-changelog` and its ledger summary;
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), its `REGISTER.tsv` row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog) and its ledger summary;
 - `show --meta`;
-- `selection.tsv`'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
+- [`selection.tsv`](../selection.tsv)'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
 - `@posts/meta.json`;
 - B-extent's "Cells and evidence" and its conventions;
 - the coordinator's rulings, again at the end of the batch.
@@ -150,7 +150,7 @@ Not qualities: example values (a 14-day window for seasonal items), counts of cu
 - **The post:** 'We’ve released improved support for 3 right-to-left languages (Arabic, Urdu, and Hebrew) in both Admin and Storefronts', and 'Display language is determined based on the user’s device settings, if available'. The storefront side is CM-MKS-008's, its own line.
 - **A place of its own:** none in the post. It names no setting or route for the admin's language, so the line is `shows`. The user's language preference would be its place, and this batch doesn't hold it.
 - **Proposed:** domain A, area ACC, parent CM-ACC-001 (the merchant's account), or no parent.
-- **Its name in each language:** English, Admin languages, display language. The post names Arabic but gives no Arabic term. Shopify's admin in Arabic isn't held (`docs/GAPS.md`: 'Admin in Arabic … Decided with the founder when it is reached').
+- **Its name in each language:** English, Admin languages, display language. The post names Arabic but gives no Arabic term. Shopify's admin in Arabic isn't held ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md): 'Admin in Arabic … Decided with the founder when it is reached').
 - **The terms I searched** (`caps --terms`): admin language, display language, right-to-left, RTL, language of the admin, user language, preferred language, dashboard language, interface language, لغة, locale. The only hits were CM-MKS-008 (store languages), CM-MKS-006, CM-NTF-001 and CM-PLN-004, none of them the admin's own language.
 - **The checker's NOTE** lists the entry's leads. I read each: CM-CNT-002 (by 'merchant-owned'), CM-CNT-003 (content, pages), CM-CUS-010 (customer accounts), CM-LOY-008 and CM-INV-010 (by name). None is the admin's language.
 - **A lead for Sharrwah's subjects:** the admin in Arabic, right to left, released on 2 October 2026 by this post.
@@ -199,7 +199,7 @@ Not qualities: example values (a 14-day window for seasonal items), counts of cu
 
 1. **SH-E-b3afcfc9, a new look for the admin.** Its own thing is the whole admin's look and frame: color, type, spacing, icons, and search, notifications and the store picker in the side navigation. No capability holds it. Only Sidekick's move to 'a floating chat at the bottom of every page' takes a line, on CM-AIA-002. To settle: the coordinator decides whether the admin's own look or navigation is ever a capability. The ruling after SA-21 says the class holds none.
 2. **SH-E-1c31a003, the Developer Dashboard's logs for custom apps.** It is on CM-APP-009 and CM-PTN-001; CM-PTN-001's cell cites the Partner Dashboard's item Dev dashboard (SH-I-2094). CM-DVT-001, developer tools, would fit as well. To settle: a held statement of what the Developer Dashboard is and whose it is, or the coordinator's choice between CM-PTN-001 and CM-DVT-001.
-3. **SH-E-9aa1c2ef, Checkout Blocks' address validation:** `core` on CM-CHK-005 (the CHANGES above). To settle: the maker of Checkout Blocks. Its listing, `apps.shopify.com/checkout-blocks`, is `not-attempted`. If a held statement names Shopify, the line is `own-service`. If the rule is shown to be an app's function, `extension-point`, as the cell is.
+3. **SH-E-9aa1c2ef, Checkout Blocks' address validation:** `core` on CM-CHK-005 (the CHANGES above). To settle: the maker of Checkout Blocks. Its listing, [`apps.shopify.com/checkout-blocks`](https://apps.shopify.com/checkout-blocks), is `not-attempted`. If a held statement names Shopify, the line is `own-service`. If the rule is shown to be an app's function, `extension-point`, as the cell is.
 4. **SH-E-ba79302c, 'product recommendations you curate':** CM-MKT-023, `core`. The capability's name is 'products the platform recommends'; these the merchant curates. The alternatives are `shows`, or no line, the recommendations being the account page's content. To settle: the coordinator's reading of CM-MKT-023.
 5. **SH-E-e0214acd, Italy's provinces:** CM-MKS-009, `core`, scope Italy. The brief makes 'one country's own values' `out`. I read the province names as Italy's values, the subjects', and Shopify's keeping a country's provinces, used in checkout and its address APIs, as CM-MKS-009's thing. The same holds for SH-E-861b8676's localized address fields, placed on CM-CUS-008 with the five countries as scope. To settle: the coordinator's reading of CM-MKS-009 against the market-data rule.
 6. **SH-E-3fc0ef0c, Brazil's CNPJ validation:** CM-TAX-005, a reading, a business's tax identifier validated as VAT numbers are, with Receita Federal as filler and Brazil as scope. Where the CNPJ is entered isn't stated beyond the area Checkout. The alternative is CM-CHK-001. To settle: the help page on Brazil's checkout identifiers, not read here.
@@ -219,39 +219,39 @@ Not qualities: example values (a 14-day window for seasonal items), counts of cu
   - Positions 305 to 1645 are the run of 30 October 2026: 29 October 2026 back to 3 August 2018, the posts not held before.
   - So the batches after this one hold the posts of 7 to 30 October 2026 (from position 305), after the ones from 2025 (positions 130 to 304). A batch that reads 'the latest' should know it.
 - **`show --meta` prints the feed's descriptive keys** (`changelog.shopify.com@feed`, 1,645 items), not those of `@posts`, which this structure is read under. `@posts/meta.json` gives 1,646 posts, all read, 1,279 with tags and 45 with media. Its `source.warc_records` lists each post's record.
-- **SH-E-36f98b81** (inventory-reports-now-show-on-hand-quantity) is held in the 7 October run, and the feed of 30 October no longer lists it (`structures/REGISTER.tsv`, `shopify/merchant-changelog`). Its line says so.
+- **SH-E-36f98b81** (inventory-reports-now-show-on-hand-quantity) is held in the 7 October run, and the feed of 30 October no longer lists it ([`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv), [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog)). Its line says so.
 - **The entries agree with the pages I read.** I read one page whole, entry 1's record at `@1170`. Its `post__content`, status tag 'New' and area 'Analytics' are the entry's. I didn't read the other 129 pages: the items' text is each page's `post__content`, by the extractor's shape.
 
 ## For the second stage: stated, or named in passing, and not placed
 
 - **Shopify service status shown in POS's connectivity screen** (SH-E-49f989d0: 'internet connection, Shopify service status, and hardware connection health'). CM-OPS-002, the service status page, holds nothing on Shopify. Named in a list, so no line.
 - **CM-ANL-005, smart analytics,** holds nothing, and Salla's is a link only. SH-E-25e3fb9b's daily insights ('Shopify's analytics insights are run daily…') would be read against it if Salla's were defined.
-- **The app listings that would give maker statements** for the branded apps the posts name. Their App Store listings are `not-attempted` in `index/ledger/sitemap--apps-shopify-sitemaps.tsv`: `apps.shopify.com/shopify-forms`, `shopify-messaging`, `flow`, `checkout-blocks` and `translate-and-adapt`. `collective` and `shop` are `captured`. They are exists-not-captured, for the coordinator to decide, since they would settle `core` against `own-service` for those apps' lines.
+- **The app listings that would give maker statements** for the branded apps the posts name. Their App Store listings are `not-attempted` in [`index/ledger/sitemap--apps-shopify-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/sitemap--apps-shopify-sitemaps.tsv): [`apps.shopify.com/shopify-forms`](https://apps.shopify.com/shopify-forms), `shopify-messaging`, `flow`, `checkout-blocks` and `translate-and-adapt`. `collective` and `shop` are `captured`. They are exists-not-captured, for the coordinator to decide, since they would settle `core` against `own-service` for those apps' lines.
 - **Named only as alternatives or in passing, undefined:**
   - Tax Platform (SH-E-2938709a: 'merchants using Shopify Tax or Tax Platform');
   - Stocky (SH-E-561b3073: 'if you moved off Stocky');
   - Campaign Autopilot's Microsoft Advertising account creation (SH-E-a4d34645);
   - the Translate & Adapt app (SH-E-946bf2fd).
-- **SH-E-15840b75 links a YouTube overview video.** Its subtitles and metadata are in `structures/shopify/embedded-videos/` (the register), not read here.
+- **SH-E-15840b75 links a YouTube overview video.** Its subtitles and metadata are in [`structures/shopify/embedded-videos/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/embedded-videos) (the register), not read here.
 - **Each post's Help Center link** (help.shopify.com/en/manual/…) describes its feature further: requirements, eligibility, plans. They aren't read by this pass.
 - **Places named in passing that no line takes:**
   - the Shopify app on the phone (SH-E-2e225666: 'from the Shopify app on your phone');
   - Tap to Pay and Shop Pay in the POS Editor (SH-E-1802a8e9);
   - the 'physical storefront' flag on a location (SH-E-bf44e39e);
   - Shopify Catalog (SH-E-c7698fdf, SH-E-2178ade3);
-  - the inventory counts route, which `docs/GAPS.md` lists behind beta `4d3efaac`. SH-E-92bd917a states stock counts released on 28 September 2026, with POS Pro.
+  - the inventory counts route, which [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) lists behind beta `4d3efaac`. SH-E-92bd917a states stock counts released on 28 September 2026, with POS Pro.
 
 ## Problems with the brief or the scripts
 
 1. **The checker refuses a second line of one entry on the same capability.** Rule 5's exception lets 'an entry [that] stands for several items whose conditions differ' give each line its own scope. A post that lists items with their own conditions (SH-E-0fd1fcfa's MobilePay, TWINT, BLIK and Przelewy24, each with its own countries) can't. I merged the four into one line, its scope the union of 31 countries and its fillers the four methods, which loses which method is offered where. The reading gives the count of countries for each.
 2. **The checker caps its NOTE lines** ('… and 4 more'). With 113 brand NOTEs, the four NOTEs past the cap, the first leads that hold nothing, showed only when I checked the batch in two halves; I rebuilt the full file after. The brand NOTE also fires on nearly every changelog post, since nearly every one names 'Shopify …'.
-3. **`show --meta` prints the feed label's keys for this structure,** not the keys of `@posts`, which `selection.tsv` reads.
+3. **`show --meta` prints the feed label's keys for this structure,** not the keys of `@posts`, which [`selection.tsv`](../selection.tsv) reads.
 4. **The brief's rule 4 reads differently from B-extent.** For a changelog post it says '`extension-point` where it names an app'. For an app named with the platform's brand and with no maker statement held (Shopify Forms, Shopify Messaging, Flow, Checkout Blocks), that reads differently from B-extent's `extension-point` ('the statement shows third parties doing it') and from the brief's own rule for a named company with no maker statement ('place the line by what the entry shows, and note the missing maker statement as a gap'). B-extent governs, so these are `core` by what each post shows, with the maker a gap.
 5. **The rulings file changed during the batch:** three rulings after SH-8, on routes. None changes a line of this batch.
 
 ## The coordinator's check (31 October 2026, after the batch)
 
-- **The rules for SH-35 to SH-46 stand,** with the cases below settled and four rulings made after this batch (`review-H-rulings.md`).
+- **The rules for SH-35 to SH-46 stand,** with the cases below settled and four rulings made after this batch ([`review-H-rulings.md`](../review-H-rulings.md)).
 - **Nine cells change, each read again and kept:**
   - CM-CHK-010, CM-CUS-010 and CM-MKT-022 take Shop's `own-service`, by the ruling after SH-34;
   - CM-MKT-003, automatic discounts, held nothing on Shopify and is `core`;
@@ -271,7 +271,7 @@ Not qualities: example values (a 14-day window for seasonal items), counts of cu
   - DHL On Demand on CM-SHP-017;
   - the activity logs on CM-TRU-003;
   - Global-e on CM-MKS-003.
-- **New thing: Admin languages** (SH-E-946bf2fd). Its post of 2 October 2026 adds right-to-left Arabic, Urdu and Hebrew to the admin and storefronts. It is decided with Salla's portal interface language (العربية / English) in `held/new.tsv`.
+- **New thing: Admin languages** (SH-E-946bf2fd). Its post of 2 October 2026 adds right-to-left Arabic, Urdu and Hebrew to the admin and storefronts. It is decided with Salla's portal interface language (العربية / English) in [`held/new.tsv`](../new.tsv).
 - **The checker:**
   - it allows a second line on one capability with another scope or filler;
   - its brand note reads the line's own terms, not every name a post mentions;

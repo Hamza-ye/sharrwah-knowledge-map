@@ -1,6 +1,6 @@
 # Held pass, Salla, batch SA-40: notes
 
-81 entries (effort high), all of `portal-help-center-article` (`partner@en`), evidence at observed-sa@b0bd0b16: the articles of eight categories, by their line in `structures/salla/portal-help-center-article/partner@en/items.jsonl`:
+81 entries (effort high), all of `portal-help-center-article` (`partner@en`), evidence at observed-sa@b0bd0b16: the articles of eight categories, by their line in [`structures/salla/portal-help-center-article/partner@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-help-center-article/partner@en/items.jsonl):
 - 1 to 4: Access Token (line 3);
 - 5, 6: Webhooks (line 4);
 - 7 to 9: Apps Testing (line 5), a category with no entry of its own;
@@ -27,11 +27,11 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 **Sources read:** the brief (it changed during the batch: the reading of `dashboard-translations` feature content and `marketplace-apps`, and the portal rows of `permission-gates`, neither of which bears on this structure) and what it names. That is:
 - SA-39's notes, with the coordinator's check, and its placements;
 - the rulings, the evidence map, and B-extent's "Cells and evidence" and conventions;
-- observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and the register's row for the structure;
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), and the register's row for the structure;
 - the selection row and `show --meta`;
 - the cells of every lead and of every capability the entries' words name.
 
-To align with SA-34 to SA-39, I also read their placements for the partners' portal's pages for themes, services, influencers, demo and development stores, webhook logs and store management. I read the concern map's citations of the same FAQ (`studies/concern-map/platforms/salla/citations.tsv`, SA-S-5107, 5108, 5110, 5111, 5113, 5131, 5137) and the merged evidence rows that cite them, to see which cells already hold an article. I compared `items.jsonl` with `source.json` for the eight categories: titles and contents are identical, and each article's `section`, `url` and `icon` are null.
+To align with SA-34 to SA-39, I also read their placements for the partners' portal's pages for themes, services, influencers, demo and development stores, webhook logs and store management. I read the concern map's citations of the same FAQ ([`studies/concern-map/platforms/salla/citations.tsv`](../../../concern-map/platforms/salla/citations.tsv), SA-S-5107, 5108, 5110, 5111, 5113, 5131, 5137) and the merged evidence rows that cite them, to see which cells already hold an article. I compared `items.jsonl` with `source.json` for the eight categories: titles and contents are identical, and each article's `section`, `url` and `icon` are null.
 
 ## Rules my lines follow
 
@@ -95,7 +95,7 @@ None: `items.jsonl` and `source.json` agree for the eight categories. The concer
 
 ## For the second stage
 
-The FAQ's links aren't held (`held_index.py`: not held). Among them:
+The FAQ's links aren't held ([`held_index.py`](../../../../method/held_index.py): not held). Among them:
 - salla.dev's posts on offering services, influencers, OAuth with Postman, publication standards, testing with demo stores, and the apps' events activity log;
 - the docs' Twilight fetch page;
 - the bit.ly, t.ly and rb.gy links.

@@ -1,16 +1,16 @@
 # Q1 concern map: WooCommerce (notes)
 
-Run date 2026-10-10. Platform WooCommerce, id prefix WC. All six files are in this directory; working copies and the fetch log are in `fetched/`, scripts in `scripts/`.
+Run date 2026-10-10. Platform WooCommerce, id prefix WC. All six files are in this directory; working copies and the fetch log are in `fetched/`, scripts in [`scripts/`](scripts).
 
 ## Files
 
 | File | Rows |
 | --- | --- |
-| inventory.tsv | 654 entries (645 placed on concerns, 9 out of scope) |
-| concerns.tsv | 118 concerns |
-| placements.tsv | 590 placements (118 × 5): 467 shown, 123 not shown |
-| citations.tsv | 963 citations (514 from the release, 449 from 102 web sources), each quote checked against its working copy |
-| not-reached.tsv | 4 pages |
+| [inventory.tsv](inventory.tsv) | 654 entries (645 placed on concerns, 9 out of scope) |
+| [concerns.tsv](concerns.tsv) | 118 concerns |
+| [placements.tsv](placements.tsv) | 590 placements (118 × 5): 467 shown, 123 not shown |
+| [citations.tsv](citations.tsv) | 963 citations (514 from the release, 449 from 102 web sources), each quote checked against its working copy |
+| [not-reached.tsv](not-reached.tsv) | 4 pages |
 
 Shown or not shown, by placement: software 116/2, decides 114/4, legal 108/10, boundary 106/12, reason 23/95.
 
@@ -18,8 +18,8 @@ Following the coordinator's correction during the run, placement status takes on
 
 ## Sources
 
-- **WooCommerce 11.2.1**, the release on WordPress.org, read as text from `/home/user/woocommerce-release/11.2.1/woocommerce/`. The zip's sha256 matched the brief (`5317434cb381b5fdc7c1dd6ee258324f08c390976aaf8d1199f2a0e9a3ab8586`). The release date, 2026-10-09, comes from the WordPress.org plugin record. No PHP or JS was executed. Python that read the release ran with `-I`.
-- **Live pages**: 215 fetches of 132 URLs, all logged in `fetched/log.tsv` (123 with curl, 92 rendered with `method/capture/page_text.mjs`). Hosts: woocommerce.com (docs, legal and policy pages, Marketplace), raw.githubusercontent.com (developer docs, from developer.woocommerce.com/llms.txt), woocommerce.github.io (REST API reference), wordpress.org (plugin page), wordpress.com and en.support.wordpress.com (Terms of Service and support policies), automattic.com (Privacy Policy, Privacy Notice), jetpack.com (what Jetpack syncs).
+- **WooCommerce 11.2.1**, the release on WordPress.org, read as text from [`/home/user/woocommerce-release/11.2.1/woocommerce/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce). The zip's sha256 matched the brief (`5317434cb381b5fdc7c1dd6ee258324f08c390976aaf8d1199f2a0e9a3ab8586`). The release date, 2026-10-09, comes from the WordPress.org plugin record. No PHP or JS was executed. Python that read the release ran with `-I`.
+- **Live pages**: 215 fetches of 132 URLs, all logged in `fetched/log.tsv` (123 with curl, 92 rendered with [`method/capture/page_text.mjs`](../../../../method/capture/page_text.mjs)). Hosts: woocommerce.com (docs, legal and policy pages, Marketplace), raw.githubusercontent.com (developer docs, from developer.woocommerce.com/llms.txt), woocommerce.github.io (REST API reference), wordpress.org (plugin page), wordpress.com and en.support.wordpress.com (Terms of Service and support policies), automattic.com (Privacy Policy, Privacy Notice), jetpack.com (what Jetpack syncs).
 - WebFetch and WebSearch were not used. URLs came from sitemaps, llms.txt indexes and links on pages already fetched.
 
 ## Lists used and their sizes
@@ -113,7 +113,7 @@ Nine inventory rows are out of scope, each with a reason: trademark and brand gu
 
 ## Problems with method
 
-- **Bot check on wordpress.com.** The headless browser (`page_text.mjs`) gets a 403 "Checking your browser" page on wordpress.com and en.support.wordpress.com, while curl receives the pages with 200. The check was not worked around. Citations from these four pages are checked against the curl copy, and the pages are listed in not-reached.tsv for capture. woocommerce.com/terms-conditions/ redirects to wordpress.com/tos/, which is cited as the Terms of Service. Its "Last Updated: October 6, 2026" is the source date.
+- **Bot check on wordpress.com.** The headless browser ([`page_text.mjs`](../../../../method/capture/page_text.mjs)) gets a 403 "Checking your browser" page on wordpress.com and en.support.wordpress.com, while curl receives the pages with 200. The check was not worked around. Citations from these four pages are checked against the curl copy, and the pages are listed in [not-reached.tsv](not-reached.tsv) for capture. woocommerce.com/terms-conditions/ redirects to wordpress.com/tos/, which is cited as the Terms of Service. Its "Last Updated: October 6, 2026" is the source date.
 - **Quote checks.** For HTML pages, quotes are checked against the rendered text where a rendered copy exists. Otherwise they are checked against the served HTML with tags removed (block tags as line breaks, inline tags dropped) and entities decoded. Whitespace is folded. Release quotes are whole or partial source lines.
 - **Live developer docs.** These are read from `trunk` on raw.githubusercontent.com, a moving target, and are dated as read (undated pages count as current on 2026-10-10). Marketplace category names come from rendered pages. The category pages build their filters with JavaScript, so curl copies do not contain them.
 - **Some release lists depend on runtime state**, such as sections per tax class, integration or email, and emails or REST routes behind feature flags. The inventory takes what the code names statically and notes the flag.
@@ -121,29 +121,29 @@ Nine inventory rows are out of scope, each with a reason: trademark and brand gu
 
 ## Re-pass, 11 October 2026
 
-This section follows "Changed on 11 October 2026: the placement step" in `questions/Q1-concern-map.md`. The inventory (654 entries) and the 118 concerns stand unchanged. `placements.tsv` is kept as the first run's record; `statements.tsv` and `gaps.tsv` replace it. Scripts are in `q1r/woocommerce/scripts/`, working copies and `fetched/log.tsv` in `q1r/woocommerce/fetched/`.
+This section follows "Changed on 11 October 2026: the placement step" in [`questions/Q1-concern-map.md`](../../../../questions/Q1-concern-map.md). The inventory (654 entries) and the 118 concerns stand unchanged. [`placements.tsv`](placements.tsv) is kept as the first run's record; [`statements.tsv`](statements.tsv) and [`gaps.tsv`](gaps.tsv) replace it. Scripts are in `q1r/woocommerce/scripts/`, working copies and `fetched/log.tsv` in `q1r/woocommerce/fetched/`.
 
 ### Sources used
 
-- **WooCommerce 11.2.1**, read as text from `/home/user/woocommerce-release/11.2.1/woocommerce/`; no PHP or JS was executed, and Python that read it ran with `-I`. The structures read include: the setting arrays in `includes/admin/settings/` (ids, types, defaults); the gateway form fields in `includes/gateways/`; the admin page registrations and the capability each requires (`includes/admin/class-wc-admin-menus.php`, `src/Internal/Admin/*`, `src/Admin/PageController.php`); the post type capability types (`includes/class-wc-post-types.php`); roles and capabilities in `includes/class-wc-install.php`; the feature definitions in `src/Internal/Features/FeaturesController.php` (enabled_by_default, disable_ui, is_experimental, option_key); the per-country payment suggestion map in `src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`; the shipping partner visibility rules in `src/Admin/Features/ShippingPartnerSuggestions/DefaultShippingPartners.php`; and hooks, REST routes and classes in the code paths of each concern.
-- **The first run's captured pages** (`evidence/product-class/runs/20261010T235357Z-q1-woocommerce-sources/`, 102 sources). New quotes from those pages (Terms of Service, privacy policy, WooPayments docs, PCI doc and others) are checked against that capture.
-- **Pages read in the re-pass**: 29 curl fetches, logged in `fetched/log.tsv`: the four woocommerce.com documentation sitemaps (used only to find URLs), 22 candidate pages, and 3 more. 19 of them are cited and were captured in `q1r/woocommerce/fetched/capture/20261011T084016Z-q1r-woocommerce-more/` with `method/capture/run.sh`, `CAPTURE_LANG='en,ar;q=0.8'` and one worker (the capture's 38 requests are appended to the log). The cited new pages are: eight developer docs on raw.githubusercontent.com (Store API rate limiting, product customs data, customer review request, coming soon integration, enabling HPOS, data stores, GDPR guidelines for extensions, `wc com` CLI; the Cart and Checkout blocks README cited too is in the first run's capture); woocommerce.com docs on order withdrawal, HPOS, WooPay for merchants, WooPayments settings, Marketplace developers, the Mobile App support guide, WooCommerce Subscriptions (introduction and action reference), WooCommerce Bookings (introduction and REST API reference); and Automattic's AI Guidelines.
+- **WooCommerce 11.2.1**, read as text from [`/home/user/woocommerce-release/11.2.1/woocommerce/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce); no PHP or JS was executed, and Python that read it ran with `-I`. The structures read include: the setting arrays in [`includes/admin/settings/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce/includes/admin/settings) (ids, types, defaults); the gateway form fields in [`includes/gateways/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce/includes/gateways); the admin page registrations and the capability each requires ([`includes/admin/class-wc-admin-menus.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/includes/admin/class-wc-admin-menus.php), `src/Internal/Admin/*`, [`src/Admin/PageController.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/src/Admin/PageController.php)); the post type capability types ([`includes/class-wc-post-types.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/includes/class-wc-post-types.php)); roles and capabilities in [`includes/class-wc-install.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/includes/class-wc-install.php); the feature definitions in [`src/Internal/Features/FeaturesController.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/src/Internal/Features/FeaturesController.php) (enabled_by_default, disable_ui, is_experimental, option_key); the per-country payment suggestion map in [`src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/src/Internal/Admin/Suggestions/PaymentsExtensionSuggestions.php); the shipping partner visibility rules in [`src/Admin/Features/ShippingPartnerSuggestions/DefaultShippingPartners.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/src/Admin/Features/ShippingPartnerSuggestions/DefaultShippingPartners.php); and hooks, REST routes and classes in the code paths of each concern.
+- **The first run's captured pages** ([`evidence/product-class/runs/20261010T235357Z-q1-woocommerce-sources/`](../../../../evidence/product-class/runs/20261010T235357Z-q1-woocommerce-sources), 102 sources). New quotes from those pages (Terms of Service, privacy policy, WooPayments docs, PCI doc and others) are checked against that capture.
+- **Pages read in the re-pass**: 29 curl fetches, logged in `fetched/log.tsv`: the four woocommerce.com documentation sitemaps (used only to find URLs), 22 candidate pages, and 3 more. 19 of them are cited and were captured in `q1r/woocommerce/fetched/capture/20261011T084016Z-q1r-woocommerce-more/` with [`method/capture/run.sh`](../../../../method/capture/run.sh), `CAPTURE_LANG='en,ar;q=0.8'` and one worker (the capture's 38 requests are appended to the log). The cited new pages are: eight developer docs on raw.githubusercontent.com (Store API rate limiting, product customs data, customer review request, coming soon integration, enabling HPOS, data stores, GDPR guidelines for extensions, `wc com` CLI; the Cart and Checkout blocks README cited too is in the first run's capture); woocommerce.com docs on order withdrawal, HPOS, WooPay for merchants, WooPayments settings, Marketplace developers, the Mobile App support guide, WooCommerce Subscriptions (introduction and action reference), WooCommerce Bookings (introduction and REST API reference); and Automattic's AI Guidelines.
 - **Follow-up (same day)**, for the 13 gaps of kind "page not read" that an agent could close: 43 more curl fetches (32 on woocommerce.com, 11 on kb.mailpoet.com), one render of the Memberships category page and 46 requests to the Marketplace search API, all logged in `fetched/log.tsv`. The 23 pages cited were captured in `q1r/woocommerce/fetched/capture/20261011T090749Z-q1r-woocommerce-more-2/` in the same way; that capture's 46 requests are appended to the log. See "Follow-up: Marketplace products and MailPoet" below.
-- Fetched but not cited: `woocommerce.com/gdpr/` (linked from the privacy policy as "Woo and the GDPR") redirects to the woocommerce.com home page; the Cost of Goods doc describes a separate extension, not the core Cost of Goods Sold feature; the Back In Stock Notifications doc describes the plugin, not a core feature (the follow-up cites it for the Conversion category, WC-C-105); the Marketplace suggestions settings doc.
+- Fetched but not cited: [`woocommerce.com/gdpr/`](https://woocommerce.com/gdpr/) (linked from the privacy policy as "Woo and the GDPR") redirects to the woocommerce.com home page; the Cost of Goods doc describes a separate extension, not the core Cost of Goods Sold feature; the Back In Stock Notifications doc describes the plugin, not a core feature (the follow-up cites it for the Conversion category, WC-C-105); the Marketplace suggestions settings doc.
 - WebFetch and WebSearch were not used.
 
 ### Counts
 
 | File | Rows |
 | --- | --- |
-| inventory.tsv | 654 (unchanged) |
-| concerns.tsv | 118 (unchanged; no concern added) |
-| citations.tsv | 1,466: the first run's 963 plus 503 new (WC-S-5001 to WC-S-5503; 371 from the release, 132 from 63 web sources) |
-| statements.tsv | 1,499: 987 reviewed candidates and 512 new statements (24 of them from the follow-up) |
-| gaps.tsv | 182 |
-| not-reached.tsv | 4 (unchanged; every page fetched in the re-pass answered curl with 200) |
-| review-log.tsv | 501: 81 moves and 420 drops |
-| placements.tsv | 590 (the first run's record, unchanged) |
+| [inventory.tsv](inventory.tsv) | 654 (unchanged) |
+| [concerns.tsv](concerns.tsv) | 118 (unchanged; no concern added) |
+| [citations.tsv](citations.tsv) | 1,466: the first run's 963 plus 503 new (WC-S-5001 to WC-S-5503; 371 from the release, 132 from 63 web sources) |
+| [statements.tsv](statements.tsv) | 1,499: 987 reviewed candidates and 512 new statements (24 of them from the follow-up) |
+| [gaps.tsv](gaps.tsv) | 182 |
+| [not-reached.tsv](not-reached.tsv) | 4 (unchanged; every page fetched in the re-pass answered curl with 200) |
+| [review-log.tsv](review-log.tsv) | 501: 81 moves and 420 drops |
+| [placements.tsv](placements.tsv) | 590 (the first run's record, unchanged) |
 
 Statements by placement: where 345, decides 502, responsible 107, boundary 502, reason 43. The decides count includes 273 statements quoting the per-country payment suggestion lists, one per country for all 247 countries in the map (23 long lists are quoted in two or more parts; lines that hold only pricing and terms links between the parts are not quoted).
 
@@ -159,8 +159,8 @@ Concern × placement cells (590): 408 have a statement, 182 have a gap.
 
 ### The review of the 1,407 candidates
 
-- **Kept**: 906 as they were; **moved**: 81 (to decides 35, responsible 22, boundary 14, where 9, reason 1); **dropped**: 420. Every move and drop is in `review-log.tsv` with its reason and the candidate's row in `candidates.tsv`.
-- **List-entry candidates (740)** were judged by their list; 137 were dropped. Lists that are location structures (settings tabs and sections, admin navigation, Marketplace categories, the emails in Settings > Emails, onboarding tasks, the core gateway and shipping method lists) keep their entries under where. Boundary structures (API resources, webhook topics, REST key permissions, extension points, privacy exporters and erasers) keep theirs under boundary; two base classes in `includes/gateways` were moved from where to boundary. Entries of lists that are neither, or that only name a thing, were dropped: feature names (63), payment suggestion id constants (47), shipping partner names (6), bare role and capability tokens (10) and order status values (10). The control those lists hold was then quoted directly as new decides statements (feature defaults, the per-country lists, the partners' country rules where held, the capability lines). One REST reference heading ("Introduction") was dropped.
+- **Kept**: 906 as they were; **moved**: 81 (to decides 35, responsible 22, boundary 14, where 9, reason 1); **dropped**: 420. Every move and drop is in [`review-log.tsv`](review-log.tsv) with its reason and the candidate's row in `candidates.tsv`.
+- **List-entry candidates (740)** were judged by their list; 137 were dropped. Lists that are location structures (settings tabs and sections, admin navigation, Marketplace categories, the emails in Settings > Emails, onboarding tasks, the core gateway and shipping method lists) keep their entries under where. Boundary structures (API resources, webhook topics, REST key permissions, extension points, privacy exporters and erasers) keep theirs under boundary; two base classes in [`includes/gateways`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce/includes/gateways) were moved from where to boundary. Entries of lists that are neither, or that only name a thing, were dropped: feature names (63), payment suggestion id constants (47), shipping partner names (6), bare role and capability tokens (10) and order status values (10). The control those lists hold was then quoted directly as new decides statements (feature defaults, the per-country lists, the partners' country rules where held, the capability lines). One REST reference heading ("Introduction") was dropped.
 - **First-run candidates (667)** were read one by one; 283 were dropped. The reasons: the Terms' general clauses on "Ecommerce Services" and "Third-Party Services" applied to concerns they do not name (122; each such cell is now a statement from a clause that names the concern, or a gap of kind "stated only in general terms"); the same quote kept under the placement it answers (77) or an exact duplicate (12); sentence fragments (20); bare names, ids, labels, headings and descriptions that answer no placement (52).
 - Where a Terms clause names the concern's subject, it was kept or added: refunds, taxes, PCI DSS, sanctions, chargebacks, Store Guidelines, shipping and customs, WooPay, WooPayments, MailPoet. Its scope is recorded as stated, for example "Ecommerce Services (Terms 8.j)".
 - No statement text was edited. Kept statements whose identifier was only a line locator (56) were given the platform's identifier: the hook, option id, class, feature id or readme section heading.
@@ -224,7 +224,7 @@ By who can close them: either 103 (all "searched, not found"); founder 79 (the 6
 - **Inventory not extended.** The release names structures outside the lists the first run used (REST controllers registered outside `Server.php`, such as the WooPayments onboarding, Payments settings, push notifications, order actions, receipt rendering, email editor and POS catalog routes; newer modules such as customer email verification, abilities, product feed). Each belongs to an existing concern, so no concern was added; some are cited as statements.
 - **Whitespace.** Release quotes fold runs of whitespace to one space, as in the first run; the checker folds whitespace the same way.
 - **One quote contains "…"** (WC-S-5436): the character is in the source's own comment, not an elision. The checker warns on it.
-- **review-log.tsv** carries one column beyond those asked for, `candidate_row`, the row of the candidate in `candidates.tsv`.
+- **[review-log.tsv](review-log.tsv)** carries one column beyond those asked for, `candidate_row`, the row of the candidate in `candidates.tsv`.
 - **Live developer docs** are read from `trunk` and dated as read (2026-10-11).
 - Inference: the per-country suggestion lists set what the Settings > Payments page suggests; whether a suggested provider is available to a store is stated only by each provider's own pages, which were not read.
 - **The Marketplace search API and robots.txt.** woocommerce.com's robots.txt disallows `/wp-json/`. As the brief says, this was recorded and did not limit the scope. The API was called at about one request per 1.2 seconds (46 requests).

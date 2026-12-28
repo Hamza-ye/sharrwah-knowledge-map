@@ -4,7 +4,7 @@ This digest serves SH-42 to SH-46; where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at `3cae5171c`, `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`. SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run `20261030T234414Z-merchant-changelog-feed-posts`; the 367 from 2018 to 2021 have no type tag, as the register says.
+Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl). SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261030T234414Z-merchant-changelog-feed-posts); the 367 from 2018 to 2021 have no type tag, as the register says.
 
 ## 2. The rules in force
 
@@ -120,7 +120,7 @@ The Editions also hold a maker statement for Shopify Lending (SH-E-797024ee). Ma
 
 ## 4. The new things named so far
 
-No Arabic name is held: the admin in Arabic isn't captured (`docs/GAPS.md`). The names to keep:
+No Arabic name is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)). The names to keep:
 - Admin languages (SH-34), the admin's interface language, one new thing with Salla's `العربية / English` (ruling SA-49);
 - Saved views (SH-35) and Admin search (SH-36), decided with Zid's and Salla's admin search (ruling SH-37);
 - Tipping (SH-35's Tips, given SH-50's name at its check);
@@ -128,11 +128,11 @@ No Arabic name is held: the admin in Arabic isn't captured (`docs/GAPS.md`). The
 - Finance (SH-39), the admin's money section (M-13);
 - Staff sales attribution and Quantity rules, the Editions' names (SH-50), which SH-41 kept.
 
-The Editions' other new things keep their names (Editions digest). Batches wrote different supports for Tipping (`shows` SH-35, `core` SH-41) and Staff sales attribution; each is decided with its thing in `held/new.tsv` (check SH-35; Editions digest). A post that credits a sale to a staff member takes `new:Staff sales attribution` beside CM-POS-001 (SH-41; the coordinator, settling this digest: SH-34's and SH-39's posts aligned).
+The Editions' other new things keep their names (Editions digest). Batches wrote different supports for Tipping (`shows` SH-35, `core` SH-41) and Staff sales attribution; each is decided with its thing in [`held/new.tsv`](../new.tsv) (check SH-35; Editions digest). A post that credits a sale to a staff member takes `new:Staff sales attribution` beside CM-POS-001 (SH-41; the coordinator, settling this digest: SH-34's and SH-39's posts aligned).
 
 ## 5. Where to look for more
 
-Each batch's notes (`shopify/notes-SH-34.md` to `notes-SH-41.md`) hold the cases behind its rules and its open entries, and `review-H-rulings.md` each ruling in full; read them only where a case is needed. The notes also hold the rules left out here, on what no remaining post has: title-only posts, Sidekick, quick sale, Collective, Stocky, store credit, headless storefronts.
+Each batch's notes ([`shopify/notes-SH-34.md`](../shopify/notes-SH-34.md) to [`notes-SH-41.md`](../shopify/notes-SH-41.md)) hold the cases behind its rules and its open entries, and [`review-H-rulings.md`](../review-H-rulings.md) each ruling in full; read them only where a case is needed. The notes also hold the rules left out here, on what no remaining post has: title-only posts, Sidekick, quick sale, Collective, Stocky, store credit, headless storefronts.
 
 ## 6. Rules added since the digest, as the coordinator kept them
 

@@ -12,7 +12,7 @@ CM-CAT-002 (the variant and how it is formed), CM-CAT-007 (DRF-CAT-30), CM-CAT-0
 
 - Rows: 1 record, 10 fields, 3 events, 2 rules, 1 quality (after the corrections below).
 - Class items Shopify alone holds: 3 (DRF-CAT-27, DRF-CAT-31, DRR-CAT-19).
-- Extract rows: this record cites 43 of the part's keys; the part leaves 7,112 distinct keys in `extract/` (DR-CAT-1's notes give the part's count). Left here: Zid's variant members without descriptions (ratings, SEO, localised names), Salla's weight and notification members, the stock members (DR-INV's).
+- Extract rows: this record cites 43 of the part's keys; the part leaves 7,112 distinct keys in [`extract/`](../../extract) (DR-CAT-1's notes give the part's count). Left here: Zid's variant members without descriptions (ratings, SEO, localised names), Salla's weight and notification members, the stock members (DR-INV's).
 
 ## Readings, for the review
 
@@ -42,9 +42,9 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cat.tsv`); each finding's outcome is in `review/cat-corrections.tsv`.
+From the independent review ([`review/cat.tsv`](../../review/cat.tsv)); each finding's outcome is in [`review/cat-corrections.tsv`](../../review/cat-corrections.tsv).
 
-- **DR-CAT-2, BigCommerce.** `Product variants`, stated on its products page (`sharrwah-knowledge-map@7b7cc6cf86694e37ea917bc175c2eaf123456eb4:evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/010-docs.bigcommerce.com/text.txt` L32; L11 states that a product's variations are managed through the modifier, variant and variant option endpoints). No field of it is held.
+- **DR-CAT-2, BigCommerce.** `Product variants`, stated on its products page ([`sharrwah-knowledge-map@7b7cc6cf86694e37ea917bc175c2eaf123456eb4:evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/010-docs.bigcommerce.com/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7b7cc6cf86694e37ea917bc175c2eaf123456eb4/evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/010-docs.bigcommerce.com/text.txt) L32; L11 states that a product's variations are managed through the modifier, variant and variant option endpoints). No field of it is held.
 - **DRE-CAT-15, DRE-CAT-16 and DRE-CAT-35.** BigCommerce's `store/sku/updated`, `store/sku/created` and `store/sku/deleted` (088 L1228 to L1230), each in `role`. Their payload names `product_id` and `variant_id` (088 L1246 to L1252). The review also proposed Shopify's `products/update` for DRE-CAT-15. It is not written here: it is the product's topic, which DRE-CAT-2 holds, and the merge refuses one platform item in two parts. The delivery terms point to it.
 - **DRR-CAT-19.** Rewritten from `ShopResourceLimits.maxProductVariants` ("The maximum number of variants allowed per product."), with the features page beside it, and no `conflict`. The 2048 fetch bound is its own item, the quality DRQ-CAT-4.
 - **DRR-CAT-20.** Reworded to Shopify's own statement. Salla and WooCommerce move to `role`: their descriptions state a link to options ("An array for the related options to this variant."; "Define if the attribute can be used as variation."), not a combination.
@@ -52,11 +52,11 @@ From the independent review (`review/cat.tsv`); each finding's outcome is in `re
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** DRF-CAT-25 and DRF-CAT-26, Shopify (`ProductVariant` holds `price` and `compareAtPrice`, no regular or sale price). Both now vary.
-- **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid. DRF-CAT-24 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Salla's cell, in role, is read again in the migration.
+- **Regrouped by the check's new rule** (a description that only repeats its item's name is none): Salla to `role` in DRF-CAT-24, DRF-CAT-25 and DRF-CAT-26. DRF-CAT-24's declared group no longer names Salla or Zid. DRF-CAT-24 is established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15), and Salla's cell, in role, is read again in the migration.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
-- **WooCommerce's topic map** is not a complete list (`select/complete-lists.tsv`): DRE-CAT-15 and DRE-CAT-16 now read `stated on a page`. Neither rested on an absence.
+- **WooCommerce's topic map** is not a complete list ([`select/complete-lists.tsv`](../../select/complete-lists.tsv)): DRE-CAT-15 and DRE-CAT-16 now read `stated on a page`. Neither rested on an absence.

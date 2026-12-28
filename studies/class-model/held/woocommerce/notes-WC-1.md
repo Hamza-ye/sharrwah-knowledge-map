@@ -2,7 +2,7 @@
 
 **What the batch holds:** the first 75 entries of `woocommerce/core-profiler-free-extensions`. That is items.jsonl lines 1 to 3, the free extensions the set-up offers for a store in US:CA, GB and AE (other-product-class@0d79b794f:woocommerce/structures/core-profiler-free-extensions/items.jsonl). Each country has five bundles (obw/basics, obw/grow, task-list/reach, task-list/grow, obw/core-profiler) and their plugins.
 
-**The rest of the structure:** WC-2 and WC-3 hold items.jsonl lines 4 to 7 (SA, OM, YE, EG). All four lines carry the same answer, `answers/.../b714f634...json`. No batch before this one placed this structure, and WC-2 and WC-3 haven't run yet, so this batch read no placements of theirs. The coordinator aligns them. The same extensions should take the same lines, except where the text differs (PayPal Payments "in full" rather than wallet-only, per `index/runs.tsv`).
+**The rest of the structure:** WC-2 and WC-3 hold items.jsonl lines 4 to 7 (SA, OM, YE, EG). All four lines carry the same answer, `answers/.../b714f634...json`. No batch before this one placed this structure, and WC-2 and WC-3 haven't run yet, so this batch read no placements of theirs. The coordinator aligns them. The same extensions should take the same lines, except where the text differs (PayPal Payments "in full" rather than wallet-only, per [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv)).
 
 **Count:** 75 entries, 156 lines.
 - By entry: every entry has at least one `capability` line. No entry is `out`. Three entries' lines are `new` beside their capability lines.
@@ -21,7 +21,7 @@
   - the `new` things speed and backups;
   - and, uncertain, CM-OPS-001.
 - **Third parties' extensions:** Klaviyo, Mailchimp, Meta Ads & Pixel by Kliken, PayPal Payments for WooCommerce, Print on Demand with Printful. Each has `is_built_by_wc: false`, so no maker is stated. Each is a third party's solution in the platform's own list of extensions to install, and its words name that third party as doing the work, so it is `extension-point` with the third party as filler (M-3, M-7). The missing maker statement is a gap (see below).
-- **Scope:** each entry's `within` country, in the source's identifiers: `US:CA`, `GB`, `AE`. The run sets the store's country before each call (`index/runs.tsv`, run 20261029T024814Z-free-extensions-en).
+- **Scope:** each entry's `within` country, in the source's identifiers: `US:CA`, `GB`, `AE`. The run sets the store's country before each call ([`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv), run 20261029T024814Z-free-extensions-en).
 - **Store state:** each store's `is_installed` and `is_activated` go in `reading`, never in scope or quality. So do `is_visible`, `install_external`, `manage_url` and `requires_jpc`.
 
 ## New things
@@ -88,7 +88,7 @@ Each is `shows`, because it has no place of its own (rule 2). The checker's NOTE
 - **The checker's quote check doesn't reach the release.** It doesn't search `woocommerce-11.2.1` files, nor the concern map's statement texts: 'Built by WooCommerce' (3799.js) and WC-S-0594's words were each flagged "found nowhere held". I rewrote both as unquoted references with their files.
   - Double quotes can't stand in for them, because the TSV's "no quoting" rule rejects a field containing `"`.
 - **The checker's container NOTE counts by title.** "Grow your store holds 44 other entries" joins the three bundles that share that title (obw/grow, task-list/grow, obw/core-profiler) across three countries. Each bundle holds 2, 3, 8, 10 or 11 plugins.
-- **`show` truncates long entries with "…".** The full text of the longer entries (most core-profiler plugins) is only in `held/woocommerce/entries.tsv`, which I read for them.
+- **`show` truncates long entries with "…".** The full text of the longer entries (most core-profiler plugins) is only in [`held/woocommerce/entries.tsv`](entries.tsv), which I read for them.
 - **B-extent and this brief read the same on every case here**, as far as I found.
 
 ## The coordinator's corrections (30 October 2026, after the batch)

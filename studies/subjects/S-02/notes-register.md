@@ -1,6 +1,6 @@
 # S-02, the register's draft: notes (REG-1)
 
-**What this file is:** the drafting agent's notes on `register.tsv` and `decisions.md`, under `briefs/D-register.md`: the calls I made, and the problems I found with the brief or the evidence. Each call is mine, for the coordinator's check and the review.
+**What this file is:** the drafting agent's notes on [`register.tsv`](register.tsv) and [`decisions.md`](decisions.md), under [`briefs/D-register.md`](briefs/D-register.md): the calls I made, and the problems I found with the brief or the evidence. Each call is mine, for the coordinator's check and the review.
 
 ## The register's shape
 
@@ -48,18 +48,18 @@ Read per row: D1 has 6, D2 7, D3 10, D4 16, D5 8, D6 34 and D7 4; M1 has 9, M2 1
 5. **Columns.**
    - For moved rows, what S-02 settles is in `recommendation`, not `answer`, because it rests on D1 and D3, which are the founder's to accept.
    - `answer` is empty on every decision and moved row. It holds text only on drivers (the founder's decisions in force) and on follows-by-rule rows, as S-01's register does.
-6. **Follows-by-rule rows list their keys in `vp_id`,** as `vp_id|key`. The brief names no column for them, and `method/register_items.py` counts any name in `answers_items` that isn't a founder item as an error.
+6. **Follows-by-rule rows list their keys in `vp_id`,** as `vp_id|key`. The brief names no column for them, and [`method/register_items.py`](../../../method/register_items.py) counts any name in `answers_items` that isn't a founder item as an error.
 7. **S02-E5 is a reading.** It says which market carries S-01's holding arrangement: the seller's own country, through the business entity that takes the payment.
    - The frame asks S-02 to say this, but no founder item covers it.
    - So it was drafted as an engineering constraint. Since the second pass (the coordinator's ruling), its status is "for the founder: a reading of their decision of 26 October, to confirm", and it names the other reading.
 8. **No market in a recommendation.** Recommendations name platforms, never a market or a market's facts. Market names appear only as phase C's keys, in `answers_items` and in the follows rows' `vp_id`, as data.
-9. **Kinds and causes.** The kinds in `alternatives` come from `variants.tsv`, for the variants each option cites. The causes come from `c/<RD>/answers.tsv`.
+9. **Kinds and causes.** The kinds in `alternatives` come from [`variants.tsv`](variants.tsv), for the variants each option cites. The causes come from `c/<RD>/answers.tsv`.
 
 ## Problems with the brief or the evidence
 
 1. **Section name.** The brief cites the frame's "How S-02 relates to other subjects"; the frame calls that section "Where it meets other subjects".
 2. **Subjects the frame doesn't name.** The frame's section names S-01, S-03, S-04, S-05, S-07, S-09 and S-10, but not S-08 (data) or S-11 (what Sharrwah charges). The brief adds both, and I followed the brief.
-3. **A commonality with no platform.** S02-VP-26|a group of customers is recorded as a commonality with an empty `gives` (`c/RD2/answers.tsv`). S02-F5 lists it as phase C has it. A reviewer should check whether it is a common absence.
+3. **A commonality with no platform.** S02-VP-26|a group of customers is recorded as a commonality with an empty `gives` ([`c/RD2/answers.tsv`](c/RD2/answers.tsv)). S02-F5 lists it as phase C has it. A reviewer should check whether it is a common absence.
 4. **One key, two things.** S02-VP-06|the platform joins two different things:
    - Shopify's support changing a store's billing address or default entity on request (S02-V-064, S02-V-269);
    - WooCommerce's code migrating a stored location's state code (S02-V-276).
@@ -67,26 +67,26 @@ Read per row: D1 has 6, D2 7, D3 10, D4 16, D5 8, D6 34 and D7 4; M1 has 9, M2 1
    My first draft of D2 read both as staff acting under a contract; I corrected it, and D2 now cites them apart.
 5. **D6's size.** D6 answers 34 items, which ask one question of 18 settings. Apart from currency (D7), I found no setting among them whose later change costs more in kind once the interface exists.
 6. **Inconsistent labels.** Phase C labelled some moved items with their subject and not others, so call 3 is mine. The review should check it.
-7. **Length.** After the third pass, `decisions.md` is 3,450 words over 176 lines, written as prose to stay within six pages. Longer drafts of the third pass, at 3,800, 3,700 and 3,500 words, were rewritten.
+7. **Length.** After the third pass, [`decisions.md`](decisions.md) is 3,450 words over 176 lines, written as prose to stay within six pages. Longer drafts of the third pass, at 3,800, 3,700 and 3,500 words, were rewritten.
 
 ## Second pass, 29 October
 
-The second pass applied the coordinator's rulings on the draft, the product gaps from the Yemen row, and four fixes from the scenario walk. I first checked that `register.tsv`, `decisions.md` and this file were unchanged since 3275770b; they were.
+The second pass applied the coordinator's rulings on the draft, the product gaps from the Yemen row, and four fixes from the scenario walk. I first checked that [`register.tsv`](register.tsv), [`decisions.md`](decisions.md) and this file were unchanged since 3275770b; they were.
 
 ### The rulings
 
 1. **Payouts.** Sharrwah sets no payout currency: each provider pays out on its own terms (S02-R4).
-   - S02-D7 and S02-E4, and `decisions.md`'s D7 and E4, now give the store's own currency to gift cards and the store's own reports only.
+   - S02-D7 and S02-E4, and [`decisions.md`](decisions.md)'s D7 and E4, now give the store's own currency to gift cards and the store's own reports only.
    - S02-E2 names which payment providers a seller may connect (S-04's), each paying out on its own terms. S02-M2 says Sharrwah holds no payout term.
    - S02-BC-224 is now labelled as a provider's own term where it is cited (S02-D7, S02-M2). I dropped it from S02-E4, which it no longer supports.
    - S02-SH-183 and S02-SH-035 are cited in S02-D7 as providers' own terms.
-2. **S02-E5.** The reading stays, and it now names the other reading: the markets a store sells into, as Shopify assigns entities to markets (S02-SH-280). Its status is "for the founder: a reading of their decision of 26 October, to confirm". `decisions.md` says the same.
+2. **S02-E5.** The reading stays, and it now names the other reading: the markets a store sells into, as Shopify assigns entities to markets (S02-SH-280). Its status is "for the founder: a reading of their decision of 26 October, to confirm". [`decisions.md`](decisions.md) says the same.
 
 ### The product gaps, checked against the references
 
 **Where I read them:**
-- `yemen-row.tsv`, the `product_gap` column: gap 1 at line 14, gap 2 at line 13, gap 3 at line 35.
-- In `notes-yemen-row.md`, I read only lines 23 to 26 and 77 to 80. The file has no section headed "The product gaps". The gaps are a bold paragraph under "How to read the row" (lines 23 to 26), and its third problem (lines 77 to 80) says where the references would show them.
+- [`yemen-row.tsv`](yemen-row.tsv), the `product_gap` column: gap 1 at line 14, gap 2 at line 13, gap 3 at line 35.
+- In [`notes-yemen-row.md`](notes-yemen-row.md), I read only lines 23 to 26 and 77 to 80. The file has no section headed "The product gaps". The gaps are a bold paragraph under "How to read the row" (lines 23 to 26), and its third problem (lines 77 to 80) says where the references would show them.
 
 **Gaps 1 and 2: a seller's area within a country, and a move between such areas.**
 - **For payment services, the coordinator's finding holds.** Payment rules key below the country only on places with country codes of their own: S02-SH-027, S02-SH-583, S02-SH-642, S02-WC-008, S02-WC-009, S02-WC-010, S02-WC-042, S02-WC-051 and S02-WC-052. The same holds for two features (S02-SH-026, S02-SH-484).
@@ -146,13 +146,13 @@ No other row changed.
 
 ### Checks after the second pass
 
-- `register_items.py`: 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
-- `check_register.py`: 770 citations checked, 0 problems.
+- [`register_items.py`](../../../method/register_items.py): 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
+- [`check_register.py`](../../../method/check_register.py): 770 citations checked, 0 problems.
 - A scan of every row's question, recommendation, closes, trade-off and cost found no market's name.
 
 ## Third pass, 29 October
 
-The third pass answered the independent review (`review.md`, at 60cfa1e4). I first checked that the three files were unchanged since f4d3d4c6; they were. Then I read findings 1 to 19 and fixed:
+The third pass answered the independent review ([`review.md`](review.md), at 60cfa1e4). I first checked that the three files were unchanged since f4d3d4c6; they were. Then I read findings 1 to 19 and fixed:
 - the five must-fix findings that are mine: #1, #2, #3, #4 and #7;
 - every optional finding that was plainly right: #8, #9, #10, #11, #12, #14, #15, #16, #17 and #18;
 - the six conditions from the walk's re-run.
@@ -179,7 +179,7 @@ The third pass answered the independent review (`review.md`, at 60cfa1e4). I fir
 
 - **#8:** S02-D2's rule and closes are narrowed to what S02-SH-596, S02-SH-250 and S02-WC-182 say.
 - **#9:** S02-F2 and the page now say "whether one contracting company serves every store there", which S-03 decides.
-- **#10:** S02-D6's counts, checked against `c/RD3/answers.tsv`: BigCommerce 16, Salla 15, Shopify 12, Zid 3, WooCommerce 1.
+- **#10:** S02-D6's counts, checked against [`c/RD3/answers.tsv`](c/RD3/answers.tsv): BigCommerce 16, Salla 15, Shopify 12, Zid 3, WooCommerce 1.
 - **#11:** in S02-E1 and S02-D6, combining payment methods and shipping options is marked as engineering's own choice, a reading. Only catalogs are Shopify's.
 - **#12:** S02-D8's cost_later is now one module, given S02-E2 and a dated address. What can't be recovered later is a past record's area. It is a redesign only where S02-E2 or S02-D1 is declined.
 - **#14:** S02-D1 answers the seat item: the seat is the business record's address, not a setting of its own. The page now says "a location set on a map or by hand".
@@ -222,13 +222,13 @@ No other row changed.
 
 ### Checks after the third pass
 
-- `register_items.py`: 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
-- `check_register.py`: 790 citations checked, 0 problems.
+- [`register_items.py`](../../../method/register_items.py): 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
+- [`check_register.py`](../../../method/check_register.py): 790 citations checked, 0 problems.
 - A scan of every row's question, recommendation, closes, trade-off and cost found no market's name. S02-D8 and S02-D9 say where their need comes from without naming it: "the product gap this row's evidence cites". The page names the Yemen row as their source, as the coordinator asked.
 
 ## Fourth pass, 29 October
 
-This pass answered the review's re-check (`review.md`, "Re-check after the fixes", at 54f2d448), and read the designs in `designs.tsv` (at 99d8e60b) without their note column. I first checked that the three files were unchanged since 47847720; they were.
+This pass answered the review's re-check ([`review.md`](review.md), "Re-check after the fixes", at 54f2d448), and read the designs in [`designs.tsv`](designs.tsv) (at 99d8e60b) without their note column. I first checked that the three files were unchanged since 47847720; they were.
 
 ### The changes
 
@@ -238,7 +238,7 @@ This pass answered the review's re-check (`review.md`, "Re-check after the fixes
    - (c) names the area.
 
    S02-M6 stays reconciled: S-09 decides how money records identify a currency.
-2. **#21, S02-D8 and S02-D9 weighed against `designs.tsv`.** Each row I used is cited in the row's `evidence` by source and locator, and the claim that no outside source was read is gone. The sources change both recommendations, from (c) as room kept to "(b) now, with room kept for (c)".
+2. **#21, S02-D8 and S02-D9 weighed against [`designs.tsv`](designs.tsv).** Each row I used is cited in the row's `evidence` by source and locator, and the claim that no outside source was read is gone. The sources change both recommendations, from (c) as room kept to "(b) now, with room kept for (c)".
    - **S02-D8.**
      - Stripe keys a dated tax registration on a state (003:255-259), which supports (b).
      - Subdivision codes are added, deprecated, aliased and reused (Unicode TR35, 001:1362, 1364). So the area is held as a stable identifier mapped to the published code.
@@ -268,10 +268,10 @@ No other row changed. S02-D9's options keep their letters, but (b) now means wha
 
 ### Checks after the fourth pass
 
-- `register_items.py`: 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
-- `check_register.py`: 803 citations checked, 0 problems, including every `designs.tsv` locator cited.
+- [`register_items.py`](../../../method/register_items.py): 142 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
+- [`check_register.py`](../../../method/check_register.py): 803 citations checked, 0 problems, including every [`designs.tsv`](designs.tsv) locator cited.
 - A scan of every row's question, recommendation, closes, trade-off and cost found no market's name.
-- `decisions.md` is 3,688 words over 180 lines, with eleven answer lines: one per decision, and three for S02-D7's parts. That is about six pages: the sources weighed in S02-D8 and S02-D9, and S02-D7's three answer lines, added about 300 words, and further cuts would drop options, sources or costs.
+- [`decisions.md`](decisions.md) is 3,688 words over 180 lines, with eleven answer lines: one per decision, and three for S02-D7's parts. That is about six pages: the sources weighed in S02-D8 and S02-D9, and S02-D7's three answer lines, added about 300 words, and further cuts would drop options, sources or costs.
 
 ## Fifth pass, 29 October
 
@@ -284,7 +284,7 @@ Rows changed: S02-D8 (question) and S02-D9 (recommendation). No other row change
 
 ## Sixth pass, 29 October: phase C's re-run for BigCommerce and WooCommerce
 
-This pass brought the register in line with phase C's re-run (`c/` at 6e3f492d: parts C-R3a and C-R3b). I first checked that the three files were unchanged since 2fe09a43; they were. Phase C now has 143 founder items: 85 answered by S02-D1 to S02-D7 and 58 moved.
+This pass brought the register in line with phase C's re-run ([`c/`](c) at 6e3f492d: parts C-R3a and C-R3b). I first checked that the three files were unchanged since 2fe09a43; they were. Phase C now has 143 founder items: 85 answered by S02-D1 to S02-D7 and 58 moved.
 
 - **S02-M3 (S-05):** phase C widened S02-VP-15's question to five options. Its two new founder items, `S02-VP-15|the billing address` and `S02-VP-15|the legal business's address` (Shopify, S02-SH-251 and S02-SH-203), are added. S-05's question now names the five options, and BigCommerce's fee tax by the account's billing contact is given as phase C reads it, the store's country (S02-V-281; S02-BC-359 to S02-BC-365). The row now says that the business record's address is the legal business's address. It also says the billing address is the second copy S02-D3 closes, consistent with S02-V-067. `S02-VP-58|Avalara` is removed: it is no longer a founder item.
 - **S02-F8 (RD3, bound per market):** now holds `S02-VP-58|Avalara`, a market pattern: Shopify and BigCommerce name it, Salla and Zid don't. Its line says so.
@@ -293,7 +293,7 @@ This pass brought the register in line with phase C's re-run (`c/` at 6e3f492d: 
   - I judge that this doesn't contradict the recommendation, so it stands.
   - The point to watch: WooCommerce's store country is also its tax base (S02-WC-118), more than a display default.
 - **S02-F4 and S02-F10:** only the order of their keys changed, as phase C rewrote its rows; `S02-D2`'s `answers_items` likewise. Their sets are the same.
-- **`decisions.md`:**
+- **[`decisions.md`](decisions.md):**
   - the opening count is now 143: 85 asked and 58 moved;
   - D2's platforms add WooCommerce;
   - RD1's moved count is now 47;
@@ -304,7 +304,7 @@ Rows changed against 2fe09a43:
 - **Text:** S02-D2 (alternatives, closes, evidence), S02-M3 (vp_id, question, alternatives, recommendation, answers_items, evidence), S02-F3 (vp_id, question, answer) and S02-F8 (vp_id, question, answer).
 - **Key order only:** S02-D2 (answers_items), S02-F4 and S02-F10 (vp_id).
 
-Checks: `register_items.py` lists 143 founder items, 0 unanswered, 0 answered twice and 0 names unknown. `check_register.py` checks 810 citations and finds 0 problems.
+Checks: [`register_items.py`](../../../method/register_items.py) lists 143 founder items, 0 unanswered, 0 answered twice and 0 names unknown. [`check_register.py`](../../../method/check_register.py) checks 810 citations and finds 0 problems.
 
 ## Seventh pass, 29 October: S02-D2 after the WooPayments round
 
@@ -323,13 +323,13 @@ This pass placed the WooPayments round (A2-WC-R2, other-product-class 0d79b794; 
 - **evidence:** adds S02-WC-536 to S02-WC-542.
 - **The recommendation is unchanged.** The evidence supports it.
 
-`decisions.md`'s D2 now says that the store country changed with a WooPayments account present, and that the account keeps its own country while a move makes a new one.
+[`decisions.md`](decisions.md)'s D2 now says that the store country changed with a WooPayments account present, and that the account keeps its own country while a move makes a new one.
 
 Rows changed against df60b42e: S02-D2 (alternatives, closes, evidence).
 
 ## Eighth pass, 29 October: the founder's intent
 
-This pass applied the founder's standing decision of 29 October, "Sharrwah's intent" (`founder-decisions.tsv`, at 9cba3217). I first checked that the three files were unchanged since 82b8a5fc, the D2 pass; they were.
+This pass applied the founder's standing decision of 29 October, "Sharrwah's intent" ([`founder-decisions.tsv`](../../../founder-decisions.tsv), at 9cba3217). I first checked that the three files were unchanged since 82b8a5fc, the D2 pass; they were.
 
 The founder now decides only the items on their list: markets; first merchants; plans and prices; agreements and partners; the company, its legal structure and licences; spending; and whether Sharrwah's own company runs a service. Everything else is engineering's, listed for the founder's veto. None of S-02's nine decisions is on that list.
 
@@ -341,7 +341,7 @@ The founder now decides only the items on their list: markets; first merchants; 
   - The kind stays "founder decision", since the brief's kinds and the checkers use it.
 - **S02-D8 and S02-D9** carry the intent's product-gap rule. The room is kept as recommended, and building the extension (D8) or naming an area (D9) goes with the setup of the market that needs it; it never defines the platform.
 - **S02-E5** is now a ruling.
-  - The founder asked that "market" in their decision of 26 October be read as the class's evidence shows it (founder-messages/2026-10-29-intent-handoff.md, line 39).
+  - The founder asked that "market" in their decision of 26 October be read as the class's evidence shows it ([founder-messages/2026-10-29-intent-handoff.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/founder-messages/2026-10-29-intent-handoff.md?plain=1#L39), line 39).
   - The class binds payment processing to the business entity, and assigns entities to the markets sold into (S02-SH-280). So who holds sellers' money is a setting of the business that takes the payment, and each market reaches it through the business assigned to it.
   - Its status names the intent.
 - **S02-E1 to S02-E4:** status "engineering's ruling, listed for the founder's veto".
@@ -350,7 +350,7 @@ The founder now decides only the items on their list: markets; first merchants; 
   - Rows whose subjects decide something on the founder's list each gain one line saying it goes to the founder when that subject runs: S02-M1 (the contracting company, its legal structure and agreements), S02-M2 (payment partners; whether Sharrwah's own company runs payments), S02-M4 (the markets served), S02-M6 (the bill's currency, as part of prices), S02-M7 (carrier and fulfilment partners; whether Sharrwah runs shipping) and S02-M8 (plans and prices).
   - S02-M3 (tax) and S02-M5 (privacy) gain no line.
   - Beyond that one line, I corrected "on S02-D1 and S02-D3 (for the founder)" to "(engineering's rulings)" in the moved rows, and in S02-M2 "as S02-E5 reads it, for the founder to confirm" to "as S02-E5 rules". Left as they were, they would contradict the rulings.
-- **`decisions.md`** is reframed as engineering's rulings for the founder's veto:
+- **[`decisions.md`](decisions.md)** is reframed as engineering's rulings for the founder's veto:
   - the title and opening cite the intent's row, and say why there is a veto line instead of an answer;
   - every "Answer: (open)" is now "Veto: (none)", eleven in all, D7's three parts included;
   - "Recommendation (engineering's)" is now "Ruling (engineering's)";
@@ -389,5 +389,5 @@ No other row changed.
 
 ### Checks
 
-- `register_items.py`: 143 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
-- `check_register.py`: 817 citations checked, 0 problems.
+- [`register_items.py`](../../../method/register_items.py): 143 founder items; 0 unanswered, 0 answered twice, 0 names unknown.
+- [`check_register.py`](../../../method/check_register.py): 817 citations checked, 0 problems.

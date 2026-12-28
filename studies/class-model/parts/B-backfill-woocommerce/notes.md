@@ -6,7 +6,7 @@ B-woocommerce added three capabilities to domain B: CM-CAT-012 (product cost), C
 (stock held for unpaid orders). This part writes the six cells they lacked, for Shopify and Salla. Each platform's
 statements were searched with `class_slice.py search`, Salla's in English and in Arabic, each Arabic term in its
 singular and its plural, with and without ال. The hits were read and none shows the capability, so all six cells were
-`none-held` (CM-CAT-012/shopify is no longer, after the dry run's review: the corrections at the end), with the terms searched in `searched`. `evidence.tsv` holds its header only. `none-held` means only that
+`none-held` (CM-CAT-012/shopify is no longer, after the dry run's review: the corrections at the end), with the terms searched in `searched`. [`evidence.tsv`](evidence.tsv) holds its header only. `none-held` means only that
 the concern map holds nothing found by those terms; it never means the platform lacks the capability.
 
 ## The readings
@@ -42,7 +42,7 @@ the concern map holds nothing found by those terms; it never means the platform 
 
 ## What the checker flagged
 
-*As first run; after the corrections, see the end.* `check_class_part.py`: 0 problems, 6 flags. Each flag is one of the six none-held cells: statements match its searched
+*As first run; after the corrections, see the end.* [`check_class_part.py`](../../../../method/check_class_part.py): 0 problems, 6 flags. Each flag is one of the six none-held cells: statements match its searched
 terms or WooCommerce's terms for the capability. Every match was read (with `search` and, where unclear, `key`), and the
 cell's `reading` names what they are: fees and service costs, shipping costs, reports, staff members, loyalty, payment
 reserves, bookings, order statuses, cancellation, and stock returned by order status. None shows the capability, so
@@ -52,7 +52,7 @@ none is cited. The match counts are high because the searched terms are general 
 
 ## Corrections after the dry run's review (30 October)
 
-The coordinator's rulings on the two reviews (`studies/class-model/review-dry-run-rulings.md`) are applied to this part's cells as follows. Each placement is a reading.
+The coordinator's rulings on the two reviews ([`studies/class-model/review-dry-run-rulings.md`](../../review-dry-run-rulings.md)) are applied to this part's cells as follows. Each placement is a reading.
 
 - **C2, product cost for Shopify.** CM-CAT-012/shopify is now `statements: core` on Shopify's staff permissions for a product's cost: Products > View cost and Products > Edit cost (SH-I-0902, SH-I-0904), and EDIT_PRODUCT_COST and VIEW_PRODUCT_COSTS (SH-I-1057, SH-I-1129). They are inventory entries Q1 placed in SH-C-010 and SH-C-020, in its staff-permissions list, each with its citation, which no statement covers, so the cell cites them by their ids, as the rulings allow. No statement says where the cost is entered or what it is used for. CM-CAT-012's count goes from 1 to 2. The checker flags the four rows as statements of SH-C-010, domain A, without B under also: it reads an entry's first concern, and each entry is also SH-C-020's, which is domain B, so the citation is of this domain.
 - **S8, product pricing (CM-CAT-013).** The capability is added in B-woocommerce (its notes say why it is there). This part writes its Shopify and Salla cells. Shopify: `extension-point` on the App Store's categories Pricing apps, Pricing optimization apps, Pricing - Other and Pricing quote apps (SH-I-1894 to SH-I-1897, inventory entries placed in SH-C-020); the store currency 'used within your Shopify admin for pricing products' (SH-S-0361, SH-C-107, domain E) isn't cited. Salla: `core` on its setting Automatic pricing under its products settings (SA-S-1751) and its own webhook product.price.updated (SA-S-1599, C1), and `shows` on the metal-pricing flag, which isn't released (SA-S-3515, C6). No statement of any platform says what the pricing does: a gap.

@@ -1,8 +1,8 @@
 # SH-16: notes
 
-Shopify's `admin-router`, 81 entries (`structures/shopify/admin-router/items.jsonl`, lines 996 to 1100, less the routes the concern map cites), observed-sh at `3cae5171c`: the second OrganizationSettings tree's partner billing (4) and its redirect to Organization (1), a legacy gift-card redirect (1), Payments (51: its settings tree, its own tree, the orphans and `shopify-payments`) and Plus (24: three trees, an inactive account's, Settings' and `plus`).
+Shopify's `admin-router`, 81 entries ([`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L996-L1100), lines 996 to 1100, less the routes the concern map cites), observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4): the second OrganizationSettings tree's partner billing (4) and its redirect to Organization (1), a legacy gift-card redirect (1), Payments (51: its settings tree, its own tree, the orphans and `shopify-payments`) and Plus (24: three trees, an inactive account's, Settings' and `plus`).
 
-**Read:** the brief; the router digest, `held/rules/admin-router.md`, whole with its section 6; the rulings' last section; observed-sh's `README.md`, `docs/READING.md` (runs, structures, indexes, limits), `docs/GAPS.md` (its Admin section), `structures/README.md`, the router's `REGISTER.tsv` row and its ledger rows; the evidence map's Shopify parts; the selection row; `show --meta`; B-extent.md's "Cells and evidence" and "Conventions from the dry run". **No batch's notes were read**: the digest covered every case. Earlier lines read by their twins: SH-15's partner billing and Organization lines (SH-E-4eddcce2, SH-E-29c5a7da, SH-E-cf578934, SH-E-4c6188c0, SH-E-a9c9772f), SH-10's Capital twins (SH-E-84b47f6c's `capital:mfaLandingPage`; SH-E-3073acdb, SH-E-abc7fa48, SH-E-e4401668's profile assessment), SH-9's Plus lines (SH-E-b1cdc806, SH-E-e548d845) and the NotFound catch-all SH-E-ca7a8ac4.
+**Read:** the brief; the router digest, [`held/rules/admin-router.md`](../rules/admin-router.md), whole with its section 6; the rulings' last section; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md) (runs, structures, indexes, limits), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) (its Admin section), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md), the router's `REGISTER.tsv` row and its ledger rows; the evidence map's Shopify parts; the selection row; `show --meta`; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run". **No batch's notes were read**: the digest covered every case. Earlier lines read by their twins: SH-15's partner billing and Organization lines (SH-E-4eddcce2, SH-E-29c5a7da, SH-E-cf578934, SH-E-4c6188c0, SH-E-a9c9772f), SH-10's Capital twins (SH-E-84b47f6c's `capital:mfaLandingPage`; SH-E-3073acdb, SH-E-abc7fa48, SH-E-e4401668's profile assessment), SH-9's Plus lines (SH-E-b1cdc806, SH-E-e548d845) and the NotFound catch-all SH-E-ca7a8ac4.
 
 **Count:** 104 lines on 81 entries: 69 entries on capabilities alone, 8 on a capability and `new:Plus trial`, 4 `out`. Supports: 85 `core`, 15 `shows`. No line changes a cell (the checker prints no `CHANGES`).
 
@@ -12,7 +12,7 @@ Shopify's `admin-router`, 81 entries (`structures/shopify/admin-router/items.jso
 - the inactive account's tree, at `access_account/plus/trial…`: SH-E-8f7a8700 ('Try Plus for less'), SH-E-a0e8ddbf (review), SH-E-56442cef (confirmation);
 - Settings' tree, at `settings/subscribe/plus/trial…`: SH-E-30d08df8 (review), SH-E-c88ece4e (review/currency), SH-E-7eba660b ('Try Plus for less'), SH-E-eaf6b7a8 (confirmation), SH-E-4ae820dd (ineligible, whose title 'Subscribe to Plus' is CM-PLN-001's).
 
-**Its place of its own:** the routes `trial` titled 'Try Plus for less', with their review, confirmation and ineligible pages, in two trees: entries of the route manifest with their own paths (B-extent, "What a place of its own is"). The page at `settings/subscribe/plus/trial` heads it 'Plus trial', beside 'Plus' after it (`raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml`, lines 88 to 103). Each entry also takes CM-PLN-001 `core`: the trial leads onto the Plus plan, and its review is a subscribe checkout (the digest's rule 33).
+**Its place of its own:** the routes `trial` titled 'Try Plus for less', with their review, confirmation and ineligible pages, in two trees: entries of the route manifest with their own paths (B-extent, "What a place of its own is"). The page at `settings/subscribe/plus/trial` heads it 'Plus trial', beside 'Plus' after it ([`raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml#L88-L103), lines 88 to 103). Each entry also takes CM-PLN-001 `core`: the trial leads onto the Plus plan, and its review is a subscribe checkout (the digest's rule 33).
 
 **Proposed:** domain A, area PLN. Its parent is CM-PLN-001, or an ONB trial if one is made: CM-PLN-001's note reads 'A free trial and the inactive and pending-termination states are the ONB batch's.', and no ONB capability holds a trial. Name: 'Plus trial', English only, as the admin isn't held in Arabic (the digest's rule 40). Decide it with the platforms' other trials (the check after SH-9).
 
@@ -20,7 +20,7 @@ Shopify's `admin-router`, 81 entries (`structures/shopify/admin-router/items.jso
 
 ## Rules I followed that the digest doesn't cover
 
-- **R16.1:** a redirect may land on its target filtered to one provider's records. SH-E-9ad06662 sends `payments/shop-pay-installments` to `payments/payouts-next?ledger_type=ShopifyPayments%3A%3AProvider%3A%3AAffirm%3A%3AAccount`.
+- **R16.1:** a redirect may land on its target filtered to one provider's records. SH-E-9ad06662 sends [`payments/shop-pay-installments`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shop-pay-installments) to `payments/payouts-next?ledger_type=ShopifyPayments%3A%3AProvider%3A%3AAffirm%3A%3AAccount`.
   - It takes `shows` on the target's capability (CM-PAY-005).
   - Where its own words name that provider's thing, and a cell holds the filtered records as that thing's, it takes a second `shows` line there: CM-PAY-015, whose cell holds the instalment orders' payouts inside Shopify Payments payouts (SH-S-0317).
   - This extends R15.4 from an anchor to a filter in the landing's address. The provider named only by the address (Affirm) goes in `reading`.
@@ -38,8 +38,8 @@ Shopify's `admin-router`, 81 entries (`structures/shopify/admin-router/items.jso
 ## Entries I couldn't tell, and what would settle each
 
 - **SH-E-9af6f72d 'Order transactions'** (`payments/payouts/transactions`) is on CM-PAY-005 (the transactions under Payouts) and CM-PAY-020 (the title's order transactions). Its redirect SH-E-8f3f1994 follows it, a line on each.
-  - Every visit answered “There's no page at this address” (`derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/403.html.txt`).
-  - A visit on a store with Shopify Payments (`capture-us-plus` once onboarded, GAPS.md) would show which it lists: the balance's transactions, or orders' payment transactions.
+  - Every visit answered “There's no page at this address” ([`derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/403.html.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/403.html.txt)).
+  - A visit on a store with Shopify Payments (`capture-us-plus` once onboarded, [GAPS.md](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)) would show which it lists: the balance's transactions, or orders' payment transactions.
 - **SH-E-e051cda1 'Move money'** (`payments/payouts/claim`) is on CM-PAY-005, by its title under Payouts. No capability names moving money (`caps --terms`: move money; instant payout; claim).
   - Its visits answered no page (`404.html.txt`, the same run).
   - A store with a Shopify Payments balance would show where the money moves, perhaps to Shopify Balance (CM-PAY-023).
@@ -56,7 +56,7 @@ Shopify's `admin-router`, 81 entries (`structures/shopify/admin-router/items.jso
 `payments:settings:index` (`items.jsonl`, line 1004) is cited by the concern map only for its eligibility (SH-S-5246). Its anchors are no batch's entries, so none has a line:
 - 'Payments';
 - 'Apple Wallet Passes';
-- 'Gift card expiration', with the intent `edit settings/GiftCardExpiration`, which the Intents API documents (`derived/intents.tsv`);
+- 'Gift card expiration', with the intent `edit settings/GiftCardExpiration`, which the Intents API documents ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv));
 - 'Manual payment methods';
 - 'Additional payment methods';
 - 'Payment capture method', with an intent;
@@ -66,14 +66,14 @@ SH-E-ecfd05b0's CM-LOY-002 line rests on the gift-card anchor. The anchors are a
 
 ## What a source or run step states that no entry holds (for the second stage)
 
-- `derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/391.html.txt`, line 94: “If two-step authentication isn't turned on, your account may be less secure. You may also have your payouts paused.” This ties two-step authentication (CM-TRU-001) to payouts (CM-PAY-005, CM-PAY-006).
-- `raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml`, on capture-advanced, a development store:
+- [`derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/391.html.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html/20261002T003931Z-sweep-capture-advanced/391.html.txt#L94), line 94: “If two-step authentication isn't turned on, your account may be less secure. You may also have your payouts paused.” This ties two-step authentication (CM-TRU-001) to payouts (CM-PAY-005, CM-PAY-006).
+- [`raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261002T003931Z-sweep-capture-advanced/steps/429.aria.yaml), on capture-advanced, a development store:
   - lines 92 to 96: the Plus trial's length and price ('For 2 months', '$399', 'USD/mo'), with “Downgrade anytime. We'll send you a reminder before your trial ends.”;
   - lines 98 to 102 and 119 to 124: Plus after the trial ('1-year or 3-year term with all Plus features', '$2,300', 'on a 3-year term', 'Starting at Starts at $2,300 USD/mo + variable fees').
 
   These are qualities for `new:Plus trial`, CM-PLN-001 and CM-PLN-002. They aren't in `quality`, since they come from a run step, not the entry or its structure's source.
-- `raw/runs/20261002T003931Z-sweep-capture-advanced/steps/428.aria.yaml`, line 102: 'You will automatically roll onto a Plus term with these scheduled changes at the end of the trial.' This is CM-PLN-002's renewal at the trial's end.
-- `raw/runs/20261007T115110Z-journey-unvisited-routes/steps/015.text.txt`, on fake-demo-sharrwah's Payments settings:
+- [`raw/runs/20261002T003931Z-sweep-capture-advanced/steps/428.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261002T003931Z-sweep-capture-advanced/steps/428.aria.yaml#L102), line 102: 'You will automatically roll onto a Plus term with these scheduled changes at the end of the trial.' This is CM-PLN-002's renewal at the trial's end.
+- [`raw/runs/20261007T115110Z-journey-unvisited-routes/steps/015.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T115110Z-journey-unvisited-routes/steps/015.text.txt), on fake-demo-sharrwah's Payments settings:
   - line 47: '0.6% transaction fee • Card rates set by ONERWAY (Direct)'. This is a third-party provider's fee, a lead for CM-PAY-011 and CM-PLN-003;
   - line 51: 'More ways to pay';
   - line 59: 'Apple Wallet passes'.

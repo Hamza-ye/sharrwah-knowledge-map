@@ -1,4 +1,4 @@
-# DR-MKT-2, the code a buyer enters, held apart from its discount (part MKT, run sheet `DR-run-mkt.md`)
+# DR-MKT-2, the code a buyer enters, held apart from its discount (part MKT, run sheet [`DR-run-mkt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-mkt.md))
 
 Rows: DR-MKT-2 (record), DRF-MKT-27 to DRF-MKT-30, DRE-MKT-6, DRE-MKT-7, DRX-MKT-5, DRT-MKT-8, DRA-MKT-1 (DRS-MKT-15 and DRR-MKT-16 moved to DR-MKT-1 after review).
 
@@ -48,9 +48,9 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+From the independent review ([`review/cnt-mkt-chn.tsv`](../../review/cnt-mkt-chn.tsv)); each finding's outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
-- **A code apart from its discount is not a coupon that is a discount's child.** Salla's `GET /coupons/codes` returns "all the child coupons of the parent coupon", and its answer gives each child its own id, code, status, type, currency, amount and dates (`raw/runs/20261008T184128Z-journey-coupons-bulk-demo/responses/0045.json` at `ef100c5d`). Those are coupons with their own terms, which the run sheet reads in DR-MKT-1. So:
+- **A code apart from its discount is not a coupon that is a discount's child.** Salla's `GET /coupons/codes` returns "all the child coupons of the parent coupon", and its answer gives each child its own id, code, status, type, currency, amount and dates ([`raw/runs/20261008T184128Z-journey-coupons-bulk-demo/responses/0045.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T184128Z-journey-coupons-bulk-demo/responses/0045.json) at [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6)). Those are coupons with their own terms, which the run sheet reads in DR-MKT-1. So:
   - DR-MKT-2's Salla cell is `not held`, and so are DRF-MKT-27's, DRF-MKT-28's and DRF-MKT-30's;
   - a child coupon's code joins DRF-MKT-26 (the code a coupon carries);
   - DRF-MKT-34 (DR-MKT-1) holds a coupon's membership in a group (`is_group`, `group_name`, `group_coupons_count`) and the group fields of `POST /coupons`, which DRF-MKT-28 and DRF-MKT-30 had joined with Shopify's codes;

@@ -32,7 +32,7 @@ Architecture then starts from evidence in those areas, not blind.
 - **Where it stops.** The concerns were matched across platforms only in part: 88 matches, 34 of them across three platforms, and 84 unclear candidates left for a ruling. The map was frozen on 12 October as the index for subjects. It has no areas common to all five platforms, no count of how many platforms establish each capability, and no stated extent.
 - **Your three kinds fit Q1's placements.** "What the class establishes" is the core. "The slots it leaves for outside parties" are extension points. "What fills a slot in a market" lies outside.
 
-**The Knowledge Map was built for this order.** I checked its register at `e4d5cee` and its page's five tabs: Questions, Areas, Evidence, Source types and How to use it.
+**The Knowledge Map was built for this order.** I checked its register at [`e4d5cee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e4d5cee3aaea9a12b3e27c1e641075a01d88052c) and its page's five tabs: Questions, Areas, Evidence, Source types and How to use it.
 - **Layers:** evidence, then claims, then models (a capability map, glossary, domain model, state machines and feature model), then decisions.
 - **Timing:** "spine" is the capability map and glossary, now; "model" comes before an area's domain model.
 - **Areas:** 41, in eight domains. 32 are commerce areas (merchant and platform, catalogue, selling and orders, customers and growth, store presence, platform and ecosystem). The other 9 are cross-cutting areas or areas beyond the references.
@@ -63,7 +63,7 @@ So item 2's step is smaller than building a model from scratch: join Q1 across t
 2. **Room is not design.** "The platform keeps room for each of these" can be read as designing every slot now. That is the opposite failure, big design up front. Room should mean that no commitment closes it.
 3. **Architecture needs numbers the model doesn't hold.** Isolation and the data model need at least orders of magnitude. Until you give yours, engineering assumes scale bands, states them, and you may veto them.
 4. **Subjects and model run side by side.** Each subject's variation points have to land in the model's areas, so subjects after the extent are cheaper and better placed. S-03 can wait for the extent, or run on its own evidence, which is mostly company questions under your list.
-5. **The coordinating session's cost.** My context is now about 400,000 tokens on every request: overnight I cost more than the agents I ran. A fresh coordinating session, started from `PLAN.md`, `STATE.md` and `founder-decisions.tsv` once this is folded, would cost a fraction per step. The reset's cold-start test showed the repository is enough to resume from.
+5. **The coordinating session's cost.** My context is now about 400,000 tokens on every request: overnight I cost more than the agents I ran. A fresh coordinating session, started from [`PLAN.md`](../PLAN.md), [`STATE.md`](../STATE.md) and [`founder-decisions.tsv`](../founder-decisions.tsv) once this is folded, would cost a fraction per step. The reset's cold-start test showed the repository is enough to resume from.
 
 ## 5. Not yet covered
 
@@ -86,12 +86,12 @@ So item 2's step is smaller than building a model from scratch: join Q1 across t
 ## 6. How it would be folded
 
 **Validating the decision itself:**
-- **Consistency:** each row of `founder-decisions.tsv` is marked kept, taken in, or superseded. Only `PLAN.md` section 3's "scope" and "building ahead" are superseded, as your item 1 says. Decision 1, the guard and 26 October's room for A and B are all kept.
+- **Consistency:** each row of [`founder-decisions.tsv`](../founder-decisions.tsv) is marked kept, taken in, or superseded. Only [`PLAN.md`](../PLAN.md#3-who-does-what) section 3's "scope" and "building ahead" are superseded, as your item 1 says. Decision 1, the guard and 26 October's room for A and B are all kept.
 - **A table-top run:** your test, applied to past items, gives every item an owner except the cases in section 5:
   - S-02's nine decisions: all nine are engineering's;
   - the items G2 left to the build: all are class extent, ordered later;
   - the open gaps: none is worth money now (below).
-- **An independent reading of the plan change** by an agent that made none of it, as `PLAN.md` section 3 asks of any brief.
+- **An independent reading of the plan change** by an agent that made none of it, as [`PLAN.md`](../PLAN.md#3-who-does-what) section 3 asks of any brief.
 
 **Your answers on my page, under the intent:**
 - **E5** becomes engineering's ruling. The class binds who processes payments to the business entity, and assigns entities to the markets sold into (Shopify). The provider a seller can use follows that entity's country, on all five. E5 already says this.
@@ -108,9 +108,9 @@ So item 2's step is smaller than building a model from scratch: join Q1 across t
 | Step | What | Where | Size |
 | --- | --- | --- | --- |
 | 0 | You settle the text, with section 5's lines or without them | this page | — |
-| 1 | Record it verbatim. Fold it into `PLAN.md`: section 1 (aim and safe shore), section 3 (who decides), section 4 (a stage for the model's extent before architecture, with subjects as the variation analysis), section 5 (G3 holds only your list, and G4 is redefined), section 6 (the narrowing test), and section 11 (what each change removes or weakens). Then an independent reading of the change | `founder-decisions.tsv`, `PLAN.md`, `CLAUDE.md`, `STATE.md` | the coordinator, plus about 10 million |
-| 2 | S-02's register re-statused under the intent, and E5 ruled | `studies/subjects/S-02/` | about 5 million |
-| 3 | The class's model, its extent, in two passes (`studies/class-model/briefs/B-extent.md`). The anchor: Shopify and Salla, one domain per part, grouped as they group things. The mapping: WooCommerce, then Zid, then BigCommerce, each mapped onto the anchor and adding what it alone shows. A dry run first: the anchor on catalogue and inventory, then WooCommerce mapped onto it, reviewed on its output. Then the conventions and a checker, the rest, and an independent review | `studies/class-model/` | 170 to 240 million, budget 250 |
+| 1 | Record it verbatim. Fold it into [`PLAN.md`](../PLAN.md#1-the-aim-and-the-safe-shore): section 1 (aim and safe shore), section 3 (who decides), section 4 (a stage for the model's extent before architecture, with subjects as the variation analysis), section 5 (G3 holds only your list, and G4 is redefined), section 6 (the narrowing test), and section 11 (what each change removes or weakens). Then an independent reading of the change | [`founder-decisions.tsv`](../founder-decisions.tsv), [`PLAN.md`](../PLAN.md), [`CLAUDE.md`](../CLAUDE.md), [`STATE.md`](../STATE.md) | the coordinator, plus about 10 million |
+| 2 | S-02's register re-statused under the intent, and E5 ruled | [`studies/subjects/S-02/`](../studies/subjects/S-02) | about 5 million |
+| 3 | The class's model, its extent, in two passes ([`studies/class-model/briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)). The anchor: Shopify and Salla, one domain per part, grouped as they group things. The mapping: WooCommerce, then Zid, then BigCommerce, each mapped onto the anchor and adding what it alone shows. A dry run first: the anchor on catalogue and inventory, then WooCommerce mapped onto it, reviewed on its output. Then the conventions and a checker, the rest, and an independent review | [`studies/class-model/`](../studies/class-model) | 170 to 240 million, budget 250 |
 | 4 | Architecture and the model's detail, area by area, beside the subjects, with spikes where the model raises a question | per area | each area sized at its start |
 
 **When:** step 1 the day you settle the text; step 2 the same day; step 3 over a day to a day and a half, then step 4. I'd run steps 2 and 3 from a fresh coordinating session.
@@ -155,7 +155,7 @@ So item 2's step is smaller than building a model from scratch: join Q1 across t
   Likewise the platform's ability to put any capability behind a plan tier is the class's; which tier holds what is yours (PLN-07).
 - **One item your list misses:** a buyer app, a consumer app across stores such as Shopify's Shop. INT-04 names it beside own payments and a marketplace. It belongs with the services Sharrwah's own company would run.
 
-**On updating the page: I agree, not now.** One source is the right call. One condition: when the register enters the working files as the seed, its file says plainly that it is a seed at `e4d5cee`, and that its founder lane and "target market" aren't current, so no reader takes them as decisions. The page is rebuilt later, from the class's model.
+**On updating the page: I agree, not now.** One source is the right call. One condition: when the register enters the working files as the seed, its file says plainly that it is a seed at [`e4d5cee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e4d5cee3aaea9a12b3e27c1e641075a01d88052c), and that its founder lane and "target market" aren't current, so no reader takes them as decisions. The page is rebuilt later, from the class's model.
 
 ## 9. On process machinery
 
@@ -166,7 +166,7 @@ Two pieces of evidence argue for keeping some rules, though:
 - **Q1's first free run** answered placements in our own categories. 95% of its values were our words, not the platforms', and many were force-fits. That is why the placement step was reshaped on 11 October.
 
 So the line I'd draw is between two kinds of rule:
-- **Keep the rules that tie claims to evidence:** the platform's own words, a citation for every claim, and every reading marked. They are established practice (traceability; `PLAN.md` section 9), and they are what guarantees you that no agent invents beyond the evidence.
+- **Keep the rules that tie claims to evidence:** the platform's own words, a citation for every claim, and every reading marked. They are established practice (traceability; [`PLAN.md`](../PLAN.md#9-keeping-it-coherent-across-sessions) section 9), and they are what guarantees you that no agent invents beyond the evidence.
 - **Drop the rules that turn one person's concerns into categories.**
 
 The model's brief now keeps only two categories beyond the platforms' words, and both come from your intent:
@@ -177,7 +177,7 @@ Everything else stays in the platforms' own words, with the reading marked.
 
 ## 10. The text as it would be recorded
 
-*Recorded on the founder's go of 29 October, with the founder's edits, in `founder-decisions.tsv`. Rows 1 to 3 cite the handoff and the go, both saved verbatim in `founder-messages/`.*
+*Recorded on the founder's go of 29 October, with the founder's edits, in [`founder-decisions.tsv`](../founder-decisions.tsv). Rows 1 to 3 cite the handoff and the go, both saved verbatim in [`founder-messages/`](../founder-messages).*
 
 You agreed with each point above, so these are the rows I'd write on your go. Each row's basis is your messages of 29 October.
 
@@ -208,7 +208,7 @@ Scale numbers come later.
 
 ## 11. The plan as it would change
 
-Each change goes in its section, with a dated line in section 11 saying what it removes or weakens (`PLAN.md` section 9).
+Each change goes in its section, with a dated line in section 11 saying what it removes or weakens ([`PLAN.md`](../PLAN.md#9-keeping-it-coherent-across-sessions) section 9).
 
 | Section | The change | What it removes or weakens, and the risk |
 | --- | --- | --- |
@@ -221,15 +221,15 @@ Each change goes in its section, with a dated line in section 11 saying what it 
 ## 12. On your go
 
 **This session, in order:**
-1. **Record** rows 1 to 3 (section 10) in `founder-decisions.tsv`.
-2. **Fold** them into `PLAN.md` (section 11), and add `studies/class-model/` to `CLAUDE.md`'s working files. Then `STATE.md`.
+1. **Record** rows 1 to 3 (section 10) in [`founder-decisions.tsv`](../founder-decisions.tsv).
+2. **Fold** them into [`PLAN.md`](../PLAN.md#11-changes) (section 11), and add [`studies/class-model/`](../studies/class-model) to [`CLAUDE.md`](../CLAUDE.md)'s working files. Then [`STATE.md`](../STATE.md).
 3. **Have an agent that made none of it read the plan change** for contradictions. Its findings are fixed before anything builds on the change.
 4. **Re-status S-02's register:** the nine decisions become engineering's rulings, listed for your veto, with E5 ruled. [`reports/S-02.md`](S-02.md) is marked replaced by this page.
-5. **Commit and push,** and update PR #8.
+5. **Commit and push,** and update [PR #8](https://github.com/Hamza-ye/sharrwah-knowledge-map/pull/8).
 
-**The model's check for what it misses** runs at the end of the extent, before its report comes to you. Q3's reconciliation places each of the Knowledge Map's 179 questions and the 81 payment rows against the model's capabilities. A row the model doesn't cover is a candidate miss, checked against the evidence before it enters. At close-out, Q3 is run again against the register only where the register has changed what it covers. `PLAN.md` Stage 5 changes to match.
+**The model's check for what it misses** runs at the end of the extent, before its report comes to you. Q3's reconciliation places each of the Knowledge Map's 179 questions and the 81 payment rows against the model's capabilities. A row the model doesn't cover is a candidate miss, checked against the evidence before it enters. At close-out, Q3 is run again against the register only where the register has changed what it covers. [`PLAN.md`](../PLAN.md) Stage 5 changes to match.
 
-**Then I open a fresh coordinating session,** and you follow it there (your answer). It runs the class's model: the dry run, the review of its output, then the rest. It starts from `CLAUDE.md`, `PLAN.md`, `STATE.md` and `founder-decisions.tsv`, as the reset's cold-start test showed it can. This session stops once it has handed over.
+**Then I open a fresh coordinating session,** and you follow it there (your answer). It runs the class's model: the dry run, the review of its output, then the rest. It starts from [`CLAUDE.md`](../CLAUDE.md), [`PLAN.md`](../PLAN.md), [`STATE.md`](../STATE.md) and [`founder-decisions.tsv`](../founder-decisions.tsv), as the reset's cold-start test showed it can. This session stops once it has handed over.
 
 ## 13. Two platforms first
 

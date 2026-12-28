@@ -1,6 +1,6 @@
 # The model's design under the frame: needs, their fit, and the links
 
-**What this is.** Part 3's design (`STATE.md`, "Resume here"). It becomes section 16 of `DR-domain-design.md`, which will point here. **Not in force:** the pilot tests it (`PL-pilot.md`), and the domain's tables stay as they are until the one cutover. It stands alone, so an agent needs nothing else to apply it. Rules marked (**R1**) and so on are this work's own, listed for the founder's veto in `PL-pilot.md`, section 8.
+**What this is.** Part 3's design ([`STATE.md`](../../../STATE.md), "Resume here"). It becomes section 16 of [`DR-domain-design.md`](DR-domain-design.md), which will point here. **Not in force:** the pilot tests it ([`PL-pilot.md`](PL-pilot.md)), and the domain's tables stay as they are until the one cutover. It stands alone, so an agent needs nothing else to apply it. Rules marked (**R1**) and so on are this work's own, listed for the founder's veto in [`PL-pilot.md`](PL-pilot.md#8-the-rulings-for-the-founders-veto), section 8.
 
 ## 1. One cardinality
 
@@ -19,7 +19,7 @@ All are tab-separated, in one folder. The model's own tables are read where they
 | Table | Columns |
 | --- | --- |
 | `needs.tsv` | `id` (`DN-<hub>-<n>`), `kind` (`need`, `outside the class`, `no need behind it`, `not known`), `record`, `capability`, `need`, `why`, `reason`, `shopify`, `salla`, `zid`, `woocommerce`, `bigcommerce`, `unmet`, `unmet_kind`, `unmet_met_by`, `variability`, `variability_reason`, `alternative_to`, `evidence`, `scope` *c*, `status` *c*, `unmet_status` *c* |
-| `rows.tsv` | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
+| [`rows.tsv`](../q3/rows.tsv) | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
 | `moves.tsv` | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
 | `terms.tsv` | `id`, `context`, `term`, `definition`, `synonyms` (each with its platform), `source` |
 | `searches.tsv` | `need`, `route`, `phrasings` (three or more), `read`, `found` |
@@ -83,7 +83,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
   - **An end names the model's state** where the event's own words say that state is reached or left, even where that platform stores no such value.
   - **An event that says something *becomes* a state,** and not from which, starts from the other states that the same platform's own words name and that exclude it, their ids joined by commas. Where its words name none, the start is `not stated`. A start found this way is a reading: its `basis` is `by rule`, any other move's is `stated`, and the reviewer checks it (**R15**). *Made up:* on a platform whose words name only open, pending and closed tickets, 'a ticket becomes closed' starts from open and from pending.
   - `not stated` is only for an end the words leave open. **A move is complete when both ends are named,** and the complete ones are counted.
-- **An event that moves no state has no line,** and its line in `rows.tsv` says `none: <reason>` in `move_of`.
+- **An event that moves no state has no line,** and its line in [`rows.tsv`](../q3/rows.tsv) says `none: <reason>` in `move_of`.
 - **A state row that is itself a move** ("open → closed") names in `move_of` the event that reports it, or `no event`. It is not drawn as a state.
 
 ## 6. Terms, contexts, questions

@@ -1,6 +1,6 @@
 # Notes on batch P-7 (S-02: S02-VP-69 to S02-VP-76, S02-VP-78, S02-VP-79, S02-VP-84)
 
-The drafter's notes for the coordinator (`briefs/P-points.md`). The model is read merged, at a11d4727; `show` printed no warning that a domain's files changed after the merge. Every landing and every side of a conflict below is a reading unless it quotes a key.
+The drafter's notes for the coordinator ([`briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md)). The model is read merged, at a11d4727; `show` printed no warning that a domain's files changed after the merge. Every landing and every side of a conflict below is a reading unless it quotes a key.
 
 Count: 11 points. 6 landed (S02-VP-70, S02-VP-74, S02-VP-75, S02-VP-76, S02-VP-78, S02-VP-79). 5 have conflicts (S02-VP-69, S02-VP-71, S02-VP-72, S02-VP-73, S02-VP-84), 6 conflicts in all: 4 `count`, 2 `placement`, no `structure`, no `premise`.
 

@@ -11,7 +11,7 @@ The mapping part for BigCommerce in domain E (Store presence and channels). It r
 
 **Cells:** BigCommerce's cell for all 22 capabilities of SFR and CNT, and for CM-SFR-014: 23 cells, 19 `statements`, 4 `none-held` (CM-SFR-009, CM-CNT-001, CM-CNT-005, CM-CNT-006). Qualities: 3. Slot fillers: none (no statement of these cells names a third party by name or a law doing the capability; "the designer licensor" and "external developers" in BC-S-0240 and BC-S-0241 name no one).
 
-**Rulings:** none. Q1 never matched BigCommerce, so no unclear candidate holds a BigCommerce concern (`concerns --platform bigcommerce --domain E` lists no match or candidate); `rulings.tsv` holds only its header.
+**Rulings:** none. Q1 never matched BigCommerce, so no unclear candidate holds a BigCommerce concern (`concerns --platform bigcommerce --domain E` lists no match or candidate); [`rulings.tsv`](rulings.tsv) holds only its header.
 
 ### How I cut, and the grains
 
@@ -59,7 +59,7 @@ None kept apart in this batch. Two terms to watch:
 
 ### What the checker flagged, and my answers
 
-The batch check ends "0 problems" after this file was written (the one problem before it was notes.md missing). Its 8 flags:
+The batch check ends "0 problems" after this file was written (the one problem before it was [notes.md](notes.md) missing). Its 8 flags:
 1. **own-service on BC-S-0285 and BC-S-0284 (Makeswift).** Answered above (Gaps, CM-SFR-006): BC-S-0284 says "BigCommerce's visual page builder" and BC-S-0285 names Makeswift, Inc. in BigCommerce's own list of contracting entities as the provider of the Makeswift visual editor / builder. That Makeswift, Inc. is of BigCommerce's group is a reading; if the reviewer reads the list as not naming the group, both rows become `shows` and the cell `not-stated`.
 2. **BC-S-0472 is BC-C-086's (domain A, no E under also).** Answered above: it is the only statement held on the store's own policies, and it supports `shows` only.
 3. **CM-CNT-001 none-held with 9 matches.** Every hit is named in the cell's reading and none is a library of the store's files (digital products' files, file storage on the plan line, hosting artifacts, segment files, a carrier's specification file, SFTP to Feedonomics, a payment method on file, the merchant's backups).
@@ -87,7 +87,7 @@ The batch check ends "0 problems" after this file was written (the one problem b
 
 ## The coordinator's corrections after batch 1 (30 October)
 
-- **BC-C-052, Native Hosting, is G's:** scope.tsv gives it domain G with E under `also`, and `G-amend` lands it in CM-OPS-003, hosting of the store.
+- **BC-C-052, Native Hosting, is G's:** [scope.tsv](../../scope.tsv) gives it domain G with E under `also`, and `G-amend` lands it in CM-OPS-003, hosting of the store.
 - **BC-S-0287 counts once:** `core` here in CM-SFR-008, whose BigCommerce cell rests on it, and `shows` in G's CM-OPS-003.
 - **CM-SFR-014, sites and routes of a headless storefront channel,** is new: `E-backfill-bigcommerce` writes its cells for the other four platforms after batch 2.
 - **The Tier 1 certifications (BC-S-0421),** recorded as a quality of CM-SFR-010, bear on platform-wide security and compliance: domain A's TRU batches and A's BigCommerce part weigh where they belong.
@@ -101,7 +101,7 @@ The batch check ends "0 problems" after this file was written (the one problem b
 
 **Cells:** BigCommerce's cell for all 19 capabilities of CHN, POS and MKS, and for CM-CHN-007: 20 cells, 11 `statements`, 9 `none-held` (CM-CHN-002, CM-CHN-005, CM-CHN-006, CM-MKS-001, CM-MKS-002, CM-MKS-003, CM-POS-002, CM-POS-003, CM-POS-004). One evidence row added to batch 1's CM-SFR-014 (BC-S-0219, the Channels API manages a channel's sites); batch 1's reading of that cell is unchanged. Qualities: 4. Slot fillers: 9 (Amazon, Walmart, eBay in CM-CHN-003; Square, Vend, Clover, Heartland Retail in CM-POS-001; Stripe in CM-MKS-006 and CM-MKS-007). `uncited --domain E --platform bigcommerce` prints 0.
 
-**Rulings:** none. No match or unclear candidate holds a BigCommerce concern (`concerns --platform bigcommerce --domain E` lists none); `rulings.tsv` still holds only its header.
+**Rulings:** none. No match or unclear candidate holds a BigCommerce concern (`concerns --platform bigcommerce --domain E` lists none); [`rulings.tsv`](rulings.tsv) still holds only its header.
 
 ### How I cut, and the grains
 
@@ -153,7 +153,7 @@ BigCommerce's Channels API manages "sales channels, their sites, and their produ
 
 ### What the checker flagged, and my answers
 
-The whole part's check, `python3 -I method/check_class_part.py studies/class-model/parts/E-bigcommerce`, ends "0 problems, 20 flags for the reviewer". Batch 1's flags (Makeswift's own-service, BC-S-0472, CM-CNT-001, CM-CNT-005, CM-CNT-006, BC-S-0252, BC-S-0263) are answered in batch 1's section. This batch's:
+The whole part's check, [`python3 -I method/check_class_part.py studies/class-model/parts/E-bigcommerce`](../../../../method/check_class_part.py), ends "0 problems, 20 flags for the reviewer". Batch 1's flags (Makeswift's own-service, BC-S-0472, CM-CNT-001, CM-CNT-005, CM-CNT-006, BC-S-0252, BC-S-0263) are answered in batch 1's section. This batch's:
 1. **own-service on BC-S-0366 (Feedonomics).** Answered under Gaps: a reading resting on BigCommerce's contracting-entity list, as for Makeswift.
 2. **CM-CHN-002 none-held, 33 matches.** They hold "marketplace" or "Shop": the App Marketplace for merchants (BC-C-029, BC-C-059, domain F), other companies' marketplaces (BC-S-0368, BC-S-0369, BC-S-0370, cited in CM-CHN-003), the channel's definition (BC-S-0220) and "shop" in other senses. None is a shopping app or marketplace BigCommerce runs for buyers.
 3. **CM-CHN-005 none-held, 3 matches.** App Marketplace categories Product Sourcing and B2B/Wholesale (names only) and the subprocessor Microsourcing: none is selling between BigCommerce's stores.
