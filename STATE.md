@@ -23,7 +23,8 @@
 - (a) the standards check and the findings register, running now;
 - (b) the gate's mechanism (the method's step 2), small, guarding what follows;
 - (c) the upward pull (criterion 5);
-- (d) part 3, the design, and the pilot capability (criterion 6);
+- (d1) the documentation framework specified from the catalog, each viewpoint with the clause it applies, the inputs it needs and the check that shows a view conforms, with the test for what becomes a decision record; then its fit checked against what the work holds now, measured, each missing input an open issue with its place in the order; reviewed against the catalog by an agent that wrote neither (the founder, 28 December: built on only once it is shown to fit, and not to stall on inputs still incomplete; a feasibility rationale before commitment, as the spiral's anchor points require it);
+- (d2) part 3, the design, and the pilot capability, carried through the framework as a vertical slice, its acceptance fixed before it runs (criterion 6);
 - (e) part 4 (criterion 7);
 - (f) the gate's audit: each criterion run, the cold read, then the founder's go.
 
