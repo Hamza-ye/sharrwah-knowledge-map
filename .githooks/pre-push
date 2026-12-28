@@ -1,0 +1,8 @@
+#!/bin/sh
+# Before a push that changes method/, the full test suite in a separate copy (method/run_tests.sh), so a test that
+# edits files in place cannot leave a mutant in the working tree. Other pushes run nothing here.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+base=$(git rev-parse --verify -q '@{u}') || base=$(git rev-parse HEAD~1)
+if git diff --quiet "$base" HEAD -- method/; then exit 0; fi
+echo "pre-push: method/ changed since $base: running the test suite in a separate copy" >&2
+exec sh method/run_tests.sh
