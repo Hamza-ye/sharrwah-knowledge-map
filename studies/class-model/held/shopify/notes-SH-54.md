@@ -1,6 +1,6 @@
 # SH-54: Summer '23 from Full-stack marketing, and Winter '24's first 22 features (high)
 
-**What the batch is.** 82 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl)):
+**What the batch is.** 82 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - entries 1 to 60: the Summer '23 Edition (line 5, `routes/($lang).editions.summer2023._index`), its collections `displayCollections/5` to `/9`:
   - Full-stack marketing (19 cards, entries 1 to 19);
   - B2B selling (11, entries 20 to 30);

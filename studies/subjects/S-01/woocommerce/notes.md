@@ -6,7 +6,7 @@ Run of 12 October 2026. The run was interrupted after the five TSV files were wr
 
 ### Q1 index
 
-[`studies/concern-map/platforms/woocommerce/`](../../../concern-map/platforms/woocommerce): [`concerns.tsv`](../../S-02/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv) and [`citations.tsv`](citations.tsv). No other file in that folder was opened.
+[`studies/concern-map/platforms/woocommerce/`](../../../concern-map/platforms/woocommerce): [`concerns.tsv`](../../../concern-map/platforms/woocommerce/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv) and [`citations.tsv`](citations.tsv). No other file in that folder was opened.
 
 ### WooCommerce 11.2.1 release files
 

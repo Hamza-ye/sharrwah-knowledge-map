@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | DRC-1 | blocking | The selections number and name the records differently from the run sheets: in ord, cus, sto, mks, cfg, inv and cat |
 | DRC-2 | blocking | ORD-A and ORD-B write one hub at once, and both "continue after the highest id": their ids will collide |
-| DRC-3 | blocking | Money's rows that the new parts will write again are not named. The ORD sheet sends order events to DR-ORD's own [`events.tsv`](domain/events.tsv), but DR-EXT-1 already holds them |
+| DRC-3 | blocking | Money's rows that the new parts will write again are not named. The ORD sheet sends order events to DR-ORD's own `events.tsv`, but DR-EXT-1 already holds them |
 | DRC-4 | blocking | "One platform item in one part" is gone from the brief and from every new run sheet. Six identifiers are selected for two parallel parts, with no owner |
 | DRC-5 | blocking | No part's statements file exists, and no one is told to make it. Nothing says whether rule (b') applies. BigCommerce gets 0 statements in every part |
 | DRC-6 | should | The brief still says "one part of three" |
@@ -52,13 +52,13 @@
 
 | Selection | Selection says | Run sheet says |
 | --- | --- | --- |
-| `ord.tsv:1-3` | ORD-4 "the fulfilment or shipment", ORD-5 "the return"; DraftOrder under DR-ORD-1 | [`DR-run-ord.md:9-10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L9-L10): ORD-4 fulfilment order, ORD-5 fulfilment or shipment, ORD-6 return, ORD-7 draft order, ORD-8 to ORD-10 new |
+| `ord.tsv:1-3` | ORD-4 "the fulfilment or shipment", ORD-5 "the return"; DraftOrder under DR-ORD-1 | [`DR-run-ord.md:9-10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L9-L10): ORD-4 fulfilment order, ORD-5 fulfilment or shipment, ORD-6 return, ORD-7 draft order, ORD-8 to ORD-10 new |
 | [`ord-parts.tsv:46`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/ord-parts.tsv?plain=1#L46) | `CM-RET-003 … DR-ORD-5` | the return is DR-ORD-6 |
 | [`ord-parts.tsv:41`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/ord-parts.tsv?plain=1#L41) | `CM-SHP-017 shipment tracking: DR-ORD-4's tracking` | the shipment is DR-ORD-5 |
 | [`ord-parts.tsv:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/ord-parts.tsv?plain=1#L29) | "the zones and rates themselves are proposed as a record" | DR-ORD-9 already exists |
 | [`cus.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/cus.tsv?plain=1#L1-L2), [`cus-parts.tsv:10-13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/cus-parts.tsv?plain=1#L10-L13) | DR-CUS-3 "the customer's account and sign-in" | [`DR-run-cus.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cus.md?plain=1#L9): only CUS-1 and CUS-2; account and sign-in are CUS-1's fields and states |
-| [`sto.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/sto.tsv?plain=1#L1-L2), [`sto-parts.tsv:2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/sto-parts.tsv?plain=1#L2) | DR-STO-1 "the owner and business entity"; `CM-ACC-001 the owner: DR-STO-1` | [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L9): STO-1 the business entity, STO-3 the staff member "the owner among them", STO-5 new |
-| [`mks.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/mks.tsv?plain=1#L1-L2), `mks-parts.tsv:3,5,6,8` | DR-MKS-2 "a setting's value for a market"; web presence, prices, languages and catalogs all "DR-MKS-2" | [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L9): MKS-2 catalog or price list, MKS-3 web presence; a per-market value is a settings row |
+| [`sto.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/sto.tsv?plain=1#L1-L2), [`sto-parts.tsv:2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/sto-parts.tsv?plain=1#L2) | DR-STO-1 "the owner and business entity"; `CM-ACC-001 the owner: DR-STO-1` | [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L9): STO-1 the business entity, STO-3 the staff member "the owner among them", STO-5 new |
+| [`mks.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/mks.tsv?plain=1#L1-L2), `mks-parts.tsv:3,5,6,8` | DR-MKS-2 "a setting's value for a market"; web presence, prices, languages and catalogs all "DR-MKS-2" | [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L9): MKS-2 catalog or price list, MKS-3 web presence; a per-market value is a settings row |
 | [`cfg.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/cfg.tsv?plain=1#L1-L2) | CFG-1 and CFG-2 only | adds DR-CFG-3, the feature and its gate |
 | [`inv.tsv:1-2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/inv.tsv?plain=1#L1-L2) | INV-1 to INV-3 | adds INV-4, inventory item, and INV-5, purchase order |
 | `cat.tsv:1-2`, `cat-parts.tsv:6,13` | CAT-5 "the selling model"; brand "a relation of the product"; subscriptions "DR-CAT-5" | CAT-5 selling plan, CAT-6 subscription contract, CAT-7 brand |
@@ -71,8 +71,8 @@
 ### DRC-2. Blocking: two parts of one hub will issue the same ids
 
 **Evidence** (facts).
-- [`DR-domain.md:19-21`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L19-L21): ids run per hub, and you "Continue after the highest id the hub already has."
-- ORD-A and ORD-B both write `DRF-ORD-`, `DRS-ORD-` and so on ([`DR-run-ord.md:9-10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L9-L10)). A part's agent sees only what exists when it starts.
+- [`DR-domain.md:19-21`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L19-L21): ids run per hub, and you "Continue after the highest id the hub already has."
+- ORD-A and ORD-B both write `DRF-ORD-`, `DRS-ORD-` and so on ([`DR-run-ord.md:9-10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L9-L10)). A part's agent sees only what exists when it starts.
 - [`domain_merge.py:274-276`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/method/domain_merge.py#L274-L276) refuses a repeated id at the merge ("id … is also in parts/…") **[method]**. Each part's `--part` check passes alone.
 - Money had no such case: PAY, OMM and EXT wrote different hubs.
 
@@ -82,7 +82,7 @@
 ### DRC-3. Blocking: money's rows that the new parts would write again are not named, and the ORD sheet points the wrong way
 
 **Evidence** (facts).
-- **ORD.** [`DR-run-ord.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L16): "An event about one of these records goes in that record's own [`events.tsv`](domain/events.tsv)." DR-EXT-1 already holds:
+- **ORD.** [`DR-run-ord.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L16): "An event about one of these records goes in that record's own `events.tsv`." DR-EXT-1 already holds:
   - DRE-EXT-1, "the order is created" (`ORDERS_CREATE`, Salla `order.created`, Zid `order.create`);
   - DRE-EXT-2, the order paid;
   - DRE-EXT-6, a refund created;
@@ -96,15 +96,15 @@
   - DRE-EXT-17, `FINANCE_KYC_INFORMATION_UPDATE`: DR-STO-1's.
 
   No sheet names them.
-- **STO.** [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L13) gives "Staff permissions and roles" to DR-STO-4. Money wrote staff permissions on money as actors: DRA-EXT-11 to DRA-EXT-18 (staff refunds, captures, marks paid, manages payment settings, views payouts, edits the IBAN, approves app charges). The review also names DRA-PAY-2, DRA-PAY-7 and DRA-ORD-1 ([`review/money.tsv`](domain/review/money.tsv), DRA-EXT-11/13/15). The STO sheet names none of them.
+- **STO.** [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L13) gives "Staff permissions and roles" to DR-STO-4. Money wrote staff permissions on money as actors: DRA-EXT-11 to DRA-EXT-18 (staff refunds, captures, marks paid, manages payment settings, views payouts, edits the IBAN, approves app charges). The review also names DRA-PAY-2, DRA-PAY-7 and DRA-ORD-1 ([`review/money.tsv`](domain/review/money.tsv), DRA-EXT-11/13/15). The STO sheet names none of them.
 - **EXT.** [`DR-run-ext.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ext.md?plain=1#L9) calls DR-EXT-3 "money's slice of DR-EXT-5". But DR-EXT-3 holds staff actors, not only an app's authority (DRA-EXT-11 to DRA-EXT-18 above).
-- **MKS.** [`mks-parts.tsv:4-5`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/mks-parts.tsv?plain=1#L4-L5) take CM-MKS-005 and CM-MKS-006 (currency, prices in the buyer's currency), which [`money-parts.tsv`](domain/select/money-parts.tsv) gives to PAY. The review cites the currency settings DRT-PAY-8 to DRT-PAY-11 (`Shop.currencySettings`, `CurrencySetting.manualRate`). [`DR-run-mks.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L13) names only "What markets state about payments … DR-MKS-1".
+- **MKS.** [`mks-parts.tsv:4-5`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/mks-parts.tsv?plain=1#L4-L5) take CM-MKS-005 and CM-MKS-006 (currency, prices in the buyer's currency), which [`money-parts.tsv`](domain/select/money-parts.tsv) gives to PAY. The review cites the currency settings DRT-PAY-8 to DRT-PAY-11 (`Shop.currencySettings`, `CurrencySetting.manualRate`). [`DR-run-mks.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L13) names only "What markets state about payments … DR-MKS-1".
 - **CFG.** DR-CFG-2, the plan, against DR-PAY-4's plan prices: DRF-PAY-43, DRF-PAY-45 and DRF-PAY-46 (Salla's plan price and plan type; [`review/money.tsv`](domain/review/money.tsv)). [`DR-run-cfg.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cfg.md?plain=1#L13) says nothing of them.
 - **ORD-A.** [`ord-parts.tsv:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/ord-parts.tsv?plain=1#L16) gives ORD-A CM-ORD-015, "payment status: written by money; its non-money transitions here". The payment status's states are OMM's (DRS-ORD-4, DRS-ORD-6 and DRS-ORD-9 in the review). "Non-money transitions" of a payment status is undefined.
 - **The check catches only some of this.** `written_twice` ([`domain_merge.py:303-330`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/method/domain_merge.py#L303-L330)) **[method]** catches only the same key in the same file. An ORD-A event citing a delivery's key, beside DRE-EXT-1 citing the topic enum, passes.
 
 **Change.** Add to each sheet's "Who owns…" section:
-- **ORD:** "Money's run wrote these events in DR-EXT-1: DRE-EXT-1 (order created), DRE-EXT-2 (order paid), DRE-EXT-6 (refund created), DRE-EXT-13 (invoice created), DRE-EXT-14 (order total updated). Don't write them again; name them in notes.md. Only a topic DR-EXT-1 doesn't hold goes in your record's [`events.tsv`](domain/events.tsv). The payment status, its states and its events are money's (DR-ORD-1, DR-EXT-1): write none of them."
+- **ORD:** "Money's run wrote these events in DR-EXT-1: DRE-EXT-1 (order created), DRE-EXT-2 (order paid), DRE-EXT-6 (refund created), DRE-EXT-13 (invoice created), DRE-EXT-14 (order total updated). Don't write them again; name them in notes.md. Only a topic DR-EXT-1 doesn't hold goes in your record's `events.tsv`. The payment status, its states and its events are money's (DR-ORD-1, DR-EXT-1): write none of them."
 - **CAT:** "DRE-EXT-11 (subscription billing attempts) is money's: point to it."
 - **CUS:** "DRE-EXT-12 (customer wallet) and DRE-EXT-16 (customer payment methods) are money's: point to them."
 - **STO:** "DRE-EXT-17 (finance KYC) is money's. The staff permissions money wrote as actors (DRA-EXT-11 to DRA-EXT-18, DRA-PAY-2, DRA-PAY-7, DRA-ORD-1) stay where they are: don't write those permissions again."
@@ -128,7 +128,7 @@
   - EXT-B and money EXT: 554;
   - CAT and INV: 405;
   - ORD-A and ORD-B: 1,163, mostly shared enums.
-- **Ownership is stated once.** Only [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L13) says who owns which: "An app's scopes and authority are DR-EXT's". The EXT sheet doesn't say it.
+- **Ownership is stated once.** Only [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L13) says who owns which: "An app's scopes and authority are DR-EXT's". The EXT sheet doesn't say it.
 
 **Change.**
 - **In [`DR-domain.md`](briefs/DR-domain.md), after line 27:**
@@ -145,7 +145,7 @@
 ### DRC-5. Blocking: the statements files don't exist, and which rules make them is undecided **[method]**
 
 **Evidence** (facts).
-- [`DR-domain.md:34`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L34) has the agent read `select/<selection>-<your part>-statements.tsv`. [`select/`](domain/select) holds only money's.
+- [`DR-domain.md:34`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L34) has the agent read `select/<selection>-<your part>-statements.tsv`. [`select/`](domain/select) holds only money's.
 - No sheet says who makes them, or whether `--all-platforms`, rule (b'), applies. [`domain_statements.py`](../../method/domain_statements.py) docstring: "PENDING THE FOUNDER'S GO and not the default".
 - Under rules (a) and (b), at this state:
 
@@ -168,7 +168,7 @@
 
 ### DRC-6. Should: "one part of three"
 
-**Evidence.** [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L3): "A brief for one agent, one part of three." The new sheets have one part each, or two (ORD).
+**Evidence.** [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L3): "A brief for one agent, one part of three." The new sheets have one part each, or two (ORD).
 
 **Change.** "A brief for one agent, working one part of a run sheet."
 
@@ -185,7 +185,7 @@
 - DR-CFG-1, the setting, and DR-CFG-3, the feature and its gate.
 
 *A reading:*
-- A query-defined segment and a membership group are the "pairing by name" that [`DR-domain.md:72`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L72) forbids.
+- A query-defined segment and a membership group are the "pairing by name" that [`DR-domain.md:72`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L72) forbids.
 - DR-ORD-8 risks pairing the store's invoice to its buyer with the platform's bill to the merchant (CM-PLN-004, unselected).
 
 **Change.** In each sheet, mark each such record:
@@ -198,27 +198,27 @@ In [`DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1da
 
 **Evidence** (facts for the names, *readings* for the lean).
 - **Record names that are Shopify's type names:**
-  - "selling plan" (`SellingPlan`, [`DR-run-cat.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cat.md?plain=1#L9)) and "subscription contract";
-  - "fulfilment order (the work assigned to a place)" (`FulfillmentOrder`, [`DR-run-ord.md:10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L10));
-  - "inventory item" (`InventoryItem`, [`DR-run-inv.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-inv.md?plain=1#L9));
-  - "web presence" (`Market.webPresence`, [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L9));
+  - "selling plan" (`SellingPlan`, [`DR-run-cat.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cat.md?plain=1#L9)) and "subscription contract";
+  - "fulfilment order (the work assigned to a place)" (`FulfillmentOrder`, [`DR-run-ord.md:10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L10));
+  - "inventory item" (`InventoryItem`, [`DR-run-inv.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-inv.md?plain=1#L9));
+  - "web presence" (`Market.webPresence`, [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L9));
   - "catalog or price list" (`Catalog`, `PriceList`);
-  - "the organization above the store" ([`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L9)).
+  - "the organization above the store" ([`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L9)).
 
   Design section 3 names the class's items "from what the platforms declare in common" (F2).
 - **Questions that presume:**
-  - [`DR-run-cat.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cat.md?plain=1#L18), "chosen by hand, or by conditions?": the frame of Shopify's `Collection.ruleSet`.
-  - [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L9), "A value set per market, overriding the store's", and `:18`, "which one wins, and what combines?": they presume an override model.
-  - [`DR-run-cus.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cus.md?plain=1#L18), "one per store, or one across stores?": a two-way product frame.
-  - [`DR-run-sto.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L18), "what can only the owner do?": presumes owner-only actions exist.
-  - [`DR-run-inv.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-inv.md?plain=1#L17), "(available, committed, on hand, incoming, reserved)": Shopify's quantity names, though Salla's inventory answer also holds `committed`.
+  - [`DR-run-cat.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cat.md?plain=1#L18), "chosen by hand, or by conditions?": the frame of Shopify's `Collection.ruleSet`.
+  - [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L9), "A value set per market, overriding the store's", and `:18`, "which one wins, and what combines?": they presume an override model.
+  - [`DR-run-cus.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cus.md?plain=1#L18), "one per store, or one across stores?": a two-way product frame.
+  - [`DR-run-sto.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L18), "what can only the owner do?": presumes owner-only actions exist.
+  - [`DR-run-inv.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-inv.md?plain=1#L17), "(available, committed, on hand, incoming, reserved)": Shopify's quantity names, though Salla's inventory answer also holds `committed`.
 
 **Change.**
 - After each sheet's table:
   > "Record names are the coordinator's labels, some of them Shopify's type names. Name the class's items from what the platforms declare in common, and give each platform's own name in its cell."
 - Rewrite the questions:
   - CAT Q2: "How are products grouped (collections, categories, tags, brands), and what do the records state decides a product's membership?"
-  - MKS line 9: "A value the records set per market is a row of [`settings.tsv`](domain/settings.tsv) in the record the setting belongs to."
+  - MKS line 9: "A value the records set per market is a row of `settings.tsv` in the record the setting belongs to."
   - MKS Q2: "Which values do the records let a market set, and what do they state about how a market's value relates to the store's?"
   - CUS Q2: "How do buyers sign in, and what accounts do the records show? What do they state about which stores an account reaches, and with what states?"
   - STO Q2: "Who is the owner on the records, and what do the records state the owner can do that other staff can't, if anything?"
@@ -227,17 +227,17 @@ In [`DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1da
 ### DRC-9. Should: MKS's scope for a per-market value
 
 **Evidence.**
-- [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L9): "a row of [`settings.tsv`](domain/settings.tsv) with its scope `market:<name>`".
+- [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L9): "a row of `settings.tsv` with its scope `market:<name>`".
 - [`EXAMPLE.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L23): `scope` is `general` or `market:<name>`, a value holding in one named market (as for Salla's Saudi minimum, [`review/money.tsv`](domain/review/money.tsv) DRR-PAY-21). `setting_scope` ([`EXAMPLE.md:28`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L28)) is `store`, `market` or `plan`.
 - A setting that any market may set isn't one named market's.
 
 **Change.**
-> "A value the records let each market set is a row of [`settings.tsv`](domain/settings.tsv) with `setting_scope` `market` and `scope` `general`. `scope` `market:<name>` is only for a value a platform states for one named market."
+> "A value the records let each market set is a row of `settings.tsv` with `setting_scope` `market` and `scope` `general`. `scope` `market:<name>` is only for a value a platform states for one named market."
 
 ### DRC-10. Should: CFG's scopes don't fit the closed list
 
 **Evidence.**
-- [`DR-run-cfg.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cfg.md?plain=1#L17): "at which scope (store, market, location, channel, other)".
+- [`DR-run-cfg.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cfg.md?plain=1#L17): "at which scope (store, market, location, channel, other)".
 - [`EXAMPLE.md:28`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L28) and [`domain_merge.py:112`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/method/domain_merge.py#L112) allow only `store`, `market` and `plan`.
 
 **Change.** Either the coordinator widens the list (a design change, listed for veto), or Q1 reads:
@@ -246,13 +246,13 @@ In [`DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1da
 ### DRC-11. Should: who owns the sign-in settings
 
 **Evidence.**
-- [`DR-run-cus.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cus.md?plain=1#L13): "The store's sign-in settings are DR-CFG-1's."
+- [`DR-run-cus.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cus.md?plain=1#L13): "The store's sign-in settings are DR-CFG-1's."
 - [`cus-parts.tsv:12`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/cus-parts.tsv?plain=1#L12) gives CM-CUS-012, "reCAPTCHA at sign-in", to CUS as "DR-CUS-3's setting".
 - [`cfg-parts.tsv`](domain/select/cfg-parts.tsv) holds no sign-in capability.
 - Salla's `settings-center/settings/customer…` answers are in CUS's extract.
 
 **Change.** Either move CM-CUS-012 to [`cfg-parts.tsv`](domain/select/cfg-parts.tsv), or in [`DR-run-cus.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cus.md):
-> "The store's sign-in settings (methods offered, reCAPTCHA, verification codes) are this part's, in DR-CUS-1's [`settings.tsv`](domain/settings.tsv)."
+> "The store's sign-in settings (methods offered, reCAPTCHA, verification codes) are this part's, in DR-CUS-1's [`settings.tsv`](domain/parts/DR-CUS-1/settings.tsv)."
 
 ### DRC-12. Should: does each part's capability list fit its records?
 
@@ -263,7 +263,7 @@ Each item is *a reading*, from the capability's own name and note ([`merged/capa
 | ORD-A | CM-RET-004, the buyer's withdrawal of an order (its Q3, given to ORD-B) | CM-SEL-004, bookings: Salla's booking is a kind of product (CAT) |
 | ORD-B | CM-SHP-016, Salla's shipping routes (DR-ORD-9); CM-SHP-012, the fulfilment network (DR-ORD-10); CM-SHP-018, delivery promises | — |
 | CAT | CM-CHN-001, sales channels and publishing (Q4: "published"); CM-CHN-004, listings | CM-CAT-012, product cost: DR-INV-4's on Shopify (`InventoryItem`); see DRC-4 |
-| INV | — | CM-INV-009, withdrawal priority, which assigns stock to an order's place: [`DR-run-inv.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-inv.md?plain=1#L13) gives that to DR-ORD (CM-SHP-005 in ORD-B). CM-INV-010, products shown by city: a storefront view |
+| INV | — | CM-INV-009, withdrawal priority, which assigns stock to an order's place: [`DR-run-inv.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-inv.md?plain=1#L13) gives that to DR-ORD (CM-SHP-005 in ORD-B). CM-INV-010, products shown by city: a storefront view |
 | CUS | CM-TRU-005 and CM-TRU-006, privacy settings and consent (Q4); CM-B2B-002, companies (business buyers: no hub holds them) | CM-CUS-012: see DRC-11 |
 | STO | — | CM-ACC-006 is also CFG's ([`sto-parts.tsv:6`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/sto-parts.tsv?plain=1#L6), [`cfg-parts.tsv:2`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/cfg-parts.tsv?plain=1#L2)): see DRC-4 |
 | MKS | CM-CHN-001 (Q1: channels as a market's condition) | CM-MKS-005 and CM-MKS-006 are PAY's too: see DRC-3 |
@@ -275,7 +275,7 @@ Each item is *a reading*, from the capability's own name and note ([`merged/capa
 ### DRC-13. Should: records that no hub holds, though the sheets ask about them
 
 **Evidence** (facts).
-- **The channel.** "the channel" ([`DR-run-ord.md:20`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L20)), "channel" ([`DR-run-cfg.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-cfg.md?plain=1#L17)) and "channels" ([`DR-run-mks.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L17)) are asked about. No record holds a channel, and CM-CHN-001 to CM-CHN-006 are in no selection. Shopify's `Publication` and Salla's sales channels have their own places (CM-CHN-001's note).
+- **The channel.** "the channel" ([`DR-run-ord.md:20`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L20)), "channel" ([`DR-run-cfg.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-cfg.md?plain=1#L17)) and "channels" ([`DR-run-mks.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L17)) are asked about. No record holds a channel, and CM-CHN-001 to CM-CHN-006 are in no selection. Shopify's `Publication` and Salla's sales channels have their own places (CM-CHN-001's note).
 - **The order's other amounts.** Discounts (CM-MKT-001 to CM-MKT-004), taxes (CM-TAX-001 to CM-TAX-009) and gift cards or store credit (CM-LOY-001, CM-LOY-002) are in no part. ORD's Q1 asks for the order's "amounts".
 
 **Change.** In [`DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ord.md):
@@ -287,7 +287,7 @@ For the channel: name its owner in one sheet (*a reading:* MKS, beside DR-MKS-3)
 
 | Kind | Guarded? Where | Sentence to add |
 | --- | --- | --- |
-| Joining two things by name | In part: [`DR-domain.md:67`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L67) (names) and `:72` (the party who receives). Money's errors were joins of different kinds or purposes (a store wallet with the sales balance; a recorded creator with a permission; an entity with a verification form) | After `:72`: "Join only items of the same kind (a record with a record, a field with a field, a permission with a permission) whose own descriptions state the same purpose and the same party. A balance a platform states is for its own services is not a balance of the merchant's sales." |
+| Joining two things by name | In part: [`DR-domain.md:67`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L67) (names) and `:72` (the party who receives). Money's errors were joins of different kinds or purposes (a store wallet with the sales balance; a recorded creator with a permission; an entity with a verification form) | After `:72`: "Join only items of the same kind (a record with a record, a field with a field, a permission with a permission) whose own descriptions state the same purpose and the same party. A balance a platform states is for its own services is not a balance of the merchant's sales." |
 | Reading only an array's first element | No. The extract keeps "as first seen" ([`domain_extract.py`](../../method/domain_extract.py) docstring), so its example is one element | After `:32`: "An answer's extract row shows the first value seen, as an example. Where its path runs through an array (`[]`), read the answer at its key, every element, before naming what it holds: one array's elements may be different things (wallets by type, statuses by slug)." |
 | A platform contradicting itself, written as agreement | No. [`EXAMPLE.md:10`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L10) refuses `meanings` below two holders, so a single holder's self-contradiction can't reach `disputed`, though the design's status rule says "between references or within one" | After `:68`: "Where one platform's own sources state different values for one item, cite every one in the cell and the evidence, and say so in the row's text and in notes.md; with two or more holders, write `meanings` `conflict`. Never cite one value and leave the other." For the coordinator: let a single holder's conflict compute `disputed`, or say where it goes **[method]** |
 | A list taken as complete when it isn't | In part: `:54` requires a listed list. The WooCommerce topic map was dropped ([`complete-lists.tsv:7-11`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/select/complete-lists.tsv?plain=1#L7-L11)). See DRC-18 | Add to `:54`: "Search the list for the item under any name the platform uses; an item held under another name is held (money: Salla's `payment_actions`)." |
@@ -298,7 +298,7 @@ For the channel: name its owner in one sheet (*a reading:* MKS, beside DR-MKS-3)
 ### DRC-15. Should: `Sharrwah's decision` reaches rows
 
 **Evidence** (steering hits, quoted).
-- [`DR-domain.md:74`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L74): "write `closes_by`, one of `capture`, `law`, `market practice` or `Sharrwah's decision`".
+- [`DR-domain.md:74`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L74): "write `closes_by`, one of `capture`, `law`, `market practice` or `Sharrwah's decision`".
 - [`EXAMPLE.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L14): "`closes_by` may be `Sharrwah's decision`".
 - [`EXAMPLE.md:24`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L24): "**closes_by:** `capture`, `law`, `market practice`, `Sharrwah's decision`".
 
@@ -307,7 +307,7 @@ For the channel: name its owner in one sheet (*a reading:* MKS, beside DR-MKS-3)
 - Design section 6 says "The domain's records hold nothing of any product's choices", and that traceability runs only from the decisions to the domain.
 - Money wrote none ([`review/money-notes.md`](domain/review/money-notes.md): "Every `closes_by` is `capture`").
 
-**Change.** In [`DR-domain.md:74`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L74):
+**Change.** In [`DR-domain.md:74`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L74):
 > "write `closes_by` as `capture`, `law` or `market practice`. `Sharrwah's decision` is set only by the coordinator, from the decision side."
 
 ### DRC-16. Should: cost, with no measure in any sheet
@@ -356,11 +356,11 @@ Before the run, the coordinator trims or splits CFG, STO and ORD-A. Two options 
 ### DRC-17. Should: "add to it, rewrite none" on records with open corrections
 
 **Evidence** (facts).
-- [`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-ord.md?plain=1#L9), [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) and [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-mks.md?plain=1#L9) say "add to it, rewrite none". [`DR-domain.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L13): "never rewrite or renumber another run's rows".
+- [`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-ord.md?plain=1#L9), [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) and [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-mks.md?plain=1#L9) say "add to it, rewrite none". [`DR-domain.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L13): "never rewrite or renumber another run's rows".
 - The review's corrections stand open on DR-ORD-1 (DRF-ORD-16, DRF-ORD-18, DRF-ORD-19, DRF-ORD-20, DRS-ORD-4 and DRS-ORD-6) and on DR-STO-1 ("An entity record and a verification form are different records").
 - DR-STO-1 itself is renamed:
   - [`DR-run-money.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-money.md?plain=1#L16): "the store's owner and business entity";
-  - [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-run-sto.md?plain=1#L9): "the business entity", with the owner moved to DR-STO-3.
+  - [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-run-sto.md?plain=1#L9): "the business entity", with the owner moved to DR-STO-3.
 
 **Change.** The coordinator applies the review's corrections to DR-ORD-1, DR-STO-1 and the EXT rows before ORD, STO and EXT run, and renames DR-STO-1's records row. Each sheet says:
 > "Money's rows in this folder stand as corrected by [`review/money.tsv`](domain/review/money.tsv)."
@@ -392,7 +392,7 @@ Every new selection header says the `topic` and `page` readers are ones "[method
 
 ### DRC-21. Note: "the founder's veto"
 
-Every new sheet's line 3 says "The records are the coordinator's, listed for the founder's veto". [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c548009eaaffaae83c2bbefbb84a8e32febf4012/studies/class-model/briefs/DR-domain.md?plain=1#L3) and `:78` say the same. It doesn't reach a row's text, and the check's OUTSIDE pattern would refuse it there.
+Every new sheet's line 3 says "The records are the coordinator's, listed for the founder's veto". [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ae697aa397f39db0bb3c544545ece9d255e52943/studies/class-model/briefs/DR-domain.md?plain=1#L3) and `:78` say the same. It doesn't reach a row's text, and the check's OUTSIDE pattern would refuse it there.
 
 **Change.** None needed. Moving it out of the agents' text would make the brief match its own line 3.
 

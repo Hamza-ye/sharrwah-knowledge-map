@@ -60,7 +60,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 4. Your verdicts on links, by `needs_model.py verdict`: count your requests while you do it.
 5. Every need where A and B differ on what Shopify meets: read it and settle it, with your reason.
 
-You write [`review/`](../domain/review) and the verdicts, and correct nothing. After the corrections you are called once more, for what they changed: the links that became suspect, and the refusals they answer.
+You write `review/` and the verdicts, and correct nothing. After the corrections you are called once more, for what they changed: the links that became suspect, and the refusals they answer.
 
 ## Q, the cold reader
 

@@ -27,7 +27,7 @@
 - **Placed on its capability:** a setting, a feature's flag, a gateway's or a shipping method's settings, an endpoint. The store's value goes in `reading`, never in `quality`.
 
 **Scope: left empty for every option.**
-- The structure gives its entries no label (`labels` is `.`), and the options are one store's: the capture's test store ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/instruments.json)).
+- The structure gives its entries no label (`labels` is `.`), and the options are one store's: the capture's test store ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)).
 - A setting that every WooCommerce store has isn't stated "for" this store, so I wrote the store's value in each reading and no scope.
 - **The one exception:** `wcpay_recommended_payment_methods` states its own country, `__country_code JP`, which is its lines' scope.
 - If the coordinator wants the store as scope, it is the same store for every line.
@@ -89,8 +89,8 @@
 
 - **`wcpay_recommended_payment_methods` (WC-E-070c80d9), scope JP.** It holds the recommended methods fetched for `__country_code JP`.
   - Lines: the card on CM-PAY-002, `own-service`; Apple Pay, Google Pay, Alipay and WeChat Pay on CM-PAY-012, `shows`; Bancontact, EPS and iDEAL on CM-PAY-017, `own-service`, as that cell places WooPayments' local methods.
-  - **The own-service lines rest on a reading:** the prefix `wcpay` is WooPayments', since the store holds WooPayments 11.2.0 ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/instruments.json)). The maker statements are the cells' own (WC-S-0557, WC-S-0459, M-1).
-  - The store's country is US:CA, so JP is presumably the last business location the country-change run set ([runs.tsv](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv) names JP among its locations). That is a reading.
+  - **The own-service lines rest on a reading:** the prefix `wcpay` is WooPayments', since the store holds WooPayments 11.2.0 ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)). The maker statements are the cells' own (WC-S-0557, WC-S-0459, M-1).
+  - The store's country is US:CA, so JP is presumably the last business location the country-change run set ([runs.tsv](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/runs.tsv) names JP among its locations). That is a reading.
   - **What would settle it:** a statement held that names `wcpay_` as WooPayments' prefix.
 - **`woocommerce_marketplace_suggestions` (WC-E-02053ee0).** It holds the Marketplace's in-admin suggestions: three headers, a "Discover more options" link to the admin's Extensions page, and 22 extensions.
   - **Lines:** one on CM-APP-002, `core`, as their container; then one on each suggested extension's capability.
@@ -156,7 +156,7 @@ The last three could equally be `out`, as the software's own performance and sto
 ## For the second stage: what the sources state that no entry holds, or leads
 
 - **WooPayments' incentive for stores that never had it:** `woocommerce_admin_pes_incentive_woopayments_store_had_woopayments` (options.tsv), a lead for CM-PAY-002's offers. The option itself is out.
-- **`wc_connect_options` `tos_accepted: true`** names no service. A lead: WooCommerce Tax 3.7.3 is installed ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/instruments.json)).
+- **`wc_connect_options` `tos_accepted: true`** names no service. A lead: WooCommerce Tax 3.7.3 is installed ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)).
 - **Zapier's suggestion** names 'plain-English store management through Claude or ChatGPT'. That is a lead for CM-AIA-004 or CM-AIA-005, as Zapier's own feature (M-8), not placed.
 - **WooPay's checkout appearance** (`wcpay_woopay_checkout_appearance`) is a cache of the store's styles. It is a lead that WooPay's checkout takes the store's theme (CM-PAY-014).
 - **`woocommerce_gateway_order`** lists 26 ids, each WooPayments method and suggestion among them. The gateways themselves are the `payments-providers` entries of WC-4 and WC-5, so I gave the order one line on CM-PAY-001.

@@ -24,7 +24,7 @@ If it names no payout, record that. If it names several, record each: each one b
 ## Inputs
 
 **Your platform's Q1 index,** in `studies/concern-map/platforms/<platform>/`. Open only these four files there:
-- [`concerns.tsv`](../../S-02/concerns.tsv);
+- `concerns.tsv`;
 - `statements.tsv`;
 - `gaps.tsv`;
 - `citations.tsv`.
@@ -35,8 +35,8 @@ Its statements were already checked verbatim against their sources, and its gaps
 
 | Platform | Held | Live (declarations only) |
 | --- | --- | --- |
-| shopify | observed-sh at [`e4984072995bf730a98292a1903de1a49390229a`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a): [`structures/shopify/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify) and committed text under [`raw/runs/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs) | help.shopify.com, shopify.dev, shopify.com/legal |
-| salla | observed-sa at [`4ca2e896a729215f422a137a364e7e9488610ba3`](https://github.com/Hamza-ye/observed-sa/commit/4ca2e896a729215f422a137a364e7e9488610ba3): [`structures/salla/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla), including `help-articles/{ar,en}/texts.jsonl`, `com-policies/` and `partners-legal/` | docs.salla.dev |
+| shopify | observed-sh at [`e4984072995bf730a98292a1903de1a49390229a`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a): [`structures/shopify/`](https://github.com/Hamza-ye/observed-sh/tree/e4984072995bf730a98292a1903de1a49390229a/structures/shopify) and committed text under [`raw/runs/`](https://github.com/Hamza-ye/observed-sh/tree/e4984072995bf730a98292a1903de1a49390229a/raw/runs) | help.shopify.com, shopify.dev, shopify.com/legal |
+| salla | observed-sa at [`4ca2e896a729215f422a137a364e7e9488610ba3`](https://github.com/Hamza-ye/observed-sa/commit/4ca2e896a729215f422a137a364e7e9488610ba3): [`structures/salla/`](https://github.com/Hamza-ye/observed-sa/tree/4ca2e896a729215f422a137a364e7e9488610ba3/structures/salla), including `help-articles/{ar,en}/texts.jsonl`, `com-policies/` and `partners-legal/` | docs.salla.dev |
 | woocommerce | WooCommerce 11.2.1 release files in [`/home/user/woocommerce-release/11.2.1/woocommerce`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce), cited as `woocommerce-11.2.1:<path>` relative to that folder | woocommerce.com docs and legal pages |
 | zid | none | docs.zid.sa, zid.sa and Zid's help pages |
 | bigcommerce | none | docs.bigcommerce.com, bigcommerce.com and its legal pages, support.bigcommerce.com where it can be read |

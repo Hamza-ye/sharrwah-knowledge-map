@@ -176,7 +176,7 @@ Users' reviews dated before the capture date become earlier states of a service,
 
 ## Second review
 
-- **Reviewed:** [`studies/yemen-cases/axes.tsv`](../axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), sha256 `0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa`: the 71 axes in `changed-1.txt`, whose rows come from the groups of my first review (YG-001 to YG-223) and their splits.
+- **Reviewed:** [`studies/yemen-cases/axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ab056a06b2c7b3795a8c51734a6129c7d6f232/studies/yemen-cases/axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), sha256 `0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa`: the 71 axes in `changed-1.txt`, whose rows come from the groups of my first review (YG-001 to YG-223) and their splits.
 - **Read:**
   - [`brief.md`](../brief.md) (Pass 2, with rule 2's new sub-bullets and step 2b's new label line);
   - [`axes.tsv`](../axes.tsv), [`groups.tsv`](../groups.tsv), [`states.tsv`](../states.tsv), [`conditions.tsv`](../conditions.tsv), [`places.tsv`](../places.tsv) and [`constants.tsv`](../constants.tsv);
@@ -353,7 +353,7 @@ The unnamed restorations (YK-371, YK-372) can't be tied to any ban, since their 
 
 ## Third review
 
-- **Reviewed:** [`studies/yemen-cases/axes.tsv`](../axes.tsv) at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507), sha256 `02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375`: the 15 axes in `changed-3-1.txt`. I read [`notes.md`](../notes.md), "Second review round". All 2,532 rows sit in exactly one group. No evidence was opened, and nothing under [`studies/`](../..) or [`evidence/`](../../../evidence) was changed.
+- **Reviewed:** [`studies/yemen-cases/axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f3ed2df048c06491a76a8f69dbe21462ccc77507/studies/yemen-cases/axes.tsv) at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507), sha256 `02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375`: the 15 axes in `changed-3-1.txt`. I read [`notes.md`](../notes.md), "Second review round". All 2,532 rows sit in exactly one group. No evidence was opened, and nothing under [`studies/`](../..) or [`evidence/`](../../../evidence) was changed.
 - **Returned:** nothing. [`returns-1c.tsv`](returns-1c.tsv) has its header only.
 
 ### Each axis

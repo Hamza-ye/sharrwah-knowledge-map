@@ -446,7 +446,7 @@ Settings, Chats, Help Center) and its joining policy. Its children each have a p
    share one eligibility (SH-S-5241). I didn't add a parent for them.
 4. *M-072* (SH-C-170; SA-C-205), one to one, CM-PTN-005. Its parent is CM-PTN-001 by the grouping both share on the
    partner's side: Shopify's Partner Directory is set by the Partner Program Agreement (SH-S-0760, from partners/terms by
-   [citations.tsv](../../../yemen-cases/citations.tsv)), and Salla's My Services is in the Partners portal. The merchant's side is in each admin.
+   citations.tsv), and Salla's My Services is in the Partners portal. The merchant's side is in each admin.
 5. *SA-C-303 and SA-C-304* (U-066, U-076) have pages of their own on partners.salla.com, so each is a capability, under
    partner services for merchants: both are programmes in which the platform brings partners to merchants. Shopify's
    statements hold neither.
@@ -467,7 +467,7 @@ with brands (SA-S-5130). Terms, conditions, responsibilities and unreleased flag
 "developed by Salla team" (SA-S-5096), as `core`, the platform's own tool for building on it, like its own API, not
 `own-service`: it does no merchant's work as a separate product. The reviewer may read it as maker evidence.
 
-**Which navigation is Salla's "list 2".** [citations.tsv](../../../yemen-cases/citations.tsv) traces SA-S-1903 to SA-S-1947 to
+**Which navigation is Salla's "list 2".** citations.tsv traces SA-S-1903 to SA-S-1947 to
 structures/salla/partners-portal-navigation (observed-sa@145f137), and SA-S-1883 to SA-S-1885 to the merchant dashboard's
 navigation. So list 2 is the Partners portal's (batch 2's question, and batch 1's gap): My Apps (SA-S-1906), App
 Subscriptions (SA-S-1927, cited by batch 1 in CM-APP-003 as core) and the Webhooks Log (SA-S-1941, cited by batch 2) are
@@ -503,7 +503,7 @@ are the partner's view of the subscriptions, for the coordinator.
 
 ### For the coordinator: an earlier batch's ruling that no longer holds
 
-- **[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10, U-047 (SH-C-171, SA-C-203), `apart`** (batch 2's). The checker prints it as a problem: CM-DVT-002
+- **[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10, U-047 (SH-C-171, SA-C-203), `apart`** (batch 2's). The checker prints it as a problem: CM-DVT-002
   cites both sides' keys, SH-I-1990 (Shopify.dev, "Dev docs, CLI, and more") and SA-C-203/where/SA-S-1179 (Salla CLI). The
   row foresaw this. The ruling should be `joined:CM-DVT-002`, with the same keys; I didn't rewrite it. It is this batch's
   only remaining problem.
@@ -542,7 +542,7 @@ are the partner's view of the subscriptions, for the coordinator.
 
 ### What the checker flagged
 
-1. *[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10* (a problem): batch 2's U-047 row, above.
+1. *[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10* (a problem): batch 2's U-047 row, above.
 2. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L68) line 68, CM-PTN-006 for Shopify, none-held with 6 matches:* accelerated checkouts (homonyms above). none-held
    stands.
 3. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L69) line 69, CM-PTN-007 for Shopify, none-held with 34 matches:* Shopify's own selling abroad and its terms
@@ -557,7 +557,7 @@ are the partner's view of the subscriptions, for the coordinator.
 6. *M-010's concerns land in more than one tree* (SH-C-169 in CM-PTN-003; SH-C-019 and SA-C-195 in CM-APP-003): a
    difference of grain, grain 3 above, as batch 1 foresaw.
 7. *M-071's concerns land in more than one tree* (SA-C-193 in CM-APP-004): batch 1's grain 5; the other three are here.
-8. *[landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/landings.tsv?plain=1#L19) line 19, SH-C-171 clean with statements cited in CM-DVT-001 and CM-DVT-002:* batch 2's landing; it should
+8. *[landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/landings.tsv?plain=1#L19) line 19, SH-C-171 clean with statements cited in CM-DVT-001 and CM-DVT-002:* batch 2's landing; it should
    be strained (above).
 9. Lines 12, 17, 19, 20, 29, 35, 40, 41 and 43 are batch 1's and 2's cells, answered in their sections.
 

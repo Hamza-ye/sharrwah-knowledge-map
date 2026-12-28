@@ -85,7 +85,7 @@
 
 ## After the register's second pass
 
-The register's second pass ([`register.tsv`](register.tsv) at f4d3d4c6) added two things and reworded two decisions. The row now has 44 rows: 31 `yes`, 7 `no`, 6 `unknown`. The counts above are the first pass's. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
+The register's second pass ([`register.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4d3d4c65edc44b73d6207caf2725ec09e96d071/studies/subjects/S-02/register.tsv) at f4d3d4c6) added two things and reworded two decisions. The row now has 44 rows: 31 `yes`, 7 `no`, 6 `unknown`. The counts above are the first pass's. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **S02-D8, new.** Four rows:
   - (a) is `no`, as S02-D3 (a);
   - (b) is `yes`, and leaves payment services and the currency keyed on the country;
@@ -99,7 +99,7 @@ The register's second pass ([`register.tsv`](register.tsv) at f4d3d4c6) added tw
 
 ## After the register's third pass
 
-The independent review ([`review.md`](review.md), findings 6 and 19) and the register's third pass ([`register.tsv`](register.tsv) at 47847720) changed the row. It now has 48 rows: 33 `yes`, 8 `no`, 7 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
+The independent review ([`review.md`](review.md), findings 6 and 19) and the register's third pass ([`register.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4784772008bbbd3bb5a19e5426e4c7e5917ed697/studies/subjects/S-02/register.tsv) at 47847720) changed the row. It now has 48 rows: 33 `yes`, 8 `no`, 7 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **Finding 6: gap 3 is not met.** No reference sells two areas of one country under one currency code at two rates. A sub-region market inherits its parent's currency (S02-SH-104), and Salla converts at the currency's rate (S02-SA-103). The register drafts the gap as S02-D9, and the row now points to it:
   - S02-D7 (a)'s gap (line 35) is S02-D9's, in full;
   - S02-D7 (e)'s per-market row (line 40) names Shopify only, and its note says why two areas of one country can't sell at two rates under it;
@@ -114,7 +114,7 @@ The independent review ([`review.md`](review.md), findings 6 and 19) and the reg
 
 ## After the register's fourth pass
 
-The fourth pass ([`register.tsv`](register.tsv) at fe86177f) reworded S02-D9's options and changed S02-D8's recommendation. The row now has 49 rows: 33 `yes`, 8 `no`, 8 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
+The fourth pass ([`register.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe86177f550c507657377224ff124fe042714fbe/studies/subjects/S-02/register.tsv) at fe86177f) reworded S02-D9's options and changed S02-D8's recommendation. The row now has 49 rows: 33 `yes`, 8 `no`, 8 `unknown`. [`method/check_yemen_row.py`](../../../method/check_yemen_row.py) passes, with 0 problems and 0 warnings.
 - **S02-D9's rows are rewritten to match its options.**
   - (a), one rate per code, is `no`, as before.
   - (b), a market per area with its own rate, is `yes` for each area's published rate, and `unknown` for which buyers are in which area, as S02-D4 (a).

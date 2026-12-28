@@ -1,6 +1,6 @@
 # SH-65: notes
 
-**What this batch is.** 81 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl)):
+**What this batch is.** 81 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - the Winter 2026 Edition's Developer collection, 'A completely new way to build for commerce with the power of AI.', its sections Platform + Tools (entries 1 to 16, its list `text-list-5`) and Storefronts + Extensions (17 to 44, its list `text-list-2`); neither section has a description of its own;
 - the Spring 2026 Edition's Agentic collection, 'The only platform you need to be in every AI channel', its sections Discovery (45 to 48) and Development (49 to 55);
 - its Sidekick collection, with no description (56 to 64);

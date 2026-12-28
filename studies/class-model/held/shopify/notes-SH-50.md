@@ -1,7 +1,7 @@
 # SH-50: Shopify's `editions-page-data`, its first batch (high)
 
-**What the batch is.** 130 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl)):
-- entries 1 to 10: the Editions index's `albumsData`, one album per edition, fall 2026 back to summer 2022 (line 1 of [`items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl));
+**What the batch is.** 130 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
+- entries 1 to 10: the Editions index's `albumsData`, one album per edition, fall 2026 back to summer 2022 (line 1 of [`items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl));
 - entries 11 to 46: the Summer '22 Edition's merchant page, its six chapters (Find Customers to Scale and Build) (line 2);
 - entries 47 to 63: the Summer '22 developer page, `/editions/summer2022/dev` (line 3);
 - entries 64 to 130: 67 of the Winter '23 Edition's 136 solution items, from Boost conversion to Find & engage customers' 'Let shoppers manage orders and returns with new customer accounts' (line 4). SH-51 begins with the next item, 'Create tokengated experiences'.

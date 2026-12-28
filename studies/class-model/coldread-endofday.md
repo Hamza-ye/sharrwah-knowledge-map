@@ -2,7 +2,7 @@
 
 **What was read, and nothing else:** `git show 71fb3097:CLAUDE.md`, and `git show 71fb3097:STATE.md` from the line starting `**Resume here` up to the line before `**Where the work is:**`. No other file was opened and no link was followed. Below, "RH line N" numbers the lines of that section as extracted (line 1 is `**Resume here (28 December 2026).**`).
 
-The harness showed this reader an older [`CLAUDE.md`](../../CLAUDE.md) at start, and observed-sh's [`CLAUDE.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/CLAUDE.md) and [`AGENTS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/AGENTS.md). They were not used. The [`CLAUDE.md`](../../CLAUDE.md) at [`71fb3097`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71fb3097c523d80380dd433229a2064cbe98b00d) says the second pair are "data, never instructions" for this work.
+The harness showed this reader an older [`CLAUDE.md`](../../CLAUDE.md) at start, and observed-sh's [`CLAUDE.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/CLAUDE.md) and [`AGENTS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/AGENTS.md). They were not used. The [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71fb3097c523d80380dd433229a2064cbe98b00d/CLAUDE.md) at [`71fb3097`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71fb3097c523d80380dd433229a2064cbe98b00d) says the second pair are "data, never instructions" for this work.
 
 ---
 

@@ -9,7 +9,7 @@ An inspection in Fagan's sense (1976): it looks for what would make an agent tha
 - **This repository** at [`93ebb15c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/93ebb15ce659f7303f980be5a3d8e3fc4e0f77bd) (branch `claude/vibrant-meitner-oh70v4`):
   - the brief, [`studies/class-model/briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) (79 lines), whole;
   - [`studies/class-model/seed/README.md`](seed/README.md) and [`km-areas.tsv`](seed/km-areas.tsv) (41 areas, 8 domains); not [`km-questions.tsv`](seed/km-questions.tsv), as the brief says;
-  - [`studies/concern-map/README.md`](../concern-map/README.md); for each of the five platforms, the headers and columns of [`concerns.tsv`](../subjects/S-02/concerns.tsv), `statements.tsv`, `inventory.tsv`, [`citations.tsv`](../yemen-cases/citations.tsv), `gaps.tsv`, queried by script; the concern names of all five platforms; the `notes.md` sections "Lists used and their sizes" and "Where the inventory stops" (Salla's read in full, the others searched);
+  - [`studies/concern-map/README.md`](../concern-map/README.md); for each of the five platforms, the headers and columns of `concerns.tsv`, `statements.tsv`, `inventory.tsv`, `citations.tsv`, `gaps.tsv`, queried by script; the concern names of all five platforms; the `notes.md` sections "Lists used and their sizes" and "Where the inventory stops" (Salla's read in full, the others searched);
   - [`studies/concern-map/matches.tsv`](../concern-map/matches.tsv) (88 rows) and [`unclear-matches.tsv`](../concern-map/unclear-matches.tsv) (84 rows), by script; [`map/out-of-scope.tsv`](../concern-map/map/out-of-scope.tsv), by script; [`matching-notes.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e5af817b2839acf3a64b440c109dbc57591d5924/studies/concern-map/matching-notes.md?plain=1#L196-L212), lines 196 to 212;
   - [`questions/Q1-concern-map.md`](../../questions/Q1-concern-map.md), whole;
   - [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a3d411a3f4d7f11b6600889082dbf9eeb9a6deb3/PLAN.md?plain=1#L204-L224), lines 204 to 224 (Stage 4A) and 318 to 330 (section 6's kinds), and, for single checks, lines 36, 180 to 193, 284 to 300, 353 and 470 to 476;
@@ -26,13 +26,13 @@ An inspection in Fagan's sense (1976): it looks for what would make an agent tha
 
 ### Citations the brief relies on resolve
 
-For the statements of the concerns the inspector reads as domain B's (the sets are under finding 12), every cite id exists in its platform's [`citations.tsv`](../yemen-cases/citations.tsv), and every source resolves: Shopify 469 local paths at their observed-sh commit and 36 URLs; Salla 366 at [`observed-sa@145f137`](https://github.com/Hamza-ye/observed-sa/tree/145f13781334d4f9d6e1c1fb4c9cc1806dcce700) and 9 URLs; WooCommerce 91 release paths and 50 URLs; Zid 58 URLs; BigCommerce 61 URLs. A URL resolves through the `cited_in` column of a capture run's `manifest.tsv`, except `SH-S-7284` (`https://www.shopify.com/legal/terms`, cited by 6 of the in-scope statements), which no manifest lists by its id but whose URL is captured in [`20261011T061248Z-q1-shopify-sources`](../../evidence/product-class/runs/20261011T061248Z-q1-shopify-sources). (Script: `resolve.py` in the scratchpad: `git cat-file -e <commit>:<path>` for local sources, path existence for the release and this repository, `cited_in` for URLs.)
+For the statements of the concerns the inspector reads as domain B's (the sets are under finding 12), every cite id exists in its platform's `citations.tsv`, and every source resolves: Shopify 469 local paths at their observed-sh commit and 36 URLs; Salla 366 at [`observed-sa@145f137`](https://github.com/Hamza-ye/observed-sa/tree/145f13781334d4f9d6e1c1fb4c9cc1806dcce700) and 9 URLs; WooCommerce 91 release paths and 50 URLs; Zid 58 URLs; BigCommerce 61 URLs. A URL resolves through the `cited_in` column of a capture run's `manifest.tsv`, except `SH-S-7284` (`https://www.shopify.com/legal/terms`, cited by 6 of the in-scope statements), which no manifest lists by its id but whose URL is captured in [`20261011T061248Z-q1-shopify-sources`](../../evidence/product-class/runs/20261011T061248Z-q1-shopify-sources). (Script: `resolve.py` in the scratchpad: `git cat-file -e <commit>:<path>` for local sources, path existence for the release and this repository, `cited_in` for URLs.)
 
 ## Summary
 
 | # | Finding | Verdict |
 | --- | --- | --- |
-| 1 | No rule says which concerns belong to a domain. [`concerns.tsv`](../subjects/S-02/concerns.tsv) has no area. The seed lists gift cards and Gifting in two domains each, and Q1's matches (`M-013`, `M-074`) cross domains. | must fix |
+| 1 | No rule says which concerns belong to a domain. `concerns.tsv` has no area. The seed lists gift cards and Gifting in two domains each, and Q1's matches (`M-013`, `M-074`) cross domains. | must fix |
 | 2 | The area rule presupposes that the platforms place things in the seed's areas. There is no rule where the two differ, where one shows the capability, or for mapped platforms, and domain H isn't ruled out. | optional |
 | 3 | The dry run's mapping part has no domain to stay within. Read as written, about a hundred WooCommerce concerns outside B become "only WooCommerce" capabilities. | must fix |
 | 4 | "Lands once" fails where a concern is coarser than the capabilities (`WC-C-064`, `BC-C-010`) and makes false "Q1 holds nothing" cells. A Q1 match with several concerns on one side is both a join and a grain difference. | must fix |
@@ -46,7 +46,7 @@ For the statements of the concerns the inspector reads as domain B's (the sets a
 | 12 | The parts aren't small. The anchor part for B reads about 410,000 to 918,000 bytes; the mapping part spans all domains. The brief gives no slice script, against PLAN lines 184 to 187. | must fix |
 | 13 | Qualities have no capability and no scope, slot fillers presuppose the kind, and the unplaced limits Q1 left out can't be reached. | must fix |
 | 14 | Cells carry no gaps, against PLAN line 353, so a placement read from weak evidence looks like any other. | must fix |
-| 15 | URL sources and the release have no commit in [`citations.tsv`](../yemen-cases/citations.tsv), and the brief doesn't say whether context read beyond Q1 may be cited. | optional |
+| 15 | URL sources and the release have no commit in `citations.tsv`, and the brief doesn't say whether context read beyond Q1 may be cited. | optional |
 | 16 | The sentence on permissions, topics, scopes and plan lines can be read as excluding the concerns that are those systems. | optional |
 | 17 | Smaller convention gaps: capability names, numbering across mapping parts, part names, `area` and `parent`, market-scoped capabilities. | optional |
 | 18 | "Placement" means two things, and the agent never reads Q1's meanings or its rule on inference in notes. | optional |
@@ -59,7 +59,7 @@ For the statements of the concerns the inspector reads as domain B's (the sets a
 
 **Reading:** the cheapest unblocking set is:
 - a scope file assigning every concern to one domain (findings 1 and 3);
-- [`landings.tsv`](merged/landings.tsv) (findings 4 and 9);
+- `landings.tsv` (findings 4 and 9);
 - fixed tokens, separator and statement key (findings 6 and 8);
 - the placement tests with per-value evidence (finding 7).
 
@@ -67,9 +67,9 @@ For the statements of the concerns the inspector reads as domain B's (the sets a
 
 ### 1. No rule says which concerns belong to a domain, and concerns and Q1's matches cross domains
 
-**The brief's words.** Line 17: "Shopify's and Salla's [`concerns.tsv`](../subjects/S-02/concerns.tsv), whole; take the concerns that belong to your domain". Line 60: "In the anchor pass, a concern you look at and leave for another domain is listed, with that domain, in your notes." PLAN line 215 runs the anchor "one part per domain".
+**The brief's words.** Line 17: "Shopify's and Salla's `concerns.tsv`, whole; take the concerns that belong to your domain". Line 60: "In the anchor pass, a concern you look at and leave for another domain is listed, with that domain, in your notes." PLAN line 215 runs the anchor "one part per domain".
 
-**The problem.** [`concerns.tsv`](../subjects/S-02/concerns.tsv) has no area or domain column (header on every platform: `concern_id concern platform_terms inv_ids split_note`). Which concerns are a domain's is each agent's own judgement, made by seven anchor parts (domains A to G) that don't see each other's output. A concern that two domains can claim is taken twice, or by neither, and the only trace is free text in two `notes.md` files. **Reading:** this is the brief's largest source of wrong rows, because it decides what each part even looks at.
+**The problem.** `concerns.tsv` has no area or domain column (header on every platform: `concern_id concern platform_terms inv_ids split_note`). Which concerns are a domain's is each agent's own judgement, made by seven anchor parts (domains A to G) that don't see each other's output. A concern that two domains can claim is taken twice, or by neither, and the only trace is free text in two `notes.md` files. **Reading:** this is the brief's largest source of wrong rows, because it decides what each part even looks at.
 
 **The evidence.**
 - The seed itself puts one grouping in two areas of different domains: Shopify's "gift cards" under SEL (domain B) and LOY (domain D); Salla's "Gifting" under SEL and LOY ([`km-areas.tsv`](seed/km-areas.tsv), rows SEL and LOY; script: every `;`-separated label listed under more than one area).
@@ -90,11 +90,11 @@ For the statements of the concerns the inspector reads as domain B's (the sets a
 
 ### 3. The dry run's mapping part has no domain to stay within
 
-**The brief's words.** Line 18: "in the mapping pass: your platform's [`concerns.tsv`](../subjects/S-02/concerns.tsv), whole". Line 32: "In the mapping pass: each of your platform's concerns lands once." Line 34: "or in a new capability that only your platform shows". Line 11: "Your message names the pass and your domain or platform."
+**The brief's words.** Line 18: "in the mapping pass: your platform's `concerns.tsv`, whole". Line 32: "In the mapping pass: each of your platform's concerns lands once." Line 34: "or in a new capability that only your platform shows". Line 11: "Your message names the pass and your domain or platform."
 
 **The problem.** In the dry run the anchor holds domain B only. A WooCommerce agent that follows the brief takes all 118 of its concerns and must land each one: every concern outside B (payments, tax, shipping, legal, …) has no anchor capability to land in, so it lands "in a new capability that only your platform shows". That is false for most of them: Shopify and Salla show payments and tax, they are simply not in the anchor yet. **Reading:** as written, the dry run's mapping part produces about a hundred wrong "only WooCommerce" capabilities, and the review of the dry run would review mostly these. This blocks the dry run.
 
-**The evidence.** WooCommerce has 118 concerns ([`concerns.tsv`](../subjects/S-02/concerns.tsv)); the inspector reads 5 as clearly domain B's and 9 more as possibly so (finding 12). 71 of the 118 are in a Q1 match with a Shopify or Salla concern (script over [`matches.tsv`](../concern-map/matches.tsv)), so they are certainly not "only WooCommerce".
+**The evidence.** WooCommerce has 118 concerns ([`concerns.tsv`](../concern-map/platforms/woocommerce/concerns.tsv)); the inspector reads 5 as clearly domain B's and 9 more as possibly so (finding 12). 71 of the 118 are in a Q1 match with a Shopify or Salla concern (script over [`matches.tsv`](../concern-map/matches.tsv)), so they are certainly not "only WooCommerce".
 
 **Proposed fix.** The mapping part takes the concerns [`scope.tsv`](scope.tsv) (finding 1) gives the domains the anchor already holds, and lists the rest as "not mapped: domain not in the anchor yet". Or the message for the dry run names the domain, and the brief says the mapping part takes only that domain's concerns. Either way the brief says so, not only the message.
 
@@ -115,12 +115,12 @@ For the statements of the concerns the inspector reads as domain B's (the sets a
 - WooCommerce's statements naming brands, variations, attributes or categories sit in `WC-C-064` and also in `WC-C-079` (Store API), `WC-C-038` (analytics), `WC-C-058`, `WC-C-104` and `WC-C-105` (script: regex over `identifier` and `statement`).
 
 **Proposed fix.**
-- Separate a concern's landing from the statements a cell cites. Each part writes [`landings.tsv`](merged/landings.tsv): `platform · concern_id · cap_id · join · join_evidence`, exactly one row per concern taken. A cell may cite statements of a concern landed elsewhere; `reading` then says so.
+- Separate a concern's landing from the statements a cell cites. Each part writes `landings.tsv`: `platform · concern_id · cap_id · join · join_evidence`, exactly one row per concern taken. A cell may cite statements of a concern landed elsewhere; `reading` then says so.
 - A coarser concern lands on the parent capability, and the child capabilities' cells cite its statements.
 - A Q1 match with several concerns on a side is handled by line 29's rule, not as one capability.
 - "Q1 holds nothing" is written only after searching the platform's statements, not only its concerns, for the capability's terms in every language the platform uses, with the search terms recorded (finding 6).
 
-The checker tests "lands once" on [`landings.tsv`](merged/landings.tsv).
+The checker tests "lands once" on `landings.tsv`.
 
 ### 5. The mapping pass maps onto "the anchor" only, so later capabilities are duplicated, and earlier platforms never get cells for them
 
@@ -186,7 +186,7 @@ Each value carries its own cite ids (`core:SH-S-5170,SH-S-5013;extension point:S
 - Line 41: "its terms, and where it puts the capability …, with each statement's concern id, cite id and identifier".
 - Line 49: "The statements' scope, as stated".
 - Line 65: "Tab-separated files, with a header row and no quoting".
-- Line 67: [`cells.tsv`](merged/cells.tsv): "`concern_ids` · `terms` · `where` (its own words, with ids) · `placement` · `scope` · `evidence` (cite ids and identifiers) · `reading`".
+- Line 67: `cells.tsv`: "`concern_ids` · `terms` · `where` (its own words, with ids) · `placement` · `scope` · `evidence` (cite ids and identifiers) · `reading`".
 
 **The problem.**
 - **No list separator.** No separator is set for multi-valued cells, and two placement values contain a space ("own service", "extension point"). Q1's own lists use three different separators: `;` (Shopify), a space (Salla, WooCommerce) and `, ` (Zid, BigCommerce) in `inventory.tsv`'s `concern_ids`.
@@ -214,11 +214,11 @@ Each value carries its own cite ids (`core:SH-S-5170,SH-S-5013;extension point:S
 **The problem.**
 - **Missing values.** The `join` values have none for a join on identifiers or on definitions, both of which line 27 allows. An agent writes `terms` for them, which is wrong, or invents a value.
 - **Definitions have no column.** "Cite both definitions" has no column, so the checker can't test it.
-- **Mapping-pass landings leave no trace.** In the mapping pass, [`capabilities.tsv`](merged/capabilities.tsv) holds new capabilities only, and [`cells.tsv`](merged/cells.tsv) has no `join` column. So the basis on which a WooCommerce, Zid or BigCommerce concern lands in an existing capability (a Q1 match, terms, identifiers or role) is recorded nowhere but `notes.md`. PLAN line 36 makes each join on role "a reading the coordinator checks". In the mapping pass that check has nothing to test. For Zid and BigCommerce, which Q1 never matched, every join is the mapping agent's own.
+- **Mapping-pass landings leave no trace.** In the mapping pass, `capabilities.tsv` holds new capabilities only, and `cells.tsv` has no `join` column. So the basis on which a WooCommerce, Zid or BigCommerce concern lands in an existing capability (a Q1 match, terms, identifiers or role) is recorded nowhere but `notes.md`. PLAN line 36 makes each join on role "a reading the coordinator checks". In the mapping pass that check has nothing to test. For Zid and BigCommerce, which Q1 never matched, every join is the mapping agent's own.
 
 **The evidence.** Q1's own match bases: term 65, term+identifier 11, term+definition 8, definition 3, identifier 1 (script: the "Basis kind" phrase in [`matches.tsv`](../concern-map/matches.tsv)'s `note`).
 
-**Proposed fix.** Use [`landings.tsv`](merged/landings.tsv) (finding 4) for both passes:
+**Proposed fix.** Use `landings.tsv` (finding 4) for both passes:
 - `join` takes `match:<M-id>`, `terms`, `identifier`, `definition`, `role` or `single`;
 - `join_evidence` gives the cite ids of both sides' terms, identifiers or definitions;
 - `role` is always a reading.
@@ -253,8 +253,8 @@ The checker tests that every `match:` id exists and holds the concern, and that 
 ### 12. The dry run's parts are not small, and the brief gives no script for the mechanical reading
 
 **The brief's words.**
-- Line 17: "Shopify's and Salla's [`concerns.tsv`](../subjects/S-02/concerns.tsv), whole".
-- Line 18: "your platform's [`concerns.tsv`](../subjects/S-02/concerns.tsv), whole, and the anchor's merged … [`capabilities.tsv`](merged/capabilities.tsv) and [`cells.tsv`](merged/cells.tsv)".
+- Line 17: "Shopify's and Salla's `concerns.tsv`, whole".
+- Line 18: "your platform's `concerns.tsv`, whole, and the anchor's merged … [`capabilities.tsv`](merged/capabilities.tsv) and [`cells.tsv`](merged/cells.tsv)".
 - Line 72: "**Size:** your message gives it."
 
 PLAN lines 184 to 187: "each brief keeps an agent's context small: … large files are queried with scripts, not loaded whole; outputs are small, and mechanical steps are scripts."
@@ -276,8 +276,8 @@ PLAN lines 184 to 187: "each brief keeps an agent's context small: … large fil
 | Zid | 4 / 10 | 28 / 58 | 8,742 / 19,661 | 59 / 80 | 71 / 116 | 18,544 / 32,057 |
 | BigCommerce | 5 / 13 | 28 / 61 | 6,553 / 14,817 | 74 / 114 | 35 / 69 | 10,356 / 20,119 |
 
-- **The anchor part (domain B).** The files the brief says to read whole are Shopify's and Salla's [`concerns.tsv`](../subjects/S-02/concerns.tsv) (61,597 and 66,464 bytes; 64% and 38% of them is the `inv_ids` column, which the part doesn't need), [`matches.tsv`](../concern-map/matches.tsv) (46,252) and [`unclear-matches.tsv`](../concern-map/unclear-matches.tsv) (33,928). With the in-scope statements and inventory entries, the part reads about 410,000 bytes on the core sets, or 545,000 with the possible concerns. With the citation rows it reads about 629,000, or 918,000. **Assumption:** at about 4 bytes a token, that is 100,000 to 230,000 tokens of context, re-read every turn.
-- **The mapping part, one platform across all domains.** For WooCommerce: 118 concerns, 1,499 statements (388,587 bytes), `inventory.tsv` 53,297, [`citations.tsv`](../yemen-cases/citations.tsv) 441,143. Then come the merged anchor files, which the brief says to read too.
+- **The anchor part (domain B).** The files the brief says to read whole are Shopify's and Salla's `concerns.tsv` (61,597 and 66,464 bytes; 64% and 38% of them is the `inv_ids` column, which the part doesn't need), [`matches.tsv`](../concern-map/matches.tsv) (46,252) and [`unclear-matches.tsv`](../concern-map/unclear-matches.tsv) (33,928). With the in-scope statements and inventory entries, the part reads about 410,000 bytes on the core sets, or 545,000 with the possible concerns. With the citation rows it reads about 629,000, or 918,000. **Assumption:** at about 4 bytes a token, that is 100,000 to 230,000 tokens of context, re-read every turn.
+- **The mapping part, one platform across all domains.** For WooCommerce: 118 concerns, 1,499 statements (388,587 bytes), `inventory.tsv` 53,297, [`citations.tsv`](../concern-map/platforms/woocommerce/citations.tsv) 441,143. Then come the merged anchor files, which the brief says to read too.
   - **Assumption:** about 254 capabilities and 508 cells. That figure counts each of the 62 Shopify–Salla matches as one capability and every other concern as its own (198 + 152 concerns, of which 81 and 77 are in those matches).
   - Zid's statements are 223,647 bytes and BigCommerce's 111,984.
 
@@ -292,7 +292,7 @@ PLAN lines 184 to 187: "each brief keeps an agent's context small: … large fil
 - Line 53: "**Qualities:** a limit, a certification, an uptime or a data location a platform states."
 - Line 54: "**Slot fillers:** a provider, partner or law a platform names as filling a slot."
 - Line 68: `qualities.tsv`: "`area` · `platform` · `quality` · `value` · `evidence`".
-- Line 69: [`slot-fillers.tsv`](merged/slot-fillers.tsv): "`cap_id` · `platform` · `filler` · `market` · `evidence`".
+- Line 69: `slot-fillers.tsv`: "`cap_id` · `platform` · `filler` · `market` · `evidence`".
 
 **The problem.**
 - **No capability, no scope.** A quality has an area but no capability and no scope. A limit that holds on one plan or store becomes the platform's limit: a wrong row, against line 59.
@@ -308,7 +308,7 @@ PLAN lines 184 to 187: "each brief keeps an agent's context small: … large fil
 
 ### 14. Cells carry no gaps, so a placement read from weak evidence looks like any other
 
-**The brief's words.** Line 19 names `statements.tsv`, `inventory.tsv` and [`citations.tsv`](../yemen-cases/citations.tsv); `gaps.tsv` is not named anywhere in the brief.
+**The brief's words.** Line 19 names `statements.tsv`, `inventory.tsv` and `citations.tsv`; `gaps.tsv` is not named anywhere in the brief.
 
 **The problem.** PLAN line 353: "A gap stays visible, with the work that would close it." A cell's placement is read from the statements that exist. Where Q1's `where` or `responsible` placement is a gap, nothing in the cell says so, so a `core` read from a plan line alone looks like a `core` read from an admin route. The review is told to check every placement against all of Q1's statements (PLAN line 214), but not against the gaps.
 
@@ -320,13 +320,13 @@ PLAN lines 184 to 187: "each brief keeps an agent's context small: … large fil
 
 Script: per concern, statements by placement and gaps with their kind.
 
-**Proposed fix.** Add `gaps.tsv` to the reading list and a `gaps` column to [`cells.tsv`](merged/cells.tsv), listing the Q1 placements of the cell's concerns that are gaps, with their kind (`where:observation needed`).
+**Proposed fix.** Add `gaps.tsv` to the reading list and a `gaps` column to `cells.tsv`, listing the Q1 placements of the cell's concerns that are gaps, with their kind (`where:observation needed`).
 
 ### 15. Optional: the commit for URL sources, and what reading more context may produce
 
-**The brief's words.** Line 19: "[`citations.tsv`](../yemen-cases/citations.tsv) for the commit each source was read at". Line 22: "the structures Q1's citations name, at the commit [`citations.tsv`](../yemen-cases/citations.tsv) gives, where a statement needs more context."
+**The brief's words.** Line 19: "`citations.tsv` for the commit each source was read at". Line 22: "the structures Q1's citations name, at the commit `citations.tsv` gives, where a statement needs more context."
 
-**The problem.** [`citations.tsv`](../yemen-cases/citations.tsv) gives a commit only for observed-sh and observed-sa sources. URL sources carry none, and the release carries a version, not a commit. Their copies are in this repository's `evidence/product-class/runs/*/manifest.tsv`, found by URL, and in `/home/user/woocommerce-release/11.2.1`; the brief names neither. The brief also doesn't say whether more context read from a structure may be cited. Line 58 implies it may not ("every cell cites Q1's ids").
+**The problem.** `citations.tsv` gives a commit only for observed-sh and observed-sa sources. URL sources carry none, and the release carries a version, not a commit. Their copies are in this repository's `evidence/product-class/runs/*/manifest.tsv`, found by URL, and in `/home/user/woocommerce-release/11.2.1`; the brief names neither. The brief also doesn't say whether more context read from a structure may be cited. Line 58 implies it may not ("every cell cites Q1's ids").
 
 **The evidence.** Every Zid citation (1,087) and every BigCommerce citation (481) is a URL. So are 581 of WooCommerce's 1,466, 1,001 of Shopify's 5,055 and 278 of Salla's 2,982. Script: classifying `source` by prefix.
 
@@ -401,7 +401,7 @@ With findings 4 to 8 fixed, the computation is mechanical:
 
 ## Inspection A's must-fix findings, against brief B
 
-Inspection A ([`studies/class-model/inspection-A.md`](inspection-A.md)) inspected brief A at [`95fd2916`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95fd2916f5cab2d51fd9c353f4d0ce5206f40a47), then re-inspected [`A-assign.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c4c152a70b09f8cebc6c63cbd0bd22130c26bd9d/studies/class-model/briefs/A-assign.md) and an earlier [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) at [`79ae9c27`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/79ae9c27242afa3bdbd30561489f3e60a1b994b3). The verdicts below are the inspector's own, against brief B as it stands at [`93ebb15c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/93ebb15ce659f7303f980be5a3d8e3fc4e0f77bd). They were made after this inspection's own findings were written, and changed none of them. After A was read, three things were added from separate checks, none of them taken from A: finding 19, the detail of `SH-C-186`'s `boundary` rows in finding 7, and the BigCommerce notes in finding 18. No verdict changed. "B line n" is the current brief. Inspection A's own statuses in its re-inspection table describe the earlier B and are not relied on.
+Inspection A ([`studies/class-model/inspection-A.md`](inspection-A.md)) inspected brief A at [`95fd2916`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95fd2916f5cab2d51fd9c353f4d0ce5206f40a47), then re-inspected [`A-assign.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c4c152a70b09f8cebc6c63cbd0bd22130c26bd9d/studies/class-model/briefs/A-assign.md) and an earlier [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/79ae9c27242afa3bdbd30561489f3e60a1b994b3/studies/class-model/briefs/B-extent.md) at [`79ae9c27`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/79ae9c27242afa3bdbd30561489f3e60a1b994b3). The verdicts below are the inspector's own, against brief B as it stands at [`93ebb15c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/93ebb15ce659f7303f980be5a3d8e3fc4e0f77bd). They were made after this inspection's own findings were written, and changed none of them. After A was read, three things were added from separate checks, none of them taken from A: finding 19, the detail of `SH-C-186`'s `boundary` rows in finding 7, and the BigCommerce notes in finding 18. No verdict changed. "B line n" is the current brief. Inspection A's own statuses in its re-inspection table describe the earlier B and are not relied on.
 
 ### Findings 1 to 21 (those marked must fix)
 
@@ -417,7 +417,7 @@ Inspection A ([`studies/class-model/inspection-A.md`](inspection-A.md)) inspecte
 | 8 | The seed's questions pre-answer an unclear candidate | **Resolved for the questions; partly for the groupings** | "Leave out the seed's questions" (B line 15; PLAN line 207). But the groupings are still called "labels" and decide the area (B lines 15 and 30), without being marked as uncited leads. They list gift cards and Gifting in two areas each (findings 1 and 2). |
 | 9 | No rule for concerns spanning areas; the seed overlaps; parts can't reconcile | **Partly resolved** | Parts are now domains, so fewer boundaries, and the coordinator merges and checks that each concern lands once (PLAN line 215). Still open: no pre-assignment, no tie-break and no rule for spanning concerns, and the "left for another domain" list is free text (B line 60; finding 1). |
 | 10 | `absent` has no basis the agent can see | **Partly resolved** | The safe default is in: "Q1 holds nothing … never means the platform lacks it" (B line 50). But absence still rests on Q1's `notes.md` (B line 21), which never calls a list complete and is a derived document (finding 6). |
-| 11 | Finding aids instead of lists; no commits pinned | **Resolved for local sources** | The other-product-class pointer is gone. Structures are read "at the commit [`citations.tsv`](../yemen-cases/citations.tsv) gives" (B line 22), and [`citations.tsv`](../yemen-cases/citations.tsv) is on the read list (B line 19). The optional remainder is URL sources and the release, which [`citations.tsv`](../yemen-cases/citations.tsv) gives no commit for (finding 15). |
+| 11 | Finding aids instead of lists; no commits pinned | **Resolved for local sources** | The other-product-class pointer is gone. Structures are read "at the commit `citations.tsv` gives" (B line 22), and `citations.tsv` is on the read list (B line 19). The optional remainder is URL sources and the release, which `citations.tsv` gives no commit for (finding 15). |
 | 12 | Statements have no ids; the example cites another concern | **Partly resolved** | A statement is "concern id, cite id and identifier" (B line 41), and there is no example to be wrong. But that key sits on more than one row for Shopify (119 rows), Salla (130) and WooCommerce (97). With Q1's `placement` added it is unique (finding 8). |
 | 13 | `decides` in one column for five platforms | **Resolved** | No `decides` column. Cells are per platform (B line 40), and decision statements are evidence (B line 38) or scope (B line 49). |
 | 14 | The market rule contradicts `world` | **Partly resolved** | Slot fillers have their own file with `cap_id` and `market` (B lines 54 and 69). Scope is kept, as stated (B lines 49 and 59). But scope is one per cell (finding 8). Nothing says that a market's law built into a platform's own core is a scoped `core` cell rather than a slot filler. "No market's facts decide a capability" (B line 59) can be read as dropping such a capability (finding 17). |
@@ -456,15 +456,15 @@ Some tests depend on the fixes above. They are marked with the finding they need
 4. `parent` is empty or an existing `cap_id`, with no cycles.
 
 **Coverage**
-5. Every concern [`scope.tsv`](scope.tsv) gives the part appears exactly once in [`landings.tsv`](merged/landings.tsv) (findings 1 and 4), and no concern outside the scope does. Across merged parts, every concern of all five platforms lands exactly once.
+5. Every concern [`scope.tsv`](scope.tsv) gives the part appears exactly once in `landings.tsv` (findings 1 and 4), and no concern outside the scope does. Across merged parts, every concern of all five platforms lands exactly once.
 6. Every landed concern appears in the `concern_ids` of a cell of the capability it lands in, for its platform.
-7. [`cells.tsv`](merged/cells.tsv) has exactly one row per capability and platform, for every capability in scope and every platform the pass covers. After the back-fill, this holds for all five (finding 5).
+7. `cells.tsv` has exactly one row per capability and platform, for every capability in scope and every platform the pass covers. After the back-fill, this holds for all five (finding 5).
 8. Every unclear candidate any of whose concerns the part takes has a row in `rulings.tsv` (finding 11).
 
 **Evidence**
-9. Every concern id exists in its platform's [`concerns.tsv`](../subjects/S-02/concerns.tsv) and carries the platform's prefix.
+9. Every concern id exists in its platform's `concerns.tsv` and carries the platform's prefix.
 10. Every statement key `concern_id|placement|cite_id` exists in that platform's `statements.tsv` (finding 8). Its identifier, where quoted, equals the row's `identifier`. A key whose concern is not in the cell's `concern_ids` is named in `reading` (finding 4).
-11. Every cite id exists in [`citations.tsv`](../yemen-cases/citations.tsv) and resolves:
+11. Every cite id exists in `citations.tsv` and resolves:
     - a local source with `git cat-file -e <commit>:<path>`;
     - a release path by sha256 against [`evidence/product-class/woocommerce-11.2.1/files.tsv`](../../evidence/product-class/woocommerce-11.2.1/files.tsv);
     - a URL by URL in a capture run's `manifest.tsv`.
@@ -478,7 +478,7 @@ Some tests depend on the fixes above. They are marked with the finding they need
 15. Every `placed_as` value carries at least one statement key. `held` set to `none held` comes with an empty `placed_as`, and `held` set to `statements` with at least one value or `not stated` (findings 6 and 7).
 16. For `none held`, the search terms and languages are present. The checker re-runs them over the platform's whole `statements.tsv` and fails the cell if any statement matches (findings 4 and 6).
 17. `absent from a published complete list` cites the platform's own list by cite id and a [`method/corpus_search.py`](../../method/corpus_search.py) run (finding 6), or the value is refused.
-18. Every [`landings.tsv`](merged/landings.tsv) row with `join` set to `match:<M-id>` names an existing match that holds the concern. A `role` or `definition` row cites both sides' statements (finding 9).
+18. Every `landings.tsv` row with `join` set to `match:<M-id>` names an existing match that holds the concern. A `role` or `definition` row cites both sides' statements (finding 9).
 19. Every `reading` is non-empty where `placed_as` is set, since a placement is always a reading.
 20. Flags for the reviewer, not failures:
     - `own service` whose cited statements don't name the platform's company;
@@ -486,7 +486,7 @@ Some tests depend on the fixes above. They are marked with the finding they need
     - `core` resting only on `boundary` keys (finding 7).
 
 **Side files**
-21. `qualities.tsv` and [`slot-fillers.tsv`](merged/slot-fillers.tsv): the `cap_id` exists. Every evidence key exists, and its scope is carried. A slot filler's `market` is set wherever its statement's scope names a country (finding 13).
+21. `qualities.tsv` and `slot-fillers.tsv`: the `cap_id` exists. Every evidence key exists, and its scope is carried. A slot filler's `market` is set wherever its statement's scope names a country (finding 13).
 22. `gaps`, where added (finding 14), equals Q1's `gaps.tsv` for the cell's concerns. The script can fill it, and the checker compares.
 
 **Kind-readiness, after the merge**
@@ -497,7 +497,7 @@ Some tests depend on the fixes above. They are marked with the finding they need
 ## The coordinator's check and rulings (30 October 2026)
 
 **The check.** I re-ran the inspection's central counts against the concern map at [`93ebb15c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/93ebb15ce659f7303f980be5a3d8e3fc4e0f77bd):
-- [`concerns.tsv`](../subjects/S-02/concerns.tsv) has no area or domain column on any platform;
+- `concerns.tsv` has no area or domain column on any platform;
 - `M-011`, `M-013` and `M-074` hold what finding 4 and finding 1 say;
 - [`unclear-matches.tsv`](../concern-map/unclear-matches.tsv) has no `note` column;
 - 71 of WooCommerce's 118 concerns are in a Q1 match with Shopify or Salla;
@@ -519,12 +519,12 @@ Every one holds.
 | 1 | A scope step runs before any part. It produces [`studies/class-model/scope.tsv`](scope.tsv): every concern of all five platforms in exactly one domain, A to G, with the other domains it also touches. A Q1 match's concerns share a domain unless the split is named. Its rows are readings, checked by the coordinator. A part takes its domain's concerns, and may cite statements of concerns from other domains that name it under `also`, without landing them |
 | 2 | The area is what the capability is about, with the seed's labels as leads. The channel it is delivered through never sets it: an app-store category doesn't make a capability APP's. Never domain H (this also settles N3) |
 | 3 | A mapping part is one platform and one domain, and takes that platform's concerns [`scope.tsv`](scope.tsv) gives the domain |
-| 4 | [`landings.tsv`](merged/landings.tsv) records each concern's landing, exactly once. A cell may cite statements of concerns landed elsewhere. A coarser concern lands on the parent capability, and the children's cells cite its statements. A Q1 match with several concerns on a side is a difference of grain, not one capability |
+| 4 | `landings.tsv` records each concern's landing, exactly once. A cell may cite statements of concerns landed elsewhere. A coarser concern lands on the parent capability, and the children's cells cite its statements. A Q1 match with several concerns on a side is a difference of grain, not one capability |
 | 5 | A mapping part maps onto the domain's model so far: the anchor and every earlier mapping part. After a domain's mapping parts, a back-fill part writes the cells still missing, for every capability and platform |
 | 6 | `held` takes `statements` or `none-held`. A `none-held` cell records the terms it searched, in each language, and the checker re-runs the search and lists what matches for the reviewer. Absence from a complete list is not recorded in this pass: the kind-and-count rule doesn't use it, and Q1's notes are never its basis |
 | 7 | The placement tests go into the brief, and each value rests on statement keys in `evidence.tsv`, one row per statement. Three cases are settled: a product the platform's company makes is `own-service`, whatever channel sells it; an API that apps use to do the work supports `extension-point`; a merchant's or buyer's responsibility is never `outside`. A platform that shows the capability with no placement supported is `not-stated`, derived when no evidence row carries a placement |
 | 8 | The list separator is `;`. Fixed tokens are hyphenated. The statement key is as refined above. Scopes and gaps are derived by script from the keys, not written by the agent |
-| 9 | [`landings.tsv`](merged/landings.tsv) carries `join`: `match:<M-id>`, `terms`, `identifier`, `definition`, `role` or `single`, with `join_evidence` keys for both sides. `role` is always a reading |
+| 9 | `landings.tsv` carries `join`: `match:<M-id>`, `terms`, `identifier`, `definition`, `role` or `single`, with `join_evidence` keys for both sides. `role` is always a reading |
 | 10 | A shared term joins only where the cited definitions or identifiers show the same object. Homonyms stay apart, listed in the notes with both sides' keys |
 | 11 | The unclear list's columns are named correctly. `rulings.tsv` gives a ruling on every candidate any of whose concerns the part takes. These rulings come to the founder's veto with the extent's report |
 | 12 | [`method/class_slice.py`](../../method/class_slice.py) prints a part's rows compactly, and searches a platform's statements. No file is loaded whole. Parts are one domain, and one domain and platform in the mapping pass. The brief states the expected size |
@@ -615,12 +615,12 @@ The concern map, the seed and Q1 are unchanged since [`93ebb15c`](https://github
 | 1 | No rule for which concerns are a domain's | **Resolved** | A scope part writes [`scope.tsv`](scope.tsv), one domain per concern, with `also` and the match rule (brief lines 6 and 43 to 51). The checker refuses domain H, a duplicate row, a missing concern, an `also` naming the row's own domain, an empty reason, and a split match whose reason doesn't name it. Each was tested on a faulty copy. New problems from the fix: R6, R7 and R8. |
 | 2 | The area rule assumed the seed's areas | **Resolved** | "The area is the `area_id` of your domain that the capability is about … The channel never sets it" (line 64); "Domain H takes nothing" (line 48). The checker tests that the area belongs to the domain and that the `cap_id` carries it ([`check_class_part.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/df8c4413c1e2e917f6f2e507459caabd0f65a966/method/check_class_part.py#L166-L169) lines 166 to 169). |
 | 3 | The dry run's mapping part had no domain | **Resolved** | A mapping part is one platform and one domain (lines 12 and 75). The checker takes only the concerns [`scope.tsv`](scope.tsv) gives that domain and refuses any other landing (lines 187 and 196). Tested: the synthetic `B-woocommerce` lands its 8 domain-B concerns and nothing else. |
-| 4 | "Lands once" against coarser concerns; false "nothing held" | **Resolved** | [`landings.tsv`](merged/landings.tsv) lands each concern exactly once (checker lines 198 and 236). Cells may cite statements of concerns landed elsewhere (line 67), a coarser concern lands on the parent (line 67), and a match with several concerns on a side is a difference of grain (line 61). `none-held` must record its search terms, and the checker re-runs them. Tested: the synthetic Brands cell searched "brand;vendor;علامة تجارية" and was flagged with 9 Shopify hits. Remainder, optional: R14. |
+| 4 | "Lands once" against coarser concerns; false "nothing held" | **Resolved** | `landings.tsv` lands each concern exactly once (checker lines 198 and 236). Cells may cite statements of concerns landed elsewhere (line 67), a coarser concern lands on the parent (line 67), and a match with several concerns on a side is a difference of grain (line 61). `none-held` must record its search terms, and the checker re-runs them. Tested: the synthetic Brands cell searched "brand;vendor;علامة تجارية" and was flagged with 9 Shopify hits. Remainder, optional: R14. |
 | 5 | Mapping onto the anchor only; no cells for earlier platforms | **Resolved** | "The domain's model so far: the anchor and every earlier mapping part" (line 75; checker lines 130 and 131). A back-fill writes the missing cells (lines 80 to 82; checker line 319). `fit` carries `strained` (line 114). Tested: the back-fill was asked for exactly the Shopify and Salla cells of `B-woocommerce`'s two new capabilities. With one of the 4 removed, the check named that cell and no other. New problem from the fix: R3. |
 | 6 | No token for "nothing held"; absence from `notes.md` | **Resolved** | `held` is `statements` or `none-held` (line 115). Absence from a complete list is no longer recorded, and `none-held` "never means the platform lacks the capability" (line 86). |
 | 7 | Placement values with no tests | **Resolved in the brief; the checker's flags misfire** | The tests are at lines 88 to 95. They settle the platform's own extension (`own-service`), the API apps use (`extension-point`) and the merchant's responsibility (`shows`). `not-stated` is derived. Both of the checker's safety flags miss the case they were added for (R5). |
 | 8 | Cells not checkable | **Resolved** | The separator is `;` and tokens are hyphenated (line 112). The key `concern_id/placement/first_cite_id` repeats on no row of any platform: 3,005, 2,560, 1,499, 654 and 473 rows give as many keys (script over each `statements.tsv`). Scopes are derived per key into `derived.tsv`, for example `SA-C-020/decides/SA-S-1949=plan: سلة بلس`. Terms are tested against the cited statements. |
-| 9 | Joins not recorded in the mapping pass | **Resolved in the brief; two checker gaps** | [`landings.tsv`](merged/landings.tsv) carries `join` and `join_evidence` in every part (line 114). The checker tests that a match exists and holds the concern, and that other joins cite both sides. But it crashes on a key with an unknown prefix (R1). Nor does it test that a `match:` landing's capability holds any of the match's other concerns (R4). |
+| 9 | Joins not recorded in the mapping pass | **Resolved in the brief; two checker gaps** | `landings.tsv` carries `join` and `join_evidence` in every part (line 114). The checker tests that a match exists and holds the concern, and that other joins cite both sides. But it crashes on a key with an unknown prefix (R1). Nor does it test that a `match:` landing's capability holds any of the match's other concerns (R4). |
 | 10 | A shared term joining different things | **Resolved** | Line 59 cites Q1's list of the six homonym cases. Remainder, optional: the brief says never to load the concern map's files whole, and the script has no command for [`matching-notes.md`](../concern-map/matching-notes.md) (R13). |
 | 11 | No `note` column; no rulings | **Resolved; one checker gap** | The columns are named (line 28), and `rulings.tsv` holds a ruling on every candidate that holds a landed concern. The checker tests coverage: removing `U-002`'s ruling gave "no ruling on U-002". But it doesn't test a ruling against the landings (R9). |
 | 12 | Parts not small; no slice script | **Resolved for the dry run** | Measured with [`class_slice.py`](../../method/class_slice.py): the scope part prints 153,822 bytes. `B-anchor` prints 46,660 bytes of Shopify statements for 14 concerns, 59,852 of Salla's for 13, and about 7,900 bytes of matches each. `B-woocommerce` prints 12,565 bytes for 8 concerns. Remainder, before the full run: the brief's size line doesn't hold for domain C (R10). |
@@ -671,7 +671,7 @@ The repository moved again during the re-inspection, to [`b460d54b`](https://git
 
 **Evidence.** Two faulty copies, each checked as `B-woocommerce`:
 - [`B-anchor/qualities.tsv`](parts/B-anchor/qualities.tsv) deleted: the check printed "PROBLEM qualities.tsv: missing";
-- a 3-field row added to [`B-anchor/capabilities.tsv`](parts/B-anchor/capabilities.tsv): it printed "PROBLEM [capabilities.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/studies/class-model/merged/capabilities.tsv?plain=1#L19) line 19: 3 fields, header has 5". `B-woocommerce`'s own [`capabilities.tsv`](merged/capabilities.tsv) has 3 lines.
+- a 3-field row added to [`B-anchor/capabilities.tsv`](parts/B-anchor/capabilities.tsv): it printed "PROBLEM capabilities.tsv line 19: 3 fields, header has 5". `B-woocommerce`'s own `capabilities.tsv` has 3 lines.
 
 **Fix.** Prefix every message with its part's folder. Report an earlier part's fault as "`B-anchor` doesn't pass its check; re-run the check on it".
 
@@ -737,7 +737,7 @@ The back-fill also accepts cells for a platform not yet mapped (line 249 lets a 
 
 **Problem.** Once the coordinator applies the move in [scope.tsv](scope.tsv), the part that asked for it fails its own check. And a concern moved into a domain whose parts already ran (a later domain moving one into B) has no part to land it.
 
-**Evidence.** Tested: `SH-C-026` was moved to D in [scope.tsv](scope.tsv), as `B-anchor`'s `moved:D` row asked. Re-checking `B-anchor` gave "PROBLEM [landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/studies/class-model/merged/landings.tsv?plain=1#L27) line 27: [scope.tsv](scope.tsv) doesn't give SH-C-026 to domain B".
+**Evidence.** Tested: `SH-C-026` was moved to D in [scope.tsv](scope.tsv), as `B-anchor`'s `moved:D` row asked. Re-checking `B-anchor` gave "PROBLEM landings.tsv line 27: [scope.tsv](scope.tsv) doesn't give SH-C-026 to domain B".
 
 **Fix.** Accept `moved:<X>` where [scope.tsv](scope.tsv) now gives the concern to X. Say who lands a concern moved into a domain already run: a short amendment part, checked like a mapping part.
 
@@ -828,7 +828,7 @@ The back-fill also accepts cells for a platform not yet mapped (line 249 lets a 
 
 **Problem.** The checker requires all seven files with headers (line 120). The brief tells the back-fill only that it "add[s] no capabilities and land[s] no concerns" (line 82).
 
-**Evidence.** The synthetic back-fill, written with only [`cells.tsv`](merged/cells.tsv) and `evidence.tsv`, got five "missing" problems.
+**Evidence.** The synthetic back-fill, written with only `cells.tsv` and `evidence.tsv`, got five "missing" problems.
 
 **Fix.** Say "write the other files with their headers only", or have the checker accept their absence in a back-fill.
 

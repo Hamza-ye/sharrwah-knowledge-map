@@ -241,11 +241,11 @@ Domain C is not yet merged. Its 12 coordinator items fall into share 4 (R-12).
 
 **R-6. Some rows the coordinator wrote or changed are missed.**
 - *Found:*
-  - [`review_select.py`](../../method/review_select.py) reads only `evidence.tsv`, [`landings.tsv`](merged/landings.tsv), [`cells.tsv`](merged/cells.tsv) and [`capabilities.tsv`](merged/capabilities.tsv). Seven coordinator-marked rows in [`parts/E-woocommerce/rulings.tsv`](parts/E-woocommerce/rulings.tsv) and 36 in [`scope.tsv`](scope.tsv) (`grep -c "(the coordinator\|the coordinator, "`) are not selected, though the docstring promises "every row the coordinator wrote or changed".
+  - [`review_select.py`](../../method/review_select.py) reads only `evidence.tsv`, `landings.tsv`, `cells.tsv` and `capabilities.tsv`. Seven coordinator-marked rows in [`parts/E-woocommerce/rulings.tsv`](parts/E-woocommerce/rulings.tsv) and 36 in [`scope.tsv`](scope.tsv) (`grep -c "(the coordinator\|the coordinator, "`) are not selected, though the docstring promises "every row the coordinator wrote or changed".
   - A deletion leaves no row to mark, such as "Salla's two-factor and biometric flags … leave CM-ACC-001" in A-anchor's notes.
   - The brief points to the reason "under 'The coordinator's corrections'", but D-anchor's corrections sit under "The coordinator's sweep of partner permissions" and "After batch N (the coordinator)". Of the 81 bullets under that heading in all the parts' notes, 13 name ids that no coordinator item names, mostly [`scope.tsv`](scope.tsv) changes.
 - *Fix:*
-  - Read `rulings.tsv`, `qualities.tsv`, [`slot-fillers.tsv`](merged/slot-fillers.tsv) and [`scope.tsv`](scope.tsv) too.
+  - Read `rulings.tsv`, `qualities.tsv`, `slot-fillers.tsv` and [`scope.tsv`](scope.tsv) too.
   - Also select each bullet of the notes' coordinator sections (any heading or line containing "the coordinator") as one item. That shows deletions.
   - In the brief, say "the coordinator's reason is in the part's `notes.md`: search it for 'the coordinator'".
 

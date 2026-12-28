@@ -53,7 +53,7 @@ Severity: **must fix** means an agent following the brief would write wrong plac
   - Example, en-sa lines 100 to 113: "Key features / Unlimited products / Unlimited orders / Lower shipping costs with Salla Shipping Labels / … / Built-in VAT support with ZATCA integration". The plan cards (Basic Free, Plus SAR 990 / year, Pro SAR 2,990 / year) and each plan's lines follow.
   - The concern map cites 44 of its 1,604 lines (ar-sa 27, ar-ae 16, en-sa 1, en-ae 0). `com-specialplan` (306 lines per locale, 1,224 in all) has 16 citations.
   - Neither has a row. [`held_vs_read.py`](../../method/held_vs_read.py) counts a structure's items from `items.jsonl` only (lines 179 to 183), so both show "items 0". A `text.txt` structure can't be built into entries (`items_of`, lines 121 to 165).
-  - A plan line is one of the four places of their own ([`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) at [`ab8d98ff`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ab8d98ffe3a674004c103a320886fe425e35c919), line 131). Salla's other plan statements are few: `merchant-plans` (2 lines, both cited) and the plans named inside `dashboard-features`.
+  - A plan line is one of the four places of their own ([`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ab8d98ffe3a674004c103a320886fe425e35c919/studies/class-model/briefs/B-extent.md) at [`ab8d98ff`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ab8d98ffe3a674004c103a320886fe425e35c919), line 131). Salla's other plan statements are few: `merchant-plans` (2 lines, both cited) and the plans named inside `dashboard-features`.
 - *Fix:*
   - Add `salla	com-plans	yes	text:	Salla's published plans per market and language: plan cards and each plan's lines, the 44 cited lines aside`, and the same row for `com-specialplan`.
   - Add a `text:` rule to `items_of`: one item per non-empty line of each `text.txt`, with its label and its line, deduplicated like the others.
@@ -66,7 +66,7 @@ Severity: **must fix** means an agent following the brief would write wrong plac
     - Salla `kyc-schema`, `onboarding-missions`, `onboarding-status`, `portal-apps-iframe-pages`, `importer-schemas`, `salla-complaints`, `salla-academy` and `theme-marketplace-summary`;
     - Zid `plans-offered` and `store-feature-flags`;
     - BigCommerce `standard-formats`.
-  - `build` takes only `read == "yes"` ([`held_entries.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1f1c9514ab854d773043ca48b8a9c5ad9435bcbc/method/held_entries.py#L175), line 175). [`batches.tsv`](held/batches.tsv) has no batch for them, and the brief never mentions `doc` (`grep -n doc` finds only [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md)). So no agent reads them, and `check` can't take a placement for them.
+  - `build` takes only `read == "yes"` ([`held_entries.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1f1c9514ab854d773043ca48b8a9c5ad9435bcbc/method/held_entries.py#L175), line 175). [`batches.tsv`](held/batches.tsv) has no batch for them, and the brief never mentions `doc` (`grep -n doc` finds only `docs/READING.md`). So no agent reads them, and `check` can't take a placement for them.
   - Among them are plan lines and features:
     - Shopify's plan × feature data as the admin asks for it (`PlanFeatureSetQuery`, held in many runs' `answers/`, 120 to 172 kB a run);
     - Zid's plans offered, with prices and advantages (a 20 kB answer);
@@ -415,7 +415,7 @@ Severity: **must fix** means an agent following the brief would write wrong plac
 **B-6. The output lacks what the coordinator needs to amend the model.**
 - *Found:* a placement has five columns (lines 70 to 75). To amend a cell by [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), the coordinator also needs:
   - **the scope:** a cell's derived scopes come from its statements' scopes. At [`9d1369d3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d1369d33c17e99d0a3df05dd519dbd127ff1a2e), [`class_slice.py`](../../method/class_slice.py) (`held_items`) gives a held entry its labels as its scope, such as "demo@en,real-merchant@en". That is a store or a language. It is not the plan the entry states (Zid's `available_in: Growth`, Salla's `plans: [plus, pro, special]`), nor its country (WooCommerce's `location: AE`);
-  - **the terms:** [`cells.tsv`](merged/cells.tsv)'s `terms` are "the platform's own words for it, each found in a cited statement" ([`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Output"). [`held_amend.py`](../../method/held_amend.py) makes a cell held without them;
+  - **the terms:** `cells.tsv`'s `terms` are "the platform's own words for it, each found in a cited statement" ([`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Output"). [`held_amend.py`](../../method/held_amend.py) makes a cell held without them;
   - **slot fillers and qualities,** which [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) keeps in files of their own (lines 125 and 126):
     - the fillers are the carriers, gateways, tax services, apps and channels the entries name;
     - the qualities are the limits they state: Zid's policy `config`, BigCommerce's "Storefronts that can be added: 4 5 8 15", Shopify's Flow limits;
@@ -427,7 +427,7 @@ Severity: **must fix** means an agent following the brief would write wrong plac
     - `filler`: a third party the entry names as doing it;
     - `quality`: a limit or value the entry states, in its words.
   - For each `new` thing, ask in the notes for its proposed domain, area and parent.
-  - Have [`held_amend.py`](../../method/held_amend.py) write `scope` and `terms`, and write `filler` and `quality` into the parts' [`slot-fillers.tsv`](merged/slot-fillers.tsv) and `qualities.tsv`.
+  - Have [`held_amend.py`](../../method/held_amend.py) write `scope` and `terms`, and write `filler` and `quality` into the parts' `slot-fillers.tsv` and `qualities.tsv`.
 
 **B-7. The grouping rule, `out`'s grain and "a UI string" will each be read two ways.**
 - *Found:*
@@ -442,14 +442,14 @@ Severity: **must fix** means an agent following the brief would write wrong plac
 **B-8. The basis line, the reading list, and two commands.**
 - *Found:*
   - **The basis line** (line 7) reads "reaches it by reading, not by search (the founder, 30 October)". The founder's decision ([`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dde69a1871dd3ffcafc7ed6b06571c81e369eaf4/founder-decisions.tsv?plain=1#L33), line 33) says "read through their own reading guides and indexes, not by search alone", and "Search ([method/held_index.py](../../method/held_index.py), [method/corpus_search.py](../../method/corpus_search.py)) follows the guides".
-  - **The reading list:** the decision lists `docs/OPERATING.md` and `index/`, and, for other-product-class, each platform folder's [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv).
+  - **The reading list:** the decision lists `docs/OPERATING.md` and `index/`, and, for other-product-class, each platform folder's `index/` and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv).
     - The brief (lines 19 and 20) leaves out `index/` on every platform, and the register for Zid, BigCommerce and WooCommerce. Those agents then read no description of their structures except `meta.json`.
-    - `OPERATING.md` is for running captures. This pass sends no capture request, and the brief could say so.
+    - [`OPERATING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/OPERATING.md) is for running captures. This pass sends no capture request, and the brief could say so.
   - **Line 24** names `class_slice.py caps --domain`. `caps` takes `--terms` and `--width` only: `class_slice.py: error: unrecognized arguments: --domain C`.
   - **Line 64** prints entries with `show`, whose default width is 400 (E-12).
 - *Fix:*
   - Line 7: "…so that what the platforms show of themselves reaches the model through their own lists, read entry by entry, not by search alone (the founder, 30 October: the repositories' guides and indexes first, then search)."
-  - Lines 19 and 20: add `index/`. For Shopify and Salla, that includes [`index/ledger/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger), for the lists their structures enumerate. For Zid, BigCommerce and WooCommerce, add the platform folder's [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv) rows for your structures, and its `index/`. Add: "This pass sends no capture request: a gap goes in your notes, for the coordinator."
+  - Lines 19 and 20: add `index/`. For Shopify and Salla, that includes [`index/ledger/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger), for the lists their structures enumerate. For Zid, BigCommerce and WooCommerce, add the platform folder's [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) rows for your structures, and its `index/`. Add: "This pass sends no capture request: a gap goes in your notes, for the coordinator."
   - Line 24: `caps --terms "<term>; <term>"`.
   - Line 64: `show --from --to --width 600`.
 
@@ -579,7 +579,7 @@ Severity: **must fix** means an agent following the brief would write wrong plac
 - *Found:* an estimate. Every figure is an assumption except the counts.
   - **The rates assumed:** about 170 tokens per placed entry across a batch, one request per 8 entries, and a start of about 60,000 tokens.
   - **The pass as cut:** a 900-entry batch then costs about 15 million tokens, and the pass about 180 to 310 million. That is before the `doc` structures, the entries the fixes add (E-1 alone adds 374), re-runs and the review.
-  - **The plan's figure:** [`PLAN.md`](../../PLAN.md) (at [`9e59d2ef`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9e59d2ef8702c2adc10259be4c6c7964e0f294b7), line 633) assumes 80 to 180 million for the held pass and the omission review together.
+  - **The plan's figure:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/9e59d2ef8702c2adc10259be4c6c7964e0f294b7/PLAN.md) (at [`9e59d2ef`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9e59d2ef8702c2adc10259be4c6c7964e0f294b7), line 633) assumes 80 to 180 million for the held pass and the omission review together.
 - *Cuts that lose no evidence,* with the counts measured:
   - **Smaller batches (K-1):** the same entries in 300-entry batches cost about 160 million by the same assumptions, since a batch's cost grows with the square of its context's length.
   - **One entry per thing, not per store or answer set:**
@@ -679,7 +679,7 @@ All from [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharr
 7. **The sizes:** the token size of each batch's `show` output, and of its `meta.json` files.
 8. **The repositories' guides:**
    - observed-sh and observed-sa: [`README.md`](../../README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv), with the names of [`index/ledger/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger)'s files and [`derived/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/derived)'s;
-   - other-product-class: [`README.md`](../../README.md), and each platform folder's [`README.md`](../../README.md), [`GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv).
+   - other-product-class: [`README.md`](../../README.md), and each platform folder's [`README.md`](../../README.md), `GAPS.md` and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv).
 9. **The commands the brief names:** `method/class_slice.py caps`, with and without `--domain`, and `method/land_points.py cell`.
 
 ## What I didn't check

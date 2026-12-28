@@ -23,7 +23,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
 | 8 | The seed's questions pre-answer an unclear candidate and bring in a kind the brief doesn't have | must fix |
 | 9 | There's no rule for a concern that spans areas, the seed's own areas overlap, and parts can't reconcile `concern-areas.tsv` | must fix |
 | 10 | `absent` has no basis the agent can see. Q1 never records absence, and the brief excludes the files that say where each list stops | must fix |
-| 11 | The brief points at other-product-class's [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index) (finding aids), not [`structures/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures), and pins no commits | must fix |
+| 11 | The brief points at other-product-class's `index/` (finding aids), not `structures/`, and pins no commits | must fix |
 | 12 | Statements have no ids, and the brief's own example cites another concern's statement | must fix |
 | 13 | `decides` is one column for five platforms, Q1 encodes it three ways, and Zid and BigCommerce have no values | must fix |
 | 14 | The market rule contradicts the `world` kind, and a market's law in a platform's core can be read two ways | must fix |
@@ -251,9 +251,9 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
 
 ### 11. The brief points at finding aids instead of lists, and pins no commits
 
-- **Brief:** line 17, "[`README.md`](../../README.md) and `index/` (other-product-class's [`zid/`](held/zid), [`bigcommerce/`](held/bigcommerce), [`woocommerce/`](held/woocommerce)). Cite it at its commit."
+- **Brief:** line 17, "[`README.md`](../../README.md) and `index/` (other-product-class's [`zid/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid), [`bigcommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce), [`woocommerce/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce)). Cite it at its commit."
 - **Problem:**
-  - other-product-class keeps the platforms' lists in [`structures/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures). `index/` holds ledgers, run lists and instruments, which are finding aids.
+  - other-product-class keeps the platforms' lists in `structures/`. `index/` holds ledgers, run lists and instruments, which are finding aids.
   - Zid and BigCommerce have no admin-navigation list in Q1, so step 1's labels for them depend on this pointer.
   - "Its commit" names no commit, and both evidence repositories have moved past the commits Q1 cites.
 - **Evidence:**
@@ -311,7 +311,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
 - **Brief:** line 34, `world`. Line 41, "No market's facts and no market's name shape a row."
 - **Problem:**
   - A `world` row is, by definition, a market's providers or law, so line 41 forbids what line 34 asks for.
-  - `world` rows go in [`capabilities.tsv`](merged/capabilities.tsv), though they are "never the platform's extent", and commonality means nothing for them.
+  - `world` rows go in `capabilities.tsv`, though they are "never the platform's extent", and commonality means nothing for them.
   - A market's law built into a regional platform's core can be read as `class`, with its scope in the citation, or as `world`. Two agents would split.
 - **Evidence:**
   - Lists that name providers:
@@ -360,7 +360,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
 - **Brief:** lines 48 to 52.
 - **Problem:**
   - (a) `reading` is one column per row. A row has up to five placement readings and several join readings, so nobody can tell which cell is the reading.
-  - (b) [`areas.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/areas.tsv) puts a label and its citation in one cell with no separator, and a platform often has several labels. Shopify's CAT groupings in the seed are "Products, Collections; API category Products and collections".
+  - (b) `areas.tsv` puts a label and its citation in one cell with no separator, and a platform often has several labels. Shopify's CAT groupings in the seed are "Products, Collections; API category Products and collections".
   - (c) The cell grammar, a placement word followed by ids, has no room for:
     - the path and commit of the list an `absent` cell rests on;
     - two placements on one platform, such as SH-C-188's "outside …; extension point …";
@@ -369,7 +369,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - (e) "With a header row … Append" gives no protocol for parts that run at the same time: two of them can both write a header, or interleave rows. No column says which part wrote a row.
 - **Verdict: must fix.**
   - Give each platform cell fixed fields, for example `where | concern ids | cite ids | basis (fact or reading) | evidence level`, with `;` between items.
-  - Give [`areas.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/areas.tsv) separate label and citation columns, or a fixed separator, and allow several labels.
+  - Give `areas.tsv` separate label and citation columns, or a fixed separator, and allow several labels.
   - Have the coordinator create the files with headers before any part runs. Then either each part writes `parts/<part>/…` and the coordinator merges, or every row gets a `part` column.
 
 ### 18. No checker is named
@@ -381,8 +381,8 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - **Ids:**
     - `cap_id` matches `CM-<area_id>-\d{3}`, is unique, and its area matches `area_id`;
     - `area_id` is one of [`km-areas.tsv`](seed/km-areas.tsv)'s 41;
-    - each concern id exists in its platform's [`concerns.tsv`](../subjects/S-02/concerns.tsv) and sits in the right column (SH under shopify, SA under salla, ZD under zid, BC under bigcommerce, WC under woocommerce);
-    - each citation id exists in that platform's [`citations.tsv`](../yemen-cases/citations.tsv).
+    - each concern id exists in its platform's `concerns.tsv` and sits in the right column (SH under shopify, SA under salla, ZD under zid, BC under bigcommerce, WC under woocommerce);
+    - each citation id exists in that platform's `citations.tsv`.
   - **Placement cells:**
     - the first token is from the closed set;
     - a placed cell names at least one concern and one citation id, and each citation id backs a `where` statement of a named concern;
@@ -434,7 +434,7 @@ Counts come from read-only `python3 -I` scripts over those files. Line numbers a
   - Those 24 carry 349 statements (about 120 KB, estimated from Shopify's rate) and about 700 inventory links, 310 of them on SH-C-010 alone.
   - A keyword sweep, with many false hits, gives an upper bound of 110 concerns and about 1,650 statements.
   - 9 unclear candidates touch the 24: U-002, U-005, U-010, U-013, U-015, U-059, U-070, U-081 and U-082.
-  - Zid and BigCommerce need first joins (finding 3), and their labels need other-product-class's [`structures/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures) (finding 11).
+  - Zid and BigCommerce need first joins (finding 3), and their labels need other-product-class's `structures/` (finding 11).
   - The clause "where a platform's own complete list says more" reaches, for STF alone:
     - observed-sh's `admin-permission-tree` (142 permissions), `admin-role-permissions` and `collaborator-access-permissions`;
     - observed-sa's `staff-permission-groups` and `dashboard-staff-roles`;
@@ -495,7 +495,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
 | 14 | partly | Slot fillers are kept apart (B line 53), and "No market's name shapes a class or slot row" (B line 58). But scope is dropped from the cells. Must fix, below. |
 | 15 | partly | `qualities.tsv` holds values, not capabilities (B line 52). Optional remainder: there's no `not stated`, and the limits Q1 holds outside its concerns can't be reached. Shopify's `maxProductVariants` and `maxProductOptions` carry no concern id, and their reason for being out of scope reads "values per store in notes.md, Unplaced keys". B line 13 excludes that file, and B line 9 reads only "your concerns' entries". |
 | 16 | partly | (a): the `note` columns are now read (A line 14, B line 10), but they don't carry the README's flags, and B line 22 makes the two flagged matches stand. Must fix, below. (b) is resolved by B line 13. |
-| 17 | partly | (a) `reading` per cell (B line 64), but its meaning is now unclear (N10). (b) labels, one row each with their own `cite` (A line 42): resolved. (c) `+` cells and `not shown (complete list: …)`: resolved. (d) and (e): per-part files and the coordinator's merge (A line 38, B line 59), but the merge is unspecified (N1). Optional: the `evidence` field's format, and an order for [`capabilities.tsv`](merged/capabilities.tsv)'s columns, which are listed across B lines 43 to 49. |
+| 17 | partly | (a) `reading` per cell (B line 64), but its meaning is now unclear (N10). (b) labels, one row each with their own `cite` (A line 42): resolved. (c) `+` cells and `not shown (complete list: …)`: resolved. (d) and (e): per-part files and the coordinator's merge (A line 38, B line 59), but the merge is unspecified (N1). Optional: the `evidence` field's format, and an order for `capabilities.tsv`'s columns, which are listed across B lines 43 to 49. |
 | 18 | not resolved | Neither brief names a checker or its tests. Optional, as before. |
 | 19 | partly | (a) `plan_gated` (B line 36), though its rule slants (N9). (b) `depth`, per platform rather than per cell (B line 40). (c) `parent` (B line 43): resolved. (d) and (e) are deferred, which is optional. |
 | 20 | resolved | Part 2 is bounded: part 1 assigns the concerns first, reads are limited to Q1 and the structures it cites, permissions are evidence, and the size is about 20 requests per area (B line 69). Optional remainder: part 1's 60 requests (A line 45) fit one or two platforms, not three. Shopify alone has 198 concerns and 495 `where` rows, and Salla 152 and 465. |
@@ -532,14 +532,14 @@ This section says, for each finding, whether it is resolved, then gives the new 
 
   Until then, B line 24's rulings are proposals for the founder.
 
-**11. The commit to read a structure at is in [`citations.tsv`](../yemen-cases/citations.tsv), which neither brief lists.**
+**11. The commit to read a structure at is in `citations.tsv`, which neither brief lists.**
 - **Brief:** B line 11, "the structures Q1's statements cite, read at the commit each citation names". A line 36.
-- **Problem:** `statements.tsv` gives the structure but not the commit, and Shopify's citations use two commits. Without [`citations.tsv`](../yemen-cases/citations.tsv), an agent reads whatever commit the clone has checked out, which is a later one.
+- **Problem:** `statements.tsv` gives the structure but not the commit, and Shopify's citations use two commits. Without `citations.tsv`, an agent reads whatever commit the clone has checked out, which is a later one.
 - **Evidence:**
   - Shopify's `structure` values never carry a commit (0 of 3,005 rows). For example, [`structures/shopify/admin-router`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router) appears without one, while its citation SH-S-5006 is `observed-sh@e49840729:structures/shopify/admin-router/items…`.
   - Shopify's citations are at [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5) (2,315) and [`e49840729`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a) (1,732). The clone's head is [`f02a9da9f`](https://github.com/Hamza-ye/observed-sh/commit/f02a9da9fdc2848518024a5b3398c2eb86f795da).
   - Only Salla's `structure` values carry the commit (2,244 rows, `observed-sa@145f137:…`).
-- **Verdict: must fix.** Add each platform's [`citations.tsv`](../yemen-cases/citations.tsv) to both read lists, and say: "read a structure at the commit in its citation's `source`, with `git show <commit>:<path>`".
+- **Verdict: must fix.** Add each platform's `citations.tsv` to both read lists, and say: "read a structure at the commit in its citation's `source`, with `git show <commit>:<path>`".
 
 **14. Cells carry no scope.**
 - **Brief:** B line 64, the columns of `capability-cells.tsv`. B line 58.
@@ -551,7 +551,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
   - Statements with a scope: Shopify 445 of 3,005, Salla 841 of 2,560, Zid 175 of 654, BigCommerce 60 of 473, WooCommerce 379 of 1,499.
 - **Verdict: must fix.**
   - Add `scope` to `capability-cells.tsv`, from the cited statements' `scope` column.
-  - Say that a market's law or provider in a platform's own core is `core`, with its scope, and goes in [`slot-fillers.tsv`](merged/slot-fillers.tsv) only where it fills a slot.
+  - Say that a market's law or provider in a platform's own core is `core`, with its scope, and goes in `slot-fillers.tsv` only where it fills a slot.
 
 **16(a). "Q1's matches stand" settles the two matches the README put to the founder.**
 - **Brief:** B line 22, "Q1's matches stand". B line 10, the `note` columns.
@@ -565,7 +565,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
 
 **N1. The merge between the parts is unspecified.**
 - **Brief:** A lines 38, 41 and 42: part 1 writes `parts/<part>/concern-areas.tsv` and `area-labels.tsv`. B line 7: part 2 reads `studies/class-model/areas.tsv` and `concern-areas.tsv`.
-- **Problem:** The file names differ (`area-labels.tsv` against [`areas.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/areas.tsv)), the merged files' columns are given nowhere, and nothing says how the merge settles:
+- **Problem:** The file names differ (`area-labels.tsv` against `areas.tsv`), the merged files' columns are given nowhere, and nothing says how the merge settles:
   - two parts that put matched concerns in different areas;
   - new areas a part proposes, which part 2's messages would have to name;
   - assignments marked `reading: yes`.
@@ -608,7 +608,7 @@ This section says, for each finding, whether it is resolved, then gives the new 
 - **Brief:** B line 7, "the concerns assigned to them, both primary and `also_in`". B line 23.
 - **Problem:** Zid and BigCommerce were never matched, so the area part 1 gives each of their concerns decides which concerns part 2 can join it with. A Zid concern placed in a different area from its counterpart is never compared, and each becomes a capability with one platform. **Reading:** the error would lower `own` and `shown`, and nothing would show it.
 - **Evidence:** Q1 line 116, "stops before matching". [`matches.tsv`](../concern-map/matches.tsv) holds no ZD- or BC- id.
-- **Verdict: must fix.** Either let part 2 search all five platforms' [`concerns.tsv`](../subjects/S-02/concerns.tsv) for counterparts, by terms, identifiers or definitions, and record each concern it brings in from another area. Or have the coordinator run one pass across areas for Zid and BigCommerce before part 2.
+- **Verdict: must fix.** Either let part 2 search all five platforms' `concerns.tsv` for counterparts, by terms, identifiers or definitions, and record each concern it brings in from another area. Or have the coordinator run one pass across areas for Zid and BigCommerce before part 2.
 
 **N5. A concern under `also_in` has no owner in part 2.**
 - **Brief:** B line 7.
@@ -699,7 +699,7 @@ That is the founder's point about process machinery, seen in this brief. So the 
 - **Readings:** each one marked (N10).
 - **Scope:** each statement's scope kept (finding 14).
 - **Absence:** "Q1 holds nothing" never means absence (findings 10, N7 and N8).
-- **Commits:** sources are read at the commits in [`citations.tsv`](../yemen-cases/citations.tsv) (finding 11).
+- **Commits:** sources are read at the commits in `citations.tsv` (finding 11).
 
 **Left to the part's judgment, as readings explained in its notes:**
 - the grain of capabilities (finding 4);

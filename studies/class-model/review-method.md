@@ -13,7 +13,7 @@
 - The old frame's terms are counted in all 3 governing files (`class_first`: [`CLAUDE.md`](../../CLAUDE.md) 2, [`PLAN.md`](../../PLAN.md) 9, [`STATE.md`](../../STATE.md) 2).
 - R-4 names three places for F2's rules (the reading rule, the naming rule, the status guard), so "three rules" holds.
 - R-13 to R-15 are quoted as [`retractions.tsv`](../../retractions.tsv) has them.
-- G's three overruns match [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/STATE.md?plain=1#L97) lines 97, 146 and 166.
+- G's three overruns match [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/STATE.md?plain=1#L97) lines 97, 146 and 166.
 - 12 to 27 December is 15 days.
 - Lifecycle row 20 says "In place", struck on 27 December.
 - I did not recompute "7 briefs".
@@ -149,7 +149,7 @@ The test fails when the computed set holds an item the list lacks.
 ### RM-7 (blocking). The "under change" marks are missing, and mechanism 1's test rests on them
 
 **Evidence (facts):**
-- [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/STATE.md?plain=1#L16) line 16: "The rule stands marked 'under change' where it is written."
+- [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/STATE.md?plain=1#L16) line 16: "The rule stands marked 'under change' where it is written."
 - `git grep -i 'under change'` finds the mark only in [`CLAUDE.md`](../../CLAUDE.md):45, [`STATE.md`](../../STATE.md):16, [`DR-domain-design.md`](briefs/DR-domain-design.md):93 and [`DR-domain.md`](briefs/DR-domain.md):88.
 - [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/PLAN.md?plain=1#L237) line 237, the role rule in Stage 4A, has no mark, and neither has [`method/domain_merge.py`](../../method/domain_merge.py).
 - [`review-frame.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/studies/class-model/review-frame.md?plain=1#L62) (lines 62 and 72) had already found two unmarked places of the same kind.
@@ -218,7 +218,7 @@ A check fails a gap with neither. This is the established rule that evidence of 
 **Evidence (facts):**
 - R-7: "The domain's records before GM are done" was retracted.
 - Lifecycle rows 20 and 34 said "In place", wrongly.
-- [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/STATE.md?plain=1#L16) line 16 says the rule is "marked … where it is written", which is false at this commit (RM-7).
+- [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/STATE.md?plain=1#L16) line 16 says the rule is "marked … where it is written", which is false at this commit (RM-7).
 - RS1-7 was taken only "partly". Its open part is not in [`STATE.md`](../../STATE.md) (grep: no RS1-7), against section 9 line 490. Mechanism 6's test passes it, since it has a disposition.
 
 **Fix:**
@@ -251,7 +251,7 @@ A check fails a gap with neither. This is the established rule that evidence of 
   - the trace of every result to its source (Gotel and Finkelstein);
   - the reports, and the orientation page;
   - the rules on the founder's messages.
-- **The risk register dropped.** Section 3 cuts [`STATE.md`](../../STATE.md) to "'Resume here' with the two registers", which drops "Risks now" ([`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/STATE.md?plain=1#L57) line 57). Mechanism 1 needs that register to rank by, and "Resume here" item 0 keeps it ("the queue and the risks").
+- **The risk register dropped.** Section 3 cuts [`STATE.md`](../../STATE.md) to "'Resume here' with the two registers", which drops "Risks now" ([`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/STATE.md?plain=1#L57) line 57). Mechanism 1 needs that register to rank by, and "Resume here" item 0 keeps it ("the queue and the risks").
 
 **Fix:** a table that maps each of section 9's rules to the mechanism that keeps it, or to its removal with the risk reassigned or accepted. Keep the risk register as the ranking mechanism 1 reads.
 
@@ -291,7 +291,7 @@ Name each step's risk and its measure.
 
 **Evidence:**
 - **81%:** "81% of Shopify's 'not held' cells wrong" has no script. "Resume here" gives 585 of 811 (72%), and the F2 sample gives 82%. *A reading:* 81% is (399 + 186 + 71) / 811. That counts the 71 cells absent from a complete list as wrong, though absent is not met, and R-12 shows a complete list can itself be wrong.
-- **12,294 words (fact):** [`STATE.md`](../../STATE.md) at [`6c43b7b1`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6c43b7b1388c772762e2242a69ab929219b6703f) has 12,733 words (`wc -w`). 12,294 is the inventory's figure, measured on an earlier [`STATE.md`](../../STATE.md).
+- **12,294 words (fact):** [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6c43b7b1388c772762e2242a69ab929219b6703f/STATE.md) at [`6c43b7b1`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6c43b7b1388c772762e2242a69ab929219b6703f) has 12,733 words (`wc -w`). 12,294 is the inventory's figure, measured on an earlier [`STATE.md`](../../STATE.md).
 - **G (fact):** section 1 lists 3 overruns where [`STATE.md`](../../STATE.md) shows 5. The other two are the corrections, 28.1 against 10 to 18, and OMX-b, 28.0 against 10 to 18.
 
 **Fix:** name each number's script, use 72% (or give both measures with their definitions), and complete G.
@@ -301,7 +301,7 @@ Name each step's risk and its measure.
 **Evidence (facts):**
 - **A's citations.** A cites [`decisions-in-force.tsv`](../../decisions-in-force.tsv), which holds one-line notes, not the decisions' text or their questions ([`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/founder-decisions.tsv?plain=1#L36), lines 36 and 42). Lifecycle row 34 is product line engineering, not "the evidence is the reference".
 - **Rows with no evidence.** D cites nothing; its evidence is lifecycle row 6 and F5. F's evidence (step 7's sheet, readers' notes) can't be traced from what the assessment cites.
-- **"G worked".** The overruns continued after the estimates were changed to count requests ([`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ed352953e56ab2858ea4d42bc5a4088256047f5d/STATE.md?plain=1#L110) line 110). Nothing calibrates estimates against measured ratios (reference-class forecasting).
+- **"G worked".** The overruns continued after the estimates were changed to count requests ([`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/STATE.md?plain=1#L110) line 110). Nothing calibrates estimates against measured ratios (reference-class forecasting).
 
 **Fix:** cite the decisions' rows and the notes the failures rest on. State G as "detected, not prevented", and give mechanism 8 a calibration rule.
 
@@ -331,7 +331,7 @@ Name each step's risk and its measure.
 
 ## Re-check (27 December 2026, at [`c6b8d03b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c6b8d03bac003c5251a110d2711a0e20991e1266))
 
-**What I read:** [`reports/method-assessment.md`](../../reports/method-assessment.md) at [`c6b8d03b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c6b8d03bac003c5251a110d2711a0e20991e1266), with this review. To test what it cites, I also read:
+**What I read:** [`reports/method-assessment.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c6b8d03bac003c5251a110d2711a0e20991e1266/reports/method-assessment.md) at [`c6b8d03b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c6b8d03bac003c5251a110d2711a0e20991e1266), with this review. To test what it cites, I also read:
 - [`ed123915`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ed123915b86308d593ea86d758ffe23c64f43da5), its step 1;
 - [`retractions.tsv`](../../retractions.tsv), the inventory, [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/639fad6df0cc517949fac6e22be95633c98799c3/STATE.md?plain=1#L66) line 66 and [`.github/workflows/checks.yml`](../../.github/workflows/checks.yml);
 - [`founder-messages/2026-12-27-frame-method-and-memory.md`](../../founder-messages/2026-12-27-frame-method-and-memory.md), which its line 3 names.

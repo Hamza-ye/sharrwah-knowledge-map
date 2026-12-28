@@ -8,7 +8,7 @@ Counts: 145 statements, 4 absences, 9 gaps, 44 term rows, 365 citations.
 
 ## What was read
 
-Q1 index, [`studies/concern-map/platforms/zid/`](../../../concern-map/platforms/zid): [`concerns.tsv`](../../S-02/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv) (all rows of the concerns on Zid Pay, deposits, bank accounts, gateways, instalments, COD, bank transfer, wallets, Mazeed, financing, sales channels, POS and the contracting entity).
+Q1 index, [`studies/concern-map/platforms/zid/`](../../../concern-map/platforms/zid): [`concerns.tsv`](../../../concern-map/platforms/zid/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv) (all rows of the concerns on Zid Pay, deposits, bank accounts, gateways, instalments, COD, bank transfer, wallets, Mazeed, financing, sales channels, POS and the contracting entity).
 
 The brief's table gives zid no held material. [`method/held_index.py`](../../../../method/held_index.py) reports captures of several zid.sa and help.zid.sa pages under this repository's [`evidence/product-class/runs/20261012T045101Z-q1-zid-sources/`](../../../../evidence/product-class/runs/20261012T045101Z-q1-zid-sources); they were not opened, because every page below was read live on 2026-10-12.
 

@@ -9,7 +9,7 @@
   - [`41c14c05`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/41c14c05237f8c947212f87ad0cd849293b7fe84) added a line to [`evidence-map.md`](evidence-map.md) on Zid's page index, which E-2 reads;
   - [`0dd24c1f`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/0dd24c1f9b4a8705fc5e2feb709559c34e733cff) and [`cab5e806`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/cab5e806a1ba652c40d7e46dbb96ef0568c897ec) changed [`method/check_surface.py`](../../method/check_surface.py) and [`method/held_vs_read.py`](../../method/held_vs_read.py), which the review doesn't use;
   - nothing the review reads changed: `git diff --stat 1827f4a5 HEAD` prints nothing for the briefs, [`held_entries.py`](../../method/held_entries.py), [`held_amend.py`](../../method/held_amend.py), [`class_slice.py`](../../method/class_slice.py), [`land_points.py`](../../method/land_points.py), [`merged/`](merged) and BC-1's files.
-- **The evidence:** read at other-product-class [`0d79b79`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), the commit `entries.tsv` names ([`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4)), through its guides first: [`README.md`](../../README.md), [`zid/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/README.md), [`bigcommerce/structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/REGISTER.tsv), and Zid's [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index).
+- **The evidence:** read at other-product-class [`0d79b79`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), the commit `entries.tsv` names ([`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4)), through its guides first: [`README.md`](../../README.md), [`zid/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/README.md), [`bigcommerce/structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/REGISTER.tsv), and Zid's `index/`.
 - **The batches' costs:** from the session's agent records, counted with [`method/count_tokens.py`](../../method/count_tokens.py): `/root/.claude/projects/-home-user-sharrwah-knowledge-map/b5f6fd52-6a6c-57d7-8515-c0ac88ba557c/subagents/agent-a66aac536eba1b04d.*` for BC-1, and `agent-adb25b370ae8819f0.*` for ZD-1. They are facts about this session, not evidence of what a platform does.
 
 **Severity:**
@@ -203,7 +203,7 @@
   > - what the agents were told to read, to judge whether a miss is the brief's:
   >   - the evidence map ([`studies/class-model/evidence-map.md`](evidence-map.md)), first, by structure ([`PLAN.md`](../../PLAN.md#6-the-rules-this-plan-adopts), section 6);
   >   - [`held/selection.tsv`](held/selection.tsv)'s rows for the eight structures;
-  >   - the platforms' [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv) rows for them.
+  >   - the platforms' [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) rows for them.
 
 ---
 
@@ -219,7 +219,7 @@
   - **that a column holds a wrong value:**
     - check 4 asks whether the four columns are right (line 20), but only `missing` can answer it;
     - BC-1 records venues as fillers (lines 2 to 27, 103 and 104), and V-2 asks whether a venue is a filler at all;
-    - [`held_amend.py`](../../method/held_amend.py) writes each filler into the part's [`slot-fillers.tsv`](merged/slot-fillers.tsv). What fills a slot is `world` ([`PLAN.md`](../../PLAN.md), Stage 4A, "The kind and the count"), so a wrong filler moves what the coordinator computes;
+    - [`held_amend.py`](../../method/held_amend.py) writes each filler into the part's `slot-fillers.tsv`. What fills a slot is `world` ([`PLAN.md`](../../PLAN.md), Stage 4A, "The kind and the count"), so a wrong filler moves what the coordinator computes;
   - **what a `new` should be instead:** `should not be new` names no cap_id. The coordinator's [`held/new.tsv`](held/new.tsv) needs "the capability it is, an existing one, or out" ([H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/2316f3abe95a60d481ca16ea7d6e309ec4d87b43/studies/class-model/briefs/H-held.md?plain=1#L115), line 115);
   - **that a reading is wrong:** [`held_amend.py`](../../method/held_amend.py) writes each line's `reading` into the evidence row's `why` (line 74). A reading that misstates its source goes into the model;
   - **that an entry misrenders its source:** a build fault, which the coordinator must fix before 68 more batches run;
@@ -466,7 +466,7 @@ All from [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharr
 6. **The costs:**
    - [`method/count_tokens.py`](../../method/count_tokens.py) on the two batch agents' transcripts, with each request's context size from their `usage`;
    - each agent's `effort`, from its record.
-7. **The leads:** each placed cap_id against its entry's leads, with the current script and with [`held_entries.py`](../../method/held_entries.py) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6). The old script ran from a scratch copy whose [`studies/`](..) pointed to the repository's; `show` writes nothing.
+7. **The leads:** each placed cap_id against its entry's leads, with the current script and with [`held_entries.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/method/held_entries.py) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6). The old script ran from a scratch copy whose [`studies/`](..) pointed to the repository's; `show` writes nothing.
 
 ## What I didn't check
 

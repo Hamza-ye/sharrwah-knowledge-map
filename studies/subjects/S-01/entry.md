@@ -1,6 +1,6 @@
 # S-01 register entry: who holds the merchant's funds between the buyer's payment and the payout
 
-**For the founder, at G1.** Written by the coordinator on 17 October 2026, and rewritten the same day after the independent review ([`review.md`](review.md)). It rests on the pilot's files in this folder at commit [`44e09ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/44e09ab6f98c0dbb78d2fccf2363b9b639b00665), and on Stage 1's in [`studies/yemen-cases/`](../../yemen-cases) at commit [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff).
+**For the founder, at G1.** Written by the coordinator on 17 October 2026, and rewritten the same day after the independent review ([`review.md`](review.md)). It rests on the pilot's files in this folder at commit [`44e09ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/44e09ab6f98c0dbb78d2fccf2363b9b639b00665), and on Stage 1's in [`studies/yemen-cases/`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff/studies/yemen-cases) at commit [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff).
 
 **The ids:**
 - `S01-SA`, `S01-ZD`, `S01-SH`, `S01-WC` and `S01-BC` are statements of Salla, Zid, Shopify, WooCommerce and BigCommerce;

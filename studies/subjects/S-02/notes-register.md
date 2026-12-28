@@ -152,7 +152,7 @@ No other row changed.
 
 ## Third pass, 29 October
 
-The third pass answered the independent review ([`review.md`](review.md), at 60cfa1e4). I first checked that the three files were unchanged since f4d3d4c6; they were. Then I read findings 1 to 19 and fixed:
+The third pass answered the independent review ([`review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/60cfa1e40b078ee8b07a81d6a8f3aade9eba6caf/studies/subjects/S-02/review.md), at 60cfa1e4). I first checked that the three files were unchanged since f4d3d4c6; they were. Then I read findings 1 to 19 and fixed:
 - the five must-fix findings that are mine: #1, #2, #3, #4 and #7;
 - every optional finding that was plainly right: #8, #9, #10, #11, #12, #14, #15, #16, #17 and #18;
 - the six conditions from the walk's re-run.
@@ -228,7 +228,7 @@ No other row changed.
 
 ## Fourth pass, 29 October
 
-This pass answered the review's re-check ([`review.md`](review.md), "Re-check after the fixes", at 54f2d448), and read the designs in [`designs.tsv`](designs.tsv) (at 99d8e60b) without their note column. I first checked that the three files were unchanged since 47847720; they were.
+This pass answered the review's re-check ([`review.md`](review.md), "Re-check after the fixes", at 54f2d448), and read the designs in [`designs.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/99d8e60b5d42d49862864ed3a2868ceedfe0d9b4/studies/subjects/S-02/designs.tsv) (at 99d8e60b) without their note column. I first checked that the three files were unchanged since 47847720; they were.
 
 ### The changes
 
@@ -284,7 +284,7 @@ Rows changed: S02-D8 (question) and S02-D9 (recommendation). No other row change
 
 ## Sixth pass, 29 October: phase C's re-run for BigCommerce and WooCommerce
 
-This pass brought the register in line with phase C's re-run ([`c/`](c) at 6e3f492d: parts C-R3a and C-R3b). I first checked that the three files were unchanged since 2fe09a43; they were. Phase C now has 143 founder items: 85 answered by S02-D1 to S02-D7 and 58 moved.
+This pass brought the register in line with phase C's re-run ([`c/`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6e3f492de43e34b8fa4bc6fbf0356c145c739566/studies/subjects/S-02/c) at 6e3f492d: parts C-R3a and C-R3b). I first checked that the three files were unchanged since 2fe09a43; they were. Phase C now has 143 founder items: 85 answered by S02-D1 to S02-D7 and 58 moved.
 
 - **S02-M3 (S-05):** phase C widened S02-VP-15's question to five options. Its two new founder items, `S02-VP-15|the billing address` and `S02-VP-15|the legal business's address` (Shopify, S02-SH-251 and S02-SH-203), are added. S-05's question now names the five options, and BigCommerce's fee tax by the account's billing contact is given as phase C reads it, the store's country (S02-V-281; S02-BC-359 to S02-BC-365). The row now says that the business record's address is the legal business's address. It also says the billing address is the second copy S02-D3 closes, consistent with S02-V-067. `S02-VP-58|Avalara` is removed: it is no longer a founder item.
 - **S02-F8 (RD3, bound per market):** now holds `S02-VP-58|Avalara`, a market pattern: Shopify and BigCommerce name it, Salla and Zid don't. Its line says so.
@@ -329,7 +329,7 @@ Rows changed against df60b42e: S02-D2 (alternatives, closes, evidence).
 
 ## Eighth pass, 29 October: the founder's intent
 
-This pass applied the founder's standing decision of 29 October, "Sharrwah's intent" ([`founder-decisions.tsv`](../../../founder-decisions.tsv), at 9cba3217). I first checked that the three files were unchanged since 82b8a5fc, the D2 pass; they were.
+This pass applied the founder's standing decision of 29 October, "Sharrwah's intent" ([`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/9cba3217668018f9ba219cf6eb9e291bf4d22ef2/founder-decisions.tsv), at 9cba3217). I first checked that the three files were unchanged since 82b8a5fc, the D2 pass; they were.
 
 The founder now decides only the items on their list: markets; first merchants; plans and prices; agreements and partners; the company, its legal structure and licences; spending; and whether Sharrwah's own company runs a service. Everything else is engineering's, listed for the founder's veto. None of S-02's nine decisions is on that list.
 

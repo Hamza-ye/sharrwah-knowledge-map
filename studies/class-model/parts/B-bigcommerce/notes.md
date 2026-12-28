@@ -140,7 +140,7 @@ Final run: 0 problems, 16 flags for the reviewer.
 ## Problems with the brief or the evidence
 
 - The script's `key` prints an inventory entry without the concern Q1 placed it in, so I read `inventory.tsv` and
-  [`concerns.tsv`](../../../subjects/S-02/concerns.tsv) by `grep` on my concern ids, not whole.
+  [`concerns.tsv`](../../../concern-map/platforms/bigcommerce/concerns.tsv) by `grep` on my concern ids, not whole.
 - BigCommerce's plan names differ between its pricing page (Core, Growth, Scale, Performance) and the locations list
   (Standard, Plus, Pro, Enterprise), as Q1's note on BC-S-0039 records. The qualities keep each as stated; which plan
   is which isn't stated.

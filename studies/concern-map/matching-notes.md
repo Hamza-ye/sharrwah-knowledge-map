@@ -17,7 +17,7 @@ The evidence is only `concerns.tsv`, `inventory.tsv` and `statements.tsv` in `st
   - [`build.py`](matching-scripts/build.py): verifies the rows and writes the two tables and `work/stats.json`.
   - [`crosscheck.py`](matching-scripts/crosscheck.py): lists generated pairs that no row covers.
   - All scripts run with `python3 -I`.
-- [`work/`](platforms/shopify/work):
+- `work/`:
   - `candidates.tsv`: 1,870 scored pairs.
   - `phrase-index.tsv`: shared phrases and where each occurs.
   - `dossier-*.txt`: every concern with its terms, inventory and statements.

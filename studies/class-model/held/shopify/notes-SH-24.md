@@ -139,7 +139,7 @@ A definition held for the scope would settle each of the first five; the picker 
 
 - **The script:** [`held_scope_apis.py`](../../../../method/held_scope_apis.py) gives each label its heading's lines (its `--help`). A heading that stands for items under two or three APIs needs its lines routed by API (above).
 - **SH-23's twins:** SH-23's four headings that stand for other APIs' items carry readings of the Admin API's item alone (above).
-- **The brief's rule 1:** it doesn't name the concern map's [`citations.tsv`](../../../yemen-cases/citations.tsv) or the model's `evidence.tsv` among what an agent reads. The scope names' own statements are only there: `class_slice.py search` found the picker's statement for one of my 101 scope names (SH-S-1014) and returned the inventory entries for the rest. I read both by grep, as SH-23 did.
+- **The brief's rule 1:** it doesn't name the concern map's [`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv) or the model's `evidence.tsv` among what an agent reads. The scope names' own statements are only there: `class_slice.py search` found the picker's statement for one of my 101 scope names (SH-S-1014) and returned the inventory entries for the rest. I read both by grep, as SH-23 did.
 
 ## The checker's lines, read again
 

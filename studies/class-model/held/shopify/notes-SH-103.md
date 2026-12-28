@@ -122,7 +122,7 @@ None found:
 
 ## Problems with the brief or the script
 
-- **`held_entries.py earlier` found no twin for any of the 18 resource headings,** though each is the heading inside a button that Q1 cited, one line above it in the same `items.jsonl` (SH-I-2066 to SH-I-2084, the concern map's [`citations.tsv`](../../../yemen-cases/citations.tsv)). The twin search seems to cover held-pass entries only, not Q1's inventory entries at an adjacent locator.
+- **`held_entries.py earlier` found no twin for any of the 18 resource headings,** though each is the heading inside a button that Q1 cited, one line above it in the same `items.jsonl` (SH-I-2066 to SH-I-2084, the concern map's [`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv)). The twin search seems to cover held-pass entries only, not Q1's inventory entries at an adjacent locator.
   - I found them with `class_slice.py search`.
   - A later batch of an ARIA structure, where a button wraps its heading, would be helped if `earlier` printed the inventory entry of the enclosing node.
 - **The checker printed no container note for the five group headings,** though the brief says it notes each container. Their readings say 'a container'.

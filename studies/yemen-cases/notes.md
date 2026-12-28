@@ -698,7 +698,7 @@ That README also says the founder reports that the remaining addresses on the fe
 
 ### What was read
 
-- [`review/returns-1b.tsv`](review/returns-1b.tsv) (22 rows) and [`review/returns-2b.tsv`](review/returns-2b.tsv) (16 rows): 38 rows on 37 axes. Their axis ids are those of the [`axes.tsv`](axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), and so are the ids below, except under "Counts after the round".
+- [`review/returns-1b.tsv`](review/returns-1b.tsv) (22 rows) and [`review/returns-2b.tsv`](review/returns-2b.tsv) (16 rows): 38 rows on 37 axes. Their axis ids are those of the [`axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ab056a06b2c7b3795a8c51734a6129c7d6f232/studies/yemen-cases/axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), and so are the ids below, except under "Counts after the round".
 - The "Second review" sections of [`review/review-notes-1.md`](review/review-notes-1.md) and [`review-notes-2.md`](review/review-notes-2.md), and [`review-axes.md`](review-axes.md).
 
 ### How the fixes were made
@@ -958,7 +958,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
   - [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/129-matjari.online/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/129-matjari.online/text.txt#L1-L30) (lines 1-30 and 90-100) and its `raw.html`'s metadata;
   - the cited-sources manifest's rows for items 129, 188, 189 and 236.
 - [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/188-wise.com/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/188-wise.com/text.txt#L105-L130), lines 105-130: to read what Wise's guide states of Wise (YQ-E580).
-- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt) at commit [`9d0de52`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d0de523f1852ebf7716f0da01b6b619edc5e8fc), lines 7224-7230: to copy YE-D1000 verbatim.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/9d0de523f1852ebf7716f0da01b6b619edc5e8fc/evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt) at commit [`9d0de52`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d0de523f1852ebf7716f0da01b6b619edc5e8fc), lines 7224-7230: to copy YE-D1000 verbatim.
 - A search of the 826 readable files (see Unknowns, under step 2c) for 'البرلمان' and 'parliament' with 'House of Representatives': to see whether a source uses both names. None does.
 
 ### Counts after the round
@@ -1103,7 +1103,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 - The review's minor items, which the message doesn't list, are open:
   - YA-68: make YQ-C039 `proposed`, as YQ-C040 and C041 are for the same paragraph;
   - YA-103: YQ-B058's place, 'Council of Ministers' area', which names no seat.
-- What the review says of the S-01 entry's wording on wallet licences ([`review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/review.md) finding 18) is for the entry, outside this study.
+- What the review says of the S-01 entry's wording on wallet licences ([`review.md`](../subjects/S-01/review.md) finding 18) is for the entry, outside this study.
 
 ### Counts after the fixes
 

@@ -4,7 +4,7 @@ A cold read of two texts only, both at commit [`1f54a554`](https://github.com/Ha
 - [`CLAUDE.md`](../../CLAUDE.md), whole;
 - [`STATE.md`](../../STATE.md), its "Resume here" section only (from `**Resume here` up to `**Where the work is:**`).
 
-No other file was opened and no link was followed. The harness also showed me a [`CLAUDE.md`](../../CLAUDE.md) from the working tree and observed-sh's [`CLAUDE.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/CLAUDE.md) and [`AGENTS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/AGENTS.md) at start. I set them aside and used only the [`CLAUDE.md`](../../CLAUDE.md) at [`1f54a554`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1f54a5547a4df60f4fdc250035857e4aedb603c7). Everything below is a reading of those two texts unless it is marked as a quote. Where the texts leave me unsure, I say so.
+No other file was opened and no link was followed. The harness also showed me a [`CLAUDE.md`](../../CLAUDE.md) from the working tree and observed-sh's [`CLAUDE.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/CLAUDE.md) and [`AGENTS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/AGENTS.md) at start. I set them aside and used only the [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1f54a5547a4df60f4fdc250035857e4aedb603c7/CLAUDE.md) at [`1f54a554`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1f54a5547a4df60f4fdc250035857e4aedb603c7). Everything below is a reading of those two texts unless it is marked as a quote. Where the texts leave me unsure, I say so.
 
 ## 1. How is a need read against the five reference platforms?
 
@@ -12,7 +12,7 @@ No other file was opened and no link was followed. The harness also showed me a 
 
 **Quotes it rests on.**
 - [`CLAUDE.md`](../../CLAUDE.md), "Everyone": "The needs the class serves, each fitted against Shopify first: a decision is read against them. A need is stated free of any one platform's mechanism; Shopify, the benchmark, is read first for how and at which layer it meets each; and no platform is counted as a vote. A need no platform meets is a possible product gap, isolated, and it never reshapes the baseline ([`PLAN.md`](../../PLAN.md#1-the-aim-and-the-safe-shore), section 1)."
-- "Resume here", item 0: "Fit-gap analysis with Shopify as the benchmark ([`reports/frame-reference-model.md`](../../reports/frame-reference-model.md) at [`f4a6c5e7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a) ...) replaces "the class first"."
+- "Resume here", item 0: "Fit-gap analysis with Shopify as the benchmark ([`reports/frame-reference-model.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/reports/frame-reference-model.md) at [`f4a6c5e7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a) ...) replaces "the class first"."
 - "Resume here", item 0, part 3: "a row is a need; each platform's cell says how it meets it, by layer and degree; a need common, optional or variant, never established by agreement".
 - "Resume here", item 0: "The four axes are a reading aid only, never a weight or a shape of their own."
 

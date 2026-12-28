@@ -1,6 +1,6 @@
 # Review of the held pass's dry run, part R5b: ZD-1, lines 104 to 144
 
-**What this is.** Part R5b of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-review.md) at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)). It covers lines 104 to 144 of [`held/zid/placements-ZD-1.tsv`](zid/placements-ZD-1.tsv) at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43):
+**What this is.** Part R5b of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f0dd52bdc996ccea8c90d6bf1559765b52f5c846/studies/class-model/briefs/H-review.md) at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)). It covers lines 104 to 144 of [`held/zid/placements-ZD-1.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/33946dbc6fc072f3ffee0886f4de86e756756d43/studies/class-model/held/zid/placements-ZD-1.tsv) at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43):
 - lines 104 to 123: the last 20 entries of `dashboard-page-index` (batch entries 100 to 119, its items 100 to 119);
 - lines 124 to 144: the 34 routes of `dashboard-route-manifest` in ZD-1 (batch entries 120 to 153, its items 2 to 35).
 
@@ -177,7 +177,7 @@ Two points for the coordinator:
   - The locales' `auth:forgotPassword.title` is "Password recovery!".
 - **138, login/impersonate/:token (line 135): can't tell.**
   - No Zid run's actions name `impersonate` (searched: partner-signup-en, devstore-markets-en).
-  - [`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/instruments.json) says the development store is signed in to by "a one-time link to dashboard.zid.sa". Whether that link is this route isn't held.
+  - [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json) says the development store is signed in to by "a one-time link to dashboard.zid.sa". Whether that link is this route isn't held.
   - CM-TRU-001 is the weakest of three. The alternatives are CM-ACC-001 (sign-in pages) and CM-STF-005: `core` if Zid's team uses it, `shows` if a partner does.
 - **143, 146, 147, register OTP (lines 138, 141): stand on CM-ACC-001.**
   - The notes' "No capability holds merchant sign-up as such" misses two things. CM-ACC-001@shopify holds "what Account registration requires" (SH-S-0017), and its reading defines the Store Owner as the person who signs up. Salla's sign-in app is CM-ACC-001's `core` (SA-S-3534).

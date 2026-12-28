@@ -61,7 +61,7 @@ The lines take no scope. The picker is held on one store, and its source states 
 
 ### The scope picker (R23.9 to R23.11), for SH-24 to keep
 
-The picker is the dialog Select scopes of Create an app (run [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T174545Z-journey-dev-dashboard-app), step 4). Each resource is a heading with no parent, then the API that grants it, then its scopes, each with that heading as `parent`. The concern map cited all 174 scope names from this file ([`citations.tsv`](../../../yemen-cases/citations.tsv), source `structures/shopify/dev-dashboard-scopes/…/items.jsonl`) and placed 41 of them. So the entries are the frame, the headings and the APIs under them.
+The picker is the dialog Select scopes of Create an app (run [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T174545Z-journey-dev-dashboard-app), step 4). Each resource is a heading with no parent, then the API that grants it, then its scopes, each with that heading as `parent`. The concern map cited all 174 scope names from this file ([`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv), source `structures/shopify/dev-dashboard-scopes/…/items.jsonl`) and placed 41 of them. So the entries are the frame, the headings and the APIs under them.
 
 The picker lists the Admin API's resources first, alphabetically. My part ends at Locations, and every resource in it has only the Admin API under it. The Customer Account, Storefront and Shop APIs' resources come later, under headings of their own (Customer and Checkouts recur there).
 

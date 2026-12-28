@@ -501,7 +501,7 @@ These are findings 2 (places), 7 (disputes no source makes), 9 (dates of time-li
   - Its article places the launch "بمقر شركة يمن موبايل بصنعاء" (item 033, line 51) and names the Council's head, bin Habtoor (line 23).
   - As placed, `today` has no part at the Houthis' area. The entry's "licensed by two central banks" (line 23) still holds, through YA-102's YQ-E114 and through YA-217.
 
-### What the evidence says of wallet licences ([`review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/review.md) finding 18)
+### What the evidence says of wallet licences ([`review.md`](../subjects/S-01/review.md) finding 18)
 
 The entry's "licensed local wallets" (line 24) and "licensed wallets" (line 80) rest on YA-26 and YA-217. Both are faithful, and each `today` part is the latest the evidence shows:
 - **YA-217.** CBY-Sana'a licensed ONE Cash: an initial licence in July 2020 and a final one in early 2022. For the government's area the latest row is from March 2022. YE-E235: "CBY-Aden has not yet accepted its request to obtain the license." Nothing later says that it did.

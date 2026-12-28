@@ -1,6 +1,6 @@
 # SH-66: Shopify `editions-page-data`, Spring '26 from Online's B2B to Operations' Shipping
 
-83 entries, observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl) (page 11, `https://www.shopify.com/editions/spring2026`). Effort `high`. The sections are Online > B2B (8), Retail (18, with POS XXL's 1), Marketing (12), Operations > Plugins (3), Admin (21), Inventory (9) and Shipping (11). No earlier batch had placed a Spring '26 entry, so `earlier` found only one key (UPS return labels, SH-34's changelog line).
+83 entries, observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl) (page 11, `https://www.shopify.com/editions/spring2026`). Effort `high`. The sections are Online > B2B (8), Retail (18, with POS XXL's 1), Marketing (12), Operations > Plugins (3), Admin (21), Inventory (9) and Shipping (11). No earlier batch had placed a Spring '26 entry, so `earlier` found only one key (UPS return labels, SH-34's changelog line).
 
 ## What I read
 

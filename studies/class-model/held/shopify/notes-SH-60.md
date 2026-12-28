@@ -1,6 +1,6 @@
 # SH-60: notes
 
-**The batch.** 103 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl#L8), line 8, the Winter 2025 Edition):
+**The batch.** 103 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl#L8), line 8, the Winter 2025 Edition):
 - the merchant collections Wholesale (15 cards, entries 1 to 15), Global (10, entries 16 to 25), Shipping (12, entries 26 to 37), Operations (20, entries 38 to 57) and Finance (7, entries 58 to 64);
 - the developer collections Storefronts (12, entries 65 to 76) and Extensions (27, entries 77 to 103).
 

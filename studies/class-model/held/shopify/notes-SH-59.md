@@ -1,6 +1,6 @@
 # SH-59: notes
 
-**The batch.** 80 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl)):
+**The batch.** 80 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - the Summer 2024 Edition (line 7): collection 13, Developer: Growth (6 cards, entries 1 to 6), and collection 14, Developer: Tools (1 card and 11 list items, entries 7 to 18);
 - the Winter 2025 Edition (line 8): Online (17, entries 19 to 35), Retail (10, entries 36 to 45), Checkout (14, entries 46 to 59) and Marketing up to its 21st product (entries 60 to 80).
 

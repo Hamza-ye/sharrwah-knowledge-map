@@ -1,6 +1,6 @@
 # Review of the held pass's dry run, part R3: BC-1, lines 97 to 176
 
-**What this is.** Part R3 of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-review.md) at [`2316f3ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2316f3abe95a60d481ca16ea7d6e309ec4d87b43)). It covers lines 97 to 176 of [`held/bigcommerce/placements-BC-1.tsv`](bigcommerce/placements-BC-1.tsv) at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea), which are BC-1's entries 82 to 147:
+**What this is.** Part R3 of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/2316f3abe95a60d481ca16ea7d6e309ec4d87b43/studies/class-model/briefs/H-review.md) at [`2316f3ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2316f3abe95a60d481ca16ea7d6e309ec4d87b43)). It covers lines 97 to 176 of [`held/bigcommerce/placements-BC-1.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ff50bbee922f365e346f41836e17ffc520dd9cea/studies/class-model/held/bigcommerce/placements-BC-1.tsv) at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea), which are BC-1's entries 82 to 147:
 - plan-comparison, lines 97 to 123;
 - settings-list, lines 124 to 168;
 - tax-services, lines 169 to 176.
@@ -8,9 +8,9 @@
 The rows are in [`review-H-R3.tsv`](review-H-R3.tsv): 84 rows on 80 lines.
 
 **What was read, and at which commit:**
-- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6).
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/studies/class-model/held/selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6).
 - The model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670). The merged files are unchanged since then; [`class_slice.py`](../../../method/class_slice.py) changed only in how it reads held items.
-- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4) (`opc` below), through its README, then [`bigcommerce/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/README.md), [`GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/GAPS.md), [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv) and [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index).
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4) (`opc` below), through its README, then [`bigcommerce/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/README.md), [`GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/GAPS.md), [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/REGISTER.tsv) and [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/index).
 - Each structure's `meta.json`, its `source.*` or `held_as`/`answer` file, and the run steps that the notes and readings cite.
 - The leads as `show --candidates` prints them at [`0018e2bc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/0018e2bcba6fdce396f3f44a91cb5fbf2a1ad677).
 
@@ -93,7 +93,7 @@ A reading: the misses gather in settings-list, whose one-line descriptions need 
   - the channels' venues (line 103).
 
   It leaves the wallets out (line 99), which CM-PAY-012's cell makes fillers from the same kind of line.
-- **What the row leaves unsaid, the run says.** The surcharge rate (line 116) is the platform's fee. This is a fact: the Core checkout states "Payment method platform fee: This plan includes a 2% platform fee on order GMV processed through non-preferred payment methods" ([`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt:26`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt#L26), also in [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv)'s note for the run).
+- **What the row leaves unsaid, the run says.** The surcharge rate (line 116) is the platform's fee. This is a fact: the Core checkout states "Payment method platform fee: This plan includes a 2% platform fee on order GMV processed through non-preferred payment methods" ([`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt:26`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt#L26), also in [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/index/runs.tsv)'s note for the run).
 
 ### BC-1's settings sections (lines 124 to 168)
 
@@ -203,15 +203,15 @@ Keep both.
 
 **F3, rule 1: which files beyond the item and its source may clarify an entry.** Within B-extent; a choice of method for the coordinator.
 
-> To clarify an entry you may read, beyond its item and source, the steps of the same run that the platform's [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv) names for it, including the step at which the structure's answer was first received (`meta.json` source.first_call) and the section's own page. A reading that rests on one cites it at its file and line; a reading never calls it the source.
+> To clarify an entry you may read, beyond its item and source, the steps of the same run that the platform's `index/runs.tsv` names for it, including the step at which the structure's answer was first received (`meta.json` source.first_call) and the section's own page. A reading that rests on one cites it at its file and line; a reading never calls it the source.
 
 The readings that rest on such a file:
-- **line 125's "the default country and standard formats":** the Localization page, `…/20261029T012951Z-store-settings-en/steps/004.text.txt:1-29`, or the run's note in [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv);
+- **line 125's "the default country and standard formats":** the Localization page, `…/20261029T012951Z-store-settings-en/steps/004.text.txt:1-29`, or the run's note in `index/runs.tsv`;
 - **line 169's "the page recommends it (step 043)":** `043.aria.yaml:8-14`;
 - **line 171's "'Configure your own tax classes, rates and zones' (source step 043)":** `043.text.txt:11`. The source is the answer received at step 43, not the page;
 - **the notes' item 15, "the page offers each with 'Install'":** `043`, `045`.
 
-Rule 1 names only the item and its source, so none of them is allowed as written. H-held does list `index/` among the files to read. The settings-list readings' addresses come from `002.frame-0.aria.yaml`, which is that structure's `held_as` source and is allowed. Line 116's settlement, from the checkout at step 12, is the review's, from [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv)'s note.
+Rule 1 names only the item and its source, so none of them is allowed as written. H-held does list `index/` among the files to read. The settings-list readings' addresses come from `002.frame-0.aria.yaml`, which is that structure's `held_as` source and is allowed. Line 116's settlement, from the checkout at step 12, is the review's, from `index/runs.tsv`'s note.
 
 - **Test:** none mechanical. A reading citing a step that isn't its structure's `held_as` or `answer` could be printed for the coordinator.
 
@@ -259,7 +259,7 @@ Rule 1 names only the item and its source, so none of them is allowed as written
 | **"Current plan: Free Trial"** | 11 | none: one store's state, out by H-held; it shows a trial plan exists (CM-PLN-001) | the extractor |
 | **The plans' taglines and "MOST POPULAR"** | 19, 25, 31, 36; [`004.aria.yaml:44`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.aria.yaml#L44) | none (shows, or a UI string) | the extractor |
 
-Beyond the structure, the same run's checkout steps (12 to 113) hold the platform fee disclosure and the Taxes by billing address in 15 places. No structure holds them ([`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv) lists none). They bear on CM-PLN-003 and CM-PLN-007, both already `core`.
+Beyond the structure, the same run's checkout steps (12 to 113) hold the platform fee disclosure and the Taxes by billing address in 15 places. No structure holds them ([`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) lists none). They bear on CM-PLN-003 and CM-PLN-007, both already `core`.
 
 **settings-list.** The items and the source agree on all 40 sections, their groups, positions and descriptions; that is a fact. Two things are in no entry:
 - **Each section's own address.** The selection drops it (`drop:address`), as the items carry the next section's. The extractor's pairing left it out, and the selection's rule took it away. The agents took every address from the source, so the lines lose nothing.

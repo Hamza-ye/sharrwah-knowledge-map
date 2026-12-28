@@ -53,7 +53,7 @@
 | 7 groupings | **taken, but one record left** | Marked: ORD-3, ORD-5, ORD-8 (with DRC-7's sentence), ORD-9, ORD-10, CAT-3, CAT-4, INV-3, CUS-2, MKS-2, EXT-4, CFG-3; the definition is at [`DR-domain.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L15). DR-CFG-1, on DRC-7's list, is unmarked, and no file says why (DRD-17) |
 | 8 vocabulary, presuming questions | **taken** | The caveat is moved to the brief ([`DR-domain.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L16)) instead of every sheet. All six question rewrites are verbatim (`cat:22`, `mks:11`, `mks:23`, `cus:20`, `sto:21`, `inv:20`). The record names are kept under the caveat |
 | 9 MKS scope | **taken** | [`DR-run-mks.md:11`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-mks.md?plain=1#L11); [`mks.tsv`](domain/select/mks.tsv) header |
-| 10 CFG scope | **taken** | [`DR-run-cfg.md:20`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cfg.md?plain=1#L20) |
+| 10 CFG scope | **taken** | [`DR-run-cfg.md:20`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-cfg.md?plain=1#L20) |
 | 11 sign-in settings | **taken** | [`DR-run-cus.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cus.md?plain=1#L13), [`DR-run-cfg.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cfg.md?plain=1#L16), [`cus-parts.tsv`](domain/select/cus-parts.tsv) CM-CUS-012 |
 | 12 capability lists | **taken, one new problem** | Each row is ruled in `-parts.tsv` ("the coordinator's ruling of 13 December"). CM-RET-004 went to ORD-B but onto ORD-A's record (DRD-8) |
 | 13 channel, discounts, taxes | **taken** | [`DR-run-ord.md:19`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L19); [`DR-domain.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L30); `cat:17`, `mks:18`, `cus:15` |
@@ -64,13 +64,13 @@
 | 18 complete lists | **partly** | [`complete-lists.tsv`](domain/select/complete-lists.tsv) gained `bound`, `what it does not list` and `ruling`. "zid OpenAPI set" is narrowed to `per file`. The 13 December additions are still "not ruled", and nothing stops an agent citing them (DRD-12) |
 | 19 cite keys | **taken** | Statements without a key carry a `cite_note`, and each Measures table counts them |
 | 20 stale headers | **taken** | Each selection now says its readers read "at this commit" |
-| 21 "the founder's veto" | **taken** (removed, beyond DRC's "none needed") | Sheet line 3, [`DR-domain.md:88`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L88) |
+| 21 "the founder's veto" | **taken** (removed, beyond DRC's "none needed") | Sheet line 3, [`DR-domain.md:88`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L88) |
 
 ## 2. Findings
 
 ### DRD-1. Blocking: CFG points the plan's price at an app's charges
 
-**File:** [`DR-run-cfg.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cfg.md?plain=1#L15): "A plan's price and type are DR-PAY-4's (DRF-PAY-43, DRF-PAY-45, DRF-PAY-46): point to them."
+**File:** [`DR-run-cfg.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-cfg.md?plain=1#L15): "A plan's price and type are DR-PAY-4's (DRF-PAY-43, DRF-PAY-45, DRF-PAY-46): point to them."
 
 **Evidence** (facts, [`domain/fields.tsv`](domain/fields.tsv)):
 - DR-PAY-4 is "the charge (fees, app charges and other charges on the money's path)".
@@ -81,7 +81,7 @@
 
 **Consequence** (*a reading*):
 - A CFG agent told to "point to" these rows writes no price for the platform's plans. Nothing else owns that price.
-- The sentence pairs an app's "plan" with the store's plan by name, the error [`DR-domain.md:81-82`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L81-L82) forbids.
+- The sentence pairs an app's "plan" with the store's plan by name, the error [`DR-domain.md:81-82`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L81-L82) forbids.
 - The text comes from DRC-3's proposal, which made the same mistake.
 
 **Fix.** Replace the sentence with:
@@ -89,7 +89,7 @@
 
 ### DRD-2. Blocking: cash on delivery is already on DR-ORD-1, and the sheet doesn't say so
 
-**File:** [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L23) and `:33`.
+**File:** [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L23) and `:33`.
 
 **Evidence** (facts):
 - **DRF-ORD-7** (DR-ORD-1) is "fees added to the order's amount". Its Salla cell is `GET /orders/{order_id} OrderDetails.amounts.cash_on_delivery`, read by money as "the cash on delivery fee".
@@ -103,14 +103,14 @@
 - Two rows would then give two meanings for one Salla item: a fee, and the amount to collect.
 - The same holds for `cod_enabled` against DRT-ORD-1.
 
-**Fix.** At the end of [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L23), add:
+**Fix.** At the end of [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L23), add:
 > "Money's run already wrote, on DR-ORD-1: DRF-ORD-7 (fees added to the order's amount; Salla's `amounts.cash_on_delivery`, which it reads as the cash-on-delivery fee) and DRT-ORD-1 (the order's status set on placement by payment kind, Salla's `cod_enabled`); on DR-PAY-4, DRT-PAY-7 (the cash-on-delivery fee the buyer pays). Don't write these items again. Where your reading of one of them differs from money's (for example, that an amount is the amount to collect, not a fee), say so in `notes.md` with both keys; don't write a second row."
 
 ### DRD-3. Blocking: the permission rule's rows have no writer that can see them
 
 **Files:**
-- [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L29): "A staff permission or an app scope that gates an action is written as an actor row in the record the action acts on, by the part that owns that record … they don't list every permission. The permission lists stay at their keys, counted."
-- [`DR-run-sto.md:14-15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L14-L15) and [`DR-run-ext.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ext.md?plain=1#L15) say the same.
+- [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L29): "A staff permission or an app scope that gates an action is written as an actor row in the record the action acts on, by the part that owns that record … they don't list every permission. The permission lists stay at their keys, counted."
+- [`DR-run-sto.md:14-15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L14-L15) and [`DR-run-ext.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ext.md?plain=1#L15) say the same.
 
 **Evidence** (facts, `--show` at HEAD). Items whose source or item names a permission, role or scope list:
 
@@ -130,14 +130,14 @@
 
 **Fix.** The coordinator chooses one; both are text.
 - (a) Add each permission list's rows for a hub to that hub's selection (a selection change, before the run).
-- (b) Make STO the writer. Replace [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L29) with:
+- (b) Make STO the writer. Replace [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L29) with:
   > "**A permission or a scope.** STO writes each staff permission a platform's permission list states, as an actor row in DR-STO-4, its `action` naming the record it acts on by id (`DR-ORD-1`) or, where no record holds the thing, by the platform's own name. EXT-B does the same for app scopes, in DR-EXT-5. Other parts don't write permission rows; where a 'who may' question needs one, name the STO or EXT row in `notes.md`. Where neither STO nor EXT holds a permission for an action, the answer is 'not stated'."
 
-  Then change [`DR-run-sto.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L15) and [`DR-run-ext.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ext.md?plain=1#L15) to match.
+  Then change [`DR-run-sto.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L15) and [`DR-run-ext.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ext.md?plain=1#L15) to match.
 
 ### DRD-4. Should: DRT-PAY-1 is not a currency setting
 
-**File:** [`DR-run-mks.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-mks.md?plain=1#L16): "The store's currencies, their exchange rates and their enabled state are DR-PAY-5's settings (DRT-PAY-1, DRT-PAY-8 to DRT-PAY-11)".
+**File:** [`DR-run-mks.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-mks.md?plain=1#L16): "The store's currencies, their exchange rates and their enabled state are DR-PAY-5's settings (DRT-PAY-1, DRT-PAY-8 to DRT-PAY-11)".
 
 **Evidence.** DRT-PAY-1 is on DR-PAY-1: "the order statuses at which a refund may be issued" ([`settings.tsv`](domain/settings.tsv)). DRT-PAY-8 to -11 are DR-PAY-5's: the currencies enabled, the default currency, the exchange rate, and the payment currency. The error came from DRC-3, which read [`EXAMPLE.md`](domain/parts/_template/EXAMPLE.md)'s template row (also DRT-PAY-1) as the merged one.
 
@@ -145,11 +145,11 @@
 
 ### DRD-5. Should: STO's list of money's staff permissions
 
-**File:** [`DR-run-sto.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L15): "Money's run wrote the staff permissions on money (DRA-EXT-11 to DRA-EXT-18, DRA-PAY-2, DRA-PAY-7, DRA-ORD-1)".
+**File:** [`DR-run-sto.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L15): "Money's run wrote the staff permissions on money (DRA-EXT-11 to DRA-EXT-18, DRA-PAY-2, DRA-PAY-7, DRA-ORD-1)".
 
 **Evidence** ([`actors.tsv`](domain/actors.tsv)).
 - **Not permissions:**
-  - DRA-PAY-2 is "creates a refund, which records who created it" (`Refund.staffMember`, WooCommerce `refunded_by`): a field recording who acted. [`DR-domain.md:82`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L82) says exactly that this "is not" a permission.
+  - DRA-PAY-2 is "creates a refund, which records who created it" (`Refund.staffMember`, WooCommerce `refunded_by`): a field recording who acted. [`DR-domain.md:82`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L82) says exactly that this "is not" a permission.
   - DRA-ORD-1's Shopify cell is `Order.canMarkAsPaid`, a field, beside Zid's permission `orders.manage.payment.status`.
 - **Missing:** DRA-PAY-5 ("manages the wallet", a staff permission), DRA-PAY-12 ("issues a refund, under a staff permission") and DRA-PAY-16 (staff adds a payment currency).
 
@@ -158,11 +158,11 @@
 
 ### DRD-6. Should: EXT contradicts the permission rule
 
-**File:** [`DR-run-ext.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ext.md?plain=1#L14): "Staff permissions are DR-STO-4's."
+**File:** [`DR-run-ext.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ext.md?plain=1#L14): "Staff permissions are DR-STO-4's."
 
 **Evidence.** These say otherwise:
-- [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L29): the actor rows go in the record acted on; STO-4 states how permissions are grouped and granted, and "don't list every permission".
-- [`DR-run-sto.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L14): "Roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's."
+- [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L29): the actor rows go in the record acted on; STO-4 states how permissions are grouped and granted, and "don't list every permission".
+- [`DR-run-sto.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L14): "Roles, and how staff permissions are grouped, granted and limited, are DR-STO-4's."
 
 Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an EXT-B agent leaves staff items in its extract to STO-4, and STO-4 leaves them to the records acted on.
 
@@ -170,14 +170,14 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 
 ### DRD-7. Should: Q7's split by part misses records and double-owns Zid's policies
 
-**Files:** [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L23) ("ORD-A writes those on the order and the checkout; ORD-B writes those on the shipment and the carrier") and `:36-37`.
+**Files:** [`DR-run-ord.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L23) ("ORD-A writes those on the order and the checkout; ORD-B writes those on the shipment and the carrier") and `:36-37`.
 
 **Evidence** (facts):
 - **Salla, invoice:** `Invoice.cod_cost` and `InvoiceDetails.cod_cost` (7 rows, ORD-A) are on DR-ORD-8, the invoice, which is neither the order nor the checkout.
 - **Salla, shipping zone:** `ShippingZone.cash_on_delivery.status` and `.fees` (6 rows, ORD-B) are on DR-ORD-9, the shipping zone, which is neither the shipment nor the carrier.
 - **Salla, pickup branch:** `pickup_branch.cod_cost` (ORD-A) is on the pickup branch.
 - **Zid, plan policies:** ZD-E-def68484 (`cod_activation_deactivation`), ZD-E-f1e4176f (`zidship.amounts_due_for_cod`), ZD-E-e7a6e9fd (`zidship.payment_cod`) and ZD-E-66aaea57 (`zidship.service_collections_cod`) are in [`ord-ORD-B-statements.tsv`](domain/select/ord-ORD-B-statements.tsv). ZD-E-3fd93868 (`payment_methods: [bt, pl, cod, cop]`, Enterprise) is in ORD-A's.
-  - All five are rows of [`zid/structures/store-plan-policies`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies). CFG's extract holds that source (5 of its rows name these keys), and [`DR-run-cfg.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cfg.md?plain=1#L14) gives Zid's plan policies to DR-CFG-2.
+  - All five are rows of [`zid/structures/store-plan-policies`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies). CFG's extract holds that source (5 of its rows name these keys), and [`DR-run-cfg.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-cfg.md?plain=1#L14) gives Zid's plan policies to DR-CFG-2.
 - **Remittance:** "the carrier's collection and remittance" are given to ORD-B as fields (line 23), while Q7 asks "how the collected money is remitted and settled", which line 23's last sentence gives to money.
 
 **Fix.**
@@ -188,13 +188,13 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 
 **File:** [`select/ord-parts.tsv`](domain/select/ord-parts.tsv), the CM-RET-004 row: "a buyer's request to withdraw from an order (DR-ORD-1) … it moves the order, as ORD-B's question 2 asks".
 
-**Evidence.** DR-ORD-1 is ORD-A's ([`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L9)). [`DR-domain.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L13) says "Write only into your part's record folders." Question 2 is both parts'.
+**Evidence.** DR-ORD-1 is ORD-A's ([`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L9)). [`DR-domain.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L13) says "Write only into your part's record folders." Question 2 is both parts'.
 
 **Fix.** Move the row to ORD-A, with "a buyer's request to withdraw from an order: DR-ORD-1's states and actors". Or keep it in ORD-B with "a buyer's request to withdraw from an order, where a platform keeps it as a request record: DR-ORD-6; its effect on the order's states is ORD-A's".
 
 ### DRD-9. Should: Zid's `user`, and Shop's owner
 
-**Files:** [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L13), [`DR-run-cfg.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cfg.md?plain=1#L14).
+**Files:** [`DR-run-sto.md:13`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L13), [`DR-run-cfg.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-cfg.md?plain=1#L14).
 - "In Zid's profile answer, `user` is DR-STO-3's; `user.store.subscription` and its plan policies are DR-CFG-2's."
 - "Shop's identity, addresses, owner and status are DR-STO-2's."
 
@@ -202,7 +202,7 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 - `$.user.store` (331 rows) and `response:200.user.store` (255) are the store.
 - `$.user.permissions[]` (12) and `$.user.roles[]` (4) are permissions and roles.
 - "`user` is DR-STO-3's" takes all of these into the staff member.
-- [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) and [`sto-parts.tsv`](domain/select/sto-parts.tsv) (CM-ACC-001) put the owner in DR-STO-3. Line 13 gives "Shop's … owner" to DR-STO-2. "Shop" is also unqualified (Shopify's `Shop`).
+- [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) and [`sto-parts.tsv`](domain/select/sto-parts.tsv) (CM-ACC-001) put the owner in DR-STO-3. Line 13 gives "Shop's … owner" to DR-STO-2. "Shop" is also unqualified (Shopify's `Shop`).
 
 **Fix.**
 > "Shopify's `Shop`: its identity, addresses and status are DR-STO-2's; its fields naming the owner are DR-STO-2's relation fields to DR-STO-3, where the owner is. In Zid's profile answer, `user`'s own fields are DR-STO-3's, `user.roles` and `user.permissions` DR-STO-4's, `user.store` DR-STO-2's, and `user.store.subscription` with its plan policies DR-CFG-2's."
@@ -211,7 +211,7 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 
 **Evidence.**
 - Both [`parts/DR-STO-1/records.tsv`](domain/parts/DR-STO-1/records.tsv) and [`domain/records.tsv`](domain/records.tsv) read: "DR-STO-1 STO the store's owner and business entity CM-ACC-001;…".
-- [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) calls DR-STO-1 "the business entity", with the owner in DR-STO-3. [`sto-parts.tsv`](domain/select/sto-parts.tsv) gives CM-ACC-001 to DR-STO-3.
+- [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L9) calls DR-STO-1 "the business entity", with the owner in DR-STO-3. [`sto-parts.tsv`](domain/select/sto-parts.tsv) gives CM-ACC-001 to DR-STO-3.
 - The STO agent may not change the row ("add to it, rewrite none"). The merge will hold CM-ACC-001 on two records, and a record named for the owner beside the owner's record.
 
 **Fix.** Before STO runs, the coordinator renames DR-STO-1's row to "the business entity" and drops CM-ACC-001 from its `cap_ids`, as DRC-17 asked.
@@ -220,8 +220,8 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 
 **Evidence.**
 - Every statements file has `selected_by` values `identifier`, `regional witness` and `all platforms (b')`. Under the last: ORD-A 263, ORD-B 349, CAT 232, INV 91, CUS 220, STO 153, MKS 167, CFG 156, EXT-B 206.
-- Design [`DR-domain-design.md:129-132`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain-design.md?plain=1#L129-L132) (step 4) lists two rules and then "and nothing else". `:16` says statements are "selected by each record's own identifiers".
-- [`DR-domain.md:39`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L39) says "Your run sheet says which rules selected them". No sheet says so in words, and no file the agent reads defines (b′).
+- Design [`DR-domain-design.md:129-132`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain-design.md?plain=1#L129-L132) (step 4) lists two rules and then "and nothing else". `:16` says statements are "selected by each record's own identifiers".
+- [`DR-domain.md:39`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L39) says "Your run sheet says which rules selected them". No sheet says so in words, and no file the agent reads defines (b′).
 - Each Measures header labels it "rule (b′)" (U+2032). The files write `all platforms (b')`, so a search on the sheet's label finds nothing.
 
 **Fix.**
@@ -234,7 +234,7 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 **Evidence.**
 - [`complete-lists.tsv`](domain/select/complete-lists.tsv)'s `ruling` column marks 21 lists "the selecting agent's proposal of 13 December, not ruled". Among them are `store-plan-policies`, `plan-feature-set`, `settings-list`, `core capabilities` and `inventory-adjustment-reasons`.
 - [`DR-domain.md:60`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L60) lets a cell cite "one of the lists", with no word on ruling.
-- [`DR-domain.md:61`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L61) gives bounds as "(one page's operations, one store's answer, one version's API)". The column's values are `platform`, `surface: <what>`, `per file`, `one store` and `one persona`. The header says `check_domain.py --complete refuses an absent cell resting on` a `one store` list. The brief doesn't.
+- [`DR-domain.md:61`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L61) gives bounds as "(one page's operations, one store's answer, one version's API)". The column's values are `platform`, `surface: <what>`, `per file`, `one store` and `one persona`. The header says `check_domain.py --complete refuses an absent cell resting on` a `one store` list. The brief doesn't.
 
 **Fix.**
 - [`DR-domain.md:61`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L61): "A list is complete only within its `bound`: `platform`; `surface: <what>`, that surface only; `per file`, the one file your key cites; `one store` or `one persona`, which never supports absence. Cite for absence only a list whose `ruling` is the coordinator's."
@@ -242,7 +242,7 @@ Money's DRA-EXT-11 to -18 sit in DR-EXT-3, under neither rule. *A reading:* an E
 
 ### DRD-13. Should: instructions and questions that invite a guess
 
-The brief's general line, "Not stated is an answer" (`:3`), is not repeated where it is needed most. Q7 ([`DR-run-ord.md:33`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L33)) is the only question with a fallback.
+The brief's general line, "Not stated is an answer" (`:3`), is not repeated where it is needed most. Q7 ([`DR-run-ord.md:33`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L33)) is the only question with a fallback.
 
 **One sentence for the brief** covers most of the items below. Add after [`DR-domain.md:79`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L79):
 > "**What the records rarely state.** Write a state only where an enum, a field or a statement names it. Write a move (`from → to`) only where a record or a statement states that move: an enum's order is not a sequence. Write `fired_by`, an actor or an authority only as a source states it; otherwise leave `fired_by` empty and write the authority as `not stated`. A relation's cardinality, an owner, a reason or how a match is made is written only as a source states it. An answer that needs any of these, where none is stated, says 'not stated' for that platform."
@@ -251,13 +251,13 @@ The brief's general line, "Not stated is an answer" (`:3`), is not repeated wher
 
 | # | File:line | Quoted | Fix (exact words) |
 | --- | --- | --- | --- |
-| 1 | [`DR-domain.md`](briefs/DR-domain.md) (no line); [`EXAMPLE.md:53`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L53) | [`states.tsv`](domain/states.tsv) has `fired_by`; the brief never says how to fill it | The brief sentence above |
+| 1 | [`DR-domain.md`](briefs/DR-domain.md) (no line); [`EXAMPLE.md:53`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/domain/parts/_template/EXAMPLE.md?plain=1#L53) | `states.tsv` has `fired_by`; the brief never says how to fill it | The brief sentence above |
 | 2 | [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L29) | "an app scope that gates an action" | Add: "Write the action as the list or operation states it; where a permission's name alone suggests its action, the `authority` reads 'the permission named', and the row is `role`, a reading." |
-| 3 | [`DR-run-ord.md:28`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L28) (Q2) | "what moves each from one state to another? Who or what moves it, and which events report it?" | Append: "Write a move, its mover or its event only where a record or a statement holds it; otherwise 'not stated'." |
+| 3 | [`DR-run-ord.md:28`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L28) (Q2) | "what moves each from one state to another? Who or what moves it, and which events report it?" | Append: "Write a move, its mover or its event only where a record or a statement holds it; otherwise 'not stated'." |
 | 4 | [`DR-run-ord.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L29) (Q3) | "Who may do each, and what does it change?" | "…Who do the records state may do each, and what do they state it changes? Where none states it, 'not stated'." |
-| 5 | [`DR-run-ord.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L30) (Q4) | "Where does a draft order fit?" | "What relation fields link a draft order to an order, if any?" |
-| 6 | [`DR-run-ord.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L31) (Q5) | "how is a fulfilment assigned to a place or a carrier?" | "what do the records state assigns a fulfilment to a place or a carrier? Where none states it, 'not stated'." |
-| 7 | [`DR-run-ord.md:32`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L32) (Q6) | "how long a thing is kept" | "how long a thing is kept, where a platform states it" |
+| 5 | [`DR-run-ord.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L30) (Q4) | "Where does a draft order fit?" | "What relation fields link a draft order to an order, if any?" |
+| 6 | [`DR-run-ord.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L31) (Q5) | "how is a fulfilment assigned to a place or a carrier?" | "what do the records state assigns a fulfilment to a place or a carrier? Where none states it, 'not stated'." |
+| 7 | [`DR-run-ord.md:32`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L32) (Q6) | "how long a thing is kept" | "how long a thing is kept, where a platform states it" |
 | 8 | [`DR-run-cat.md:23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-cat.md?plain=1#L23) (Q3) | "what does each change on the product and the order?" | "what fields or states do the records show each adds to the product and the order?" |
 | 9 | [`DR-run-inv.md:21-22`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-inv.md?plain=1#L21-L22) (Q2, Q3) | "how does a place relate to selling and fulfilling?"; "Who may move it, with what reasons" | "what relation fields tie a place to selling and fulfilling?"; "Who do the records state may move it, and which reasons do they list?" |
 | 10 | [`DR-run-sto.md:20-23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L20-L23) (Q1, Q3, Q4) | "how does it relate to its business entities, its owner and an organization above it?"; "by whom, and with what limits?"; "what moves it between them?" | "what relation fields tie it to business entities, an owner or an organization above it, if any?"; "by whom, and with what limits, as the records state them?"; "what do the records state moves it between them? Where none states a move, 'not stated'." |
@@ -275,7 +275,7 @@ The brief's general line, "Not stated is an answer" (`:3`), is not repeated wher
 
 ### DRD-15. Note: what the merge refuses
 
-**File:** [`DR-domain.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L31): "The merge refuses a field, state, event, extension point, setting or actor written twice."
+**File:** [`DR-domain.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L31): "The merge refuses a field, state, event, extension point, setting or actor written twice."
 
 **Evidence.** DRC-3 found that `written_twice` catches only the same key in the same file **[method]**. [`domain_merge.py`](../../method/domain_merge.py) was not in this inspection's reading list, and a tools commit ([`91592623`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/915926238fdbe8a4138c70d16a325483702a407e), "one item one part") came after it, so whether that still holds is unchecked here. If it still holds, the sentence tells agents the merge will catch what it won't.
 
@@ -283,7 +283,7 @@ The brief's general line, "Not stated is an answer" (`:3`), is not repeated wher
 
 ### DRD-16. Note: "as corrected by [`review/money.tsv`](domain/review/money.tsv)"
 
-**Files:** [`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L9), [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-sto.md?plain=1#L9), [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-mks.md?plain=1#L9), [`DR-run-ext.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ext.md?plain=1#L9).
+**Files:** [`DR-run-ord.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ord.md?plain=1#L9), [`DR-run-sto.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-sto.md?plain=1#L9), [`DR-run-mks.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-mks.md?plain=1#L9), [`DR-run-ext.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-ext.md?plain=1#L9).
 
 **Evidence.** The corrections were applied in [`ae697aa3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ae697aa397f39db0bb3c544545ece9d255e52943), and each one is recorded in [`review/money-corrections.tsv`](domain/review/money-corrections.tsv). *A reading:* the phrase can be read as an instruction to apply corrections, against "rewrite none".
 
@@ -291,7 +291,7 @@ The brief's general line, "Not stated is an answer" (`:3`), is not repeated wher
 
 ### DRD-17. Note: two loose ends
 
-- **No record named.** [`DR-run-mks.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-mks.md?plain=1#L17) gives `must_use_markets_pricing` to "MKS's", without a record. *A reading:* DR-MKS-2 (prices). Write "DR-MKS-2's".
+- **No record named.** [`DR-run-mks.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-run-mks.md?plain=1#L17) gives `must_use_markets_pricing` to "MKS's", without a record. *A reading:* DR-MKS-2 (prices). Write "DR-MKS-2's".
 - **DR-CFG-1.** It was on DRC-7's list and is not marked a grouping. If a setting is not an "X or Y" pair, say so in the sheet or leave it, but one line would close DRC-7.
 
 ### DRD-18. Note: cost units and the stop rule
@@ -308,7 +308,7 @@ The brief's general line, "Not stated is an answer" (`:3`), is not repeated wher
 | --- | --- |
 | Ownership | Contradictions: DRD-1, DRD-6, DRD-7, DRD-8, DRD-9. Agreed between sheets: CAT/INV stock and cost (`cat:16`, `inv:16`); withdrawal place (`ord:22`, `inv:15`, [`ord-parts.tsv`](domain/select/ord-parts.tsv) CM-INV-009); sign-in settings (`cus:13`, `cfg:16`); `must_use_markets_pricing` (`mks:17`, `cfg:16`); scopes reader (`sto:14`, `ext:14`, except DRD-6) |
 | Id ranges | [`DR-domain.md:22`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L22) and [`DR-run-ord.md:14`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-run-ord.md?plain=1#L14) agree. The ORD hub's highest ids now are DRF 32, DRS 9, DRR 7, DRA 2, DRT 1, so ORD-A stays far below 501 |
-| `closes_by`, three values | Agree in [`DR-domain.md:84`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L84), `EXAMPLE.md:14,24` and design `:94`. No sheet uses another value |
+| `closes_by`, three values | Agree in [`DR-domain.md:84`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e7e905823121be56e2e18b1ad70f0e245b6559ea/studies/class-model/briefs/DR-domain.md?plain=1#L84), `EXAMPLE.md:14,24` and design `:94`. No sheet uses another value |
 | One item, one part | [`DR-domain.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L31) agrees with every sheet. The breaches still open: Zid's COD plan policies (DRD-7) and the permission rows (DRD-3) |
 | Permission rule | [`DR-domain.md:29`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/d6e65a7603d94b8b68659903f70662757eb540b1/studies/class-model/briefs/DR-domain.md?plain=1#L29), `sto:14-15` and `ext:15` agree with each other. `ext:14` disagrees (DRD-6). Money's legacy rows sit in DR-EXT-3, not in the record acted on; the sheets keep them there, which is consistent with "rewrite none" |
 | Money ids named | All 34 exist. Correct as described: DRE-EXT-1, 2, 6, 11, 12, 13, 14, 16, 17; DRA-EXT-11 to 18; DRA-PAY-7; DRT-PAY-8 to 11; DRR-PAY-9, 10, 11, 25, 42; DRF-PAY-60. Wrong as described: DRF-PAY-43, 45, 46 (DRD-1), DRT-PAY-1 (DRD-4), DRA-PAY-2 and DRA-ORD-1 (DRD-5) |

@@ -8,10 +8,13 @@ Usage: python3 -I method/link_paths.py                  the check: exits 1 where
                                                         links as full addresses at this branch's last commit
        python3 -I method/link_paths.py --unfound         lists what looks like a file's name and leads to no file
 
-A name is linked only where git holds what it names; nothing is guessed:
+A name is linked only where git holds what it names. What was measured on 28 December, by a reader who wrote none of
+it: of the links from a short name one file has, 1 in 130 was wrong; into the evidence repositories, 5 in 130.
 - a file of this repository: by its path from the document's folder, a folder above it, or the root; else by the one
-  file whose path ends so. The link is relative, so it opens the version beside the document;
-- with a line (`PLAN.md L23`, `x.py:9`): the file at the commit that wrote the sentence, since lines move;
+  file whose path ends so. A short name several files have is linked only to the one in the document's own study;
+  elsewhere it stays text, and its writer gives the path. The link is relative, so it opens the version beside the document;
+- with a line (`PLAN.md L23`, `x.py:9`): the file as the sentence's writer read it, since lines move: the commit the
+  text names, else the one that wrote the sentence, or the one before it where that commit changed those lines too;
 - with a section ("`PLAN.md`, section 9"): that heading;
 - a file that left the working tree: its last version, at its commit;
 - a file, a run or a folder of an evidence repository: at the commit the text gives, else at the clone's own. Where two
@@ -68,6 +71,16 @@ GONE = {"structures/REGISTER.tsv": (SH, "24fd48bfad858247562939af27174bed1388a7f
 
 
 # Anchors inside a platform's own words, quoted in a document.
+# Names that mean no file held here, though one has the name: a file each of several folders has, one not made yet, or
+# one that stood only in a scratch copy (read one by one, 28 December).
+_BRIEFS = "studies/class-model/briefs/"
+NOT_HERE = {("studies/concern-map/matching-notes.md", "work"),  ("studies/class-model/inspection-H.md", "docs/READING.md"),
+            ("studies/class-model/held/salla/notes-SA-19.md", "source.html"), ("studies/class-model/inspection-S2.md", "s2-captures.tsv"),
+            *((_BRIEFS + d, "rows.tsv") for d in ("DR-needs-design.md", "PL-pilot-tasks.md", "PL-pilot.md")),
+            *((d, "rows.tsv") for d in ("studies/class-model/pilot-run.md",)),
+            *((d, "review") for d in (_BRIEFS + "PL-pilot-tasks.md", _BRIEFS + "DR-needs-design.md", "studies/class-model/pilot-run.md"))}
+# The last commit before the reset of 25 October, which holds every file the reset removed (HISTORY.md).
+RESET = "4923e1c96a0296abdaf3f5bdbd8c155e09acfebf"
 QUOTED = {("studies/concern-map/map/side-by-side.md", "#request-app-refund")}
 
 
@@ -132,6 +145,7 @@ def slug(title):
 
 class Linker:
     def __init__(self, repos, full=None, writing=False):
+        self.doc, self.sentence, self.shas, self.named = "", "", [], ""
         self.r, self.full, self.writing, self.heads, self.blames = repos, full, writing, {}, {}
 
     # ---- addresses
@@ -163,9 +177,25 @@ class Linker:
         b = self.blames[doc]
         return b[line - 1] if 0 < line <= len(b) else self.r.head[OWN]
 
+    def read_at(self, doc, line, path, first, last=""):
+        """The version of a file whose lines the document cites. A commit can hold a document and the changes it asked
+        for: then the lines were read either in it or before it. It is the version whose cited lines share more words
+        with the citing line, the earlier one where they tie."""
+        commit = self.written_at(doc, line)
+        before = git(OWN, "rev-parse", "-q", "--verify", f"{commit}^").strip()
+        now, then = (git(OWN, "show", f"{c}:{path}").split("\n") if c else [""] for c in (commit, before))
+        a, b = int(first) - 1, int(last or first)
+        if now[a:b] == then[a:b] or then == [""]:
+            return commit
+        said = git(OWN, "show", f"HEAD:{doc}").split("\n")[line - 1:line]
+        words = lambda ls: set(re.findall(r"\w{4,}", " ".join(ls).lower()))
+        return commit if now != [""] and len(words(now[a:b]) & words(said)) > len(words(then[a:b]) & words(said)) else before
+
     def own(self, doc, path, first="", last="", number="", line=0):
+        if self.named and git(OWN, "cat-file", "-t", f"{self.named}:{path}"):   # "`X.md` at `657cd861`"
+            return self.at(OWN, git(OWN, "rev-parse", self.named).strip(), path, first, last)
         if first and path in self.r.held:
-            commit = self.full or (self.written_at(doc, line) if self.writing else self.r.head[OWN])
+            commit = self.full or (self.read_at(doc, line, path, first, last) if self.writing else self.r.head[OWN])
             if self.writing and not git(OWN, "cat-file", "-t", f"{commit}:{path}"):
                 commit = self.r.head[OWN]
             return self.at(OWN, commit, path, first, last)
@@ -190,30 +220,39 @@ class Linker:
             here = os.path.dirname(here)
         ends = [p for p in self.r.ends.get(name.rsplit("/", 1)[-1], []) if p.endswith("/" + name) and p in everything
                 and not p.startswith("evidence/") and (not folder or p in self.r.folders)]
-        if len(ends) > 1:   # the nearest to the document, then the least deep
+        if len(ends) > 1:   # only the one in the document's own study: elsewhere the nearest was wrong in 128 links of 233
             near = lambda p: len(os.path.commonprefix([p.split("/"), doc.split("/")]))
             best = max(near(p) for p in ends)
-            ends = [p for p in ends if near(p) == best]
-            top = min(p.count("/") for p in ends)
-            ends = [p for p in ends if p.count("/") == top]
+            ends = [p for p in ends if near(p) == best] if best > 2 else []
         return ends[0] if len(ends) == 1 else None
 
     def find_gone(self, name):
         name = name.rstrip("/")
         if name in self.r.gone:
             return name
-        ends = [p for p in self.r.gone_ends.get(name.rsplit("/", 1)[-1], []) if p.endswith("/" + name)]
+        last = name.rsplit("/", 1)[-1]
+        if any(p.endswith("/" + name) and not p.startswith("evidence/") for p in self.r.ends.get(last, [])):
+            return None   # a file has the name now, so it may be meant
+        # Nor one a short name never meant: what the reset removed (CLAUDE.md: history, reached by a full link only), and
+        # one platform's copy of a file each has.
+        ends = [p for p in self.r.gone_ends.get(last, []) if p.endswith("/" + name) and self.r.gone[p] != RESET
+                and not re.match(r"studies/class-model/held/(?:shopify|salla|zid|bigcommerce|woocommerce)/", p)]
         return ends[0] if len(ends) == 1 else None
 
     def find_evidence(self, name, repos, first="", last="", commit=None, last_path=None):
         """The address of a path of an evidence repository; None where none, or two, hold it."""
         found = []
         for repo in repos:
-            c = commit or self.r.head.get(repo)
+            c = commit or next((s for s in reversed(self.shas) if self.r.ask(repo, s + "^{commit}")), None) or self.r.head.get(repo)
             tries = [name.strip("/")] + [f"{d}/{name.strip('/')}" for d in INSIDE.get(repo, [])]
             if RUN.match(name):
                 tries = [f"{d}{name}" for d in (["raw/runs/"] if repo != OPC else [f"{p}/raw/runs/" for p in ("zid", "bigcommerce", "woocommerce")])]
             got = [(repo, c, t, g[0]) for t in tries for g in [self.r.ask(repo, f"{c}:{t.rstrip('/')}")] if g]
+            if repo == OPC and len(got) > 1 and got[0][2] != name.strip("/"):   # each platform's: only the one the document or the sentence names
+                named = [p for p in ("zid", "bigcommerce", "woocommerce") if p in self.sentence.lower()] or [p for p in ("zid", "bigcommerce", "woocommerce") if f"/{p}/" in self.doc.lower()]
+                got = [g for g in got if len(named) == 1 and g[2].startswith(named[0] + "/")]
+                if not got:
+                    return None
             found += got[:1]
         if len(found) == 1:
             repo, c, t, kind = found[0]
@@ -225,10 +264,12 @@ class Linker:
         """The text before a point, without the addresses of its links."""
         return TARGET.sub("]", text[max(0, i - 1500):i])[-400:]
 
+    def last_sentence(self, before):
+        return re.split(r"(?<=[.;|])\s|\n\s*\n|\n\s*[-*|] ", before[-400:])[-1]
+
     def mention(self, before):
         """The repository the sentence names last before this point."""
-        sentence = re.split(r"(?<=[.;|])\s|\n\s*\n|\n\s*[-*|] ", before[-400:])[-1]
-        m = MENTION.findall(sentence)
+        m = MENTION.findall(self.last_sentence(before))
         return m[-1] if m else None
 
     def evidence_order(self, doc, name, before):
@@ -257,6 +298,8 @@ class Linker:
 
     def path(self, doc, name, first, last, number, line, before):
         first, last = first or "", last or ""
+        self.doc, self.sentence = doc, self.last_sentence(before)
+        self.shas = re.findall(r"(?<![\w@])[0-9a-f]{7,40}(?!\w)", self.sentence)
         for repo in [OWN] + EVIDENCE:
             for lead in (f"/home/user/{repo}", repo):
                 if name == lead or name == lead + "/":
@@ -269,14 +312,16 @@ class Linker:
         if name.startswith(RELEASE.rstrip("/")):
             rest = name[len(RELEASE):].strip("/")
             return self.release(doc, rest, first, last) if rest else WOO.replace("/blob/", "/tree/").rstrip("/")
-        if name.startswith("/"):
+        if name.startswith("/") or (doc, name.rstrip("/")) in NOT_HERE:
             return None
         if RUN.match(name):
             return self.run(doc, name, first, last)
         named = self.mention(before)
         owned = OWNED.search(before)
-        if owned and ROOT_DOCS.search(name):
-            return self.find_evidence(name, [owned[1]], first, last)
+        if owned:
+            got = self.find_evidence(name, [owned[1]], first, last)
+            if got or ROOT_DOCS.search(name):
+                return got
         if named in EVIDENCE and (name.split("/")[0] in ("docs", "index", "capture", "raw", "structures", "derived")):
             got = self.find_evidence(name, [named], first, last)
             if got:
@@ -305,7 +350,9 @@ class Linker:
         gone = self.find_gone(name) if "." in name else None
         if not gone:
             return None
-        read = self.written_at(doc, line) if first and self.writing and doc else None   # the version whose lines are cited
+        if self.named and git(OWN, "cat-file", "-t", f"{self.named}:{gone}"):
+            return self.at(OWN, git(OWN, "rev-parse", self.named).strip(), gone, first, last)
+        read = self.read_at(doc, line, gone, first, last) if first and self.writing and doc else None   # the version whose lines are cited
         return self.at(OWN, read if read and git(OWN, "cat-file", "-t", f"{read}:{gone}") else self.r.gone[gone], gone, first, last)
 
     def run(self, doc, name, first, last):
@@ -378,6 +425,8 @@ class Linker:
 
     def after(self, text, end):
         """The section, or the first and last line, that the text names after a file."""
+        named = re.match(r"(?:,? (?:L|lines? )\d+(?:(?:-L?| to )\d+)?)?,? \(?(?:as )?at (?:commit )?`?([0-9a-f]{7,40})\b", text[end:end + 90])
+        self.named = named[1] if named and git(OWN, "cat-file", "-t", named[1]).strip() == "commit" else ""
         m = re.match(r"(?:'s|,|:)?\s?\(?sections?\s(\d+(?:\.\d+)*)", text[end:end + 40])
         l = re.match(r",?\s\(?(?:lines?\s|L)(\d+)(?:(?:\sto\s|-)L?(\d+))?(?![\d,.]\d)", text[end:end + 40])
         return m[1] if m else "", l[1] if l else "", l[2] or "" if l else ""

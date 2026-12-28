@@ -95,7 +95,7 @@ The measurements are in [`studies/concern-map/measurements-2026-10-11.md`](../st
 | `statements.tsv` | `concern_id` · `placement` (where, decides, responsible, boundary, reason) · `structure` (the platform's structure or document as held, e.g. [`structures/shopify/admin-router`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router), [`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv), the Terms of Service) · `identifier` (the platform's own identifier) · `statement` (a verbatim excerpt of the first cited source) · `scope` (where it holds, as stated) · `cite_ids` · `note` |
 | `gaps.tsv` | `concern_id` · `placement` · `what_would_show_it` · `means` · `who_can` (agent, founder, either) · `route` · `why_not_held` · `gap_kind` (page not read, observation needed, searched, not found, stated only in general terms) |
 
-**Sources.** The re-pass cites observed-sh at [`e49840729`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a) for Shopify. New citations go in [`citations.tsv`](../studies/yemen-cases/citations.tsv) as before.
+**Sources.** The re-pass cites observed-sh at [`e49840729`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a) for Shopify. New citations go in [`citations.tsv`](../studies/concern-map/platforms/shopify/citations.tsv) as before.
 
 ## Added on 12 October 2026: Zid and BigCommerce
 
@@ -131,7 +131,7 @@ Each runs without seeing the others' work and stops before matching. Ids are pre
 
 **Read, and cite:**
 - the platforms' own material, live: help centres, developer docs, API references and schemas, legal agreements, pricing and plan pages, engineering blogs, talks;
-- the platforms' own lists and records held in **observed-sh** (commit [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5)) and **observed-sa** (commit [`145f137`](https://github.com/Hamza-ye/observed-sa/commit/145f13781334d4f9d6e1c1fb4c9cc1806dcce700)): the copied sources in `structures/<platform>/<id>/` (`source.*`, and `items.jsonl`, which holds only what the source states), held files such as [`observed-sa/salla.com/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/salla.com), and the committed text witnesses under [`raw/runs/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs);
+- the platforms' own lists and records held in **observed-sh** (commit [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5)) and **observed-sa** (commit [`145f137`](https://github.com/Hamza-ye/observed-sa/commit/145f13781334d4f9d6e1c1fb4c9cc1806dcce700)): the copied sources in `structures/<platform>/<id>/` (`source.*`, and `items.jsonl`, which holds only what the source states), held files such as [`observed-sa/salla.com/`](https://github.com/Hamza-ye/observed-sa/tree/145f13781334d4f9d6e1c1fb4c9cc1806dcce700/salla.com), and the committed text witnesses under [`raw/runs/`](https://github.com/Hamza-ye/observed-sa/tree/145f13781334d4f9d6e1c1fb4c9cc1806dcce700/raw/runs);
 - **WooCommerce 11.2.1**, the release on WordPress.org as of 9 October 2026 (`woocommerce.11.2.1.zip`, sha256 `5317434cb381b5fdc7c1dd6ee258324f08c390976aaf8d1199f2a0e9a3ab8586`);
 - this repository's [`evidence/shopify-engineering/runs/`](../evidence/shopify-engineering/runs), which holds raw copies.
 
@@ -149,15 +149,15 @@ Each runs without seeing the others' work and stops before matching. Ids are pre
 
 ## Output, per platform
 
-Each agent writes six files: `inventory.tsv`, [`concerns.tsv`](../studies/subjects/S-02/concerns.tsv), `placements.tsv`, [`citations.tsv`](../studies/yemen-cases/citations.tsv), `not-reached.tsv` and [`notes.md`](../studies/yemen-cases/notes.md). Ids are prefixed `SH`, `SA` or `WC`.
+Each agent writes six files: `inventory.tsv`, `concerns.tsv`, `placements.tsv`, `citations.tsv`, `not-reached.tsv` and `notes.md`. Ids are prefixed `SH`, `SA` or `WC`.
 
 | File | Columns |
 | --- | --- |
 | `inventory.tsv` | `inv_id` · `list` (api-resources, access-scopes, webhook-topics, settings, admin-navigation, plan-features, legal-agreements, extension-points, or `other:<name>`) · `entry` (the platform's own name, verbatim) · `cite_id` (where the list shows it) · `concern_ids` · `out_of_scope_reason` (required when `concern_ids` is empty) |
-| [`concerns.tsv`](../studies/subjects/S-02/concerns.tsv) | `concern_id` · `concern` (in the platform's own terms where it has them) · `platform_terms` (its own words naming it, verbatim) · `inv_ids` · `split_note` (what was split from what, and why) |
+| `concerns.tsv` | `concern_id` · `concern` (in the platform's own terms where it has them) · `platform_terms` (its own words naming it, verbatim) · `inv_ids` · `split_note` (what was split from what, and why) |
 | `placements.tsv` | `concern_id` · `placement` (software, decides, legal, boundary, reason) · `value` · `status` (shown or not shown) · `cite_ids` · `note` (any inference starts with "Inference:" and never counts) |
-| [`citations.tsv`](../studies/yemen-cases/citations.tsv) | `cite_id` · `source` (a URL, or a local path written as `observed-sh@b46731d0:<path>`, `observed-sa@145f137:<path>`, `woocommerce-11.2.1:<path>` or `sharrwah-knowledge-map:<path>`) · `locator` (the heading, anchor or line) · `quote` (verbatim, at most about 300 characters, no ellipses) · `source_date` · `date_basis` · `accessed` · `access_path` (md, raw, rendered or local) |
+| `citations.tsv` | `cite_id` · `source` (a URL, or a local path written as `observed-sh@b46731d0:<path>`, `observed-sa@145f137:<path>`, `woocommerce-11.2.1:<path>` or `sharrwah-knowledge-map:<path>`) · `locator` (the heading, anchor or line) · `quote` (verbatim, at most about 300 characters, no ellipses) · `source_date` · `date_basis` · `accessed` · `access_path` (md, raw, rendered or local) |
 | `not-reached.tsv` | `url` · `status` · `needed_for` · `what_to_look_for` |
-| [`notes.md`](../studies/yemen-cases/notes.md) | The lists used and their sizes; where the inventory stops; what couldn't be shown; problems with method. Nothing about what Sharrwah should do. |
+| `notes.md` | The lists used and their sizes; where the inventory stops; what couldn't be shown; problems with method. Nothing about what Sharrwah should do. |
 
 The combined map in [`studies/concern-map/`](../studies/concern-map) is built from these files after the checks.

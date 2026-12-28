@@ -47,7 +47,7 @@
 
 ### DRE-1. Blocking: the SC-24 exclusion takes out the channels themselves
 
-**File:** [`DR-run-chn.md:19`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L19): "The platform's own buyer app, marketplaces, product feeds, selling between stores and the store's own mobile app (CM-CHN-002 to CM-CHN-006) are not this part's: [`discovery.tsv`](discovery.tsv) SC-24."
+**File:** [`DR-run-chn.md:19`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L19): "The platform's own buyer app, marketplaces, product feeds, selling between stores and the store's own mobile app (CM-CHN-002 to CM-CHN-006) are not this part's: [`discovery.tsv`](discovery.tsv) SC-24."
 
 **Evidence** (facts):
 - **Salla.** DR-CHN-1's only Salla identifier is `GET …/settings-center/settings/channels` ([`chn.tsv`](domain/select/chn.tsv)). Its entries, named in the identifier's own `named_in`, are `mobile, mahally, sallapoint, vendors, landing-pages`. CHN's statements label them:
@@ -71,7 +71,7 @@
 
 ### DRE-2. Blocking: BigCommerce's channel is already the market, and its rows aren't named
 
-**File:** [`DR-run-chn.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L16): "BigCommerce's channels as a market's web presence, its sites, its channel listings and its channel statuses are the markets' (DR-MKS-3, DRF-MKS-12, DRF-MKS-16, DRS-MKS-6 to DRS-MKS-10)."
+**File:** [`DR-run-chn.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L16): "BigCommerce's channels as a market's web presence, its sites, its channel listings and its channel statuses are the markets' (DR-MKS-3, DRF-MKS-12, DRF-MKS-16, DRS-MKS-6 to DRS-MKS-10)."
 
 **Evidence** (facts, `domain/*.tsv`):
 - **The record.** DR-MKS-1's BigCommerce root is "a storefront channel: separate storefronts per region" ([`records.tsv`](domain/records.tsv)). DR-MKS-3's is "Sites" (042-docs). MKS's notes ([`parts/DR-MKS-1/notes.md:31`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/domain/parts/DR-MKS-1/notes.md?plain=1#L31)) say: "BigCommerce's channel has an id … but no channel schema is in the selection".
@@ -98,7 +98,7 @@
 
 ### DRE-3. Should: the order's coupon lines are owned by no one, and two selected items are the order's
 
-**File:** [`DR-run-mkt.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-mkt.md?plain=1#L15): "How a discount lands on the order is the order's: its allocations and coupon lines (DRF-ORD-6, DRF-ORD-64) and Salla's `order.coupon.updated` (DRE-ORD-10). Point to them; write here only what the discount's own records state."
+**File:** [`DR-run-mkt.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-mkt.md?plain=1#L15): "How a discount lands on the order is the order's: its allocations and coupon lines (DRF-ORD-6, DRF-ORD-64) and Salla's `order.coupon.updated` (DRE-ORD-10). Point to them; write here only what the discount's own records state."
 
 **Evidence** (facts):
 - **DRF-ORD-6** is "the order's discounts", a money total: `Order.totalDiscountsSet`, Salla `amounts.discounts`, WooCommerce `discount_total`. It holds no allocation and no coupon line.
@@ -119,7 +119,7 @@
 ### DRE-4. Should: the permission and scope pointers point to rows that don't exist
 
 **Files:**
-- [`DR-run-cnt.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-cnt.md?plain=1#L17): "The staff permissions on custom data are the store's (DR-STO-4), and the app scopes the app installation's (DR-EXT-5): point to them."
+- [`DR-run-cnt.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-cnt.md?plain=1#L17): "The staff permissions on custom data are the store's (DR-STO-4), and the app scopes the app installation's (DR-EXT-5): point to them."
 - `mkt:21` and `chn:20` say the same.
 
 **Evidence** (facts):
@@ -144,7 +144,7 @@ Separately (the coordinator's, not the agent's): after these runs, have STO and 
 
 ### DRE-8. Should: the resource publication and four topics fall between CAT and CHN
 
-**File:** [`DR-run-chn.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L15): "A product's or a collection's own availability on a channel, and the publish events, are products' (DRF-CAT-2, DRF-CAT-42, DRE-CAT-5 to DRE-CAT-8, DRE-CAT-21). Point to them."
+**File:** [`DR-run-chn.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L15): "A product's or a collection's own availability on a channel, and the publish events, are products' (DRF-CAT-2, DRF-CAT-42, DRE-CAT-5 to DRE-CAT-8, DRE-CAT-21). Point to them."
 
 **Evidence** (facts):
 - **The relations are written.** DRF-CAT-2 is `Product.resourcePublicationsV2` and DRF-CAT-42 is `Collection.resourcePublicationsV2`.
@@ -159,7 +159,7 @@ Separately (the coordinator's, not the agent's): after these runs, have STO and 
 
 ### DRE-9. Should: the "channel on other records" line misnames one row and leaves out six
 
-**File:** [`DR-run-chn.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L18): "The channel on other records is theirs: the order's (DRF-ORD-38), stock's (DRF-INV-18), the customer's (DRF-CUS-41), the payment's (DRF-EXT-9) and the market's (DRF-MKS-2)."
+**File:** [`DR-run-chn.md:18`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L18): "The channel on other records is theirs: the order's (DRF-ORD-38), stock's (DRF-INV-18), the customer's (DRF-CUS-41), the payment's (DRF-EXT-9) and the market's (DRF-MKS-2)."
 
 **Evidence** (facts):
 - **Misnamed.** DRF-INV-18 is on DR-INV-2, the location: "the sales channels the place serves" (Zid `InventoryLocation.channels`). It is not stock.
@@ -175,7 +175,7 @@ Separately (the coordinator's, not the agent's): after these runs, have STO and 
 
 ### DRE-10. Should: free shipping is "here", but two of its items are outside the selection
 
-**File:** [`DR-run-mkt.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-mkt.md?plain=1#L17): "Free shipping as a kind of discount is here (DR-ORD-9's notes left it to the discount)."
+**File:** [`DR-run-mkt.md:17`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-mkt.md?plain=1#L17): "Free shipping as a kind of discount is here (DR-ORD-9's notes left it to the discount)."
 
 **Evidence** (facts):
 - [`parts/DR-ORD-9/notes.md:53`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/domain/parts/DR-ORD-9/notes.md?plain=1#L53) names what was left: "Salla's free-shipping pages and flags, Zid's `auto_discounts.free_shipping_and_delivery`, WooCommerce's free shipping method". `:70`: "Salla's free-shipping setting (`SA-E-5935bc04`) is left as the discount's".
@@ -192,7 +192,7 @@ Separately (the coordinator's, not the agent's): after these runs, have STO and 
 ### DRE-11. Should: two items the sheet assigns are outside CNT's extract, and the gaps don't say so
 
 **Files:**
-- [`DR-run-cnt.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-cnt.md?plain=1#L15): "WooCommerce's `meta_data` on its records: write the mechanism here (DR-CNT-1)…"
+- [`DR-run-cnt.md:15`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-cnt.md?plain=1#L15): "WooCommerce's `meta_data` on its records: write the mechanism here (DR-CNT-1)…"
 - `:36`, the gaps.
 
 **Evidence** (facts):
@@ -214,7 +214,7 @@ And add to the gaps:
 
 ### DRE-5. Should: two identities in one record, unflagged
 
-**File:** [`DR-run-cnt.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-cnt.md?plain=1#L9).
+**File:** [`DR-run-cnt.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-cnt.md?plain=1#L9).
 - "DR-CNT-1 the custom field: its definition and its value, on the records it is attached to (the definition is a relation of the value where a platform keeps them apart)".
 - "DR-CNT-2 the custom record type and its entries".
 
@@ -235,7 +235,7 @@ And add to the gaps:
 
 ### DRE-6. Should: the selection puts every coupon in DR-MKT-2
 
-**Files:** [`DR-run-mkt.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-mkt.md?plain=1#L9) against [`mkt.tsv`](domain/select/mkt.tsv).
+**Files:** [`DR-run-mkt.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-mkt.md?plain=1#L9) against [`mkt.tsv`](domain/select/mkt.tsv).
 
 **Evidence** (facts):
 - **The sheet.** DR-MKT-1: "a coupon that carries its own terms is read here". DR-MKT-2: "the code a buyer enters, where a platform holds it apart from its discount".
@@ -252,7 +252,7 @@ Or correct the prefixes in [`mkt.tsv`](domain/select/mkt.tsv).
 
 ### DRE-7. Should: DR-CHN-2's definition presumes one set per channel
 
-**File:** [`DR-run-chn.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L9): "DR-CHN-2 the publication: the set of products and collections a channel offers, where a platform holds it with its own identity".
+**File:** [`DR-run-chn.md:9`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L9): "DR-CHN-2 the publication: the set of products and collections a channel offers, where a platform holds it with its own identity".
 
 **Evidence** (facts, the extract):
 - `Publication`: "A group of products and collections that are published to an app. Each publication manages which products and collections display on its associated `Channel`."
@@ -289,7 +289,7 @@ CNT Q3 and MKT Q3 have their fallbacks.
 
 ### DRE-16. Note: "WooCommerce holds no core channel"
 
-**File:** [`DR-run-chn.md:39`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-chn.md?plain=1#L39).
+**File:** [`DR-run-chn.md:39`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-chn.md?plain=1#L39).
 
 **Evidence.**
 - The selection's header gives this as the selecting agent's reading ("its cell for CM-CHN-001: a Marketplace category only").
@@ -308,7 +308,7 @@ CNT Q3 and MKT Q3 have their fallbacks.
 - `chn:19`: "… SC-24".
 
 **Evidence.**
-- [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-domain.md?plain=1#L3): "Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading."
+- [`DR-domain.md:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-domain.md?plain=1#L3): "Read only this brief and the files it names: nothing in the plan, the reports or the founder's files steers your reading."
 - `:84`: no row or note names "the founder, a decision by number, the plan's gates".
 - The rows the sheets point to carry:
   - `could_change`, the decisions each row could change. SC-1: "every core record's shape …; a module (the definitions)";
@@ -341,7 +341,7 @@ CNT Q3 and MKT Q3 have their fallbacks.
 
 ### DRE-20. Note: three lines this round outgrows
 
-- **The brief's examples.** [`DR-domain.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-domain.md?plain=1#L30): "A thing that no record of your run holds (a channel, a discount, a tax, a gift card)". Channels and discounts now have records. *A reading:* harmless for these agents, but misleading for any later run. Write "(a tax, a gift card)".
+- **The brief's examples.** [`DR-domain.md:30`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-domain.md?plain=1#L30): "A thing that no record of your run holds (a channel, a discount, a tax, a gift card)". Channels and discounts now have records. *A reading:* harmless for these agents, but misleading for any later run. Write "(a tax, a gift card)".
 - **One agent, two parts.** `mkt:11` and `chn:11` give one agent two parts and two hubs. [`DR-domain.md:7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-domain.md?plain=1#L7) says the starting message names "your part". Write "your part or parts" there, or have the starting message name both.
 - **Roles** (beyond the list). [`domain/roles.tsv`](domain/roles.tsv)'s `applies_to` names no CNT, MKT or CHN hub. The merge's docstring: "a row no role covers counts every holder, as before". So these hubs' statuses count every holder, including WooCommerce, which the other hubs' role "how a platform-operated service runs stores" excludes. A ruling on the three hubs' role belongs before the merge, not before the run.
 
@@ -368,7 +368,7 @@ CNT Q3 and MKT Q3 have their fallbacks.
 
 ### DRE-17. Note: Salla's `metadata` and Zid's `meta`
 
-**File:** [`DR-run-cnt.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/briefs/DR-run-cnt.md?plain=1#L16).
+**File:** [`DR-run-cnt.md:16`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/briefs/DR-run-cnt.md?plain=1#L16).
 
 **Evidence** (facts):
 - **Salla uses the word three ways:**
@@ -392,7 +392,7 @@ CNT Q3 and MKT Q3 have their fallbacks.
 ### DRE-19. Note: the CHN gap line, and the stale headers
 
 - **The CHN gap.** `chn:39`: "BigCommerce's channel listings reference page is not held". [`chn.tsv`](domain/select/chn.tsv)'s header names two other gaps: the `channel-catalog` structure ("19 entries; no list reader") and the guide `channel-events.md`. [`matrix.tsv`](domain/matrix.tsv) holds the channels page 022-docs, and DRF-MKS-12 cites its "Channels > Channel listings" section. Write: "BigCommerce's `channel-catalog` structure has no list reader, its channel events guide can't be selected, and its channels page (022-docs, with a 'Channel listings' section, DRF-MKS-12) is MKS's."
-- **The headers.** [`cnt.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/domain/select/cnt.tsv?plain=1#L3), [`mkt.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/domain/select/mkt.tsv?plain=1#L3) and [`chn.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c23cf68cc13c0bf5c5fa534e3323cdda464ce1b1/studies/class-model/domain/select/chn.tsv?plain=1#L3) still read "A run sheet for … is not written yet". [`mkt.tsv`](domain/select/mkt.tsv) defines DR-MKT-2 as "the discount code or coupon" (DRE-6), and [`chn.tsv`](domain/select/chn.tsv) defines DR-CHN-2 as "a product's or collection's availability on a channel" (DRE-7). Bring them to the sheets' definitions, as DRC-20 did for the earlier selections.
+- **The headers.** [`cnt.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/domain/select/cnt.tsv?plain=1#L3), [`mkt.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/domain/select/mkt.tsv?plain=1#L3) and [`chn.tsv:3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3f797b057f06137e923dec96961c708622912deb/studies/class-model/domain/select/chn.tsv?plain=1#L3) still read "A run sheet for … is not written yet". [`mkt.tsv`](domain/select/mkt.tsv) defines DR-MKT-2 as "the discount code or coupon" (DRE-6), and [`chn.tsv`](domain/select/chn.tsv) defines DR-CHN-2 as "a product's or collection's availability on a channel" (DRE-7). Bring them to the sheets' definitions, as DRC-20 did for the earlier selections.
 
 ## Counts
 

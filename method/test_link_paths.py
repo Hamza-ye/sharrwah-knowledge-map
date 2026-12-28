@@ -46,6 +46,18 @@ for text, what in [
 ]:
     check(link(text), text, "stays: " + what)
 
+# A short name several files have: only the one in the document's own study (28 December: elsewhere 128 of 233 were wrong).
+check(link("each platform's `citations.tsv`"), "each platform's `citations.tsv`", "a name many folders hold is left as it is")
+check(link("`concerns.tsv`", doc="studies/subjects/S-02/briefs/A-one-platform.md"), "[`concerns.tsv`](../concerns.tsv)", "but the document's own study's is linked")
+check(link("`rows.tsv`", doc="studies/class-model/briefs/PL-pilot-tasks.md"), "`rows.tsv`", "a name listed as no file here")
+if any(c == L.RESET for c in repos.gone.values()):
+    name = next(p.rsplit("/", 1)[-1] for p, c in sorted(repos.gone.items()) if c == L.RESET and p.count("/") > 2
+                and len(repos.gone_ends[p.rsplit("/", 1)[-1]]) == 1 and p.rsplit("/", 1)[-1] not in repos.ends and L.re.fullmatch(r"[\w-]+\.tsv", p.rsplit("/", 1)[-1]))
+    check(link(f"`{name}`"), f"`{name}`", "a short name never opens what the reset removed")
+if repos.gone:
+    old = L.git(L.OWN, "rev-parse", "6d9f54b0").strip()
+    check(link("`STATE.md` at `6d9f54b0`").split(" at ")[0], f"[`STATE.md`]({here}/blob/{old}/STATE.md)", "a commit named after a file: that version")
+
 twice = "`STATE.md`, `PLAN.md` L23; `method/check_domain.py:9`, PR #10 and `studies/class-model/`"
 check(link(link(twice)), link(twice), "a second run changes nothing")
 check(link("See `STATE.md`.", full=HEAD), f"See [`STATE.md`]({here}/blob/{HEAD}/STATE.md).", "a pull request's text: the full address")
@@ -61,6 +73,7 @@ if L.SH in repos.head:
     sh = repos.head[L.SH]
     base = f"{L.OWNER}{L.SH}"
     check(link("observed-sh's `README.md`"), f"observed-sh's [`README.md`]({base}/blob/{sh}/README.md)", "another repository's file, by its owner")
+    check(link("other-product-class's `zid/`"), f"other-product-class's [`zid/`]({L.OWNER}{L.OPC}/tree/{repos.head[L.OPC]}/zid)", "a folder, by its owner") if L.OPC in repos.head else None
     check(link("observed-sh or observed-sa could hold it (`PLAN.md`)"), "observed-sh or observed-sa could hold it ([`PLAN.md`](../../../PLAN.md))", "a repository named without owning the file leaves it this one's")
     check(link(f"`observed-sh@{sh[:9]}:README.md L3`"), f"[`observed-sh@{sh[:9]}:README.md L3`]({base}/blob/{sh}/README.md?plain=1#L3)", "a key, with its line")
     a = "`structures/shopify/admin-graphql-schema/2026-10`"

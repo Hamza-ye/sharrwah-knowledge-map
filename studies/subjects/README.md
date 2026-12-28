@@ -11,7 +11,7 @@ Each step has a brief in `<subject>/briefs/`. A separate agent inspects every br
 From S-02, a subject's folder also holds:
 - [`frame.md`](S-02/frame.md): the coordinator's frame, written before any agent runs: the subject, its root decisions, the concerns it starts from, how it runs, and its budget;
 - [`bullets.tsv`](S-02/bullets.tsv): the questions its phase A brief asks of each platform, with the root decision each serves, and their roles for the checker; and [`limits.tsv`](S-02/limits.tsv), where it sets a limit of its own, such as how many variation points phase B may make before it stops and reports;
-- [`concerns.tsv`](S-02/concerns.tsv) and [`subjects-from.tsv`](S-02/subjects-from.tsv): what [`method/seed_subject.py`](../../method/seed_subject.py) copies into each platform's `recorded.tsv` and `recorded-citations.tsv`, the statements its phase A starts from.
+- `concerns.tsv` and [`subjects-from.tsv`](S-02/subjects-from.tsv): what [`method/seed_subject.py`](../../method/seed_subject.py) copies into each platform's `recorded.tsv` and `recorded-citations.tsv`, the statements its phase A starts from.
 
 | Step | Brief | Who | Writes |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ From S-02, a subject's folder also holds:
 | 1C. Cause, coexistence, what follows | `C-analysis.md` | one agent | [`analysis.tsv`](S-01/analysis.tsv), `notes-c.md` |
 | 2. The subject in each Yemen case | [`D-yemen-marks.md`](S-01/briefs/D-yemen-marks.md) | one agent | [`bears-on.tsv`](S-01/bears-on.tsv), [`yemen-marks.tsv`](S-01/yemen-marks.tsv), [`notes-d.md`](S-01/notes-d.md) |
 | 3. The register entry | none | the coordinator | [`entry.md`](S-01/entry.md), in the decision-item form of [`PLAN.md`](../../PLAN.md#5-the-gates) section 5 |
-| 4. Independent review | [`F-review.md`](S-01/briefs/F-review.md) | one agent that produced none of it | [`review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/studies/proposals/areas/review.md) |
+| 4. Independent review | [`F-review.md`](S-01/briefs/F-review.md) | one agent that produced none of it | `review.md` |
 | 5. Method report | none | the coordinator | `method-report.md`: what broke and what changed |
 
 Step 2 needs Stage 1's [`studies/yemen-cases/`](../yemen-cases). Q3, placing the existing rows, runs at the end of the class's model's extent, and again at close-out only where the register has changed what it covers ([`PLAN.md`](../../PLAN.md#2-what-changes-from-the-run-so-far), section 2), so no subject places them.

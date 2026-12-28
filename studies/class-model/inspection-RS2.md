@@ -5,7 +5,7 @@
 **What I read:**
 - the diff from [`studies/class-model/briefs/DR-run-shopify-not-held.md`](briefs/DR-run-shopify-not-held.md) to [`studies/class-model/briefs/DR-run-shopify-not-held-2.md`](briefs/DR-run-shopify-not-held-2.md), and the new sheet whole;
 - [`studies/class-model/domain/review/shopify-not-held-run1.tsv`](domain/review/shopify-not-held-run1.tsv);
-- `check_run_log` in [`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a5b61b2ba9dfef0a966a9ba96c65a4ff19dd1239/method/check_domain.py#L860-L907) (lines 860 to 907), the constants it uses, and where `check` calls it (lines 982 to 984: every log matched by `review/shopify-not-held-run*.tsv`);
+- `check_run_log` in [`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/95a14d269ff67524fe431c56f36e40f499b07d93/method/check_domain.py#L860-L907) (lines 860 to 907), the constants it uses, and where `check` calls it (lines 982 to 984: every log matched by `review/shopify-not-held-run*.tsv`);
 - the part files [`studies/class-model/domain/review/shopify-not-held-part1.tsv`](domain/review/shopify-not-held-part1.tsv) to `part9.tsv`.
 
 To say which rows "remain", I read the domain's rows as the checker reads them (the merge of [`method/domain_merge.py`](../../method/domain_merge.py)), and only the `id` column of [`review/shopify-not-held-sample.tsv`](domain/review/shopify-not-held-sample.tsv) and [`review/shopify-not-held-population.tsv`](domain/review/shopify-not-held-population.tsv). I did not read [`DR-domain.md`](briefs/DR-domain.md), the design, part 1's inspection or its readers' files: my brief doesn't name them.
@@ -111,7 +111,7 @@ So the sheet's sentence "in the first part it found no item the other two missed
 
 ### RS2-2 (minor): `check_run_log` doesn't test sheet 2's conventions
 
-**What it checks** ([`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a5b61b2ba9dfef0a966a9ba96c65a4ff19dd1239/method/check_domain.py#L880-L902), lines 880 to 902):
+**What it checks** ([`method/check_domain.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/95a14d269ff67524fe431c56f36e40f499b07d93/method/check_domain.py#L880-L902), lines 880 to 902):
 - the closed values;
 - the outcome against the cell;
 - the kind;

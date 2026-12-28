@@ -4,7 +4,7 @@ Subject: who holds the merchant's funds between the buyer's payment and the merc
 
 ## What I read
 
-**Q1 index**, [`studies/concern-map/platforms/salla/`](../../../concern-map/platforms/salla): [`concerns.tsv`](../../S-02/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv). I read in full the statements and gaps of SA-C-005, 006, 095, 096, 098, 110 to 128, 140, 164, 167, 170, 172, 177, 230, 231, 235 and 304, and the concern list.
+**Q1 index**, [`studies/concern-map/platforms/salla/`](../../../concern-map/platforms/salla): [`concerns.tsv`](../../../concern-map/platforms/salla/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv). I read in full the statements and gaps of SA-C-005, 006, 095, 096, 098, 110 to 128, 140, 164, 167, 170, 172, 177, 230, 231, 235 and 304, and the concern list.
 
 **Held**, observed-sa at [`4ca2e896a729215f422a137a364e7e9488610ba3`](https://github.com/Hamza-ye/observed-sa/commit/4ca2e896a729215f422a137a364e7e9488610ba3) (the working tree was clean at that commit):
 

@@ -2,7 +2,7 @@
 
 **What this is:** a reading of commit [`9cba3217`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9cba3217668018f9ba219cf6eb9e291bf4d22ef2), the founder's intent recorded and folded, for contradictions before anything builds on it. The reader is an agent that made none of the change.
 - **Read whole:** [`founder-decisions.tsv`](../founder-decisions.tsv), [`PLAN.md`](../PLAN.md), [`CLAUDE.md`](../CLAUDE.md), [`STATE.md`](../STATE.md), the two founder messages of 29 October, [`studies/class-model/briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) and [`studies/class-model/seed/README.md`](../studies/class-model/seed/README.md).
-- **Read for single checks:** [`reports/intent-review.md`](intent-review.md), [`reports/S-02.md`](S-02.md), [`studies/class-model/inspection-A.md`](../studies/class-model/inspection-A.md), [`questions/Q3-placing-rows.md`](../questions/Q3-placing-rows.md), [`studies/subjects/S-01/briefs/E-rows.md`](../studies/subjects/S-01/briefs/E-rows.md), [`method/check_surface.py`](../method/check_surface.py), the scripts that read other-product-class, and Q1's [`matches.tsv`](../studies/concern-map/matches.tsv) and [`citations.tsv`](../studies/yemen-cases/citations.tsv).
+- **Read for single checks:** [`reports/intent-review.md`](intent-review.md), [`reports/S-02.md`](S-02.md), [`studies/class-model/inspection-A.md`](../studies/class-model/inspection-A.md), [`questions/Q3-placing-rows.md`](../questions/Q3-placing-rows.md), [`studies/subjects/S-01/briefs/E-rows.md`](../studies/subjects/S-01/briefs/E-rows.md), [`method/check_surface.py`](../method/check_surface.py), the scripts that read other-product-class, and Q1's [`matches.tsv`](../studies/concern-map/matches.tsv) and `citations.tsv`.
 
 **How it was done:** nothing was changed except this file, and nothing was committed. Counts come from `python3 -I` scripts, and a judgement of mine is marked **Reading**.
 
@@ -70,7 +70,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 **The go's other asks are carried:**
 - the dry run's review checks every placement ([`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L124) line 124);
-- the orientation page is updated at each milestone and before anything is routed to the founder ([`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L398) line 398; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L39) lines 39 and 128);
+- the orientation page is updated at each milestone and before anything is routed to the founder ([`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L398) line 398; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L39) lines 39 and 128);
 - the check for what the model misses has a time (lines 212, 220).
 
 **No script needs the mirror branch.**
@@ -80,7 +80,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
   - [`check_register.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/method/check_register.py#L22) line 22;
   - [`quote_check.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/method/quote_check.py#L256) line 256;
   - [`source_kinds.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/method/source_kinds.py#L166) line 166.
-- Stage 4A's extent doesn't read other-product-class at all. Q1's citations for Zid (1,087), BigCommerce (481) and WooCommerce (1,466) name live pages and the WooCommerce release, and none names other-product-class. This is a count over each platform's [`citations.tsv`](../studies/yemen-cases/citations.tsv).
+- Stage 4A's extent doesn't read other-product-class at all. Q1's citations for Zid (1,087), BigCommerce (481) and WooCommerce (1,466) name live pages and the WooCommerce release, and none names other-product-class. This is a count over each platform's `citations.tsv`.
 
 ## Findings
 
@@ -103,7 +103,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 2. Decision 1's building clause isn't carried, and section 3 now gives everything off the founder's list to engineering (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L44) line 44 (the guard) and lines 63-66 (not the founder's to settle).
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L44) line 44 (the guard) and lines 63-66 (not the founder's to settle).
 - **Problem:**
   - Line 44 carries only the guard's "goes live".
   - Lines 63-66 give engineering "everything not on the founder's list", including "how the platform keeps room for what is not built yet".
@@ -118,7 +118,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 3. The seed's questions: the plan calls them leads, the brief leaves them out, and section 11 relies on them not steering the model (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L205) line 205, against [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/briefs/B-extent.md?plain=1#L15) line 15 and [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L212) lines 212 and 566.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L205) line 205, against [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/briefs/B-extent.md?plain=1#L15) line 15 and [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L212) lines 212 and 566.
 - **Problem:**
   - Line 205 says the seed's questions "are leads, never answers". The brief says "Leave out the seed's questions".
   - They are the Knowledge Map's 179 questions, the same rows that the check for what the model misses places against the model (line 212).
@@ -134,7 +134,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 4. Section 1's product-gap rule uses a different test from the decision's (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L18) line 18, last sentence. It is in the frame (section 9, line 387).
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L18) line 18, last sentence. It is in the frame (section 9, line 387).
 - **Problem:** the plan says "A need only one of the founder's markets shows is a product gap". Line 26's line (1), in the founder's own edit, says "A need one of my markets shows that the class doesn't meet is a product gap".
   - The plan's test is how many markets show the need. The decision's test is whether the class meets it.
   - Under the plan's wording, a need that one market shows and the class meets would go to that market's setup, though the class's capabilities belong to the platform.
@@ -166,7 +166,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 6. Section 2 keeps Q1's matches "only as hints", and the brief Stage 4A names makes them joins (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L36) line 36, against [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/briefs/B-extent.md?plain=1#L20) lines 20 and 27.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L36) line 36, against [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/briefs/B-extent.md?plain=1#L20) lines 20 and 27.
 - **Problem:**
   - Line 36: "Retired: the 84 unclear matches, unreviewed. The 88 matches stay only as hints for scoping."
   - The brief has every part read [`matches.tsv`](../studies/concern-map/matches.tsv) and [`unclear-matches.tsv`](../studies/concern-map/unclear-matches.tsv), "with their `note` columns" (line 20). It also says "Q1's matches are such joins" (line 27).
@@ -182,7 +182,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 7. G2 still has the founder mark what Sharrwah "won't do" (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L165) line 165 (Stage 3), line 235 (the gate table) and line 246.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L165) line 165 (Stage 3), line 235 (the gate table) and line 246.
 - **Problem:** line 165 reads "The founder marks business scope: what Sharrwah certainly won't do, and what it must. Nothing else."
   - Under line 26, "Sharrwah rules out nothing the class shows", and narrowing "needs a decision of mine or an engineering reason with evidence".
   - The handoff's item 1: "'what Sharrwah will and won't be' ... are no longer mine, except where they touch a choice listed above" (line 29).
@@ -195,7 +195,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 8. Section 11 doesn't list three removals, and one leaves a risk with no control (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L554-L566) lines 554-566.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L554-L566) lines 554-566.
 - **Problem:** section 9 (line 386) asks each change to list what it removes or weakens, with the risk that part controlled. The entry misses three removals:
   1. **The product gap as "a design decision for the founder"** (step 5, before the change). It is under "Changed" (line 559), not under what the change removes. The founder no longer decides whether the platform provides for a need the class doesn't meet.
   2. **"Then the design of the first version starts, under its own plan"** (section 1), and G4's "start the design" (Stage 5 and the gate table).
@@ -215,7 +215,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 9. other-product-class: [`CLAUDE.md`](../CLAUDE.md) describes a clone this machine doesn't have, and says nowhere how to get one (must fix)
 
-- **Where:** [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/CLAUDE.md?plain=1#L9) line 9; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L26) lines 26 and 122.
+- **Where:** [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/CLAUDE.md?plain=1#L9) line 9; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L26) lines 26 and 122.
 - **Problem:** [`CLAUDE.md`](../CLAUDE.md) says "It is the founder's repository `Hamza-ye/other-product-class`, cloned read-only at [`/home/user/other-product-class`](https://github.com/Hamza-ye/other-product-class)".
   - **On this machine, that path is the old mirror.** Its `.git` file points to `/home/user/sharrwah-knowledge-map/.git/worktrees/other-product-class`, and its origin is this repository. `git worktree list` shows it as a detached worktree at [`0d79b794`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), the tip of `origin/evidence/other-product-class`.
   - **The setup step is gone.** The command that made the worktree was removed, and nothing replaces it: no clone, no access step and no fallback.
@@ -238,11 +238,11 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 10. The rule for which gaps to pursue wasn't widened to the model (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L37) lines 37 and 98; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L27) line 27.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L37) lines 37 and 98; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/STATE.md?plain=1#L27) line 27.
 - **Problem:**
   - Line 37: "Gaps are closed only where a subject needs them."
   - Line 98: "No new concerns, statements or gaps go into the five platform folders unless a subject needs them."
-  - [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L27) line 27: "a gap is pursued only if closing it could change an S-02 decision".
+  - [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/STATE.md?plain=1#L27) line 27: "a gap is pursued only if closing it could change an S-02 decision".
   - The founder's answer of 29 October: "Judge them against this decision, not only S-02's" (handoff line 41). The review: "widened to 'could change the model or a decision'" (line 58).
   - Stage 4A's check has each candidate miss "checked against the evidence" (line 212), which line 37 doesn't allow unless a subject needs it.
 - **Fix:**
@@ -252,9 +252,9 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 11. The extent's brief would run without the inspection section 3 requires (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L79) line 79; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L122-L124) lines 122-124.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L79) line 79; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/STATE.md?plain=1#L122-L124) lines 122-124.
 - **Problem:** line 79 says "Before a brief runs, a separate agent reads it for anything that presupposes the answer (inspection: Fagan 1976)". [`STATE.md`](../STATE.md)'s next steps start with the dry run, with no inspection.
-  - The brief in its present form hasn't been inspected. The re-inspection read [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) at [`79ae9c27`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/79ae9c27242afa3bdbd30561489f3e60a1b994b3) ([`inspection-A.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/inspection-A.md?plain=1#L470) line 470). The brief was then rewritten twice, according to `git log`:
+  - The brief in its present form hasn't been inspected. The re-inspection read [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/79ae9c27242afa3bdbd30561489f3e60a1b994b3/studies/class-model/briefs/B-extent.md) at [`79ae9c27`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/79ae9c27242afa3bdbd30561489f3e60a1b994b3) ([`inspection-A.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/inspection-A.md?plain=1#L470) line 470). The brief was then rewritten twice, according to `git log`:
     - [`a1ddbf87`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/a1ddbf8798c1d6513c7cfcc71f77d86f9a8bebf8): one brief;
     - [`a55fc022`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/a55fc0225c90a95dda54abfb74132c0fa5224d32): two passes.
   - The coordinator's disposition chose a dry run reviewed on its output instead ([`inspection-A.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/inspection-A.md?plain=1#L684-L715) lines 684-715). Neither Stage 4A nor section 11 says that the dry run stands in for the inspection.
@@ -264,7 +264,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 12. The extent's budget has no rule for an overrun (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L215) line 215; lines 265 and 378.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L215) line 215; lines 265 and 378.
 - **Problem:** Stage 4A sets 250 million agent tokens, the founder's figure (line 27). The overrun rules name only a subject's budget.
   - Line 265: "each subject's budget ... an overrun by a quarter is reported to the founder (section 8)".
   - Line 378: "A subject runs past its budget by a quarter".
@@ -278,7 +278,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 13. Risk 1 and the checkers reject what the model is for (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L356) line 356 (risk 1) and line 88.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L356) line 356 (risk 1) and line 88.
 - **Problem:**
   - Risk 1 reads "The analysis grows past what decisions need | A row or file tied to no subject ... | The checker rejects untied rows; growth goes to the next gate".
   - Line 88 says the checkers enforce that "every row is tied to a subject".
@@ -290,7 +290,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 14. The safe shore still places every question row against a subject (must fix)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L24) line 24.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L24) line 24.
 - **Problem:** item 3 reads "every existing question row is placed against a subject, or listed as unplaced with its reason".
   - Q3 now places the rows against the model (line 212), and at close-out runs again only "where the register has changed what it covers" (line 220).
   - A row that the model covers and no subject reaches would leave item 3 unmet. Only a full re-run at close-out would meet it, and Stage 5 now says there isn't one.
@@ -301,7 +301,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 - **Where:** [`method/check_surface.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/method/check_surface.py#L21) lines 21 and 31 (its terms) and line 45 (an allowance). It flags [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/CLAUDE.md?plain=1#L14) line 14, [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L205-L206) lines 205-206 and [`founder-messages/2026-10-29-intent-handoff.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/founder-messages/2026-10-29-intent-handoff.md?plain=1#L33) line 33.
 - **Problem:** risk 14's guard (line 369) searches the working files for history's framings. I ran it on clean exports of [`48bde100`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/48bde100eec44911e0b3a08913da4b2adceb9f99) and [`9cba3217`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9cba3217668018f9ba219cf6eb9e291bf4d22ef2): the hits go from 128 to 132.
   - **The four new hits.**
-    - The pattern `\bmodel/`, for "the obligation model", matches [`class-model/`](../studies/class-model) in [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/CLAUDE.md?plain=1#L14) line 14 and [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L205-L206) lines 205-206.
+    - The pattern `\bmodel/`, for "the obligation model", matches [`class-model/`](../studies/class-model) in [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/CLAUDE.md?plain=1#L14) line 14 and [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L205-L206) lines 205-206.
     - The patterns `register/` and `km-questions`, for "the Knowledge Map", match the handoff's line 33.
   - **The stale allowance.** [`PLAN.md`](../PLAN.md)'s allowance still reads "Q3's rows, agreed at G0 and read once at close-out".
   - **It was failing already.** For example, S-02's ids S02-M1 to S02-M8 match "the milestone reports". As it stands, it can't tell history returning from today's files.
@@ -321,7 +321,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 17. GM is a gate with nothing to decide (optional)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L237) line 237; lines 53 and 364.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L237) line 237; lines 53 and 364.
 - **Problem:**
   - Under "What the founder decides", GM's row reads "Its report, with engineering's rulings for veto. Architecture starts after it".
   - Line 53: "Nothing reaches the founder without a decision attached". Risk 9: "each gate brings only decisions".
@@ -332,22 +332,22 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 18. Line 26: the founder's closing sentence reads as part of the coordinator's line (4) (optional)
 
-- **Where:** [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/founder-decisions.tsv?plain=1#L26) line 26, the decision column, after "(4) ... #L25)."
+- **Where:** [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/founder-decisions.tsv?plain=1#L26) line 26, the decision column, after "(4) ... #L25)."
 - **Problem:** the sentence "It takes in the scope decision of 28 October; where an earlier decision differs, this one holds." is the founder's own, from the handoff's instruction (line 18), outside the quoted decision. It comes after the line the row marks as the coordinator's wording, so it reads as part of (4).
 - **Evidence:** the rest of line 26 is as asked (What holds).
 - **Fix:** move the sentence to just after the verbatim text, before "Added on review", and mark it as the founder's: "(From the founder's handoff:) It takes in ...".
 
 ### 19. Lines 27 and 28 cite a basis that doesn't fit them (optional)
 
-- **Where:** [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/founder-decisions.tsv?plain=1#L27) lines 27 and 28, the basis column.
+- **Where:** [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/founder-decisions.tsv?plain=1#L27) lines 27 and 28, the basis column.
 - **Problem:** both repeat line 26's "the coordinator's review, which proposed the added lines: [reports/intent-review.md](intent-review.md#5-not-yet-covered), sections 5 and 10". Neither row has added lines.
   - The proposals the founder answered are on the S-02 page, which neither row cites: architecture alongside the subjects, and the order of qualities.
-  - On that page the order's first item reads "trustworthiness: money and data are never wrong, and each store is kept apart from the others" ([`reports/S-02.md`](S-02.md) at [`9cba3217`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9cba3217668018f9ba219cf6eb9e291bf4d22ef2), lines 43-47). Line 28 keeps the word and drops its meaning.
+  - On that page the order's first item reads "trustworthiness: money and data are never wrong, and each store is kept apart from the others" ([`reports/S-02.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/9cba3217668018f9ba219cf6eb9e291bf4d22ef2/reports/S-02.md) at [`9cba3217`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9cba3217668018f9ba219cf6eb9e291bf4d22ef2), lines 43-47). Line 28 keeps the word and drops its meaning.
 - **Fix:** cite [`reports/S-02.md`](S-02.md#1-three-answer-lines-from-28-october), section 1, as what the founder answered, beside the review's sections 6 and 10.
 
 ### 20. What each area's design weighs isn't in the plan (optional)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L214) line 214 (Stage 4A).
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L214) line 214 (Stage 4A).
 - **Problem:** line 214 reads "Where the references' shapes differ, each area's design weighs which is better, and states why". It names no criteria.
   - [`PLAN.md`](../PLAN.md) nowhere carries line 28's quality order, or line 25's regional fit and product quality. It holds no "quality", "trustworth" or "regional".
   - Two more things are only in the review:
@@ -358,7 +358,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 21. What a fresh session would miss in Stage 4A (optional)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L21) lines 21 and 204-213; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/STATE.md?plain=1#L122-L128) lines 122-128.
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L21) lines 21 and 204-213; [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/STATE.md?plain=1#L122-L128) lines 122-128.
 - **Problem:**
   - **The kind and the count.**
     - The safe shore's item 0 asks "how many establish it as their own" (line 21), and section 6 defines the kinds. The brief records neither.
@@ -380,7 +380,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 23. Section 2 still grounds Q1's "done" in scoping by what will be built (optional)
 
-- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/PLAN.md?plain=1#L32) line 32, and line 423 (Schmid 2002: "Scoping by what will be built").
+- **Where:** [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/PLAN.md?plain=1#L32) line 32, and line 423 (Schmid 2002: "Scoping by what will be built").
 - **Problem:** section 2 says "Known practice scopes analysis by what will be built and by risk".
   - **Reading:** next to line 26's "Its extent comes from the class, not from the launch", this can be read as scoping by the launch.
   - The model now covers every concern (line 210). What is scoped is each subject's depth.
@@ -388,7 +388,7 @@ Two remain: Q3 "once" (finding 5) and the founder's "scope" (finding 7).
 
 ### 24. The seed's README attributes to the founder what is the review's (optional)
 
-- **Where:** [`studies/class-model/seed/README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7bed2c06772fa5e7ca35f8762cf8b48f3258f80e/studies/class-model/seed/README.md?plain=1#L3) lines 3 and 8.
+- **Where:** [`studies/class-model/seed/README.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7920f9123153f613c900d3152726d89120010de4/studies/class-model/seed/README.md?plain=1#L3) lines 3 and 8.
 - **Problem:**
   - Line 3 cites the review's section 8 for "The founder gave it as a seed". The founder's own words are now saved: the handoff's item 5 (line 33).
   - Line 8 puts MTH-04 under "the founder's intent". The handoff names INT-02, INT-03, MTH-01 and ENG-02 (line 33). MTH-04 is the review's reading (line 141).

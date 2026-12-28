@@ -6,7 +6,7 @@ This file names an [`axes.tsv`](axes.tsv) in full by its sha256 only when the re
 
 ## First review, 17 October 2026: 128 groups returned
 
-- **Reviewed:** [`axes.tsv`](axes.tsv) at commit [`40a11e7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/40a11e791f71d076f3ecf7e12bf78c1d63e51847), sha256 `cad03aa3…ca79`. It has 253 axes; [`constants.tsv`](constants.tsv) has 308 constants.
+- **Reviewed:** [`axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/40a11e791f71d076f3ecf7e12bf78c1d63e51847/studies/yemen-cases/axes.tsv) at commit [`40a11e7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/40a11e791f71d076f3ecf7e12bf78c1d63e51847), sha256 `cad03aa3…ca79`. It has 253 axes; [`constants.tsv`](constants.tsv) has 308 constants.
 - **Drafted by** two agents at `max`, one for YA-01 to YA-126 and one for YA-127 to YA-253. Their drafts are in [`review/`](review): [`returns-1.tsv`](review/returns-1.tsv), [`returns-2.tsv`](review/returns-2.tsv), [`review-notes-1.md`](review/review-notes-1.md) and [`review-notes-2.md`](review/review-notes-2.md).
 - **The coordinator's decision:** every drafted return goes back to step 2a, 142 rows on 128 groups. A sample was checked against the rows' own words, and each names a rule its group breaks.
 
@@ -35,7 +35,7 @@ This file names an [`axes.tsv`](axes.tsv) in full by its sha256 only when the re
 
 ## Second review, 17 October 2026: 38 returns on 37 axes
 
-- **Reviewed:** [`axes.tsv`](axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), sha256 `0b7ef7ad…03aa`, after step 2a's fix round: 728 groups, 241 axes and 487 constants.
+- **Reviewed:** [`axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ab056a06b2c7b3795a8c51734a6129c7d6f232/studies/yemen-cases/axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), sha256 `0b7ef7ad…03aa`, after step 2a's fix round: 728 groups, 241 axes and 487 constants.
 - **The review covered** the 116 axes that rest on rows of the first review's returned groups. The same two agents reviewed them: 71 axes from YG-001 to 223, and 45 from YG-224 to 561.
 - **What it found:**
   - every first-round return was followed, or step 2a's reason for not following it holds under the brief;
@@ -59,7 +59,7 @@ This file names an [`axes.tsv`](axes.tsv) in full by its sha256 only when the re
 
 ## Third review, 17 October 2026: the axes are let through
 
-- **Reviewed:** [`axes.tsv`](axes.tsv) at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507), sha256 `02850db5…2375`, after step 2a's second fix round: 739 groups, 227 axes and 512 constants.
+- **Reviewed:** [`axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f3ed2df048c06491a76a8f69dbe21462ccc77507/studies/yemen-cases/axes.tsv) at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507), sha256 `02850db5…2375`, after step 2a's second fix round: 739 groups, 227 axes and 512 constants.
 - **The review covered** the 24 axes that round changed. The same two agents reviewed them: 15 axes from YG-001 to 223, and 9 from YG-224 to 561. Their drafts are [`review/returns-1c.tsv`](review/returns-1c.tsv) and [`returns-2c.tsv`](review/returns-2c.tsv), with a "Third review" section in each reviewer's notes.
 - **What it found:**
   - every second-round return was fixed;

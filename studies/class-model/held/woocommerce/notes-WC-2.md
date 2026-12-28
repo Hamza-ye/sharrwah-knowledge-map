@@ -33,7 +33,7 @@
   - The answer bears it out: SA, OM, YE and "EG" share one answer file, `b714f634...json`, whose four calls answers.jsonl line 20 lists.
 - **What I did:** the source governs (rule 1). The 13 EG entries (WC-E-2d492894 to WC-E-dc8f468f) take YE's lines with scope `YE`, and each reading says why.
   - WC-3 holds the rest of the same item (its obw/core-profiler bundle), and the same applies to it.
-  - The repository's own run note says otherwise: [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv?plain=1#L7), line 7, and [`run-notes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/run-notes.tsv?plain=1#L7), line 7, say 'SA, OM, YE and EG PayPal Payments in full'. That is the capture's note, not the platform's.
+  - The repository's own run note says otherwise: [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/runs.tsv?plain=1#L7), line 7, and [`run-notes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/run-notes.tsv?plain=1#L7), line 7, say 'SA, OM, YE and EG PayPal Payments in full'. That is the capture's note, not the platform's.
 - **What would settle it:** a capture with an Egyptian state, such as `EG:EGC`. This pass sends no capture request, so this is for the coordinator.
   - If the coordinator would rather drop these entries than scope them YE, they repeat YE's lines in full, so YE's cells lose nothing.
 
@@ -81,7 +81,7 @@ The checker's other NOTEs repeat WC-1's, and I read each:
 - **WooPayments, WooCommerce Shipping and WooCommerce Tax are not offered for SA, OM or YE** in these answers, where US:CA has all three (and AE WooPayments).
   - An absence isn't a statement, so it is placed nowhere.
   - It is a lead to compare with CM-PAY-002's supported countries and CM-TAX-002's list (WC-S-0635).
-  - The set-up's own warning for a store located in Yemen names 'Payment issues' ([`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/runs.tsv?plain=1#L2), line 2, run 20261029T020454Z-store-setup-en, steps 60 and 64). That is a run step, not an entry here, so it is a lead.
+  - The set-up's own warning for a store located in Yemen names 'Payment issues' ([`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/runs.tsv?plain=1#L2), line 2, run 20261029T020454Z-store-setup-en, steps 60 and 64). That is a run step, not an entry here, so it is a lead.
 - **Egypt's free extensions aren't held** (above). A capture with `EG:<state>` would hold them.
 - **The run's step pages** (steps/001 and 002) are the WooCommerce home, as WC-1 noted. Nothing in them is new to this batch.
 

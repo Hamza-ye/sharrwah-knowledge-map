@@ -5,7 +5,7 @@ Run of 2026-10-12. Brief: [studies/subjects/S-01/briefs/A-one-platform.md](../br
 ## What I read
 
 Inputs and tools
-- The brief; the Q1 index files [concerns.tsv](../../S-02/concerns.tsv), [statements.tsv](statements.tsv), [gaps.tsv](gaps.tsv) and [citations.tsv](citations.tsv) in studies/concern-map/platforms/shopify/ (searched by concern and by wording; the concerns used are SH-C-062 to SH-C-081, SH-C-088, SH-C-110, SH-C-173 and SH-C-174).
+- The brief; the Q1 index files concerns.tsv, [statements.tsv](statements.tsv), [gaps.tsv](gaps.tsv) and [citations.tsv](citations.tsv) in studies/concern-map/platforms/shopify/ (searched by concern and by wording; the concerns used are SH-C-062 to SH-C-081, SH-C-088, SH-C-110, SH-C-173 and SH-C-174).
 - The tools the brief names ([method/held_index.py](../../../../method/held_index.py), [method/warc_text.py](../../../../method/warc_text.py), method/capture/page_text.mjs) and the checker the coordinator named ([method/check_subject.py](../../../../method/check_subject.py), with [method/quote_check.py](../../../../method/quote_check.py) and [method/source_kinds.py](../../../../method/source_kinds.py), which it imports), for their usage and the file format.
 
 Shopify's terms and lists (live, 2026-10-12, rendered through method/capture/page_text.mjs)

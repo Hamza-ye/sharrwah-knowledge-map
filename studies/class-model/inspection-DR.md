@@ -102,7 +102,7 @@ The inspector wrote none of it and changed no file except this one. Evidence was
   - Money runs first, and T6a waits on "the platforms' own payment services" ([`STATE.md:69`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/5a8d9efb563c3e9c1bed4afd6eae902c1879e261/STATE.md?plain=1#L69)). Read from the table, Salla's and Zid's payment services would be marked open with a capture request, and the rule of two would look met by Shopify plus WooCommerce's list of gateways.
   - The founder's standing decision of 30 October ("How what the evidence repositories hold is read before a capture request goes out", [`founder-decisions.tsv`](../../founder-decisions.tsv)) and [`handoffs/README.md`](../../handoffs/README.md), step 1, both rule out a request for what is held.
 - **Step 0 would repeat the miss** (*a reading*).
-  - Its sources are "each repository's [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv) and indexes" (design:64). Neither Zid's answers nor this repository's [`evidence/product-class/`](../../evidence/product-class) is in a register or an index.
+  - Its sources are "each repository's [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) and indexes" (design:64). Neither Zid's answers nor this repository's [`evidence/product-class/`](../../evidence/product-class) is in a register or an index.
   - observed-sh's register is retired (DR-17).
   - A script that matches structures to records by name would find `docs-operations` under no record's name.
 

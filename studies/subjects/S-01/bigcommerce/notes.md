@@ -4,7 +4,7 @@ Read on 2026-10-12, following [`studies/subjects/S-01/briefs/A-one-platform.md`]
 
 ## What I read
 
-**Q1 index** ([`studies/concern-map/platforms/bigcommerce/`](../../../concern-map/platforms/bigcommerce)): [`concerns.tsv`](../../S-02/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv). Eleven statements are copied from it (`from` = `index:…`): BC-S-0111, 0121, 0123, 0125, 0126, 0141, 0143, 0144, 0160, 0403, 0408.
+**Q1 index** ([`studies/concern-map/platforms/bigcommerce/`](../../../concern-map/platforms/bigcommerce)): [`concerns.tsv`](../../../concern-map/platforms/bigcommerce/concerns.tsv), [`statements.tsv`](statements.tsv), [`gaps.tsv`](gaps.tsv), [`citations.tsv`](citations.tsv). Eleven statements are copied from it (`from` = `index:…`): BC-S-0111, 0121, 0123, 0125, 0126, 0141, 0143, 0144, 0160, 0403, 0408.
 
 **Developer docs, as `.md` endpoints:**
 - payments: `/developer/docs/admin/checkout-and-cart/payments/overview.md`, `/payments/transactions-api.md`, `/developer/api-reference/rest/admin/payments.md`, `/payments/transactions.md`;
