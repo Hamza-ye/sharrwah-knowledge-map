@@ -61,7 +61,7 @@ A viewpoint is a "set of conventions for the creation, interpretation and use of
   - across repositories, a permalink pinned to the commit cited: `https://github.com/<owner>/<repo>/blob/<sha>/<path>#L<n>-L<m>`;
   - a commit, an issue or a pull request, by its full URL, since GitHub links `#12` or a bare SHA only in issues, pull requests and comments, not in a repository's files.
 
-  The citation keys stay as the checks read them; a generated view renders each key as its link. *Its check:* every link in a generated view resolves, the in-repository ones against the tree, the cross-repository ones against the local clone at the pinned commit. *A known issue:* observed-sh, observed-sa and other-product-class are private (an unauthenticated request returns 404, 28 December), so their links open only for a reader with access; each citation therefore also carries its short quote.
+  The citation keys stay as the checks read them; a generated view renders each key as its link. *Its check:* every link in a generated view resolves, the in-repository ones against the tree, the cross-repository ones against the local clone at the pinned commit.
 
 The viewpoints cover the domain (V1 to V6), the requirements (V7) and the architecture (V8 to V13). Each "Conforms when" entry marks a mechanical check M and a reader's check R.
 
