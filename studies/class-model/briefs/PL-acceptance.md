@@ -1,6 +1,6 @@
 # The pilot's acceptance conditions: input for its brief, not in force
 
-**What this is.** This file holds the conditions moved out of ADR-0001 when it was cut back to its form ([F-2]). Before the cut, they stood in its Confirmation ([ADR L73–L87]). Nothing here is in force. The pilot's brief, step (d2) ([STATE, (d2)]), takes what it adopts, and its inspection checks each one. The conditions are of two kinds:
+**What this is.** This file holds the conditions moved out of ADR-0001 when it was cut back to its form ([F-2]). Before the cut, they stood in its Confirmation ([ADR L73–L87]). Section 1 is ADR-0001's confirmation: the pilot's brief takes its checks whole, and changing or dropping one amends ADR-0001 first. Section 2 is input the brief may take or refuse, with reasons. The pilot's brief, step (d2) ([STATE, (d2)]), takes what it adopts, and its inspection checks each one. The conditions are of two kinds:
 - the checks that the record's forms hold on the first capability's documents (section 1);
 - the conditions that test the plan's frame and the step, which the record does not decide (section 2).
 

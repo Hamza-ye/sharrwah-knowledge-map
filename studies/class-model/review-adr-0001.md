@@ -347,3 +347,204 @@ The record took the findings in its amendment ([the record at `b3d00b8c`][adr-am
 [P104b]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L104
 [P124]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L124
 [P353]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe6c64d9f82cb6ecddec207906243ac582648fa7/PLAN.md?plain=1#L353
+
+## Re-check of the cut record (e6863f52)
+
+**What was re-checked.**
+- The diff `502b8715..e6863f52`. In it, the record was amended on this review at `b3d00b8c`, then cut to about 1,060 words.
+- [The record at `e6863f52`][X].
+- "Taken in the record", above.
+- [`briefs/PL-acceptance.md`][K].
+- `PLAN.md` section 3.
+- Findings F-2 and F-3.
+
+The reviewer wrote none of these.
+
+**Marks** as above. In addition:
+- X*n* is a line of the cut record, and AM*n* a line of the amended one at `b3d00b8c`;
+- K*n* is a line of `PL-acceptance.md`;
+- PX*n*, SX*n*, FX*n* and CL*n* are lines of `PLAN.md`, `STATE.md`, `findings.tsv` and `CLAUDE.md`, all at `e6863f52`.
+
+Each of these is pinned to its commit, and both commits are pushed.
+
+**Verdict.**
+- **The record:** it passes the founder's test, it is the right instrument, and it is **ready to stand as proposed once E1 is fixed.** E1 is one sentence that binds its confirmation's checks.
+- **The plan:** E2, one clause in `PLAN.md`, must change before the pilot's brief is inspected.
+- Everything else is minor.
+
+**Checked by script** (the commands are at the end of this section):
+- the cut record's 17 catalog quotes match their lines;
+- its 55 link definitions, all with full SHAs, and its one relative link resolve at their commits;
+- its text before the link block is 1,079 words.
+
+### 1. D1 to D5
+
+| Finding | Status | The evidence, and what remains |
+| --- | --- | --- |
+| D1 | **Taken** | The capability: "BIZBOK's capability ([L273]) and capability map ([L274]), under TOGAF's chapter 10 headings" [X44]. The need: "A need is one StRS requirement, its capability its parent ([L250]), the frame's fit its attributes" [X46]. The links: "42010's correspondences ([L28]), each rule's standing recorded" [X48] |
+| D2 | **Taken in part** | Each part has its own check, and "a failure amends only that part" [K9]. The conditions on the frame and the cost are kept apart: "These can fail while every form is right" [K35]. STATE: "proposed until the first capability's documents confirm the parts they can, and item 1b the rest" [SX29]. **What remains:** E1 |
+| D3 | **Taken** | The header is now "**As the engineering lead, it also:**" [PX94]. Lines 95 to 97 cite the catalog's lines 60, 245, 109 to 111, 412 to 413 and 352. Line 67 rests C-13 on "the scope already decided", the catalog's line 305, and the spiral's "avoids premature sequential commitments" [PX67]. **What remains:** m9, minor |
+| D4 | **Taken in part** | "a product with neither stops the brief, and only the inspector's re-check clears the stop" [PX104]. **What remains:** E2 |
+| D5 | **Taken** | The record holds no ranking rule. The plan does: "Until the model's relations name their targets (`findings.tsv`, F-1), no candidate is ranked" [PX97]. F-1 is in the record's consequences [X61]. **What remains,** minor: a hypothesis "holds no rank and no place in the queue" [PX97], so the work that would measure it still has no route |
+
+### 2. The founder's test
+The record holds one decision, "Which forms should the documents take?" [X19]. Every sentence in it is one of:
+- a form;
+- its reason;
+- a consequence;
+- its confirmation.
+
+The metadata (`status`, `decision-makers`, `consulted`, `informed`) is MADR's own form [C118], not a status or a role of the plan's.
+
+**One sentence sits on the line:**
+- It is in the decisions row: "the founder's decisions take the same form, so each shows its options and evidence" [X47].
+- The form belongs in the record. What a founder's item shows is the plan's rule on engagement [PX67], and `CLAUDE.md` makes "standing rules on how the founder is engaged" the founder's own decisions [CL36].
+- It also leaves open where a founder's decision lives once taken, since "Only decisions go in `founder-decisions.tsv`" [CL36].
+- **n13, minor:** say that a founder's decision is proposed in MADR's form and, once taken, recorded as its row. Drop the clause about what each shows, which the plan already holds ([PX67]).
+
+### 3. What the cut lost or moved
+The author's list was checked item by item. Each of these is held where the list says:
+- D1, in the outcome table;
+- D3 [PX67], D4 [PX104] and D5 [PX97];
+- n1, in [K23], as a choice left to item 1b's brief;
+- n2, n5, n6, n8, n9, n10 and n11, in the record;
+- n3's deferral: "Defer is always allowed" [PX353];
+- n4's timing: "at the start of architecture" [PX124], [PX125].
+
+**Not held where the list says, or lost:**
+- **m1 (n7). When the record leaves "proposed".**
+  - The list says: "Removed from the record: it is the plan's rule ([P95])".
+  - The plan says that a record is "proposed" until agreed, and that a reversed one is kept and "marked as superseded" [PX95].
+  - That holds supersession, but not that the record is accepted only once confirmed. That survives only as a status note: "proposed until the first capability's documents confirm the parts they can, and item 1b the rest" [SX29].
+  - "Until agreed" lets the decision-makers accept the record before item 1b exercises its architecture parts. Write in [PX95] that a record is proposed until its confirmation passes.
+- **m2 (n12). 12207's tailoring has slipped out of line again.**
+  - The list says: "The scope sentence is gone. The tailoring stays at [P119]".
+  - But the plan still sends each tailoring choice to "the decision record that adopts the standard" [PX95], while 12207's tailoring is recorded in a report ([PX119]).
+  - Name both homes in [PX95].
+- **m3 (n3). The gate outcomes.** "Go, Kill, Hold or Recycle" is "stated nowhere governing", and is routed to "PLAN.md section 5, the gates, at step (e)" [FX146]. It is held only in the register, which is acceptable until the first gate decision.
+- **m4. Who clears a suspect link.**
+  - The amended links row had "that person wrote neither end ([L424])" [AM48]. The cut keeps only "a person sets each valid or invalid ([L339])" [X48].
+  - Nothing else holds the independence. The plan says only "marked suspect until checked again" [PX99].
+  - Clearing a suspect link is how an early error is caught. So write into [PX99] that the check is made by an independent reader, as [PX101] defines one.
+- **m5. A link with no record.** The amended row's rule that a link with no record "is implicitly suspect" [AM48] is gone. It is IBM's own rule; say it in the links row.
+- **m6. A term whose meanings differ.**
+  - "A term whose meanings differ goes to the context map as a question" [AM45] is gone.
+  - PL-acceptance's domain check, "each term resolves to one dictionary entry with its source" [K15], leaves no place for the 448 `differ` and 26 `conflict` rows.
+  - Carry the rule into the pilot's brief.
+- **m7. 29148's headings.** "every heading stays; an empty one keeps its known issue" [AM46] became "None dropped" [X46], which speaks of the information items, not their headings. Say that the headings stay too.
+- **m8. The trace's upkeep.**
+  - "Its upkeep is measured on the first documents" [AM69] is gone, while the cost it answered stays: "the trace goes further than arc42 advises" [X60].
+  - PL-acceptance's cost condition is the step's estimate [K39], not the trace's upkeep.
+  - Add the measure to the pilot's brief.
+
+### 4. Can its confirmation fail
+**Yes, for the parts the first capability exercises, provided the checks run.** These checks can fail:
+- the layer's Shopify locator at a commit [K14];
+- each model's rebuild [K15];
+- "a changed item marks exactly its child links suspect" [K16];
+- MADR's sections, and "each affected element resolving" [K17];
+- "every citation resolves at its pinned commit" [K18];
+- the reader's check that "its name states an ability" [K13]. *A reading:* today's capability names carry the platforms' terms (RF, V1), so this check can fail on the first capability.
+
+Two checks pass whenever content is missing: "each heading is filled or held as a known issue" [K13], and "each relation names its target by id, or is a known issue" [K15]. For a test of the forms, a known issue is a valid outcome [C34].
+
+Item 1b's checks are "the same kind of check, fixed in item 1b's brief" [K19]. They cannot fail yet, which is right, since the record stays proposed until item 1b [SX29].
+
+### E1, blocking: the confirmation's checks are not bound
+- **The record:** "pass each part's checks, fixed before they run" [X66], citing `PL-acceptance.md`.
+- **The file:** "Nothing here is in force" [K3]; the pilot's brief "takes what it adopts, and its inspection checks each one" [K3].
+- **Why that does not bind the checks:**
+  - the brief's inspection checks that each product names a clause and a check [PX104], not that the brief kept these checks;
+  - the pilot's brief is written by the engineering lead, who is also the record's decision-maker [X4];
+  - so a check can be weakened or dropped, and the confirmation still passes.
+- **What must change, one sentence in the record or in [K3]:** section 1's checks are the record's confirmation, which the pilot's brief takes whole; changing or dropping one amends the record first, under review. Section 2 stays input.
+
+### E2, blocking for the pilot's brief, not the record: "neither" stops too little
+- **The rule:** "the brief names, for each thing the step produces, the standard's clause it applies and the check that shows it conforms, and the step's design choices are written down with their reasons. The brief's inspection refuses it otherwise" [PX96].
+- **The inspection:** "a product with neither stops the brief" [PX104].
+- **Why that is too little:**
+  - "neither" stops only a product with no clause and no check;
+  - a product that names a clause but no check still passes. That is a standard named without how it is checked, the case C-15 exists for;
+  - unwritten design choices stop nothing.
+- **What must change:** "a product missing either, or a step whose design choices are not written down, stops the brief".
+
+### Minor, in the plan and the register
+- **m9. D3's remainder.**
+  - [PX99] and [PX101] cite no clause. Candidates are [C338] and [C346] for suspect marking, and [C424] for independent readers.
+  - The register has not caught up:
+    - C-14 is still "open" [FX141];
+    - C-15 still places its check at "each review from step (d2), and by the gate's audit (f)" [FX142], though [PX104] now stops a brief before it runs;
+    - F-2 is "open" [FX145] though the cut is made.
+  - Update the dispositions when this re-check is taken.
+- **m10. Short SHAs in the plan.** [PX67] and [PX95] to [PX97] link the catalog at `blob/502b8715/`, an abbreviated SHA. The record's own convention is "a permalink pinned to the full commit" [X54]. GitHub resolves the short form, so the links open, but they should follow the convention.
+
+### The commands
+From the repository root. The output is `quotes 17 bad []`, then `defs 55 bad []`, then `words 1079`.
+
+```sh
+python3 -I - <<'PY'
+import re, subprocess
+adr = subprocess.run(["git", "show", "e6863f52:architecture/adr/0001-document-with-published-standards.md"], capture_output=True, text=True).stdout; body = adr.split("\n[RA]:")[0]
+cat = subprocess.run(["git", "show", "c0fbc345:studies/class-model/standards-catalog.md"], capture_output=True, text=True).stdout.splitlines()
+n = lambda s: re.sub(r"\s+", " ", s.replace("**", "")).strip(); k = 0; bad = []
+for i, l in enumerate(body.splitlines(), 1):
+    for m in re.finditer(r'"([^"]+)"[^"\[]{0,40}?\(?\[L(\d+)(?:–L(\d+))?\]', l):
+        k += 1; a = int(m.group(2)); t = n(" ".join(cat[a - 1:int(m.group(3) or a)]))
+        if not all(n(p.strip(" .,;")) in t for p in m.group(1).split("…") if p.strip(" .,;")): bad.append(i)
+print("quotes", k, "bad", bad); badl = []
+defs = re.findall(r"^\[([^\]]+)\]: (\S+)$", adr, re.M)
+for lab, url in defs:
+    m = re.match(r"https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/([0-9a-f]{40})/([^?#]+)(\?plain=1)?(#L(\d+)(?:-L(\d+))?)?$", url)
+    r = subprocess.run(["git", "show", f"{m.group(1)}:{m.group(2)}"], capture_output=True, text=True) if m else None
+    if not m or r.returncode or (m.group(5) and int(m.group(6) or m.group(5)) > r.stdout.count("\n")): badl.append(lab)
+print("defs", len(defs), "bad", badl); print("words", len(body.split()))
+PY
+```
+
+[AM45]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3d00b8cbfd9bd168fa4fe8a2f06f22a021af877/architecture/adr/0001-document-with-published-standards.md?plain=1#L45
+[AM46]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3d00b8cbfd9bd168fa4fe8a2f06f22a021af877/architecture/adr/0001-document-with-published-standards.md?plain=1#L46
+[AM48]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3d00b8cbfd9bd168fa4fe8a2f06f22a021af877/architecture/adr/0001-document-with-published-standards.md?plain=1#L48
+[AM69]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3d00b8cbfd9bd168fa4fe8a2f06f22a021af877/architecture/adr/0001-document-with-published-standards.md?plain=1#L69
+[C34]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/standards-catalog.md?plain=1#L34
+[CL36]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/CLAUDE.md?plain=1#L36
+[FX141]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/findings.tsv?plain=1#L141
+[FX142]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/findings.tsv?plain=1#L142
+[FX145]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/findings.tsv?plain=1#L145
+[FX146]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/findings.tsv?plain=1#L146
+[K]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1
+[K3]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L3
+[K9]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L9
+[K13]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L13
+[K14]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L14
+[K15]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L15
+[K16]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L16
+[K17]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L17
+[K18]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L18
+[K19]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L19
+[K23]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L23
+[K35]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L35
+[K39]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/studies/class-model/briefs/PL-acceptance.md?plain=1#L39
+[PX67]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L67
+[PX94]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L94
+[PX95]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L95
+[PX96]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L96
+[PX97]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L97
+[PX99]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L99
+[PX101]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L101
+[PX104]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L104
+[PX119]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L119
+[PX124]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L124
+[PX125]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L125
+[PX353]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/PLAN.md?plain=1#L353
+[SX29]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/STATE.md?plain=1#L29
+[X]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1
+[X4]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L4
+[X19]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L19
+[X44]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L44
+[X46]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L46
+[X47]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L47
+[X48]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L48
+[X54]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L54
+[X60]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L60
+[X61]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L61
+[X66]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/e6863f52a25f4837c3925a06244ae2b548655120/architecture/adr/0001-document-with-published-standards.md?plain=1#L66

@@ -44,7 +44,7 @@ Chosen option: 4, because option 3 has no form for a capability, a need or a lin
 | Capability pages | BIZBOK's capability ([L273]) and capability map ([L274]), under TOGAF's chapter 10 headings ([L266]) | The headings only: TOGAF's text was not reached ([L262], [L266]) |
 | Domain | FODA's context, entity-relationship, features and functional models and its dictionary ([L187], [L188]), each element with its source ([L197]); DDD's "domain model and its ubiquitous language per bounded context; the context map" ([L177]) | FODA has no tailoring clause. *A departure:* its architecture models ([L189]) give way to arc42's. *A choice* where the two conflict on scope ([L443]): FODA's dictionary for the class's vocabulary, each context's language for Sharrwah's design ([L158]). DDD's quotes are secondary ([L156]) |
 | Requirements | 29148's information items ([L241–L244]) | None dropped: Annex C ([L245]) was not reached ([L236]). A need is one StRS requirement, its capability its parent ([L250]), the frame's fit its attributes ([PLAN L21–L25]): *a convention*, 29148's attribute list being unreached ([L247]) |
-| Decisions | MADR 4.0.0 ([L118]) | *A departure* from MADR's definition ([L117]): the founder's decisions take the same form, so each shows its options and evidence |
+| Decisions | MADR 4.0.0 ([L118]) | *A departure* from MADR's definition ([L117]): a founder's decision is proposed in the same form and, once taken, recorded as its row in `founder-decisions.tsv` |
 | Links | 42010's correspondences ([L28]), each rule's standing recorded ([L42]): FODA's source ([L197]), 29148's trace ([L250]), a decision's affected elements ([L40]), arc42's black box ([L68]) | Suspect on a change, to child items only ([L346]); a person sets each valid or invalid ([L339]) |
 
 **Conventions where the standards are silent,** each *a choice*:
@@ -63,7 +63,7 @@ Chosen option: 4, because option 3 has no form for a capability, a need or a lin
 
 ### Confirmation
 
-Confirmed when the first capability's documents and item 1b's system-level documents are built in these forms and pass each part's checks, fixed before they run ([PL-acceptance.md](../../studies/class-model/briefs/PL-acceptance.md)), under an independent review.
+Confirmed when the first capability's documents and item 1b's system-level documents are built in these forms and pass each part's checks, fixed before they run ([PL-acceptance.md](../../studies/class-model/briefs/PL-acceptance.md)), under an independent review. Section 1 of that file is this confirmation: the pilot's brief takes its checks whole, and changing or dropping one amends this record first.
 
 ## Pros and Cons of the Options
 
