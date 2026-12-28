@@ -20,7 +20,7 @@ An unmarked sentence is a fact with its source or command. *A reading* and *an a
 | 7 | **Q** | six questions, from the documents alone | Q |
 | 8 | the coordinator | findings to [`findings.tsv`](../findings.tsv), measures to [`STATE.md`](../../../STATE.md), the report to the founder | |
 
-Each runs at `high` or above, at most four at once ([PLAN][P-effort]). The pilot's folder is `studies/class-model/pilot/DR-INV-1/`. `migration/frame` is made from `main` (in the run, from this brief's branch: [pilot-run.md](../pilot-run.md#6-departures-from-the-brief-for-the-report), section 6) and receives the design, the scripts and the tests; `pilot/DR-INV-1` is made from it. **[`studies/class-model/domain/`](../domain) is never written,** and the coordinator checks before each commit that it equals `main`'s.
+Each runs at `high` or above, at most four at once ([PLAN][P-effort]). The pilot's folder is [`studies/class-model/pilot/DR-INV-1/`](../pilot/DR-INV-1). `migration/frame` is made from `main` (in the run, from this brief's branch: [pilot-run.md](../pilot-run.md#6-departures-from-the-brief-for-the-report), section 6) and receives the design, the scripts and the tests; [`pilot/DR-INV-1`](../pilot/DR-INV-1) is made from it. **[`studies/class-model/domain/`](../domain) is never written,** and the coordinator checks before each commit that it equals `main`'s.
 
 ## 2. The record: DR-INV-1, the stock of an item at a place
 

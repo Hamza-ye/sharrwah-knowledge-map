@@ -11,7 +11,7 @@
 - Name each file you cite with its path, and its line where you cite one, then run [`python3 -I method/link_paths.py --write <your file>`](../../../method/link_paths.py) on each Markdown file you wrote: every file named must open on the web.
 - **Your final message:** what you wrote; each command you ran with its exit code; every reading you made; and anything here you could not follow, or that pushed you toward an answer.
 
-The pilot's folder is `studies/class-model/pilot/<record>/`, with `tables/` (section 2 of D), `design/` and `views/`. The coordinator's message gives you `<record>`.
+The pilot's folder is `studies/class-model/pilot/<record>/`, with [`tables/`](../pilot/DR-INV-1/tables) (section 2 of D), `design/` and `views/`. The coordinator's message gives you `<record>`.
 
 ## T, the test author
 
@@ -31,7 +31,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 
 **You read** D's sections 1 to 4, and in section 10 "Everywhere", the rows for `needs.tsv` and `searches.tsv`, "The sample" and "What else the script refuses"; your rows, the sheet the coordinator's message names; and [`studies/class-model/access/reading-guide.md`](../access/reading-guide.md) for Shopify.
 **You write** `needs.tsv`, the `need` column of `rows.tsv`, and `searches.tsv`: every column of these but the computed ones.
-- The rows of the pilot's record are restated and joined by D's section 1. Each row of another record is restated as a need of its own, in `sample/needs.tsv`, `sample/rows.tsv` and `sample/searches.tsv`, with `capability` left empty: it tests how the layers are read, and nothing else is made of it.
+- The rows of the pilot's record are restated and joined by D's section 1. Each row of another record is restated as a need of its own, in [`sample/needs.tsv`](../pilot/DR-INV-1/sample/needs.tsv), [`sample/rows.tsv`](../pilot/DR-INV-1/sample/rows.tsv) and [`sample/searches.tsv`](../pilot/DR-INV-1/sample/searches.tsv), with `capability` left empty: it tests how the layers are read, and nothing else is made of it.
 - Work through the rows in the sheet's order. After the first 10, stop and report: the coordinator measures the cost before you go on.
 - The sheet leaves out `status`, and the label of how a platform realizes an item. Don't look either up.
 

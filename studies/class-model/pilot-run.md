@@ -34,7 +34,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 
 **Where things are**
 - **This session's own branch,** the only one it may push: `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
-- **`migration/frame`:** the worktree `/home/user/sharrwah-frame` (design, scripts, tests). T and K write there. **`pilot/DR-INV-1`:** the worktree `/home/user/sharrwah-pilot`, made from `migration/frame`; A, B, M and R write there. The design and the task sheets are the same text on this branch, so that a lost machine doesn't lose them. Each worktree needs the Shopify index linked in: `extract` and `lookup.sqlite` under [`studies/class-model/access/`](access).
+- **`migration/frame`:** the worktree `/home/user/sharrwah-frame` (design, scripts, tests). T and K write there. **[`pilot/DR-INV-1`](pilot/DR-INV-1):** the worktree `/home/user/sharrwah-pilot`, made from `migration/frame`; A, B, M and R write there. The design and the task sheets are the same text on this branch, so that a lost machine doesn't lose them. Each worktree needs the Shopify index linked in: `extract` and `lookup.sqlite` under [`studies/class-model/access/`](access).
 - **A's sheet:** [`python3 -I method/pilot_select.py --sheet FILE`](../../method/pilot_select.py) writes it, 62 rows, the same each time.
 - **Mermaid:** the package at `/home/user/tools/mermaid-13.0.0` (made by `npm install mermaid@13.0.0 jsdom`; `MERMAID_DIR` names another place), its parser [`method/mermaid_parse.mjs`](../../method/mermaid_parse.mjs) on `migration/frame`.
 - **The cost:** [`python3 -I method/count_tokens.py --since 2026-12-28T22:55 TRANSCRIPT`](../../method/count_tokens.py), on the session's transcript and on each pilot agent's, in the `subagents` folder beside it. The agents' ids are in the session's task list, one task a step.
@@ -68,7 +68,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | What | What it demands | Bears on |
 | --- | --- | --- |
 | An agent's own context is compacted too, and A's 62 rows will outlast one | Each agent saves as it goes, keeps its own notes, and reads its sheet again after a compaction. A's notes hold A's calls, so B never gets them | steps 3 to 5 |
-| The pilot's branches are only on this machine, which is discarded when idle | The founder's word on pushing `migration/frame` and `pilot/DR-INV-1`: this session may push only its own branch | now |
+| The pilot's branches are only on this machine, which is discarded when idle | The founder's word on pushing `migration/frame` and [`pilot/DR-INV-1`](pilot/DR-INV-1): this session may push only its own branch | now |
 | The need Shopify meets only in some markets, VM-12.D1 | Report `region` as not tested if no need uses it, never as passed | step 8 |
 | Shopify's absences rest on a search with known misses: 2 of 20 held-out rows found in the model's words | Every partial, buildable or none shows its phrasings, in Shopify's words too | steps 3 and 5 |
 | 25 rows are spread on purpose over five kinds of cell | Kappa describes that mix, not the model: say so wherever the number appears | steps 4 and 8 |
