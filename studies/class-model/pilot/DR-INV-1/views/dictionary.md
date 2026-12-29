@@ -2,12 +2,12 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 102 links it shows, 102 are not yet reviewed.
+Of the 103 links it shows, 102 are not yet reviewed.
 
 ## buyer (DT-15)
 
 - Context: CTX-1, Stock
-- Definition: Whoever buys from the store, or comes to it to buy. The nearest record holds "Information about a customer of the shop"; one who has not bought or signed in may have no record.
+- Definition: Whoever buys from the store, or comes to it to buy: ours. The nearest record holds "Information about a customer of the shop"; one who has not bought or signed in may have none, a reading (DRF-ORD-34: at Shopify, no customer on a guest's order).
 - Shopify calls it: customer
 - Salla calls it: customer
 - Zid calls it: customer
@@ -16,18 +16,10 @@ Of the 102 links it shows, 102 are not yet reviewed.
 - Source: [`shopify Customer`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)
 - Used by: DN-INV-1, DN-INV-6, DN-INV-8, DN-INV-19, DN-INV-20, DN-INV-21
 
-## gone (DT-9)
-
-- Context: CTX-1, Stock
-- Definition: The needs' other word for run out, said also of one place. "Fires when a product or variant stock level is zero at a location."
-- BigCommerce calls it: out of stock
-- Source: [`bigcommerce Fires when a product or variant stock level is zero at a location.`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7b7cc6cf86694e37ea917bc175c2eaf123456eb4/evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/089-docs.bigcommerce.com/text.txt#L69)
-- Used by: DN-INV-14, DN-INV-21
-
 ## item (DT-1)
 
 - Context: CTX-1, Stock
-- Definition: What the store sells and can keep stock of by itself: a product, or one of its variants. "All product variants whose inventories are tracked by variant are inventory items." A product without variants stands for itself.
+- Definition: What the store sells and can keep stock of by itself: a product, or one of its variants. "All product variants whose inventories are tracked by variant are inventory items." The same source has a product without variants stand for itself. That the word also covers what is sold and not counted is ours.
 - Shopify calls it: inventory item
 - Salla calls it: product, or product variant
 - Zid calls it: product, or product variant
@@ -39,7 +31,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## limit (DT-11)
 
 - Context: CTX-1, Stock
-- Definition: The number of units at which an item starts to count as low, or as gone. "The inventory threshold or buffer limit set for the product at this branch." This source names it safety stock, a name others give to units kept back and not to a limit (DRF-INV-21).
+- Definition: The number of units at which an item starts to count as low, or as run out. "The inventory threshold or buffer limit set for the product at this branch." This source names it safety stock, a name others give to units kept back and not to a limit (DRF-INV-21).
 - Salla calls it: safety stock
 - WooCommerce calls it: threshold
 - BigCommerce calls it: low-stock value, or warning level
@@ -49,7 +41,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## low (DT-10)
 
 - Context: CTX-1, Stock
-- Definition: An item is low when so few units are left that more should be got, by a limit someone has set. "Fires when a product or variant stock level is lower or equal to the low-stock value at a location."
+- Definition: An item is low when no more units of it are left than a limit someone has set. "Fires when a product or variant stock level is lower or equal to the low-stock value at a location." That the limit marks the time to get more is ours.
 - Shopify calls it: low stock
 - Salla calls it: low quantity
 - WooCommerce calls it: low stock
@@ -60,18 +52,18 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## merchant (DT-16)
 
 - Context: CTX-1, Stock
-- Definition: Whoever sells through the store. "Products are the goods and services that merchants offer to customers."
+- Definition: Whoever sells through the store: ours, read from the source, which defines the product and not the merchant. "Products are the goods and services that merchants offer to customers."
 - Shopify calls it: merchant
 - Salla calls it: merchant
 - Zid calls it: merchant
 - BigCommerce calls it: merchant
 - Source: [`shopify Product`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)
-- Used by: DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-5, DN-INV-6, DN-INV-7, DN-INV-9, DN-INV-10, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-16, DN-INV-17, DN-INV-18, DN-INV-19, DN-INV-20
+- Used by: DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-5, DN-INV-6, DN-INV-7, DN-INV-9, DN-INV-10, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-15, DN-INV-16, DN-INV-17, DN-INV-18, DN-INV-19, DN-INV-20, DN-INV-22
 
 ## online (DT-21)
 
 - Context: CTX-1, Stock
-- Definition: Through the store's web shop and the online channels that sell for it, not in person. "Preventing a location from fulfilling online orders removes any inventory assigned to the location from a product's online quantity."
+- Definition: Through the store's web shop and the online channels that sell for it. "Preventing a location from fulfilling online orders removes any inventory assigned to the location from a product's online quantity." The same page names the Online Store and Facebook Shop as such channels, and sets them against in-person sales. The first sentence is ours.
 - Shopify calls it: online
 - Source: [`shopify Preventing a location from fulfilling online orders removes any inventory assigned to the location from a product's online quantity.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/fulfillment.md?plain=1#L103)
 - Used by: DN-INV-18
@@ -79,7 +71,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## order (DT-12)
 
 - Context: CTX-1, Stock
-- Definition: What a buyer asks to buy from the store at one time. The record "represents a customer's request to purchase one or more products from a store".
+- Definition: What a buyer asks to buy from the store, kept as one record. The record "represents a customer's request to purchase one or more products from a store".
 - Shopify calls it: order
 - Salla calls it: order
 - Zid calls it: order
@@ -108,7 +100,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## paid (DT-13)
 
 - Context: CTX-1, Stock
-- Definition: Said of an order whose money the merchant has, or that was marked so. "Payment was automatically or manually captured, or the order was marked as paid."
+- Definition: Said of an order whose payment was taken, or that was marked so. "Payment was automatically or manually captured, or the order was marked as paid." It doesn't say that the merchant has the money, which comes with a payout (DR-PAY-3).
 - Shopify calls it: paid
 - Salla calls it: paid
 - Zid calls it: paid
@@ -119,12 +111,12 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## payment (DT-14)
 
 - Context: CTX-1, Stock
-- Definition: The money for an order, on its way to the merchant. It is awaited while the order stands as pending: "Orders have this status when the payment provider needs time to complete the payment, or when manual payment methods are being used."
+- Definition: What a buyer pays for an order. That sentence is ours: the source is of the record, "a payment transaction that's associated with an order", and names among its kinds "a customer paying for a purchase". A payment is awaited until it is taken or marked so (DT-13): a reading.
 - Shopify calls it: payment
 - Salla calls it: payment
 - Zid calls it: payment
 - WooCommerce calls it: payment
-- Source: [`shopify OrderDisplayFinancialStatus.PENDING`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl)
+- Source: [`shopify OrderTransaction`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl)
 - Used by: DN-INV-15
 
 ## place (DT-3)
@@ -152,13 +144,13 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## run out (DT-8)
 
 - Context: CTX-1, Stock
-- Definition: An item has run out when no unit of it is left to sell. "An item is out of stock when inventory is tracked and the inventory level is at zero or below." Some platforms say so already at a limit above zero (DRR-INV-2).
+- Definition: An item has run out when no unit of it is left to sell. "An item is out of stock when inventory is tracked and the inventory level is at zero or below." So an item whose units aren't counted never does. It is said also of the item at one place, when none is left there (DRE-INV-4); and, by a limit set above zero, while a few are still left (DRR-INV-2).
 - Shopify calls it: out of stock
 - Salla calls it: out of stock
 - WooCommerce calls it: out of stock
 - BigCommerce calls it: out of stock
 - Source: [`shopify An item is out of stock when inventory is tracked and the inventory level is at zero or below.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/selling-when-out-of-stock.md?plain=1#L3)
-- Used by: DN-INV-6, DN-INV-7, DN-INV-8, DN-INV-12, DN-INV-19
+- Used by: DN-INV-6, DN-INV-7, DN-INV-8, DN-INV-12, DN-INV-14, DN-INV-19, DN-INV-21
 
 ## staff (DT-17)
 
@@ -173,7 +165,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## stock (DT-4)
 
 - Context: CTX-1, Stock
-- Definition: The units of an item that a place holds. "The quantities of an inventory item at a specific location."
+- Definition: The units of an item that a place holds. "The quantities of an inventory item at a specific location." Where a platform names no place, the units of the item that the store holds: ours (DRF-INV-4).
 - Shopify calls it: inventory, or inventory level
 - Salla calls it: inventory
 - Zid calls it: stock
@@ -185,7 +177,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## stocks (DT-5)
 
 - Context: CTX-1, Stock
-- Definition: A place stocks an item when it is one the item is kept and sold from, whether or not any unit is there now. "A product is only sellable and fulfillable from locations where it's active."
+- Definition: A place stocks an item when the item can be sold and sent from there. "A product is only sellable and fulfillable from locations where it's active." It says nothing of the units there: "Inventory quantities can be tracked and adjusted at any location, regardless of whether the product is active for fulfillment at that location."
 - Shopify calls it: is active at the location
 - Source: [`shopify A product is only sellable and fulfillable from locations where it's active.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/multi-managed-inventory.md?plain=1#L22)
 - Used by: DN-INV-5
@@ -193,7 +185,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## store (DT-18)
 
 - Context: CTX-1, Stock
-- Definition: The merchant's business on the platform, with its items, places and orders. Its record "Includes core business details like the shop name, contact emails, billing address, and currency settings."
+- Definition: The merchant's business on the platform. Its record "Includes core business details like the shop name, contact emails, billing address, and currency settings." That its items, places and orders belong to it is ours.
 - Shopify calls it: shop, or store
 - Salla calls it: store
 - Zid calls it: store
@@ -204,7 +196,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## total (DT-7)
 
 - Context: CTX-1, Stock
-- Definition: The one quantity a platform gives for the whole item, over every place. "The total sellable quantity of the variant."
+- Definition: The one quantity a platform gives for a whole item. "The total sellable quantity of the variant." The source doesn't say which places it covers. That it is the sum over them is stated on another screen of the same platform (the evidence of DN-INV-22), and is a reading for any other. It is not the quantity Salla names total, which stands beside its available one (DRF-INV-3).
 - Shopify calls it: inventory quantity
 - Salla calls it: quantity, or stock quantity
 - Zid calls it: quantity
@@ -216,8 +208,7 @@ Of the 102 links it shows, 102 are not yet reviewed.
 ## unit (DT-2)
 
 - Context: CTX-1, Stock
-- Definition: One piece of an item, the thing that is counted. "inventory refers to the total number of units that you have at a location"
-- Salla calls it: item
+- Definition: One piece of an item. The source counts by it and doesn't define it, so this sentence is ours: "inventory refers to the total number of units that you have at a location"
 - Source: [`shopify inventory refers to the total number of units that you have at a location`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/fundamentals/inventory-states.md?plain=1#L49)
 - Used by: DN-INV-1, DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-9, DN-INV-10, DN-INV-13, DN-INV-15, DN-INV-20
 

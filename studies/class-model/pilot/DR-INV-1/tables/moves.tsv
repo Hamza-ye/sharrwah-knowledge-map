@@ -1,4 +1,6 @@
 event	platform	from_state	to_state	basis	question
+DRE-INV-2	shopify	before creation	not stated	stated	Is the item in or out of stock when it is connected? Its first quantities can be given with it, and are zero where none is. And where the item was disconnected before and its level was kept, is it only switched on again?
+DRE-INV-2	shopify	not stated	not stated	stated	What becomes of the level when the item is disconnected? The platform's changelog of April 2026 says that a deactivated level keeps its quantities and can still be read and adjusted; the description of the call that deactivates it says that the quantities are removed. Neither names this event.
 DRE-INV-4	shopify	DRS-INV-1	DRS-INV-2	by rule	
 DRE-INV-4	bigcommerce	DRS-INV-1	DRS-INV-2	by rule	The event is of one location, while the state is said of the item. Is an item out of stock at one place while another still has it?
 DRE-INV-5	shopify	DRS-INV-2	DRS-INV-1	by rule	

@@ -54,11 +54,12 @@ def starts():
 
 def files():
     found = {}
+    copies = tuple(os.path.dirname(f) + "/" for f in glob.glob(f"{SCRATCH}/*/*/PLAN.md"))   # whole copies of the repository
     for a in AGENTS:
         for f in glob.glob(f"{SCRATCH}/{a}/**/*", recursive=True):
             if a.startswith("audit") and not os.path.basename(f).startswith("report"):
                 continue   # slices of the transcript: large, and no one's notes
-            if os.path.isfile(f) and not os.path.islink(f) and not any(s in f for s in SKIP) and os.path.getsize(f) < 2_000_000:
+            if os.path.isfile(f) and not os.path.islink(f) and not f.startswith(copies or "\0") and not any(s in f for s in SKIP) and os.path.getsize(f) < 2_000_000:
                 found[os.path.relpath(f, SCRATCH)] = open(f, "rb").read()
     for f in glob.glob(f"{SCRATCH}/links-*.tsv") + [f"{SCRATCH}/sheet-A.tsv", f"{SCRATCH}/pr.md"]:
         if os.path.exists(f):
@@ -78,6 +79,9 @@ def main():
             i = tarfile.TarInfo(name)
             i.size, i.mode = len(data), 0o644
             t.addfile(i, io.BytesIO(data))
+    if len(buf.getvalue()) > 20_000_000:      # GitHub refuses 100 MB, and notes are a few
+        print("checkpoint: REFUSED, the archive is", len(buf.getvalue()) // 1_000_000, "MB: a role's folder holds more than notes")
+        return 1
     open(f"{P}/{OUT}", "wb").write(buf.getvalue())
     git("add", "-A", "studies/class-model/pilot")
     # A file that now exists makes its name, in the documents that mention it, a link the gate asks for.
