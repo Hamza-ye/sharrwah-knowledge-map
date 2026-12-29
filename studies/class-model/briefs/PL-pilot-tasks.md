@@ -15,7 +15,7 @@ The pilot's folder is `studies/class-model/pilot/<record>/`, with [`tables/`](..
 
 ## T, the test author
 
-**Before any code exists.** From D alone, write `method/test_needs_model.py` and `method/test_needs_views.py` on fixtures you build: two or three small records with their needs, links and one decision.
+**Before any code exists.** From D alone, write [`method/test_needs_model.py`](../../../method/test_needs_model.py) and [`method/test_needs_views.py`](../../../method/test_needs_views.py) on fixtures you build: two or three small records with their needs, links and one decision.
 - For each M check of D's section 9: one case that must pass, one that must fail, and one with nothing to test, which must print "not tested".
 - For suspect links: change a key, a row, a need, a term and a record in turn, each with its expected set written by hand; and the chain of D's section 7, once where the reader finds the row still right and once where the row is corrected.
 - For the ranking: two candidates that reach different numbers of records, whose ids are in the other order.
@@ -25,7 +25,7 @@ If D doesn't fix something you need, say so and stop at that test. Don't choose 
 
 ## K, the code author
 
-Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, until T's tests pass. You never edit a test. If you think one is wrong, say why, and the coordinator settles it with T.
+Write [`method/needs_model.py`](../../../method/needs_model.py) and [`method/needs_views.py`](../../../method/needs_views.py) to D's section 8, until T's tests pass. You never edit a test. If you think one is wrong, say why, and the coordinator settles it with T.
 
 ## A, the first reader
 
@@ -45,7 +45,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## M, the modeller
 
 **You read** D whole, A's tables, and the record's rows and `notes.md`.
-**You write** `target` and `move_of` in `rows.tsv`; the braces around the terms in the needs' statements, changing no word; [`moves.tsv`](../pilot/DR-INV-1/tables/moves.tsv); `terms.tsv`; the files of [`design/`](../pilot/DR-INV-1/design).
+**You write** `target` and `move_of` in `rows.tsv`; the braces around the terms in the needs' statements, changing no word; `moves.tsv`; `terms.tsv`; the files of `design/`.
 - **The fields that point at this record** are for you to find, across every record's relation fields. A word search is not enough: read each relation field's shape.
 - **The decision.** A candidate is a need that has a row whose meanings differ or conflict, or that Shopify doesn't meet in full, and whose answer "changes a record's shape or states, whether a module exists, or a binding time" ([PLAN][P-filter]). List every need you leave out, with your reason. `needs_model.py rank` orders the rest, and you write the first as [`design/decision-1.md`](../pilot/DR-INV-1/design/decision-1.md), in MADR 4.0.0's sections, status proposed.
   - Say what it affects, by id; whether it can be reversed; and, if it can wait, the boundary that contains it and what reopens it ([C-4][F-C4]).
