@@ -45,3 +45,16 @@ A, the record's first half (18 rows), 29 Dec 00:32 UTC	R2 nearly forces a need r
 A, the record's first half (18 rows), 29 Dec 00:32 UTC	DN-INV-23 is not known: what Salla's allow_negative_quantities lets happen, and who sets it	open	a question that closes the record's documents; the reviewer checks that the sources leave it open
 A, the record's first half (18 rows), 29 Dec 00:32 UTC	DN-ORD-1, 2 and 3 are Not shown; DN-ORD-4's region corrected	taken	the tables, by the settled rules
 A, the record's first half (18 rows), 29 Dec 00:32 UTC	Sixteen readings, each marked	open	the reviewer
+K, the two scripts, 29 Dec 00:40 UTC	Section 4 tries "by market" first, and N5 refuses only "common" for a market's need; a test's made-up need has a market scope and "by the merchant"	open	the coordinator checks the pilot's needs for it before step 5; the test and N5 are tightened with the next change to the tests
+K, the two scripts, 29 Dec 00:40 UTC	A platform whose cell is buildable or none keeps the unmet part unread, never a candidate gap	taken	as D section 3 says: such a cell comes with no new search, so it isn't shown that the platform lacks the part
+K, the two scripts, 29 Dec 00:40 UTC	Another platform's key in a need's own evidence had no rule to link by	taken	K links it by the rule evidence; the reviewer judges those links like any other
+K, the two scripts, 29 Dec 00:40 UTC	A move's basis, question or outside end is in no version, so changing one marks nothing	open	a limit of the change tracking: named in the report, and settled before any migration
+K, the two scripts, 29 Dec 00:40 UTC	rank: the need that holds the record's own row reaches everything on the record, so it tends to come first	open	the modeller is told to say whether the first place rests on that; the reviewer judges it
+K, the two scripts, 29 Dec 00:40 UTC	A computed value written by hand is refused only where it differs from the recomputed one	taken	that is all the rule needs
+K, the two scripts, 29 Dec 00:40 UTC	verdict refuses a link whose ends changed since compute, and no test covers it	open	a test at the next change to the tests
+K, the two scripts, 29 Dec 00:40 UTC	The check doesn't test that a region carries the platform's own country list	open	the reviewer reads it by hand; only DN-ORD-4 has a region so far
+K, the two scripts, 29 Dec 00:40 UTC	Every cardinality in the entity diagram is drawn as many, since the model states none	open	the cold reader may be misled: the page says so, and the report names it
+K, the two scripts, 29 Dec 00:40 UTC	A key into a JSON file opens the file, not the line	taken	a pointer has no line; observed-sh's items files among them
+K, the two scripts, 29 Dec 00:40 UTC	K's other readings of the checks (N1, N3, D1, D2, L1, kappa, the pages' empty headings)	taken	read against D sections 7 to 10: none differs from them
+K, the two scripts, 29 Dec 00:40 UTC	method/README.md has no line for the scripts and their tests	taken	added on migration/frame
+K, the two scripts, 29 Dec 00:40 UTC	The first run on the readers' own tables: one wrong form, an app's name in the layer's place (DN-INV-8)	taken	the coordinator's kit had allowed it: kit and cell corrected, D section 3 says it

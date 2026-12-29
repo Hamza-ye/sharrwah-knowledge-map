@@ -34,7 +34,7 @@ All are tab-separated, in one folder. The model's own tables are read where they
 
 ## 3. The fit
 
-**A platform's cell:** `<layer> | <degree> | <row ids>`. The degree is `full`, `partial`, `none` or `not read`. Buildable and none are always degree `none`. A cell with no layer is `- | not read | -`. That is refused for Shopify; for another platform it is allowed, always shown, and never taken as an absence.
+**A platform's cell:** `<layer> | <degree> | <row ids>`. The degree is `full`, `partial`, `none` or `not read`. Buildable and none are always degree `none`. The layer is one of the table's five words as they stand (`extension it names | full | DRF-ORD-532`); the app's own name goes in `reason`. A cell with no layer is `- | not read | -`. That is refused for Shopify; for another platform it is allowed, always shown, and never taken as an absence.
 
 **The layers, tried in this order.** Take the first that meets the need in full. Where none does, take the one that meets most of it, and the degree is partial (**R3**).
 
