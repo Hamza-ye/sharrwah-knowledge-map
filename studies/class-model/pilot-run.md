@@ -26,8 +26,8 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | 1, T | done | Three rounds. Every settlement in the design closes T's points; 103 of 103 deliberate faults caught; both test files fail for want of the scripts, as they must. The tests are in the save, not yet committed on `migration/frame` | 10.4 |
 | 2, K | done, 00:40 UTC | Both scripts written, and both test files pass; no test changed. The full suite passed on `migration/frame`, and it is pushed. Run on the readers' tables as they stood, the check named the rows still to place and one wrong form, which came from the coordinator's own kit | 3.8 |
 | 3, A | done, 00:52 UTC | 46 needs and two lines of another kind; Shopify meets 39 in full and 7 in part. The later 52 rows took 206 thousand tokens each. The first ten: 610 thousand tokens a row, against a stop at 200 thousand: 0.8 million to start, about 1.9 on evidence, about 3.4 on writing the tables while carrying everything read | 6.1, then 10.7 |
-| 4, B and M | running since 00:58 UTC | | |
-| 5, R | waits for step 4 | | |
+| 4, B and M | done, 01:12 UTC | Kappa 0.83 on 46 needs (95% interval 0.68 to 0.97), against a threshold of 0.61: the readers agree on the layer of 41. By record and sample 20 of 22 and 21 of 24; the first ten rows 9 of 9, those read by stages 32 of 37. They differ on DN-INV-8, DN-INV-17, DN-CAT-1, DN-PAY-4 and DN-ORD-11. The model: 465 links, 4 moves, 21 terms, 3 contexts, one decision; 13 checks pass, and 2 wait for the reviewer | 9.1 and 3.5 |
+| 5, R | running since 01:08 UTC | | |
 | 6, corrections | | | |
 | 7, Q | | | |
 | 8, the outcome | | | |
@@ -46,7 +46,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 
 - **Before the second reader started,** the examples in the design's test were replaced: seven of them were needs of this pilot.
 
-**Next:** step 4, running since 00:55 UTC: two blind readers, half of the needs each (section 6), and the modeller. They run the two scripts from `/home/user/sharrwah-frame`; that branch is merged into the pilot's once, at the end. Then the two halves are joined, `kappa` is run, and the reviewer starts.
+**Next:** step 5: two reviewers at once, one on the needs and their fit, one on the model. The second reader found two partial fits met in full, so by the brief (section 5) all seven are read again, by the first of them. Each opens the readers' own questions only after writing its refusals. Then the coordinator enters their verdicts on the links as given, and step 6 corrects.
 
 **Where things are**
 - **What this session may push:** its own branch, below, and since the founder's word of 28 December, 23:50 UTC, the pilot's two; no other. **Its own branch:** `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
@@ -121,6 +121,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 - **The design's sections 3 and 4 were settled further after A's first ten rows,** before the second reader sees them: what separates core from configuration, extension points, countries not stated, a `Not shown:` mark; and again after its last rows, when three readers had found that a need's wording could decide its layer: the test now turns on what the value says, and the first reader went over all 46 needs by it. So kappa tests the settled words, not those the inspection cleared.
 - **A's rows are read by more than one reader, and by record, not in the sheet's order,** for the cost and so that rows of one record can share needs.
 - **The second reader is two agents,** 23 needs each in the drawn order, for the cost: a context half as long is sent again on each turn. Kappa is computed on the two files joined, and each half's agreement is reported too.
+- **The reviewer is two agents:** the needs with their fit, and the model with the decision. Each has a list of the readers' open questions, without an expected answer, which it opens after its own refusals are written; what it finds after is marked.
 - **M starts beside B,** on the first reader's tables, as the brief has it; the scripts run from `migration/frame`'s worktree until the branches are merged at the end.
 - **The limits were raised by the founder** on 29 December: 300 thousand a row and 155 million, from 200 and 115.
 - **Added to each agent's starting message:** where Mermaid is installed, and to save as it goes and read its sheet again after a compaction.
