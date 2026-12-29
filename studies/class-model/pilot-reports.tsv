@@ -36,3 +36,12 @@ loss after the fourth compaction, 28 Dec 23:54 UTC	The link script sees committe
 loss after the fourth compaction, 28 Dec 23:54 UTC	work/ linked to another folder	taken	pilot-run.md section 6; the script no longer links it
 loss after the fourth compaction, 28 Dec 23:54 UTC	The hour of the first report on links	taken	pilot-run.md section 4
 loss after the fourth compaction, 28 Dec 23:54 UTC	F-9 dropped the measure of quotes on the lines opened	taken	findings.tsv F-9, put back
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	A platform with some rows absent and the rest not held fits neither rule for its cell	taken	DR-needs-design.md section 3: not read; K told
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	A choice made item by item fits both core and configuration	taken	DR-needs-design.md section 3: core where the need is the choice, configuration where it is what follows
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	DN-INV-8: Shopify's fit rests on the help center's stated payment limit against App Store listings that state none; the layers' order pulls to configuration, the evidence rule to an extension	open	the reviewer looks at it first; the second reader fits it blind
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	unmet_kind has only part and region, and this limit is by payment method	taken	part, as D's words allow: it is a part of the need
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	No one owned the braces around terms	taken	DR-needs-design.md section 6 and the modeller's sheet: the modeller adds them
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	R2 nearly forces a need reworded so that an event can sit under it (DRE-INV-3)	open	the reviewer judges DN-INV-11's wording under N2
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	DN-INV-23 is not known: what Salla's allow_negative_quantities lets happen, and who sets it	open	a question that closes the record's documents; the reviewer checks that the sources leave it open
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	DN-ORD-1, 2 and 3 are Not shown; DN-ORD-4's region corrected	taken	the tables, by the settled rules
+A, the record's first half (18 rows), 29 Dec 00:32 UTC	Sixteen readings, each marked	open	the reviewer

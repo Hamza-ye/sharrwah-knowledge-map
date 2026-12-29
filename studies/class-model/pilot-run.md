@@ -39,7 +39,9 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 - **What can't be harmed:** the pilot runs on its own branches and never writes the model's tables.
 - **Batches:** first the record's own 36 rows left, worded and joined together, since they share needs, then fitted in two halves with the cost measured after the first; then the 16 of other records.
 
-**Next:** measure the first half; K's code against T's tests, at the same time.
+- **The first half, measured (00:32 UTC):** 18 rows fitted, and the other 18 worded and placed, for 3.8 million tokens in 15 turns: 211 thousand a row, under the limit of 300. Not thinner than the first ten, by count: new keys a need 2.2 against 1.2, 46 searches against about 30, 94 files opened against 58. The reader's context ended near its limit (360 thousand), so a fresh reader takes the other half from its drafts and notes.
+
+**Next:** the record's second half and the 16 rows of other records, by two fresh readers at once; K's code against T's tests. Then the tables are written together, the scripts' checks run on them, and step 4 starts.
 
 **Where things are**
 - **What this session may push:** its own branch, below, and since the founder's word of 28 December, 23:50 UTC, the pilot's two; no other. **Its own branch:** `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
