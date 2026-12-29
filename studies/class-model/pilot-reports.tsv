@@ -1,0 +1,38 @@
+report	point	disposition	where, or what it demands
+T, third report, 28 Dec 23:58 UTC	All seven settlements of the second report hold	taken	DR-needs-design.md sections 7, 8 and 10
+T, third report, 28 Dec 23:58 UTC	103 of 103 planted faults caught; both test files fail in the repository until the code exists	taken	pilot-run.md section 2; the tests on migration/frame, not pushed before the code
+T, third report, 28 Dec 23:58 UTC	rank: whether an unsearched need that is ranked for its meanings, or left out by design/left_out.tsv, is also named on the "not searched" line	open	settle in section 10 before K starts: read literally it is, and that is what is meant
+T, third report, 28 Dec 23:58 UTC	dependents.tsv: the form of path, and whether the script checks it	open	settle in section 10 before K starts: ids joined by " > ", read by the reviewer, not checked
+T, third report, 28 Dec 23:58 UTC	K must not see the stub	taken	pilot-run.md section 2, Next; K gets only the frame's worktree and its own scratch folder
+A, first 10 rows, 28 Dec 23:56 UTC	610 thousand tokens a row, against a stop at 200 thousand	open	the founder's word on going on; findings.tsv F-12
+A, first 10 rows, 28 Dec 23:56 UTC	Core or configuration: does filling in a record, or a setting on by default, count as core?	open	settle in section 3 before A goes on and before B reads it, as a departure for the report: the likeliest place for two readers to differ
+A, first 10 rows, 28 Dec 23:56 UTC	An extension point comes out "buildable | none" at the platform that has it, so it can't stand among those that meet the unmet part	open	settle in section 3: by the definition the platform meets it only as buildable; say where the difference is shown instead
+A, first 10 rows, 28 Dec 23:56 UTC	May a cell name a row outside the need?	open	settle in section 3: yes where that row holds the key, since evidence refuses a key already held
+A, first 10 rows, 28 Dec 23:56 UTC	region: a platform whose row names no country is named among those that meet the missing region	open	settle in section 3: named only where a source shows the region, else the cell says so
+A, first 10 rows, 28 Dec 23:56 UTC	common works as a default: no value says "not shown"	open	settle in section 4, or accept it as marked readings; count how many needs rest on it
+A, first 10 rows, 28 Dec 23:56 UTC	A cell can print "not read" though another row of the model holds the item	open	look at DN-INV-1 and WooCommerce's Hold stock (CM-INV-008) when DRF-INV-9 is reached
+A, first 10 rows, 28 Dec 23:56 UTC	Whether a platform's own fixed rule counts as "the merchant's own rules"	dropped	one need's wording, not the design; A noted it in the reason
+A, first 10 rows, 28 Dec 23:56 UTC	The sheet is silent on target	dropped	target is M's column, by M's sheet; tell A so
+A, first 10 rows, 28 Dec 23:56 UTC	A saw DR-INV-1's own status (established) by printing its line	taken	pilot-run.md section 6; the status says nothing of a layer, and A set it aside
+A, first 10 rows, 28 Dec 23:56 UTC	The work/ folder and staged tables appeared while A worked	taken	the save, pilot-run.md section 2; A didn't open them. Every later start message names work/
+A, first 10 rows, 28 Dec 23:56 UTC	Three partial fits took more than half the evidence work; a full fit is cheap	taken	findings.tsv F-12: the migration's estimate counts non-full fits, not rows
+A, first 10 rows, 28 Dec 23:56 UTC	Ten readings, each marked	open	R judges them; two bear on a fit: DN-INV-1 core, not configuration; DN-EXT-1 worded "see which apps are in use"
+links reader, fourth sheet, 28 Dec 23:51 UTC	6 of 150 fresh links into the evidence repositories open the wrong file	taken	corrected with their siblings on the same lines; findings.tsv F-9
+links reader, fourth sheet, 28 Dec 23:51 UTC	1,065 links open another version than the commit the document names; in 53 the cited line differs	taken	978 pinned to the commit named; 87 left, in lines or headers that name more than one
+links reader, fourth sheet, 28 Dec 23:51 UTC	A bare name takes its folder from the bullet above	open	findings.tsv F-9: the rate left, about 4 in 100 of these links; a writer gives the path
+loss after the fourth compaction, 28 Dec 23:54 UTC	22 of 69 items lost or wrong; the rate did not fall	taken	findings.tsv VM-4; pilot-run.md, How it is kept, and section 4
+loss after the fourth compaction, 28 Dec 23:54 UTC	Hidden files are one link from the agents' files	taken	pilot-run.md section 5; T and A searched: neither opened one
+loss after the fourth compaction, 28 Dec 23:54 UTC	T judged settlements it had partly proposed	taken	pilot-run.md section 4
+loss after the fourth compaction, 28 Dec 23:54 UTC	Agents are shown the founder's message	taken	pilot-run.md section 5
+loss after the fourth compaction, 28 Dec 23:54 UTC	The model's home named as capability-map	taken	STATE.md, three places
+loss after the fourth compaction, 28 Dec 23:54 UTC	The session-start hook still prescribed	taken	reports/method-assessment.md, marked superseded in both places
+loss after the fourth compaction, 28 Dec 23:54 UTC	CLAUDE.md's compaction rule reaches the agents	taken	pilot-run.md section 2, How agents are started
+loss after the fourth compaction, 28 Dec 23:54 UTC	Start-up reading is about 48,000 words, of which about 4,500 carried nearly every answer	taken	findings.tsv F-11
+loss after the fourth compaction, 28 Dec 23:54 UTC	STATE.md's count of findings	taken	STATE.md, counted again on 29 December
+loss after the fourth compaction, 28 Dec 23:54 UTC	Corrections given to the founder still "to correct"	taken	pilot-run.md section 4
+loss after the fourth compaction, 28 Dec 23:54 UTC	Extra readers undercounted	taken	pilot-run.md section 6
+loss after the fourth compaction, 28 Dec 23:54 UTC	The gate's and the suite's times	taken	PLAN.md section 11
+loss after the fourth compaction, 28 Dec 23:54 UTC	The link script sees committed or added files only	taken	pilot-run.md section 5
+loss after the fourth compaction, 28 Dec 23:54 UTC	work/ linked to another folder	taken	pilot-run.md section 6; the script no longer links it
+loss after the fourth compaction, 28 Dec 23:54 UTC	The hour of the first report on links	taken	pilot-run.md section 4
+loss after the fourth compaction, 28 Dec 23:54 UTC	F-9 dropped the measure of quotes on the lines opened	taken	findings.tsv F-9, put back

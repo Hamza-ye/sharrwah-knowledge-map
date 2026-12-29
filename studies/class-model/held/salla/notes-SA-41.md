@@ -32,7 +32,7 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 - SA-39's and SA-40's notes, with the coordinator's checks, and their placements;
 - the rulings, with their last section;
 - the evidence map, and B-extent's "Cells and evidence" and conventions;
-- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), and the register's rows for the two structures;
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md), and the register's rows for the two structures;
 - the selection rows and `show --meta`;
 - both structures' `source.json` and `meta.json`, and the concern map's citations of the FAQ (SA-S-5107 to SA-S-5113, SA-S-5131, SA-S-5137) and of the portal's navigation (SA-S-1945, the Help Center's Partners Resources);
 - the cells of every lead, and of every capability the entries' words name;
@@ -129,7 +129,7 @@ Subsections have no entries of their own. Their titles are in their section's en
   - the subsection 'Get paid for Private Apps with Salla' holds the same link twice (articles 629223846 and 1486630979); only the first has an entry (44);
   - the subsections 'How to customise Themes for Salla stores' and 'How to create and update Private Apps' hold no article, so they have no entry (30, 43 place them).
 - **Duplicates:** the Ready Stores question 'Can I edit the store after purchase?' is held twice (articles 10 and 11, entries 20 and 21), with answers that differ by one comma. One line places both.
-- **Salla's numbers recur** (observed-sa's [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md)):
+- **Salla's numbers recur** (observed-sa's [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md)):
   - the subsections of the section Get Started carry the FAQ's category ids: 2080834032 (Influencers Service Information), 318898285 (Influencers Services Listing) and 1176306442 (Ready Stores);
   - the resource Influencers Support's id, 1731593753, is the section Blogs' id too.
 

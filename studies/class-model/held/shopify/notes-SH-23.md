@@ -14,7 +14,7 @@ No earlier batch had placed these structures, so `held_entries.py earlier` found
 
 ### The checkout editor's page picker (R23.1 to R23.3)
 
-The picker is the dialog of the editor at `settings/checkout/editor/profiles/9408086312` on capture-plus (run [`20261004T111454Z-journey-theme-editor`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T111454Z-journey-theme-editor), step 20; [`steps/020.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T111454Z-journey-theme-editor/steps/020.aria.yaml#L207-L228), lines 207 to 228). It lists three headings, each over a list of buttons, then a last list with Online store theme. CM-CHK-003 is the editor (its route `checkout-accounts-editor`), and its note sends 'customer accounts themselves' to CM-CUS-010.
+The picker is the dialog of the editor at `settings/checkout/editor/profiles/9408086312` on capture-plus (run [`20261004T111454Z-journey-theme-editor`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T111454Z-journey-theme-editor), step 20; [`steps/020.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T111454Z-journey-theme-editor/steps/020.aria.yaml#L207-L228), lines 207 to 228). It lists three headings, each over a list of buttons, then a last list with Online store theme. CM-CHK-003 is the editor (its route `checkout-accounts-editor`), and its note sends 'customer accounts themselves' to CM-CUS-010.
 
 - **R23.1. A page the picker offers is the editor's own page for it:** CM-CHK-003 `core`, a part of the editor (rule 3). That covers Checkout, Thank you, Sign-in, Orders, Order status and Profile.
 - **R23.2. A heading is a container (M-13), on the capability its title names.**
@@ -29,7 +29,7 @@ The lines take no scope. The picker is held on one store, and its source states 
 ### The collaborator request's sections (R23.4)
 
 **R23.4. A section's checkbox is a section of the admin that a collaborator asks for.**
-- **What an entry is:** each entry is one section's own checkbox, unlabelled (`data-node-id` `<section>_group`). Its section's permissions name it as their `data-parent-id`. Its title and count are in the mark before it ('Orders 0/19', `items.jsonl`). The form is the Dev Dashboard's Request access ([`dev.shopify.com/dashboard/239421532/stores/collaborations/new`](https://dev.shopify.com/dashboard/239421532/stores/collaborations/new), run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard), step 91: 'Permissions', 'Select all', then each section).
+- **What an entry is:** each entry is one section's own checkbox, unlabelled (`data-node-id` `<section>_group`). Its section's permissions name it as their `data-parent-id`. Its title and count are in the mark before it ('Orders 0/19', `items.jsonl`). The form is the Dev Dashboard's Request access ([`dev.shopify.com/dashboard/239421532/stores/collaborations/new`](https://dev.shopify.com/dashboard/239421532/stores/collaborations/new), run [`20261007T010009Z-journey-partner-dashboard`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T010009Z-journey-partner-dashboard), step 91: 'Permissions', 'Select all', then each section).
 - **How it is placed:** each is `shows`, by the dry run's S7 (the selection row's note), as a container (M-13) on the capability its title names. I mapped the titles as SH-3 and SH-4 placed the staff permissions' categories.
 - **Two lines:**
   - Home is the Home, which SH-2's N3 reads as two things, CM-ANL-003 and CM-ONB-004. SH-3 placed the staff permission Home > Home so.
@@ -61,7 +61,7 @@ The lines take no scope. The picker is held on one store, and its source states 
 
 ### The scope picker (R23.9 to R23.11), for SH-24 to keep
 
-The picker is the dialog Select scopes of Create an app (run [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T174545Z-journey-dev-dashboard-app), step 4). Each resource is a heading with no parent, then the API that grants it, then its scopes, each with that heading as `parent`. The concern map cited all 174 scope names from this file ([`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv), source `structures/shopify/dev-dashboard-scopes/…/items.jsonl`) and placed 41 of them. So the entries are the frame, the headings and the APIs under them.
+The picker is the dialog Select scopes of Create an app (run [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T174545Z-journey-dev-dashboard-app), step 4). Each resource is a heading with no parent, then the API that grants it, then its scopes, each with that heading as `parent`. The concern map cited all 174 scope names from this file ([`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv), source `structures/shopify/dev-dashboard-scopes/…/items.jsonl`) and placed 41 of them. So the entries are the frame, the headings and the APIs under them.
 
 The picker lists the Admin API's resources first, alphabetically. My part ends at Locations, and every resource in it has only the Admin API under it. The Customer Account, Storefront and Shop APIs' resources come later, under headings of their own (Customer and Checkouts recur there).
 
@@ -174,7 +174,7 @@ The picker lists the Admin API's resources first, alphabetically. My part ends a
 ## Problems with the brief or the scripts
 
 - **Rule 4's two clauses diverge** on this picker (above): 'is `core`' against 'as the model places the same scopes'.
-- **The Dev Dashboard run's text:** [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T174545Z-journey-dev-dashboard-app) predates `text.txt`. Its text is in [`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html), the saved markup's text, which includes text the page didn't show. I cited those files.
+- **The Dev Dashboard run's text:** [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T174545Z-journey-dev-dashboard-app) predates `text.txt`. Its text is in [`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/step-text-from-html), the saved markup's text, which includes text the page didn't show. I cited those files.
 
 ## The coordinator's check
 

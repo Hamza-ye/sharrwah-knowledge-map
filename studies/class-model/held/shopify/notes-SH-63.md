@@ -6,7 +6,7 @@ What I read:
 - the brief ([`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md));
 - the digest, [`held/rules/editions-page-data.md`](../rules/editions-page-data.md), whole, its section 6 included;
 - the last section of [`held/review-H-rulings.md`](../review-H-rulings.md);
-- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md) and [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), with [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/24fd48bfad858247562939af27174bed1388a7f9/structures/REGISTER.tsv) read by their Editions rows;
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md) and [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), with [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) read by their Editions rows;
 - the selection rows for `editions` and `editions-page-data`;
 - B-extent's "Cells and evidence" and "Conventions from the dry run";
 - the evidence map's Shopify start;
@@ -116,7 +116,7 @@ Counts:
 
 ## What the sources state that no entry holds (for the second stage)
 
-Winter 2026's page data, [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl#L10), line 10, under `loaderData` > `routes/($locale).editions.winter2026`:
+Winter 2026's page data, [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl#L10), line 10, under `loaderData` > `routes/($locale).editions.winter2026`:
 - **`topSkills`**: the page's Sidekick prompts, each with a command and an admin address: 'editions', 'seo-optimization', 'monthly-snapshot' and others. An example is 'Take my top-selling product and optimize it for SEO.', at `admin.shopify.com/sidekick?sk_s=seo-optimization…`. They are prompts, a lead for CM-AIA-002's second stage, not features.
 - **`globalContent`**:
   - the 'Get notified' modal, with 'This feature will be available soon. Sign up to get notified.';

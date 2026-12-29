@@ -1,6 +1,6 @@
 # SH-61: notes
 
-Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They come from [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions-page-data/loaderData/items.jsonl):
+Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They come from [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl):
 - line 8, Winter 2025's developer collections: Growth <developer> (12 cards, entries 1 to 12) and Tools <developer> (10, entries 13 to 22);
 - line 9, Summer 2025's collections: Sidekick (5, entries 23 to 27), Retail (11, 28 to 38), Checkout (11, 39 to 49), Global (19, 50 to 68) and Marketing (14, 69 to 82).
 

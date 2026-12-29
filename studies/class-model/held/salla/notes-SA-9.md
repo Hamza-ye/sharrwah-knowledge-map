@@ -64,7 +64,7 @@ The app editor's own screens took no second line: splash, onboarding, tabs, prod
 ## Entries I couldn't tell, and what would settle each
 
 - **76 and 78, `ui-merchant-ads-app-notification` v0.4.0.**
-  - The import map names this module, but the registry serves /marketing/ads/app-notification-ads with another module, `@salla.sa/ui-merchant-app-notification` (import map v0.10.1). That is the one CM-MKT-007's cell cites (SA-S-3575), and the one the sweeps opened ([`derived/map-steps.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/derived/map-steps.tsv), e.g. [`20261008T133523Z-sweep-demo-store-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en) step 195).
+  - The import map names this module, but the registry serves /marketing/ads/app-notification-ads with another module, `@salla.sa/ui-merchant-app-notification` (import map v0.10.1). That is the one CM-MKT-007's cell cites (SA-S-3575), and the one the sweeps opened ([`derived/map-steps.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/derived/map-steps.tsv), e.g. [`20261008T133523Z-sweep-demo-store-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en) step 195).
   - So this module's routes are listed and not served. I placed them `shows` on CM-MKT-007, as SA-7 placed `marketing-camping`.
   - Its locale (`ads-app-notification.json`) holds app-notification campaigns ('App notification', 'Scheduling & frequency') beside a scaffold's 'Create Item'.
   - The alternative is `core`. A statement of which module serves the address would settle it.

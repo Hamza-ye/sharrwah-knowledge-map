@@ -63,7 +63,7 @@ I kept SA-7's eight rules and the coordinator's checks after SA-8 to SA-10.
 
 None in the values. Two observations:
 - An entry's text names its parent where the selection keeps it (`path: new; parent: /manage/webhooks/*`). The same app and path under another parent, or with none, is another entry. The brief's known case says an entry stands for every item with its app and path; here it stands for those with its parent too. I read it so.
-- The engage bundle isn't minified: its components keep their names (`EngagementCreate`, `DashboardPage`, `BreadcrumbsWrapper`). [docs/GAPS.md](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md) says Salla serves no source maps; this bundle needs none.
+- The engage bundle isn't minified: its components keep their names (`EngagementCreate`, `DashboardPage`, `BreadcrumbsWrapper`). [docs/GAPS.md](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md) says Salla serves no source maps; this bundle needs none.
 
 ## Problems with the brief or the script
 

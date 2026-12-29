@@ -85,7 +85,7 @@ The tabs as a whole are the App Store's (CM-APP-002), a container with no entry.
   - their ids differ;
   - five tab ids equal ids of `type: app` categories with other names: 1289165728 is ERP system, 433855235 AI-Driven Solutions, 257821489 Email, 576261038 Geolocation, 1480788116 Others. 1445340521, the app_impact category Automate daily operations, is also the company id of Social bot.
 
-  [READING.md](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md) says Salla's numbers recur across unrelated lists, so no line joins by id.
+  [READING.md](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md) says Salla's numbers recur across unrelated lists, so no line joins by id.
 - **Step 78's page doesn't show the tabs' names.** It shows the app_impact list (`steps/078.text.txt`, lines 81 to 94), not the tabs' names (no match for حول الزوار إلى مشترين or البداية السريعة in the step's text). Where the dashboard shows the tabs isn't held.
 - **The selection holds only the Arabic labels as entries.** `api@en` and `api-app-impact@en` are the same lists in English, so their names appear only in readings.
 - **Items and sources agree.** For `api@ar`, `api@en`, `api-app-impact@ar` and `app-store-tabs`, I compared each item's id and name, and each tab's apps, against `source.json`: 19, 19, 15 and 30 items, all equal. I read `apps-salla-sa`'s items against the page's payload only through its `meta.json`, which states 141 equal pages.

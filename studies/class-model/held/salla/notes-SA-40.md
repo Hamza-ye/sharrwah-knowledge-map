@@ -27,7 +27,7 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 **Sources read:** the brief (it changed during the batch: the reading of `dashboard-translations` feature content and `marketplace-apps`, and the portal rows of `permission-gates`, neither of which bears on this structure) and what it names. That is:
 - SA-39's notes, with the coordinator's check, and its placements;
 - the rulings, the evidence map, and B-extent's "Cells and evidence" and conventions;
-- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), and the register's row for the structure;
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md), and the register's row for the structure;
 - the selection row and `show --meta`;
 - the cells of every lead and of every capability the entries' words name.
 

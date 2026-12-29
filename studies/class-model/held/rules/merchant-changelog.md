@@ -4,7 +4,7 @@ This digest serves SH-42 to SH-46; where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl). SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261030T234414Z-merchant-changelog-feed-posts); the 367 from 2018 to 2021 have no type tag, as the register says.
+Each entry is one post as its page states it: date, title, type tags, area, text, links and media (SH-34/1), in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl). SH-42 to SH-46 hold its last 606 posts, lines 1041 to 1646, from 22 March 2023 back to 3 August 2018, all from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261030T234414Z-merchant-changelog-feed-posts); the 367 from 2018 to 2021 have no type tag, as the register says.
 
 ## 2. The rules in force
 
@@ -120,7 +120,7 @@ The Editions also hold a maker statement for Shopify Lending (SH-E-797024ee). Ma
 
 ## 4. The new things named so far
 
-No Arabic name is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)). The names to keep:
+No Arabic name is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md)). The names to keep:
 - Admin languages (SH-34), the admin's interface language, one new thing with Salla's `العربية / English` (ruling SA-49);
 - Saved views (SH-35) and Admin search (SH-36), decided with Zid's and Salla's admin search (ruling SH-37);
 - Tipping (SH-35's Tips, given SH-50's name at its check);

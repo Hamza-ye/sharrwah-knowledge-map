@@ -16,8 +16,8 @@
   - The terms are the title, then the id; an untitled route takes its id and its own path (the digest's rule 4).
   - Each reading names the change row it agrees with.
 - **One correction to SH-19's reading.** SH-19's line 84 (`market:managed:biggest`, SH-E-c699983c) says 'no run opened it'. A run did:
-  - run [`20261007T215203Z-journey-admin-router-new-routes`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T215203Z-journey-admin-router-new-routes), step 3, opened `markets/managed/biggest/` on fake-demo-sharrwah;
-  - it landed on `markets`, as every `markets/managed*` route does on the held stores ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md)).
+  - run [`20261007T215203Z-journey-admin-router-new-routes`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T215203Z-journey-admin-router-new-routes), step 3, opened `markets/managed/biggest/` on fake-demo-sharrwah;
+  - it landed on `markets`, as every `markets/managed*` route does on the held stores ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md)).
 
   I kept SH-19's `core` on CM-MKS-003. The landing reads as the store not being eligible (R14.1), not as the loader's own redirect, and the digest's rule 11 keeps a loader-only route whose names don't say redirect `core`. The other reading is that the visit shows the loader sending elsewhere (rule 11's exception), which would make it `shows` on `markets`' capability, CM-MKS-001. Neither changes a cell. A visit from a store eligible for Managed Markets would settle it.
 - **The same run's other steps agree with SH-19's `shows` lines.** Steps 1, 4 and 5 (payments_summary, market-picker, market-picker-changes) all met “There's no page at this address”, as the betas false on both held stores predict.
@@ -40,7 +40,7 @@ The coordinator's message for this batch asked me to take each twin's line from 
 
 ## `app-install-consent` (entries 51 to 79): the rules I set
 
-The sources are three steps of run [`20261007T131249Z-journey-shopify-apps-2`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T131249Z-journey-shopify-apps-2):
+The sources are three steps of run [`20261007T131249Z-journey-shopify-apps-2`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T131249Z-journey-shopify-apps-2):
 - step 013: Search & Discovery's dialog, over `apps/search-and-discovery`;
 - step 019: Collabs' dialog, over `apps/collabs`;
 - step 038: Marketplace Connect's grant page at `app/grant`, which its App Store listing's Install opened.

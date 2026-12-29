@@ -132,7 +132,7 @@ Each names the cause it removes, the existing file it works in (no new format wh
 
    Removes A, C, L.
 8. **The tests gate** (RM-10, RC-8).
-   - The checks run from a tracked hooks folder, set as `core.hooksPath` by a session-start hook, so a fresh session's clone has them. `--no-verify` is never used.
+   - The checks run from a tracked hooks folder, set as `core.hooksPath` by a session-start hook, so a fresh session's clone has them. *(Superseded, 29 December: a session of several repositories, as this work's are, doesn't run a repository's hooks at its start. [`CLAUDE.md`](../CLAUDE.md)'s first step sets the path instead.)* `--no-verify` is never used.
    - Continuous integration fails a pushed commit that fails a check.
    - A session starts by running the checks at HEAD, and does nothing else while one fails.
    - Each check runs first in report mode on the current tree, and what it would refuse is reviewed before it blocks (VM-9).
@@ -181,7 +181,7 @@ Each mechanism retires the prose it now enforces, in the same change. A rule a b
 **What it adds:**
 - one findings register and one rules table;
 - the measures script;
-- a tracked hooks folder with the commit hook, and a session-start hook that sets it;
+- a tracked hooks folder with the commit hook, and a session-start hook that sets it *(superseded: see mechanism 8's note above)*;
 - the checks the tests name.
 
 The change is not done while a count after it is past its bound.

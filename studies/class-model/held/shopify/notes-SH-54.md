@@ -67,7 +67,7 @@ A plan named in the text is the scope in its words: 'Basic plan' (SH-E-f8d1f2a1)
 ### E30. Winter '24's section groups
 
 Winter '24's `within` has a second part, the `sectionGroups` title, such as 'Conversion - L - Products 2.0'. That is the page data's layout group: L, M and S match its `productSize`, and every group's `description` is empty.
-- The rendered page shows the section 'Conversion' (h2), the card's `productType` as a label ('Product merchandising') and its `headlineTitle` (h3) ([`structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl#L1-L5), lines 1 to 5).
+- The rendered page shows the section 'Conversion' (h2), the card's `productType` as a label ('Product merchandising') and its `headlineTitle` (h3) ([`structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_winter2024/items.jsonl#L1-L5), lines 1 to 5).
 - So I read each card with 'Conversion', its `productType` and its `headlineTitle`, and give the group title no line or scope.
 
 ### E31. A group's lead card that names the next cards' things

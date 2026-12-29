@@ -23,7 +23,7 @@
   I traced nothing into other chunks.
 - **Run steps:**
   - ts15uk-ug's sweep ([`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps)), steps 508 to 543;
-  - capture-advanced's [`20261004T092454Z-sweep-instances`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T092454Z-sweep-instances), steps 63 and 65 ([`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html));
+  - capture-advanced's [`20261004T092454Z-sweep-instances`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T092454Z-sweep-instances), steps 63 and 65 ([`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/step-text-from-html));
   - the Sidekick journey's steps 1 and 62;
   - the shipping labels journey's step 15.
 
@@ -35,7 +35,7 @@
   - 'File shipping claim' is CM-SHP-022 `core`, a reading (section 4);
   - the catch-all at `*` is `out`.
 - **Sidekick:** its index, `code` and 'Sidekick' (`playground`) are CM-AIA-002 `core`.
-  - `code`'s intent, open shopify/Artifact, is in no Intents API page ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv)).
+  - `code`'s intent, open shopify/Artifact, is in no Intents API page ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv)).
   - Every held visit to the playground answered “There's no page at this address”. It is placed by its words, as SH-10 and SH-15 placed such routes.
 - **Taxes, Automated filing** (`taxes/filing`): every route is CM-TAX-006 `core` but these:
   - the region's index, a redirect, is `shows`;

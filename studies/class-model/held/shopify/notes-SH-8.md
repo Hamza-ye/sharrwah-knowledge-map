@@ -7,13 +7,13 @@
 - **The checker's last run:** no problem, no `CHANGES` line and no `NEW` line. Every cell the lines touch already holds `core` (CM-PAY-011 holds `core;extension-point`), so no single line changes a cell.
 - **What I read:**
   - observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4): its [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), and [`REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv)'s rows [`shopify/admin-router`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router) and [`shopify/admin-router-versions`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router-versions);
-  - [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger-summary.tsv) and [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv): each route's joined path, its status by store, and the step that visited it;
-  - the structure's `meta.json`. Its `source` is `router-577b0ff35365.js`, run [`20260929T234254Z-admin-bundles`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260929T234254Z-admin-bundles), of 29 September 2026;
+  - [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv) and [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv): each route's joined path, its status by store, and the step that visited it;
+  - the structure's `meta.json`. Its `source` is `router-577b0ff35365.js`, run [`20260929T234254Z-admin-bundles`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260929T234254Z-admin-bundles), of 29 September 2026;
   - its `items.jsonl` and `source.jsonl`, and the selection row (`drop:intent,action,model,form`, placement `where`);
-  - the run steps the ledger names. Runs before `20261004T235142Z` have their text in [`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html);
-  - [`structures/shopify/admin-betas/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-betas) (both held stores), for the betas the routes name;
-  - [`structures/shopify/admin-route-titles-en`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-route-titles-en), for the untitled routes. It holds no title the manifest lacks for this batch;
-  - [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv), for the intents (2.8).
+  - the run steps the ledger names. Runs before `20261004T235142Z` have their text in [`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/step-text-from-html);
+  - [`structures/shopify/admin-betas/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-betas) (both held stores), for the betas the routes name;
+  - [`structures/shopify/admin-route-titles-en`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-route-titles-en), for the untitled routes. It holds no title the manifest lacks for this batch;
+  - [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv), for the intents (2.8).
 
 ## 1. Lines by capability
 
@@ -53,7 +53,7 @@
 ### 2.2 Its address
 
 - **`path`** is relative to the parent's path.
-  - The full address is the parents' paths joined. The ledger gives it in [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv), column `note`, where `` {`${o.settings()}/*`} `` stands for `settings/`.
+  - The full address is the parents' paths joined. The ledger gives it in [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv), column `note`, where `` {`${o.settings()}/*`} `` stands for `settings/`.
   - Write the full address in `reading`.
 - **`index: true`:** the route is its parent's page, at the parent's address.
 - **A pathless route** has no `path` and no `index`.
@@ -114,14 +114,14 @@
   - An `excluded` condition is written `not <identifier>`. For instance, `settings-account:edit`'s `excluded: {oneOf: [rbacEnabled, hasOrgSettings]}` is `not rbacEnabled and not hasOrgSettings`.
   - Empty arrays and `eligibility: {}` state no gate.
 - **The gates on the user go in `reading`, never in `scope`,** and give no CM-STF-002 line (rule 5). They are `permissions` and `organizationPermissions`, written as in 'the staff permission BALANCE_BANK_ACCOUNTS_MANAGEMENT'.
-- **`clients`** (`web`, `native`) names the admin client the route is for, and goes in `reading`. A route for `native` only belongs to the mobile app ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md): product SEO, publications, barcodes, shipping), and its reading says so.
+- **`clients`** (`web`, `native`) names the admin client the route is for, and goes in `reading`. A route for `native` only belongs to the mobile app ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md): product SEO, publications, barcodes, shipping), and its reading says so.
 - **`oneOfFailureStatus`** (403) is what the router answers where no alternative holds, and goes in `reading`.
 - **Only the route's own gates go in `scope`.** An ancestor's gate is the ancestor's statement. Name it in `reading`, by the ancestor's id, where it bears: 'under balance:root (entitlement shopifyFinance.balance with region US, or GB under a beta, SH-S-5046)'. This is unsettled (section 4).
 - **`eligibilityMatch`** is an alternative loader and component under a condition. The route keeps a default of its own: `analytics:dashboard-details` loads `DashboardDetails`, and `Dashboard` under beta 29ece4dc. It gates nothing, so its condition goes in `reading`, never in `scope`.
 - **`context`** (`organizationFeatures`, `organizationFlags`, `appStoreGraphql`, `bourgeoisGraphql`, `merchantRiskGraphql`, `reportify`) reads as the data the route loads, from its values.
   - It isn't a gate: `apps:details_about` carries `context: [organizationFeatures, …]` with only permissions in its eligibility.
   - At most it goes in `reading`. This is a reading, unsettled (section 4).
-- **A feature's value per store isn't the route's statement** ([`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/eligibility-by-store.tsv)).
+- **A feature's value per store isn't the route's statement** ([`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/eligibility-by-store.tsv)).
   - The concern map placed those values `shows` on the capability: CM-PAY-023's SH-S-5394 to SH-S-5502.
   - Don't place them from a route. A route gated by a feature that is false on every held store stays `core`, with the feature as its scope.
   - Unlike a hashed beta, a feature such as `hasInitiatedOnboardingToBanking` is a store's state, not a release.
@@ -160,7 +160,7 @@
 
 - **What the manifest holds:** 115 routes carry an `intent`, with an `action`, a `type` and a `release`. The releases are `public` 37, `protected` 14, `private` 18, and none 46.
 - **SH-8's six intents:** edit, create and preview `shopify/Report`; create and edit `shopify/AnalyticsTarget`; open `shopify/AppExtensions`.
-- **None of the six is documented.** [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/intents.tsv) joins each intent to shopify.dev's Intents API pages, and none of SH-8's six has a page there.
+- **None of the six is documented.** [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv) joins each intent to shopify.dev's Intents API pages, and none of SH-8's six has a page there.
 - **An undocumented intent** clarifies the route's thing and gives no line.
 - **Proposed, unsettled (section 4):** a `public` intent that the Intents API documents would be the platform's interface by which apps open the route. It would take an `extension-point` line on the route's capability, beside its `core`.
 

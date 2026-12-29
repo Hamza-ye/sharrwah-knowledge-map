@@ -17,7 +17,7 @@
   - Shopify Tax (SH-E-29144b11, SH-E-b0925063), address autocomplete (SH-E-4969a4d9) and Admin languages.
 - Twins named in the prompt: SH-66's 'Shopify AI Toolkit' (SH-E-80bdfc5c) and 'WhatsApp marketing consent' (SH-E-aa06fc7c).
 - One linked page, where the card left the support open (R47.6): the Help Center's USDC page, held at observed-sh [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md?plain=1#L201-L205), lines 201 to 205 (the card links `…/shopify-payments/usdc-payments`, which [`held_index.py`](../../../../method/held_index.py) doesn't hold).
-- For the new things' places only: observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L358), lines 358 and 1178.
+- For the new things' places only: observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router/items.jsonl#L358), lines 358 and 1178.
 - `earlier` printed no earlier line for any of the 99 entries. The twins are cards in other words (E61, E79). I found the ones inside this batch by reading it: 16 and 72, 19 and 83, 35 and 73.
 
 ## Counts
@@ -34,12 +34,12 @@
 Both are names earlier batches gave, kept as they wrote them. The Editions are English only, so no Arabic name is held. Each has a place of its own, so each line takes the support of what the platform does (rule 22): `core`.
 
 - **Tipping** (SH-50's name): SH-E-0f6f1cd5, 'Collect tips' in the Shopify app's Quick Sale.
-  - **Its place of its own:** the admin router's anchor `{"title":"Tipping","path":"tipping"}` in the route `checkout-settings:index`, section Checkout (observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L358), line 358). B-extent counts an anchor with its own title and path as a place of its own.
+  - **Its place of its own:** the admin router's anchor `{"title":"Tipping","path":"tipping"}` in the route `checkout-settings:index`, section Checkout (observed-sh [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router/items.jsonl#L358), line 358). B-extent counts an anchor with its own title and path as a place of its own.
   - **Proposed:** SH-50's domain E, POS, under CM-POS-001 (SH-50's notes, line 191). That anchor puts tipping in the checkout too, so CM-CHK-001 is a candidate parent. The coordinator decides with SH-50's entries.
   - **Searched:** tipping; tips. No capability holds them.
 - **Admin languages** (SH-34's name on Shopify): SH-E-5d78ff45, the Dev Dashboard's UI and navigation 'in your preferred language'.
   - It is the one new thing across the platforms, the admin's or a portal's own interface language (the ruling after SA-49). The digest calls it `العربية / English`; Shopify's lines name it `new:Admin languages` (SH-E-c4c8d76b, SH-E-19b0178e), and I kept that name.
-  - **A place of its own on Shopify:** the admin route `accountLanguage:redirect` at `settings/account_language`, 'Account language', section Settings ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L1178), line 1178). It only redirects, so its target governs (the ruling after SH-8). This is a lead, not a placement.
+  - **A place of its own on Shopify:** the admin route `accountLanguage:redirect` at `settings/account_language`, 'Account language', section Settings ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router/items.jsonl#L1178), line 1178). It only redirects, so its target governs (the ruling after SH-8). This is a lead, not a placement.
   - **Proposed:** domain A, the account. The Dev Dashboard's language is a partner's, under CM-PTN-001.
 
 ## Rules I followed that the digest doesn't hold (from E145)
@@ -124,7 +124,7 @@ Each stands, read against its sources:
 - **What the USDC help page states that no entry holds** (observed-sh [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments.md)):
   - line 203: 'A gift icon is displayed next to the USDC payment option at checkout to indicate that cashback is available.';
   - line 205: 'Cashback is distributed automatically to your customer's connected crypto wallet on Base 30 days after their purchase. Cashback rewards are capped at 100 USDC per transaction.' This is a quality of CM-PAY-018 if a statement is read for it.
-- **What the admin router holds that this batch's entries don't:** the route 'Account language' at `settings/account_language` ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl#L1178), line 1178), a lead for the interface language's new thing; and the anchor Tipping in the checkout settings (line 358).
+- **What the admin router holds that this batch's entries don't:** the route 'Account language' at `settings/account_language` ([`admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router/items.jsonl#L1178), line 1178), a lead for the interface language's new thing; and the anchor Tipping in the checkout settings (line 358).
 
 ## The structure against its source
 

@@ -53,7 +53,7 @@ I kept SA-7's eight rules and SA-8's and SA-9's additions.
 
 ## A structure whose items and sources disagree
 
-None. One observation: the TikTok bundle is a development build. Its routes are `jsxDEV` calls carrying their source file, such as `/home/runner/_work/ui-merchant-ads-tiktok/ui-merchant-ads-tiktok/src/App.tsx` with its line numbers (bundle @21614063). [docs/GAPS.md](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md) says Salla serves no source maps for its modules; this one bundle names its own source files and components.
+None. One observation: the TikTok bundle is a development build. Its routes are `jsxDEV` calls carrying their source file, such as `/home/runner/_work/ui-merchant-ads-tiktok/ui-merchant-ads-tiktok/src/App.tsx` with its line numbers (bundle @21614063). [docs/GAPS.md](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md) says Salla serves no source maps for its modules; this one bundle names its own source files and components.
 
 ## Problems with the brief or the script
 

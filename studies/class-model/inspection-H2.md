@@ -358,7 +358,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
 
 **SF-9. The repositories' derived tables mix the platform's words with the capture's.**
 - *Found:*
-  - Salla's `plan-gates` (SA-16, 284) and `permission-gates` (SA-15, 330) are rows of `derived/*.tsv`: "What a plan, a permission or a store's state allows, in Salla's words, beside what each store's pages showed" (observed-sa [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md?plain=1#L122), line 122).
+  - Salla's `plan-gates` (SA-16, 284) and `permission-gates` (SA-15, 330) are rows of `derived/*.tsv`: "What a plan, a permission or a store's state allows, in Salla's words, beside what each store's pages showed" (observed-sa [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md?plain=1#L122), line 122).
   - Their columns mix the two:
     - Salla's words: "merchant: Available on Plus, Pro, and Special / Upgrade to Plus …", and `edu_allowedPlans: plus, team, special`;
     - the capture's observations: "demo: (not swept)", "held: in /me's permissions: manage-services yes", "public_demo_or_shown: not in the rendered side menu".

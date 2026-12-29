@@ -9,9 +9,9 @@ Batch SH-2, effort `high`, read under [`briefs/H-held.md`](https://github.com/Ha
 ## What `admin-main-nav` is
 
 Three navigations, each the `nav` element of one step's HTML (`source.html` beside each `items.jsonl`):
-- the development store's on its Users page (`demo-fake-dev-store@settings-organization-account`, run [`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T103225Z-sweep-dev), step 363);
-- the trial store's on its plan page (`fake-demo-sharrwah@settings-subscribe-select-plan`, run [`20260930T002940Z-sweep-trial`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T002940Z-sweep-trial), step 100);
-- the new trial store's on its Home (`ibx5bt-xy@home`, run [`20260930T074710Z-m0-account`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T074710Z-m0-account), step 3).
+- the development store's on its Users page (`demo-fake-dev-store@settings-organization-account`, run [`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T103225Z-sweep-dev), step 363);
+- the trial store's on its plan page (`fake-demo-sharrwah@settings-subscribe-select-plan`, run [`20260930T002940Z-sweep-trial`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T002940Z-sweep-trial), step 100);
+- the new trial store's on its Home (`ibx5bt-xy@home`, run [`20260930T074710Z-m0-account`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T074710Z-m0-account), step 3).
 
 The element holds the sidebar, the top bar's Alerts Feed and the user menu, and the trial store's plan link.
 
@@ -20,12 +20,12 @@ The concern map read the trial store's sidebar links 2 to 32 (SH-S-1506 to SH-S-
 ## The rules my lines follow (for SH-3)
 
 - **N1. A link takes the capability of the page its address opens.**
-  - The page is the router's route for the address, with the store's prefix stripped ([`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/admin-routes-resolved.tsv)), such as `draftOrders` at `draft_orders`.
+  - The page is the router's route for the address, with the store's prefix stripped ([`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/admin-routes-resolved.tsv)), such as `draftOrders` at `draft_orders`.
   - Where the concern map placed the same link on the trial store's navigation, I kept its capability and cite its statement (SH-S-1507 Orders to SH-S-1534 Sales channels).
   - Scope is empty: every sidebar link here is on both the development store and a trial store. A route's gates on the store are the route entries' scope (SH-8 to SH-10), not a link's.
 - **N2. A link whose words name a grouping is a container (M-13):**
   - **on the capability its title names:** Orders, Products, Customers, Growth (CM-MKT-005, 'Shopify Growth' in its name), Markets, Analytics and Sales channels;
-  - **Settings is CM-ACC-006.** 'Settings' is in its name (Salla's term), and its address, route `settings`, opens Settings > General ([`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T103225Z-sweep-dev) step 170 landed on `settings/general`, [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv)). Salla's Settings link (SA-E-0bfa5b40) and Zid's Settings index (ZD-E-5155bc0d) are placed the same way. It is not the whole admin, and it has a title of its own.
+  - **Settings is CM-ACC-006.** 'Settings' is in its name (Salla's term), and its address, route `settings`, opens Settings > General ([`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T103225Z-sweep-dev) step 170 landed on `settings/general`, [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv)). Salla's Settings link (SA-E-0bfa5b40) and Zid's Settings index (ZD-E-5155bc0d) are placed the same way. It is not the whole admin, and it has a title of its own.
   - **failing a title's capability, on the page its own address opens:** Content opens `/content/metaobjects`, Metaobjects, so it is CM-CNT-002. Its section `content:parent` is gated by `metaobjects.enabled`. 'Content' names a part of the platform, so it isn't the ruling after SA-28's grouping, such as 'Others' or 'More'.
   - **a second line where its page is a second thing:** Analytics opens `analytics:dashboard-details`, which SH-8 also placed on CM-ANL-003 (SH-E-b16b7f2a).
 - **N3. Home is CM-ANL-003 and CM-ONB-004.**
@@ -111,7 +111,7 @@ That is the list nesting the extractor read. The source puts them in the user me
 
 ## Problems with the brief or the script
 
-- **`held_entries.py earlier` finds no line for a navigation link.** Its keys are the full address with the store's handle (`/store/demo-fake-dev-store/draft_orders`) and the query (`appLoadId=…`). SH-8 to SH-10 and the concern map cite routes by their own paths (`draft_orders`). I looked them up in [`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/admin-routes-resolved.tsv), in the concern map's citations of the trial store's navigation, and by grep. Stripping `/store/<handle>/` and the query from an address key would find them.
+- **`held_entries.py earlier` finds no line for a navigation link.** Its keys are the full address with the store's handle (`/store/demo-fake-dev-store/draft_orders`) and the query (`appLoadId=…`). SH-8 to SH-10 and the concern map cite routes by their own paths (`draft_orders`). I looked them up in [`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/admin-routes-resolved.tsv), in the concern map's citations of the trial store's navigation, and by grep. Stripping `/store/<handle>/` and the query from an address key would find them.
 - **The checker's first-lead note** (lines 25 and 77, CM-PAY-032) counts only a line's `cap_id`, not a reading that names the lead as a homonym. Both readings name it.
 - **The checker's container note** matches a parent by its name across labels. The new store's collapsed Products 'holds 5 other entries', but those are the development store's.
 - Nothing in this brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) for these entries.

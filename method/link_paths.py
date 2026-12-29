@@ -78,7 +78,9 @@ _BRIEFS = "studies/class-model/briefs/"
 NOT_HERE = {("PLAN.md", "CLAUDE.md"), ("studies/class-model/inspection-H.md", "README.md"), ("studies/class-model/inspection-Q3M.md", "README.md"),
             ("studies/class-model/briefs/DR-run-others-not-held.md", "README.md"),
             ("studies/concern-map/matching-notes.md", "work"),  ("studies/class-model/inspection-H.md", "docs/READING.md"),
-            ("studies/class-model/held/salla/notes-SA-19.md", "source.html"), ("studies/class-model/inspection-S2.md", "s2-captures.tsv"),
+            *(("studies/class-model/held/salla/notes-SA-19.md", n) for n in ("source.html", "merchant@ar", "merchant@en", "items.jsonl", "meta.json")),
+            *(("studies/class-model/inspection-H.md", n) for n in ("structures/README.md", "docs/GAPS.md", "structures/REGISTER.tsv", "index/ledger", "derived")),
+            ("studies/class-model/inspection-Q3M.md", "GAPS.md"), ("studies/class-model/pilot-run.md", "work"), ("studies/class-model/inspection-S2.md", "GAPS.md"), ("studies/class-model/inspection-S2.md", "s2-captures.tsv"),
             *((_BRIEFS + d, "rows.tsv") for d in ("DR-needs-design.md", "PL-pilot-tasks.md", "PL-pilot.md")),
             *((d, "rows.tsv") for d in ("studies/class-model/pilot-run.md",)),
             *((d, "review") for d in (_BRIEFS + "PL-pilot-tasks.md", _BRIEFS + "DR-needs-design.md", "studies/class-model/pilot-run.md"))}

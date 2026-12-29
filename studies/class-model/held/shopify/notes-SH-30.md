@@ -2,7 +2,7 @@
 
 **What the batch is.** 80 entries of `help-notes` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl#L5-L716), lines 5 to 716): the asides of the English `.md` pages whose class is `note note-plan` (plan requirement), `note note-staff-permissions` or `note note-beta` (early access), as [`selection.tsv`](../selection.tsv) reads them. Pages from `ai-powered-tools` to `fulfillment/…/dhl-eu`, in the structure's order. No batch had placed this structure: the rules below are the ones SH-31 to SH-33 should keep, for the coordinator to check.
 
-Each item holds the aside's heading, text and `html`. Its source is the page's record in the run [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T003703Z-help-en-md) (`held_index.py <page>` gives the offset; [`warc_text.py`](../../../../method/warc_text.py) prints it). I read a page where the note's own words left its feature, its scope or its maker open: nine pages, each cited in the line that rests on it.
+Each item holds the aside's heading, text and `html`. Its source is the page's record in the run [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T003703Z-help-en-md) (`held_index.py <page>` gives the offset; [`warc_text.py`](../../../../method/warc_text.py) prints it). I read a page where the note's own words left its feature, its scope or its maker open: nine pages, each cited in the line that rests on it.
 
 **Count.** 79 lines over 80 entries:
 - 74 entries on capabilities, 6 `out` (the admin's refreshed design, SH-E-84996116, SH-E-869f0c61, SH-E-225c62a1, SH-E-ff3cf28a, SH-E-9f6e707c, SH-E-73cb87ad), no `new`;
@@ -172,7 +172,7 @@ I read them as the app's own discount logic, which is CM-MKT-004's thing, 'apps'
 
 - The items agree with the pages read: each item's `text` is its aside's text, and its `html` the aside as the page holds it.
 - The text sets a space between a link's words and the punctuation after them ('Shopify Functions .', 'organization , and then'). A quote that runs past a link keeps that space; mine stop before it.
-- [`held_index.py`](../../../../method/held_index.py) names three records for each page: the en-md run's, and two in [`20261016T213535Z-help-en-ar-html-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261016T213535Z-help-en-ar-html-md). The structure was read from the first, and my readings cite it.
+- [`held_index.py`](../../../../method/held_index.py) names three records for each page: the en-md run's, and two in [`20261016T213535Z-help-en-ar-html-md`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261016T213535Z-help-en-ar-html-md). The structure was read from the first, and my readings cite it.
 
 ## For the second stage: stated on the notes' pages, held by no entry
 

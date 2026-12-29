@@ -8,7 +8,7 @@ No batch had placed these two structures before. **SH-2 hasn't run.** It holds t
 
 ## What the structures are
 
-- **`account-organization`** holds the two links of the navigation of Shopify's account site (accounts.shopify.com, run [`20261004T175650Z-journey-account`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T175650Z-journey-account), step 1): General (`/accounts/<id>/personal`) and Security (`/accounts/<id>/security`). The step's page is the account's Security page, whose sections are Passkeys, Password, Secondary email, Two-step authentication, Authentication methods and Devices ([`steps/001.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T175650Z-journey-account/steps/001.aria.yaml#L23-L55), lines 23 to 55).
+- **`account-organization`** holds the two links of the navigation of Shopify's account site (accounts.shopify.com, run [`20261004T175650Z-journey-account`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T175650Z-journey-account), step 1): General (`/accounts/<id>/personal`) and Security (`/accounts/<id>/security`). The step's page is the account's Security page, whose sections are Passkeys, Password, Secondary email, Two-step authentication, Authentication methods and Devices ([`steps/001.aria.yaml`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261004T175650Z-journey-account/steps/001.aria.yaml#L23-L55), lines 23 to 55).
 - **`admin-home-setup`** holds the `main` region of the admin's Home in ten store states, each the ARIA subtree of one run step (`source.aria.yaml` beside each `items.jsonl`). An entry stands for the same node in every state it was held under (its labels). The region holds, by state:
   - a status button over the greeting, which the step's HTML names `data-onboarding-status-indicator`;
   - the greeting heading;
@@ -67,7 +67,7 @@ No batch had placed these two structures before. **SH-2 hasn't run.** It holds t
 **`new:sales events`** (`shows`, scope `Plus`). Entries: SH-E-220db6fa, the Plus guide's card, and SH-E-3d1e9537, its description, 'Customize your checkout, enable sales events, and reach more shoppers with Plus-exclusive features.'
 - **Place of its own:** none held. The card's line of text is its only place here, a line inside a card, and the guide's five tasks aren't held.
 - **Proposed home:** domain D, area MKT, parent CM-MKT-005 (marketing campaigns and activities). This is a reading from the words alone: 'sales events' are events of selling that the merchant enables. Nothing held defines them.
-- **Names:** English only, 'sales events'. The admin isn't held in Arabic (observed-sh [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md), Admin in Arabic).
+- **Names:** English only, 'sales events'. The admin isn't held in Arabic (observed-sh [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), Admin in Arabic).
 - **Searched:** `sales event; flash sale; scheduled sale; event; Launchpad; Plus exclusive`. Only lifecycle events, webhooks and bookings came back. The checker's leads, CM-EVO-001 (Feature test drives on Shopify), CM-ORD-003 and CM-API-013, are leads by the words 'enable', 'completed' and 'one' only.
 - **What would settle it:** the Plus guide's task list, opened from its Get started, or a held help page on Plus sales events.
 
@@ -103,7 +103,7 @@ No batch had placed these two structures before. **SH-2 hasn't run.** It holds t
 - the B2B guide's card button, 'button "3 of 6 tasks completed Sell B2B and DTC, in one place Next task: Create B2B markets … Resume Dismiss card"' (`capture-gb-plus@2026-10-07-plus-dev/source.aria.yaml`, line 110), and the same guide's '4 of 8 tasks completed …' button (`demo-fake-dev-store@2026-09-30/source.aria.yaml`, line 139);
 - the lesson's second button, 'Watch now: Learn the dropshipping basics', in `ctcbwa-r1@2026-09-30` (line 143), `fake-demo-sharrwah@2026-09-30` (line 143), `@2026-10-04-paid-failed-bill` (line 141) and `@2026-10-05-staff-customer-support` (line 121).
 
-Their texts are held in their parts' entries, so no cell loses a thing. The extractor ([`capture/structure_aria_subtree.py`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/capture/structure_aria_subtree.py), by the register) could be fixed by its owner.
+Their texts are held in their parts' entries, so no cell loses a thing. The extractor ([`capture/structure_aria_subtree.py`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/capture/structure_aria_subtree.py), by the register) could be fixed by its owner.
 
 ## What the sources state that no entry holds (for the second stage)
 
