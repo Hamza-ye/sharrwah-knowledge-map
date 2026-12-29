@@ -10,7 +10,9 @@ is reached only by a relation), with the real tables' columns and real keys at a
   RANK    needs whose reach is known by hand, their ids in the other order;
   BLIND   two pilots that differ only in what the blind file must not show;
   KAPPA   two readers' layers whose kappa and interval are worked out by hand;
-and a sample/ beside three of them, which only `--also` reads (D 10).
+and a sample/ beside three of them, which only `--also` reads (D 10);
+  NAMES   BASE and rows that rows.tsv doesn't hold, which name its rows by id, one another, or nothing in reach (D 7).
+A comment that begins "Question" gives the answer taken where D leaves one open.
 Each expected set (of links marked, of items reached) is written by hand here, never computed from the script's output.
 The names, needs and cells are made up: they say nothing of what a platform does.
 
@@ -1051,6 +1053,229 @@ def test_chain(p):
           p.run("verdict", "DN-ORD-1", "DRF-ORD-4", "serves", "valid", "--by", "reader-2").code != 0)
 
 
+# NAMES: rows of BASE's model that rows.tsv holds no line of (D 2). A row of another record names one in reach; a second names
+# the first, and so on; two name each other. A row in reach names a row and a record elsewhere, and so does the chain's end; a
+# row elsewhere that is only named is not in reach. Its tables are read in another order than the chain runs.
+def names_pilot():
+    m, b = base_model(), base_pilot()
+    m["records"] += [row("records", "DR-SHP-1", "the parcel that DR-ORD-1 leaves in", cap_ids="CM-PAY-020"),
+                     row("records", "DR-RCT-1", "the receipt", cap_ids="CM-PAY-020")]
+    m["fields"] += [row("fields", "DRF-PAY-2", "what is left to pay", kind="value", shape="nothing, once DRR-PAY-1 holds"),
+                    row("fields", "DRF-CUS-9", "the customer's second name", [(S, "Customer.displayName")], kind="value")]
+    m["rules"] += [row("rules", "DRR-PAY-1", "a payment is of DRF-ORD-1 or less", [(S, "OrderTransaction.order")], kind="invariant"),
+                   row("rules", "DRR-SHP-1", "it goes out once DRX-SHP-1 has let it, from DRS-SHP-1", kind="policy"),
+                   row("rules", "DRR-CUS-9", "DRF-CUS-9 is never shown to a buyer", kind="policy"),
+                   row("rules", "DRR-PAY-2", "it is kept with DRF-ORD-10 and DRE-ORD-11", kind="policy")]     # ids that hold others
+    m["extensions"].append(row("extensions", "DRX-SHP-1", "a check of DRF-PAY-2, by DRR-SHP-1", reads_or_changes="reads"))
+    m["settings"].append(row("settings", "DRT-PAY-1", "the ways to pay a store takes", setting_scope="store",
+                             evidence=f"shopify the total, DRF-ORD-1 <- {KEYS[S, 'Order.totalPriceSet']}"))
+    m["states"] += [row("states", "DRS-SHP-1", "packed, until DRS-SHP-2"), row("states", "DRS-SHP-2", "sent, after DRS-SHP-1")]
+    m["actors"].append(row("actors", "DRA-SHP-1", "carries the parcel", actor="the carrier", authority="none before DRF-PAY-1 is known"))
+    next(r for r in m["settings"] if r["id"] == "DRT-ORD-1")["setting"] += ", whatever DRF-CUS-9 and DR-RCT-1 say"
+    reached = ["DRR-PAY-1", "DRF-PAY-2", "DRX-SHP-1", "DRR-SHP-1", "DRA-SHP-1", "DR-SHP-1"]
+    b["dependents"] = DEPENDENTS + [dict(record="DR-ORD-1", item=i, path=f"DR-ORD-1 > {i}", listed="before") for i in reached]
+    p = Pilot(m, b)
+    return p, p.run("compute")
+
+
+CHAIN = {("DRR-PAY-1", "DRF-ORD-1", "names"), ("DRF-PAY-2", "DRR-PAY-1", "names"), ("DRX-SHP-1", "DRF-PAY-2", "names"),
+         ("DRX-SHP-1", "DRR-SHP-1", "names"), ("DRR-SHP-1", "DRX-SHP-1", "names"), ("DRR-SHP-1", "DRS-SHP-1", "names")}
+OUTSIDE = {"DR-SHP-1", "DR-RCT-1", "DRR-CUS-9", "DRF-PAY-2", "DRF-CUS-9", "DRR-PAY-1", "DRR-SHP-1", "DRR-PAY-2", "DRX-SHP-1", "DRT-PAY-1", "DRS-SHP-1", "DRS-SHP-2",
+           "DRA-SHP-1"}
+
+
+def test_names():
+    """D 7, the rule `names`: a row in reach, on every row and record its text names; a row elsewhere that names one in reach is
+    in reach for this rule alone, and so on from that row."""
+    p, r = names_pilot()
+    L = set(links(p))
+    same("D 7, rule `names`", "a row in reach, on each row and record it names, in reach or not; rows with no line in rows.tsv that "
+         "name one in reach, from any column of theirs, and those that name them, and so on; no link for an id in an `evidence` cell, for one that is part of a longer id (DRF-ORD-10), for a row's own "
+         f"`record`, or for a row elsewhere that names only rows elsewhere, be they named from in reach (exit {r.code})", {k for k in L if k[2] == "names"},
+         {("DRR-ORD-1", "DRF-ORD-1", "names"), ("DRS-ORD-3", "DRE-ORD-2", "names"), ("DRA-SHP-1", "DRF-PAY-1", "names"),
+          ("DR-SHP-1", "DR-ORD-1", "names"), ("DRT-ORD-1", "DRF-CUS-9", "names"), ("DRT-ORD-1", "DR-RCT-1", "names")} | CHAIN)
+    same("D 7, a row with no line in rows.tsv", "its links are those by which it names, and no other", {k[2] for k in L if k[0] in OUTSIDE}, {"names"})
+    r = p.run("impact", "DRF-ORD-1")
+    same("I1, D 7, what a change reaches", f"it follows them to the end, and ends, though two name each other ({r.tail() if r.code else 'exit 0'})",
+         (r.code, set(ID.findall(r.out)) - {"DRF-ORD-1"}),
+         (0, {"DN-ORD-1", "DRR-ORD-1", "decision-1", "DRR-PAY-1", "DRF-PAY-2", "DRX-SHP-1", "DRR-SHP-1"}))
+    passes(p, "I1", "I1, D 7, D 10", "what the record reaches holds the rows that name it or its rows, of whatever record")
+    got, paths, r = ranking(p)
+    same("D 7, rank", f"what a decision reaches follows them: the total's need reaches the payment and the parcel too (exit {r.code})", got,
+         [("DN-ORD-1", 3, 1, 1), ("DN-ORD-4", 1, 1, 1), ("DN-ORD-6", 1, 1, 1), "tie: DN-ORD-4, DN-ORD-6"])
+    check("D 7, D 10, rank", "its path to the parcel goes by each row that names the one before", any(
+        [i for i in ID.findall(ln) if i in ("DRF-ORD-1", "DRR-PAY-1", "DRF-PAY-2", "DRX-SHP-1")] == ["DRF-ORD-1", "DRR-PAY-1", "DRF-PAY-2", "DRX-SHP-1"]
+        for ln in paths.get("DN-ORD-1", [])), repr(paths.get("DN-ORD-1")))
+    r = p.run("suspects", expected_file(os.path.join(p.top, "expected.tsv"), {
+        "DRF-ORD-1": EXPECTED["DRF-ORD-1"] | {("DRR-PAY-1", "DRF-ORD-1", "names")}, "DRR-PAY-1": {("DRF-PAY-2", "DRR-PAY-1", "names")},
+        "DR-ORD-1": RECORD_CHANGED | {("DR-SHP-1", "DR-ORD-1", "names")}, "DRF-CUS-9": {("DRT-ORD-1", "DRF-CUS-9", "names")},
+        "DR-RCT-1": {("DRT-ORD-1", "DR-RCT-1", "names")}, "DRS-SHP-1": {("DRR-SHP-1", "DRS-SHP-1", "names")}}))
+    check("L2, D 7", "a row or record changed, in reach or not: the rows that name it are marked, whatever their record, and nothing one step past", r.code == 0, r.tail())
+
+    # the first row of the chain names DRF-ORD-1 no more: nothing in reach is named by any of the chain, two of which name each other
+    all_valid(p)
+    p.edit_model("DRR-PAY-1", rule="a payment is of the total or less")
+    r = p.run("compute")
+    same("D 7, and so on from that row", "the first row names nothing in reach any more: the links of all the chain are gone, though its last "
+         "two name each other, and nothing is marked or new", ({k for k in links(p) if k[0] in OUTSIDE}, standing(p), sorted(gone(r))),
+         ({("DRA-SHP-1", "DRF-PAY-1", "names"), ("DR-SHP-1", "DR-ORD-1", "names")}, (set(), set()), sorted((*k, "reader-1") for k in CHAIN)))
+
+
+GONE = re.compile(r"^gone: (?P<child>\S+) (?P<rule>of|evidence|serves|fit|capability|target|names|moves|uses|defined by|placed in|crosses|affects) "
+                  r"(?P<parent>.+?)(?:, last judged by (?P<by>.+))?$")                                    # D 10
+
+
+def gone(r):
+    """[(child, parent, rule, who last judged it, or None)] of the lines `compute` prints for the links that are gone."""
+    return [(m["child"], m["parent"], m["rule"], m["by"]) for m in map(GONE.match, r.lines) if m]
+
+
+def test_versions(p):
+    """D 7: a row's version covers its target and move_of, an event's its lines in moves.tsv; and nothing of `evidence`."""
+    p = p.copy()
+    all_valid(p)
+    of = lambda rid, *items: {(rid, "DR-ORD-1", "of")} | {(rid, name(KEYS[i]), "evidence") for i in items}  # noqa: E731
+    topic = lambda t: (S, "WebhookSubscriptionTopic." + t)  # noqa: E731
+    on = lambda rid, *states: {(rid, s, "moves") for s in states}  # noqa: E731
+    created = of("DRE-ORD-1", topic("ORDERS_CREATE"), ("salla", "partner@en order.created"))
+    cancelled = of("DRE-ORD-2", topic("ORDERS_CANCELLED")) | on("DRE-ORD-2", "DRS-ORD-1", "DRS-ORD-2", "DRS-ORD-4")
+    deleted, of_salla = of("DRE-ORD-3", topic("ORDERS_DELETE")), lambda m: (m["event"], m["platform"]) == ("DRE-ORD-1", "salla")
+    follows = lambda rid: {("DN-ORD-3", rid, "serves")}  # noqa: E731
+
+    def turned(q):
+        """An event's question changed, and the lines of moves.tsv turned round. Question: does the order of an event's lines
+        count? Answer taken: no; it states nothing, and "a mark travels only as far as contents change"."""
+        q.edit("moves", "DRE-ORD-3", question="who may delete an order, and when?")
+        q.write("moves", q.read("moves")[::-1])
+    for what, change, marked, fresh in (
+            ("a relation points to one record more", lambda q: q.edit("rows", "DRF-ORD-2", target="DR-CUS-1, DR-PAY-1"), EXPECTED["DRF-ORD-2"],
+             of("DRF-ORD-2", (S, "Order.customer")) | {("DRF-ORD-2", "DR-CUS-1", "target"), ("DRF-ORD-2", "DR-PAY-1", "target")}),
+            ("a `none:` target names another type", lambda q: q.edit("rows", "DRF-ORD-5", target="none: ChannelDefinition"),
+             follows("DRF-ORD-5"), of("DRF-ORD-5", (S, "Order.channelInformation"))),
+            ("the reason in `move_of`", lambda q: q.edit("rows", "DRE-ORD-4", move_of="none: an edit leaves the order where it stood"),
+             follows("DRE-ORD-4"), of("DRE-ORD-4", topic("ORDERS_EDITED"))),
+            ("a move's end", lambda q: q.edit("moves", of_salla, to_state="DRS-ORD-4"), follows("DRE-ORD-1"),
+             created | on("DRE-ORD-1", "DRS-ORD-1", "DRS-ORD-4")),
+            ("a move's basis", lambda q: q.edit("moves", "DRE-ORD-2", basis="stated"), EXPECTED["DRE-ORD-2"], cancelled),
+            ("a move's question, and the order of the lines (a question)", turned, follows("DRE-ORD-3"), deleted),
+            ("one of an event's two moves is taken out", lambda q: q.write("moves", [m for m in q.read("moves") if not of_salla(m)]),
+             follows("DRE-ORD-1"), created | on("DRE-ORD-1", "DRS-ORD-1"))):
+        q = p.copy()
+        change(q)
+        r = q.run("compute")
+        same("D 7, a version", f"{what}: the links that rest on the row or event are marked, its own are new again, and nothing else "
+             f"({r.tail() if r.code else 'exit 0'})", standing(q), (marked, fresh))
+
+
+def test_gone(p):
+    """D 7 and D 10: `compute` lists each link that is gone, who last judged it, and how many; it exits 0; they mark nothing."""
+    p = p.copy()
+    all_valid(p)
+    customer = name(KEYS[S, "Customer"])
+    for at, kv in ((("CX-1", "DRF-ORD-2", "crosses"), {"standing": "suspect", "by": "", "date": ""}),
+                   (("DT-2", customer, "defined by"), {"standing": "invalid", "by": "reader-3"}),
+                   (("DN-CUS-1", "DT-2", "uses"), {"standing": "suspect", "by": "the second reader", "parent_version": "0" * 64})):
+        p.edit("links", lambda x: (x["child"], x["parent"], x["rule"]) == at, **kv)
+
+    def lists(what, change, want, left=(set(), set())):
+        q = p.copy()
+        change(q)
+        r = q.run("compute")
+        again = q.run("compute")
+        same("D 7, D 10, a link that is gone", f"{what}: listed once each, with who last judged it; what is marked, and what is new; run "
+             f"again, none is gone and none is listed ({r.tail() if r.code else 'exit 0'})",
+             (r.code, sorted(gone(r), key=str), standing(q), gone(again)), (0, sorted(want, key=str), left, []))
+        # Question: how is the count worded, and where? Answer taken: a line that is no link's own, holds the number and says "gone".
+        check("D 10, a count of the links that are gone", f"{what}: {len(want)}", any(
+            re.search(rf"\b{len(want)}\b", ID.sub("", ln)) and "gone" in ln for ln in r.lines if not GONE.match(ln)), r.tail())
+
+    never = {("CX-1", "DRF-ORD-2", "crosses")}                      # not yet reviewed before the change, and after it
+    unread = {("DN-CUS-1", "DT-2", "uses")}                         # changed since its verdict, before and after
+
+    def term_goes(q):
+        q.write("terms", [t for t in q.read("terms") if t["id"] != "DT-2"])
+        q.write("context_map", [])
+    lists("a term and a map line went: links whose child went and whose parent did, one judged invalid, one changed since its verdict, and "
+          "one never judged", term_goes, [("DT-2", customer, "defined by", "reader-3"), ("DN-CUS-1", "DT-2", "uses", "the second reader"),
+                                          ("CX-1", "DRF-ORD-2", "crosses", None)])
+    other = "/fields/129"                                           # another key of the order's, which no row of BASE holds
+    note, test = name(KEYS[S, "Order.note"]), name(KEYS[S, "Order.test"])
+    assert test.endswith(other)
+    lists("a row's key exchanged for another: the row's version leaves its evidence out, so only the new key's link is new",
+          lambda q: q.edit_model("DRF-ORD-3", evidence=entry(S, "Order.test")), [("DRF-ORD-3", note, "evidence", "reader-1")],
+          (unread, never | {("DRF-ORD-3", test, "evidence")}))
+    # Question: does a row's version cover its `need` in rows.tsv? Answer taken: no; D 7 names `target` and `move_of` alone.
+    lists("a row put under another need: its own links and the decision that rests on it stand", lambda q: q.edit("rows", "DRF-ORD-3", need="DN-ORD-1"),
+          [("DN-ORD-3", "DRF-ORD-3", "serves", "reader-1")], (unread, never | {("DN-ORD-1", "DRF-ORD-3", "serves")}))
+    lists("a row that names another no more: what rests on the row is marked, for its words changed", lambda q: q.edit_model(
+        "DRR-ORD-1", rule="the total holds the taxes"), [("DRR-ORD-1", "DRF-ORD-1", "names", "reader-1")],
+          (unread | {("DN-ORD-1", "DRR-ORD-1", "serves")},
+           never | {("DRR-ORD-1", "DR-ORD-1", "of"), ("DRR-ORD-1", name(KEYS[S, "Order.taxesIncluded"]), "evidence")}))
+
+
+def test_verdict_refused(p):
+    """A verdict on words the links weren't computed on: refused, and nothing written (D 7: a verdict is on both versions)."""
+    q = p.copy()
+    q.edit_model("DRF-ORD-1", field="the order's total, taxes left out")
+    before = tree(q.dir)
+    for k, what in ((("DN-ORD-1", "DRF-ORD-1", "serves"), "its parent"), (("DRF-ORD-1", "DR-ORD-1", "of"), "its child")):
+        r = q.run("verdict", *k, "valid", "--by", "reader-2")
+        check("D 8, verdict", f"MUST FAIL: {what} changed since `compute`: exit 1, and links.tsv is unchanged", r.code == 1 and tree(q.dir) == before, r.tail())
+    verdicts(q, ("DN-ORD-2", "DRF-ORD-2", "serves"))
+    q.run("compute")
+    verdicts(q, ("DN-ORD-1", "DRF-ORD-1", "serves"), ("DRF-ORD-1", "DR-ORD-1", "of"))
+
+
+def test_markets():
+    """N5, D 4 and D 10: a need scoped to two markets."""
+    m, t = ladder(only={1, 2})
+    m["fields"][-1]["scope"] = "market:SA"
+    m["fields"] += [row("fields", f"DRF-ORD-{n}", "a market's thing", [(S, "Order.test")], kind="value", scope=s)
+                    for n, s in ((31, "market:AE"), (32, "market:AE,SA"))]
+    t["rows"] += rows_of("DN-ORD-2", "DRF-ORD-31", "DRF-ORD-32")
+    p = Pilot(m, t)
+    p.edit("needs", "DN-ORD-2", variability="optional, by market", variability_reason="DRF-ORD-31: a rule of each market asks for it")
+    p.run("compute")
+    same("D 4, D 10, scope", "both markets, once each, in alphabetical order", next(n["scope"] for n in p.read("needs") if n["id"] == "DN-ORD-2"), "market:AE,SA")
+    passes(p, "N5", "N5, D 4", "a need of two markets that is `optional, by market`")
+    p.edit("needs", "DN-ORD-2", variability="common")
+    r = fails(p, "N5", "N5, D 4", {"DN-ORD-2": "a need of two markets called common"})
+    same("N5, D 4", "that need alone is refused", r.ids("N5"), {"DN-ORD-2"})
+
+
+def test_elsewhere():
+    """N3, D 3: another platform's cell may name a row elsewhere in the model that holds the platform's item. Every row under
+    DN-ORD-4 says `not held` for Salla."""
+    m = base_model()
+    m["records"].append(row("records", "DR-RET-1", "the return", cap_ids="CM-PAY-020"))
+    m["fields"].append(row("fields", "DRF-RET-1", "why it came back", [("salla", SA_TOTAL)], kind="value"))
+    p = Pilot(m)
+
+    def with_cell(cell, nid="DN-ORD-4", **row_cell):
+        q = p.copy()
+        for rid, v in row_cell.items():
+            q.edit_model(rid.replace("_", "-"), salla=v)
+        q.edit("needs", nid, salla=cell)
+        q.run("compute")
+        return q
+    absent = "the item looked for | absent from a complete list at its commit"
+    for what, q in (("every row under the need says `not held`, and the cell names a row elsewhere that holds it", with_cell("core | partial | DRF-RET-1")),
+                    ("one row is absent from a complete list, the rest `not held`, and the cell names such a row", with_cell("core | partial | DRF-RET-1", DRF_ORD_4=absent)),
+                    ("the row elsewhere was joined by role alone, and the cell ends ` | by role`", with_cell("core | partial | DRE-ORD-1 | by role")),
+                    ("a row under the need holds it, and the cell names it and one elsewhere that does", with_cell("core | full | DRF-ORD-1, DRF-RET-1", "DN-ORD-1")),
+                    ("no row is named, and every one is `not held`: `not read`", with_cell(NOT_READ))):
+        passes(q, "N3", "N3, D 3, a row elsewhere", what)
+    for what, nid, cell in (
+            ("its cell names a row elsewhere that doesn't hold Salla's item", "DN-ORD-4", "core | partial | DRF-PAY-1"),
+            ("its cell names two rows elsewhere, and one doesn't hold it", "DN-ORD-4", "core | partial | DRF-RET-1, DRF-PAY-1"),
+            ("a row under the need holds it, and its cell names one elsewhere that doesn't", "DN-ORD-1", "core | full | DRF-ORD-1, DRF-PAY-1"),
+            ("no row is named, every one is `not held`, and its cell says none", "DN-ORD-4", "none | none | -"),
+            ("no row is named, every one is `not held`, and its cell says core", "DN-ORD-4", "core | partial | -"),
+            ("every row under it is `not held`, and its cell says none, though it names a row elsewhere that holds it", "DN-ORD-4", "none | none | DRF-RET-1")):
+        r = fails(with_cell(cell, nid), "N3", "N3, D 3, a row elsewhere", {nid: what})
+        same("N3, D 3, a row elsewhere", f"{what}: that need alone is refused", r.ids("N3"), {nid})
+
+
 def test_impact(p):
     """I1: what a change reaches, from parent to child, with its paths; sets by hand."""
     for start, what, want in (
@@ -1359,8 +1584,11 @@ def main():
         views = p.run("write", script=os.path.join(HERE, "needs_views.py"))
         same("D 8, needs_views.py write", f"BASE's views are written ({views.tail() if views.code else ''})", views.code, 0)
         for t in (test_usage, test_compute, test_checks, test_contexts, test_decision, test_suspects, test_chain, test_impact, test_dependents,
-                  test_sample, test_rank, test_nothing):
+                  test_sample, test_rank, test_nothing, test_versions, test_gone, test_verdict_refused):
             t(p)
+        test_names()
+        test_markets()
+        test_elsewhere()
         test_ladder()
         test_kappa()
         test_blind()

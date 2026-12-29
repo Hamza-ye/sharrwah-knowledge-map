@@ -3,7 +3,7 @@
 
 Usage: python3 -I method/needs_model.py <command> --dir <folder> [--model <the domain's folder>]
   compute [--also <folder>]        writes the computed columns of needs.tsv and refreshes links.tsv, keeping each verdict
-                                   whose two versions are unchanged (D 7)
+                                   whose two versions are unchanged, and lists each link that is gone (D 7, D 10)
   check [--only N1,N2] [--also <folder>]
                                    the checks of D 9; each ends with `<check> tested <n>: pass`, `fail` or `not tested`
   suspects <file>                  for each item the file says is changed: the links that change marks, against the file's
@@ -492,17 +492,31 @@ def fit_entries(model, need):
 
 # --- the links -------------------------------------------------------------------------------------------------------
 
+@lru_cache(maxsize=None)                      # every row of the model is read for each change `suspects` makes
+def ids_in(text):
+    """The ids a text names, a range (`DRS-MKS-6 to DRS-MKS-10`) naming those between."""
+    out = C.ANY_ID.findall(text)
+    for prefix, first, last in C.ID_RANGE.findall(text):
+        out += [f"{prefix}-{n}" for n in range(int(first) + 1, int(last))]
+    return out
+
+
 def named_ids(model, rid):
-    """The records and rows a row's text names by id, a range (`DRS-MKS-6 to DRS-MKS-10`) naming those between."""
-    r, out = model.rows[rid], []
+    """The records and rows a row's text names by id."""
+    r = model.rows[rid]
     skip = NAMES_SKIP | ({"record"} if r["_file"] != "records" else set())
-    for col, text in r.items():
-        if col.startswith("_") or col in skip or not text:
-            continue
-        out += C.ANY_ID.findall(text)
-        for prefix, first, last in C.ID_RANGE.findall(text):
-            out += [f"{prefix}-{n}" for n in range(int(first) + 1, int(last))]
+    out = [i for col, text in r.items() if text and col not in skip and not col.startswith("_") for i in ids_in(text)]
     return [i for i in dict.fromkeys(out) if i != rid and i in model.rows]
+
+
+def naming(p):
+    """[(row, what its text names)] by the rule `names` (D 7). A change to a row can make wrong whatever names it, so a row
+    elsewhere in the model that names one in reach is in reach for this rule too, and so on from that row."""
+    named, named_by = {i: named_ids(p.model, i) for i in p.model.rows}, collections.defaultdict(list)
+    for i, others in named.items():
+        for other in others:
+            named_by[other].append((i, "names"))
+    return [(i, other) for i in reach(named_by, [r["id"] for r in p.in_reach()]) for other in named[i]]
 
 
 def source_key(source):
@@ -512,7 +526,13 @@ def source_key(source):
 
 def item_versions(p):
     """{id: version} of every item but the keys: what it states, without the computed columns and the keys (D 7)."""
-    out = {i: version(r, NOT_ITS_WORDS) for i, r in p.model.rows.items()}
+    # what the pilot's tables state of a row: its target and move_of, and an event's moves, whose order states nothing
+    said = {r["id"]: {"target": r["target"], "move_of": r["move_of"]} for r in p.own.rows}
+    for m in p.moves:
+        said.setdefault(m["event"], {}).setdefault("moves", []).append(version(m))
+    for more in said.values():
+        more.get("moves", []).sort()
+    out = {i: version({**r, **said.get(i, {})}, NOT_ITS_WORDS) for i, r in p.model.rows.items()}
     out.update({n["id"]: version(n, {"evidence", *COMPUTED}) for n in p.own.needs})
     out.update({t["id"]: version(dict(t, source=t["source"].rpartition(" <- ")[0])) for t in p.terms})
     out.update({c["context"]: version(c) for c in p.contexts})
@@ -541,8 +561,10 @@ def current_links(p):
             link(rid, model.record(rid), "of")
         for _, _, key in model.entries(rid):
             rests_on(rid, key, "evidence")
-        for other in named_ids(model, rid) + ids(r["move_of"]):
-            link(rid, other, "names")
+        for event in ids(r["move_of"]):
+            link(rid, event, "names")
+    for rid, other in naming(p):
+        link(rid, other, "names")
     for f, targets in p.relations():
         for t in targets:
             link(f, t, "target")
@@ -889,7 +911,8 @@ def check_n3(p, folders, r):
 
 
 def check_cell(model, t, n, platform, cell, bad):
-    """A cell against the model: the key a layer that meets the need rests on, and D 3's three rules for the others."""
+    """A cell against the model: the key a layer that meets the need rests on, and D 3's three rules for the others. A row
+    elsewhere may be named where it holds the platform's item: it then answers what the rows under the need leave unread."""
     named = [i for i in cell["rows"] if i in model.rows]
     if cell["layer"] in MEETS:
         shown = [k for i in named if model.how(i, platform) in M.PRESENT for _, _, k in model.entries(i, platform)]
@@ -900,7 +923,11 @@ def check_cell(model, t, n, platform, cell, bad):
     if platform == SHOPIFY:
         return
     how = {i: model.how(i, platform) for i in t.under(n["id"]) if i in model.rows}
-    if "not held" in how.values() and not M.PRESENT & set(how.values()):
+    elsewhere = [i for i in named if i not in how]
+    for i in elsewhere:
+        if model.how(i, platform) not in M.PRESENT:
+            bad(f"{platform}'s cell names {i}, a row not under the need, which holds no item of {platform}'s")
+    if "not held" in how.values() and not M.PRESENT & set(how.values()) and not elsewhere:
         if cell["degree"] != "not read":
             also = ", the rest absent from a complete list" if M.ABSENT in how.values() else ""
             bad(f"{', '.join(i for i, h in how.items() if h == 'not held')} say `not held` for {platform}{also}, so nobody has "
@@ -1411,11 +1438,15 @@ def compute(p, folders):
                 print(f"{t.called('needs')} {n['id']}: N3: {e}")
         if os.path.isfile(t.file("needs")):
             M.write_tsv(t.file("needs"), SAMPLE["needs"], t.lines)
-    links = refresh(p.links, current_links(p))
+    current = current_links(p)
+    links, gone = refresh(p.links, current), [x for x in p.links if link_id(x) not in current]
     write_links(p, links)
     said = collections.Counter(n["status"] or "no status" for t in [p.own, *folders] for n in t.needs)
     print("needs: " + (", ".join(f"{k} {v}" for k, v in sorted(said.items())) or "none"))
     print(f"links: {len(links)}, {sum(map(changed_since, links))} changed since a verdict, {sum(map(unreviewed, links))} without one")
+    for x in gone:                            # it marks nothing, so its child is read again from this list (D 7)
+        print(f"gone: {x['child']} {x['rule']} {x['parent']}" + (f", last judged by {x['by']}" if x["by"] else ""))
+    print(f"links gone: {len(gone)}")
     return 1 if bad else 0
 
 

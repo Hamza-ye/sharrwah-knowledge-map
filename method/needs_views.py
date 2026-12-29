@@ -244,6 +244,10 @@ def capability_page(p, page):
     # a capability holds those beneath it, so its headings are filled from their needs' rows too
     wider = needs + [i for c in below for i, _ in v.children(c, "capability")]
     marks = {i: mark for n in wider for i, mark in v.parents(n, "serves")}
+    # those whose own cap_ids hold it, and those with a row that a fit of its needs names (D 8)
+    fits = {model.record(i) for n in filter(None, map(p.need, needs)) for cell in N.cells(n).values() for i in cell["rows"]
+            if i in model.rows}
+    others = [r for r in model.rows if model.file(r) == "records" and r not in p.records() and (cap in caps_of(model, r) or r in fits)]
     rows = lambda f: sorted((i for i in marks if model.file(i) == f), key=N.natural)  # noqa: E731
     lines = lambda f: [f"- {row_text(p, i)}{marks[i]}" for i in rows(f)]  # noqa: E731
     moves = table(["Event", "Platform", "From", "To", "Basis"], move_rows(v, rows("events")))
@@ -252,7 +256,9 @@ def capability_page(p, page):
             ("Processes", "no state and no event", lines("states") + lines("events") + (["", *moves] if moves else [])),
             ("Information", "no record", information(v, records))):
         v.heading(2, heading)
-        v.add(*text or [f"{N.KNOWN_ISSUE} the rows under its needs hold {missing}."])
+        v.add(*text or [f"{N.KNOWN_ISSUE} the rows under its needs hold {missing}. "
+                        + (f"The other records that serve it: {'; '.join(row_text(p, r) for r in others)}." if others else
+                           "No other record of the model serves it.")])
         if not text:
             v.ask(f"{heading}: the rows under its needs hold {missing}. Does the model hold any for it, or is this a hole in it?")
 
@@ -264,12 +270,11 @@ def capability_page(p, page):
     if not needs:
         v.add("No need names it.")
     v.heading(2, "The needs of the same record under other capabilities")
-    others = [(n, mark) for n in p.own.needs if n["record"] in records and n["id"] not in needs
-              for _, mark in v.parents(n["id"], "capability")]
-    v.add(*[f"- {n['id']}: {said(n)} ({n['capability']}; {n['status']}){mark}" for n, mark in others] or ["None."])
+    apart = [(n, mark) for n in p.own.needs if n["record"] in records and n["id"] not in needs
+             for _, mark in v.parents(n["id"], "capability")]
+    v.add(*[f"- {n['id']}: {said(n)} ({n['capability']}; {n['status']}){mark}" for n, mark in apart] or ["None."])
     v.heading(2, "The other records that serve it, not restated yet")
-    waiting = [r for r in model.rows if model.file(r) == "records" and cap in caps_of(model, r) and r not in p.records()]
-    v.add(*[f"- {row_text(p, r)}" for r in waiting] or ["None."])
+    v.add(*[f"- {row_text(p, r)}" for r in others] or ["None."])
     under = {i for n in needs for i in p.own.under(n)}
     ask_what_differs(v, [i for i in N.differing(p) if i in under])
     return v
@@ -377,22 +382,24 @@ def domain(p):
 
 
 def entities(v, records):
-    """The entity diagram: the records restated and those a relation joins to them, a line for each relation field."""
+    """The entity diagram: the records restated and those a relation joins to them, a line for each relation field; and
+    beside each relation its `shape`, the only place that says how many."""
     p, model = v.p, v.p.model
     v.heading(2, "Entities")
     drawn = [f'  {r.replace("-", "_")}["{label(model.words(r))}"]' for r in records]
-    notes = []
+    notes, shape = [], lambda i: f". Its shape: {md(model.rows[i].get('shape', '')) or 'not stated'}"
     for f, _ in p.relations():
         for t, mark in v.parents(f, "target"):
             drawn.append(f'  {model.record(f).replace("-", "_")} }}o--o{{ {t.replace("-", "_")} : "{f}: {label(model.words(f))}"')
-            notes.append(f"- {row_text(p, f)}: {model.record(f)} points to {row_text(p, t)}{mark}")
+            notes.append(f"- {row_text(p, f)}: {model.record(f)} points to {row_text(p, t)}{mark}{shape(f)}")
     for x in p.in_reach():
         if x["target"].startswith("none:"):
             own = md(x["target"][len("none:"):].strip())
-            notes.append(f"- {row_text(p, x['id'])}: points to {own}, which no record holds")
+            notes.append(f"- {row_text(p, x['id'])}: points to {own}, which no record holds{shape(x['id'])}")
             v.ask(f"{row_text(p, x['id'])}: it points to {own}, which no record holds. Does the model lack a record?")
     if drawn:
-        v.add("Each line is a relation field. The model states no cardinality, so the ends of a line say none.", "",
+        v.add("Each line is a relation field. The diagram has no sign for a number that isn't stated, so the ends of a line say none: "
+              "how many there are is in the field's shape, beside each relation below.", "",
               "```mermaid", "erDiagram", *drawn, "```", "", *notes)
     else:
         v.add("No record is restated.")

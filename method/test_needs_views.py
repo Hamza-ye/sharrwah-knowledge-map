@@ -291,6 +291,78 @@ def test_marks(p):
     check("D 8, how many of its links are not yet reviewed", "one is, so the count is 1", len(line) == 1 and "1" in numbers(line[0]), repr(line))
 
 
+SHAPES = {"DRF-ORD-2": 'Shopify: "one customer", or none; Salla: one (DR-CUS-1)', "DRF-ORD-5": "one channel, a list on the oldest orders",
+          "DRF-PAY-1": "one order for each transaction"}
+
+
+def test_shapes():
+    """D 8, domain.md: each relation with what its `shape` says beside it."""
+    m = T.base_model()
+    for r in m["fields"]:
+        r["shape"] = SHAPES.get(r["id"], r["shape"])
+    p = T.Pilot(m)
+    p.run("compute")
+    r = write(p)
+    text = views(p).get("domain.md", "")
+    for rid, shape in SHAPES.items():
+        check("D1, D 8, the entity diagram", f"{rid}'s shape is beside it, whole, on one line with its id: {shape}" +
+              (", though no record holds what it points to" if rid == "DRF-ORD-5" else ""),
+              any(rid in ln and shape in ln for ln in text.splitlines()), r.tail())
+    check("D1, D 8, the entity diagram", "no sentence says that the model states no cardinality", bool(text) and not re.search(
+        r"\bno cardinalit|model (?:does not|doesn't) (?:state|give|hold|say)[^.\n]*cardinalit", text, re.I),
+          repr([ln for ln in text.splitlines() if "cardinalit" in ln.lower()]))
+    r = p.run("check", "--only", "V1")
+    check("V1, D 8", "the shapes shown, a quote, a colon and a semicolon in one, and every diagram still parses",
+          all(s in text for s in SHAPES.values()) and r.last == {"V1": "pass"}, r.tail())
+
+
+def other_records(text):
+    """The `DR-` ids under the heading that lists the other records, those under a heading of its own among them."""
+    m = re.search(r"^(#+) [^\n]*other records[^\n]*\n(.*?)(?=^(?!\1#)#+ |\Z)", text, re.M | re.S | re.I)
+    return records_in(m[2]) if m else None
+
+
+def records_in(text):
+    return {i for i in T.ID.findall(text) if i.startswith("DR-")}
+
+
+def test_other_records():
+    """D 8, the capability page: the other records that serve it and aren't restated, by their cap_ids or by a fit of its
+    needs; and a heading its needs' rows leave empty names them.
+    Question: is "a fit of its needs" Shopify's cell alone? Answer taken: every platform's cell; D 3 calls each one a cell of
+    the fit, and lets another platform's name a row elsewhere in the model."""
+    m, b = T.base_model(), T.base_pilot()
+    for hub, words, caps in (("SHP", "the parcel", "CM-PAY-020"), ("RET", "the return", "CM-PAY-020"), ("INV", "the invoice", "CM-ORD-004"),
+                             ("OTH", "the receipt", "CM-PAY-020")):
+        m["records"].append(T.row("records", f"DR-{hub}-1", words, cap_ids=caps))
+    m["fields"] += [T.row("fields", "DRF-SHP-1", "why the parcel was stopped", [(T.S, "Order.tags")], kind="value"),
+                    T.row("fields", "DRF-RET-1", "why it came back", [("salla", T.SA_TOTAL)], kind="value"),
+                    T.row("fields", "DRF-OTH-1", "what the receipt says", [("salla", T.SA_TOTAL)], kind="value")]
+    for n in b["needs"]:
+        if n["id"] == "DN-ORD-4":            # the one need of CM-ORD-004; the customer, named by Zid's cell, is restated
+            n.update(shopify="core | partial | DRF-ORD-4, DRF-SHP-1", salla="core | partial | DRF-RET-1", zid="core | partial | DRF-CUS-1")
+        if n["id"] == "DN-ORD-1":            # a need of another capability
+            n["salla"] = "core | full | DRF-ORD-1, DRF-OTH-1"
+    want = {"DR-SHP-1", "DR-RET-1", "DR-INV-1"}
+    p = T.Pilot(m, b)
+    p.run("compute")
+    r = write(p)
+    same("C1, D 8, the other records that serve it", "those whose cap_ids hold it (DR-INV-1), and those whose rows Shopify's cell (DR-SHP-1) or "
+         f"another platform's (DR-RET-1: a question) names in a fit of its needs; no record restated, and none for another capability's need ({r.tail() if r.code else 'exit 0'})",
+         other_records(views(p).get(PAGE_CAN, "")), want)
+
+    p.edit("rows", lambda x: x["id"] in ("DRA-ORD-1", "DRS-ORD-2", "DRS-ORD-3", "DRE-ORD-2"), need="DN-ORD-1")
+    p.run("compute")
+    write(p)
+    page = sections(views(p).get(PAGE_CAN, ""))
+    r = p.run("check", "--only", "C2")
+    for head in ("People", "Processes"):
+        text = next((s for s in page if head in s.splitlines()[0]), "\n").partition("\n")[2]
+        check("C2, D 8, a heading left empty", f"{head}: it says so, and names the other records that serve the capability, none beside them",
+              bool(re.search(r"\b(no|none|nothing|empty)\b", text, re.I)) and want <= records_in(text)
+              and not records_in(text) & {"DR-OTH-1", "DR-PAY-1", "DR-CUS-1"} and r.last == {"C2": "pass"}, repr(text) + "; " + r.tail())
+
+
 def main():
     if not os.path.isfile(SCRIPT) or not os.path.isfile(T.SCRIPT):
         print("method/needs_views.py or method/needs_model.py doesn't exist yet: these tests are written before them (D 8)")
@@ -314,6 +386,8 @@ def main():
     test_diagrams(p, v)
     test_rebuild(p, v)
     test_marks(p)
+    test_shapes()
+    test_other_records()
     if T.failures:
         print(f"{len(T.failures)} failed:\n  " + "\n  ".join(T.failures))
         sys.exit(1)
