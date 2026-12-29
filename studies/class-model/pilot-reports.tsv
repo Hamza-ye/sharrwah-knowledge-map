@@ -1,15 +1,15 @@
 report	point	disposition	where, or what it demands
 T, third report, 28 Dec 23:58 UTC	All seven settlements of the second report hold	taken	DR-needs-design.md sections 7, 8 and 10
 T, third report, 28 Dec 23:58 UTC	103 of 103 planted faults caught; both test files fail in the repository until the code exists	taken	pilot-run.md section 2; the tests on migration/frame, not pushed before the code
-T, third report, 28 Dec 23:58 UTC	rank: whether an unsearched need that is ranked for its meanings, or left out by design/left_out.tsv, is also named on the "not searched" line	open	settle in section 10 before K starts: read literally it is, and that is what is meant
-T, third report, 28 Dec 23:58 UTC	dependents.tsv: the form of path, and whether the script checks it	open	settle in section 10 before K starts: ids joined by " > ", read by the reviewer, not checked
+T, third report, 28 Dec 23:58 UTC	rank: whether an unsearched need that is ranked for its meanings, or left out by design/left_out.tsv, is also named on the "not searched" line	taken	DR-needs-design.md section 10, rank: named there too
+T, third report, 28 Dec 23:58 UTC	dependents.tsv: the form of path, and whether the script checks it	taken	DR-needs-design.md section 10, review/dependents.tsv
 T, third report, 28 Dec 23:58 UTC	K must not see the stub	taken	pilot-run.md section 2, Next; K gets only the frame's worktree and its own scratch folder
-A, first 10 rows, 28 Dec 23:56 UTC	610 thousand tokens a row, against a stop at 200 thousand	open	the founder's word on going on; findings.tsv F-12
-A, first 10 rows, 28 Dec 23:56 UTC	Core or configuration: does filling in a record, or a setting on by default, count as core?	open	settle in section 3 before A goes on and before B reads it, as a departure for the report: the likeliest place for two readers to differ
-A, first 10 rows, 28 Dec 23:56 UTC	An extension point comes out "buildable | none" at the platform that has it, so it can't stand among those that meet the unmet part	open	settle in section 3: by the definition the platform meets it only as buildable; say where the difference is shown instead
-A, first 10 rows, 28 Dec 23:56 UTC	May a cell name a row outside the need?	open	settle in section 3: yes where that row holds the key, since evidence refuses a key already held
-A, first 10 rows, 28 Dec 23:56 UTC	region: a platform whose row names no country is named among those that meet the missing region	open	settle in section 3: named only where a source shows the region, else the cell says so
-A, first 10 rows, 28 Dec 23:56 UTC	common works as a default: no value says "not shown"	open	settle in section 4, or accept it as marked readings; count how many needs rest on it
+A, first 10 rows, 28 Dec 23:56 UTC	610 thousand tokens a row, against a stop at 200 thousand	taken	the founder's go of 29 December, by the cheaper route; pilot-run.md section 2
+A, first 10 rows, 28 Dec 23:56 UTC	Core or configuration: does filling in a record, or a setting on by default, count as core?	taken	DR-needs-design.md section 3, the test; before the second reader reads it
+A, first 10 rows, 28 Dec 23:56 UTC	An extension point comes out "buildable | none" at the platform that has it, so it can't stand among those that meet the unmet part	taken	DR-needs-design.md section 3
+A, first 10 rows, 28 Dec 23:56 UTC	May a cell name a row outside the need?	taken	DR-needs-design.md section 3
+A, first 10 rows, 28 Dec 23:56 UTC	region: a platform whose row names no country is named among those that meet the missing region	taken	DR-needs-design.md section 3, What is unmet
+A, first 10 rows, 28 Dec 23:56 UTC	common works as a default: no value says "not shown"	taken	DR-needs-design.md section 4, "Not shown:", counted in the report
 A, first 10 rows, 28 Dec 23:56 UTC	A cell can print "not read" though another row of the model holds the item	open	look at DN-INV-1 and WooCommerce's Hold stock (CM-INV-008) when DRF-INV-9 is reached
 A, first 10 rows, 28 Dec 23:56 UTC	Whether a platform's own fixed rule counts as "the merchant's own rules"	dropped	one need's wording, not the design; A noted it in the reason
 A, first 10 rows, 28 Dec 23:56 UTC	The sheet is silent on target	dropped	target is M's column, by M's sheet; tell A so

@@ -24,21 +24,22 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | --- | --- | --- | --- |
 | 0, readiness | done | Six gate checks pass at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe). The Shopify index's coverage: 0 problems. All 12 commits that the 62 rows cite are held. Mermaid 13.0.0 parses two good diagrams and refuses a broken one. The inspection's last stop was lifted | with the coordinator |
 | 1, T | done | Three rounds. Every settlement in the design closes T's points; 103 of 103 deliberate faults caught; both test files fail for want of the scripts, as they must. The tests are in the save, not yet committed on `migration/frame` | 10.4 |
-| 2, K | **stopped before it began**, with the run | | |
-| 3, A | **stopped at 10 rows, by the brief's limit** | 9 needs and one row with no need behind it; Shopify meets six in full and three in part. 610 thousand tokens a row, against a stop at 200 thousand: 0.8 million to start, about 1.9 on evidence, about 3.4 on writing the tables while carrying everything read | 6.1 |
+| 2, K | running since 29 December | | |
+| 3, A | 10 rows done; the record's other 36 with a fresh reader, by stages | 9 needs and one row with no need behind it; Shopify meets six in full and three in part. 610 thousand tokens a row, against a stop at 200 thousand: 0.8 million to start, about 1.9 on evidence, about 3.4 on writing the tables while carrying everything read | 6.1 |
 | 4, B and M | waits for A | | |
 | 5, R | waits for step 4 | | |
 | 6, corrections | | | |
 | 7, Q | | | |
 | 8, the outcome | | | |
 
-**Stopped on 29 December 2026, 00:00 UTC, and waiting for the founder's word.** [PLAN.md](../../PLAN.md) section 8 asks for the measure and a re-planned route before the rest runs. No agent runs.
-- **The re-planned route:** a fresh reader for each 13 rows or so, given the earlier needs so that rows can still join one; a script gathers each row's held evidence and candidate pages for the whole batch at once; the tables are written once, at the batch's end. It reads the same evidence. *Assumption:* 220 to 300 thousand a row. It is measured after the next batch, and the run stops again above 300.
-- **The total, by that route:** spent, 46 million (the session 29.8, T 10.4, A 6.1). To come, 52 to 109: the brief's own figures for K, M, R, Q and the corrections, 220 to 300 thousand a row for A's 52 rows and B's 62, and 40 to 60 requests of the coordinator at 270 thousand. So 98 to 155 in all, against a stop at 115.
-- **What it means for the migration:** 1,960 rows at that rate are 430 to 590 million tokens for one reader, and up to twice that if a second reads them all ([findings.tsv](findings.tsv) F-12).
+**Stopped on 29 December 2026, 00:00 UTC, at the row limit; going on since 00:20, on the founder's word:** "i am not stopping here, continue with what you recommend", unless it makes the work faulty, and with a way of reading that costs less without lowering quality if there is one. The engineering call is the coordinator's. **New limits: 300 thousand tokens a row, 155 million in all.**
+- **What the ten rows' tokens were:** the evidence read came to about 0.1 million of the 6.1. The rest was the same context sent again on each of 29 turns, two thirds of it fixed or already used. So the cost follows the number of turns and not the evidence, and reading less would save almost nothing.
+- **The route, by stages instead of row by row:** all rows of a batch go through one stage together: word and join the needs; write every search, and run them all at once; read; fit; write the tables once, with every mistake listed at once. Scripts gather the rows' held evidence and run the searches. No limit on what is read, and a need still in doubt gets another round.
+- **What shows that quality held:** keys and phrasings a need against the first ten's; the second reader's agreement on the first ten against the rest; the reviewer's refusals by route. If the new route comes out thinner or worse, its rows are read again.
+- **What can't be harmed:** the pilot runs on its own branches and never writes the model's tables.
+- **Batches:** first the record's own 36 rows left, worded and joined together, since they share needs, then fitted in two halves with the cost measured after the first; then the 16 of other records.
 
-**Next, on the founder's go:** settle in the design the points marked `open` in [pilot-reports.tsv](pilot-reports.tsv), each as a departure for the report; commit the tests on `migration/frame` and start K, which never sees T's stub; start the second reader of A's rows with the design as settled, the nine needs, and A's notes. The tests are not pushed before K's code: until then they fail the push suite.
-**If the founder stops it here:** the outcome is Hold, for its cost. Write the report on what the ten rows and the tests show.
+**Next:** measure the first half; K's code against T's tests, at the same time.
 
 **Where things are**
 - **What this session may push:** its own branch, below, and since the founder's word of 28 December, 23:50 UTC, the pilot's two; no other. **Its own branch:** `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
@@ -54,7 +55,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 - **After a limit, on the same machine:** an agent that stopped is continued by its id (`starts/ids.txt`, and the task list), told to read its sheet, its notes and its tables again before going on.
 - **On a new machine:** set up the evidence and the index ([STATE.md](../../STATE.md), "To resume"); make the two worktrees from `origin`, `pilot/DR-INV-1` at `/home/user/sharrwah-pilot` and `migration/frame` at `/home/user/sharrwah-frame`; link the index into both; make Mermaid's folder; unpack the archive into the session's scratch folder (its paths are inside `checkpoint.py`, and change with the session). The old agents are gone: start each again with its saved first message, its notes and its tables, and say what is already done.
 - **`migration/frame` is pushed with K's code,** not before: until then it holds nothing of its own but the tests, which the archive saves and which would fail the push suite.
-- **A scheduled check-in** wakes this session every two hours, so that a limit or a restart doesn't leave the run standing. It is deleted when the pilot ends. While the run waits for the founder, it and the 20-minute save are off, since nothing changes: turn both on again with the first agent.
+- **A scheduled check-in** wakes this session every two hours, so that a limit or a restart doesn't leave the run standing. It is deleted when the pilot ends. Both it and the 20-minute save are on only while an agent works.
 
 ## 3. Settled: not reopened without new evidence
 
@@ -110,4 +111,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 - **The base of `migration/frame`** is this branch at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe), not `main`: the design it must carry is in pull request 11, which isn't merged. The domain's tables are the same.
 - **The design was changed after its inspection** (section 7, two sentences, and a new section 10 on forms), because the test author found it silent or contradictory. The two rules: an item's version leaves out its `evidence` cell, so that a source read again marks the row and nothing beyond it until the row itself changes; and a link whose child changed loses its verdict and is new again, rather than keeping a verdict given on other words. The test author, not their writer, checks them.
 - **A starts while T finishes its third round,** instead of after K. A uses none of K's scripts, and what T still checks is in the design's sections 7 to 10, not in the forms A writes, which T has already closed.
+- **The design's sections 3 and 4 were settled further after A's first ten rows,** before the second reader sees them: what separates core from configuration, extension points, countries not stated, a `Not shown:` mark. So kappa tests the settled words, not those the inspection cleared.
+- **A's rows are read by more than one reader, and by record, not in the sheet's order,** for the cost and so that rows of one record can share needs.
+- **The limits were raised by the founder** on 29 December: 300 thousand a row and 155 million, from 200 and 115.
 - **Added to each agent's starting message:** where Mermaid is installed, and to save as it goes and read its sheet again after a compaction.
