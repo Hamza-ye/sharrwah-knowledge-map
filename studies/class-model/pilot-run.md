@@ -25,7 +25,7 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 | 0, readiness | done | Six gate checks pass at [`73f33a8b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/73f33a8bda7f7ca7ca079ff0a7752050fc31f5fe). The Shopify index's coverage: 0 problems. All 12 commits that the 62 rows cite are held. Mermaid 13.0.0 parses two good diagrams and refuses a broken one. The inspection's last stop was lifted | with the coordinator |
 | 1, T | done | Three rounds. Every settlement in the design closes T's points; 103 of 103 deliberate faults caught; both test files fail for want of the scripts, as they must. The tests are in the save, not yet committed on `migration/frame` | 10.4 |
 | 2, K | done, 00:40 UTC | Both scripts written, and both test files pass; no test changed. Run on the readers' tables as they stood, the check named the rows still to place and one wrong form, which came from the coordinator's own kit | 3.8 |
-| 3, A | 10 rows done; the record's other 36 with a fresh reader, by stages | 9 needs and one row with no need behind it; Shopify meets six in full and three in part. 610 thousand tokens a row, against a stop at 200 thousand: 0.8 million to start, about 1.9 on evidence, about 3.4 on writing the tables while carrying everything read | 6.1 |
+| 3, A | all 62 rows judged, 01:00 UTC; a last pass over the wording and the layers by the settled test | 46 needs and two lines of another kind; Shopify meets 39 in full and 7 in part. The later 52 rows took 206 thousand tokens each. The first ten: 610 thousand tokens a row, against a stop at 200 thousand: 0.8 million to start, about 1.9 on evidence, about 3.4 on writing the tables while carrying everything read | 6.1, then 10.7 |
 | 4, B and M | waits for A | | |
 | 5, R | waits for step 4 | | |
 | 6, corrections | | | |
@@ -41,7 +41,10 @@ The founder gave the go on 28 December 2026, 22:55 UTC. The cost counts from the
 
 - **The first half, measured (00:32 UTC):** 18 rows fitted, and the other 18 worded and placed, for 3.8 million tokens in 15 turns: 211 thousand a row, under the limit of 300. Not thinner than the first ten, by count: new keys a need 2.2 against 1.2, 46 searches against about 30, 94 files opened against 58. The reader's context ended near its limit (360 thousand), so a fresh reader takes the other half from its drafts and notes.
 
-**Next:** the record's second half and the 16 rows of other records, by two fresh readers at once; the full suite on K's code. Then the tables are written together, the scripts' checks run on them, and step 4 starts.
+- **The whole of step 3 (01:00 UTC):** the second half 3.9 million tokens for 18 rows, the 16 of other records 3.0 million. The run so far: about 74 of the 155 million, 43 of them the coordinator's.
+- **What the readers' reports changed in the design before the second reader starts:** a need says what holds once it is met; what tells core from configuration is what the value says, not the wording; a missing event isn't a missing capability. Findings F-13 and F-14.
+
+**Next:** A's last pass by those three; then the tables again, the checks, the merge of `migration/frame` into the pilot's branch, and step 4: two blind readers, half of the needs each, and the modeller.
 
 **Where things are**
 - **What this session may push:** its own branch, below, and since the founder's word of 28 December, 23:50 UTC, the pilot's two; no other. **Its own branch:** `sharrwah-cl/clever-mccarthy-fv0y06`, draft pull request 11, checked out at [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map). This page, the registers and [STATE.md](../../STATE.md) change there.
