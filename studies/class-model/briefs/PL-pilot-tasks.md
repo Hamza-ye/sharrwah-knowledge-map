@@ -38,7 +38,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## B, the second reader
 
 **You read** D's section 3, down to "Before a fit is"; the blind file the coordinator's message names; and [`studies/class-model/access/reading-guide.md`](../access/reading-guide.md).
-**You write** `fit-reader2.tsv`: `need`, `layer`, `degree`, `unmet`, `evidence`, one line a need.
+**You write** [`fit-reader2.tsv`](../pilot/DR-INV-1/review/fit-reader2.tsv): `need`, `layer`, `degree`, `unmet`, `evidence`, one line a need.
 - The file gives each need, why it exists, the names of its rows, and Shopify's items with their keys. Read the source at a key before you use it, and search Shopify further wherever the items given don't settle the fit.
 - Don't open the model's tables, `needs.tsv` or `searches.tsv`: they hold another reader's calls.
 
@@ -54,7 +54,7 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## R, the reviewer
 
 **You read** D whole, then the pilot's folder. Try to refute it.
-1. **First, before opening [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv) or a view:** from the model's tables, list everything that depends on the record, with your path to each, in `review/dependents.tsv` (its columns are in D's section 10), each `listed` `before`. The record's own rows needn't be listed. Read each relation field's shape. Later, when I1 has run: an item it reached that you had not listed is added as `after` if you accept its path, and refused if you don't. Never change a line you wrote before.
+1. **First, before opening [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv) or a view:** from the model's tables, list everything that depends on the record, with your path to each, in [`review/dependents.tsv`](../pilot/DR-INV-1/review/dependents.tsv) (its columns are in D's section 10), each `listed` `before`. The record's own rows needn't be listed. Read each relation field's shape. Later, when I1 has run: an item it reached that you had not listed is added as `after` if you accept its path, and refused if you don't. Never change a line you wrote before.
 2. Every R check of D's section 9. Each refusal carries its evidence.
 3. The five expected sets of suspect links (a key, a row, a need, a term, the record), written in `review/suspects.tsv`, in the columns D's section 8 gives, before you run `needs_model.py suspects`.
 4. Your verdicts on links, by `needs_model.py verdict`: count your requests while you do it.
