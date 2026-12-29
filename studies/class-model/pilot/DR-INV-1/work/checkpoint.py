@@ -17,7 +17,8 @@ SCRATCH = "/tmp/claude-0/s/417815624029/scratchpad"
 SESSION = "70d13a1a-4eba-554a-a120-a9cf991f3b39"
 SINCE = "2026-12-28T22:55"
 OUT = "studies/class-model/pilot/DR-INV-1/work/notes.tar.gz"
-AGENTS = ["T", "K", "A", "B", "M", "R", "Q", "audit", "audit4"]
+# A role's folder is its letter, with a number where the role was given out again.
+AGENTS = sorted(d for d in os.listdir(SCRATCH) if re.fullmatch(r"[TKABMRQ]\d?", d)) + ["audit", "audit4"]
 SKIP = ("/clone/", "/repo/", "/__pycache__/", "/node_modules/", "/.git/")
 
 

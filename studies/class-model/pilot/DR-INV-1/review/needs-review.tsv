@@ -1,0 +1,141 @@
+need	check	standing	found	why	evidence	answer
+DN-INV-1	N2	holds	before			
+DN-INV-1	N3	holds	before			
+DN-INV-1	N5	holds	before			
+DN-INV-2	N2	holds	before			
+DN-INV-2	N3	holds	before			
+DN-INV-2	N5	holds	before			
+DN-INV-3	N2	holds	before			
+DN-INV-3	N3	holds	before			
+DN-INV-3	N5	holds	before			
+DN-INV-4	N2	holds	before			
+DN-INV-4	N3	holds	before			
+DN-INV-4	N5	holds	before			
+DN-INV-5	N2	holds	before			
+DN-INV-5	N3	holds	before	Nearly refused: the key 'One location' shows no mechanism, only stores with one place; it serves the variability reason. The other keys carry the fit.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/initial-inventory-setup.md L47	
+DN-INV-5	N5	holds	before			
+DN-INV-6	N2	holds	before			
+DN-INV-6	N3	holds	before	Nearly refused: at the point of sale staff can sell on past zero. The reason says so, and there the buyer still doesn't buy by themselves.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/initial-inventory-setup.md L111	
+DN-INV-6	N5	holds	before			
+DN-INV-7	N2	holds	before			
+DN-INV-7	N3	holds	before			
+DN-INV-7	N5	holds	before			
+DN-INV-8	N2	holds	before			
+DN-INV-8	N3	refused	before	The search missed a mechanism of the platform's own that comes before an app. The product section of Shopify's older free theme family prints a wording of its own for exactly this case, an item at zero that is still sold (inventory_policy == 'continue'), beside the one for an item out of stock and for each variant. It reads 'In stock' as it comes, and the merchant can change it in the theme content editor, with no app, no payment condition and no checkout condition. So the unmet part (other payment providers, customized checkout) falls. The reason's 'Shopify's own theme' is true of the captured Horizon theme only. Reading: no page shows a merchant using the wording for this; the liquid and the editable string do. Second route, weaker: the Flow template that switches the product's template (second reader).	observed-sh:raw/runs/20261004T092454Z-sweep-instances/answers/admin.shopify.com/FetchThemeFiles/303a088b5ee03358b10b20b042b7ed55dc3b9e5cd789ca5526a4262716921677.json /data/onlineStore/theme/files/edges/19/node/body/content (sections/main-product.liquid); observed-sh:raw/runs/20260930T103225Z-sweep-dev/answers/admin.shopify.com/MarketingConsentLabels/3207737068552bbfa93c8da7dbdd1c3cdbd1edfbaf8e7fe58b800caea3eacfd8.json keyPath products/product/inventory_out_of_stock_continue_selling; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/online-store/themes/customizing-themes/language/change-wording.md L1-L27; observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.3.json#/data/templatesConnection/edges/28	shopify: configuration | full | - ; unmet, unmet_kind, unmet_met_by: empty (status fitted). Reason: 'Reading: a theme whose Inventory block has its own wording for an item sold on at zero tells the buyer once the merchant rewrites it; Horizon's block has none. Pre-order apps, with their limits, are another way.' Keys: the theme file, the string and the editing page.
+DN-INV-8	N5	holds	before			
+DN-INV-9	N2	holds	before			
+DN-INV-9	N3	refused	before	Its first key doesn't show this need met by configuration: the template 'Run inventory risk assessment on new orders' has three connectors, Shopify, Flow and Charlie OMS, a partner's app, and speaks of low stock as an order becomes ready to fulfill, not of an order that takes more than there is. The layer stands on other keys.	observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.24.json#/data/templatesConnection/edges/21 (connectorStates)	configuration | full stays; replace the key by observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/triggers/product-variant-inventory-quantity-changed.md L115 ('If the quantity is less or equal to 0, send a Slack notification'), and strike 'checks the stock of each line of a new order and mails the staff'.
+DN-INV-9	N5	holds	before			
+DN-INV-10	N2	holds	before			
+DN-INV-10	N3	holds	before			
+DN-INV-10	N5	holds	before			
+DN-INV-11	N2	holds	before			
+DN-INV-11	N3	holds	before	Nearly refused: one of its keys (Stocky is no longer available) shows an app that ended, not a mechanism; the other two carry the fit.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/transitioning-from-stocky.md L3, L37	
+DN-INV-11	N5	holds	before			
+DN-INV-12	N2	holds	before			
+DN-INV-12	N3	holds	before			
+DN-INV-12	N5	holds	before			
+DN-INV-13	N2	holds	before	Nearly refused: 'can stop selling' is close to the 'can decide' that section 1 rules out. The same form stands in most needs of the merchant (INV-2, 4, 7, 10, 17, ORD-4, ORD-5, ORD-6, PAY-1, MKT-1, EXT-1, EXT-2, CAT-1); I read the rule as against 'can set' or 'can decide', not against every 'can'.	DRR-INV-2	
+DN-INV-13	N3	holds	before	Nearly refused: core for units moved to safety stock is a marked reading, and the act is done again for each item and place. Kept: the value says how many units are held in reserve.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/adjusting-inventory/adjusting-inventory-quantities.md L342-L348	
+DN-INV-13	N5	holds	before			
+DN-INV-14	N2	holds	before	Nearly refused: it holds two goals, 'low' and 'gone', and its own reason shows them met at two layers (core for gone, configuration for low). Kept because the one thing the item states is a limit of its own for each place. Added after the questions: {gone} and {run out} are two terms for one thing (DT-9: 'The needs' other word for run out').	DRE-INV-25; DT-8; DT-9	An {item} counts as {low}, or as {run out}, at each of the {merchant}'s {place}s by the {limit} the merchant has set for that place.
+DN-INV-14	N3	holds	before	Nearly refused: the key 'One location' shows no mechanism, only stores with one place; it serves the variability reason. The other keys carry the fit.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/initial-inventory-setup.md L47	
+DN-INV-14	N5	holds	before			
+DN-INV-15	N2	holds	before	Nearly refused: it names staff, who are spared, and not the merchant, who needs it. Who that is can be told from the why.	DRT-ORD-11	The {merchant} can sell again the {unit}s kept for ... (optional)
+DN-INV-15	N3	refused	after	Shopify's cell holds. WooCommerce's core | full doesn't: the release cancels by itself only orders in the status pending, and only those made through the checkout or the store API. An order awaiting a bank transfer or a cheque is set on-hold, its units are taken off the stock at that point, and nothing cancels it; staff must. It decides no status here, since Shopify is full.	woocommerce-11.2.1:includes/wc-order-functions.php L1091-L1158; woocommerce-11.2.1:src/Internal/DataStores/Orders/OrdersTableDataStore.php L1186-L1214; woocommerce-11.2.1:includes/gateways/bacs/class-wc-gateway-bacs.php L406-L407; woocommerce-11.2.1:includes/gateways/cheque/class-wc-gateway-cheque.php L157-L158; woocommerce-11.2.1:includes/wc-stock-functions.php L127	woocommerce: core | partial | DRF-INV-9, DRT-ORD-11 ; in reason: 'not an order on hold for a bank transfer or a cheque, nor one staff or an app made'.
+DN-INV-15	N5	holds	before			
+DN-INV-16	N2	holds	before	Nearly refused: two parties, one who stores the goods and one who keeps the books, met by different apps at Shopify. Kept: one goal, right quantities, and one actor row.	DRA-INV-1	
+DN-INV-16	N3	holds	before	Nearly refused: InventoryQuantity is a general record; it is kept only because its own text says 'Inventory quantities can be managed by a merchant or by fulfillment services'.	observed-sh:structures/shopify/admin-graphql-schema/2026-10/items.jsonl /data/__schema/types/1778	
+DN-INV-16	N5	holds	before			
+DN-INV-17	N2	holds	before			
+DN-INV-17	N3	holds	before	Nearly refused: the second reader puts the extension first. Kept core: Salla's own help names the systems as shipping companies or accounting systems, and leaving an item off a fulfillment service's location covers the first of the two with no app; the marketplace apps cover neither. Three app listings and the App Store's features read by me name no exclusion.	DRF-INV-10; DRT-INV-8; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/multi-managed-inventory.md L130	
+DN-INV-17	N5	holds	before			
+DN-INV-18	N2	holds	before			
+DN-INV-18	N3	holds	before	Nearly refused: the key 'One location' shows no mechanism, only stores with one place; it serves the variability reason. The other keys carry the fit.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/initial-inventory-setup.md L47	
+DN-INV-18	N5	holds	before			
+DN-INV-19	N2	holds	before			
+DN-INV-19	N3	holds	before			
+DN-INV-19	N5	holds	before			
+DN-INV-20	N2	holds	before			
+DN-INV-20	N3	holds	before	Nearly refused: the reason says the block shows the number only at or below a limit, and that 'always' needs code. That is Horizon's block; the older family's shows it above the limit too ('{{ quantity }} in stock'). The cell is right, the limit is not general.	observed-sh:raw/runs/20261004T092454Z-sweep-instances/answers/admin.shopify.com/FetchThemeFiles/303a088b5ee03358b10b20b042b7ed55dc3b9e5cd789ca5526a4262716921677.json /data/onlineStore/theme/files/edges/19/node/body/content (sections/main-product.liquid); observed-sh:raw/runs/20261007T111658Z-cli-theme-pull-live/files/theme/blocks/product-inventory.liquid L126-L140	In reason: 'in Horizon the number shows only at or below a limit; in the older family it can always show.'
+DN-INV-20	N5	holds	before			
+DN-INV-21	N2	refused	before	'don't miss their chance' is not something a reader can say a platform does or doesn't do: a buyer can be told and still miss it, or buy without being told. Every item under it is a message to the buyer.	DRT-INV-13	{Buyer}s who showed interest in an {item} are told when it comes back or has nearly {run out}.
+DN-INV-21	N3	holds	before			
+DN-INV-21	N5	holds	before			
+DN-INV-22	N2	refused	before	It doesn't say who needs it: the second of section 1's four points. Every other need of the record names a buyer, a merchant, staff or an outside party.	DRR-INV-1	The {merchant}'s {total} for an {item} always agrees with the {quantities} at its {place}s.
+DN-INV-22	N3	holds	before	Nearly refused: 'for all 942 variants compared' has no key; the fit doesn't need it.	observed-sh:structures/shopify/admin-translations/en-ar@2026-10-31/english.jsonl (Total inventory across all locations)	
+DN-INV-22	N5	holds	before			
+DN-INV-23	N1	holds	before	Its sources leave it open: the flag stands in Salla's feature lists with no description, and I found it nowhere else described. The lists held are five, not two ('both captures').	observed-sa:structures/salla/dashboard-features/{public-demo@en,signed-out@auth,merchant@en,demo@en,real-merchant@en}/items.jsonl (allow_negative)	'false in every capture held'
+DN-PAY-1	N2	holds	before			
+DN-PAY-1	N3	holds	before	Nearly refused: only an API field states the amount; no screen, report or help page does. Section 3 takes a field as a window on what the platform holds, so core stands, but 'can see' is a reading. Added after the questions: no text of the admin held names the amount either, but Flow's data for an order holds the field, so a merchant can have it sent without code.	DRF-PAY-54; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/payments/capturing-payments.md L20; observed-sh:structures/shopify/flow-step-environment/capture-plus@order-created/items.jsonl (currencyExchangeAdjustment)	In reason: 'Reading: no screen held shows the amount; a Flow workflow can send it.'
+DN-PAY-1	N5	holds	before			
+DN-ORD-1	N2	holds	before			
+DN-ORD-1	N3	holds	before	Nearly refused: core | partial is right, on an explicit statement. The search's note that duplicating exists only for a draft order is wrong: an existing order can be duplicated into a draft, which has to be paid again. Zid's cell decides the misfit on a flag, 'has been reactivated after being canceled or paused': who does it and to which state is not stated.	DRR-ORD-36; DRS-ORD-48; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/create-orders/create-draft.md L90-L106	In searches.tsv: 'Duplicating an order makes a new draft, to be paid again.'
+DN-ORD-1	N5	holds	before			
+DN-ORD-2	N2	holds	before			
+DN-ORD-2	N3	holds	before			
+DN-ORD-2	N5	refused	before	Its reason rests on orders paid in another currency, and taking other currencies is the merchant's choice, set for each market: the very ground on which DN-PAY-1 is optional.	DRA-PAY-16; DRF-ORD-12	optional, by the merchant | 'Taking payment in other currencies is the merchant's choice (DRA-PAY-16); a store that takes only its own has one currency on every order.'
+DN-MKT-1	N2	holds	before			
+DN-MKT-1	N3	holds	after	Nearly refused: by the sentence I give for question 1, which items a discount covers is a setting too, only true because the platform applies it. Both readers have core and full; no status depends on it, so it is left for the rule to decide.	DRF-MKT-4	
+DN-MKT-1	N5	holds	before			
+DN-ORD-3	N2	holds	before			
+DN-ORD-3	N3	holds	before			
+DN-ORD-3	N5	holds	before	Nearly refused: Shopify lets staff pick a reason each time, so nothing shows a store without it.	DRF-ORD-43	
+DN-PAY-2	N1	holds	before	The pages only send the merchant to the company for its prices; no platform does anything here to meet or miss.	DN-PAY-2	
+DN-ORD-4	N2	holds	before			
+DN-ORD-4	N3	holds	before	Nearly refused: the ten countries are the page's list. The unmet part leaves out orders assigned to an outside fulfillment service, for which the action doesn't run.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/purchase-shipping-label.md L7; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/fulfilling-orders/shipping-labels/setup.md L28-L137	
+DN-ORD-4	N5	holds	before			
+DN-EXT-1	N2	holds	before	Nearly refused: 'in use now' and DN-EXT-3's 'in place' are one goal; the sample keeps each row a need of its own by design, so this can't be refused here.	DRS-EXT-11; DRF-EXT-29	
+DN-EXT-1	N3	holds	before			
+DN-EXT-1	N5	holds	before			
+DN-ORD-5	N2	holds	before	Nearly refused: 'by its own rules before the shipment is made' follows the moment of Salla's hook. Kept: any platform could be judged on it.	DRX-ORD-503	
+DN-ORD-5	N3	refused	before	Layer and degree hold; the unmet part is wrong. (1) It leaves out the limit that DN-ORD-4 states for the same Flow action: labels only from ten countries, and the action doesn't run for an order assigned to an outside fulfillment service. (2) It is worded by Salla's moment, 'a shipment its staff are making', while the need only says before the shipment is made; what is shown to be missing is that the merchant's own rule corrects a wrong address: Shopify suggests, staff accept. (3) The reason says the address is checked when a label is made; the page says also when an online order is placed.	DRT-ORD-505; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/fulfilling-orders/shipping-labels/setup.md L28-L137; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/purchase-shipping-label.md L7; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/validating-order-address.md L5-L11, L77	unmet: 'Correcting a wrong address by the merchant's own rules; and the carrier, service, package and weight of an order sent from any country but the ten where Shopify sells labels, or by an outside fulfillment service.' unmet_kind: part. unmet_met_by: empty (unread).
+DN-ORD-5	N5	holds	before			
+DN-PAY-3	N2	holds	before	Nearly refused: the exception for a supplier comes from one platform's rule. Kept because Shopify's Collective debit falls under it too.	DRR-PAY-18; DRF-PAY-28	
+DN-PAY-3	N3	refused	before	What the fit rests on has no key. The two rows named show a payout and Collective's debit, that is, the exception; that no outside software can hold takings back is said to come from the complete list of balance movements, the scopes and the mutations, and none of them is cited. Section 3 asks for a key showing the mechanism for this need. I opened the list: 114 values, none an app's hold; reserves are Shopify's own. The call itself stands.	DRF-PAY-28; DRA-PAY-4; observed-sh:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3239 (114 values; /enumValues/48, /81)	core | full stays; add to evidence: observed-sh:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3239, and observed-sh:structures/shopify/dev-dashboard-scopes/dev-dashboard@select-scopes/items.jsonl L275 (read_shopify_payments_payouts).
+DN-PAY-3	N5	refused	before	Stores of the class run with no takings kept by the platform: a merchant that takes payment through a third-party provider only is paid by the provider, and no payout stands in the admin. Where nothing is kept, nothing can be held back.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/getting-paid.md L9, L13; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/supported-countries.md L7; DRR-PAY-18	optional, by the merchant | 'It arises only where the platform keeps the takings; a store paid by an outside provider has none there (DRR-PAY-18).'
+DN-CAT-1	N2	holds	before			
+DN-CAT-1	N3	refused	after	Found with question 1; before it I had kept core. The value says who may see the group from then on: only the platform makes it true, and it acts on it at each visit. Section 3 calls that a setting 'be it set for one item or for the whole store', and the same tables call it configuration for a place counted online (DN-INV-18), a code active or not (DN-MKT-2) and an item not counted (DN-INV-10). The degree stays full, so the status doesn't change.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/products/collections/collection-settings.md L13; DRS-CAT-10; DRR-INV-9; DRT-MKT-8	shopify: configuration | full | - ; salla: configuration | full | DRS-CAT-10
+DN-CAT-1	N5	holds	before	Nearly refused: a store may have no group at all, but no source found shows one.	DRS-CAT-10	
+DN-PAY-4	N2	holds	before			
+DN-PAY-4	N3	refused	before	Layer and degree hold; the unmet part leaves out half of the line it cites: 'If your country isn't listed, or if Shopify Payments doesn't support your business category, then you need to use a third-party payment provider'. A merchant in a listed country can be without it too. Added after the questions: BigCommerce's cell is wrong too. Its key is the page of an optional payment service, built with PayPal, that the merchant activates; it says 'Rates apply to eligible US merchants. Availability and features may vary by region and merchant eligibility', so neither core, nor full, nor 'countries not stated' fits.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/supported-countries.md L7; sharrwah-knowledge-map:evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/100-bigcommerce.com/text.txt L225-L345	Add to unmet: 'and, in those countries, for a merchant whose business category Shopify Payments doesn't support'; the same words in the entry left:. bigcommerce: configuration | partial | DRT-PAY-5 | by role ; in unmet_met_by: 'bigcommerce: DRT-PAY-5 | part: where its payment service is offered; the page names only the United States, for its rates'.
+DN-PAY-4	N5	refused	before	The kind may stand, but no source shows it and the reason admits that; section 4 then asks that it begin 'Not shown:', so that the report counts it apart. It begins 'Reading:'.	DRT-PAY-5	'Not shown: ' put before the present reason.
+DN-ORD-6	N2	holds	before			
+DN-ORD-6	N3	holds	before			
+DN-ORD-6	N5	refused	before	The page in its own evidence describes stores that set every new order to be fulfilled automatically, for digital goods, gift cards or outside fulfillment: those stores run without looking orders over, because it is switched.	DRT-ORD-1; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings/order-processing.md L50-L58	optional, by the merchant | 'A store can have every new order fulfilled automatically (DRT-ORD-1), as one that sells only digital goods does.'
+DN-EXT-2	N2	holds	before			
+DN-EXT-2	N3	holds	before			
+DN-EXT-2	N5	holds	before			
+DN-ORD-7	N2	refused	before	'goes to the place' says that the item is sent or brought there. Shopify's field is 'The location where the disposition occurred', recorded once the goods are in, and Zid's is 'Inventory location ID for multi-inventory stores'; neither says that anyone is told where to send the item. The need's own reason admits this for Shopify and still gives full. As worded, Shopify would be partial: its own return label exists only where the primary location and the buyer are in the United States.	DRF-ORD-539; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/returns/processing-returns.md L30; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/returns/creating-returns.md L103	A returned item is counted back into the stock of the place the merchant chooses, among several of its own. (With these words core | full holds.)
+DN-ORD-7	N3	holds	before	Nearly refused: full holds only under the wording put in N2; as the need stands, 'goes to' is not shown.	DRF-ORD-539	
+DN-ORD-7	N5	holds	before			
+DN-ORD-8	N2	holds	before	Nearly refused: 'e-mail or a message to their phone' lists channels, which are close to mechanisms. Kept: they are what a buyer has, not a platform's item.	DRT-ORD-8	A buyer is told how their order moves on by a means that reaches them.
+DN-ORD-8	N3	holds	before	Nearly refused: Chatix reaches only buyers with WhatsApp; the reason says so.	observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.25.json#/data/templatesConnection/edges/10; observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.28.json#/data/templatesConnection/edges/23	
+DN-ORD-8	N5	holds	before			
+DN-ORD-9	N2	holds	before			
+DN-ORD-9	N3	holds	before	Nearly refused: another help page says that by default locations aren't prioritized by proximity; the capture of the rules shows the closest rule there.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/fulfillment.md L25; observed-sh:raw/runs/20261007T222914Z-journey-order-routing/steps/008.text.txt L59-L62	
+DN-ORD-9	N5	holds	before	Nearly refused: 'It is a setting' speaks of the mechanism; the second half, a store that sends from one place, is what shows the kind.	DRT-ORD-503	
+DN-INV-31	N2	holds	before			
+DN-INV-31	N3	holds	before			
+DN-INV-31	N5	holds	before			
+DN-ORD-10	N2	holds	before			
+DN-ORD-10	N3	holds	before	Nearly refused: the credited side rests on Sufio's listing, which names credit notes and not their lines. A better key exists: Order Printer's refund_line_items, which its templates can list.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/printing-orders/shopify-order-printer/liquid-variables-and-filters-reference.md L512	Add that key to evidence.
+DN-ORD-10	N5	refused	before	Sources do show stores without it: at Shopify the document needs an app installed, or VAT invoices that the merchant activates ('VAT invoices have been activated for your store' is a condition). Bought or switched is the third kind.	DRF-ORD-95; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/taxes/shopify-tax/vat-invoices.md L16, L20-L32	optional, by the merchant | 'The document comes from an app the merchant adds or a setting it turns on (DRF-ORD-95).'
+DN-MKT-2	N2	holds	before			
+DN-MKT-2	N3	holds	before			
+DN-MKT-2	N5	holds	before			
+DN-EXT-3	N2	refused	before	'working in its store' says more than its row or its evidence: every key shows whether the app is installed or enabled, none whether it works. An app can be installed and fail, so a reader who takes the words as they stand can't say the platforms meet it.	DRF-EXT-29; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/apps/uninstalling-apps.md L89	The merchant can tell whether a given app is in place on its store.
+DN-EXT-3	N3	holds	before			
+DN-EXT-3	N5	refused	before	The same thing is optional in DN-EXT-1, on the ground that a store runs without any app (an answer that counts none in every status). A source therefore shows stores without it.	DRA-EXT-23; DRS-EXT-11	optional, by the merchant | 'Apps are the merchant's to add (DRA-EXT-23), and a store runs without any (DRS-EXT-11).'
+DN-CHN-1	N2	holds	before			
+DN-CHN-1	N3	holds	before	Nearly refused: the row's own flag was seen off for the online store, so products made by an app are not placed; read as products staff add, the form's 'All channels' shows it.	observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/products/details/product-details-page.md L212; DRT-CHN-1	
+DN-CHN-1	N5	holds	before			
+DN-MKT-3	N2	holds	before			
+DN-MKT-3	N3	holds	before			
+DN-MKT-3	N5	holds	before			
+DN-CAT-2	N2	holds	before			
+DN-CAT-2	N3	holds	before			
+DN-CAT-2	N5	holds	before			
+DN-ORD-11	N2	holds	before			
+DN-ORD-11	N3	refused	before	The first layer that meets it was missed. A Flow template with the connectors Shopify and Flow only cancels a customer's orders past a number in 24 hours, and the help says so on its fraud page: configuration comes before an app, and nothing is packed for a cancelled order. The merchant sets the number and adds the payment method to the condition, as two held templates do. The unmet part falls as well: the count is by the customer on the order, and a guest order can have one ('Guest checkout orders can have an associated customer without customer authentication'). Reading: that a guest who gives the same e-mail is counted as the same customer is not stated outright; Salla's row leaves the same open and is given full.	observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.2.json#/data/templatesConnection/edges/6; observed-sh:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/fraud-prevention/fraud-control-app.md L145; observed-sh:structures/shopify/flow-templates/capture-plus@all/items.jsonl source.29.json#/data/templatesConnection/edges/21; observed-sh:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/2305 (field customer)	shopify: configuration | full | - ; unmet, unmet_kind, unmet_met_by: empty (status fitted); the app stays in the reason as the way that stops the order before it is placed.
+DN-ORD-11	N5	holds	before			
