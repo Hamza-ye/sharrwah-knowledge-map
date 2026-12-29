@@ -1,0 +1,4 @@
+capability	name
+CM-INV-001	Know how much of each item there is, where it is, and how much of it can be sold
+CM-INV-004	Learn that an item is running low while there is still time to get more
+CM-INV-008	Keep units for an order that is not paid, and free them when its payment is no longer awaited

@@ -11,7 +11,7 @@
 - Name each file you cite with its path, and its line where you cite one, then run [`python3 -I method/link_paths.py --write <your file>`](../../../method/link_paths.py) on each Markdown file you wrote: every file named must open on the web.
 - **Your final message:** what you wrote; each command you ran with its exit code; every reading you made; and anything here you could not follow, or that pushed you toward an answer.
 
-The pilot's folder is `studies/class-model/pilot/<record>/`, with [`tables/`](../pilot/DR-INV-1/tables) (section 2 of D), `design/` and `views/`. The coordinator's message gives you `<record>`.
+The pilot's folder is `studies/class-model/pilot/<record>/`, with [`tables/`](../pilot/DR-INV-1/tables) (section 2 of D), [`design/`](../pilot/DR-INV-1/design) and [`views/`](../pilot/DR-INV-1/views). The coordinator's message gives you `<record>`.
 
 ## T, the test author
 
@@ -45,9 +45,9 @@ Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, unti
 ## M, the modeller
 
 **You read** D whole, A's tables, and the record's rows and `notes.md`.
-**You write** `target` and `move_of` in `rows.tsv`; the braces around the terms in the needs' statements, changing no word; `moves.tsv`; `terms.tsv`; the files of `design/`.
+**You write** `target` and `move_of` in `rows.tsv`; the braces around the terms in the needs' statements, changing no word; [`moves.tsv`](../pilot/DR-INV-1/tables/moves.tsv); `terms.tsv`; the files of [`design/`](../pilot/DR-INV-1/design).
 - **The fields that point at this record** are for you to find, across every record's relation fields. A word search is not enough: read each relation field's shape.
-- **The decision.** A candidate is a need that has a row whose meanings differ or conflict, or that Shopify doesn't meet in full, and whose answer "changes a record's shape or states, whether a module exists, or a binding time" ([PLAN][P-filter]). List every need you leave out, with your reason. `needs_model.py rank` orders the rest, and you write the first as `design/decision-1.md`, in MADR 4.0.0's sections, status proposed.
+- **The decision.** A candidate is a need that has a row whose meanings differ or conflict, or that Shopify doesn't meet in full, and whose answer "changes a record's shape or states, whether a module exists, or a binding time" ([PLAN][P-filter]). List every need you leave out, with your reason. `needs_model.py rank` orders the rest, and you write the first as [`design/decision-1.md`](../pilot/DR-INV-1/design/decision-1.md), in MADR 4.0.0's sections, status proposed.
   - Say what it affects, by id; whether it can be reversed; and, if it can wait, the boundary that contains it and what reopens it ([C-4][F-C4]).
   - Weigh each platform's way by the evidence it shows and the need it meets. Never say that a platform is mature, or that several agree ([VM-12.R1][F-R1]).
 

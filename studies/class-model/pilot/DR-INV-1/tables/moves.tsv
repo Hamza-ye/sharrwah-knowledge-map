@@ -1,0 +1,5 @@
+event	platform	from_state	to_state	basis	question
+DRE-INV-4	shopify	DRS-INV-1	DRS-INV-2	by rule	
+DRE-INV-4	bigcommerce	DRS-INV-1	DRS-INV-2	by rule	The event is of one location, while the state is said of the item. Is an item out of stock at one place while another still has it?
+DRE-INV-5	shopify	DRS-INV-2	DRS-INV-1	by rule	
+DRE-INV-5	salla	DRS-INV-2	DRS-INV-1	by rule	One of the platform's two event lists strikes this event through. Is it still sent?

@@ -21,12 +21,12 @@ All are tab-separated, in one folder. The model's own tables are read where they
 | --- | --- |
 | `needs.tsv` | `id` (`DN-<hub>-<n>`), `kind` (`need`, `outside the class`, `no need behind it`, `not known`), `record`, `capability`, `need`, `why`, `reason`, `shopify`, `salla`, `zid`, `woocommerce`, `bigcommerce`, `unmet`, `unmet_kind`, `unmet_met_by`, `variability`, `variability_reason`, `alternative_to`, `evidence`, `scope` *c*, `status` *c*, `unmet_status` *c* |
 | `rows.tsv` | one line for each row of the model in reach: `id`, `need`, `target`, `move_of` |
-| `moves.tsv` | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
+| [`moves.tsv`](../pilot/DR-INV-1/tables/moves.tsv) | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
 | `terms.tsv` | `id`, `context`, `term`, `definition`, `synonyms` (each with its platform), `source` |
 | `searches.tsv` | `need`, `route`, `phrasings` (three or more), `read`, `found` |
 | [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv) | `child`, `child_version`, `parent`, `parent_version`, `rule`, `standing`, `by`, `date`; the script writes all but the verdicts |
-| `design/capabilities.tsv` | `capability`, `name` (as an ability), one line for each page to write: the capability being modelled, and each one beneath it in the map that a need names |
-| `design/contexts.tsv`, `design/context_map.tsv`, `design/decision-<n>.md` | a context and its records; two contexts, the pattern, the fields that cross; the decision record. What is in `design/` is design, so it stays out of the model's folder |
+| [`design/capabilities.tsv`](../pilot/DR-INV-1/design/capabilities.tsv) | `capability`, `name` (as an ability), one line for each page to write: the capability being modelled, and each one beneath it in the map that a need names |
+| [`design/contexts.tsv`](../pilot/DR-INV-1/design/contexts.tsv), [`design/context_map.tsv`](../pilot/DR-INV-1/design/context_map.tsv), `design/decision-<n>.md` | a context and its records; two contexts, the pattern, the fields that cross; the decision record. What is in [`design/`](../pilot/DR-INV-1/design) is design, so it stays out of the model's folder |
 
 - **`capability`** is one of the record's own `cap_ids`, chosen need by need. `reason` says why.
 - **`evidence`** holds only keys no row holds yet, in today's form: `<platform> <item> <- <key>`.
@@ -83,7 +83,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
 
 ## 5. States and moves
 
-- **`moves.tsv` has one line for each move an event reports, by platform.** An event that reports two directions has two lines. An end is a state's id, `before creation`, `after deletion`, or `not stated`, which carries its `question`.
+- **[`moves.tsv`](../pilot/DR-INV-1/tables/moves.tsv) has one line for each move an event reports, by platform.** An event that reports two directions has two lines. An end is a state's id, `before creation`, `after deletion`, or `not stated`, which carries its `question`.
   - **An end names the model's state** where the event's own words say that state is reached or left, even where that platform stores no such value.
   - **An event that says something *becomes* a state,** and not from which, starts from the other states that the same platform's own words name and that exclude it, their ids joined by commas. Where its words name none, the start is `not stated`. A start found this way is a reading: its `basis` is `by rule`, any other move's is `stated`, and the reviewer checks it (**R15**). *Made up:* on a platform whose words name only open, pending and closed tickets, 'a ticket becomes closed' starts from open and from pending.
   - `not stated` is only for an end the words leave open. **A move is complete when both ends are named,** and the complete ones are counted.
@@ -139,11 +139,11 @@ Two scripts, beside today's and importing their cell, key and quote functions (*
 
 | View | What it shows, and from what |
 | --- | --- |
-| `views/capability-<id>.md`, one for each line of `design/capabilities.tsv` | the name, as an ability; its place in the map; **People** (actor rows), **Processes** (states and moves), **Information** (the record and its relations); its needs with their fit; the record's needs under other capabilities, listed apart; the other records that serve it and aren't restated yet |
-| `views/requirements.md` | one entry a need: statement, parent capability, origin, fit, variability; under StRS's content headings ([catalog][C-242]), each of the rest kept as "not in this extract" |
-| `views/domain.md` | the entity diagram, the state diagram, the moves, and the needs by variability, which is FODA's features model kept as a table |
-| `views/dictionary.md` | the terms, their synonyms by platform, their sources |
-| `views/context-map.md` | the contexts, the crossings and their patterns |
+| `views/capability-<id>.md`, one for each line of [`design/capabilities.tsv`](../pilot/DR-INV-1/design/capabilities.tsv) | the name, as an ability; its place in the map; **People** (actor rows), **Processes** (states and moves), **Information** (the record and its relations); its needs with their fit; the record's needs under other capabilities, listed apart; the other records that serve it and aren't restated yet |
+| [`views/requirements.md`](../pilot/DR-INV-1/views/requirements.md) | one entry a need: statement, parent capability, origin, fit, variability; under StRS's content headings ([catalog][C-242]), each of the rest kept as "not in this extract" |
+| [`views/domain.md`](../pilot/DR-INV-1/views/domain.md) | the entity diagram, the state diagram, the moves, and the needs by variability, which is FODA's features model kept as a table |
+| [`views/dictionary.md`](../pilot/DR-INV-1/views/dictionary.md) | the terms, their synonyms by platform, their sources |
+| [`views/context-map.md`](../pilot/DR-INV-1/views/context-map.md) | the contexts, the crossings and their patterns |
 
 Each view begins by saying it is generated, gives each source as a permalink at its commit, marks what rests on a link that changed since its verdict, says once how many of its links are not yet reviewed, and ends with its known issues as questions. Diagrams are Mermaid text, each parsed by the `mermaid` package, version 13.0.0.
 
@@ -171,7 +171,7 @@ Each view begins by saying it is generated, gives each source as a permalink at 
 
 ## 10. The forms
 
-Settled on 28 December 2026, after the test author found where the sections above are silent, and on 29 December in sections 3 and 4, after the first reader's ten rows (the core test, extension points, a cell's rows, countries not stated, `Not shown:`); no rule of theirs changes but the two of section 7 on what a version holds and what a changed child does. **The folder** (`--dir`) holds [`tables/`](../pilot/DR-INV-1/tables), `design/`, `views/` and `review/`. **The model** (`--model`) is the folder of the domain's tables; the capability map is [`merged/capabilities.tsv`](../merged/capabilities.tsv) beside it.
+Settled on 28 December 2026, after the test author found where the sections above are silent, and on 29 December in sections 3 and 4, after the first reader's ten rows (the core test, extension points, a cell's rows, countries not stated, `Not shown:`); no rule of theirs changes but the two of section 7 on what a version holds and what a changed child does. **The folder** (`--dir`) holds [`tables/`](../pilot/DR-INV-1/tables), [`design/`](../pilot/DR-INV-1/design), [`views/`](../pilot/DR-INV-1/views) and `review/`. **The model** (`--model`) is the folder of the domain's tables; the capability map is [`merged/capabilities.tsv`](../merged/capabilities.tsv) beside it.
 
 **Everywhere:** ids in one cell are joined by `, `; any other values by ` ;; `. `--only` takes check names joined by `,`. `check` exits 0 where every check asked for passes, 1 where one fails, and 3 where none fails and at least one is `not tested`; its last line names those. So a caller can accept a check that has nothing to test on this record, by name, and never by default.
 
@@ -181,10 +181,10 @@ Settled on 28 December 2026, after the test author found where the sections abov
 | `needs.tsv` `scope` | as the model writes it: `general`, or `market:AE,SA` |
 | `searches.tsv` `phrasings` | joined by ` ;; ` |
 | `terms.tsv` | `id` `DT-<n>`. `definition` holds at least one quote between double quotation marks, found at its source; the words around it are ours. `source` is `<platform> <item> <- <key>`, or `<source> <- <key>` where it is no platform's. `synonyms` are `<platform>: <word>`. A term has one entry in each context: a braced term resolves to the entry of its need's record's context |
-| `design/capabilities.tsv` | `capability`, `name` |
-| `design/contexts.tsv` | `context` (its id, `CTX-<n>`), `name`, `records` (ids), `basis` (`tested`, or `reading` for a record placed by section 6's reading), `reason` |
-| `design/context_map.tsv` | `id` (`CX-<n>`), `context_a`, `context_b`, `pattern`, `fields` (ids of the fields that cross), `reason`. Where the pattern has a direction, `context_a` is the upstream one. `pattern` is one of the nine: Open-host Service, Conformist, Anticorruption Layer, Shared Kernel, Partnership, Customer/Supplier Development, Published Language, Separate Ways, Big Ball of Mud |
-| `design/left_out.tsv` | `need`, `reason`: the candidates the modeller leaves out |
+| [`design/capabilities.tsv`](../pilot/DR-INV-1/design/capabilities.tsv) | `capability`, `name` |
+| [`design/contexts.tsv`](../pilot/DR-INV-1/design/contexts.tsv) | `context` (its id, `CTX-<n>`), `name`, `records` (ids), `basis` (`tested`, or `reading` for a record placed by section 6's reading), `reason` |
+| [`design/context_map.tsv`](../pilot/DR-INV-1/design/context_map.tsv) | `id` (`CX-<n>`), `context_a`, `context_b`, `pattern`, `fields` (ids of the fields that cross), `reason`. Where the pattern has a direction, `context_a` is the upstream one. `pattern` is one of the nine: Open-host Service, Conformist, Anticorruption Layer, Shared Kernel, Partnership, Customer/Supplier Development, Published Language, Separate Ways, Big Ball of Mud |
+| [`design/left_out.tsv`](../pilot/DR-INV-1/design/left_out.tsv) | `need`, `reason`: the candidates the modeller leaves out |
 | `design/decision-<n>.md` | its id is `decision-<n>`. Front matter: `status` (`proposed`, `rejected`, `accepted`, `deprecated`, or `superseded by decision-<n>`), `date`, `decision-makers`, and `affects`, a list of ids. The sections stand in MADR's order; Context and Problem Statement, Considered Options, Decision Outcome, and Pros and Cons of the Options must be there, the last because each option's evidence stands in it: at least one id of the model, or a key, for each option |
 | `fit-reader2.tsv` | `need`, `layer`, `degree`, `unmet`, `evidence` |
 | `review/dependents.tsv` | `record`, `item`, `path`, `listed`: `before`, by a reader who had not seen the set, or `after`, an item the reader found in the set and accepts, with its path. `path` is ids joined by ` > `, from the record to the item; it is for a reader, and no script checks it |
@@ -197,8 +197,8 @@ Settled on 28 December 2026, after the test author found where the sections abov
 
 **The commands.**
 - **`kappa`** compares the two readers' layers. The 95% interval is kappa ± 1.96 × √(p(1 − p) / (n(1 − e)²)), p the agreement observed and e the agreement expected by chance (Cohen 1960). Every number has two decimals. Where every call of both readers is one layer, it prints `not tested`. Where the second reader's file lacks a need or has one more, it names them and exits 1.
-- **`rank`:** a candidate is a need under which a row's `meanings` is `differ` or `conflict`, or that Shopify doesn't meet in full, unless `design/left_out.tsv` names it. A need whose fit is not `full` and has no line in `searches.tsv` is no candidate on that ground, since its search isn't done: such needs are named on a last line, `not searched: <ids>`, also where they are ranked on the other ground or left out. One line a candidate, best first: the need, then the records, capabilities and needs reached, tab-separated, then its paths, indented. Candidates equal on all three are followed by a line `tie: <ids>`.
-- **`check`:** L2 runs `suspects` on `review/suspects.tsv`, and is `not tested` where that file is absent. I1 compares what the record reaches with `review/dependents.tsv`, the record's own rows left out of both and counted: it fails where a listed item is not reached, and where a reached item is not listed. It prints how many items were `listed` `after`, and is `not tested` where the file is absent or empty. V1 is `not tested` where `views/` is absent, and fails where a view of section 8 is missing from it.
+- **`rank`:** a candidate is a need under which a row's `meanings` is `differ` or `conflict`, or that Shopify doesn't meet in full, unless [`design/left_out.tsv`](../pilot/DR-INV-1/design/left_out.tsv) names it. A need whose fit is not `full` and has no line in `searches.tsv` is no candidate on that ground, since its search isn't done: such needs are named on a last line, `not searched: <ids>`, also where they are ranked on the other ground or left out. One line a candidate, best first: the need, then the records, capabilities and needs reached, tab-separated, then its paths, indented. Candidates equal on all three are followed by a line `tie: <ids>`.
+- **`check`:** L2 runs `suspects` on `review/suspects.tsv`, and is `not tested` where that file is absent. I1 compares what the record reaches with `review/dependents.tsv`, the record's own rows left out of both and counted: it fails where a listed item is not reached, and where a reached item is not listed. It prints how many items were `listed` `after`, and is `not tested` where the file is absent or empty. V1 is `not tested` where [`views/`](../pilot/DR-INV-1/views) is absent, and fails where a view of section 8 is missing from it.
 
 **The sample.** [`sample/`](../pilot/DR-INV-1/sample), beside [`tables/`](../pilot/DR-INV-1/tables), holds `needs.tsv`, `rows.tsv` and `searches.tsv` for rows of other records, restated only to test how the layers are read. `compute`, `check`, `blind` and `kappa` take it with `--also <folder>`. Its needs have an empty `capability`; their computed columns are written; N2 to N5 apply to them, and nothing else does: they make no link and no view.
 

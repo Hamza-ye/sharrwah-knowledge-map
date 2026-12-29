@@ -1,13 +1,13 @@
 id	need	target	move_of
 DRA-INV-2	DN-INV-1		
 DR-INV-1	DN-INV-2		
-DRF-INV-1	DN-INV-2		
-DRF-INV-2	DN-INV-2		
+DRF-INV-1	DN-INV-2	DR-CAT-1, DR-CAT-2, DR-INV-4	
+DRF-INV-2	DN-INV-2	DR-INV-2	
 DRF-INV-4	DN-INV-3		
-DRE-INV-1	DN-INV-3		
+DRE-INV-1	DN-INV-3		none: A quantity changes. The event's words name no state that is reached or left; where the change empties or refills the stock, other events say so (DRE-INV-4, DRE-INV-5).
 DRF-INV-3	DN-INV-4		
 DRF-INV-10	DN-INV-5		
-DRE-INV-2	DN-INV-5		
+DRE-INV-2	DN-INV-5		none: What changes is whether the place stocks the item, which the model holds as a value (DRF-INV-10) and not as a state.
 DRF-INV-6	DN-INV-6		
 DRS-INV-1	DN-INV-6		
 DRS-INV-2	DN-INV-6		
@@ -18,15 +18,15 @@ DRS-INV-3	DN-INV-8
 DRT-INV-7	DN-INV-9		
 DRF-INV-5	DN-INV-10		
 DRT-INV-1	DN-INV-10		
-DRE-INV-3	DN-INV-11		
+DRE-INV-3	DN-INV-11		none: The stock crosses the low limit (DRF-INV-8) and the item is still in stock. The model holds no state called low.
 DRF-INV-8	DN-INV-11		
 DRT-INV-2	DN-INV-11		
 DRT-INV-3	DN-INV-12		
 DRR-INV-2	DN-INV-13		
 DRT-INV-4	DN-INV-13		
-DRE-INV-25	DN-INV-14		
+DRE-INV-25	DN-INV-14		none: It says that one of three settings changed at a place, not which, nor to what. A change of the in-stock flag alone would move the item in or out of stock, and the event's words don't say that one happened.
 DRA-INV-3	DN-INV-15		
-DRF-INV-9	DN-INV-15		
+DRF-INV-9	DN-INV-15	DR-ORD-1, DR-CAT-1, DR-CAT-2	
 DRA-INV-1	DN-INV-16		
 DRT-INV-8	DN-INV-17		
 DRR-INV-9	DN-INV-18		
@@ -36,3 +36,5 @@ DRT-INV-6	DN-INV-20
 DRT-INV-13	DN-INV-21		
 DRR-INV-1	DN-INV-22		
 DRR-INV-3	DN-INV-23		
+DRF-INV-22		DR-INV-1	
+DRF-INV-41		DR-INV-1	
