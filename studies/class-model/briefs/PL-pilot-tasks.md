@@ -15,7 +15,7 @@ The pilot's folder is `studies/class-model/pilot/<record>/`, with `tables/` (sec
 
 ## T, the test author
 
-**Before any code exists.** From D alone, write `method/test_needs_model.py` and `method/test_needs_views.py` on fixtures you build: two or three small records with their needs, links and one decision.
+**Before any code exists.** From D alone, write [`method/test_needs_model.py`](../../../method/test_needs_model.py) and [`method/test_needs_views.py`](../../../method/test_needs_views.py) on fixtures you build: two or three small records with their needs, links and one decision.
 - For each M check of D's section 9: one case that must pass, one that must fail, and one with nothing to test, which must print "not tested".
 - For suspect links: change a key, a row, a need, a term and a record in turn, each with its expected set written by hand; and the chain of D's section 7, once where the reader finds the row still right and once where the row is corrected.
 - For the ranking: two candidates that reach different numbers of records, whose ids are in the other order.
