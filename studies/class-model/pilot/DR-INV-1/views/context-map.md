@@ -2,7 +2,7 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 9 links it shows, 9 are not yet reviewed.
+Of the 9 links it shows, 8 are not yet reviewed.
 
 ## Contexts
 

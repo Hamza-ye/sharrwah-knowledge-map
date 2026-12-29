@@ -2,7 +2,7 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 36 links it shows, 27 are not yet reviewed.
+Of the 36 links it shows, 20 are not yet reviewed.
 
 ## Its place in the map
 
@@ -72,7 +72,7 @@ None.
 
 ## Known issues, as questions
 
-- People: the rows under its needs hold no actor. Does the model hold any for it, or is this a hole in it?
+- People: the rows under its needs hold no actor. Does the model have a hole here?
 - DN-INV-11: how, and at which layer, does Zid meet it? Not read.
 - DRF-INV-8, the item's low-stock threshold: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRE-INV-3, an item's stock falls low: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?

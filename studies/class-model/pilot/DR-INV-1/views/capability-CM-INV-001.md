@@ -2,7 +2,7 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 140 links it shows, 107 are not yet reviewed.
+Of the 140 links it shows, 51 are not yet reviewed.
 
 ## Its place in the map
 
@@ -162,7 +162,7 @@ Of the 140 links it shows, 107 are not yet reviewed.
 ### DN-INV-14
 
 - An item counts as running low, or as having run out, at each of the merchant's places by the limit the merchant has set for that place.
-- Shopify: configuration, full; its sources: [`Get notifications for out of stock variants.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-templates/capture-plus@all/items.jsonl); [`You can now set inventory aside as Unavailable at a specific location, preventing it from being sold.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl); [`If you need to do inventory based on locations, or if you want to track low stock, then you should continue to use the Inventory quantity changed trigger.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl)
+- Shopify: configuration, full; its sources: [`To check the inventory quantity at a single location`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/triggers/product-variant-inventory-quantity-changed.md?plain=1#L45); [`check the inventory for the variant at a specified location.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/triggers/product-variant-inventory-quantity-changed.md?plain=1#L113-L115); [`You can now set inventory aside as Unavailable at a specific location, preventing it from being sold.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl); [`If you need to do inventory based on locations, or if you want to track low stock, then you should continue to use the Inventory quantity changed trigger.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl)
 - Status: fitted
 - Salla: not read
 - Zid: not read
@@ -195,7 +195,7 @@ Of the 140 links it shows, 107 are not yet reviewed.
 ### DN-INV-18
 
 - What is offered online counts the stock of the places the merchant wants counted there, and of no others.
-- Shopify: configuration, full, by DRR-INV-9; its sources: [`Preventing a location from fulfilling online orders removes any inventory assigned to the location from a product's online quantity.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/fulfillment.md?plain=1#L103); [`The location's inventory can still be used to fulfill draft orders and orders from other sales channels.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/fulfillment.md?plain=1#L107); [`This option is activated by default for each new location.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/setup.md?plain=1#L48); [`their inventory is still counted in your total inventory, but not in your online quantity`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/multi-managed-inventory.md?plain=1#L35)
+- Shopify: configuration, full, by DRR-INV-9; its sources: [`Preventing a location from fulfilling online orders removes any inventory assigned to the location from a product's online quantity.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/fulfillment.md?plain=1#L103); [`This option is activated by default for each new location.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/locations/setup.md?plain=1#L48); [`their inventory is still counted in your total inventory, but not in your online quantity`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/multi-managed-inventory.md?plain=1#L35)
 - Status: fitted
 - Salla: not read
 - Zid: not read

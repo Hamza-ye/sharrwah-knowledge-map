@@ -2,7 +2,7 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 39 links it shows, 30 are not yet reviewed.
+Of the 38 links it shows, 19 are not yet reviewed.
 
 ## Its place in the map
 
@@ -35,7 +35,7 @@ Known issue: the rows under its needs hold no state and no event. The other reco
 ### DN-INV-15
 
 - The merchant can sell again the units kept for an order that isn't paid once its payment is no longer awaited, without staff putting them back.
-- Shopify: configuration, full; its sources: [`An order's financial status for display in the Shopify admin.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-step-environment/capture-plus@order-created/items.jsonl); [`cancels it if nobody has confirmed it with the customer, freeing the stock instead of holding it indefinitely.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-templates/capture-plus@all/items.jsonl); [`restocking items`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/payments/pending-payments.md?plain=1#L9-L15); [`When checked, items from the order are returned to the store's inventory.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/cancel-order.md?plain=1#L37-L38); [`Order created`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/cancel-order.md?plain=1#L50-L54); [`After a wait period is over, data related to the workflow is refreshed.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/wait.md?plain=1#L22)
+- Shopify: configuration, full; its sources: [`An order's financial status for display in the Shopify admin.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-step-environment/capture-plus@order-created/items.jsonl); [`cancels it if nobody has confirmed it with the customer, freeing the stock instead of holding it indefinitely.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-templates/capture-plus@all/items.jsonl); [`When checked, items from the order are returned to the store's inventory.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/cancel-order.md?plain=1#L37-L38); [`Order created`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/cancel-order.md?plain=1#L50-L54); [`After a wait period is over, data related to the workflow is refreshed.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/shopify-flow/reference/actions/wait.md?plain=1#L22)
 - Status: fitted
 - Salla: core, full, by DRA-INV-3 (its rows were joined by role alone)
 - Zid: not read
@@ -72,6 +72,6 @@ Known issue: the rows under its needs hold no state and no event. The other reco
 
 ## Known issues, as questions
 
-- Processes: the rows under its needs hold no state and no event. Does the model hold any for it, or is this a hole in it?
+- Processes: the rows under its needs hold no state and no event. Which rows of the other records that serve it (DR-ORD-1, the order) are this capability's?
 - DN-INV-15: how, and at which layer, does each of Zid and BigCommerce meet it? Not read.
 - DRA-INV-3, platform: Salla: stock is returned when an unpaid order is cancelled, logged with user type system: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?

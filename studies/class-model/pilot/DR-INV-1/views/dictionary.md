@@ -2,19 +2,19 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 103 links it shows, 102 are not yet reviewed.
+Of the 103 links it shows, 81 are not yet reviewed.
 
 ## buyer (DT-15)
 
 - Context: CTX-1, Stock
-- Definition: Whoever buys from the store, or comes to it to buy: ours. The nearest record holds "Information about a customer of the shop"; one who has not bought or signed in may have none, a reading (DRF-ORD-34: at Shopify, no customer on a guest's order).
+- Definition: Whoever buys from the store, or comes to it to buy: ours. The nearest record holds "Information about a customer of the shop"; one who has not bought or signed in may have none, a reading (DRF-ORD-34: at Shopify, a guest's order may have no customer).
 - Shopify calls it: customer
 - Salla calls it: customer
 - Zid calls it: customer
 - WooCommerce calls it: customer
 - BigCommerce calls it: shopper, or customer
 - Source: [`shopify Customer`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)
-- Used by: DN-INV-1, DN-INV-6, DN-INV-8, DN-INV-19, DN-INV-20, DN-INV-21
+- Used by: DN-INV-1 **(rests on a link that changed since its verdict)**, DN-INV-6 **(rests on a link that changed since its verdict)**, DN-INV-8, DN-INV-19, DN-INV-20, DN-INV-21
 
 ## item (DT-1)
 

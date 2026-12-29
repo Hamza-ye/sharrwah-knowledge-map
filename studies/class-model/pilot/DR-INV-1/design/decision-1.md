@@ -34,14 +34,17 @@ The answer bears on the shape of the record of stock, DR-INV-1: whether a relati
 **What the sources show, Shopify first:**
 
 - **Shopify** keeps units in two steps.
-  - **While a payment is being taken,** it writes each reservation down beside the count, by item and location: "When payment starts, we mark items as reserved (a short hold, e.g. several minutes)", and "When payment succeeds, we permanently deduct quantity from the inventory ledger" (source S1). If the payment fails, "the hold is released until the customer reaches the payment method page again" (S2; the same page is under DRR-ORD-21).
+  - **While a payment is being taken,** it sets the units aside apart from the count and in the same database, by item and location: "When payment starts, we mark items as reserved (a short hold, e.g. several minutes)", and "When payment succeeds, we permanently deduct quantity from the inventory ledger" (source S1). If the payment fails, "the hold is released until the customer reaches the payment method page again" (S2; the same page is under DRR-ORD-21).
   - **Once there is an order,** its units are in a quantity named at each place: "**Committed** inventory refers to the number of units that are set aside and can't be sold, such as units in an unfulfilled order, reserved in a draft order, or in a transfer that's marked as ready to ship" (DRA-INV-2). For whom is read elsewhere: the order says whether its units are reserved (`Order.confirmed`, S3), and a change of a quantity can name the order it was made for (S4).
   - **What ends it** is a step on the order or the draft. An order whose only payment is an OXXO voucher "is canceled automatically and the inventory on it is released" in one (DRR-ORD-13). A draft's units go back after a set time (DRR-ORD-28). For other orders the merchant builds a workflow that waits and cancels (DN-INV-15, the Shopify cell).
+  - **Goods that go before the money:** an order's terms can make its payment due "on the date that you fulfill all items in the order", or up to 90 days after it was issued (S22). An order to be paid in cash on delivery stands as unpaid until staff mark it paid (S23).
+  - **A part paid first:** where a part was paid another way and the voucher's payment fails, "The order stays open with the other payment applied and its inventory reserved", for staff to cancel or refund (S24).
   - **A late payment:** the voucher's order stays open for up to 3 business days after the barcode expires, "so that a payment made close to the expiry time can still be confirmed" (S5), and "You can't safely cancel an OXXO order while the payment is still pending" (S6). For other providers too, restocking and cancelling may be blocked while a payment is processed (S7).
 - **WooCommerce** keeps a table with one line for each order and product: the quantity held, and when the hold expires (DRF-INV-9). A line counts while its order is pending, or is still the draft that the checkout keeps, and its time has not passed (S8). The draft holds units only from the moment the buyer submits the checkout (S9).
   - **The end of the hold and the end of the order are two steps.** The line stops counting when its time passes. A task that runs once in each holding time cancels the orders that have been pending and unchanged for that long, and only those made in the checkout (S10). In between, the units can be sold to another, while the payment page still takes the first buyer's money: it checks the stock again for a failed order only, since "Pending orders do not need this check because stock is held" (S11). That the gap can be nearly as long as the holding time is a reading of the code; no source reports a unit sold twice.
   - **A payment that comes after the order was cancelled** is accepted: it moves the order to processing, and the count is lowered with no look at what is left (S12, S13). A reading of the code.
   - **An order that awaits a bank transfer or a cheque** has its units taken off the count instead, and nothing found frees them by itself (S14, S15).
+  - **An order to be paid in cash on delivery** goes on to processing, since "payment won't be taken until delivery" (S25), and its units are taken off the count then (S14).
 - **Salla** takes the units off the count and puts them back. One store's log shows the count go from 22 to 21, "Quantity reserved for an unpaid order", and 19 minutes later from 21 to 22, "Stock returned after canceling an unpaid order", done by the system (DRA-INV-2, DRA-INV-3; S16, S17). The order holds the time its pending payment ends (DRF-ORD-28). The same platform names a reserved and a committed quantity elsewhere (DRF-INV-3); what they mean is not stated.
 - **Zid** keeps a product for 30 minutes once the buyer reaches the card payment page, before there is a paid order, and then returns it to the quantity (DRR-ORD-21). How it is recorded is not stated.
 - **BigCommerce:** not read for this need.
@@ -70,56 +73,60 @@ Both are lost by leaving open what is asked of Stock and what ends it, not by le
 
 ## Decision Outcome
 
-Proposed: "What crosses the boundary now, the shape later", because the evidence favours none of the three shapes yet, and what keeps a unit from being sold twice is the same under each: that the units and the order end together.
+Proposed: "What crosses the boundary now, the shape later", because the evidence favours none of the three shapes yet, and what keeps a unit from being sold twice is the same under each: that no unit is freed while its order can still be paid for it.
 
 **What is fixed now, whatever the shape:**
 
-1. **Every request names for whom,** by its kind and its id, with the item, the units, the place where it is known, and the end where there is one. Stock is asked three things: keep these units, free them, they are sold. Each is written down with the same facts, so that the history says for whom and until when.
-2. **Nothing can be paid while its units aren't kept.** The step that frees an order's units also closes that order to payment: both happen, or neither. An end that passes calls for that step, and frees nothing by itself. A buyer who tries again first has the units kept again, and is refused if none is left.
-3. **The end is the last moment a payment can still be confirmed,** not the last moment the buyer may pay. While a payment is being processed, the units stay kept. Where nobody can say when that moment is, as with a transfer between banks, the merchant sets the end, or leaves it empty and closes the order itself.
-4. **Units kept are shown apart from units for sale,** by item and place (DN-INV-4).
+1. **Every request names for whom,** by its kind and its id, with the item, the units, the place where it is known, and the end where there is one. Stock is asked three things: keep these units, free them, they are sold. The last is said when the order is paid in full or when the units are sent, whichever comes first, and after it no end frees them. Each is written down with the same facts, so that the history says for whom and until when.
+2. **No payment is taken for units that are neither kept for the order nor already sent for it.** The step that frees units also closes the order to payment for them: both happen, or neither. An end that passes calls for that step, and frees nothing by itself. Units already sent are not freed, and what is owed for them stays open to payment. Units that come back count as sent no longer: the step that puts them up for sale closes the order to payment for them. A buyer who tries again first has the units kept again, and is refused if none is left.
+3. **The end is the last moment a payment can still be confirmed,** not the last moment the buyer may pay. While a payment is being processed, the units stay kept. Where nobody can say when that moment is, as with a transfer between banks, or where the money is to come after the goods, the merchant sets the end, or leaves it empty and closes the order itself. Where a part of the money has come, neither an end that passes nor a payment that fails frees anything: the merchant is told, and says what becomes of that part.
+
+**What the shape has to pass, when it is chosen:** units kept are shown apart from units for sale (DN-INV-4), and by place where the request names one. This can wait with the shape: what the requests write down tells the two apart later. The third shape doesn't pass it by itself, since units kept look like units sold.
 
 **For whom a hold may be kept:** an order; a checkout whose payment is being taken; a draft order; a transfer between places; an app that sets units aside. Each is shown by a source (DRA-INV-2, DRR-ORD-21, DRR-ORD-28, S8, S19). A cart is not among them: at Shopify "Inventory is held only when the customer submits their payment information" (S2). Rules 2 and 3 are of orders and checkouts. What ends a hold of the other three is left to them.
 
-**How the units, the order and the payment stay consistent:**
+**How the units, the order and the payment stay consistent.** Unless a row says otherwise, nothing has been paid yet and nothing sent.
 
 | What happens | The order | The units |
 | --- | --- | --- |
-| The buyer pays in time | is paid | are sold: the hold ends and the count falls in one step (DRR-ORD-3) |
+| The buyer pays in time | is paid | are sold: at no moment are they for sale in between. Whether the count falls then, as at WooCommerce (DRR-ORD-3), or when the goods are sent, belongs to the shape |
+| The goods go before the money | stays open to payment | are sold when they are sent; no end frees them |
+| A part of the money has come, and the rest fails or the end passes | stays open, and the merchant is told | stay kept until the rest is paid, the goods are sent, or the merchant gives the part back and closes the order |
 | The payment fails | is closed to payment, or waits for a new try | are freed in the same step; a new try has them kept again first |
 | The end passes, and nothing is being processed | is closed in one step with the units | are freed in that step |
 | Money comes for an order already closed | is opened again only if its units can be kept again; if not, the money goes back, and the merchant is told | are never taken from what is kept for another |
 
-**What it doesn't cover:** items whose units aren't counted (DN-INV-10) or that go on selling after they have run out (DN-INV-7), and orders whose units are to be set aside only when they are sent, which Shopify allows for a selling plan (S20). There nothing is kept, so nothing can be sold twice in this sense.
+**What it doesn't cover:** items whose units aren't counted (DN-INV-10) or that go on selling after they have run out (DN-INV-7), and orders whose units are to be set aside only when they are sent, which Shopify allows for a selling plan (S20). There nothing is kept, so the rules don't apply, and nothing can be sold twice in this sense. Nor does it cover how units come back once they are sold.
 
 **On the shapes,** what the evidence says so far:
 
-- For the short hold while a payment is taken, Shopify gives its reason for a record: "A single row with a quantity column couldn't handle the contention" (S1). That is of its own load; for another store it would have to be measured.
+- For the short hold while a payment is taken, Shopify's own account favours none of the three (S1). A quantity for each item, kept in Redis, "handled concurrency fine"; it failed because it and the ledger "lived in two different systems" and couldn't change in one step. In the database, "A single row with a quantity column couldn't handle the contention". What replaced both is one row for each unit that is free, and a second table for those reserved, whose rows aren't described. All of it is of Shopify's load. What it supports under any shape is that the units kept and the count change in one step.
 - For an order that waits days for its money, nothing read shows the named quantity failing a driver, as long as the order's end frees it.
-- The third shape doesn't meet DN-INV-4 by itself: units kept look like units sold.
 
 That this serves the drivers best is a reading. No source compares the ways.
 
 ### Consequences
 
-- Good, because no unit is freed while its order can still be paid, so DN-INV-1 holds up to the last moment and after it.
+- Good, because no unit is freed while its order can still be paid for it, so DN-INV-1 holds up to the last moment and after it.
 - Good, because any of the three shapes can be filled later from what the requests recorded.
+- Good, because a merchant can send the goods before the money comes, or take a part of the money first, under the same rules.
 - Good, because how long units are kept can differ by payment: minutes for a card, days for a voucher.
 - Bad, because if the step that closes an order fails to run, its units stay kept, though its time has passed. A unit too few for sale is chosen over a unit sold twice, so a late step has to be seen: it is one of the tests below.
 - Bad, because units are kept until the last moment a payment can be confirmed, which is longer than the buyer has to pay.
+- Bad, because where the merchant leaves the end empty, or a part of the money has come, only staff free the units: DN-INV-15 is not met for that order.
 - Bad, because the question of the shape stays open, and whoever builds the record of stock has to close it.
 - Neutral, because an order whose payment failed and that waits for a new try has no units kept. Its buyer can find them sold: DN-INV-1 is then not met for that order, and the buyer has to be told so when the payment fails.
 
 **Can it be reversed?** The three shapes, yes: Shopify replaced what lies under its reservations while the store went on selling, by writing each one to both the old and the new until the new could be trusted (S1). Those were holds of minutes; for holds of days the two would run side by side for longer, a reading. The rules can be loosened at any time. What was not recorded, or was sold twice, before a rule held can't be put right by adding it.
 
-**Can it wait?** The shape can; the four rules can't.
+**Can it wait?** The shape can, and with it how kept units are shown; the three rules can't.
 
 - **The boundary that contains it** is the crossing between Orders and Stock (CX-2). While nothing outside Stock reads how the units are kept, each of the three shapes can stand behind the three requests.
 - **What reopens the choice of shape,** whichever comes first:
   - the record of stock is to be built, so that a shape has to be chosen;
   - a measured load at which keeping units makes buyers wait, under the shape then in mind;
   - something outside Stock has to read single holds and can't get them from the orders, checkouts and transfers that asked for them.
-- **What reopens the rules:** a case is found in which an order must stay open to payment while its units are free, other than those left out above.
+- **What reopens the rules:** a case is found in which an order must stay open to payment for units that are for sale to others, other than those left out above.
 
 ### Confirmation
 
@@ -128,7 +135,10 @@ That this serves the drivers best is a reading. No source compares the ways.
 - The order's time passes while its payment is being processed: neither the order nor the unit changes until the payment succeeds or fails.
 - The unit was freed and sold to a second buyer, and then the first buyer's money arrives: the first order is not opened again, the money goes back, and the second buyer's order is untouched.
 - The order is paid in the last second of its time, at the moment the step that closes it runs: either the order is paid and the unit is sold once, or the order is closed and the unit is free.
-- For any unit kept or freed, at any later time, the history says for whom it was and until when.
+- An order for the last unit, to be paid on delivery, is sent unpaid, and then its time passes: nothing is freed, nobody else can buy the unit, and the order is marked paid when the money comes.
+- Of an order for two units, unpaid, one is sent, and then its time passes: the other is freed, and the order can be paid for the one sent and not for the other.
+- A part of an order's money has come, and its time passes: the order stays open, its units stay kept, and the merchant is told.
+- For any unit kept, freed or sold, at any later time, the history says for whom it was and until when.
 
 ## Pros and Cons of the Options
 
@@ -136,7 +146,7 @@ That this serves the drivers best is a reading. No source compares the ways.
 
 Three requests, each with the same facts, and the rules on what ends a hold. What Stock writes behind them is chosen when it is built.
 
-Evidence: S1, where what lies under the same two operations, reserve and claim, was replaced; DRR-ORD-13, where the order is cancelled and its units released in one; S5 to S7, where units wait for a late payment; S10 to S13, where the order and its units end apart.
+Evidence: S1, where what lies under the same two operations, reserve and claim, was replaced; DRR-ORD-13, where the order is cancelled and its units released in one; S5 to S7, where units wait for a late payment; S10 to S13, where the order and its units end apart; S22 to S25, where the goods go before the money, or a part of it comes first.
 
 - Good, because it settles what can't be got back later and nothing else.
 - Good, because it closes the gap that each shape has where the hold and the order end apart.
@@ -147,14 +157,13 @@ Evidence: S1, where what lies under the same two operations, reserve and claim, 
 
 One line for each order and item, with the units and the end. Units for sale are the count less the holds.
 
-Evidence: DRF-INV-9 and DRT-ORD-11 (WooCommerce, S8 to S11); S1 (Shopify, while a payment is taken).
+Evidence: DRF-INV-9 and DRT-ORD-11 (WooCommerce, S8 to S11). S1 says nothing either way: its rows for each unit are of units still free, and what a row of the table for reserved units stands for isn't stated.
 
 - Good, because it says at the stock itself for whom each unit is kept, and until when.
-- Good, because kept beside the count, a sale can end the hold and lower the count in one step; Shopify gives that as what ended a class of errors, "payment succeeds but inventory isn't claimed, or the reverse" (S1).
-- Neutral, because it can hold a place or not: Shopify's reservations know the location (S1), and WooCommerce's table has none (DRF-INV-9).
+- Neutral, because a line could name the place; WooCommerce's names none (DRF-INV-9).
 - Bad, because a hold that ends by itself while its order still stands lets the units be sold twice (DN-INV-1). It then needs rule 2, and with it loses the advantage of needing no second step.
-- Bad, because every sale has to read the count and the holds together, and safely: WooCommerce locks the product's stock line while it does so (S21), and Shopify had to rework its tables for it (S1).
-- Bad, because neither source shows it for an order that waits days: WooCommerce takes the units of a bank transfer or a cheque off the count (S14, S15), and Shopify's order has a committed quantity (DRA-INV-2).
+- Bad, because every sale has to read the count and the holds together, and safely: WooCommerce locks the product's stock line while it does so (S21).
+- Bad, because no source read shows it for an order that waits days: WooCommerce takes the units of a bank transfer or a cheque off the count (S14, S15), and Shopify's order has a committed quantity (DRA-INV-2).
 
 ### A named quantity at the stock, with the end kept on the order
 
@@ -167,13 +176,13 @@ Evidence: DRF-INV-3, DRA-INV-2, DRA-INV-3, DRR-ORD-13, DRR-ORD-28, S3 and S4 (Sh
 - Good, because units move back only through a step on the order, so freeing them and closing it can be one (DRR-ORD-13).
 - Neutral, because for whom units are kept is read from the order and its lines (S3) and from the history of changes (S4), and not from the quantity.
 - Bad, because if nothing acts on the order, the units stay set aside. Shopify acts by itself for a draft (DRR-ORD-28) and for one payment method (DRR-ORD-13); for other orders the merchant has to build the step (DN-INV-15).
-- Bad, because one figure for each item and place is what every buyer of that item changes at once, which Shopify says couldn't handle the short hold at its own load (S1).
+- Bad, because one figure for each item and place is what every buyer of that item changes at once. For the short hold at Shopify's load, one database row couldn't handle that; Redis could, but apart from the ledger (S1).
 
 ### Units taken off the count, and put back
 
 The order lowers the one count. Cancelling it raises the count again. A log says why.
 
-Evidence: DRA-INV-2 and DRA-INV-3 (Salla; S16, S17); S14 and S15 (WooCommerce, for an order on hold).
+Evidence: DRA-INV-2 and DRA-INV-3 (Salla; S16, S17); S14, S15 and S25 (WooCommerce, for an order on hold or to be paid on delivery).
 
 - Good, because there is one count, and a sale reads nothing else.
 - Good, because the units come back by the step that cancels the order, so the two can end together (DRA-INV-3).
@@ -187,6 +196,7 @@ Evidence: DRA-INV-2 and DRA-INV-3 (Salla; S16, S17); S14 and S15 (WooCommerce, f
 
 - Does a hold name the place its units are at? An order may not have a place when it is made: the place that does the work is a field of another record (DRF-ORD-502).
 - Is Shopify's reservation while a payment is taken the same units that are then committed, and is there a moment in between? The source tells of a permanent deduction from the ledger, and not of the committed quantity (S1).
+- Does Stock have to be told when units already paid for are sent? It does under a shape whose count falls only then. Nothing is lost by leaving it open, as long as the order says what was sent and when. A reading.
 - What do Salla's reserved and committed quantities mean, and does its return after cancelling happen in every store? Both were seen in one store.
 - What does BigCommerce do with an unpaid order's units? Not read.
 - Who bears the cost where money for a closed order can't be sent back the way it came?
@@ -195,7 +205,7 @@ Evidence: DRA-INV-2 and DRA-INV-3 (Salla; S16, S17); S14 and S15 (WooCommerce, f
 
 **Sources no row of the model holds, or that say more than the row cites:**
 
-- **S1.** Shopify's engineering blog, 12 May 2026, "We replaced Redis with MySQL for inventory reservations", [`structures/shopify/engineering-blog/20261031T004307Z-shopify-engineering-posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/engineering-blog/20261031T004307Z-shopify-engineering-posts/items.jsonl) (`https://shopify.engineering/scaling-inventory-reservations#/loaderData/$article/article --in /contentHtml`), in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. Reserve when the payment starts, claim when it succeeds; one row for each unit in a bounded pool, by item and location; the old and the new store run in parallel before the change. What the row of a reservation says of the checkout is not stated.
+- **S1.** Shopify's engineering blog, 12 May 2026, "We replaced Redis with MySQL for inventory reservations", [`structures/shopify/engineering-blog/20261031T004307Z-shopify-engineering-posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/engineering-blog/20261031T004307Z-shopify-engineering-posts/items.jsonl) (`https://shopify.engineering/scaling-inventory-reservations#/loaderData/$article/article --in /contentHtml`), in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. Reserve when the payment starts, claim when it succeeds. The old store: a quantity for each item, in Redis. The new: one row for each unit in a bounded pool, by item and location, in the ledger's database; the two run in parallel before the change. Units reserved move to a second table, and what its rows say of the checkout is not stated.
 - **S2.** Shopify's help, checkout settings, [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/checkout-settings.md?plain=1#L7) L7, in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6.
 - **S3.** Shopify's schema, `Order.confirmed`, [`structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl) (`/data/__schema/types/2305 --in /fields/23`), in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. "Whether inventory has been reserved for an order."
 - **S4.** Shopify's schema, `InventoryAdjustmentGroup.referenceDocumentUri`, [`structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl) (`/data/__schema/types/1744 --in /fields/5`), in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. Where a draft becomes an order, "the `referenceDocumentUri` for the inventory adjustment is a URI referencing the order ID".
@@ -216,6 +226,10 @@ Evidence: DRA-INV-2 and DRA-INV-3 (Salla; S16, S17); S14 and S15 (WooCommerce, f
 - **S19.** Shopify's help, the history of adjustments, [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/adjusting-inventory/adjustment-history.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/adjusting-inventory/adjustment-history.md?plain=1#L189-L198) L189-L198, in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. "Refers to inventory set aside for a draft order or by a third-party app."
 - **S20.** Shopify's schema, `SellingPlanReserve`, [`structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl) (`/data/__schema/types/3112`), in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. "Reserve inventory when order is fulfilled."
 - **S21.** WooCommerce 11.2.1, how a hold is written, [`src/Checkout/Helpers/ReserveStock.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Checkout/Helpers/ReserveStock.php#L221-L228) L221-L228. "this method uses pessimistic locking".
+- **S22.** Shopify's help, deferred payments, [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/payments/deferred-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/payments/deferred-payments.md?plain=1#L26-L30) L26-L30, in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. The terms "Due on fulfillment" and "Net term".
+- **S23.** Shopify's help, manual payments, [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/manual-payments.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/manual-payments.md?plain=1#L5-L10) L5-L10, in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. "Orders that accept manual payments are marked as unpaid", cash on delivery among them.
+- **S24.** Shopify's help, OXXO, an order paid in part another way, [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/oxxo.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/oxxo.md?plain=1#L29) L29, in observed-sh at b22c71ed1065dea228b12ab9a43aa02d9eabaae6. "review these orders and cancel or refund them yourself".
+- **S25.** WooCommerce 11.2.1, an order to be paid on delivery, [`includes/gateways/cod/class-wc-gateway-cod.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/gateways/cod/class-wc-gateway-cod.php#L322-L324) L322-L324. "Payment to be made upon delivery."
 
 Their keys, in the form the model's tables use:
 
@@ -245,4 +259,8 @@ S18 observed-sa@ef100c5dc6274cbbdd3628d140e7c83de50257e6:raw/runs/20261012T01090
 S19 observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/adjusting-inventory/adjustment-history.md L189-L198 sha256:c362d68ffc799e4ae49c1311ade64f1745ff40560b2121ad9672e564042ebca8
 S20 observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl /data/__schema/types/3112 sha256:658762196a72338b6330d957037fb1da54dd80d7194442357375c802bb0e82f7
 S21 woocommerce-11.2.1:src/Checkout/Helpers/ReserveStock.php L221-L228 sha256:3f6f33c9fb3774dd5c8bea8abb53dd3ebe07e19155729b19bd53221ed33747a6
+S22 observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/payments/deferred-payments.md L26-L30 sha256:1b0499bca10e7e1fd816402302ecfe48f611a649cb74c15cc2ba725a76a09617
+S23 observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/manual-payments.md L5-L10 sha256:563a076aaf81b46f6b97c91badc49e2cf972235803ffeac3b5d0a1030697b0ea
+S24 observed-sh@b22c71ed1065dea228b12ab9a43aa02d9eabaae6:structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/payments/shopify-payments/local-payment-methods/oxxo.md L29 sha256:437b42f84ebc884fe34754cdba558a1041da44774562c699538beb6822bd79b4
+S25 woocommerce-11.2.1:includes/gateways/cod/class-wc-gateway-cod.php L322-L324 sha256:0ad8294073a915e574ef1e8831c4611ed3600a7723266375bb0213d382895aa9
 ```
