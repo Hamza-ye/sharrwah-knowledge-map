@@ -361,6 +361,20 @@ def test_other_records():
         check("C2, D 8, a heading left empty", f"{head}: it says so, and names the other records that serve the capability, none beside them",
               bool(re.search(r"\b(no|none|nothing|empty)\b", text, re.I)) and want <= records_in(text)
               and not records_in(text) & {"DR-OTH-1", "DR-PAY-1", "DR-CUS-1"} and r.last == {"C2": "pass"}, repr(text) + "; " + r.tail())
+    asked = closing(views(p).get(PAGE_CAN, "")).splitlines()
+    no_other = T.Pilot(tables=T.base_pilot())                  # the same rows moved, where no other record serves CM-ORD-004
+    no_other.edit("rows", lambda x: x["id"] in ("DRA-ORD-1", "DRS-ORD-2", "DRS-ORD-3", "DRE-ORD-2"), need="DN-ORD-1")
+    no_other.run("compute")
+    write(no_other)
+    alone = closing(views(no_other).get(PAGE_CAN, "")).splitlines()
+    for head in ("People", "Processes"):
+        check("C2, D 8, a heading left empty, and its closing question", f"{head}: it asks which rows of the other records that serve the "
+              "capability, each named, are this capability's", any(head in ln and want <= records_in(ln) and "?" in ln and re.search(r"\bwhich\b", ln, re.I)
+                                                                   for ln in asked), repr(asked))
+        check("C2, D 8, a heading left empty, and its closing question", f"{head}: where no other record serves it, it asks whether the model "
+              "has a hole", any(head in ln and "?" in ln and "hole" in ln for ln in alone), repr(alone))
+    check("C2, D 8, a heading left empty, and its closing question", "it asks of a hole only where no other record serves the capability",
+          bool(asked) and not any("hole" in ln for ln in asked), repr(asked))
 
 
 def main():

@@ -936,6 +936,9 @@ def check_cell(model, t, n, platform, cell, bad):
         others = [i for i, h in how.items() if h != M.ABSENT]
         bad(f"{platform}'s cell is `none`, and only a need whose every row is absent from a complete list has one: "
             f"{', '.join(others) or 'no row'}")
+    elif cell["layer"] == "none" and all(model.file(i) in ("events", "extensions") for i in how):
+        bad(f"{platform}'s cell is `none`, and every row under the need is an event or an extension point: its absence shows only "
+            f"that the platform sends no such message, or has no such hook, so the cell is `{NOT_READ}`")
     if cell["errors"]:
         return
     joined = [M.basis_groups(model.rows[i]["basis"]) or [] for i in named if model.how(i, platform) in M.PRESENT]

@@ -1274,6 +1274,36 @@ def test_elsewhere():
             ("every row under it is `not held`, and its cell says none, though it names a row elsewhere that holds it", "DN-ORD-4", "none | none | DRF-RET-1")):
         r = fails(with_cell(cell, nid), "N3", "N3, D 3, a row elsewhere", {nid: what})
         same("N3, D 3, a row elsewhere", f"{what}: that need alone is refused", r.ids("N3"), {nid})
+    q = with_cell("core | partial | -")
+    q.edit("needs", "DN-ORD-4", evidence=f"{entry(S, 'OrderCancelReason.CUSTOMER')} ;; {entry('salla', 'partner@en order.cancelled')}")
+    fails(q, "N3", "N3, D 3, a row elsewhere", {"DN-ORD-4": "no row is named and every one is `not held`, though the need's own evidence holds a key of Salla's"})
+
+
+def test_absent_kinds():
+    """N3, D 3: rows that are all events or extension points, each absent from a complete list, never give `none`: such an
+    absence shows only that the platform sends no message, or has no hook. One row of another kind, absent too, does."""
+    m = base_model()
+    m["events"].append(row("events", "DRE-ORD-5", "an order is refused", absent=M.PLATFORMS))
+
+    def with_rows(cell, *under):
+        """DN-ORD-6 with these rows alone, its other ones under DN-ORD-4; Salla's cell as given, the others' not read."""
+        b = base_pilot()
+        b["rows"] = [x for x in b["rows"] if x["id"] not in ("DRX-ORD-1", "DRT-ORD-1")]
+        for rid in ("DRX-ORD-1", "DRT-ORD-1", "DRE-ORD-5"):
+            b["rows"] += rows_of("DN-ORD-6" if rid in under else "DN-ORD-4", rid)
+        next(n for n in b["needs"] if n["id"] == "DN-ORD-6").update({**dict.fromkeys(OTHERS, NOT_READ), "salla": cell})
+        q = Pilot(m, b)
+        q.run("compute")
+        return q
+    event, point, setting = "DRE-ORD-5", "DRX-ORD-1", "DRT-ORD-1"
+    for what, under in (("one extension point", (point,)), ("one event", (event,)), ("an event and an extension point", (event, point))):
+        r = fails(with_rows(f"none | none | {', '.join(under)}", *under), "N3", "N3, D 3, events and extension points alone",
+                  {"DN-ORD-6": f"`none | none`, where the need's rows are {what}, absent from a complete list"})
+        same("N3, D 3, events and extension points alone", f"{what}: that need alone is refused", r.ids("N3"), {"DN-ORD-6"})
+        passes(with_rows(NOT_READ, *under), "N3", "N3, D 3, events and extension points alone", f"{what}, and the cell is `not read`")
+    for under in ((event, point, setting), (event, setting)):
+        passes(with_rows(f"none | none | {', '.join(under)}", *under), "N3", "N3, D 3, one row of another kind among them",
+               f"{', '.join(under)}, all absent: `none | none` stands")
 
 
 def test_impact(p):
@@ -1589,6 +1619,7 @@ def main():
         test_names()
         test_markets()
         test_elsewhere()
+        test_absent_kinds()
         test_ladder()
         test_kappa()
         test_blind()

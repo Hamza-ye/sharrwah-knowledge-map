@@ -256,11 +256,15 @@ def capability_page(p, page):
             ("Processes", "no state and no event", lines("states") + lines("events") + (["", *moves] if moves else [])),
             ("Information", "no record", information(v, records))):
         v.heading(2, heading)
-        v.add(*text or [f"{N.KNOWN_ISSUE} the rows under its needs hold {missing}. "
-                        + (f"The other records that serve it: {'; '.join(row_text(p, r) for r in others)}." if others else
-                           "No other record of the model serves it.")])
-        if not text:
-            v.ask(f"{heading}: the rows under its needs hold {missing}. Does the model hold any for it, or is this a hole in it?")
+        if text:
+            v.add(*text)
+            continue
+        empty, named = f"the rows under its needs hold {missing}.", "; ".join(row_text(p, r) for r in others)
+        v.add(f"{N.KNOWN_ISSUE} {empty} " + (f"The other records that serve it: {named}." if others else
+                                             "No other record of the model serves it."))
+        # a hole in the model only where no other record could hold them (D 8)
+        v.ask(f"{heading}: {empty} " + (f"Which rows of the other records that serve it ({named}) are this capability's?" if others else
+                                        "Does the model have a hole here?"))
 
     v.heading(2, "Its needs, with their fit")
     for n in filter(None, map(p.need, needs)):
