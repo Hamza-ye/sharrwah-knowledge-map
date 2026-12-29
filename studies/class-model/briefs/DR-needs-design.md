@@ -7,6 +7,7 @@
 - **A need is one row of `needs.tsv`.** Each row of the model today (a record, field, state, event, extension point, setting, rule or actor) is a **mechanism**, and is under exactly one need. A need has one or more mechanisms (**R1**).
 - **How a need is stated:** "A row naming one platform's mechanism is restated by asking why the mechanism exists … stop at the first statement that names no platform's mechanism and covers every platform's item for it" ([PLAN][P-need]).
 - **Two rows state one need** when one statement, unchanged, passes that rule for both. If the statement has to widen to cover the second, they are two needs.
+- **A need says what holds once it is met,** for whoever it serves, and not that someone "can decide" or "can set" it: "buyers see an item that has run out, or don't, as the merchant chooses".
 - **A need is well stated** when it holds one goal; says who needs it; names no mechanism; and lets a reader say whether a given platform meets it. ISO/IEC/IEEE 29148's own characteristics were not reached ([catalog][C-520]), so these four are ours.
 - **An event row** is under the need its change serves, or the need it lets someone meet, and not under a need to be told of it: the change is what the row states, and the message is how an outside system learns of it (**R2**).
 - **A row that states no need of the class** gets a row of `needs.tsv` of another `kind`, with its reason: `outside the class`, an operating model the class doesn't have, "neither a gap nor a misfit" ([PLAN][P-outside]); `no need behind it`, such as a vendor's own support arrangement; or `not known`, where the row's sources don't say what it is for, with the question that would settle it. Such a row is never placed under a need because its name resembles another's.
@@ -23,7 +24,7 @@ All are tab-separated, in one folder. The model's own tables are read where they
 | `moves.tsv` | `event`, `platform`, `from_state`, `to_state`, `basis`, `question` |
 | `terms.tsv` | `id`, `context`, `term`, `definition`, `synonyms` (each with its platform), `source` |
 | `searches.tsv` | `need`, `route`, `phrasings` (three or more), `read`, `found` |
-| `links.tsv` | `child`, `child_version`, `parent`, `parent_version`, `rule`, `standing`, `by`, `date`; the script writes all but the verdicts |
+| [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv) | `child`, `child_version`, `parent`, `parent_version`, `rule`, `standing`, `by`, `date`; the script writes all but the verdicts |
 | `design/capabilities.tsv` | `capability`, `name` (as an ability), one line for each page to write: the capability being modelled, and each one beneath it in the map that a need names |
 | `design/contexts.tsv`, `design/context_map.tsv`, `design/decision-<n>.md` | a context and its records; two contexts, the pattern, the fields that cross; the decision record. What is in `design/` is design, so it stays out of the model's folder |
 
@@ -49,13 +50,13 @@ All are tab-separated, in one folder. The model's own tables are read where they
 - **An API field or a webhook topic is a window, not a layer.** It shows that the platform holds something, so the layer is that of what holds it. "Buildable" is only for what someone would still have to write.
 - **Flow is configuration,** as the plan lists it ([PLAN][P-fit]), though today's rows call it an extension.
 - **A plan is not a layer.** A need met only on some paid plans is met, with the plan named in `reason`.
-- **Core or configuration, the test:** in a new store where nobody has changed a setting, is the need met when people do the work the need itself is about? If so it is core, though staff fill in a record to do it (the items of a discount, the reason for a cancellation). If someone must first set, switch on or build something that then holds for what follows, it is configuration. So where the need is to make a choice (which items a place stocks), making it is the work, and core; where the need is what follows from a choice (orders still taken once an item has run out), that choice is a setting, and configuration. A setting's state in a new store decides: on, core; off, configuration. Where no page or capture shows that state, `reason` says so and marks the layer as a reading.
+- **Core or configuration, the test:** in a new store where nobody has changed a setting, is the need met when people do the work the need itself is about? If so it is core, though staff fill in a record to do it (a product's photos, a customer's address). If someone must first set, switch on or build something that then holds for what follows, it is configuration. What tells them apart is what the value says, never how the need is worded. A value that states a fact about the thing at hand (a product's weight, a customer's address) is part of the work, and core. A value that tells the platform how to behave from then on (remind buyers of a cart they left, ask them to sign in before they pay) is a setting, and configuration, be it set for one item or for the whole store. A setting's state in a new store decides: on, core; off, configuration. Where the need is to have it either way, the switch itself is what meets it, and that is configuration whatever its first state. Where no page or capture shows that state, `reason` says so and marks the layer as a reading.
 - **A point where an app could step in is "buildable" at the platform that has it too,** since someone would still have to write the app. So that platform is not among those that meet the unmet part. Where one has such a point and Shopify has none, `reason` says so.
 - **The rows a cell names** are those that show it: a row outside the need where that row already holds the key, and `-` where only the need's own `evidence` shows it.
 - **Evidence:** core, configuration and extension each need a key where the platform's own page, or a capture, shows that mechanism serving *this* need.
 - **Another platform's cell** is read from the rows under the need, with no new search:
   - `not held` in every one of them gives `not read`, since nobody has searched for it;
-  - `none | none` only where every row under the need says `absent from a complete list`; where some say that and the rest `not held`, it is `not read`;
+  - `none | none` only where every row under the need says `absent from a complete list`; where some say that and the rest `not held`, it is `not read`. An absent event or extension point shows only that the platform sends no such message or has no such hook, so rows of those two kinds alone never give `none`: the cell is `not read`;
   - where its rows were joined by role alone (`basis`), the cell ends ` | by role`.
 
 **What is unmet.** A partial, buildable or none fit states it in `unmet`, with `unmet_kind`: `part`, or `region` where the platform meets the need only in some countries, with the platform's own list of them and its key (**R4**). `unmet_met_by` names each other platform that meets the unmet part, or some of it and which, with the rows that show it. A platform whose cell is `full` is always among them. Where the unmet part is a region and a full platform's rows name no country, its entry ends ` | part: countries not stated`, and a last entry `left:` names the countries: nothing shows that it meets them.
@@ -98,7 +99,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
 
 ## 7. Links
 
-- **Every link a view shows is a row of `links.tsv`,** and the views read links from nowhere else. The rules, a closed list, child first:
+- **Every link a view shows is a row of [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv),** and the views read links from nowhere else. The rules, a closed list, child first:
 
 | Rule | Child rests on parent | Rule | Child rests on parent |
 | --- | --- | --- | --- |
@@ -127,7 +128,7 @@ Two scripts, beside today's and importing their cell, key and quote functions (*
 
 | Command | What it does |
 | --- | --- |
-| `needs_model.py compute` | writes the computed columns and refreshes `links.tsv`, keeping each verdict whose two versions are unchanged; where the parent alone changed, the link is `suspect` and keeps its `by`; where the child changed, it is new again (section 7) |
+| `needs_model.py compute` | writes the computed columns and refreshes [`links.tsv`](../pilot/DR-INV-1/tables/links.tsv), keeping each verdict whose two versions are unchanged; where the parent alone changed, the link is `suspect` and keeps its `by`; where the child changed, it is new again (section 7) |
 | `needs_model.py check`, with `--only <checks>` for some of them | the M checks of section 9, each with a last line `<check> tested <n>: pass`, `fail` or `not tested` |
 | `needs_model.py suspects <file>` | L2: for each item the file says is changed, takes a shadow copy, sets every link in it `valid`, changes that one item, and compares the links marked with those the file expects. The file's columns are `changed`, `child`, `parent`, `rule` |
 | `needs_model.py verdict <child> <parent> <rule> <valid or invalid> --by <who>` | records a reader's verdict |
