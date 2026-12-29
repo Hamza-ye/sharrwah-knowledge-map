@@ -25,7 +25,7 @@ If D doesn't fix something you need, say so and stop at that test. Don't choose 
 
 ## K, the code author
 
-Write `method/needs_model.py` and `method/needs_views.py` to D's section 8, until T's tests pass. You never edit a test. If you think one is wrong, say why, and the coordinator settles it with T.
+Write [`method/needs_model.py`](../../../method/needs_model.py) and [`method/needs_views.py`](../../../method/needs_views.py) to D's section 8, until T's tests pass. You never edit a test. If you think one is wrong, say why, and the coordinator settles it with T.
 
 ## A, the first reader
 
