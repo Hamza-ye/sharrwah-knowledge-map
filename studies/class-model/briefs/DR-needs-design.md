@@ -34,7 +34,7 @@ All are tab-separated, in one folder. The model's own tables are read where they
 
 ## 3. The fit
 
-**A platform's cell:** `<layer> | <degree> | <row ids>`. The degree is `full`, `partial`, `none` or `not read`. Buildable and none are always degree `none`. A cell with no layer is `- | not read | -`. That is refused for Shopify; for another platform it is allowed, always shown, and never taken as an absence.
+**A platform's cell:** `<layer> | <degree> | <row ids>`. The degree is `full`, `partial`, `none` or `not read`. Buildable and none are always degree `none`. The layer is one of the table's five words as they stand (`extension it names | full | DRF-ORD-532`); the app's own name goes in `reason`. A cell with no layer is `- | not read | -`. That is refused for Shopify; for another platform it is allowed, always shown, and never taken as an absence.
 
 **The layers, tried in this order.** Take the first that meets the need in full. Where none does, take the one that meets most of it, and the degree is partial (**R3**).
 
@@ -49,13 +49,16 @@ All are tab-separated, in one folder. The model's own tables are read where they
 - **An API field or a webhook topic is a window, not a layer.** It shows that the platform holds something, so the layer is that of what holds it. "Buildable" is only for what someone would still have to write.
 - **Flow is configuration,** as the plan lists it ([PLAN][P-fit]), though today's rows call it an extension.
 - **A plan is not a layer.** A need met only on some paid plans is met, with the plan named in `reason`.
+- **Core or configuration, the test:** in a new store where nobody has changed a setting, is the need met when people do the work the need itself is about? If so it is core, though staff fill in a record to do it (the items of a discount, the reason for a cancellation). If someone must first set, switch on or build something that then holds for what follows, it is configuration. So where the need is to make a choice (which items a place stocks), making it is the work, and core; where the need is what follows from a choice (orders still taken once an item has run out), that choice is a setting, and configuration. A setting's state in a new store decides: on, core; off, configuration. Where no page or capture shows that state, `reason` says so and marks the layer as a reading.
+- **A point where an app could step in is "buildable" at the platform that has it too,** since someone would still have to write the app. So that platform is not among those that meet the unmet part. Where one has such a point and Shopify has none, `reason` says so.
+- **The rows a cell names** are those that show it: a row outside the need where that row already holds the key, and `-` where only the need's own `evidence` shows it.
 - **Evidence:** core, configuration and extension each need a key where the platform's own page, or a capture, shows that mechanism serving *this* need.
 - **Another platform's cell** is read from the rows under the need, with no new search:
   - `not held` in every one of them gives `not read`, since nobody has searched for it;
-  - `none | none` only where every row under the need says `absent from a complete list`;
+  - `none | none` only where every row under the need says `absent from a complete list`; where some say that and the rest `not held`, it is `not read`;
   - where its rows were joined by role alone (`basis`), the cell ends ` | by role`.
 
-**What is unmet.** A partial, buildable or none fit states it in `unmet`, with `unmet_kind`: `part`, or `region` where the platform meets the need only in some countries, with the platform's own list of them and its key (**R4**). `unmet_met_by` names each other platform that meets the unmet part, or some of it and which, with the rows that show it. A platform whose cell is `full` is always among them.
+**What is unmet.** A partial, buildable or none fit states it in `unmet`, with `unmet_kind`: `part`, or `region` where the platform meets the need only in some countries, with the platform's own list of them and its key (**R4**). `unmet_met_by` names each other platform that meets the unmet part, or some of it and which, with the rows that show it. A platform whose cell is `full` is always among them. Where the unmet part is a region and a full platform's rows name no country, its entry ends ` | part: countries not stated`, and a last entry `left:` names the countries: nothing shows that it meets them.
 
 **Before a fit is partial, buildable or none,** its line in `searches.tsv` shows the route: "the repository's guides, then the help center's tree under the topic, then the lookup in Shopify's words as well as the need's, in three phrasings or more" ([PLAN][P-route]). What the lookup is known to miss is printed beside every such fit: asked in the model's words, it found the item in the first 10 results for 2 of 20 held-out rows; in Shopify's words, 16 of the 18 misses came in the first 20, an upper bound ([design, section 15][dd-why]).
 
@@ -74,7 +77,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
   1. **optional, by market:** the scope is a market, or a source shows a market's rule or practice behind the need;
   2. **alternative:** a source shows that one store can't have it together with another need, which `alternative_to` names;
   3. **optional, by the merchant:** a source shows stores of the class running without it, because it is switched, bought or left unset;
-  4. **common:** every store of the class needs it, and the reason says what it could not do without it.
+  4. **common:** every store of the class needs it, and the reason says what it could not do without it. Where no source shows that, or any of the three above, it is still `common`, the reason begins `Not shown:`, and the report counts such needs apart.
 - The reason cites a row. A reason that counts or lists platforms is refused.
 
 ## 5. States and moves
@@ -88,7 +91,7 @@ The unmet part is a `misfit` where `unmet_met_by` names a platform; else `unread
 
 ## 6. Terms, contexts, questions
 
-- **A need marks each domain term in braces,** `{order}`. Each term has one entry, whose definition quotes a source. A mechanism's name is not made a term by its braces.
+- **A need marks each domain term in braces,** `{order}`. Each term has one entry, whose definition quotes a source. The readers word the needs without braces; the modeller adds them with the terms, and changes no word. A mechanism's name is not made a term by its braces.
 - **Two records share a context while every term they share has one definition.** A boundary falls where one word needs two ([catalog][C-158]). A record placed only because a relation reaches it has no terms yet, so the test is applied to the words of its own rows, and the result is marked as a reading. "No boundary found" is a result, and is reported.
 - **A relation that crosses contexts** is typed by one of the catalog's patterns ([catalog][C-162]).
 - **Every row whose meanings differ or conflict raises one question,** and so does each `not stated`, each `none:` target and each unread cell. The questions close the document they concern.
@@ -167,7 +170,7 @@ Each view begins by saying it is generated, gives each source as a permalink at 
 
 ## 10. The forms
 
-Settled on 28 December 2026, after the test author found where the sections above are silent; no rule of theirs changes but the two of section 7 on what a version holds and what a changed child does. **The folder** (`--dir`) holds [`tables/`](../pilot/DR-INV-1/tables), `design/`, `views/` and `review/`. **The model** (`--model`) is the folder of the domain's tables; the capability map is [`merged/capabilities.tsv`](../merged/capabilities.tsv) beside it.
+Settled on 28 December 2026, after the test author found where the sections above are silent, and on 29 December in sections 3 and 4, after the first reader's ten rows (the core test, extension points, a cell's rows, countries not stated, `Not shown:`); no rule of theirs changes but the two of section 7 on what a version holds and what a changed child does. **The folder** (`--dir`) holds [`tables/`](../pilot/DR-INV-1/tables), `design/`, `views/` and `review/`. **The model** (`--model`) is the folder of the domain's tables; the capability map is [`merged/capabilities.tsv`](../merged/capabilities.tsv) beside it.
 
 **Everywhere:** ids in one cell are joined by `, `; any other values by ` ;; `. `--only` takes check names joined by `,`. `check` exits 0 where every check asked for passes, 1 where one fails, and 3 where none fails and at least one is `not tested`; its last line names those. So a caller can accept a check that has nothing to test on this record, by name, and never by default.
 
@@ -183,7 +186,7 @@ Settled on 28 December 2026, after the test author found where the sections abov
 | `design/left_out.tsv` | `need`, `reason`: the candidates the modeller leaves out |
 | `design/decision-<n>.md` | its id is `decision-<n>`. Front matter: `status` (`proposed`, `rejected`, `accepted`, `deprecated`, or `superseded by decision-<n>`), `date`, `decision-makers`, and `affects`, a list of ids. The sections stand in MADR's order; Context and Problem Statement, Considered Options, Decision Outcome, and Pros and Cons of the Options must be there, the last because each option's evidence stands in it: at least one id of the model, or a key, for each option |
 | `fit-reader2.tsv` | `need`, `layer`, `degree`, `unmet`, `evidence` |
-| `review/dependents.tsv` | `record`, `item`, `path`, `listed`: `before`, by a reader who had not seen the set, or `after`, an item the reader found in the set and accepts, with its path |
+| `review/dependents.tsv` | `record`, `item`, `path`, `listed`: `before`, by a reader who had not seen the set, or `after`, an item the reader found in the set and accepts, with its path. `path` is ids joined by ` > `, from the record to the item; it is for a reader, and no script checks it |
 | `review/suspects.tsv` | the columns of section 8; a change that should mark nothing has one line, with `child`, `parent` and `rule` empty |
 
 **The links.**
@@ -193,7 +196,7 @@ Settled on 28 December 2026, after the test author found where the sections abov
 
 **The commands.**
 - **`kappa`** compares the two readers' layers. The 95% interval is kappa ± 1.96 × √(p(1 − p) / (n(1 − e)²)), p the agreement observed and e the agreement expected by chance (Cohen 1960). Every number has two decimals. Where every call of both readers is one layer, it prints `not tested`. Where the second reader's file lacks a need or has one more, it names them and exits 1.
-- **`rank`:** a candidate is a need under which a row's `meanings` is `differ` or `conflict`, or that Shopify doesn't meet in full, unless `design/left_out.tsv` names it. A need whose fit is not `full` and has no line in `searches.tsv` is no candidate on that ground, since its search isn't done: such needs are named on a last line, `not searched: <ids>`. One line a candidate, best first: the need, then the records, capabilities and needs reached, tab-separated, then its paths, indented. Candidates equal on all three are followed by a line `tie: <ids>`.
+- **`rank`:** a candidate is a need under which a row's `meanings` is `differ` or `conflict`, or that Shopify doesn't meet in full, unless `design/left_out.tsv` names it. A need whose fit is not `full` and has no line in `searches.tsv` is no candidate on that ground, since its search isn't done: such needs are named on a last line, `not searched: <ids>`, also where they are ranked on the other ground or left out. One line a candidate, best first: the need, then the records, capabilities and needs reached, tab-separated, then its paths, indented. Candidates equal on all three are followed by a line `tie: <ids>`.
 - **`check`:** L2 runs `suspects` on `review/suspects.tsv`, and is `not tested` where that file is absent. I1 compares what the record reaches with `review/dependents.tsv`, the record's own rows left out of both and counted: it fails where a listed item is not reached, and where a reached item is not listed. It prints how many items were `listed` `after`, and is `not tested` where the file is absent or empty. V1 is `not tested` where `views/` is absent, and fails where a view of section 8 is missing from it.
 
 **The sample.** [`sample/`](../pilot/DR-INV-1/sample), beside [`tables/`](../pilot/DR-INV-1/tables), holds `needs.tsv`, `rows.tsv` and `searches.tsv` for rows of other records, restated only to test how the layers are read. `compute`, `check`, `blind` and `kappa` take it with `--also <folder>`. Its needs have an empty `capability`; their computed columns are written; N2 to N5 apply to them, and nothing else does: they make no link and no view.
