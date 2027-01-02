@@ -2,6 +2,8 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
+New to these pages? [How to read these pages](key.md) explains each id, word and mark.
+
 Of the 9 links it shows, 8 are not yet reviewed.
 
 ## Contexts
@@ -10,7 +12,7 @@ Of the 9 links it shows, 8 are not yet reviewed.
 
 - Its boundary is a reading: The test, the same for every pair of the six records: a word parts two records where it is said of the same thing and means two things. A word said of two different things, each named with it, is two facts and not one term with two definitions. DR-INV-1's terms are defined; the other five records have none yet, so the words of their rows were read. What these three records share (item, place, stock, variant, stocked at a place) has one meaning in all. Two words were weighed and part none of them. Active, or deactivated, is said of an item at a place, whether it is sold from there (DRF-INV-10), and of the place itself, whether it is in use (DRF-INV-12): two things. Safety stock is said of one thing with two meanings, units kept back or a limit at which sales stop, but the platforms differ on it within the rows of DR-INV-1 and of DR-INV-2 alike (DRF-INV-3, DRR-INV-2, DRF-INV-21), so it parts platforms and not records.
 - DR-INV-1, the stock of an item at a place
-- DR-INV-2, the location (branch, warehouse)
+- DR-INV-2, the location
 - DR-INV-4, the inventory item
 
 ### Catalogue (CTX-2)

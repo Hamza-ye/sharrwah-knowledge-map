@@ -2,7 +2,9 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 38 links it shows, 19 are not yet reviewed.
+New to these pages? [How to read these pages](key.md) explains each id, word and mark.
+
+Of the 40 links it shows, 19 are not yet reviewed.
 
 ## Its place in the map
 
@@ -23,11 +25,11 @@ Known issue: the rows under its needs hold no state and no event. The other reco
   - DRF-INV-1, the item whose stock it is: points to DR-CAT-1, the product
   - DRF-INV-1, the item whose stock it is: points to DR-CAT-2, the variant
   - DRF-INV-1, the item whose stock it is: points to DR-INV-4, the inventory item
-  - DRF-INV-2, the place where the stock is held: points to DR-INV-2, the location (branch, warehouse)
+  - DRF-INV-2, the place where the stock is held: points to DR-INV-2, the location
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-CAT-1, the product
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-CAT-2, the variant
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-ORD-1, the order
-  - DRF-INV-22, the stock held at the place: a field of DR-INV-2, the location (branch, warehouse) that points here
+  - DRF-INV-22, the stock held at the place: a field of DR-INV-2, the location that points here
   - DRF-INV-41, the places the item is stocked at: a field of DR-INV-4, the inventory item that points here
 
 ## Its needs, with their fit
@@ -44,12 +46,12 @@ Known issue: the rows under its needs hold no state and no event. The other reco
 
 ## The needs of the same record under other capabilities
 
-- DN-INV-1: The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not. (CM-INV-001; fitted)
+- DN-INV-1 **(rests on a link that changed since its verdict)**: The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not. (CM-INV-001; fitted)
 - DN-INV-2: The merchant can know how many units of each thing it sells are at each of the places where it holds stock. (CM-INV-001; fitted)
 - DN-INV-3: The merchant can know at any moment how many units of an item it has left to sell. (CM-INV-001; fitted)
 - DN-INV-4: The merchant can tell the units it can sell from those it holds or expects but can't sell. (CM-INV-001; fitted)
 - DN-INV-5: Each of the merchant's places stocks the items the merchant has chosen for it, and no others. (CM-INV-001; fitted)
-- DN-INV-6: Buyers can buy an item while the merchant has it, and not once it has run out. (CM-INV-001; fitted)
+- DN-INV-6 **(rests on a link that changed since its verdict)**: Buyers can buy an item while the merchant has it, and not once it has run out. (CM-INV-001; fitted)
 - DN-INV-7: The merchant can go on taking orders for an item after it has run out. (CM-INV-001; fitted)
 - DN-INV-8: A buyer is told, before ordering, when an item has run out and will come later. (CM-INV-001; fitted)
 - DN-INV-9: The merchant learns when an order takes more units of an item than it has. (CM-NTF-001; fitted)

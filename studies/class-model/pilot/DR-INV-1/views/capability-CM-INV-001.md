@@ -2,7 +2,9 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 140 links it shows, 51 are not yet reviewed.
+New to these pages? [How to read these pages](key.md) explains each id, word and mark.
+
+Of the 143 links it shows, 51 are not yet reviewed.
 
 ## Its place in the map
 
@@ -25,8 +27,8 @@ Of the 140 links it shows, 51 are not yet reviewed.
 
 ## Processes
 
-- DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6)
-- DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4)
+- DRS-INV-1, in stock
+- DRS-INV-2, out of stock
 - DRS-INV-3, on backorder
 - DRE-INV-1, a stock level is updated
 - DRE-INV-2, an item is connected to a place, or disconnected from it
@@ -39,10 +41,10 @@ Of the 140 links it shows, 51 are not yet reviewed.
 | --- | --- | --- | --- | --- |
 | DRE-INV-2, an item is connected to a place, or disconnected from it | Shopify | before creation | not stated | stated |
 | DRE-INV-2, an item is connected to a place, or disconnected from it | Shopify | not stated | not stated | stated |
-| DRE-INV-4, an item runs out of stock | Shopify | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | by rule |
-| DRE-INV-4, an item runs out of stock | BigCommerce | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | by rule |
-| DRE-INV-5, an item comes back in stock | Shopify | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | by rule |
-| DRE-INV-5, an item comes back in stock | Salla | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | by rule |
+| DRE-INV-4, an item runs out of stock | Shopify | DRS-INV-1, in stock | DRS-INV-2, out of stock | by rule |
+| DRE-INV-4, an item runs out of stock | BigCommerce | DRS-INV-1, in stock | DRS-INV-2, out of stock | by rule |
+| DRE-INV-5, an item comes back in stock | Shopify | DRS-INV-2, out of stock | DRS-INV-1, in stock | by rule |
+| DRE-INV-5, an item comes back in stock | Salla | DRS-INV-2, out of stock | DRS-INV-1, in stock | by rule |
 
 ## Information
 
@@ -50,18 +52,18 @@ Of the 140 links it shows, 51 are not yet reviewed.
   - DRF-INV-1, the item whose stock it is: points to DR-CAT-1, the product
   - DRF-INV-1, the item whose stock it is: points to DR-CAT-2, the variant
   - DRF-INV-1, the item whose stock it is: points to DR-INV-4, the inventory item
-  - DRF-INV-2, the place where the stock is held: points to DR-INV-2, the location (branch, warehouse)
+  - DRF-INV-2, the place where the stock is held: points to DR-INV-2, the location
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-CAT-1, the product
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-CAT-2, the variant
   - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: points to DR-ORD-1, the order
-  - DRF-INV-22, the stock held at the place: a field of DR-INV-2, the location (branch, warehouse) that points here
+  - DRF-INV-22, the stock held at the place: a field of DR-INV-2, the location that points here
   - DRF-INV-41, the places the item is stocked at: a field of DR-INV-4, the inventory item that points here
 
 ## Its needs, with their fit
 
 ### DN-INV-1
 
-- The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not.
+- The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not. **(rests on a link that changed since its verdict)**
 - Shopify: core, full, by DRA-INV-2; its sources: [`Inventory tracked`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/453.text.txt#L59-L67); [`The order is created, customers can complete the checkout, and inventory is reserved for the order, but payment isn’t guaranteed.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/fulfillment/managing-orders/order-status.md?plain=1#L51); [`inventory refers to the number of units that are set aside and can't be sold, such as units in an unfulfilled order, reserved in a draft order, or in a transfe…`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/fundamentals/inventory-states.md?plain=1#L76)
 - Status: fitted
 - Salla: core, full, by DRA-INV-2 (its rows were joined by role alone)
@@ -111,7 +113,7 @@ Of the 140 links it shows, 51 are not yet reviewed.
 
 ### DN-INV-6
 
-- Buyers can buy an item while the merchant has it, and not once it has run out.
+- Buyers can buy an item while the merchant has it, and not once it has run out. **(rests on a link that changed since its verdict)**
 - Shopify: core, full, by DRF-INV-6, DRE-INV-4, DRE-INV-5; its sources: [`Inventory tracked`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/453.text.txt#L59-L67); [`Product.hasOutOfStockVariants`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`ProductVariant.availableForSale`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`WebhookSubscriptionTopic.VARIANTS_IN_STOCK`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`WebhookSubscriptionTopic.VARIANTS_OUT_OF_STOCK`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`**Stop selling when out of stock**: This is the default setting. When a product reaches zero inventory, customers can't add it to their cart.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/initial-inventory-setup.md?plain=1#L111)
 - Status: fitted
 - Salla: core, full, by DRE-INV-5, DRR-INV-2
@@ -122,11 +124,11 @@ Of the 140 links it shows, 51 are not yet reviewed.
 ### DN-INV-7
 
 - The merchant can go on taking orders for an item after it has run out.
-- Shopify: configuration, full, by DRF-INV-7; its sources: [`Sell when out of stock`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/453.text.txt#L70-L71); [`ProductVariant.inventoryPolicy`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`ProductVariantInventoryPolicy.DENY`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`ProductVariantInventoryPolicy.CONTINUE`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`Select **Continue selling when out of stock** from the **Inventory** section of a product or variant in your Shopify admin.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/selling-when-out-of-stock.md?plain=1#L12)
+- Shopify: configuration, full, by DRF-INV-7 **(rests on a link judged invalid)**; its sources: [`Sell when out of stock`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/453.text.txt#L70-L71); [`ProductVariant.inventoryPolicy`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`ProductVariantInventoryPolicy.DENY`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`ProductVariantInventoryPolicy.CONTINUE`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl); [`Select **Continue selling when out of stock** from the **Inventory** section of a product or variant in your Shopify admin.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/selling-when-out-of-stock.md?plain=1#L12)
 - Status: fitted
-- Salla: configuration, full, by DRF-INV-7 (its rows were joined by role alone)
-- Zid: none, none, by DRF-INV-7
-- WooCommerce: configuration, full, by DRF-INV-7
+- Salla: configuration, full, by DRF-INV-7 **(rests on a link judged invalid)** (its rows were joined by role alone)
+- Zid: none, none, by DRF-INV-7 **(rests on a link judged invalid)**
+- WooCommerce: configuration, full, by DRF-INV-7 **(rests on a link judged invalid)**
 - BigCommerce: not read
 
 ### DN-INV-8
@@ -136,7 +138,7 @@ Of the 140 links it shows, 51 are not yet reviewed.
 - Status: fitted
 - Salla: not read
 - Zid: not read
-- WooCommerce: configuration, full, by DRS-INV-3, DRF-INV-7
+- WooCommerce: configuration, full, by DRS-INV-3, DRF-INV-7 **(rests on a link judged invalid)**
 - BigCommerce: not read
 
 ### DN-INV-10
@@ -242,16 +244,17 @@ Of the 140 links it shows, 51 are not yet reviewed.
 
 ## The other records that serve it, not restated yet
 
-- DR-INV-3, the stock movement (transfer, adjustment, count; a grouping: each platform's records stay apart)
+- DR-INV-3, the stock movement
 - DR-INV-4, the inventory item
 
 ## Known issues, as questions
 
-- DN-INV-1: how, and at which layer, does each of Zid, WooCommerce and BigCommerce meet it? Not read.
+- DN-INV-1 **(rests on a link that changed since its verdict)**: how, and at which layer, does each of Zid, WooCommerce and BigCommerce meet it? Not read.
 - DN-INV-2: how, and at which layer, does WooCommerce meet it? Not read.
 - DN-INV-4: how, and at which layer, does each of WooCommerce and BigCommerce meet it? Not read.
 - DN-INV-5: how, and at which layer, does each of Salla, Zid, WooCommerce and BigCommerce meet it? Not read.
-- DN-INV-6: how, and at which layer, does Zid meet it? Not read.
+- DN-INV-6 **(rests on a link that changed since its verdict)**: how, and at which layer, does Zid meet it? Not read.
+- DRF-INV-7: R judged its link to sharrwah-knowledge-map:evidence/product-class/runs/20261012T045101Z-q1-zid-sources/items/056-docs.zid.sa/raw.txt L6-L3910 --in /components/schemas/ProductItemObject/properties/stocks (evidence) invalid. What should it rest on?
 - DN-INV-7: how, and at which layer, does BigCommerce meet it? Not read.
 - DN-INV-8: how, and at which layer, does each of Salla, Zid and BigCommerce meet it? Not read.
 - DN-INV-10: how, and at which layer, does BigCommerce meet it? Not read.
@@ -269,6 +272,6 @@ Of the 140 links it shows, 51 are not yet reviewed.
 - DRE-INV-5, an item comes back in stock: the platforms' meanings conflict. What does each mean by it, and which meaning does the class take?
 - DRT-INV-5, what buyers see of an out-of-stock item: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRR-INV-2, when stock reaches a threshold the item shows out of stock; Salla: at a branch, and new orders are disabled; WooCommerce: store-wide, with an email, leaving existing in-stock items as they are: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
-- DRR-INV-9, BigCommerce: by default, the storefront and its location queries take stock levels from the default location only; an item out of stock there is out of stock on the storefront even with stock at other locations (stock summed across locations is DRT-INV-9, by request): the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
+- DRR-INV-9, BigCommerce: by default, the storefront and its location queries take stock levels from the default location only; an item out of stock there is out of stock on the storefront even with stock at other locations: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRA-INV-1, partner: manages or holds the store's stock quantities: Shopify's fulfillment services; BigCommerce's partner solutions, as the source of truth: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRA-INV-2, buyer: Salla: an unpaid order reserves stock, and an order created through the store decreases it, logged with user type customer: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?

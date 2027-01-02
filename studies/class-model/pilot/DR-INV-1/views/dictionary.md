@@ -2,6 +2,8 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
+New to these pages? [How to read these pages](key.md) explains each id, word and mark.
+
 Of the 103 links it shows, 81 are not yet reviewed.
 
 ## buyer (DT-15)
@@ -26,7 +28,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - WooCommerce calls it: product, or variation
 - BigCommerce calls it: inventory item
 - Source: [`bigcommerce 029-docs.bigcommerce.com Inventory > Items`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7b7cc6cf86694e37ea917bc175c2eaf123456eb4/evidence/product-class/runs/20261012T0419Z-q1-bigcommerce-sources/items/029-docs.bigcommerce.com/raw.txt#L17-L19)
-- Used by: DN-INV-3, DN-INV-5, DN-INV-6, DN-INV-7, DN-INV-8, DN-INV-9, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-17, DN-INV-19, DN-INV-20, DN-INV-21, DN-INV-22
+- Used by: DN-INV-3, DN-INV-5, DN-INV-6 **(rests on a link that changed since its verdict)**, DN-INV-7, DN-INV-8, DN-INV-9, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-17, DN-INV-19, DN-INV-20, DN-INV-21, DN-INV-22
 
 ## limit (DT-11)
 
@@ -58,7 +60,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - Zid calls it: merchant
 - BigCommerce calls it: merchant
 - Source: [`shopify Product`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)
-- Used by: DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-5, DN-INV-6, DN-INV-7, DN-INV-9, DN-INV-10, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-15, DN-INV-16, DN-INV-17, DN-INV-18, DN-INV-19, DN-INV-20, DN-INV-22
+- Used by: DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-5, DN-INV-6 **(rests on a link that changed since its verdict)**, DN-INV-7, DN-INV-9, DN-INV-10, DN-INV-11, DN-INV-12, DN-INV-13, DN-INV-14, DN-INV-15, DN-INV-16, DN-INV-17, DN-INV-18, DN-INV-19, DN-INV-20, DN-INV-22
 
 ## online (DT-21)
 
@@ -78,7 +80,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - WooCommerce calls it: order
 - BigCommerce calls it: order
 - Source: [`shopify Order`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)
-- Used by: DN-INV-1, DN-INV-7, DN-INV-9, DN-INV-15
+- Used by: DN-INV-1 **(rests on a link that changed since its verdict)**, DN-INV-7, DN-INV-9, DN-INV-15
 
 ## other systems (DT-20)
 
@@ -106,7 +108,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - Zid calls it: paid
 - WooCommerce calls it: paid
 - Source: [`shopify OrderDisplayFinancialStatus.PAID`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10@2026-11-10/items.jsonl)
-- Used by: DN-INV-1, DN-INV-15
+- Used by: DN-INV-1 **(rests on a link that changed since its verdict)**, DN-INV-15
 
 ## payment (DT-14)
 
@@ -150,7 +152,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - WooCommerce calls it: out of stock
 - BigCommerce calls it: out of stock
 - Source: [`shopify An item is out of stock when inventory is tracked and the inventory level is at zero or below.`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/setup/selling-when-out-of-stock.md?plain=1#L3)
-- Used by: DN-INV-6, DN-INV-7, DN-INV-8, DN-INV-12, DN-INV-14, DN-INV-19, DN-INV-21
+- Used by: DN-INV-6 **(rests on a link that changed since its verdict)**, DN-INV-7, DN-INV-8, DN-INV-12, DN-INV-14, DN-INV-19, DN-INV-21
 
 ## staff (DT-17)
 
@@ -210,7 +212,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - Context: CTX-1, Stock
 - Definition: One piece of an item. The source counts by it and doesn't define it, so this sentence is ours: "inventory refers to the total number of units that you have at a location"
 - Source: [`shopify inventory refers to the total number of units that you have at a location`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/inventory-and-locations/fundamentals/inventory-states.md?plain=1#L49)
-- Used by: DN-INV-1, DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-9, DN-INV-10, DN-INV-13, DN-INV-15, DN-INV-20
+- Used by: DN-INV-1 **(rests on a link that changed since its verdict)**, DN-INV-2, DN-INV-3, DN-INV-4, DN-INV-9, DN-INV-10, DN-INV-13, DN-INV-15, DN-INV-20
 
 ## Known issues, as questions
 
@@ -224,7 +226,7 @@ Of the 103 links it shows, 81 are not yet reviewed.
 - DRT-INV-3, out-of-stock notifications: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRT-INV-5, what buyers see of an out-of-stock item: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRR-INV-2, when stock reaches a threshold the item shows out of stock; Salla: at a branch, and new orders are disabled; WooCommerce: store-wide, with an email, leaving existing in-stock items as they are: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
-- DRR-INV-9, BigCommerce: by default, the storefront and its location queries take stock levels from the default location only; an item out of stock there is out of stock on the storefront even with stock at other locations (stock summed across locations is DRT-INV-9, by request): the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
+- DRR-INV-9, BigCommerce: by default, the storefront and its location queries take stock levels from the default location only; an item out of stock there is out of stock on the storefront even with stock at other locations: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRA-INV-1, partner: manages or holds the store's stock quantities: Shopify's fulfillment services; BigCommerce's partner solutions, as the source of truth: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRA-INV-2, buyer: Salla: an unpaid order reserves stock, and an order created through the store decreases it, logged with user type customer: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?
 - DRA-INV-3, platform: Salla: stock is returned when an unpaid order is cancelled, logged with user type system: the platforms' meanings differ. What does each mean by it, and which meaning does the class take?

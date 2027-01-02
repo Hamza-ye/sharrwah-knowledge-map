@@ -2,7 +2,9 @@
 
 This document is generated from the model's tables. A change is made in the tables, never here: the next build writes it again.
 
-Of the 13 links it shows, 3 are not yet reviewed.
+New to these pages? [How to read these pages](key.md) explains each id, word and mark.
+
+Of the 15 links it shows, 3 are not yet reviewed.
 
 ## Entities
 
@@ -14,7 +16,7 @@ erDiagram
   DR_CAT_1["the product"]
   DR_CAT_2["the variant"]
   DR_INV_4["the inventory item"]
-  DR_INV_2["the location (branch, warehouse)"]
+  DR_INV_2["the location"]
   DR_ORD_1["the order"]
   DR_INV_1 }o--o{ DR_CAT_1 : "DRF-INV-1: the item whose stock it is"
   DR_INV_1 }o--o{ DR_CAT_2 : "DRF-INV-1: the item whose stock it is"
@@ -30,7 +32,7 @@ erDiagram
 - DRF-INV-1, the item whose stock it is: DR-INV-1 points to DR-CAT-1, the product. Its shape: Shopify: one InventoryItem per level; Zid: the variant (or product) whose stocks array holds the record; Salla: a product and its variant, seen in one store's answer
 - DRF-INV-1, the item whose stock it is: DR-INV-1 points to DR-CAT-2, the variant. Its shape: Shopify: one InventoryItem per level; Zid: the variant (or product) whose stocks array holds the record; Salla: a product and its variant, seen in one store's answer
 - DRF-INV-1, the item whose stock it is: DR-INV-1 points to DR-INV-4, the inventory item. Its shape: Shopify: one InventoryItem per level; Zid: the variant (or product) whose stocks array holds the record; Salla: a product and its variant, seen in one store's answer
-- DRF-INV-2, the place where the stock is held: DR-INV-1 points to DR-INV-2, the location (branch, warehouse). Its shape: Shopify: one Location per level; Zid: a location object (id, name, type, address); Salla: a branch id given with a quantity change
+- DRF-INV-2, the place where the stock is held: DR-INV-1 points to DR-INV-2, the location. Its shape: Shopify: one Location per level; Zid: a location object (id, name, type, address); Salla: a branch id given with a quantity change
 - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: DR-INV-1 points to DR-CAT-1, the product. Its shape: WooCommerce: a table of its own, one row per order and product (its primary key), with the quantity held and an expiry time
 - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: DR-INV-1 points to DR-CAT-2, the variant. Its shape: WooCommerce: a table of its own, one row per order and product (its primary key), with the quantity held and an expiry time
 - DRF-INV-9, the stock held for an unpaid order, and when the hold expires: DR-INV-1 points to DR-ORD-1, the order. Its shape: WooCommerce: a table of its own, one row per order and product (its primary key), with the quantity held and an expiry time
@@ -43,8 +45,8 @@ erDiagram
 
 ```mermaid
 stateDiagram-v2
-  state "in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5, its availability is DRF-INV-6)" as DRS_INV_1
-  state "out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6, Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4)" as DRS_INV_2
+  state "in stock" as DRS_INV_1
+  state "out of stock" as DRS_INV_2
   state "on backorder" as DRS_INV_3
   DRS_INV_1 --> DRS_INV_2 : DRE-INV-4 (shopify, bigcommerce)
   DRS_INV_2 --> DRS_INV_1 : DRE-INV-5 (shopify, salla)
@@ -62,10 +64,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | DRE-INV-2, an item is connected to a place, or disconnected from it | Shopify | before creation | not stated | stated |
 | DRE-INV-2, an item is connected to a place, or disconnected from it | Shopify | not stated | not stated | stated |
-| DRE-INV-4, an item runs out of stock | Shopify | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | by rule |
-| DRE-INV-4, an item runs out of stock | BigCommerce | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | by rule |
-| DRE-INV-5, an item comes back in stock | Shopify | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | by rule |
-| DRE-INV-5, an item comes back in stock | Salla | DRS-INV-2, out of stock (Salla holds it as a product status the merchant sets: DRS-CAT-6; Shopify holds no such value, and its help derives it from tracking and the inventory level: DRF-INV-6, DRE-INV-4) | DRS-INV-1, in stock (Shopify holds no such value: a variant becoming in stock is a topic, DRE-INV-5; its availability is DRF-INV-6) | by rule |
+| DRE-INV-4, an item runs out of stock | Shopify | DRS-INV-1, in stock | DRS-INV-2, out of stock | by rule |
+| DRE-INV-4, an item runs out of stock | BigCommerce | DRS-INV-1, in stock | DRS-INV-2, out of stock | by rule |
+| DRE-INV-5, an item comes back in stock | Shopify | DRS-INV-2, out of stock | DRS-INV-1, in stock | by rule |
+| DRE-INV-5, an item comes back in stock | Salla | DRS-INV-2, out of stock | DRS-INV-1, in stock | by rule |
 
 - DRE-INV-1, a stock level is updated: moves no state. A quantity changes. The event's words name no state that is reached or left; where the change empties or refills the stock, other events say so (DRE-INV-4, DRE-INV-5).
 - DRE-INV-3, an item's stock falls low: moves no state. The stock falls to the low limit or below it (DRF-INV-8). The words name no state that is left or reached, and don't say whether any unit is left; the model holds no state called low.
@@ -75,12 +77,12 @@ stateDiagram-v2
 
 | Variability | Need | Statement | Scope | Why |
 | --- | --- | --- | --- | --- |
-| optional, by the merchant | DN-INV-1 | The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not. | general | Whether a store manages stock is a setting (DRT-INV-1), and without managed stock there are no units to keep. |
+| optional, by the merchant | DN-INV-1 **(rests on a link that changed since its verdict)** | The units a buyer has ordered are kept from being sold to anyone else from the moment of the order, paid or not. | general | Whether a store manages stock is a setting (DRT-INV-1), and without managed stock there are no units to keep. |
 | optional, by the merchant | DN-INV-2 | The merchant can know how many units of each thing it sells are at each of the places where it holds stock. | general | Whether a store manages stock at all is a setting (DRT-INV-1); one that doesn't has no quantity at any place. |
 | optional, by the merchant | DN-INV-3 | The merchant can know at any moment how many units of an item it has left to sell. | general | Counting can be switched off for the store (DRT-INV-1) or left out for an item (DRF-INV-5). |
 | optional, by the merchant | DN-INV-4 | The merchant can tell the units it can sell from those it holds or expects but can't sell. | general | Whether a store manages stock is a setting (DRT-INV-1); one that counts nothing has no units to tell apart. |
 | optional, by the merchant | DN-INV-5 | Each of the merchant's places stocks the items the merchant has chosen for it, and no others. | general | A store with a single place has nothing to choose: Shopify's help on initial inventory setup says the default location is then sufficient. The choice is a flag for each item and place (DRF-INV-10). |
-| optional, by the merchant | DN-INV-6 | Buyers can buy an item while the merchant has it, and not once it has run out. | general | An item can be held as unlimited (DRF-INV-5) and a store can manage no stock (DRT-INV-1): what isn't counted never runs out. |
+| optional, by the merchant | DN-INV-6 **(rests on a link that changed since its verdict)** | Buyers can buy an item while the merchant has it, and not once it has run out. | general | An item can be held as unlimited (DRF-INV-5) and a store can manage no stock (DRT-INV-1): what isn't counted never runs out. |
 | optional, by the merchant | DN-INV-7 | The merchant can go on taking orders for an item after it has run out. | general | It is chosen item by item, and an item left alone stops selling when it runs out (DRF-INV-7). |
 | optional, by the merchant | DN-INV-8 | A buyer is told, before ordering, when an item has run out and will come later. | general | It arises only where the merchant lets an item sell after it has run out, which is a choice for each item, as telling the buyer is (DRF-INV-7). |
 | optional, by the merchant | DN-INV-9 | The merchant learns when an order takes more units of an item than it has. | general | The message can be switched off (DRT-INV-7), and there is nothing to tell of unless items sell after they have run out (DRF-INV-7). |
