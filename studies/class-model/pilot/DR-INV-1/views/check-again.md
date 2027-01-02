@@ -20,7 +20,7 @@ Each entry below follows that order:
 
 - In brackets after an id is why that item rests on the row.
 - A path, `A > B`, reads: B rests on A.
-- The steps end at 2. Where more lies further, the entry counts it, and this command lists it: [`python3 -I method/needs_model.py impact <id> --dir <the folder that holds views/>`](../../../../../method/needs_model.py).
+- The steps end at 2. Where more lies further, the entry counts it, and this command lists it: `impact <id> --dir <the folder that holds views/>`.
 - It says whether [decision-1](../design/decision-1.md) is reached: “How units kept for an order that isn't paid are recorded, and what frees them”.
 
 ## The record DR-INV-1
@@ -150,7 +150,7 @@ Each entry below follows that order:
   - DN-INV-6 **(rests on a link that changed since its verdict)** (served by DRF-INV-6): Buyers can buy an item while the merchant has it, and not once it has run out. Its fit at Shopify names DRF-INV-6: check the fit with it.
   - DRS-INV-1 (its text names DRF-INV-6): in stock
   - DRS-INV-2 (its text names DRF-INV-6): out of stock
-- Further than step 2: 2 more items, listed by `needs_model.py impact DRF-INV-3`
+- Further than step 2: 2 more items, listed by `impact DRF-INV-3`
 - [decision-1](../design/decision-1.md) is reached: DRF-INV-3 > decision-1
 
 ### DRF-INV-4, the item's stock quantity
@@ -209,7 +209,7 @@ Each entry below follows that order:
   - DN-INV-6 **(rests on a link that changed since its verdict)** (served by DRF-INV-6): Buyers can buy an item while the merchant has it, and not once it has run out. Its fit at Shopify names DRF-INV-6: check the fit with it.
   - DRS-INV-1 (its text names DRF-INV-6): in stock
   - DRS-INV-2 (its text names DRF-INV-6): out of stock
-- Further than step 2: 2 more items, listed by `needs_model.py impact DRF-INV-7`
+- Further than step 2: 2 more items, listed by `impact DRF-INV-7`
 - [decision-1](../design/decision-1.md) is reached: DRF-INV-7 > DN-INV-7 > decision-1
 
 ### DRF-INV-8, the item's low-stock threshold
@@ -289,7 +289,7 @@ Each entry below follows that order:
   - DN-INV-6 **(rests on a link that changed since its verdict)** (served by DRF-INV-6): Buyers can buy an item while the merchant has it, and not once it has run out. Its fit at Shopify names DRF-INV-6: check the fit with it.
   - DRS-INV-1 (its text names DRF-INV-6): in stock
   - DRS-INV-2 (its text names DRF-INV-6): out of stock
-- Further than step 2: 2 more items, listed by `needs_model.py impact DRS-INV-3`
+- Further than step 2: 2 more items, listed by `impact DRS-INV-3`
 - [decision-1](../design/decision-1.md) is not reached
 
 ## The events of DR-INV-1
@@ -346,7 +346,7 @@ Each entry below follows that order:
 - Step 2, what rests on those:
   - DRE-INV-5 (it reports a move into or out of DRS-INV-2): an item comes back in stock
   - DRF-INV-6 (its text names DRS-INV-2): the item's stock status, stored, set, or derived from its quantities
-- Further than step 2: 1 more item, listed by `needs_model.py impact DRE-INV-4`
+- Further than step 2: 1 more item, listed by `impact DRE-INV-4`
 - [decision-1](../design/decision-1.md) is not reached
 
 ### DRE-INV-5, an item comes back in stock
@@ -363,7 +363,7 @@ Each entry below follows that order:
 - Step 2, what rests on those:
   - DRE-INV-4 (it reports a move into or out of DRS-INV-1): an item runs out of stock
   - DRF-INV-6 (its text names DRS-INV-1): the item's stock status, stored, set, or derived from its quantities
-- Further than step 2: 1 more item, listed by `needs_model.py impact DRE-INV-5`
+- Further than step 2: 1 more item, listed by `impact DRE-INV-5`
 - [decision-1](../design/decision-1.md) is not reached
 
 ### DRE-INV-25, an item's inventory settings at a place change: its safety stock, in-stock flag or warning level
@@ -382,7 +382,7 @@ Each entry below follows that order:
   - DN-INV-11 (served by DRF-INV-8): The merchant learns that an item is running low while there is still time to get more. Its fit at Shopify doesn't name DRF-INV-8.
   - DRS-INV-1 (its text names DRF-INV-6): in stock
   - DRS-INV-2 (its text names DRF-INV-6): out of stock
-- Further than step 2: 2 more items, listed by `needs_model.py impact DRE-INV-25`
+- Further than step 2: 2 more items, listed by `impact DRE-INV-25`
 - [decision-1](../design/decision-1.md) is not reached
 
 ## The settings of DR-INV-1
