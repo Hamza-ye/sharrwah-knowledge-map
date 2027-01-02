@@ -1,12 +1,12 @@
 # State
 
-**What this file is:** where the work is, on one page ([`PLAN.md`](PLAN.md#9-keeping-it-coherent-across-sessions), section 9). Updated 29 December 2026. Its long tail is finished work and work after the gate: "Resume here" is what a session needs first.
+**What this file is:** where the work is, on one page ([`PLAN.md`](PLAN.md#9-keeping-it-coherent-across-sessions), section 9). Updated 2 January 2027. Its long tail is finished work and work after the gate: "Resume here" is what a session needs first.
 
 **The plan:** [`PLAN.md`](PLAN.md). It is the plan the founder agreed at G0, and on 25 October 2026 the founder reset the work to it, as it stood at G1, with the pilot's own changes and the coordinator's engineering choices (its section 11).
 
-**Resume here (28 December 2026).** The baseline is `main` ([PR #10](https://github.com/Hamza-ye/sharrwah-knowledge-map/pull/10) merged on 28 December: [`HISTORY.md`](HISTORY.md)). New work goes on its own branch from `main`, and comes back by pull request.
+**Resume here (2 January 2027).** The baseline is `main` ([PR #10](https://github.com/Hamza-ye/sharrwah-knowledge-map/pull/10) merged on 28 December: [`HISTORY.md`](HISTORY.md)). New work goes on its own branch from `main`, and comes back by pull request.
 
-**Where things stand (28 December, end of day, after ADR-0001's re-check).**
+**Where things stand (2 January 2027, after the pilot).**
 - **In force:** the frame, each need fitted against Shopify first ([`founder-decisions.tsv`](founder-decisions.tsv) row 59; [`PLAN.md`](PLAN.md#1-the-aim-and-the-safe-shore) section 1); the commit gate, the checks before each commit ([`.githooks/`](.githooks), set with `git config core.hooksPath .githooks`); the findings register ([`studies/class-model/findings.tsv`](studies/class-model/findings.tsv)); the roles ([`PLAN.md`](PLAN.md#3-who-does-what) section 3).
 - **The model in force:** the domain's tables in [`studies/class-model/domain/`](studies/class-model/domain) on `main`, unchanged since step 6. Its statuses still come from the agreement rule until part 3 lands. The pilot's branches (`migration/frame`, and `pilot/DR-INV-1` made from it) never write these tables, and the migration changes them only by one checked cutover (C-16).
 - **A proposal, not in force:** [`architecture/adr/0001-document-with-published-standards.md`](architecture/adr/0001-document-with-published-standards.md) (ADR-0001), amended on its review ([`studies/class-model/review-adr-0001.md`](studies/class-model/review-adr-0001.md)).
