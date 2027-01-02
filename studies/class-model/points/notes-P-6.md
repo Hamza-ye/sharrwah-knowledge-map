@@ -1,6 +1,6 @@
 # Notes: batch P-6 (S-02, points 55 to 68)
 
-The drafter's notes for the coordinator (`briefs/P-points.md`, "Notes"). The model is the merge at a11d4727. Every placement and slot filler below is the model's cell as `land_points.py cell` printed it. Every "reading" is marked as one.
+The drafter's notes for the coordinator ([`briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md), "Notes"). The model is the merge at a11d4727. Every placement and slot filler below is the model's cell as `land_points.py cell` printed it. Every "reading" is marked as one.
 
 **Count:** 14 points: 10 `landed`, 4 `conflict` (S02-VP-58, S02-VP-61, S02-VP-62, S02-VP-65), with 6 conflicts: 1 `placement`, 5 `count`. None is under a founder's decision: they rest on S02-F7, S02-F8 and S02-F9, rows that follow by rule (RD3). The checker's final line: `# 14 points in P-6, 0 problems`, with one `lead:` line, answered in "The checker's lead" below.
 

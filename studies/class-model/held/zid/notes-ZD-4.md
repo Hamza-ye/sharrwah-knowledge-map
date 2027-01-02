@@ -9,11 +9,11 @@ Entry numbers below are the batch's order (`held_entries.py show --batch ZD-4`).
 ## How I read the entries
 
 A route entry gives only its id, parent, path and index flag. Where the path left the thing unclear, I read, as ZD-1 did:
-- the route's item in `zid/structures/dashboard-route-manifest/items.jsonl`, for its `module` and `imports`, which the rendering leaves out (the brief's known case). Readings cite them as "module imports ...";
-- the page as a run opened it, through `zid/index/ledger/dashboard-routes.tsv`, cited as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are ZD-1's (`rest-en`, `gaps-en`, `en-2`, `api-en`), and also:
+- the route's item in [`zid/structures/dashboard-route-manifest/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest/items.jsonl), for its `module` and `imports`, which the rendering leaves out (the brief's known case). Readings cite them as "module imports ...";
+- the page as a run opened it, through [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv), cited as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are ZD-1's (`rest-en`, `gaps-en`, `en-2`, `api-en`), and also:
   - `en`: 20261028T144855Z-dashboard-routes-en;
   - `devstore-markets-en`: 20261028T170107Z-devstore-markets-en;
-- for a route that showed only "This feature is unavailable", two strings of `zid/structures/dashboard-locales/items.jsonl`, cited by namespace and key (entries 67 and 80).
+- for a route that showed only "This feature is unavailable", two strings of [`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl), cited by namespace and key (entries 67 and 80).
 
 Every route was placed one by one (the brief's rule for routes). Where ZD-1 placed the same page (its page-index entry with the same path), I kept to its capability, its second lines and its filler, and say so in the reading ("ZD-1's ...").
 
@@ -67,7 +67,7 @@ Reading what any of them gates would mean tracing the modules, which the brief r
 - **Auto restock** (62, 71, 153). Placed on CM-INV-006, transfers, since "Automatically creates a transfer request when products reach their minimum stock level" (rest-en#94). The minimum stock level may also bear on CM-INV-004 (low stock).
 - **The marketplace connection's sub-pages** (9, 12, 20, 24, 35, 84, 85, 105): inventory, prices, settings, products, orders. Each is placed on CM-CHN-003 alone, as a part of the connection. I gave them no line on CM-INV-001 or CM-CAT-013, whose things they apply only to the marketplaces.
 - **The legal pages** (8, 10, 11, 19, 45). Each is placed on CM-CNT-008, whose Zid cell already names the five kinds. I gave no second line to the subjects they are about (CM-SUP-008 for complaints, CM-RET-003 for returns, CM-TRU-005 for privacy, CM-TRU-010 for licences): a page of the store's policy text doesn't show the platform doing those things.
-- **Markets** (86, 156, 180). Placed on CM-MKS-001. 86 `price-managing` may also be CM-MKS-006. GAPS.md says prices per market aren't held, since the flag `must_use_markets_pricing` is false.
+- **Markets** (86, 156, 180). Placed on CM-MKS-001. 86 `price-managing` may also be CM-MKS-006. [GAPS.md](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/GAPS.md) says prices per market aren't held, since the flag `must_use_markets_pricing` is false.
 
 ## A structure whose items and sources disagree
 
@@ -96,17 +96,17 @@ None in this batch. Every route's item holds its `module` and `imports`, which t
 
 ## Problems with the brief or the script
 
-- **No leads for routes.** `held_entries.py`'s `values_of` drops the fields `id`, `path` and `parentId`, so a route entry's own words never reach the term or name leads, and none of this batch's 195 entries printed one. The brief expects about a quarter to have none. For a route manifest, all have none, so rule 2's lookups carry the whole batch. Leading routes by their path's words, minus the words every route holds, would help ZD-5 and ZD-6.
+- **No leads for routes.** [`held_entries.py`](../../../../method/held_entries.py)'s `values_of` drops the fields `id`, `path` and `parentId`, so a route entry's own words never reach the term or name leads, and none of this batch's 195 entries printed one. The brief expects about a quarter to have none. For a route manifest, all have none, so rule 2's lookups carry the whole batch. Leading routes by their path's words, minus the words every route holds, would help ZD-5 and ZD-6.
 - **The checker's container note** sees only `$lang.stores.$storeId` (entry 7) as a container, since every store route has it as its `parentId`. Paths such as `services/logistics` hold others by path, not by parent, and the checker doesn't see them. None of them is an entry of this batch on its own.
 - **`ZD-5` and `ZD-6` haven't run.** They hold the rest of the manifest. Where they place the same sections (`services/logistics/*`, `channels/marketplaces/*`, `services/whatsapp/*`), the coordinator aligns them with these lines.
 - **The checker** printed no problem besides the missing notes, which this file supplies.
 
 ## The coordinator's check (30 October 2026, after the batch)
 
-- **The leads.** The batch ran with no leads: the term and name leads read an entry's values, and a route's `path` had been left out of them with its identifiers. A route's path is the platform's own words for its place, so the leads now read its segments, without parameters (`held_entries.py`). With them, 176 of the batch's 195 entries have leads, and the checker's notes on this batch were read again: each line stands. Mobile app push notifications are the branded app's (CM-CHN-006), not the merchant's own app's (CM-SRF-001), whose Zid cell names the homonym. Payments onboarding is CM-PAY-003's, not the store's onboarding (CM-ONB-004). WhatsApp's settings are no app's developer settings (CM-APP-010).
+- **The leads.** The batch ran with no leads: the term and name leads read an entry's values, and a route's `path` had been left out of them with its identifiers. A route's path is the platform's own words for its place, so the leads now read its segments, without parameters ([`held_entries.py`](../../../../method/held_entries.py)). With them, 176 of the batch's 195 entries have leads, and the checker's notes on this batch were read again: each line stands. Mobile app push notifications are the branded app's (CM-CHN-006), not the merchant's own app's (CM-SRF-001), whose Zid cell names the homonym. Payments onboarding is CM-PAY-003's, not the store's onboarding (CM-ONB-004). WhatsApp's settings are no app's developer settings (CM-APP-010).
 - **Two readings settled by the dashboard's own strings** (`dashboard-locales`, the platform's locales for routes no run opened):
   - WhatsApp's opt-out page sets 'Unsubscribe keywords' and an 'Unsubscribe confirmation message', 'You have been unsubscribed and will no longer receive automated messages.': the customers' consent to the store's messages, CM-CUS-007, no longer unsure;
   - the chargeback dispute page is titled 'Chargeback dispute response': the merchant contests the dispute, CM-PAY-009.
-- **Similar products** is decided as CM-MKT-023, product recommendations (`held/new.tsv`): 'Customize similar products' and a 'Similar products preview', the products shown beside a product on the storefront, which the merchant may choose. Not CM-MKT-021's offers.
+- **Similar products** is decided as CM-MKT-023, product recommendations ([`held/new.tsv`](../new.tsv)): 'Customize similar products' and a 'Similar products preview', the products shown beside a product on the storefront, which the merchant may choose. Not CM-MKT-021's offers.
 
-**The coordinator, after SA-2 (30 October 2026):** this batch's llms.txt line on CM-AIA-005 is `shows` now, and the entry takes CM-CNT-007 `core`. A store's llms.txt is a file the platform writes for AI platforms to read the store; it gives buyers no channel and no purchase, and Zid keeps it in its SEO section (`review-H-rulings.md`, the ruling after SA-2).
+**The coordinator, after SA-2 (30 October 2026):** this batch's llms.txt line on CM-AIA-005 is `shows` now, and the entry takes CM-CNT-007 `core`. A store's llms.txt is a file the platform writes for AI platforms to read the store; it gives buyers no channel and no purchase, and Zid keeps it in its SEO section ([`review-H-rulings.md`](../review-H-rulings.md), the ruling after SA-2).

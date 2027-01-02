@@ -4,7 +4,7 @@
 
 **Placed:** 61 entries on capabilities, in 70 lines; 0 `new`; 43 `out`, in 8 lines. Twelve entries take two lines (1, 5, 25, 36 to 39, 43 to 46, 58); entries 11 to 14 share one line. 78 lines in all. Every line supports `core` but one: 58's line on CM-MKT-008, `shows`. No `own-service`, no `extension-point`, no quality. Scope on six entries: `salla_chat` (18, 19, 20, 24) and `plan not basic` (31 to 33). Fillers are the ad platforms the entry's words name (youtube, snapchat, tiktok, google, meta), as CM-MKT-010's cell holds them from its plan line.
 
-Entry numbers below are the batch's order (`held_entries.py show --batch SA-8`). Bundles are cited by their record in `raw/runs/20261008T115555Z-dashboard-bundles/fetch.warc.gz`, with offsets from that run's `fetch.cdx`.
+Entry numbers below are the batch's order (`held_entries.py show --batch SA-8`). Bundles are cited by their record in [`raw/runs/20261008T115555Z-dashboard-bundles/fetch.warc.gz`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T115555Z-dashboard-bundles/fetch.warc.gz), with offsets from that run's `fetch.cdx`.
 
 ## How I read the entries
 
@@ -31,24 +31,24 @@ All of these are `out`, as the software's own bookkeeping: none names a place of
 
 ## The CHANGES lines
 
-- **CM-ONB-004@salla becomes held, core** (3, `/gamification/*`). The app is the merchant's setup tasks: 'Your success path', 'Keep moving forward and complete tasks that drive you toward ongoing success.' (`20261008T141131Z-sweep-merchant-en/steps/160.text.txt`), and its locale, 'Kickstart your business with a guided path that helps you achieve your first 5 orders through clear steps and simple tasks.' CM-ONB-004 names 'the setup tasks'. SA-7 made the same cell held, from `/persona/*`, and the coordinator hasn't applied it yet, so the checker shows it again. Kept.
+- **CM-ONB-004@salla becomes held, core** (3, `/gamification/*`). The app is the merchant's setup tasks: 'Your success path', 'Keep moving forward and complete tasks that drive you toward ongoing success.' ([`20261008T141131Z-sweep-merchant-en/steps/160.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T141131Z-sweep-merchant-en/steps/160.text.txt)), and its locale, 'Kickstart your business with a guided path that helps you achieve your first 5 orders through clear steps and simple tasks.' CM-ONB-004 names 'the setup tasks'. SA-7 made the same cell held, from `/persona/*`, and the coordinator hasn't applied it yet, so the checker shows it again. Kept.
 - **CM-MKT-008@salla becomes held, by a `shows` line only** (58, `/marketing/ads/manageads/utm-builder/:id?`). The UTM Builder is Salla Ads' own tool, so its `core` line is on CM-MKT-010. Its page says 'UTM parameters are tracking codes used by tools like Google Analytics to identify website traffic from specific sources.' That is the input to attribution; no held statement says orders are credited to marketing. So the line is `shows`, and the cell stays without a placement. Kept, unsure. The alternative is no CM-MKT-008 line at all.
 
 ## Entries I couldn't tell, and what would settle each
 
 - **1 and 2, `/localization/*` and `/localization/settings`.** CM-MKS-008's Salla cell (languages) cites the app `@salla.sa/ui-merchant-localization` at `/localization`. But what the app shows is markets and branches, not languages:
-  - its page on the Pro demo store is Multi-Warehouse Management ('Bring your store closer to your customers', `20261008T133523Z-sweep-demo-store-en/steps/111.text.txt`);
-  - on the Special store the same route is Multi Market (`20261028T153241Z-journey-markets-public-demo-en/steps/005.text.txt`);
+  - its page on the Pro demo store is Multi-Warehouse Management ('Bring your store closer to your customers', [`20261008T133523Z-sweep-demo-store-en/steps/111.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/111.text.txt));
+  - on the Special store the same route is Multi Market ([`20261028T153241Z-journey-markets-public-demo-en/steps/005.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T153241Z-journey-markets-public-demo-en/steps/005.text.txt));
   - its locale holds `basic_branch_management` and `advanced_store_management` (markets).
 
   I placed 1 on CM-INV-005 and CM-MKS-001, and 2 on CM-MKS-001. The coordinator may want CM-MKS-008's evidence row for the app read again: a market's languages are set there, which CM-MKS-008's note allows.
 - **15 to 17, `/store-dev/*`.** Placed on CM-DVT-004, whose cell cites the app. What the pages state:
-  - the first page shows terms, among them 'الموافقة على شراء هذا المتجر من خلال منصة الشركاء والمتاجر المتوفرة' (`structures/salla/dashboard-translations/en/devstore.json`);
+  - the first page shows terms, among them 'الموافقة على شراء هذا المتجر من خلال منصة الشركاء والمتاجر المتوفرة' ([`structures/salla/dashboard-translations/en/devstore.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/devstore.json));
   - the checkout pays with `source:"transfer_store"`, by card or Apple Pay;
   - the payment page reads 'التاجر لديه متجر من قبل'.
 
   So the app is where a merchant agrees to and pays for taking over a store from the Partners platform. That is a lead for CM-DVT-005 (ready stores), whose note says who buys a ready store isn't stated. A statement naming the store the merchant pays for would settle it.
-- **18, `/channel/chat/*`.** Its landing says 'Salla Chat is no longer available for new subscriptions.' (`20261008T133523Z-sweep-demo-store-en/steps/063.text.txt`; the journey `20261008T223648Z-journey-salla-chat-demo` found no subscribe control).
+- **18, `/channel/chat/*`.** Its landing says 'Salla Chat is no longer available for new subscriptions.' ([`20261008T133523Z-sweep-demo-store-en/steps/063.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/063.text.txt); the journey [`20261008T223648Z-journey-salla-chat-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T223648Z-journey-salla-chat-demo) found no subscribe control).
   - I kept `core`: the routes are Salla's own, for subscribers, with agents, bots and notifications.
   - The alternative is `shows`, by the ruling after WC-5 (an offer stated unavailable where it is listed). The statement is a run step's, so it isn't the line's scope (SA-7's rule 7).
 - **21, `/channel/chat/error`.** Placed on CM-SUP-004, as SA-7 placed `/auth/error` on its app's capability. `out` is the alternative.
@@ -66,26 +66,26 @@ All of these are `out`, as the software's own bookkeeping: none names a place of
 
 ## What a source or run step states that no entry holds (for the second stage)
 
-- **CM-SUP-002:** the reviews settings' 'Request store review', 'Request shipping review', 'Request product reviews' (`20261008T133523Z-sweep-demo-store-en/steps/164.text.txt`). The same page holds many settings for CM-SUP-001, such as 'Allow attachments in reviews' and 'Hide customer name', and 'Show reviews in the store app', 'Display customer reviews inside your store app built with the App Maker.'
-- **CM-SUP-004:** the Salla Chat FAQ (`index/run-notes.tsv`, `20261008T223648Z-journey-salla-chat-demo`):
+- **CM-SUP-002:** the reviews settings' 'Request store review', 'Request shipping review', 'Request product reviews' ([`20261008T133523Z-sweep-demo-store-en/steps/164.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/164.text.txt)). The same page holds many settings for CM-SUP-001, such as 'Allow attachments in reviews' and 'Hide customer name', and 'Show reviews in the store app', 'Display customer reviews inside your store app built with the App Maker.'
+- **CM-SUP-004:** the Salla Chat FAQ ([`index/run-notes.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/run-notes.tsv), [`20261008T223648Z-journey-salla-chat-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T223648Z-journey-salla-chat-demo)):
   - 'Yes, Salla Chat is available only for Salla merchants.';
   - 'Yes, there are three monthly plans with a certain number of agents to access Salla Chat.' (a plan or price lead);
   - '… or by subscribing using the Salla apps' store.' (Salla Chat sold in Salla's app store: who makes it isn't stated, a maker gap for CM-APP-011);
   - connecting WhatsApp by signing in with Facebook.
 - **CM-MKS-001, CM-INV-005:**
-  - the activation's warning, 'Once enabled, it cannot be disabled except by contacting the Account Manager.' (`20261008T165800Z-journey-localization-demo`, run note);
+  - the activation's warning, 'Once enabled, it cannot be disabled except by contacting the Account Manager.' ([`20261008T165800Z-journey-localization-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T165800Z-journey-localization-demo), run note);
   - the market wizard's countries (`20261028T153241Z-journey-markets-public-demo-en/steps/007`);
   - the locale's 'special_label' 'Available on' 'Special' (`localization.json`), a plan lead.
-- **CM-ONB-004 and the payments cells:** the success path's tasks name instalments 'For Plus plan' and Salla Point: 'سلة بوينت تساعدك تستقبل مدفوعات تابي او تمارا داخل محلك التجاري بسهولة' (`20261008T141131Z-sweep-merchant-en/steps/160.text.txt`). This is a lead for the in-person payment and instalment cells.
+- **CM-ONB-004 and the payments cells:** the success path's tasks name instalments 'For Plus plan' and Salla Point: 'سلة بوينت تساعدك تستقبل مدفوعات تابي او تمارا داخل محلك التجاري بسهولة' ([`20261008T141131Z-sweep-merchant-en/steps/160.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T141131Z-sweep-merchant-en/steps/160.text.txt)). This is a lead for the in-person payment and instalment cells.
 - **CM-MKT-010:**
-  - the new-campaign page's objectives: 'Website visits … 🚧 Unavailable', 'Application promotion', 'Interaction', and 'New' 'Sponsored Ads', 'Ads shown in Chat Feed will open full-screen when tapped.' (`20261008T133523Z-sweep-demo-store-en/steps/187.text.txt`);
-  - the dashboard's 'Switch to v2.0' (`…/steps/026.text.txt`);
-  - the TikTok banner offering matching ad credit up to 37,500 SAR (`20261008T181051Z-journey-salla-ads-demo`, run note), a quality or offer lead;
+  - the new-campaign page's objectives: 'Website visits … 🚧 Unavailable', 'Application promotion', 'Interaction', and 'New' 'Sponsored Ads', 'Ads shown in Chat Feed will open full-screen when tapped.' ([`20261008T133523Z-sweep-demo-store-en/steps/187.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/187.text.txt));
+  - the dashboard's 'Switch to v2.0' ([`…/steps/026.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/026.text.txt));
+  - the TikTok banner offering matching ad credit up to 37,500 SAR ([`20261008T181051Z-journey-salla-ads-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T181051Z-journey-salla-ads-demo), run note), a quality or offer lead;
   - the xio-v2 bundle's 'Daily billing, cancel anytime', 'Daily budget must be at least {{min}} SAR' (`fetch.warc.gz@24882847`).
-- **CM-MKT-020:** the ads dashboard's 'Store credits', 'Low balance', 'Top up' (`20261008T133523Z-sweep-demo-store-en/steps/190.text.txt`).
-- **CM-MKT-009:** 'With Pixel + CAPI integration, you'll get precise data …' for Snapchat, and 'Meta Pixel and Conversions API' for Meta (`…/steps/179.text.txt`, `…/steps/183.text.txt`). Third parties' features connected by Salla: a lead for an `extension-point` reading by M-8, if the coordinator reads them so.
+- **CM-MKT-020:** the ads dashboard's 'Store credits', 'Low balance', 'Top up' ([`20261008T133523Z-sweep-demo-store-en/steps/190.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/190.text.txt)).
+- **CM-MKT-009:** 'With Pixel + CAPI integration, you'll get precise data …' for Snapchat, and 'Meta Pixel and Conversions API' for Meta ([`…/steps/179.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/179.text.txt), [`…/steps/183.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/183.text.txt)). Third parties' features connected by Salla: a lead for an `extension-point` reading by M-8, if the coordinator reads them so.
 - **CM-MKT-011:** the audience manager's `showAIAudience` (AI audiences), and the targeting interests `IN_MARKET` and `AFFINITY` that the v2 ads apps map (entries 35, 48, 50, 53, 60).
-- **CM-SFR-013 (storefront search):** `salla-search-provider-package` is an Algolia client (agent 'Algolia for JavaScript'), and its locale holds 'Trending searches', 'Search suggestions', 'Recent searches' (`structures/salla/dashboard-translations/en/salla-search-provider-package.json`). Where Salla uses it, and whether it is Salla's search provider, isn't stated (a maker and provider gap). observed-sa's docs/READING.md calls algolia.mahally.com 'the search behind Salla's marketplace': the capture's wording, not Salla's.
+- **CM-SFR-013 (storefront search):** `salla-search-provider-package` is an Algolia client (agent 'Algolia for JavaScript'), and its locale holds 'Trending searches', 'Search suggestions', 'Recent searches' ([`structures/salla/dashboard-translations/en/salla-search-provider-package.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/salla-search-provider-package.json)). Where Salla uses it, and whether it is Salla's search provider, isn't stated (a maker and provider gap). observed-sa's [docs/READING.md](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md) calls algolia.mahally.com 'the search behind Salla's marketplace': the capture's wording, not Salla's.
 - **CM-DVT-005:** the devstore terms above, and 'سلة غير مسؤولة عن تشغيل واعداد المتجر او اي من خصائصه.' CM-DVT-004's cell already cites that sentence.
 
 ## A structure whose items and sources disagree
@@ -105,12 +105,12 @@ None in the values. The items keep only keys. As SA-7 found, a route's element, 
 
 ## The coordinator's check (30 October 2026, after the batch)
 
-- **Salla Chat's routes are `shows`.** The chat app's landing says 'Salla Chat is no longer available for new subscriptions.' (`20261008T133523Z-sweep-demo-store-en/steps/063.text.txt`), and the journey `20261008T223648Z-journey-salla-chat-demo` found no control to subscribe. So a store that subscribes now finds the app listed but unavailable, which the ruling after WC-5 places `shows`. All nine lines of the chat app's eight routes take it (18 to 25, with 25's CM-NTF-004 line), not only the four the guard scopes: the statement is the app's, whatever the route.
+- **Salla Chat's routes are `shows`.** The chat app's landing says 'Salla Chat is no longer available for new subscriptions.' ([`20261008T133523Z-sweep-demo-store-en/steps/063.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/063.text.txt)), and the journey [`20261008T223648Z-journey-salla-chat-demo`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T223648Z-journey-salla-chat-demo) found no control to subscribe. So a store that subscribes now finds the app listed but unavailable, which the ruling after WC-5 places `shows`. All nine lines of the chat app's eight routes take it (18 to 25, with 25's CM-NTF-004 line), not only the four the guard scopes: the statement is the app's, whatever the route.
 - **CM-SUP-004's Salla cell is read again at Salla's amendment.** It is `core` from its link, its dashboard apps, the released flag and its page (SA-S-5138). The same statement may make the cell `shows`.
 - **CM-MKS-008's Salla cell is read again at the amendment too.** Its evidence row cites the app `@salla.sa/ui-merchant-localization` as languages, and the app's pages are markets and branches (entries 1 and 2).
 - **`/store-dev` is a lead for CM-DVT-005** in the second stage: the devstore app is where a merchant agrees to and pays for a store taken over from the Partners platform (entries 15 to 17).
 - **The Algolia client's 36 paths are all in this batch.** SA-9 to SA-14 hold none, so the selection needs no change for them.
-- **A double quote now has its own message.** The checker said '9 tab-separated fields, no quoting (it has 9)', and the agent's first write lost 57 entries to it. It now says the row holds a double quote and how to quote without one (`method/held_entries.py`).
+- **A double quote now has its own message.** The checker said '9 tab-separated fields, no quoting (it has 9)', and the agent's first write lost 57 entries to it. It now says the row holds a double quote and how to quote without one ([`method/held_entries.py`](../../../../method/held_entries.py)).
 - **The cells this batch changes stand:** Salla's setup tasks (CM-ONB-004), as from SA-7's `/persona/*`, and CM-MKT-008, held by a `shows` line only.
 - **Cost:** 15.5 million tokens over 83 requests, about 149,000 an entry. The yield is one cell beyond SA-7's.
 

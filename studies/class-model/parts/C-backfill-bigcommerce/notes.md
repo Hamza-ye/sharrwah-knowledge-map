@@ -6,7 +6,7 @@ C-bigcommerce added two capabilities to domain C (its notes, batch 1 and the SHP
 - **CM-CHK-010, Persistent cart,** parent CM-CHK-002, made a capability by the coordinator after batch 1. BigCommerce's cell rests on the plan line Persistent cart, "Improve your customer's experience by saving their shopping cart to their account, so when they switch devices, their cart is still there" (BC-C-014/decides/BC-S-0084).
 - **CM-SHP-023, Shipping rules engine,** parent CM-SHP-001. BigCommerce's cell rests on the plan line ShipperHQ shipping rules engine (BC-I-0410). That is an inventory entry, and no statement defines it.
 
-This part writes their Shopify, Salla, WooCommerce and Zid cells, eight in all. All eight are `none-held`. It adds no capability, lands no concern and writes no ruling. `evidence.tsv` holds only its header, because no cell cites a statement. Each row is a reading unless it quotes a statement.
+This part writes their Shopify, Salla, WooCommerce and Zid cells, eight in all. All eight are `none-held`. It adds no capability, lands no concern and writes no ruling. [`evidence.tsv`](evidence.tsv) holds only its header, because no cell cites a statement. Each row is a reading unless it quotes a statement.
 
 What I read:
 - the brief;
@@ -29,7 +29,7 @@ No statement found names a cart kept with the buyer's account, or one that stays
   - سلة also matches the brand name everywhere.
 - **WooCommerce:**
   - the feature name Clear Customer Sessions When Empty (WC-I-0347). It has no definition held, which is a gap: what a WooCommerce customer session holds, and whether it is kept with the account, isn't in the concern map;
-  - Save for Later in Cart (WC-S-5456, WC-S-5458, WC-I-0350). It is a shopper list beside the wishlist, in WC-C-097, which `scope.tsv` gives domain D. It isn't the cart saved to the account.
+  - Save for Later in Cart (WC-S-5456, WC-S-5458, WC-I-0350). It is a shopper list beside the wishlist, in WC-C-097, which [`scope.tsv`](../../scope.tsv) gives domain D. It isn't the cart saved to the account.
 - **Zid:** Zid Cashier's devices, and the plan line Abandoned Cart Details (ZD-S-0913, CM-CHK-007's).
 
 **CM-SHP-023, Shipping rules engine: `none-held` on all four.**

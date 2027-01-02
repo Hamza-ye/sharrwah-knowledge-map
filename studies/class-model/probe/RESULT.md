@@ -1,6 +1,6 @@
 # The accuracy probe's result (1 November 2026)
 
-Counted by `probe.py rates` from the four checkers' verdicts, against the rule in `README.md`, which was fixed before any result. All four checkers read only their items, their claims and the sources (an audit of their tool calls found no read of any other working file).
+Counted by `probe.py rates` from the four checkers' verdicts, against the rule in [`README.md`](README.md), which was fixed before any result. All four checkers read only their items, their claims and the sources (an audit of their tool calls found no read of any other working file).
 
 **By the rule: usable as an index.**
 - 1 of the 100 cells is wrong in its strongest placement (Shopify's fulfillment orders: the three lines it rests on are API access scopes for fulfillment-service apps, which supports extension-point, not core). None is wrong in capability.

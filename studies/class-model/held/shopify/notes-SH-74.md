@@ -1,7 +1,7 @@
 # Held pass, Shopify, batch SH-74: notes
 
-80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-74`).
-- **1 to 24:** the rest of www.shopify.com/ca's plans page (items.jsonl line 27):
+80 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in [`structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-74`).
+- **1 to 24:** the rest of www.shopify.com/ca's plans page ([items.jsonl](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl#L27) line 27):
   - 20 comparison rows whose words are ca's, or ca's and a few other sites' (1 to 20: `compareAllFeatures.table.rows`, of its 101 rows);
   - the disclaimer `apyDisclaimer` and its three footnotes (21 to 24).
 - **25 to 37:** www.shopify.com/ca's POS page (line 28): its terms entry, the six plan summaries, the two POS Pro lists' plan entries, the four FAQs.
@@ -14,11 +14,11 @@
 **Placed:** 80 entries in 216 lines: 74 entries on capabilities, 6 `new` (SH-68's new thing), none `out`; 38 entries take more than one line. Supports, by line: 184 `core`, 19 `shows`, 11 `outside`, 2 `own-service`; no `extension-point`. 15 lines carry fillers; 146 carry qualities. The checker raises no `CHANGES`.
 
 **Sources read:**
-- the brief and what it names: the evidence map; the rulings, the last section most; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` (nothing on these pages), `structures/README.md`; `structures/REGISTER.tsv` row 141; `selection.tsv`'s row; `show --meta`;
+- the brief and what it names: the evidence map; the rulings, the last section most; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) (nothing on these pages), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md); [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) row 141; [`selection.tsv`](../selection.tsv)'s row; `show --meta`;
 - SH-68's notes whole, SH-69's to SH-72's rules and coordinator's checks, SH-73's notes whole, and the earlier placements of each twin (`earlier`, then the twin's lines by number);
 - items.jsonl, by script: line 27's comparison table (its 101 headings in order, its marks `checkAlt` 'Included' and `dashAlt` 'Not included', and the note rows 39, 61 and 79, '*Requires Shopify Payments'); line 28's plan summaries (`card_rates`, `incentives`) and POS Pro plan; lines 43 and 67's cards with their features; line 43's table headings, for its payment rows; and every read site's plans page (lines 2, 5, 10, 27, 43, 67, 82, 85, 91, 112, 133, 136, 140, 146, 150, 156, 161, 171, 176, 197, 203), for which tables hold the rows Shop Campaigns, Shipping insurance, Tax and its rows, Interac and Audiences. Every line's terms and quotes are its own entry's, but for the footnote '*Requires Shopify Payments' that 14's reading quotes from line 27;
 - 20 entries against their twins' text, by script (difflib: 21 to 24, 34 to 39, 52, 55 to 58, 67 to 70, 74): each differs from its twin only by its site's links, prices or digits, the date's form (22), or the lender and the financing's name (24);
-- the model: `cells` for every capability placed on and for the new thing's leads; `land_points.py cell` for CM-TAX-004 and CM-PAY-026; `class_slice.py key` for SH-S-7069 and SH-S-0588; `caps --terms` for Interac and debit (no hit); `merged/evidence.tsv`, by grep, for the cells that cite the 30 September rows of my new kinds of row (SH-S-7044, SH-S-7047, SH-S-7066 to SH-S-7069, SH-S-7072) and for Interac (SH-S-0588).
+- the model: `cells` for every capability placed on and for the new thing's leads; `land_points.py cell` for CM-TAX-004 and CM-PAY-026; `class_slice.py key` for SH-S-7069 and SH-S-0588; `caps --terms` for Interac and debit (no hit); [`merged/evidence.tsv`](../../merged/evidence.tsv), by grep, for the cells that cite the 30 September rows of my new kinds of row (SH-S-7044, SH-S-7047, SH-S-7066 to SH-S-7069, SH-S-7072) and for Interac (SH-S-0588).
 
 ## Rules followed
 
@@ -102,12 +102,12 @@ Each line quotes its own entry. Which price is charged isn't held. That the page
 
 - **`earlier`'s twins by pointer still mislead on the plans pages** (above): on ca's rows past au's last shared row, and on eg's and sa's card rates, whose `name` key agrees with ae-ar's while the summary states another thing. Its labels found the right rows. A twin by heading for the rows, and a warning where the twin's summary and the entry's differ in kind, would serve SH-75 to SH-79.
 - **A quote with a straight apostrophe** (“Shopify's flexible iPad stand…”) is quoted with “ ”, as SH-73 did. The readings' “and”, from the rulings' wording, is read by my own check as a quote not in 56's Arabic text; it is the earlier batches' phrasing, kept.
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief states (qualities wider than B-extent's list; the rulings).
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief states (qualities wider than B-extent's list; the rulings).
 
 ## The coordinator's check (31 October 2026, after the batch)
 
 - **The checker passes:** 80 of 80 entries, no problem and no `CHANGES`.
-- **Rules 1 to 5 stand, for SH-75 to SH-79.** Rule 2's rows follow the cells' own placements of the 30 September rows, read in `merged/evidence.tsv`:
+- **Rules 1 to 5 stand, for SH-75 to SH-79.** Rule 2's rows follow the cells' own placements of the 30 September rows, read in [`merged/evidence.tsv`](../../merged/evidence.tsv):
   - Shop Campaigns, CM-MKT-012 `core` (SH-S-7044);
   - Shipping insurance, CM-SHP-003 `core` (SH-S-7047);
   - Audiences on Plus, CM-MKT-011 `core` (SH-S-7072);

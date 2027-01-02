@@ -27,14 +27,14 @@
 - **Placed on its capability:** a setting, a feature's flag, a gateway's or a shipping method's settings, an endpoint. The store's value goes in `reading`, never in `quality`.
 
 **Scope: left empty for every option.**
-- The structure gives its entries no label (`labels` is `.`), and the options are one store's: the capture's test store (`index/instruments.json`).
+- The structure gives its entries no label (`labels` is `.`), and the options are one store's: the capture's test store ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)).
 - A setting that every WooCommerce store has isn't stated "for" this store, so I wrote the store's value in each reading and no scope.
 - **The one exception:** `wcpay_recommended_payment_methods` states its own country, `__country_code JP`, which is its lines' scope.
 - If the coordinator wants the store as scope, it is the same store for every line.
 
 **What each option is, read in the release.**
-- The option names don't say what the settings are. So, to clarify an entry only, I read each option's own title and description where the release's settings classes declare it, and each feature flag's definition (`name`, `is_experimental`, `enabled_by_default`) in `src/Internal/Features/FeaturesController.php`.
-- The release is the one `evidence/product-class/woocommerce-11.2.1/` fixes by checksum, unpacked at `/home/user/woocommerce-release/11.2.1/woocommerce/`.
+- The option names don't say what the settings are. So, to clarify an entry only, I read each option's own title and description where the release's settings classes declare it, and each feature flag's definition (`name`, `is_experimental`, `enabled_by_default`) in [`src/Internal/Features/FeaturesController.php`](../../../../evidence/product-class/woocommerce-11.2.1/files/src/Internal/Features/FeaturesController.php).
+- The release is the one [`evidence/product-class/woocommerce-11.2.1/`](../../../../evidence/product-class/woocommerce-11.2.1) fixes by checksum, unpacked at [`/home/user/woocommerce-release/11.2.1/woocommerce/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce).
 - Each reading cites the file and lines, as `woocommerce-11.2.1:<path>, lines …`, and quotes them exactly.
 - `terms` come only from the entry's own text: the option's name, and the visible part of its value.
 - I traced nothing further: no conditions, hooks or callers.
@@ -70,7 +70,7 @@
 
 ## What differs between the items and their source: entries cut short
 
-- **The entries' text is cut at about 480 characters** (entries.tsv). The source, options.tsv, holds the whole value, and the source governs (rule 1). This matters for:
+- **The entries' text is cut at about 480 characters** ([entries.tsv](entries.tsv)). The source, options.tsv, holds the whole value, and the source governs (rule 1). This matters for:
   - WC-E-070c80d9 (`wcpay_recommended_payment_methods`);
   - WC-E-02053ee0 (`woocommerce_marketplace_suggestions`, 20,940 characters);
   - WC-E-149582cb (`woocommerce_gateway_order`);
@@ -79,7 +79,7 @@
 - **Where a line rests on the part that is cut:**
   - its `terms` hold only what the visible text holds, often only the option's name;
   - the source's names (Apple Pay, Bancontact, ShipStation, Zapier and the others) are in `reading`, never in `filler`, because the checker tests a filler against the entry's text;
-  - each reading cites `other-product-class@0d79b794f:woocommerce/raw/runs/20261029T023745Z-db-after-country-change/options.tsv`.
+  - each reading cites [`other-product-class@0d79b794f:woocommerce/raw/runs/20261029T023745Z-db-after-country-change/options.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/raw/runs/20261029T023745Z-db-after-country-change/options.tsv).
 - **So the fillers the source names are missing from the filler column.** For the coordinator:
   - Apple Pay, Google Pay, Alipay, WeChat Pay, Bancontact, EPS and iDEAL (`wcpay_recommended_payment_methods`, JP);
   - ShipStation, Zapier, Printful and Envia (`woocommerce_marketplace_suggestions`).
@@ -89,8 +89,8 @@
 
 - **`wcpay_recommended_payment_methods` (WC-E-070c80d9), scope JP.** It holds the recommended methods fetched for `__country_code JP`.
   - Lines: the card on CM-PAY-002, `own-service`; Apple Pay, Google Pay, Alipay and WeChat Pay on CM-PAY-012, `shows`; Bancontact, EPS and iDEAL on CM-PAY-017, `own-service`, as that cell places WooPayments' local methods.
-  - **The own-service lines rest on a reading:** the prefix `wcpay` is WooPayments', since the store holds WooPayments 11.2.0 (`index/instruments.json`). The maker statements are the cells' own (WC-S-0557, WC-S-0459, M-1).
-  - The store's country is US:CA, so JP is presumably the last business location the country-change run set (runs.tsv names JP among its locations). That is a reading.
+  - **The own-service lines rest on a reading:** the prefix `wcpay` is WooPayments', since the store holds WooPayments 11.2.0 ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)). The maker statements are the cells' own (WC-S-0557, WC-S-0459, M-1).
+  - The store's country is US:CA, so JP is presumably the last business location the country-change run set ([runs.tsv](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/runs.tsv) names JP among its locations). That is a reading.
   - **What would settle it:** a statement held that names `wcpay_` as WooPayments' prefix.
 - **`woocommerce_marketplace_suggestions` (WC-E-02053ee0).** It holds the Marketplace's in-admin suggestions: three headers, a "Discover more options" link to the admin's Extensions page, and 22 extensions.
   - **Lines:** one on CM-APP-002, `core`, as their container; then one on each suggested extension's capability.
@@ -124,7 +124,7 @@ The last three could equally be `out`, as the software's own performance and sto
 **From the options:**
 - **CM-CHK-003 becomes held, `core`** (address 2, company and phone fields, and the highlight of required fields).
   - Kept. These are WooCommerce's own settings of the checkout's configuration, the cell's "settings for the checkout's look and configuration".
-  - The field options are read in `src/Blocks/Utils/CartCheckoutUtils.php`, lines 238 to 240, where the checkout block's attributes set them. That they show in an editor is a reading.
+  - The field options are read in [`src/Blocks/Utils/CartCheckoutUtils.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Blocks/Utils/CartCheckoutUtils.php#L238-L240), lines 238 to 240, where the checkout block's attributes set them. That they show in an editor is a reading.
 - **CM-SFR-007 becomes held, `core`** (`woocommerce_demo_store`, the Customizer's 'Enable store notice', shown as 'Store notice' across the storefront). Kept: a storefront notice bar is the cell's thing.
 - **CM-SFR-013 gains `core`** (the product attributes lookup table, 'Use the product attributes lookup table for catalog filtering.'). Kept: WooCommerce's own setting of its catalog filtering, where the cell had only a Marketplace category.
 - **CM-CNT-010 becomes held, `core`** (`woocommerce_permalinks`: product_base, category_base, tag_base). Kept: the format of the store's product and category addresses.
@@ -147,7 +147,7 @@ The last three could equally be `out`, as the software's own performance and sto
 
 ## Entries I couldn't tell, and what would settle each
 
-- **`woocommerce_private_link` (WC-E-0ae77c90), on CM-ACC-009.** It is updated with `woocommerce_coming_soon` (`src/Admin/Features/LaunchYourStore.php`, lines 39 to 42), but what it does isn't stated. What would settle it: its setting's label in the Site visibility page (not read here).
+- **`woocommerce_private_link` (WC-E-0ae77c90), on CM-ACC-009.** It is updated with `woocommerce_coming_soon` ([`src/Admin/Features/LaunchYourStore.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Admin/Features/LaunchYourStore.php#L39-L42), lines 39 to 42), but what it does isn't stated. What would settle it: its setting's label in the Site visibility page (not read here).
 - **`wcpay_multi_currency_store_currency` (WC-E-3bdcbba6), out as a stored state.** It could instead be CM-MKS-006 `shows`, as WooPayments' multi-currency. The cell already holds WooPayments' multi-currency.
 - **`wcpay_fraud_services_data` (WC-E-b3d40570), CM-ORD-006 `outside`.** stripe and sift are named as fraud services, with no interface named. If the coordinator reads the WooPayments option as WooPayments' own statement, it becomes `own-service` with Sift as filler.
 - **`woocommerce_email_from_address` and the reply-to settings, on CM-NTF-001.** CM-NTF-004's name holds "sender name", but its cell is about delivery providers, so I didn't place them there.
@@ -156,7 +156,7 @@ The last three could equally be `out`, as the software's own performance and sto
 ## For the second stage: what the sources state that no entry holds, or leads
 
 - **WooPayments' incentive for stores that never had it:** `woocommerce_admin_pes_incentive_woopayments_store_had_woopayments` (options.tsv), a lead for CM-PAY-002's offers. The option itself is out.
-- **`wc_connect_options` `tos_accepted: true`** names no service. A lead: WooCommerce Tax 3.7.3 is installed (`index/instruments.json`).
+- **`wc_connect_options` `tos_accepted: true`** names no service. A lead: WooCommerce Tax 3.7.3 is installed ([`index/instruments.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/woocommerce/index/instruments.json)).
 - **Zapier's suggestion** names 'plain-English store management through Claude or ChatGPT'. That is a lead for CM-AIA-004 or CM-AIA-005, as Zapier's own feature (M-8), not placed.
 - **WooPay's checkout appearance** (`wcpay_woopay_checkout_appearance`) is a cache of the store's styles. It is a lead that WooPay's checkout takes the store's theme (CM-PAY-014).
 - **`woocommerce_gateway_order`** lists 26 ids, each WooPayments method and suggestion among them. The gateways themselves are the `payments-providers` entries of WC-4 and WC-5, so I gave the order one line on CM-PAY-001.
@@ -164,7 +164,7 @@ The last three could equally be `out`, as the software's own performance and sto
 
 ## Problems with the brief or the script
 
-- **entries.tsv cuts long option values at about 480 characters**, and the checker tests `terms` and `filler` against the cut text. A line that rests on the rest of the source can't name its filler. I named the fillers in `reading`, as the checker asks for a party known only from a source.
+- **[entries.tsv](entries.tsv) cuts long option values at about 480 characters**, and the checker tests `terms` and `filler` against the cut text. A line that rests on the rest of the source can't name its filler. I named the fillers in `reading`, as the checker asks for a party known only from a source.
 - **The quote check finds a quote in a run's file only if the reading cites it as `other-product-class@<commit>:woocommerce/raw/runs/…`.** `<run_id>/options.tsv`, the form the brief gives for run steps, wasn't found.
 - **The checker rejects a field with a double quote in it** ("9 tab-separated fields, no quoting"). WooCommerce's own titles hold them: "From" address, "Reply-to", "verified owner", "My account". So those readings describe the titles rather than quoting them.
 - **`show --meta` printed only `core-profiler-free-extensions`'s keys.** `options` is a `rows:` structure with no `meta.json`. Its source is the rule's file, which I read.
@@ -174,7 +174,7 @@ The last three could equally be `out`, as the software's own performance and sto
 
 - **The My account payment-method endpoints are CM-PAY-022's, not CM-PAY-014's** (WC-E-35ed6310, WC-E-f041f9f6, WC-E-2334a807, WC-E-3bab05eb). CM-PAY-022's WooCommerce cell cites the Payment Token API, 'Users can also manage these tokens from their account settings' (WC-S-0943), and its note sets it apart from CM-PAY-014, checkout details saved for speed. The cell already places `core`, so it doesn't change, and CM-PAY-014 gains nothing.
 - **The fillers the cut entries hid are in their column now.** The checker tests a line's terms and filler against the entry's whole source line as well (`whole_text`), where the build cut a long value: Apple Pay, Google Pay, Alipay and WeChat Pay (CM-PAY-012), Bancontact, EPS and iDEAL (CM-PAY-017), Envia (CM-SHP-001), ShipStation (CM-SHP-009), Zapier (CM-AUT-001) and Printful (CM-CAT-010).
-- **The `wcpay_` options are WooPayments', by the release.** Its WooPayments provider reads `WCPAY_VERSION_NUMBER` and calls `wcpay_get_container` (`src/Internal/Admin/Settings/PaymentsProviders/WooPayments.php`, lines 63 and 579 to 582). Its welcome page names the `$skip_wcpay_active` check 'the check for the WooPayments plugin being active' (`src/Internal/Admin/WcPayWelcomePage.php`, line 60). The `own-service` line cites both.
-- **The marketplace suggestions that name no maker stay `shows`,** as the batch placed them. M-3 is refined to say so (`review-H-rulings.md`): `core` is for a card of the platform's own catalog of connections.
+- **The `wcpay_` options are WooPayments', by the release.** Its WooPayments provider reads `WCPAY_VERSION_NUMBER` and calls `wcpay_get_container` ([`src/Internal/Admin/Settings/PaymentsProviders/WooPayments.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/Settings/PaymentsProviders/WooPayments.php#L63), lines 63 and 579 to 582). Its welcome page names the `$skip_wcpay_active` check 'the check for the WooPayments plugin being active' ([`src/Internal/Admin/WcPayWelcomePage.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/WcPayWelcomePage.php#L60), line 60). The `own-service` line cites both.
+- **The marketplace suggestions that name no maker stay `shows`,** as the batch placed them. M-3 is refined to say so ([`review-H-rulings.md`](../review-H-rulings.md)): `core` is for a card of the platform's own catalog of connections.
 - **The quotes and sales agents lines** (CM-B2B-004, CM-B2B-006) stand as `shows`, readings marked, since the suggestion's own words name them among a wholesale extension's features.
 - **The four new things wait for WooCommerce's other batches.** Backups is WC-1's. Unified block editor assets, Clear Customer Sessions When Empty and Cache Product Objects are flags of the software's own loading, sessions and cache, which the brief's out list names ("the software's own bookkeeping: … a cache, a stored state"): `out` is the likely decision, made with the others.

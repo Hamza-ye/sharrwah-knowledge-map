@@ -1,6 +1,6 @@
 # Notes on ZD-13 (Zid: `store-plan-policies`, items 492 to 633)
 
-**What the batch holds:** 142 entries, at `high` effort, all of `store-plan-policies` (`zid/structures/store-plan-policies/items.jsonl`, lines 492 to 633, `terms_&_conditions.license` to `zidship.zidship_shipments_details`). All evidence is at other-product-class@0d79b794f. The policies are the Demo Store's (store 127604), on `new_professional.yearly` (`meta.json` `of`), from the answer `meta.json` names under `source`: `GET /v1/managers/account/profile`, run 20261028T144855Z-dashboard-routes-en.
+**What the batch holds:** 142 entries, at `high` effort, all of `store-plan-policies` ([`zid/structures/store-plan-policies/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/items.jsonl#L492-L633), lines 492 to 633, `terms_&_conditions.license` to `zidship.zidship_shipments_details`). All evidence is at other-product-class@0d79b794f. The policies are the Demo Store's (store 127604), on `new_professional.yearly` ([`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/meta.json) `of`), from the answer [`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/meta.json) names under `source`: `GET /v1/managers/account/profile`, run 20261028T144855Z-dashboard-routes-en.
 
 **Where the rest is.** ZD-9 placed items 1 to 101, ZD-10 items 102 to 231, ZD-11 items 232 to 361 and ZD-12 items 362 to 491. I read their lines and notes, with the coordinator's checks, first, and kept to them. This is the structure's last batch. `terms_&_conditions.*` is split between ZD-12 and this batch.
 
@@ -29,10 +29,10 @@ I kept the earlier batches' rules, with the coordinator's checks:
 
 ### Pages and locales that clarify the keys
 
-As in ZD-11 and ZD-12, I read the dashboard's strings to clarify the keys only (brief, rule 1), and quoted them at their files (`dashboard-locales/items.jsonl`):
+As in ZD-11 and ZD-12, I read the dashboard's strings to clarify the keys only (brief, rule 1), and quoted them at their files ([`dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl)):
 - **The tax settings:** 'Activate VAT in store' (line 3139), 'Do you want to apply VAT on shipping fees?' (3141), 'Tax-taxed countries' (3162), the VAT number and certificate (3146, 3164), and the switches on showing prices with VAT and the VAT number (3149, 3160).
 - **The plans table** `subscription:featuresTable.*`: 'Team management' (2326, 2327), 'Zid communities' (2307, 2308), 'Instant payment activation' (2318, 2319), 'Tax by country' (2341), 'Shipping by speed' (2375, 2376) and 'Shipping by weight' (2377, 2378).
-- **The team's 'Audit Log'** (`pages:settingsTeamLogs.title`, line 5993), with its page, 'Only actions from the last 30 days are shown below.' (`20261028T150740Z-settings-gaps-en/steps/032.text.txt`).
+- **The team's 'Audit Log'** (`pages:settingsTeamLogs.title`, line 5993), with its page, 'Only actions from the last 30 days are shown below.' ([`20261028T150740Z-settings-gaps-en/steps/032.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en/steps/032.text.txt)).
 - **'Close store completely'** (`settings:workTime.storeClosed`, line 3259).
 - **Wallet Splitting** (`wallet:wallet-splitting.*`, lines 1891 to 1907).
 - **The transactions' 'Bank name'** (`payments:transactions.cardBankName`, line 5406).
@@ -92,7 +92,7 @@ Each entry also takes CM-POS-001, as a feature of Zid POS. Both have leads only 
 ## The checker's CHANGES, and what I decided
 
 - **CM-SHP-007 becomes held, with `core` (line 144, `zidpos.order_online_pickup_from_branch`).** I kept it. The key's words are an online order picked up from a branch: the buyer's pickup at the store's location, the cell's thing. The POS's 'Default status for POS pickup orders' (line 72) names pickup orders at the POS. The coordinator's check of ZD-12 places Zid's buyer's pickup in store here by ZD-4's `store-pickup` route, which isn't amended yet, which is why the checker flags this.
-- **CM-TRU-003 becomes held, with `core` (line 7, `users_management.action_audits`).** I kept it. ZD-5 placed the team's Audit Log here (ZD-E-ad139347: 'Only actions from the last 30 days are shown below.', `20261028T150740Z-settings-gaps-en/steps/032.text.txt`), and the staff permission `users.logs.view` (View Logs) relies on `users.um.view` (`store-permissions`). ZD-5's line isn't amended yet. That "action audits" names this Audit Log is a reading.
+- **CM-TRU-003 becomes held, with `core` (line 7, `users_management.action_audits`).** I kept it. ZD-5 placed the team's Audit Log here (ZD-E-ad139347: 'Only actions from the last 30 days are shown below.', [`20261028T150740Z-settings-gaps-en/steps/032.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en/steps/032.text.txt)), and the staff permission `users.logs.view` (View Logs) relies on `users.um.view` (`store-permissions`). ZD-5's line isn't amended yet. That "action audits" names this Audit Log is a reading.
 
 ## Entries I couldn't tell, and what would settle each
 
@@ -131,7 +131,7 @@ None found. I compared each of the 142 items with the answer's `user.store.subsc
 
 ## What a source states that no entry holds (leads for the second stage)
 
-- **The POS subscription's hardware** (`zidpos:subscription.features.*`, `dashboard-locales/items.jsonl`, lines 316 to 322): 'Cash drawer', 'Receipt Printer', 'Barcode Scanner', 'Tablet', 'Tablet stand'. For CM-POS-002, and 'Cash drawer' for CM-POS-003, which holds nothing on Zid.
+- **The POS subscription's hardware** (`zidpos:subscription.features.*`, [`dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl#L316-L322), lines 316 to 322): 'Cash drawer', 'Receipt Printer', 'Barcode Scanner', 'Tablet', 'Tablet stand'. For CM-POS-002, and 'Cash drawer' for CM-POS-003, which holds nothing on Zid.
 - **'POS order push notifications'**, 'Get notified in the Zid App when POS orders are created' (lines 80, 79), for CM-NTF-002.
 - **Zid Logistics' prepaid payment options** (lines 9378, 9379): online top-ups in multiples of 50, up to 1,000,000; bank transfers of at least SAR 50,000. These are qualities for CM-SHP-002.
 - **Zid Logistics' weekly invoice** of the amounts deducted from the prepaid balance (line 9382), for CM-SHP-002.

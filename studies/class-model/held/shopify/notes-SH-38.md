@@ -1,11 +1,11 @@
 # SH-38: Shopify's merchant changelog, posts 521 to 650 (notes)
 
-**The batch:** platform `shopify`, batch `SH-38`, effort `high`. Its 130 entries are posts 521 to 650 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 521 to 650 (positions 520 to 649), at observed-sh `3cae5171c`. They are dated 5 March 2025 back to 28 August 2024, and all come from the run `20261030T234414Z-merchant-changelog-feed-posts`, in the order SH-34's notes describe.
+**The batch:** platform `shopify`, batch `SH-38`, effort `high`. Its 130 entries are posts 521 to 650 of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L521-L650), lines 521 to 650 (positions 520 to 649), at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They are dated 5 March 2025 back to 28 August 2024, and all come from the run [`20261030T234414Z-merchant-changelog-feed-posts`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261030T234414Z-merchant-changelog-feed-posts), in the order SH-34's notes describe.
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and its `REGISTER.tsv` row for `shopify/merchant-changelog`. The changelog has no ledger denominator ('no sitemap: 404');
-- `show --meta`, `selection.tsv`'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), and its [`REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog). The changelog has no ledger denominator ('no sitemap: 404');
+- `show --meta`, [`selection.tsv`](../selection.tsv)'s row (`placement` `where`, rule `labels:@posts;drop:run,status,class;long:20000`);
 - B-extent's "Cells and evidence" and its conventions, with "What a place of its own is";
 - the coordinator's rulings, at the start and again when the file changed during the batch: the ruling after SA-56 (nested gates joined with ` and `) was added. It bears only on one scope of mine (SH-E-e2c5a7f4, below);
 - SH-34's, SH-35's, SH-36's and SH-37's notes with the coordinator's checks, and their placements, summed by capability and support, and read by line where an entry of mine was of the same kind (SFN, Shop Campaigns, Shopify Forms, the Customer View app, Search & Discovery, Shopify Bundles, Audiences, carriers, the checkout and accounts editor).
@@ -59,7 +59,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
   - 11 December 2024: “We've made searching in Shopify a consistent experience across desktop and the Shopify app”, with 'All filters available on desktop'. Its Shopify app takes CM-SRF-001, as SH-37 placed search in Settings.
 - **A place of its own:** none in the posts. The search is a bar of the admin, and the things searched are named in a list.
 - **Proposed:** as SH-36 proposed, domain F, beside Saved views, with no parent.
-- **Its name:** English, 'admin search', 'Search in the Shopify app'. No Arabic is held: the admin in Arabic isn't captured (`docs/GAPS.md`).
+- **Its name:** English, 'admin search', 'Search in the Shopify app'. No Arabic is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md)).
 - **Its leads,** which the checker's NOTE lists:
   - for line 12: CM-ACC-002 (by 'commerce'), CM-ACC-004 (by 'company'), CM-AIA-002 (placed, Sidekick), and CM-STF-005 and CM-ORD-003 (by name);
   - for line 80: CM-APP-002 (the App Store, named as a link to search it), CM-ANL-003 (by 'overview screens'), CM-APP-001 (by 'Uninstalled apps'), and CM-ONB-003 and CM-APP-011 (by name).
@@ -136,17 +136,17 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 
 ## Items and sources
 
-- **The entries agree with the page I read.** I read one record: SH-E-51678dcb's, at `raw/runs/20261030T234414Z-merchant-changelog-feed-posts/fetch.warc.gz@4240356` (`held_index.py`). It holds the date 'October 15, 2024', the `h2` title, an empty `post__content`, the status tag 'New' and the area 'Admin', as the entry does. SH-E-85dd0058's item is empty the same way (`items.jsonl`, line 620). I read no run step.
+- **The entries agree with the page I read.** I read one record: SH-E-51678dcb's, at `raw/runs/20261030T234414Z-merchant-changelog-feed-posts/fetch.warc.gz@4240356` ([`held_index.py`](../../../../method/held_index.py)). It holds the date 'October 15, 2024', the `h2` title, an empty `post__content`, the status tag 'New' and the area 'Admin', as the entry does. SH-E-85dd0058's item is empty the same way (`items.jsonl`, line 620). I read no run step.
 - **`show --meta` prints the feed's descriptive keys** (`changelog.shopify.com@feed`, 1,645 items), not those of `@posts`, as SH-34 to SH-37 found.
 
 ## For the second stage: stated, or named in passing, and not placed
 
-- **The App Store listings that would give maker statements,** each `not-attempted` in `index/ledger/sitemap--apps-shopify-sitemaps.tsv`:
-  - `apps.shopify.com/shopify-subscriptions`, `shopify-forms`, `flow` and `combined-listings`, whose lines here are `core` by what the posts show;
+- **The App Store listings that would give maker statements,** each `not-attempted` in [`index/ledger/sitemap--apps-shopify-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/sitemap--apps-shopify-sitemaps.tsv):
+  - [`apps.shopify.com/shopify-subscriptions`](https://apps.shopify.com/shopify-subscriptions), `shopify-forms`, `flow` and `combined-listings`, whose lines here are `core` by what the posts show;
   - `search-and-discovery`, `shopify-bundles`, `shopify-audiences`, `shopify-messaging` and `checkout-blocks`, already Shopify's own by held statements.
 
   `collective` is `captured`. They are exists-not-captured, for the coordinator to decide.
-- **The Customer View app's package** is held, `raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview/` (`manifest.txt`, `package.txt`, `badging.txt`). Read with its Google Play listing, it may settle rule 11's maker question. I didn't read it.
+- **The Customer View app's package** is held, [`raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview) ([`manifest.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview/manifest.txt), [`package.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview/package.txt), [`badging.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T020136Z-android-apks/apks/com.shopify.pos.customerview/badging.txt)). Read with its Google Play listing, it may settle rule 11's maker question. I didn't read it.
 - **Apple's role in Tap to Pay on iPhone** (SH-E-87bff36a): “Apple doesn’t store card numbers or PIN information on the device or Apple servers”. This is a lead for CM-POS-002 or CM-TRU-018 (`outside`, Apple). Its line keeps it in `reading`, since the post names it as a property of the feature.
 - **Tap to Pay's fees** (SH-E-07684036, SH-E-87bff36a): 'subject to standard credit card processing fees', with no value. A lead for CM-PAY-007.
 - **Tipping on POS Terminal** (SH-E-5db19f86: 'a refreshed design to cart, payment, tipping and receipt screens'): a further lead for SH-35's Tipping, named in a list.
@@ -174,7 +174,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 2. **The checker's CHANGES repeat cells that earlier batches already change,** since the model isn't amended between batches: CM-CHK-003, CM-MKT-003, CM-MKT-006, CM-MKT-007, CM-MKT-011, CM-ONB-004, CM-SEL-006, CM-SFR-013, CM-SHP-002 and CM-SHP-020. They are listed above, kept, with that said.
 3. **The brief's rule 4 reads differently from B-extent** for a changelog post that names a branded app ('`extension-point` where it names an app'). B-extent governs, as SH-34 to SH-37 said, and the ruling after SH-36 says the same.
 4. **The scope grammar has no form for two lists that must both hold** (SH-E-e2c5a7f4: seven countries, three plans). The ruling after SA-53 has one list before ` and ` and a single condition after. I wrote the plans as a `;` list after ` and `, read as alternatives among themselves. The coordinator may choose the form.
-5. **A maker statement cited from another batch's entry can't be quoted from the rulings.** The checker looks for a quote in held sources, and `review-H-rulings.md` isn't one. I cite such statements by their entry (SH-E-9b869699, SH-E-1d272a37, SH-E-234dcbd7).
+5. **A maker statement cited from another batch's entry can't be quoted from the rulings.** The checker looks for a quote in held sources, and [`review-H-rulings.md`](../review-H-rulings.md) isn't one. I cite such statements by their entry (SH-E-9b869699, SH-E-1d272a37, SH-E-234dcbd7).
 6. **The rulings file changed during the batch** (after SA-56). It changes no line here but the scope form in problem 4.
 7. **How I kept the cost down:** chunks of 10 posts, each printed once with its leads and `earlier`, with one lookup call for each chunk's cells (names, notes and Shopify placement only). I read one archived page.
 
@@ -187,7 +187,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
   - CM-MKT-003 is held, `extension-point`, from apps' and Functions' automatic discounts. The free gift promotions that 'now require third-party apps' are a marked reading.
   - CM-SHP-012's `core` is by what the post shows, with the maker a gap (the ruling after SH-36).
   - CM-ONB-004's 'AI Store Setup Tool' line stays a marked reading. SH-1's setup tasks make the cell held in any case.
-- **Rulings after SH-38** (`review-H-rulings.md`):
+- **Rulings after SH-38** ([`review-H-rulings.md`](../review-H-rulings.md)):
   - ` and ` joins two lists, each read as it is alone, so line 142's scope stands. A post's own words that hold 'and' are quoted: nine lines of SH-34 to SH-38 and SH-50 now read `'Basic plans and above'` and the like.
   - A post is about the app whose page its own link opens. SH-35's two lines and SH-37's one on the Shopify Bundles app are aligned to `own-service` (SH-35's line 139 to `core;own-service`, beside the bundles product API).
 - **The Customer View app stays `core`** on CM-POS-001. It is part of Shopify POS, which the cell holds as the platform's own, and SH-37 placed it so.

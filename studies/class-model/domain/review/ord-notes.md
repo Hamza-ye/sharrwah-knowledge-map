@@ -1,6 +1,6 @@
 # Review of `ord`: notes
 
-The independent review of the rows the order's run wrote in DR-ORD-1 to DR-ORD-10. It was made under `briefs/DR-review.md` against the worktree at `186c2931`, with the run sheet `briefs/DR-run-ord.md` read at that commit. The findings are in `review/ord.tsv`, one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
+The independent review of the rows the order's run wrote in DR-ORD-1 to DR-ORD-10. It was made under [`briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md) against the worktree at [`186c2931`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/186c2931448a91d565a80babb9aa8f45440872a8), with the run sheet [`briefs/DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ord.md) read at that commit. The findings are in [`review/ord.tsv`](ord.tsv), one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
 
 ## What was reviewed
 
@@ -13,21 +13,21 @@ The independent review of the rows the order's run wrote in DR-ORD-1 to DR-ORD-1
 
 ## What was read
 
-- **The rules:** `briefs/DR-domain.md`, `briefs/DR-run-ord.md` and `briefs/DR-domain-design.md`, section 3.
+- **The rules:** [`briefs/DR-domain.md`](../../briefs/DR-domain.md), [`briefs/DR-run-ord.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-ord.md) and [`briefs/DR-domain-design.md`](../../briefs/DR-domain-design.md#3-what-a-row-holds), section 3.
 - **The rows:** every file and `notes.md` of the ten folders, and the merged files.
 - **The evidence:**
   - `extract/<platform>.tsv`;
   - the part extracts from `method/domain_extract.py --show ord --part-name ORD-A` and `ORD-B`;
-  - `select/ord-ORD-A-statements.tsv`, `select/ord-ORD-B-statements.tsv` and the two misses files;
-  - `matrix.tsv` was not needed.
+  - [`select/ord-ORD-A-statements.tsv`](../select/ord-ORD-A-statements.tsv), [`select/ord-ORD-B-statements.tsv`](../select/ord-ORD-B-statements.tsv) and the two misses files;
+  - [`matrix.tsv`](../matrix.tsv) was not needed.
 - **Sources read at their keys:**
-  - Zid's help page `172-help.zid.sa/text.txt` at sharrwah-knowledge-map `8df2a239`;
+  - Zid's help page [`172-help.zid.sa/text.txt`](https://172-help.zid.sa/text.txt) at sharrwah-knowledge-map [`8df2a239`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/8df2a239678b58e04bf6516e701e533296f1a014);
   - the WooCommerce 11.2.1 release: `wc-order-functions.php`, `FeaturesController.php` and `Admin/Features/Fulfillments/FulfillmentUtils.php`;
   - Shopify's 2026-10 Admin schema at observed-sh, for `AppRecurringPricing.price`.
 - **The three inputs named in the starting message:**
-  - `review/ord-role-descriptions.tsv`;
+  - [`review/ord-role-descriptions.tsv`](ord-role-descriptions.tsv);
   - a draw of uncited statements;
-  - `review/money-corrections.tsv`.
+  - [`review/money-corrections.tsv`](money-corrections.tsv).
 - **Checks run:**
   - The Shopify keys the findings add (the Flow action tasks 14, 23 and 30, and changelog row 217) passed observed-sh's `capture/check.py --cite` (0 failures).
   - `method/check_domain.py --part` gave 0 problems on each of the ten folders.
@@ -78,7 +78,7 @@ The independent review of the rows the order's run wrote in DR-ORD-1 to DR-ORD-1
 
 The 22 `basis` / `missing` rows come from input 1. In each, a holder that its own description now supports was left in a `role` group.
 
-## Input 1: the 92 regenerated descriptions (`review/ord-role-descriptions.tsv`)
+## Input 1: the 92 regenerated descriptions ([`review/ord-role-descriptions.tsv`](ord-role-descriptions.tsv))
 
 Each description was read for whether it states what the row's item means, not whether it names it. Row numbers count the file's data rows from 1.
 
@@ -89,7 +89,7 @@ Each description was read for whether it states what the row's item means, not w
   - row 10, DRF-ORD-18, BigCommerce's "Retrieve order transactions";
   - row 17, DRR-ORD-6, Shopify's statement;
   - row 19, DRS-ORD-1, BigCommerce's "such as Pending to Awaiting Payment".
-- **The corrected basis for the other 38** is in `ord.tsv`, check `basis`, verdict `missing`.
+- **The corrected basis for the other 38** is in [`ord.tsv`](ord.tsv), check `basis`, verdict `missing`.
 - **Three of the supported descriptions don't support a join as the row now stands:**
   - Row 45 (Salla's `identifier_type`, "Product item identifier type") is contradicted by row 46 (the `identifier` itself: "Order Item Identifier ID"). DRF-ORD-60 keeps Salla in role.
   - Row 61 (Shopify's order routing) describes assignment by rules, not an order of places. See DRT-ORD-501.
@@ -182,7 +182,7 @@ Each description was read for whether it states what the row's item means, not w
   - DRR-PAY-25 (DR-PAY-3) now cites SA-S-0122's phrase "الأيام المحددة لتحويل رصيد الدفع عند الاستلام من الشركات التي تدعم الدفع عند الاستلام في بوليصات سلة إلى التاجر";
   - DRR-PAY-9 (DR-PAY-2) already cites the same phrase;
   - so one Salla item is written in two records, against the brief's one-item rule. Like the order's own duplicates, the check does not catch it.
-- That finding is money's. It is reported here, not in `ord.tsv`.
+- That finding is money's. It is reported here, not in [`ord.tsv`](ord.tsv).
 
 ## Reading: how far the rows can be relied on
 

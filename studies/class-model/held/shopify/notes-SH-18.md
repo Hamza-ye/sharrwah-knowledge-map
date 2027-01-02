@@ -1,10 +1,10 @@
 # SH-18: Shopify's admin router, its last 101 entries (notes)
 
-**The batch:** Shopify's `admin-router` (observed-sh at `3cae5171c`), entries 1 to 101: ShippingLabels (5), Sidekick (3), Taxes (69), TestIntent (3), Trust (1) and the 20 routes with no section, `settings-modal`, `settings`, `root` and `shopless-root` among them. Effort `high`. 113 lines: 92 entries placed on capabilities, 9 `out`, no new thing.
+**The batch:** Shopify's `admin-router` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4)), entries 1 to 101: ShippingLabels (5), Sidekick (3), Taxes (69), TestIntent (3), Trust (1) and the 20 routes with no section, `settings-modal`, `settings`, `root` and `shopless-root` among them. Effort `high`. 113 lines: 92 entries placed on capabilities, 9 `out`, no new thing.
 
 ## 1. What I read
 
-- **The rules:** the brief, the router digest (`held/rules/admin-router.md`, whole), the last section of `review-H-rulings.md`, B-extent's "Cells and evidence" and conventions, the evidence map, observed-sh's guides and its ledger summary.
+- **The rules:** the brief, the router digest ([`held/rules/admin-router.md`](../rules/admin-router.md), whole), the last section of [`review-H-rulings.md`](../review-H-rulings.md), B-extent's "Cells and evidence" and conventions, the evidence map, observed-sh's guides and its ledger summary.
 - **Earlier batches' notes:** only SH-8's 2.6 and 2.9, where the digest's rule 38 sends for `root`, `settings-modal` and `settings`, and a search of SH-8 to SH-16's notes for routes that answered 'no page'. The earlier lines I read, by search, are:
   - SH-2's and SH-3's navigation Settings (SH-E-46f4ba19, SH-E-cea2035f);
   - SH-12's 'Domain Payment Authentication' (SH-E-b434894e);
@@ -22,8 +22,8 @@
 
   I traced nothing into other chunks.
 - **Run steps:**
-  - ts15uk-ug's sweep (`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/`), steps 508 to 543;
-  - capture-advanced's `20261004T092454Z-sweep-instances`, steps 63 and 65 (`derived/step-text-from-html/`);
+  - ts15uk-ug's sweep ([`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps)), steps 508 to 543;
+  - capture-advanced's [`20261004T092454Z-sweep-instances`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T092454Z-sweep-instances), steps 63 and 65 ([`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/step-text-from-html));
   - the Sidekick journey's steps 1 and 62;
   - the shipping labels journey's step 15.
 
@@ -35,7 +35,7 @@
   - 'File shipping claim' is CM-SHP-022 `core`, a reading (section 4);
   - the catch-all at `*` is `out`.
 - **Sidekick:** its index, `code` and 'Sidekick' (`playground`) are CM-AIA-002 `core`.
-  - `code`'s intent, open shopify/Artifact, is in no Intents API page (`derived/intents.tsv`).
+  - `code`'s intent, open shopify/Artifact, is in no Intents API page ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv)).
   - Every held visit to the playground answered “There's no page at this address”. It is placed by its words, as SH-10 and SH-15 placed such routes.
 - **Taxes, Automated filing** (`taxes/filing`): every route is CM-TAX-006 `core` but these:
   - the region's index, a redirect, is `shows`;
@@ -138,7 +138,7 @@
 
 ## 5. What sources state that no entry holds (second-stage leads, M-12)
 
-- **Automated filing's fee:** 'A flat fee of $75 is charged for each tax return. The fee will be waived if the tax return is manually skipped by the 8th of each calendar month.' (`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/508.text.txt`, line 47). This is a quality for CM-TAX-006.
+- **Automated filing's fee:** 'A flat fee of $75 is charged for each tax return. The fee will be waived if the tax return is manually skipped by the 8th of each calendar month.' ([`raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/508.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261006T225457Z-sweep-trial-my-store-8/steps/508.text.txt#L47), line 47). This is a quality for CM-TAX-006.
 - **Shopify Tax's fees by region, for CM-TAX-002** (steps 521, 525, 530 and 534, line 63 of each):
   - United States: '0.35%transaction fees after your first $100,000 in global sales';
   - EU and UK: '0.25%transaction fees after your first $100,000 in global sales';
@@ -149,9 +149,9 @@
 - **Shopify Tax's own list of what it does** (step 524, line 72 on): 'Access to automated sales tax filing and remittance; additional fees apply', exemptions, nexus tracking. These are leads for CM-TAX-003, CM-TAX-005 and CM-TAX-006.
 - **The EU page** (step 525, lines 70 and 71): 'Applies VAT on orders up to €150', for IOSS. This is a lead for CM-TAX-003.
 - **The Tax service page's second app** (step 543, line 70): 'Vertex Tax & Compliance', a 'Paid app'. This is a lead for CM-TAX-004's providers.
-- **Avalara's page** (`derived/step-text-from-html/20261004T092454Z-sweep-instances/065.html.txt`, line 123): 'Built on the Shopify Tax Platform', and Shopify's tax settings as 'backup tax collection'. This is a lead for CM-TAX-004.
+- **Avalara's page** ([`derived/step-text-from-html/20261004T092454Z-sweep-instances/065.html.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/derived/step-text-from-html/20261004T092454Z-sweep-instances/065.html.txt#L123), line 123): 'Built on the Shopify Tax Platform', and Shopify's tax settings as 'backup tax collection'. This is a lead for CM-TAX-004.
 - **The Europe launch:** 'Shopify Tax is now active in the European Union and United Kingdom' (step 542, line 60). This is a lead for CM-TAX-002.
-- **Sidekick's app generation:** 'Enjoy a temporary boost to your app generation limits.' (`raw/runs/20261007T030938Z-journey-sidekick/steps/062.text.txt`, line 50), with the app Sidekick built there. This is a lead for CM-AIA-002.
+- **Sidekick's app generation:** 'Enjoy a temporary boost to your app generation limits.' ([`raw/runs/20261007T030938Z-journey-sidekick/steps/062.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T030938Z-journey-sidekick/steps/062.text.txt#L50), line 50), with the app Sidekick built there. This is a lead for CM-AIA-002.
 
 ## 6. Problems with the brief or the scripts
 

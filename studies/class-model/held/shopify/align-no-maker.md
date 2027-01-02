@@ -1,20 +1,20 @@
 # Shopify: lines resting on a maker not held, aligned before the amendment
 
 **What this is.** The coordinator's alignment, on 31 October 2026, of Shopify's checked placement lines whose `reading` rested on no maker held while their `supports` was `core` or `extension-point`. The rules applied:
-- the ruling after SH-43, with the corrections after SH-45 (`held/review-H-rulings.md`, its last section);
-- the amendment notes' items 'Apps and separate products with no maker statement held' and 'Shopify Capital' (`shopify/amendment-notes.md`);
-- the digests' first-party tables (`held/rules/editions-page-data.md`, `merchant-changelog.md`, `admin-router.md`).
+- the ruling after SH-43, with the corrections after SH-45 ([`held/review-H-rulings.md`](../review-H-rulings.md), its last section);
+- the amendment notes' items 'Apps and separate products with no maker statement held' and 'Shopify Capital' ([`shopify/amendment-notes.md`](amendment-notes.md));
+- the digests' first-party tables ([`held/rules/editions-page-data.md`](../rules/editions-page-data.md), [`merchant-changelog.md`](../rules/merchant-changelog.md), [`admin-router.md`](../rules/admin-router.md)).
 
-The candidates were the 46 lines the coordinator listed. The Editions batches' Capital lines were found by searching `placements-SH-50.tsv` to `placements-SH-67.tsv` for 'Capital'.
+The candidates were the 46 lines the coordinator listed. The Editions batches' Capital lines were found by searching [`placements-SH-50.tsv`](placements-SH-50.tsv) to [`placements-SH-67.tsv`](placements-SH-67.tsv) for 'Capital'.
 
 **What changed.** On each changed line, only `supports` changed, and its `reading` gained '; aligned by the coordinator before Shopify's amendment: …'. No `filler` needed to change: every filler left on a `shows` line is a venue, an ERP or a law. The Editions digest's rule 54 makes a venue a filler, and SH-62:28, SH-66:76 and SH-48:118 keep venue fillers on `shows` lines. No line moved, so the line numbers are the files' own, with the header as line 1.
 
 **How the makers were looked up.**
-- `python3 -I method/held_entries.py makers --platform shopify`, for the 34 names below, in one run.
+- [`python3 -I method/held_entries.py makers --platform shopify`](../../../../method/held_entries.py), for the 34 names below, in one run.
 - The concern map: `class_slice.py search` for the same apps, which found no maker statement.
 - The digests' tables.
 
-The entries cited are held at observed-sh 3cae5171c (`entries.tsv`, `source`), and the quotes from SH-E-136aca69, SH-E-ee2ee993, SH-E-0678ff26 and SH-E-4c0f3472 were checked against those bytes. What `makers` printed and what the entries say are facts. **Each support is a reading, the coordinator's, by the rule cited.**
+The entries cited are held at observed-sh 3cae5171c ([`entries.tsv`](entries.tsv), `source`), and the quotes from SH-E-136aca69, SH-E-ee2ee993, SH-E-0678ff26 and SH-E-4c0f3472 were checked against those bytes. What `makers` printed and what the entries say are facts. **Each support is a reading, the coordinator's, by the rule cited.**
 
 **Counts:**
 - Candidates: 46 lines.
@@ -129,7 +129,7 @@ SH-55:150 to SH-55:152 (Shopify Lending's products, `core;own-service`) already 
 
 ## 4. The checks
 
-`python3 -I method/held_entries.py check --platform shopify --batch <b>` after the edits:
+[`python3 -I method/held_entries.py check --platform shopify --batch <b>`](../../../../method/held_entries.py) after the edits:
 
 | Batch | The checker's last line |
 | --- | --- |

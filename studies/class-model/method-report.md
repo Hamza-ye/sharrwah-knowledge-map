@@ -1,13 +1,13 @@
 # The class's model: what each run taught
 
-**What this file is:** the lessons of each run of Stage 4A, the class's model, about running the agents and planning the work (`PLAN.md`, Stage 4: "Each run's lessons"). Costs are agent tokens, counted by `method/count_tokens.py` over each agent's transcript.
+**What this file is:** the lessons of each run of Stage 4A, the class's model, about running the agents and planning the work ([`PLAN.md`](../../PLAN.md), Stage 4: "Each run's lessons"). Costs are agent tokens, counted by [`method/count_tokens.py`](../../method/count_tokens.py) over each agent's transcript.
 
 ## 1. The brief's inspections (30 October, 23:53 to 00:46 UTC)
 
-- **The inspection** of `briefs/B-extent.md` (19.8 million, 95 requests) found 19 problems, 13 of them must fix. As written, the dry run would have produced wrong rows: a WooCommerce part with no domain to stay within, false "nothing held" cells from coarse concerns, placements with no test, rows no checker could test.
+- **The inspection** of [`briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) (19.8 million, 95 requests) found 19 problems, 13 of them must fix. As written, the dry run would have produced wrong rows: a WooCommerce part with no domain to stay within, false "nothing held" cells from coarse concerns, placements with no test, rows no checker could test.
 - **The re-inspection** of the rewrite and its two new scripts (21.7 million, 46 requests) resolved 17 of the 19 and found 16 new problems. Seven were checker faults that would have let wrong rows pass a part's own check. The inspector found them by running the scripts on fixtures it built, and on faulty copies of those.
 - **Lesson:** an inspector that runs the scripts finds what reading the brief can't. Ask for it in every inspection of a brief that comes with scripts.
-- **Lesson:** most new problems came from the fixes, as inspection A found before (`inspection-A.md`, "The coordinator's disposition"). A re-inspection after a large rewrite is worth its cost. A fix the inspector specified exactly can be applied, then tested on the inspector's own fixtures, without a third round.
+- **Lesson:** most new problems came from the fixes, as inspection A found before ([`inspection-A.md`](inspection-A.md), "The coordinator's disposition"). A re-inspection after a large rewrite is worth its cost. A fix the inspector specified exactly can be applied, then tested on the inspector's own fixtures, without a third round.
 
 ## 2. The scope part (01:00 to 01:09 UTC)
 
@@ -35,7 +35,7 @@
   | 4 | 31 | 14.3 million | 462,000 |
 
   The last quarter cost five times the first, for the same number of requests.
-- **Lesson,** as in S-02 (`studies/subjects/S-02/method-report.md`): a part's cost grows with the square of its length, since every request re-reads the whole context. So a part is cut small enough that its context stays under about 250,000 tokens: one area per part where a domain is large, and a fresh agent that continues from the files when a part runs long. By this part's own first half (9.4 million for 61 requests), two fresh agents doing half each would have cost about 19 million together, not 34.
+- **Lesson,** as in S-02 ([`studies/subjects/S-02/method-report.md`](../subjects/S-02/method-report.md)): a part's cost grows with the square of its length, since every request re-reads the whole context. So a part is cut small enough that its context stays under about 250,000 tokens: one area per part where a domain is large, and a fresh agent that continues from the files when a part runs long. By this part's own first half (9.4 million for 61 requests), two fresh agents doing half each would have cost about 19 million together, not 34.
 - **What it read as `shows`:** Shopify's tags and taxonomy shown only through Shopify's own API scopes, where the brief counts the platform's "own API for its own feature" as `core`. This is one of the dry run review's checks.
 
 ## 5. B-woocommerce and B-backfill-woocommerce (01:47 to 02:14 UTC)
@@ -90,7 +90,7 @@ At the dry run's own rates (1.5 million per anchor concern, 0.46 million per map
 | The architecture plan's review | about 10 |
 | **The extent, in all** | **about 700 to 1,000** |
 
-That is about three to four times the budget of 250 million. By `PLAN.md`, section 8, and the founder's standing decision of 27 October, the work goes on, re-planned to cost less and never cut short of the evidence. The projection is re-measured after the first two domains.
+That is about three to four times the budget of 250 million. By [`PLAN.md`](../../PLAN.md#8-when-work-stops-and-comes-to-the-founder), section 8, and the founder's standing decision of 27 October, the work goes on, re-planned to cost less and never cut short of the evidence. The projection is re-measured after the first two domains.
 
 ## 8. After the dry run: B-zid (03:25 to 03:34 UTC)
 
@@ -106,7 +106,7 @@ That is about three to four times the budget of 250 million. By `PLAN.md`, secti
 
 ## 10. A quarter past the budget (30 October, about 04:55 UTC)
 
-The extent passed 312.5 million, a quarter past its budget of 250 million, at 316.9 million. By `PLAN.md`, section 8, the cost comes to the founder with a new projection, and the work goes on.
+The extent passed 312.5 million, a quarter past its budget of 250 million, at 316.9 million. By [`PLAN.md`](../../PLAN.md#8-when-work-stops-and-comes-to-the-founder), section 8, the cost comes to the founder with a new projection, and the work goes on.
 
 **Where it stands:**
 - Domains B and G are complete for all five platforms: 33 and 13 capabilities.
@@ -179,10 +179,10 @@ That is a little under section 10's 890, and about three and a half times the bu
 
 ## 14. The inspection of Q3's check and the final review (30 October, 09:20 to 09:40 UTC)
 
-- **10.0 million.** The inspector ran both briefs' scripts on the merged model and on fixtures it built, and found 11 must-fix faults (`inspection-Q3R.md`):
+- **10.0 million.** The inspector ran both briefs' scripts on the merged model and on fixtures it built, and found 11 must-fix faults ([`inspection-Q3R.md`](inspection-Q3R.md)):
   - **Q3's check:** covered had no grain; a held miss couldn't be told from a covered row; partly didn't say what its rest was; the time rules for the founder's decisions and for subjects contradicted the founder's decisions and the architecture plan; `wrong time` came from the model's own timing; `bundles` had drifted from Q3 as agreed;
   - **the review:** Q3's check wasn't reviewed; the selection left out most cells where an error changes a count; "counted twice" and "ruled differently" asked for one answer where the conventions give two.
-- **What changed:** both briefs and both scripts were rewritten to the inspector's fixes, which were exact. `q3.py` gains `where` (which cells cite a statement, by its id), a `rest` column, one file per batch, and a check that computes `bundles` and `wrong time` and refuses a held miss on a key already cited. `review_select.py` groups the items by cell, adds the count-changing cells, the strained landings, the parts' leads, Q3's rows and every coordinator row and note, samples every part, splits each share into batches of 30, and checks the reviewers' coverage. Tested on the inspector's cases.
+- **What changed:** both briefs and both scripts were rewritten to the inspector's fixes, which were exact. [`q3.py`](../../method/q3.py) gains `where` (which cells cite a statement, by its id), a `rest` column, one file per batch, and a check that computes `bundles` and `wrong time` and refuses a held miss on a key already cited. [`review_select.py`](../../method/review_select.py) groups the items by cell, adds the count-changing cells, the strained landings, the parts' leads, Q3's rows and every coordinator row and note, samples every part, splits each share into batches of 30, and checks the reviewers' coverage. Tested on the inspector's cases.
 - **The review's size:** 862 items before domain C is merged, about 1,100 after. At the mapping's rates it may cost about 150 to 200 million, against section 13's 90 for the review and its corrections; it is re-projected after its first batch. That would put the extent near the top of its range, about a billion. By the standing decision of 27 October, the budget never costs evidence; the figure goes to the founder with the next report.
 - **Lesson:** a brief the coordinator writes alone, without a run on real data, carries the coordinator's blind spots. An inspector who runs the scripts finds them, as in section 1.
 
@@ -190,14 +190,14 @@ That is a little under section 10's 890, and about three and a half times the bu
 ## 15. Domain C, the merge of every domain, and the subjects' points brief (30 October, 09:20 to 12:45 UTC)
 
 - **Domain C is complete for all five platforms, in 27 parts and batches, 177.0 million.** The anchor ran in 12 batches: 89 capabilities, CHK 9, ORD 14, PAY 32, TAX 9, SHP 22, RET 3. WooCommerce ran in 5 and added order withdrawal requests (CM-RET-004); Zid in 4, adding order payment status (CM-ORD-015); BigCommerce in 3, adding the shipping rules engine (CM-SHP-023). A back-fill followed each, as the brief requires. C holds 93 capabilities: 89 `class`, and 4 `slot` (checkout UI extensions, cart and checkout validation, cart transform, and the fulfilment network offered in the admin).
-- **The merge of every domain** (`9d204b46`): 347 capabilities, every one of the 652 concerns landed once, 1,735 cells (each capability on all five platforms), 7,427 evidence rows and 397 rulings, with no problem. Across the model: 328 `class`, 16 `slot`, 3 `open: unplaced`. A class's count runs from one platform (83 capabilities) to all five (44). The merge leaves 175 flags for the final review: 87 `strained?`, 55 counted twice, 15 `one capability?` and 18 pairs ruled differently by two domains. The coordinator read the five counted twice where a cell rests on the statement alone. Each names several things or is a provider's statement, so each counts in each capability by the rules already set.
+- **The merge of every domain** ([`9d204b46`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d204b46acbcf0cbc052c107095d08ad4994e415)): 347 capabilities, every one of the 652 concerns landed once, 1,735 cells (each capability on all five platforms), 7,427 evidence rows and 397 rulings, with no problem. Across the model: 328 `class`, 16 `slot`, 3 `open: unplaced`. A class's count runs from one platform (83 capabilities) to all five (44). The merge leaves 175 flags for the final review: 87 `strained?`, 55 counted twice, 15 `one capability?` and 18 pairs ruled differently by two domains. The coordinator read the five counted twice where a cell rests on the statement alone. Each names several things or is a provider's statement, so each counts in each capability by the rules already set.
 - **The coordinator's rules applied in C, each a reading listed for the founder's veto:**
   - **A statement that names several things counts in each:** a section titled for two subjects, a fee on a label, a scope pair, a list. A landing that holds one stays clean.
   - **A Q1 match whose other side lands in a later part is written by that part.** The earlier side stays `single`, since a part's checker sees only its own landings.
   - **A concern whose thing another domain holds is moved there,** by "One thing, one domain". WooCommerce's address autocomplete and Zid Voice went to D, and Zid's wallet deduction from Zid Pay to A.
   - **A plan line is a place of its own,** so BigCommerce's Persistent cart became a capability under the cart, as the dry run's test says.
   - **Maker evidence decided the services' placements:** Zid Pay is Zid's own service, on its terms, "العقد المبرم بين مستخدمي زد باي وشركة زد"; BigCommerce Payments is `core`, since no statement names BigCommerce's company as its maker; WooCommerce Shipping is Automattic's, on its terms.
-- **The subjects' points brief** (`briefs/P-points.md`, `method/land_points.py`) was inspected twice, at 45.8 million (`inspection-P.md`). The first inspection found 8 must-fix findings and 12 optional ones; the re-inspection resolved 18 of them and found 5 must-fix and 11 optional new ones. All were taken.
+- **The subjects' points brief** ([`briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md), [`method/land_points.py`](../../method/land_points.py)) was inspected twice, at 45.8 million ([`inspection-P.md`](inspection-P.md)). The first inspection found 8 must-fix findings and 12 optional ones; the re-inspection resolved 18 of them and found 5 must-fix and 11 optional new ones. All were taken.
   - **The routing:** the drafter records each conflict and the register rows it bears on, and the coordinator settles the fact first. Only a conflict that questions the evidence under the founder's own decision goes to the founder, with options and a recommendation.
   - **The conflicts:** `count` and `placement` follow the model's own rules and don't overlap; a cell that already places the third party is no conflict.
   - **The leads:** a page that is a corpus gives none, and the subjects' copies of help pages trace as the concern map cites them.
@@ -215,9 +215,9 @@ That is a little under section 10's 890, and about three and a half times the bu
 
 ## 16. The subjects' points on the model (30 October, 12:15 to 14:00 UTC)
 
-- **All 98 points are placed** (`studies/class-model/points/P-1.tsv` to `P-8.tsv`, at `fe0503ed`): S-01's 23 in two batches, S-02's 75 in six. 61 landed with no conflict, and 37 carry 50 conflicts: S-01's 8 points 11 of them, S-02's 29 points 39. `land_points.py check --final` passes on all eight batches.
+- **All 98 points are placed** ([`studies/class-model/points/P-1.tsv`](points/P-1.tsv) to [`P-8.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/fe0503ed6a5e8efa79ab4065cdd88334a88b3cb9/studies/class-model/points/P-8.tsv), at [`fe0503ed`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/fe0503ed6a5e8efa79ab4065cdd88334a88b3cb9)): S-01's 23 in two batches, S-02's 75 in six. 61 landed with no conflict, and 37 carry 50 conflicts: S-01's 8 points 11 of them, S-02's 29 points 39. `land_points.py check --final` passes on all eight batches.
 - **The coordinator settled each conflict's fact first,** then wrote its outcome: 43 model amendments (S-01 11, S-02 32), 4 dismissed and 3 kept open, with what would settle each. None needed the founder: no conflict questioned the evidence under a founder's decision. Decision 1's rows rest on statements the amendments only added to.
-- **The model now cites the subjects' own statements,** by their ids, in these amendments only (`B-extent.md`, "Conventions"; `briefs/P-points.md`, "After the batches"). The checker, the merge and the page generator resolve them. In almost every conflict, the subject held what Q1's concern map didn't:
+- **The model now cites the subjects' own statements,** by their ids, in these amendments only ([`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Conventions"; [`briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md), "After the batches"). The checker, the merge and the page generator resolve them. In almost every conflict, the subject held what Q1's concern map didn't:
   - observed runs (Salla's onboarding refusing other countries, Zid's plan checkout charging VAT);
   - the WooCommerce release's code (its own onboarding, email locale and address formats);
   - help pages Q1 never placed (Tabby and Tamara, BigCommerce's offline methods and its Multi-Storefront).
@@ -228,34 +228,34 @@ That is a little under section 10's 890, and about three and a half times the bu
 - **Lessons:**
   - **The coordinator's first amendment ran while two S-02 drafters were reading the model.** Both stopped on the brief's warning and resumed from their drafts. From then on, amendments ran only between drafting rounds.
   - **The concern map understated counts wherever the evidence sat outside the pages Q1 placed:** runs, released code, and help articles. A final review that samples cells should expect more of the same.
-  - **A commit message slipped:** `fe0503ed`'s says 38 conflicts, 30 amendments and 4 kept open for S-02; the counts above are the files'.
-- **Cost:** 129.5 million, measured by `method/count_tokens.py`: the brief's two inspections 45.8 and the eight drafting batches, with their resumptions, 83.7. The coordinator's settlement ran in this session.
+  - **A commit message slipped:** [`fe0503ed`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/fe0503ed6a5e8efa79ab4065cdd88334a88b3cb9)'s says 38 conflicts, 30 amendments and 4 kept open for S-02; the counts above are the files'.
+- **Cost:** 129.5 million, measured by [`method/count_tokens.py`](../../method/count_tokens.py): the brief's two inspections 45.8 and the eight drafting batches, with their resumptions, 83.7. The coordinator's settlement ran in this session.
 
 ## 17. The held pass, from the gap to its third brief (30 October, about 14:50 to 21:00 UTC)
 
-- **The gap.** Q3's check led to a measure of what the evidence repositories hold against what the model read (`held-vs-read.md`). The model had read the concern map, finished on 12 October, and nothing captured after it. Shopify, for one, holds 31,269 readable addresses, of which the model cites 176. The extent's plan never checked the model against what the repositories hold today: the coordinator's miss. The held pass reads every entry of the platforms' self-descriptions the model never read, guides and indexes first (the founder, 30 October), and places each on the model (`PLAN.md`, Stage 4A, at `9e59d2ef`).
-- **Its inspection** (`inspection-H.md`: 16 must fix, 21 should fix, 9 notes), all taken. It estimated the pass at 100 to 310 million tokens, an assumption: one request per 8 entries, about 170 tokens of context per entry, and a start of about 60,000.
-- **The dry run,** at `high`, measured it (`held/review-H.md`, section 7):
+- **The gap.** Q3's check led to a measure of what the evidence repositories hold against what the model read ([`held-vs-read.md`](held-vs-read.md)). The model had read the concern map, finished on 12 October, and nothing captured after it. Shopify, for one, holds 31,269 readable addresses, of which the model cites 176. The extent's plan never checked the model against what the repositories hold today: the coordinator's miss. The held pass reads every entry of the platforms' self-descriptions the model never read, guides and indexes first (the founder, 30 October), and places each on the model ([`PLAN.md`](../../PLAN.md), Stage 4A, at [`9e59d2ef`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9e59d2ef8702c2adc10259be4c6c7964e0f294b7)).
+- **Its inspection** ([`inspection-H.md`](inspection-H.md): 16 must fix, 21 should fix, 9 notes), all taken. It estimated the pass at 100 to 310 million tokens, an assumption: one request per 8 entries, about 170 tokens of context per entry, and a start of about 60,000.
+- **The dry run,** at `high`, measured it ([`held/review-H.md`](held/review-H.md#7-effort-for-the-other-batches-per-kind-of-entry), section 7):
   - BC-1, 147 entries: 7.9 million, about 54,000 an entry, its context growing from 49,347 to 257,452 tokens over 51 requests;
   - ZD-1, 153 entries: 13.8 million, about 90,000 an entry, from 49,373 to 297,153 over 76.
 
   That is one request per 2 to 3 entries, and about 1,400 tokens of context per entry: each about eight times the estimate's assumption. A batch's cost is its requests times the context each reads again, so the two multiply.
-- **Its review,** at `max`, in six parts and a join, by agents that made neither batch, on a brief inspected first (`inspection-HR.md`, 25.4 million): 119.7 million. In 458 rows on 318 lines, 186 lines stood whole. The misses were 55% the brief's, 40% care and 5% the evidence, and 92 rows were important details. The coordinator ruled on 14 cases the model's rules left open (`held/review-H-rulings.md`, M-1 to M-14, each for the founder's veto) and corrected both batches.
-- **The rewritten brief's inspection** (`inspection-H2.md`: 8 must fix, 15 should fix, 12 notes): 50.2 million.
-- **The calibration** (`held/calibration.md`): 82 entries placed again under the rewritten brief, at `high` and at `xhigh`, for 47.0 million. `xhigh` cost 1.6 and 2.4 times as much and missed the same important details, or others like them. Each was a capability whose cell held nothing and that no lead showed.
-- **The third brief** (`briefs/H-held.md` at `71d4f013`) takes the second inspection whole. Its leads also come from capabilities' own names, print in a stable order, and read an Arabic word without its article, joined conjunction or feminine plural. Its lookups always run, and M-6 is narrowed to a child that is a kind of its parent's thing.
-- **BigCommerce is in the model** (`0814b925`): 193 evidence rows for 76 cells, 14 cells that held nothing now held, 15 changed in placement, and four capabilities new from held entries.
+- **Its review,** at `max`, in six parts and a join, by agents that made neither batch, on a brief inspected first ([`inspection-HR.md`](inspection-HR.md), 25.4 million): 119.7 million. In 458 rows on 318 lines, 186 lines stood whole. The misses were 55% the brief's, 40% care and 5% the evidence, and 92 rows were important details. The coordinator ruled on 14 cases the model's rules left open ([`held/review-H-rulings.md`](held/review-H-rulings.md), M-1 to M-14, each for the founder's veto) and corrected both batches.
+- **The rewritten brief's inspection** ([`inspection-H2.md`](inspection-H2.md): 8 must fix, 15 should fix, 12 notes): 50.2 million.
+- **The calibration** ([`held/calibration.md`](held/calibration.md)): 82 entries placed again under the rewritten brief, at `high` and at `xhigh`, for 47.0 million. `xhigh` cost 1.6 and 2.4 times as much and missed the same important details, or others like them. Each was a capability whose cell held nothing and that no lead showed.
+- **The third brief** ([`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71d4f0138e1df3aaf2d52ed3a6166e98e9cdb252/studies/class-model/briefs/H-held.md) at [`71d4f013`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71d4f0138e1df3aaf2d52ed3a6166e98e9cdb252)) takes the second inspection whole. Its leads also come from capabilities' own names, print in a stable order, and read an Arabic word without its article, joined conjunction or feminine plural. Its lookups always run, and M-6 is narrowed to a child that is a kind of its parent's thing.
+- **BigCommerce is in the model** ([`0814b925`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/0814b925ddc2aab71909b40e8c029c6ed8ac449c)): 193 evidence rows for 76 cells, 14 cells that held nothing now held, 15 changed in placement, and four capabilities new from held entries.
 - **Lessons:**
   - **Measure a batch before projecting a pass, and multiply the two rates.** The estimate assumed each factor of the cost about eight times too low, and they multiply. The dry run was planned to measure them, and did.
   - **A review at `max` costs about five times the batches it reviews** (104 million against 21.7). It was worth it once, to find the brief's faults: more than half the misses were the brief's. After it, the checker and a calibration on a sample take its place.
   - **More effort didn't buy the missed details.** Both levels missed the same capabilities whose cells held nothing, because no lead or search reached them. The fixes are in the tool (leads by name) and the brief (lookups that always run), not in effort.
   - **An agent reads what a tool prints, in the order it prints it.** The leads printed in Python's set order, so the checker's first-lead note came and went between runs. Everything a script shows an agent is sorted now.
   - **A rule needs its own case named.** "The parent's thing where the entry's own words name it" was read as every section's group, BigCommerce's General, and gave lines that change no cell. M-6 now names its case: a child that is a kind of the parent's thing.
-- **Cost of this section's agents,** measured by `method/count_tokens.py`: 242.3 million (the review's inspection 25.4, the review 119.7, the second inspection 50.2, the calibration 47.0), after the dry run's 21.7. The coordinator's work ran in this session.
+- **Cost of this section's agents,** measured by [`method/count_tokens.py`](../../method/count_tokens.py): 242.3 million (the review's inspection 25.4, the review 119.7, the second inspection 50.2, the calibration 47.0), after the dry run's 21.7. The coordinator's work ran in this session.
 
 ## 18. The held pass's first batches, and the projection measured (30 October, 20:45 to 21:40 UTC)
 
-**The first batches under H-held.md's third version,** at `high`, each checked by the coordinator before the next pair ran:
+**The first batches under [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s third version,** at `high`, each checked by the coordinator before the next pair ran:
 
 | Batch | Kind | Entries | Tokens | Per entry | Cells it would change, beyond earlier batches | New things |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -269,7 +269,7 @@ That is a little under section 10's 890, and about three and a half times the bu
 - the checker's quote test didn't reach the files a reading cites (the release, the dashboard's locales, a statement);
 - two calls on WC-1 that the coordinator corrected: Jetpack's 'Keep your store online' is no reliability line, and ShipStation's labels and fulfilment are `extension-point`, a third party's feature through WooCommerce's own extension (M-8);
 - two of ZD-4's readings, settled by the dashboard's locale strings;
-- WC-2's own find, confirmed in the run's answers: the structure's item labelled EG is the YE store's list again, since the request to set the country to EG was refused, so Egypt's list isn't held (`evidence-map.md`).
+- WC-2's own find, confirmed in the run's answers: the structure's item labelled EG is the YE store's list again, since the request to set the country to EG was refused, so Egypt's list isn't held ([`evidence-map.md`](evidence-map.md)).
 
 **Where the tokens go.** A batch's cost is its requests times the context each request reads again. Every agent starts at about 49,000 tokens, the harness's own, and its reading of the brief, the rules, the guides and the previous batch adds 60,000 to 100,000 before it places an entry. ZD-4 made one request per four entries, WC-1 one per two and ZD-5 one per 2.4, with a mean context of about 150,000, 135,000 and 175,000. That start is a fixed cost per batch, so a long batch of a light kind costs least per entry, and the kind of list matters far more than the effort. Zid's routes cost 38,000 an entry where their pages were seldom opened (ZD-4) and 74,000 where many were (ZD-5); WooCommerce's cards 55,000 to 76,000; the calibration's pages with descriptions 190,000.
 
@@ -285,7 +285,7 @@ That is a little under section 10's 890, and about three and a half times the bu
 | The architecture plan's review | about 10 |
 | **The extent, in all** | **about 2.3 to 3.0 billion** |
 
-That is more than twice section 15's 1.1 billion, which didn't hold the held pass, and above the 1.8 to 2.4 billion the coordinator told the founder at 19:25, which had put the re-planned held pass at 250 to 500 million: the batches under the rewritten brief cost more per entry than that assumed. The plan had put the held pass and the omission review at 80 to 180 million, an assumption to be measured on the first batches (`PLAN.md`, section 11, 30 October): measured, they are about ten times that. By the founder's standing decision of 27 October the budget never costs evidence, and the figure goes to the founder.
+That is more than twice section 15's 1.1 billion, which didn't hold the held pass, and above the 1.8 to 2.4 billion the coordinator told the founder at 19:25, which had put the re-planned held pass at 250 to 500 million: the batches under the rewritten brief cost more per entry than that assumed. The plan had put the held pass and the omission review at 80 to 180 million, an assumption to be measured on the first batches ([`PLAN.md`](../../PLAN.md#11-changes), section 11, 30 October): measured, they are about ten times that. By the founder's standing decision of 27 October the budget never costs evidence, and the figure goes to the founder.
 
 **Re-planned to read the same evidence at less cost:**
 - each batch is checked by the checker and the coordinator, not by a review at `max`, which cost five times the batches it read (section 17);
@@ -357,7 +357,7 @@ No higher plan is needed so far: no agent has been stopped by the usage limit.
 - **Merchant changelog:** every post since 2018, 1,646 of them.
 - **Pricing:** the pages of the 18 English-language sites and the 3 Arabic ones, 1,056 entries. All 61 sites would have given 8,230.
   - The other 40 sites state the same lines in their own languages. Every POS page has the same lists, lengths and identifiers, 83 of 84 international pages have one shape, and every plan feature a site names, an English or Arabic site names too.
-  - Their prices are held for a subject to read as a table (`evidence-map.md`). Which comparison rows each of them lists isn't matched, a gap for the second stage.
+  - Their prices are held for a subject to read as a table ([`evidence-map.md`](evidence-map.md)). Which comparison rows each of them lists isn't matched, a gap for the second stage.
 - **Versions:** the CLI and the extension targets in their latest words.
 - **The build:** the selection agent's nine new rules were reviewed and taken. The coordinator added `long:` for prose a platform publishes whole, a post or a dialog. Over-long entries are accepted under it.
 - **Kept as they are:**
@@ -406,7 +406,7 @@ No agent has been stopped by the usage limit.
 - **Every prompt narrows what its agent reads.** Each entry already carries what its source states, so a section's body or a run page is read only for an entry whose text leaves its capability, support or scope open. Lookups are made together, and context is kept under about 250,000 tokens. On the settings centre this halved the cost, from 526,000 an entry to 248,000.
 - **The build renders what governs a settings entry,** its gates included (`nodes:section`, `if:`).
 - **`earlier` reads more formats:** a portal's `to:` and keys, the en and ar words, headings and whole route ids.
-- **The router's ancestors' gates are added by script** (`method/held_router_gates.py`), not looked up by each agent.
+- **The router's ancestors' gates are added by script** ([`method/held_router_gates.py`](../../method/held_router_gates.py)), not looked up by each agent.
 - **The coordinator checks with fewer requests:** the checker's lines, the batch's open cases and a measure, with a sample against the sources only where a cell changes.
 
 No agent has been stopped by the usage limit.
@@ -437,7 +437,7 @@ The extent stays within the 5.0 to 6.0 billion brought to the founder at 04:05, 
 
 **Re-measured at about 08:35 UTC** (`method/count_tokens.py --since 2026-10-31T06:55`, and each checked batch's transcript).
 - **Spent since 06:55:** 369 million tokens: the coordinator 74 million over 141 requests (20 percent), the agents the rest. In all about 3,540 million.
-- **Checked since 06:55:** SH-1 to SH-7 (SH-5 by script, `method/held_role_permissions.py`), SH-11 to SH-13, SH-38 to SH-40, SH-55 and SH-56, SH-74 to SH-76. The first batches of Shopify's other structures cost 105,000 to 269,000 an entry, about 180,000 on average. The agents' contexts still reach 400,000 to 520,000 tokens, against the 250,000 asked, and their own estimates of it are half the measure.
+- **Checked since 06:55:** SH-1 to SH-7 (SH-5 by script, [`method/held_role_permissions.py`](../../method/held_role_permissions.py)), SH-11 to SH-13, SH-38 to SH-40, SH-55 and SH-56, SH-74 to SH-76. The first batches of Shopify's other structures cost 105,000 to 269,000 an entry, about 180,000 on average. The agents' contexts still reach 400,000 to 520,000 tokens, against the 250,000 asked, and their own estimates of it are half the measure.
 
 | Item | Million tokens |
 | --- | --- |
@@ -502,7 +502,7 @@ The top stays at the band's 6.0 billion, so no new projection goes to the founde
 
 **Re-measured at about 14:00 UTC** (`method/count_tokens.py --since 2026-10-31T11:40`, and each checked batch's transcript).
 - **Spent since 11:40:** 384 million tokens: the coordinator 62 million over 94 requests (16 percent), the agents the rest. In all about 4,460 million.
-- **Checked since 11:40:** SH-14 to SH-19, SH-32, SH-33, SH-43 to SH-47 and SH-61 to SH-66, and SH-101 by script (`method/held_tinker_tools.py`). Placed whole since: the changelog, the help notes, the router and its changes between versions.
+- **Checked since 11:40:** SH-14 to SH-19, SH-32, SH-33, SH-43 to SH-47 and SH-61 to SH-66, and SH-101 by script ([`method/held_tinker_tools.py`](../../method/held_tinker_tools.py)). Placed whole since: the changelog, the help notes, the router and its changes between versions.
 - **The rates of the last batches:**
   - Editions 182,000 to 294,000 an entry;
   - the changelog 172,000 to 232,000;
@@ -526,7 +526,7 @@ The top stays at the band's 6.0 billion, so no new projection goes to the founde
 
 **Re-measured at about 16:00 UTC** (`method/count_tokens.py --since 2026-10-31T14:00` over the coordinator's transcript and the agents', and each checked batch's transcript with the scratchpad's `turns.py`).
 - **Spent since 14:00:** 382 million tokens: the coordinator 50 million over 157 requests (13 percent), the agents the rest. In all about 4,840 million.
-- **Placed since 14:00:** about 2,050 entries, 257 of them by script (SH-81, SH-84, SH-104: `method/held_mobile_repeats.py`, `method/held_scope_apis.py`). Checked since: SH-48, SH-49, SH-67, SH-97, SH-20, SH-23, SH-28, SH-80, SH-85, SH-82, SH-98, SH-86, SH-29, SH-83, SH-24, SH-87 and SH-21. Placed whole since: Editions, Flow's connectors, the mobile app's two structures, the scope picker and the notification templates.
+- **Placed since 14:00:** about 2,050 entries, 257 of them by script (SH-81, SH-84, SH-104: [`method/held_mobile_repeats.py`](../../method/held_mobile_repeats.py), [`method/held_scope_apis.py`](../../method/held_scope_apis.py)). Checked since: SH-48, SH-49, SH-67, SH-97, SH-20, SH-23, SH-28, SH-80, SH-85, SH-82, SH-98, SH-86, SH-29, SH-83, SH-24, SH-87 and SH-21. Placed whole since: Editions, Flow's connectors, the mobile app's two structures, the scope picker and the notification templates.
 - **The rates of the batches checked since:** 118,000 to 303,000 an entry, most between 120,000 and 225,000. A later batch that keeps its first batch's rules costs least (SH-87 118,000 after SH-86's 303,000; SH-29 155,000 after SH-28).
 
 | Item | Million tokens |
@@ -541,7 +541,7 @@ The top falls back under the 6.04 billion the founder was given at 14:00, so no 
 
 **Re-measured at about 17:20 UTC, when Shopify's last batch was checked** (`method/count_tokens.py --since 2026-10-31T16:00` over the coordinator's transcript and the agents').
 - **Spent since 16:00:** 240 million tokens: the coordinator 36 million over 67 requests (15 percent), the agents the rest, the two still running (the new things' proposals and the alignment of the no-maker lines) included so far. In all about 5,080 million.
-- **Checked since 16:00:** SH-25, SH-99, SH-88, SH-22, SH-100, SH-26, SH-103, SH-89, SH-90 and SH-27, and SH-91 by script (`method/held_plan_frame.py`). **Every batch of the held pass is placed and checked, on all five platforms;** Shopify's 104 with 10,089 entries.
+- **Checked since 16:00:** SH-25, SH-99, SH-88, SH-22, SH-100, SH-26, SH-103, SH-89, SH-90 and SH-27, and SH-91 by script ([`method/held_plan_frame.py`](../../method/held_plan_frame.py)). **Every batch of the held pass is placed and checked, on all five platforms;** Shopify's 104 with 10,089 entries.
 - **The held pass's entries, counted from the files:** 18,339 in 181 batches: Shopify 10,089 in 104, Salla 5,750 in 57, Zid 1,551 in 11, WooCommerce 801 in 8, BigCommerce 148 in 1.
 
 | Item | Million tokens |
@@ -555,7 +555,7 @@ The top stays under the 6.04 billion the founder was given at 14:00, so no new p
 
 **Re-measured at about 18:40 UTC, when the amendments were applied** (`method/count_tokens.py --since 2026-10-31T17:20`).
 - **Spent since 17:20:** 93 million tokens: the coordinator 36 million over 52 requests, the agents the rest (the new things' proposals, the two amendment parts' agents, the alignment of the no-maker lines). In all about 5,170 million.
-- **Done since 17:20:** the new things decided across the five platforms (`held/new.tsv`), 16 capabilities made in A-, B-, C-, F- and G-amend and 7 widened, Shopify's no-maker lines aligned, its names given their Arabic (`names-ar.tsv`), and the amendments of Shopify, Zid, WooCommerce and Salla applied, each part checked; the model merged complete with no problem.
+- **Done since 17:20:** the new things decided across the five platforms ([`held/new.tsv`](held/new.tsv)), 16 capabilities made in A-, B-, C-, F- and G-amend and 7 widened, Shopify's no-maker lines aligned, its names given their Arabic ([`names-ar.tsv`](names-ar.tsv)), and the amendments of Shopify, Zid, WooCommerce and Salla applied, each part checked; the model merged complete with no problem.
 
 | Item | Million tokens |
 | --- | --- |
@@ -574,11 +574,11 @@ The top stays under the 6.04 billion the founder was given at 14:00, so no new p
 
   In all, about 5,420 million.
 - **Why the projection rises:**
-  - At 18:40 the coordinator put four steps at 270 to 370 million together, but the second stage's design puts that stage alone at 100 to 250 (`briefs/S2-held-design.md`).
+  - At 18:40 the coordinator put four steps at 270 to 370 million together, but the second stage's design puts that stage alone at 100 to 250 ([`briefs/S2-held-design.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/S2-held-design.md)).
   - Since then, two steps were added:
-    - a qualities pass (the founder's question of 31 October; `PLAN.md`, section 11);
+    - a qualities pass (the founder's question of 31 October; [`PLAN.md`](../../PLAN.md#11-changes), section 11);
     - 85 held cells for the second stage (S2I-21).
-  - The omission review's design puts its first phase at 80 to 250 million (`briefs/O-omission-design.md`), against about 50 assumed on 30 October.
+  - The omission review's design puts its first phase at 80 to 250 million ([`briefs/O-omission-design.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/O-omission-design.md)), against about 50 assumed on 30 October.
   - Each figure below is its step's own estimate: an assumption, to be measured on that step's first agent.
 
 | Item | Million tokens |
@@ -604,7 +604,7 @@ The top stays under the 6.04 billion the founder was given at 14:00, so no new p
 **Re-measured at about 22:00 UTC** (`method/count_tokens.py --since 2026-10-31T21:00` over the coordinator's transcript and the agents').
 - **Spent since 21:00:** about 160 million. The coordinator spent 43 million over 84 requests, about half a million a request. The agents spent the rest: S2-ZD-1 38 million so far, the qualities pass's tools 22, the final review's revision 18, the second stage's fixes 18, and the qualities pass's draft 15. In all, about 5,580 million.
 - **What changed in the projection:**
-  - The final review's revised design puts it at 220 to 500 million with the coordinator's checks and corrections (`briefs/R-extent-design.md`), against 180 to 230 before.
+  - The final review's revised design puts it at 220 to 500 million with the coordinator's checks and corrections ([`briefs/R-extent-design.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/R-extent-design.md)), against 180 to 230 before.
   - The coordinator's own share, measured at about 43 million an hour while it acts, is counted at 300 to 600 million to GM, against 140 to 250 before. That is a reading: it is spent only while the coordinator acts, and it falls once its context is compacted.
 
 | Item | Million tokens |
@@ -618,14 +618,14 @@ The top stays under the 6.04 billion the founder was given at 14:00, so no new p
 | The coordinator's own, beyond the steps' checks | 300 to 600 |
 | **The extent, in all** | **about 6.5 to 7.6 billion** |
 
-- **It goes to the founder** with the orientation page rebuilt around the risks (`STATE.md`, "Risks now", R1).
-- **Control proposed** (`STATE.md`, R1): nothing is added or widened without the founder's go, and a step whose first measured part runs past its estimate's top goes to the founder before the rest runs.
+- **It goes to the founder** with the orientation page rebuilt around the risks ([`STATE.md`](../../STATE.md), "Risks now", R1).
+- **Control proposed** ([`STATE.md`](../../STATE.md), R1): nothing is added or widened without the founder's go, and a step whose first measured part runs past its estimate's top goes to the founder before the rest runs.
 
-**S2-ZD-1 measured** (`method/count_tokens.py` over its transcript): 59.3 million tokens over 201 requests, for 90 rows covering 72 cells and the 16 parts of 9 misses. That is about 660,000 tokens a row.
-- **Against the design:** it assumed 100,000 to 250,000 a row on Zid (`briefs/S2-held-design.md`, "The estimate"). So the measure is about two and a half times the top.
+**S2-ZD-1 measured** ([`method/count_tokens.py`](../../method/count_tokens.py) over its transcript): 59.3 million tokens over 201 requests, for 90 rows covering 72 cells and the 16 parts of 9 misses. That is about 660,000 tokens a row.
+- **Against the design:** it assumed 100,000 to 250,000 a row on Zid ([`briefs/S2-held-design.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/S2-held-design.md), "The estimate"). So the measure is about two and a half times the top.
 - **Its yield:**
   - 24 `found` rows (20 `core`, 4 `shows`), on cells that held nothing, most from sources the concern map never read: Zid's Arabic terms, its dashboard locales, its settings runs, and this repository's help.zid.sa captures;
   - 54 `not-found`, 10 `unclear`, 2 `absent`;
   - no new thing.
 - **What the agent found cheaper than the brief's method** (a reading from its report): grepping the dashboard's locales and the structures directly, then the captures a search named. One combined `corpus_search` per language filled its first 40 documents with dashboard steps that repeat the sidebar.
-- **Not landed yet,** so the model doesn't change while the fitness test reads it (`STATE.md`, F1).
+- **Not landed yet,** so the model doesn't change while the fitness test reads it ([`STATE.md`](../../STATE.md), F1).

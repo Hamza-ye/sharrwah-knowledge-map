@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/ext.tsv`, part EXT-B:
+From [`select/ext.tsv`](../../select/ext.tsv), part EXT-B:
 - Shopify: `AppInstallation` (hop 1), `App`, `AccessScope`, `StorefrontAccessToken` (hop 1); `scopes all`, of which the Dev Dashboard's scope list is cited (the admin permission tree is STO's, read, not cited); the three `app-install-consent` pages (collabs cited; marketplace-connect and search-and-discovery read, the same headings); the delivery `app/scopes_update`; the topic `app/uninstalled` (cited at the Admin API's enum value).
 - Salla: `POST /exchange-authority/v1/introspect` (two operations of one path, the first cited), `GET` and `POST /apps/{app_id}/settings`; the answers `marketplace/v2/apps/installed`, `.../statuses`, `.../e-1793945445`, its `history`, `settings` and `token/authorize`, and `apps/{id}/install`; the deliveries `app.installed`, `app.store.authorize`, `app.uninstalled`, `app.settings.updated`; the topics `app.trial.started`, `app.trial.expired`, `app.subscription.started` (DR-EXT-1's DRE-EXT-9, left).
 - Zid: the pages `zid-app-activation-oauth-policy` (071) and `merchant-activation` (050, read: it is Zid Payments' provider onboarding, DR-EXT-2's subject, and is left); the answers `market/apps/`, `market/apps/16`, `install-js/16`, `uninstallation-reasons` (read, left).
@@ -13,7 +13,7 @@ Statements cited (DR-EXT-4's are in its notes): SH-S-0060, SH-S-0219, SH-S-0692,
 
 ## The statements read, by platform (both records)
 
-All 833 rows of `select/ext-EXT-B-statements.tsv` were read: 49 by identifier, 578 as regional witness, 206 under rule (b′). A statement listed under two capabilities is two rows, and is counted twice.
+All 833 rows of [`select/ext-EXT-B-statements.tsv`](../../select/ext-EXT-B-statements.tsv) were read: 49 by identifier, 578 as regional witness, 206 under rule (b′). A statement listed under two capabilities is two rows, and is counted twice.
 
 | Platform | Rows | Filled a cell of a row resting on extract rows | Added a row | Left |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ The record row is `role` for all five, `differ`: Shopify's and Zid's are records
     - DRX-EXT-14, Salla and Zid: Salla's request.token is "The short-lived token from the URL when the Salla render your App in the dashboard"; Zid's policy says embedded apps are shown inside its Merchant Dashboard.
     - DRR-EXT-31, Shopify, Salla, Zid and BigCommerce: each states a review before listing; only Shopify's and Salla's also state a rejection, so the rule says so.
     - DRR-EXT-32, all five.
-    - DRR-EXT-33, Shopify and WooCommerce. Salla's statement is put in a `role` group only because check_domain.py fails on it in a `declared meaning` group (below).
+    - DRR-EXT-33, Shopify and WooCommerce. Salla's statement is put in a `role` group only because [check_domain.py](../../../../../method/check_domain.py) fails on it in a `declared meaning` group (below).
   - Every other multi-platform row is `role`: answers and deliveries carry no descriptions, and scopes are joined by the action they gate, never by their names. A scope's own description joins nothing here: BigCommerce's table describes each scope ("View and modify orders"), and some Zid pages do ("Full read & write access to orders"), but Shopify's list and Salla's give names only, and Zid's "Orders Read & Write" restates the key; no row holds two platforms' descriptions of the same action.
 - **Meanings.**
   - `same`:
@@ -152,12 +152,12 @@ This record cites 69 extract rows (the two records 130 of 2,329); 2,199 stay at 
 
 ## What the selection, the extracts, the statements or the check got wrong
 
-- **check_domain.py crashes** (AttributeError at `description()`, line 317) when a `declared meaning` holder's cited value has a `title` that is an object: Salla's help-centre article (SA-E-3ac2f784, `title: {en, ar}`). Run twice with the same failure. Worked around by putting Salla in a `role` group in DRR-EXT-33; with the fix, DRR-EXT-33 could be `declared meaning: shopify, salla, woocommerce`.
+- **[check_domain.py](../../../../../method/check_domain.py) crashes** (AttributeError at `description()`, line 317) when a `declared meaning` holder's cited value has a `title` that is an object: Salla's help-centre article (SA-E-3ac2f784, `title: {en, ar}`). Run twice with the same failure. Worked around by putting Salla in a `role` group in DRR-EXT-33; with the fix, DRR-EXT-33 could be `declared meaning: shopify, salla, woocommerce`.
 - **WooCommerce statements in non-PHP release files don't resolve.** WC-S-0596 (`readme.txt` L43) has a cite key, but domain_keys reads every release key as code, so it fails and is not cited (DRR-EXT-31 lacks WooCommerce). Code statements must be cited as `<Class::function> <name>` items at the same lines, not by their phrase (WC-S-0025, WC-S-0080).
 - **A JSON statement's phrase**, verbatim in the statement's compact text, is compared with the cited value written with spaces: SH-S-7142 is cited by `webhooks/*` alone.
 - **Masked values in observed-sa.** Salla's app webhook secret (`partners/v1/api/app/{id}/webhooks`, `secret-regenerate`) and the authorization delivery's `access_token` and `refresh_token` are held as `"[hidden field]"`. Rule 2 of the evidence repository holds such values as captured; DRF-EXT-27 and DRF-EXT-28 state that the value is withheld.
 - **The selection.**
-  - Salla's portal-app-scopes and Zid's scope lists are not in `select/ext.tsv`; only Shopify has `scopes all`. After review, Salla's list is read from STO's extract and Zid's scopes from their pages (above).
+  - Salla's portal-app-scopes and Zid's scope lists are not in [`select/ext.tsv`](../../select/ext.tsv); only Shopify has `scopes all`. After review, Salla's list is read from STO's extract and Zid's scopes from their pages (above).
   - BigCommerce's scope list and its webhook subscription resource are not selected.
   - WooCommerce's delivery code (`class-wc-webhook.php`) is not in the extract.
   - Zid's page bullets (failure thresholds' moves, 429 not counted as a failure) are not extracted as items.
@@ -173,7 +173,7 @@ This record cites 69 extract rows (the two records 130 of 2,329); 2,199 stay at 
   These rows would move to it.
 - **The app (the listing), apart from its installation.** Shopify's `App` and the market answers of Salla, Zid and BigCommerce each carry an id, a developer, pricing and a review. DRF-EXT-25, DRF-EXT-30, DRX-EXT-12 and DRR-EXT-31 to DRR-EXT-35 rest on the app rather than on one store's installation.
 
-## The extension locus (references.tsv)
+## The extension locus ([references.tsv](references.tsv))
 
 Each value is written as its cited lines state it, status `inferred` for all five: a value is a reading of its quotes, as the other axes' rows are.
 - Shopify: apps that integrate through the APIs and can subscribe to webhook topics (`App`; 126-shopify.dev L14); functions Shopify invokes within the customer journey, on payment methods, cart lines, checkout validation, delivery options and fulfilment (the keys of DRX-EXT-6, DRX-ORD-2, DRX-ORD-3, DRX-ORD-504, DRX-ORD-501); apps embedded in the admin (`App.embedded`, DRX-EXT-14).
@@ -184,7 +184,7 @@ Each value is written as its cited lines state it, status `inferred` for all fiv
 
 ## Corrections after review
 
-As `review/sto-ext-corrections.tsv` lists them:
+As [`review/sto-ext-corrections.tsv`](../../review/sto-ext-corrections.tsv) lists them:
 - **Records by id:** the scope rows' actions name the run sheets' records by id (the CAT, INV, CUS and CFG records among them, as STO's rows do) instead of platform types; DRA-EXT-38 names DR-ORD-4 for the constraint rules, DRA-EXT-41 DR-ORD-2 for the cart transforms, and DRA-EXT-47 no longer names DR-PAY-2.
 - **Wording:** DRA-EXT-48 reads or writes order transactions (`store_v2_transactions` is the modify scope); DRA-EXT-51 reads subscriptions; DRA-EXT-55 reads or writes the storefront's data; DRR-EXT-31 states a review, with a rejection only where stated.
 - **Cells:** Zid's `third_vat_read` in DRA-EXT-50, and Salla's and Zid's scopes on writing orders in DRA-EXT-34; BigCommerce's `store_v2_default` moved to DRA-EXT-52; BigCommerce dropped from DRE-EXT-24.
@@ -193,16 +193,16 @@ As `review/sto-ext-corrections.tsv` lists them:
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRE-EXT-23: Shopify `APP_INSTALLED`, absent from WebhookSubscriptionTopic. Established to varies.
 - DRF-EXT-27: BigCommerce's permanent access_token (BC-S-0330), `role`. DRA-EXT-26: BigCommerce's unlisted apps, only by approved partners (BC-S-0326), `role` (unlisted read as for specific stores, a reading).
 - New rules, BigCommerce alone: DRR-EXT-47 (each API account's scopes limited to its tasks' needs, stated as best practice; BC-S-0307), DRR-EXT-48 (account-level credentials reach every store of the account; BC-S-0301).
 - The leftover: DRA-EXT-69, `write_own_subscription_contracts`, which pausing or activating a subscription contract (DR-CAT-6) requires, beside the user's `manage_orders_information` (DRA-STO-16). It is not in the Dev Dashboard's scope list; it is cited at the two mutations' access lines (dev-access-lines), stated on a page. `read_own_subscription_contracts`, required by the subscription topics, stays at WebhookSubscriptionTopic's values, which DR-CAT-6's events cite.
-- The records added this round (the custom field and the custom record type of `DR-run-cnt.md`, DR-MKT-1, DR-MKT-2, DR-CHN-1, DR-CHN-2): DRA-EXT-44 now holds the discount and code scopes of Salla (specialoffers.*, and marketing.*, which its coupon operations require), Zid (its five coupon and bundle-offer scopes) and BigCommerce (store_v2_marketing and its read-only scope), its action naming DR-MKT-1 and DR-MKT-2; DRA-EXT-30 adds BigCommerce's two read-only channel scopes and names DR-CHN-1 and DR-CHN-2; DRA-EXT-70 (new) holds BigCommerce's three metafield scopes for the custom field record of `DR-run-cnt.md`; DRA-EXT-71 (new) Shopify's four metaobject scopes for its custom record type record. Left at their keys still: Salla `metadata.*` (countries, currencies and languages, not custom data), and the scopes the earlier notes name, less those now written (Salla 16, Zid 8, BigCommerce 19, Shopify 49).
+- The records added this round (the custom field and the custom record type of [`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md), DR-MKT-1, DR-MKT-2, DR-CHN-1, DR-CHN-2): DRA-EXT-44 now holds the discount and code scopes of Salla (specialoffers.*, and marketing.*, which its coupon operations require), Zid (its five coupon and bundle-offer scopes) and BigCommerce (store_v2_marketing and its read-only scope), its action naming DR-MKT-1 and DR-MKT-2; DRA-EXT-30 adds BigCommerce's two read-only channel scopes and names DR-CHN-1 and DR-CHN-2; DRA-EXT-70 (new) holds BigCommerce's three metafield scopes for the custom field record of [`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md); DRA-EXT-71 (new) Shopify's four metaobject scopes for its custom record type record. Left at their keys still: Salla `metadata.*` (countries, currencies and languages, not custom data), and the scopes the earlier notes name, less those now written (Salla 16, Zid 8, BigCommerce 19, Shopify 49).
 - New rows whose status is open: DRR-EXT-47, DRA-EXT-69, DRA-EXT-70, DRA-EXT-71.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-LOY-002`: held by DRA-EXT-47 (Q3 rows SEL-02).

@@ -1,6 +1,6 @@
 # SH-2: notes (Shopify, the last 14 entries of `admin-home-setup` and the first 66 of `admin-main-nav`)
 
-Batch SH-2, effort `high`, read under `briefs/H-held.md` and the coordinator's rulings to the one after SA-56. Evidence: observed-sh at `3cae5171c`. 80 entries, 97 lines in `placements-SH-2.tsv`:
+Batch SH-2, effort `high`, read under [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and the coordinator's rulings to the one after SA-56. Evidence: observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). 80 entries, 97 lines in [`placements-SH-2.tsv`](placements-SH-2.tsv):
 - 77 entries placed on capabilities, 3 `out`, none `new`;
 - 94 capability lines, 3 out lines.
 
@@ -9,9 +9,9 @@ Batch SH-2, effort `high`, read under `briefs/H-held.md` and the coordinator's r
 ## What `admin-main-nav` is
 
 Three navigations, each the `nav` element of one step's HTML (`source.html` beside each `items.jsonl`):
-- the development store's on its Users page (`demo-fake-dev-store@settings-organization-account`, run `20260930T103225Z-sweep-dev`, step 363);
-- the trial store's on its plan page (`fake-demo-sharrwah@settings-subscribe-select-plan`, run `20260930T002940Z-sweep-trial`, step 100);
-- the new trial store's on its Home (`ibx5bt-xy@home`, run `20260930T074710Z-m0-account`, step 3).
+- the development store's on its Users page (`demo-fake-dev-store@settings-organization-account`, run [`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T103225Z-sweep-dev), step 363);
+- the trial store's on its plan page (`fake-demo-sharrwah@settings-subscribe-select-plan`, run [`20260930T002940Z-sweep-trial`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T002940Z-sweep-trial), step 100);
+- the new trial store's on its Home (`ibx5bt-xy@home`, run [`20260930T074710Z-m0-account`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T074710Z-m0-account), step 3).
 
 The element holds the sidebar, the top bar's Alerts Feed and the user menu, and the trial store's plan link.
 
@@ -20,12 +20,12 @@ The concern map read the trial store's sidebar links 2 to 32 (SH-S-1506 to SH-S-
 ## The rules my lines follow (for SH-3)
 
 - **N1. A link takes the capability of the page its address opens.**
-  - The page is the router's route for the address, with the store's prefix stripped (`derived/admin-routes-resolved.tsv`), such as `draftOrders` at `draft_orders`.
+  - The page is the router's route for the address, with the store's prefix stripped ([`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/admin-routes-resolved.tsv)), such as `draftOrders` at `draft_orders`.
   - Where the concern map placed the same link on the trial store's navigation, I kept its capability and cite its statement (SH-S-1507 Orders to SH-S-1534 Sales channels).
   - Scope is empty: every sidebar link here is on both the development store and a trial store. A route's gates on the store are the route entries' scope (SH-8 to SH-10), not a link's.
 - **N2. A link whose words name a grouping is a container (M-13):**
   - **on the capability its title names:** Orders, Products, Customers, Growth (CM-MKT-005, 'Shopify Growth' in its name), Markets, Analytics and Sales channels;
-  - **Settings is CM-ACC-006.** 'Settings' is in its name (Salla's term), and its address, route `settings`, opens Settings > General (`20260930T103225Z-sweep-dev` step 170 landed on `settings/general`, `index/ledger/admin-route.tsv`). Salla's Settings link (SA-E-0bfa5b40) and Zid's Settings index (ZD-E-5155bc0d) are placed the same way. It is not the whole admin, and it has a title of its own.
+  - **Settings is CM-ACC-006.** 'Settings' is in its name (Salla's term), and its address, route `settings`, opens Settings > General ([`20260930T103225Z-sweep-dev`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T103225Z-sweep-dev) step 170 landed on `settings/general`, [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv)). Salla's Settings link (SA-E-0bfa5b40) and Zid's Settings index (ZD-E-5155bc0d) are placed the same way. It is not the whole admin, and it has a title of its own.
   - **failing a title's capability, on the page its own address opens:** Content opens `/content/metaobjects`, Metaobjects, so it is CM-CNT-002. Its section `content:parent` is gated by `metaobjects.enabled`. 'Content' names a part of the platform, so it isn't the ruling after SA-28's grouping, such as 'Others' or 'More'.
   - **a second line where its page is a second thing:** Analytics opens `analytics:dashboard-details`, which SH-8 also placed on CM-ANL-003 (SH-E-b16b7f2a).
 - **N3. Home is CM-ANL-003 and CM-ONB-004.**
@@ -105,16 +105,16 @@ That is the list nesting the extractor read. The source puts them in the user me
 
 - **The Home's own names for its setup tasks** (for CM-ONB-004):
   - the card handles `add_product_card`, `customize_theme_card`, `activate_payments_card`, `add_domain_card` and `review_shipping_card`, and the cards' ids `gid://shopify/HomeCard/<handle>`;
-  - in `20260930T071154Z-m0-instruments/steps/002.html` and `20261001T023324Z-trial-watch/steps/004.html`.
+  - in [`20260930T071154Z-m0-instruments/steps/002.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T071154Z-m0-instruments/steps/002.html) and [`20261001T023324Z-trial-watch/steps/004.html`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261001T023324Z-trial-watch/steps/004.html).
 - **The alerts feed's 'Mark all as read'**, an `s-internal-button` that the extractor doesn't take (`fake-demo-sharrwah@settings-subscribe-select-plan/source.html`). It is a control of CM-NTF-002's feed, and no cell needs it.
 - **The page the POS alert opens**, `apps/point-of-sale-channel/locations/manage-subscriptions` on `ctcbwa-r1`: POS Pro's subscriptions by location, a lead for CM-POS-001's POS Pro. I didn't look for its visit.
 
 ## Problems with the brief or the script
 
-- **`held_entries.py earlier` finds no line for a navigation link.** Its keys are the full address with the store's handle (`/store/demo-fake-dev-store/draft_orders`) and the query (`appLoadId=…`). SH-8 to SH-10 and the concern map cite routes by their own paths (`draft_orders`). I looked them up in `derived/admin-routes-resolved.tsv`, in the concern map's citations of the trial store's navigation, and by grep. Stripping `/store/<handle>/` and the query from an address key would find them.
+- **`held_entries.py earlier` finds no line for a navigation link.** Its keys are the full address with the store's handle (`/store/demo-fake-dev-store/draft_orders`) and the query (`appLoadId=…`). SH-8 to SH-10 and the concern map cite routes by their own paths (`draft_orders`). I looked them up in [`derived/admin-routes-resolved.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/admin-routes-resolved.tsv), in the concern map's citations of the trial store's navigation, and by grep. Stripping `/store/<handle>/` and the query from an address key would find them.
 - **The checker's first-lead note** (lines 25 and 77, CM-PAY-032) counts only a line's `cap_id`, not a reading that names the lead as a homonym. Both readings name it.
 - **The checker's container note** matches a parent by its name across labels. The new store's collapsed Products 'holds 5 other entries', but those are the development store's.
-- Nothing in this brief read differently from B-extent.md for these entries.
+- Nothing in this brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) for these entries.
 
 ## The coordinator's check (31 October 2026, after the batch)
 
@@ -124,5 +124,5 @@ That is the list nesting the extractor read. The source puts them in the user me
   - **Shopify Inbox is `own-service`,** as line 97 has it. Its Google Play publisher is Shopify Inc. (SH-S-2758), a maker statement whatever channel sells the app, as the cell reads it. SH-50's, SH-52's, SH-53's and SH-54's eight Inbox lines are aligned. The check after SH-54, which kept them `core`, is corrected. SH-3's Inbox link takes this batch's suggestion: CM-SUP-004 `own-service`, CM-CHN-001 and CM-APP-007.
 - **The open lines stand as marked readings:** the user menu, a container on CM-ACC-001 over the person's own account; the POS alert's scope, the store its address names; 'Get $20 back', H12's reading.
 - **The tools:** `held_entries.py earlier` now reads a store's admin link (`/store/<handle>/orders?…`) as the router's route 'at orders', and skips an ARIA name that is one capitalized word (Search), which is a label, not a key.
-- **The structure's items and its source disagree** on the user menu's items' parent. The source governs (`evidence-map.md`).
+- **The structure's items and its source disagree** on the user menu's items' parent. The source governs ([`evidence-map.md`](../../evidence-map.md)).
 - **Cost:** 16.4 million tokens over 87 requests, about 205,000 an entry. The context reached about 363,000 tokens.

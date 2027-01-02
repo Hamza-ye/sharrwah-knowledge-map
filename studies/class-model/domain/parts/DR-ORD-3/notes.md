@@ -43,9 +43,9 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 - **Question 6:** DRR-ORD-20 to DRR-ORD-25, DRR-ORD-37 (Shopify validates and corrects checkout addresses where it can), DRT-ORD-16, DRT-ORD-17.
 - **Question 7:** whether cash on delivery is offered at checkout is held only as plan policies and payment settings (DR-CFG's and money's): not stated on these records.
 
-- Rows of these answers, rows whose status is open: DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-23, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-37, DRT-ORD-16, DRT-ORD-17, DRX-ORD-3. DRF-ORD-76 is established since 27 December, when the Salla-or-Zid guard was removed (briefs/DR-domain-design.md, section 15), and Salla's cell, in role, is read again in the migration.
+- Rows of these answers, rows whose status is open: DRS-ORD-43, DRS-ORD-44, DRE-ORD-16, DRE-ORD-17, DRE-ORD-18, DRE-ORD-19, DRE-ORD-20, DRE-ORD-23, DRR-ORD-22, DRR-ORD-23, DRR-ORD-24, DRR-ORD-37, DRT-ORD-16, DRT-ORD-17, DRX-ORD-3. DRF-ORD-76 is established since 27 December, when the Salla-or-Zid guard was removed ([briefs/DR-domain-design.md](../../../briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15), and Salla's cell, in role, is read again in the migration.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DR-ORD-3, DRF-ORD-76, DRF-ORD-77: the descriptions now in the extract put BigCommerce, Zid or WooCommerce in the `declared meaning` group (statuses unchanged). Salla stays in role on DR-ORD-3: one of its two items is described by its name only.
 - DRT-ORD-15: `declared meaning: salla, woocommerce`, now established.
@@ -53,7 +53,7 @@ CM-CHK-001 (checkout, DRT-ORD-15, DRR-ORD-23, DRR-ORD-24), CM-CHK-002 (cart, DRF
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRE-ORD-21 and DRE-ORD-24: Shopify `CARTS_ABANDONED` and `CHECKOUTS_COMPLETED`, absent from WebhookSubscriptionTopic. DRF-ORD-83: Shopify `AbandonedCheckout.source`, absent. Each established to varies.
 - WooCommerce's cells of DRF-ORD-78, DRF-ORD-79, DRF-ORD-81 and DRF-ORD-83 stay `not held`: carts are the Store API's, outside the REST controllers list's bound.

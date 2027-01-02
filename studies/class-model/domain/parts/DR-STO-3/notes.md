@@ -1,14 +1,14 @@
-# DR-STO-3, the staff member, the owner among them (part STO, run sheet `DR-run-sto.md`)
+# DR-STO-3, the staff member, the owner among them (part STO, run sheet [`DR-run-sto.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-sto.md))
 
 ## Identifiers used
 
-From `select/sto.tsv`, part STO, the rows whose `named_in` begins with DR-STO-3:
+From [`select/sto.tsv`](../../select/sto.tsv), part STO, the rows whose `named_in` begins with DR-STO-3:
 - Shopify `admin-graphql-schema/2026-10:StaffMember` (hops 1: `AccountType`, `StaffMemberPrivateData`, `Image`); the topics `finance_app_staff_member/grant`, `/revoke`, `/update`, `/delete` (not written: DR-EXT-1's DRE-EXT-20 cites their statements).
 - Salla `GET /oauth2/user/info` and `GET /users` (OpenAPI); the answers `users`, `users/{id}`, `staff`, `users/invitations`, `users/accounts`, `settings-center/settings/profile`; the event `store.owner.changed`.
 - Zid `027-docs.zid.sa` (the profile's `user`, outside `user.store`, `user.roles` and `user.permissions`), `049-docs.zid.sa` (Me); the answers `account/profile` (`$.user`), `moderators`, `pos-cashier-users/list`.
 - WooCommerce the answer `GET ?rest_route=/wp/v2/users/me`, outside its capabilities (DR-STO-4's).
 - BigCommerce the answer `internalapi/v1/auth/user`, and the page `graphql/account/overview.md` for what a user is.
-- Statements of `select/sto-STO-statements.tsv` on CM-ACC-001, CM-STF-001, CM-STF-005, CM-TRU-001, CM-TRU-003.
+- Statements of [`select/sto-STO-statements.tsv`](../../select/sto-STO-statements.tsv) on CM-ACC-001, CM-STF-001, CM-STF-005, CM-TRU-001, CM-TRU-003.
 
 ## cap_ids (a reading)
 
@@ -58,22 +58,22 @@ Open rows: DRA-STO-7, DRA-STO-9, DRF-STO-20, DRR-STO-17, DRS-STO-10, DRS-STO-11,
 
 ## Corrections after review
 
-As `review/sto-ext-corrections.tsv` lists them:
+As [`review/sto-ext-corrections.tsv`](../../review/sto-ext-corrections.tsv) lists them:
 - DRF-STO-19's `meanings` is now `differ`: Salla's `user` is the type of the user who authorized an app and covers an admin, not a flag naming the owner on each staff member. Its shape says so.
 - Question 2 now answers Zid from its page 003: the store owner creates staff accounts and grants their permissions (DRA-STO-104).
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRA-STO-125 (new): only the store owner enables MCP on a store (BigCommerce, BC-S-0344), which this record's notes named as uncited.
 - New rows: DRA-STO-125, its Shopify cell from the agentic storefronts page (store owner, or two staff permissions).
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **cap_ids:** unchanged. The review counts CM-STF-006 among the capabilities this file says the record serves; this file says the record does not serve it (sales credited to staff are a field of the order).
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
-- `CM-AIA-005`: held by DRA-STO-125 (MCP placed on CM-AIA-005 by the review of the held pass, STATE.md) (Q3 rows AIA-02).
+- `CM-AIA-005`: held by DRA-STO-125 (MCP placed on CM-AIA-005 by the review of the held pass, [STATE.md](../../../../../STATE.md)) (Q3 rows AIA-02).

@@ -33,23 +33,23 @@ Each record has its own folder, `studies/class-model/domain/parts/<record id>/`.
 ## What you read, in this order
 
 1. **Your identifiers:** `studies/class-model/domain/select/<selection>.tsv`, the rows whose `part` is yours.
-2. **Your extract rows:** run `python3 -I method/domain_extract.py --show <selection> --part-name <your part>`. Each row holds an item's type, its description, its surface and its key.
+2. **Your extract rows:** run [`python3 -I method/domain_extract.py --show <selection> --part-name <your part>`](../../../method/domain_extract.py). Each row holds an item's type, its description, its surface and its key.
    - An answer's extract row shows the first value seen, as an example. Where its path runs through an array (`[]`), read the answer at its key, every element, before naming what it holds: one array's elements may be different things (wallets by type, statuses by slug).
 3. **Relation targets:** `studies/class-model/domain/extract/skeleton/<platform>.tsv`, for the targets of your records' relations, one hop away.
 4. **Your statements:** `studies/class-model/domain/select/<selection>-<your part>-statements.tsv`. These are the model's own statements on your part's capabilities. Its `selected_by` column says which rule selected each: `identifier` rows name one of your identifiers; `regional witness` rows are every Salla and Zid statement on your capabilities; `all platforms (b')` rows are the other platforms' statements on your capabilities (the founder's go of 13 December). Where a platform's statements were not selected, its cells say what its extract rows hold, not what its statements might. They carry the rules, actors and states the schemas don't. Cite a statement by its `cite_key` column. Where the column holds several keys joined by ` ;; `, cite only the one whose value holds your phrase. The evidence item is a phrase of the statement, quoted word for word. Read every statement that states a rule, a condition, a state or an actor whole, not by its opening; only a list entry with no text beyond its name (a navigation entry, a feature flag's name) may be read by its label. A statement with no `cite_key` (its `cite_note` says why) isn't cited: if it matters, name it in `notes.md`. `<selection>-<your part>-misses.tsv` counts what wasn't selected.
-5. **Where something is held:** `studies/class-model/domain/matrix.tsv`, only when an extract row isn't enough.
+5. **Where something is held:** [`studies/class-model/domain/matrix.tsv`](../domain/matrix.tsv), only when an extract row isn't enough.
    - **Before writing `not held`,** search your part's extract and the platform's skeleton (`extract/skeleton/<platform>.tsv`) for the item under any name: a type your selection didn't name can still hold it. Say in `notes.md` where you looked.
-6. **A source itself:** only through a row's key, when you need its full text. `python3 -I method/domain_keys.py` explains how a key is read, in its docstring.
+6. **A source itself:** only through a row's key, when you need its full text. [`python3 -I method/domain_keys.py`](../../../method/domain_keys.py) explains how a key is read, in its docstring.
 
 Evidence repositories are read-only. Run Python with `python3 -I`.
 
 ## What you write
 
-In each of your record folders, the files of `studies/class-model/domain/parts/_template/`, and a `notes.md`. Write the rows as you go, so a stopped run keeps what it did.
-- **Columns and values.** `parts/_template/EXAMPLE.md` gives one correct row per file, every closed column's literal values, the evidence form, and the rule that a cited item appears word for word in its platform's cell.
+In each of your record folders, the files of [`studies/class-model/domain/parts/_template/`](../domain/parts/_template), and a `notes.md`. Write the rows as you go, so a stopped run keeps what it did.
+- **Columns and values.** [`parts/_template/EXAMPLE.md`](../domain/parts/_template/EXAMPLE.md) gives one correct row per file, every closed column's literal values, the evidence form, and the rule that a cited item appears word for word in its platform's cell.
 - **Left empty in this run:** `vp_id`, `binding_time` and `settled_when`.
 
-**The design's rules you apply** (`studies/class-model/briefs/DR-domain-design.md`, sections 3, 4 and 15, quoted):
+**The design's rules you apply** ([`studies/class-model/briefs/DR-domain-design.md`](DR-domain-design.md#3-what-a-row-holds), sections 3, 4 and 15, quoted):
 - **Cells.** "one cell per platform: `<the platform's own value> | <how held>`, or `<the platform's own value> | <how held> | <how realized>` where the platform realizes the item another way than as the item itself". How held is one of:
   - stated in a complete list;
   - stated on a page;
@@ -57,7 +57,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
   - observed in a delivery or a run;
   - absent from a complete list at its commit;
   - not held"
-- **Absence.** A cell may say "absent from a complete list at its commit" only by citing one of the lists in `studies/class-model/domain/select/complete-lists.tsv` that doesn't name the item. "Absence from an answer is not absence from the platform."
+- **Absence.** A cell may say "absent from a complete list at its commit" only by citing one of the lists in [`studies/class-model/domain/select/complete-lists.tsv`](../domain/select/complete-lists.tsv) that doesn't name the item. "Absence from an answer is not absence from the platform."
   - A list is complete only within its `bound`: `platform`; `surface: <what>`, that surface only; `per file`, the one file your key cites; `one store` or `one persona`, which never supports absence. Cite for absence only a list whose `ruling` is the coordinator's.
   - Search the list for the item under any name the platform uses. An item held under another name is held.
 - **How realized** (section 15). Where a platform holds the item another way than as the item itself, its cell's third part is one of:
@@ -70,12 +70,12 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 
   The value names where, from what, or which. "A page that states the item with no field is how it is held ("stated on a page"), and a different limit, value or trigger of the same item is a difference of meaning." If no kind fits, write the cell held with no third part, put that holder in a `role` group of its own so it can't count toward established, and say so in `notes.md`: the coordinator adds the case to the list.
 - **Before a cell reads "not held"** (step 6a). Read the evidence repository's own guides and organization for the topic first, then search for the item in the platform's own words as well as the domain's. "A miss of a search in the domain's words is not an absence." The routes (section 15, quoted):
-  - "Shopify: `studies/class-model/access/reading-guide.md`, the help center's manual tree (`method/sh_access.py tree`), the schema type the topic names (`method/schema_type.py`), and `method/sh_access.py lookup`";
-  - "Salla: observed-sa's `README.md` and `docs/READING.md`, then its Merchant API reference (`docs-operations`)";
+  - "Shopify: [`studies/class-model/access/reading-guide.md`](../access/reading-guide.md), the help center's manual tree (`method/sh_access.py tree`), the schema type the topic names ([`method/schema_type.py`](../../../method/schema_type.py)), and `method/sh_access.py lookup`";
+  - "Salla: observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md) and [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), then its Merchant API reference (`docs-operations`)";
   - "Zid and BigCommerce: other-product-class's guides, and this repository's held runs";
-  - "WooCommerce: the release's REST controllers and source, through `method/held_index.py` and `method/corpus_search.py`".
+  - "WooCommerce: the release's REST controllers and source, through [`method/held_index.py`](../../../method/held_index.py) and [`method/corpus_search.py`](../../../method/corpus_search.py)".
 
-  For each cell you leave "not held", write a line in `studies/class-model/domain/review/not-held-reads.tsv`, with the columns `id`, `platform` and `read`: the places you read, each a path or a key, separated by " ; ". `method/check_domain.py` checks that each line's cell is "not held" and names a place.
+  For each cell you leave "not held", write a line in [`studies/class-model/domain/review/not-held-reads.tsv`](../domain/review/not-held-reads.tsv), with the columns `id`, `platform` and `read`: the places you read, each a path or a key, separated by " ; ". [`method/check_domain.py`](../../../method/check_domain.py) checks that each line's cell is "not held" and names a place.
 - **Where fields come from.** "A record's fields come from its platform's admin or merchant API reference." The theme engine, App Functions, the storefront, an instance or a delivery are evidence "for an event, or for a view of the record".
 - **The bases,** a closed list:
   - "`standard`: both platforms name the same external list, such as ISO 4217";
@@ -85,7 +85,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 
   Only the first three can make a row established.
   - **The basis names its platforms, one group per basis:** `declared meaning: shopify, salla; role: zid`. Each holder is named in exactly one group.
-  - **Under change (27 December):** a need's place in the model is not to wait on platforms agreeing (`STATE.md`, "Resume here", item 0). No new step builds on this rule; it stands only until the change lands.
+  - **Under change (27 December):** a need's place in the model is not to wait on platforms agreeing ([`STATE.md`](../../../STATE.md), "Resume here", item 0). No new step builds on this rule; it stands only until the change lands.
   - **Established** needs one group of standard, link or declared meaning that names two or more holders. "A holder realized through `an extension it names` or `outside the platform` keeps its cell but isn't counted toward established".
   - **Under `declared meaning`,** each platform in the group needs its own description: its extract row's or its source's, or, for a statement, the cited item itself, a phrase of the statement quoted word for word by its `cite_key`, or a sentence of the platform's own page, cited by its lines, that holds the item word for word (the design, section 3: "both platforms' own descriptions are quoted in the row").
   - **A holder seen only in an instance or a delivery** has no description. It goes in a group of its own (`standard`, `link` or `role`).
@@ -93,7 +93,7 @@ In each of your record folders, the files of `studies/class-model/domain/parts/_
 - **Meanings.** Wherever two or more platforms hold an item, write `meanings` (`same`, `differ` or `conflict`) and a basis. Both are your reading, reviewed. With fewer than two holders, leave `meanings` empty, with one exception below.
 - **A platform that contradicts itself.** Where one platform's own sources state different values for one item, cite every one of them in its cell and in the evidence, and say so in the row's text and in `notes.md`. Write `meanings` `conflict`, even if it is the row's only holder. Never cite one value and leave the other.
 - **Naming the class's items.** "They are named from what the platforms declare in common. A platform is matched to an item on declared meaning, never on a name alone." An existing item's name stays, unless you find it misleads: then say so in `notes.md`, and the coordinator renames it, keeping its id.
-- **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in `extract/` with their keys, counted." Give that count in `notes.md`.
+- **The grain.** "the fields of kind relation, money or state, and any value field a rule, state, event or actor row names. The rest stay in [`extract/`](../domain/extract) with their keys, counted." Give that count in `notes.md`.
 - **What the records rarely state.** Write a state only where an enum, a field or a statement names it. Write a move (`from → to`) only where a record or a statement states that move: an enum's order is not a sequence. Write `fired_by`, an actor or an authority only as a source states it; otherwise leave `fired_by` empty and write the authority as `not stated`. A relation's cardinality, an owner, a reason, or how a match is made is written only as a source states it. An answer that needs any of these, where none is stated, says "not stated" for that platform.
 - **Qualities.** Commitments, bounds, attestations, and how data is kept, as stated on your records, go in `qualities.tsv`. `rules.tsv` keeps only the class's own rules and bounds.
 - **Don't pair records by name.** A platform's record that a different party receives isn't the same record as one the merchant receives. Salla's settlement to a dropshipping partner is one example; Shopify's payout to the merchant is another. Keep each in its own place, and say in `notes.md` where they differ.
@@ -108,7 +108,7 @@ Your run sheet lists the questions. They are the coordinator's. Answer each in t
 
 ## Before you finish
 
-- Run `python3 -I method/check_domain.py --part studies/class-model/domain/parts/<record id>` for each of your records, and fix every failure.
+- Run [`python3 -I method/check_domain.py --part studies/class-model/domain/parts/<record id>`](../../../method/check_domain.py) for each of your records, and fix every failure.
 - In each record's `notes.md`, list:
   - the identifiers you used;
   - the count of extract rows left at their keys;

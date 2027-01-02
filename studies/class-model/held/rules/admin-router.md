@@ -4,7 +4,7 @@ This digest serves SH-14 to SH-18. Where it differs from the notes and rulings i
 
 ## 1. What the entries are
 
-Each entry is one route of the admin's route manifest, `structures/shopify/admin-router/items.jsonl` in observed-sh at `3cae5171c`, less the routes the concern map cites. A route has an `id`, `parent`, `section` and `path` (relative to its parent's), and may have a `title`, `anchors`, `resource`, `actionType`, `index`, `modal`, `redirect` and `intent`. Its gates are in `eligibility`: `betas`, `features`, `entitlements`, `regions`, `plans` and `organizationFlags` on the store, and `permissions` on the user. SH-14 to SH-18 hold the last 492 entries, from item 732 on: the sections Markets to WatchApp, the largest being OrganizationSettings (85), Taxes (69), Payments (52) and Orders (50), and 20 routes with no section, `root`, `settings` and `settings-modal` among them.
+Each entry is one route of the admin's route manifest, [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-router/items.jsonl) in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), less the routes the concern map cites. A route has an `id`, `parent`, `section` and `path` (relative to its parent's), and may have a `title`, `anchors`, `resource`, `actionType`, `index`, `modal`, `redirect` and `intent`. Its gates are in `eligibility`: `betas`, `features`, `entitlements`, `regions`, `plans` and `organizationFlags` on the store, and `permissions` on the user. SH-14 to SH-18 hold the last 492 entries, from item 732 on: the sections Markets to WatchApp, the largest being OrganizationSettings (85), Taxes (69), Payments (52) and Orders (50), and 20 routes with no section, `root`, `settings` and `settings-modal` among them.
 
 ## 2. The rules in force
 
@@ -13,7 +13,7 @@ Each entry is one route of the admin's route manifest, `structures/shopify/admin
 1. Its text drops `intent`, `action`, `model` and `form`, and `show` leaves out the modules' names, so read them in `items.jsonl` at the entry's locator; quote an intent as "the item" and take no term from it. Code keys (`loader`, `component`) state nothing (SH-8, 2.1 and section 7).
 2. The route's own words name its capability, in this order: `title`; `anchors`, each a place of its own; its own path segments and its id's words after the section's namespace; a `resource` the section doesn't share; and, for an untitled route with no words of its own, its module's name, marked "a reading of the module's name" (SH-8, 2.3; SH-12, C4).
 3. What only says where the route is gives no line (M-6 refined): the `section`, the parent's path and words, a path prefix (`access_account/…`), the id's namespace, a resource the section shares, a title that is the section's name ('Billing'), `nextRoutes`, `breadcrumbs` and `actionType` (SH-8, 2.3; SH-9, rules 7 and 12).
-4. `terms` are the title, then the id (for an untitled route, the id and its own path segment), never a permission, feature, module or intent's value. `reading` gives the full address (`index/ledger/admin-route.tsv`, column `note`), what the route is, its gates by kind, and what it rests on (SH-8, 2.2 and 2.10).
+4. `terms` are the title, then the id (for an untitled route, the id and its own path segment), never a permission, feature, module or intent's value. `reading` gives the full address ([`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv), column `note`), what the route is, its gates by kind, and what it rests on (SH-8, 2.2 and 2.10).
 5. A route takes a line on each capability its own words name. A tab, modal, step or index takes its page's capability alone where its words name nothing new, and the other thing's alone where they name one (SH-8, 2.7; SH-9, rule 6; SH-10, A7).
 6. An anchor on the route's own capability goes in the route's line, and anchors with no condition of their own share one line elsewhere. A second line on one capability is only for a thing under its own condition, never for a gate's feature alone (SH-9, rule 10; SH-10, A9; the rulings after SH-34 and SA-22).
 7. An index route's title shared with its parent still names its page, and a route that loads another's loader and component takes that page's capability, plus a line for what its own path names (SH-9, rules 8 and 9). A page that a run opened at the route can give a second line; a sweep's visit to another address gives none (SH-11, B3; SH-10, A6).
@@ -31,7 +31,7 @@ Each entry is one route of the admin's route manifest, `structures/shopify/admin
 16. A route named for one application and gated only by the apps permissions (`APPLICATIONS`, `LIMITED_APPLICATIONS`) is that app's page, `extension-point` on what it does (B-extent's convention). The exception is a section the platform's own words call part of its admin, `core` whatever its permission ('Agentic Storefronts now has its own page in your Shopify admin') (SH-8, 2.4; the ruling after SH-2).
 17. A first-party app's own route is `own-service` on its own features where held words name the platform as its maker (SH-13, D9; the ruling after SH-55). A route that hosts a page another app supplies for its step (Flow's custom configuration page) is `extension-point` on the first-party app's capability, with CM-APP-006 `core` (the check after SH-13); the admin's hosts for apps' UI are `core` on CM-APP-006 (SH-12, C6).
 18. A route titled with the platform's brand ('Shopify Balance', 'Shopify Credit') is `core` as the admin's own route, its title no maker statement (SH-8, section 6; SH-11, section 5; the ruling after SH-41).
-19. An intent that the Intents API documents (`derived/intents.tsv`) makes the line `core;extension-point`: an app opens the admin's own form. An undocumented intent is named in `reading` (the ruling after SH-8; SH-10, A4).
+19. An intent that the Intents API documents ([`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv)) makes the line `core;extension-point`: an app opens the admin's own form. An undocumented intent is named in `reading` (the ruling after SH-8; SH-10, A4).
 20. Providers that the platform's own words call its integrations, each with a route, are `core`, each provider its filler (M-4; SH-11, B2).
 21. Every metafield list is CM-CNT-002's alone, a thing's metafield being no kind of that thing. An `app-controlled` list is `core;extension-point`, and read-only metaobject entries are `core` (SH-10, A7 and A8; SH-11, B6 and B7).
 
@@ -42,12 +42,12 @@ Each entry is one route of the admin's route manifest, `structures/shopify/admin
 24. In one object, conditions are joined with ` and `, `oneOf` alternatives with `;`, and `excluded` is written `not <identifier>`; ` and ` takes the whole list before it. Hashed `organizationFlags` stand as written, and a `oneOf` of a flag and its exclusion holds everywhere, so it takes no scope (SH-8, 2.5, and its check; the rulings after SA-53 and SA-56; the check after SH-13, on D7).
 25. Gates on the user (`permissions`, `organizationPermissions`) go in `reading` ('the staff permission …'), never in `scope`, and give no CM-STF-002 line. `clients`, `oneOfFailureStatus` and `context`, which is the data a route loads, also go in `reading` (SH-8, 2.5 and 2.7, and its check).
 26. An `eligibilityMatch` gates nothing, even where its alternative is a redirect (`growthAgentEnabled`) or its condition a beta, so its condition goes in `reading` (SH-8, 2.4 and 2.5; SH-13, D2 and its check).
-27. A feature's value per store (`derived/eligibility-by-store.tsv`) is no statement of the route. A route gated by a feature false on every held store stays `core`, with the feature as its scope (SH-8, 2.5).
+27. A feature's value per store ([`derived/eligibility-by-store.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/eligibility-by-store.tsv)) is no statement of the route. A route gated by a feature false on every held store stays `core`, with the feature as its scope (SH-8, 2.5).
 28. A route with no gate of its own, under an ancestor whose beta is false on both held stores, is `shows`, as its own beta would make it (rule 29): the ancestor's beta is a condition that must also hold (the ruling after SA-56), named in `reading` (the ruling after SH-8). SH-12's `money:home`, under `money`'s beta 8c7faba1, is aligned (the coordinator, settling this digest).
 
 ### Release markers
 
-29. A beta in the route's own `eligibility`, or a `oneOf` alternative of betas only, is its scope, written `beta <hash>`. `enabled: true` in a held store (`structures/shopify/admin-betas/`) keeps the line `core`, that store in `reading`; `false` in both held stores (`2jiwxs-gr`, `fake-demo-sharrwah`) makes it `shows` (SH-8, 2.4; SH-9, rule 4, aligned at its check).
+29. A beta in the route's own `eligibility`, or a `oneOf` alternative of betas only, is its scope, written `beta <hash>`. `enabled: true` in a held store ([`structures/shopify/admin-betas/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-betas)) keeps the line `core`, that store in `reading`; `false` in both held stores (`2jiwxs-gr`, `fake-demo-sharrwah`) makes it `shows` (SH-8, 2.4; SH-9, rule 4, aligned at its check).
 30. An anchor or intent with its own eligibility takes its own line under its own gate, whose beta decides that line's support. Gift cards' false beta gives `shows`, scoped `beta 94a07d98 and giftCards.enabled`; an intent excluded by a beta true in both stores gives a second line, `shows`, scoped `not beta 6645261e` (the ruling after SH-69; SH-12, C1 and C2).
 31. A feature such as `hasInitiatedOnboardingToBanking` is a store's state, not a release (SH-8, 2.5). An 'Early access' badge with no limit stated leaves a route `core` (SH-13, section 6).
 
@@ -75,7 +75,7 @@ Each entry is one route of the admin's route manifest, `structures/shopify/admin
 
 ## 3. The first-party apps and products
 
-SH-8 to SH-13 met these. Each app's plan lines and admin page (CM-APP-007) stay `core` (the ruling after SH-55). Any other, such as the Fulfillment Network, follows the Editions digest's table (`held/rules/editions-page-data.md`, section 3).
+SH-8 to SH-13 met these. Each app's plan lines and admin page (CM-APP-007) stay `core` (the ruling after SH-55). Any other, such as the Fulfillment Network, follows the Editions digest's table ([`held/rules/editions-page-data.md`](editions-page-data.md#3-the-first-party-apps), section 3).
 
 | App or product | Support | Maker statement |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ SH-8 to SH-13 met these. Each app's plan lines and admin page (CM-APP-007) stay 
 
 ## 4. The new things named so far
 
-Each is decided in `held/new.tsv`:
+Each is decided in [`held/new.tsv`](../new.tsv):
 - **Plus trial** (SH-9), at `settings/plan/*/plus/trial/terms`, with the platforms' other trials (the check after SH-9);
 - **Tipping** (SH-10), Settings > Checkout's anchor, the thing SH-35 and SH-50 named; a POS tip may be the same;
 - **Email customer** (SH-12), `mobile-email-customer:show`; Orders' `order:mobile:email-customer` is the same, for the coordinator to align;
@@ -102,7 +102,7 @@ Each is decided in `held/new.tsv`:
 
 ## 5. Where to look for more
 
-Each batch's notes (`shopify/notes-SH-8.md` to `notes-SH-13.md`) hold the cases behind its rules and the entries left open; `review-H-rulings.md` holds each ruling in full. Read a batch's notes only where a case is needed.
+Each batch's notes ([`shopify/notes-SH-8.md`](../shopify/notes-SH-8.md) to [`notes-SH-13.md`](../shopify/notes-SH-13.md)) hold the cases behind its rules and the entries left open; [`review-H-rulings.md`](../review-H-rulings.md) holds each ruling in full. Read a batch's notes only where a case is needed.
 
 ## 6. Rules added since the digest, as the coordinator kept them
 
@@ -149,5 +149,5 @@ From SH-18:
 - **R18.7:** a label's payment authentication takes CM-PLN-005 beside CM-SHP-002.
 - **R18.8:** an `eligibilityMatch` beta that only brings other modules leaves the route `core`, the beta in `reading`.
 
-The router is placed whole. Its changes between versions (`admin-router-changes`, SH-19) take their routes' lines (`method/held_router_changes.py`).
+The router is placed whole. Its changes between versions (`admin-router-changes`, SH-19) take their routes' lines ([`method/held_router_changes.py`](../../../../method/held_router_changes.py)).
 

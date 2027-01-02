@@ -2,7 +2,7 @@
 
 **What the batch is.** The last 75 entries of Shopify's `plan-page-admin`: ibx5bt-xy's plan page as it rendered in a settings dialog, its items read from `<body>`, so they hold the admin's own frame beside the page's last plan items.
 
-**The rule** (SH-89's R89.9, kept by its check; `method/held_plan_frame.py`):
+**The rule** (SH-89's R89.9, kept by its check; [`method/held_plan_frame.py`](../../../../method/held_plan_frame.py)):
 - **`out`, the admin's frame:** the main navigation (items lines 8 to 23), a repeat of what `admin-main-nav` holds and places for ibx5bt-xy; the keyboard shortcuts (lines 27 to 87) and their group headings, each shortcut naming another place as a key's target; and the UI strings (the drag hint, the dialog's Close).
 - **The trial banner** ('Trial ends in 2 days', 'Subscribe for $1', Select a plan) takes SH-3's line 9: CM-PLN-001 `core`, the store's days left its own.
 - **'Plus+'** is the Plus card's title, with an aria-hidden '+': SH-89's line 69.

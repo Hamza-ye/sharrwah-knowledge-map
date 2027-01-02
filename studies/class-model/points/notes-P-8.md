@@ -1,6 +1,6 @@
 # Notes: batch P-8 (S-02, points 77, 80 to 83, 85 to 92)
 
-These are the drafter's notes for the coordinator (`briefs/P-points.md`, "Notes"). The model is the merge at a11d4727. Every placement and slot filler below is the model's cell as `land_points.py cell` printed it. Every "reading" is marked as one.
+These are the drafter's notes for the coordinator ([`briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md), "Notes"). The model is the merge at a11d4727. Every placement and slot filler below is the model's cell as `land_points.py cell` printed it. Every "reading" is marked as one.
 
 **Count:** 13 points.
 - 7 are `landed`: S02-VP-77, S02-VP-83, S02-VP-85, S02-VP-86, S02-VP-87, S02-VP-91, S02-VP-92.
@@ -145,5 +145,5 @@ Leads on capabilities without outside cells, for the coordinator's reading:
 ## Problems with the brief or the script
 
 - None that blocked the work.
-- At first I separated `--terms` with commas, which `class_slice.py` reads as one phrase. Its separator is `;`. The single-term searches I ran cover the same ground, so nothing was missed.
+- At first I separated `--terms` with commas, which [`class_slice.py`](../../../method/class_slice.py) reads as one phrase. Its separator is `;`. The single-term searches I ran cover the same ground, so nothing was missed.
 - One cross-batch matter for the coordinator: conflict 6 (CM-TRU-006 on WooCommerce) is the thing that P-7's S02-VP-84 (who sets cookie preferences) asks about.

@@ -2,10 +2,10 @@
 
 ## Identifiers used
 
-From `select/ord.tsv`, part ORD-B, for this record:
-- Shopify `structures/shopify/admin-graphql-schema/2026-10:FulfillmentOrder` (1 hop), `FulfillmentOrderLineItem`, `FulfillmentHold`; the Functions schemas `fulfillment_constraints/2026-10` (`Input`, `CartFulfillmentConstraintsGenerateRunResult`, `Operation`, `DeliverableCartLine`) and `order_routing_location_rule/2026-10` (`Input`, `CartFulfillmentGroupsLocationRankingsGenerateRunResult`, `Operation`); the deliveries `fulfillment_holds/*` and `fulfillment_orders/*` of `webhook-deliveries/demo-fake-dev-store@2026-11-02-order-journeys`.
+From [`select/ord.tsv`](../../select/ord.tsv), part ORD-B, for this record:
+- Shopify `structures/shopify/admin-graphql-schema/2026-10:FulfillmentOrder` (1 hop), `FulfillmentOrderLineItem`, `FulfillmentHold`; the Functions schemas `fulfillment_constraints/2026-10` (`Input`, `CartFulfillmentConstraintsGenerateRunResult`, `Operation`, `DeliverableCartLine`) and `order_routing_location_rule/2026-10` (`Input`, `CartFulfillmentGroupsLocationRankingsGenerateRunResult`, `Operation`); the deliveries `fulfillment_holds/*` and `fulfillment_orders/*` of [`webhook-deliveries/demo-fake-dev-store@2026-11-02-order-journeys`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/webhook-deliveries/demo-fake-dev-store@2026-11-02-order-journeys).
 - Salla `POST /orders/{order_id}/inventory/relocate` and the answer `GET api.salla.dev/admin/v2/settings/fields/multi_warehouses.shipment_strategy`.
-- Statements of `select/ord-ORD-B-statements.tsv` on CM-SHP-009, CM-SHP-005, CM-SHP-010, CM-SHP-014 and CM-INV-009.
+- Statements of [`select/ord-ORD-B-statements.tsv`](../../select/ord-ORD-B-statements.tsv) on CM-SHP-009, CM-SHP-005, CM-SHP-010, CM-SHP-014 and CM-INV-009.
 
 ## cap_ids (a reading)
 
@@ -15,7 +15,7 @@ CM-SHP-009 (the work of fulfilment), CM-SHP-005 (order routing: DRX-ORD-502, DRT
 
 - Rows: 1 record, 15 fields, 15 states, 20 events, 2 extension points, 5 settings, 6 rules, 4 actors (after the corrections: DRT-ORD-521, DRT-ORD-522, DRR-ORD-524 and DRR-ORD-526 added).
 - Class items Shopify alone holds: 58 of the 67 rows (every row but DRF-ORD-502, DRT-ORD-501, DRT-ORD-502, DRT-ORD-503, DRT-ORD-521, DRT-ORD-522, DRR-ORD-504, DRR-ORD-524 and DRR-ORD-526). No other platform's selected schema holds a record of work assigned to a place; Salla and Zid hold the places associated with the order and how the place stock is taken from is chosen (DRF-ORD-502, DRT-ORD-501, DRT-ORD-521, DRT-ORD-522).
-- Extract rows cited here: 73 (20 of them the deliveries' root rows). Across the part's five records 284 of the part's 5,104 extract rows are cited; 4,820 stay in `extract/` at their keys (the grain). Among them: the 155 `Order` rows one hop from FulfillmentOrder (DR-ORD-1's, ORD-A's), the `FulfillmentOrderLineItem` value fields (sku, vendor, weight, warnings), `FulfillmentOrderAssignedLocation` and `FulfillmentOrderDestination` address lines, the Functions' `Cart`, `Localization` and `Shop` types, and every payload field of the deliveries below the root.
+- Extract rows cited here: 73 (20 of them the deliveries' root rows). Across the part's five records 284 of the part's 5,104 extract rows are cited; 4,820 stay in [`extract/`](../../extract) at their keys (the grain). Among them: the 155 `Order` rows one hop from FulfillmentOrder (DR-ORD-1's, ORD-A's), the `FulfillmentOrderLineItem` value fields (sku, vendor, weight, warnings), `FulfillmentOrderAssignedLocation` and `FulfillmentOrderDestination` address lines, the Functions' `Cart`, `Localization` and `Shop` types, and every payload field of the deliveries below the root.
 
 ## Readings, for the review
 
@@ -59,7 +59,7 @@ CM-SHP-009 (the work of fulfilment), CM-SHP-005 (order routing: DRX-ORD-502, DRT
 - **The fulfilment hold** (Shopify `FulfillmentHold`, with its own id, reason, notes, handle and the app that held it). Held here as a relation (DRF-ORD-507) and its reason (DRF-ORD-508).
 - **The merchant's request to a fulfilment service** (Shopify `FulfillmentOrderMerchantRequest`, with its own id, kind, message and the service's response). Held here as DRF-ORD-512.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DRF-ORD-502: Zid's `inventory_address` and Salla's `order_branches` added; the basis is `declared meaning: shopify, salla, zid`, `differ` (it was `role`).
 - DRT-ORD-501: Salla's and Zid's own descriptions are now cited (Salla's `stock_quantity.priority.text`; Zid's plan-feature description, statement `ZD-C-085/decides/ZD-S-0919`), and Shopify's routing statement moved to the new DRT-ORD-521, which also holds Salla's three options (the review's missed item SA-E-07e296e8).

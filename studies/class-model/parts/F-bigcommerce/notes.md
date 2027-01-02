@@ -1,9 +1,9 @@
 # F-bigcommerce: notes
 
 BigCommerce's thirteen concerns of domain F, mapped onto the model so far (F-anchor, F-woocommerce and its back-fill,
-F-zid: 44 capabilities). Read through `class_slice.py` only: `seed`, `model`, `concerns --where`, `statements`, `gaps`,
+F-zid: 44 capabilities). Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model`, `concerns --where`, `statements`, `gaps`,
 `key`, `search` and `candidates`. BigCommerce's statements are in English. Every placement below is a reading of the
-statements cited. BigCommerce has no Q1 matches or unclear candidates, so `rulings.tsv` is empty. "Commerce" in the
+statements cited. BigCommerce has no Q1 matches or unclear candidates, so [`rulings.tsv`](rulings.tsv) is empty. "Commerce" in the
 statements is BigCommerce's company (Commerce.com US, Inc. and its affiliates, BC-S-0425).
 
 ## How I cut

@@ -1,32 +1,32 @@
 # Review of `mks` and `cfg`: notes
 
-This is the independent review of the markets' records and the store's configuration records, read together as route B pairs them. It was made under `briefs/DR-review.md` against the worktree at `1ce61bd0`. The findings are in `review/mks-cfg.tsv`, one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
+This is the independent review of the markets' records and the store's configuration records, read together as route B pairs them. It was made under [`briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md) against the worktree at [`1ce61bd0`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ce61bd05f4792984ca487514c7d1579315d504e). The findings are in [`review/mks-cfg.tsv`](mks-cfg.tsv), one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
 
 ## What was reviewed
 
-- **`mks`, run sheet `DR-run-mks.md`:**
-  - DR-MKS-1: only the markets run's rows. These are DRF-MKS-1 to 10, DRS-MKS-1 and 2, DRE-MKS-1 to 4, DRT-MKS-2 to 18, DRR-MKS-6 to 15, DRA-MKS-2 and DRQ-MKS-1, with that run's sections of `notes.md`. Money's rows and the `references.tsv` rows were not re-reviewed.
+- **`mks`, run sheet [`DR-run-mks.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-mks.md):**
+  - DR-MKS-1: only the markets run's rows. These are DRF-MKS-1 to 10, DRS-MKS-1 and 2, DRE-MKS-1 to 4, DRT-MKS-2 to 18, DRR-MKS-6 to 15, DRA-MKS-2 and DRQ-MKS-1, with that run's sections of `notes.md`. Money's rows and the [`references.tsv`](../references.tsv) rows were not re-reviewed.
   - DR-MKS-2 and DR-MKS-3: whole.
-- **`cfg`, run sheet `DR-run-cfg.md`:** DR-CFG-1 to DR-CFG-3, whole. They were read from their part folders, since the merged files at `d3f75d77` don't hold them.
+- **`cfg`, run sheet [`DR-run-cfg.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cfg.md):** DR-CFG-1 to DR-CFG-3, whole. They were read from their part folders, since the merged files at [`d3f75d77`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/d3f75d7733876429ec75fa2945dc2e54a829c845) don't hold them.
 
 ## What was read
 
 - **The rules:**
-  - `briefs/DR-domain.md`;
-  - `briefs/DR-run-mks.md` and `briefs/DR-run-cfg.md`;
-  - `briefs/DR-domain-design.md`, section 3;
-  - `parts/_template/EXAMPLE.md`;
-  - `roles.tsv`.
+  - [`briefs/DR-domain.md`](../../briefs/DR-domain.md);
+  - [`briefs/DR-run-mks.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-mks.md) and [`briefs/DR-run-cfg.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cfg.md);
+  - [`briefs/DR-domain-design.md`](../../briefs/DR-domain-design.md#3-what-a-row-holds), section 3;
+  - [`parts/_template/EXAMPLE.md`](../parts/_template/EXAMPLE.md);
+  - [`roles.tsv`](../roles.tsv).
 - **The rows:** every file and `notes.md` of the six folders. Statuses were computed with `domain_merge.compute_status()` and the roles. `method/check_domain.py --part` gave 0 problems for each folder. Its notes are DR-MKS-1's statement shared with DR-STO-1, and the role rule's two demotions in DR-CFG-1.
 - **The evidence, through the rows' keys:**
   - `method/domain_extract.py --show mks --part-name MKS` (2,279 rows) and `--show cfg --part-name CFG` (5,206 rows);
   - `extract/<platform>.tsv`;
   - `select/mks-MKS-*` and `select/cfg-CFG-*`;
-  - `select/complete-lists.tsv`.
+  - [`select/complete-lists.tsv`](../select/complete-lists.tsv).
 - **Sources read at their keys:**
-  - observed-sh `b22c71ed` and `e4984072`: the plan feature set, the public pricing table, the admin router, and the shop request details;
-  - observed-sa `ef100c5d`, `b0bd0b16` and `4ca2e896`: the settings answers, the event lists, the dashboard translations, the onboarding steps, the plans answer, and help article 755;
-  - other-product-class `0d79b794`: Zid's profile answer and plan policies; BigCommerce's plan table HTML and control panel configuration;
+  - observed-sh [`b22c71ed`](https://github.com/Hamza-ye/observed-sh/commit/b22c71ed1065dea228b12ab9a43aa02d9eabaae6) and [`e4984072`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a): the plan feature set, the public pricing table, the admin router, and the shop request details;
+  - observed-sa [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6), [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96) and [`4ca2e896`](https://github.com/Hamza-ye/observed-sa/commit/4ca2e896a729215f422a137a364e7e9488610ba3): the settings answers, the event lists, the dashboard translations, the onboarding steps, the plans answer, and help article 755;
+  - other-product-class [`0d79b794`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4): Zid's profile answer and plan policies; BigCommerce's plan table HTML and control panel configuration;
   - sharrwah-knowledge-map: BigCommerce's pages 022, 040, 043, 087 and 088; Zid's pages 070, 080 and 175;
   - the WooCommerce 11.2.1 release: the install routine, the coming-soon helper, the features controller and the REST permission functions.
 - **Other parts' rows**, for check 6 and the answers: DR-STO-4 and DR-EXT-5. Rows the products, inventory and customers hubs hold were not counted as missed. None of them holds Salla's `scoped_prices` at this commit.
@@ -96,7 +96,7 @@ This is the independent review of the markets' records and the store's configura
      - One notes sentence carries the wrong numbers: DRR-CFG-10's "4 to 15".
    - **`store-information/v2.md`.** Only DRT-CFG-1 cites it. Its phrase names a time zone without describing it, so it is a basis finding, with no change of status.
    - **Salla's `/settings` statements.** All 35 statements selected by that identifier are route patterns, and none is cited by any CFG row: checked by key.
-   - **Zid's time zone.** Its key resolves to its row in `extract/zid.tsv`. That row is a field of Zid's store record (DR-STO-2's root type), with no description, so the role basis is right.
+   - **Zid's time zone.** Its key resolves to its row in [`extract/zid.tsv`](../extract/zid.tsv). That row is a field of Zid's store record (DR-STO-2's root type), with no description, so the role basis is right.
 2. **The two self-contradictions.**
    - **Shopify's Basic price (DRF-CFG-4).** Both values are cited, but the reading doesn't hold. The same admin comparison answers $39 for the store signed up as located in the US, and that answer is not cited. The notes say it is.
    - **The countries Zid serves (DRR-CFG-11).** Both sides are cited, and `meanings` is `conflict`, as the rule requires. The pages' own dates (2023 and 2026) are not in the row. A third Zid statement with a cite key (ZD-S-0741) is not cited.
@@ -107,7 +107,7 @@ This is the independent review of the markets' records and the store's configura
    - **Zid, who turns a feature on:** not stated. Nothing held states it.
    - **Salla**, which the coordinator didn't name, has a dashboard tooltip telling the merchant to contact the account manager to enable markets.
    - **`fired_by` of DRS-CFG-1 to DRS-CFG-5:** no held item states an actor. Shopify's trial statement says the trial begins when the merchant opens the store, a reading the notes should give.
-4. **The role rule.** Every established row of both hubs was checked against `roles.tsv`:
+4. **The role rule.** Every established row of both hubs was checked against [`roles.tsv`](../roles.tsv):
    - MKS's witnesses are all five platforms. No MKS row is affected.
    - In CFG, no established row counts WooCommerce.
    - The two rows the rule demotes, DRF-CFG-1 and DRR-CFG-1, are demoted as the rule requires.

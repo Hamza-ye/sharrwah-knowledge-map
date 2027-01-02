@@ -1,6 +1,6 @@
 # B-zid: notes
 
-The mapping part of domain B, Catalog and inventory (areas CAT, SEL, INV), for Zid: its 4 concerns that `scope.tsv`
+The mapping part of domain B, Catalog and inventory (areas CAT, SEL, INV), for Zid: its 4 concerns that [`scope.tsv`](../../scope.tsv)
 gives the domain (ZD-C-043, ZD-C-083, ZD-C-084, ZD-C-085), mapped onto the model of `B-anchor`, `B-woocommerce` and
 `B-backfill-woocommerce` (29 capabilities). Zid was never matched by Q1, so every landing is my join, by terms, and
 every join is a reading. Every row is a reading of the statements its keys cite; a fact is only what a cited statement
@@ -8,8 +8,8 @@ says. Where the brief left a choice to me, this file says so ("my judgment").
 
 Result: 4 new capabilities (CAT 2, INV 2), so the model is now CAT 15, SEL 8, INV 10. 4 landings (all 4 in capabilities
 of the model so far, none in new ones; 1 strained), 33 cells (22 held, 11 none-held), 67 evidence rows, 5 qualities, no
-slot fillers, no rulings (Zid has no unclear candidates). `python3 -I method/check_class_part.py
-studies/class-model/parts/B-zid`: 0 problems, 12 flags, each answered under "What the checker flagged".
+slot fillers, no rulings (Zid has no unclear candidates). [`python3 -I method/check_class_part.py
+studies/class-model/parts/B-zid`](../../../../method/check_class_part.py): 0 problems, 12 flags, each answered under "What the checker flagged".
 
 ## How I mapped, and why
 

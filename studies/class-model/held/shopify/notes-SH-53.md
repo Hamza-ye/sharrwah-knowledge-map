@@ -1,6 +1,6 @@
 # SH-53: Winter '23's last Product list heading, and Summer '23's first 81 features (high)
 
-**What the batch is.** 82 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
+**What the batch is.** 82 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - entry 1: Winter '23's last Product list heading, 'Commerce Components by Shopify' (line 4, `productList/solutions/8/collections/0/products/0`), left to this batch by SH-51's check;
 - entries 2 to 82: the Summer '23 Edition (line 5, `routes/($lang).editions.summer2023._index`; its hero title 'Shopify Editions Summer ’23'):
   - Featured (`featuredCollection`, 14 cards, entries 2 to 15);
@@ -17,7 +17,7 @@ A card listed in Featured and in a collection under the same handle is one entry
 - 77 entries are only on capabilities, 1 only `new` (SH-E-5105ac99), 4 on both (SH-E-e06df061, SH-E-6970c2c4, SH-E-500cc746, SH-E-9e317cee).
 - Supports over the lines (a line with two counts in each): `core` 83, `extension-point` 34, `shows` 33, `own-service` 18.
 
-**E1 to E18 are kept,** with the rulings in `review-H-rulings.md`'s last section. One ruling was added while I worked (after SH-69): a line takes its own scope where its thing is stated under its own condition. I applied it to SH-E-1d272a37 (bundles built with the APIs, Shopify Plus), SH-E-500cc746 (POS access, Shopify Plus), SH-E-f0bed13e (observability, Shopify Plus), SH-E-e18a17fc (organization-level custom apps, Shopify Plus) and SH-E-9e3f5c76 (Markets Pro's shipping). Where an entry was of a kind E1 to E18 don't cover, the rule I followed is below, for the coordinator to align with SH-54 to SH-67.
+**E1 to E18 are kept,** with the rulings in [`review-H-rulings.md`](../review-H-rulings.md)'s last section. One ruling was added while I worked (after SH-69): a line takes its own scope where its thing is stated under its own condition. I applied it to SH-E-1d272a37 (bundles built with the APIs, Shopify Plus), SH-E-500cc746 (POS access, Shopify Plus), SH-E-f0bed13e (observability, Shopify Plus), SH-E-e18a17fc (organization-level custom apps, Shopify Plus) and SH-E-9e3f5c76 (Markets Pro's shipping). Where an entry was of a kind E1 to E18 don't cover, the rule I followed is below, for the coordinator to align with SH-54 to SH-67.
 
 ## Rules I followed where E1 to E18 don't reach
 

@@ -1,6 +1,6 @@
 # Review of the held pass's dry run, part R6: the join
 
-**What this is.** Part R6 of the review that `studies/class-model/briefs/H-review.md` sets: the join of the six parts' rows and notes. It gives:
+**What this is.** Part R6 of the review that [`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-review.md) sets: the join of the six parts' rows and notes. It gives:
 - the counts;
 - the misses by cause and effect;
 - the important details;
@@ -12,20 +12,20 @@
 - what the batches never placed, and the notes' claims.
 
 **What was read, pinned:**
-- the six parts' rows and notes, `held/review-H-R1.tsv` to `review-H-R5b.tsv` and their `.md`, at `e18e5588`: R1 at `853dc57b`, R2 at `f0dd52bd`, R3 at `3c35d5cd`, R4 at `abfaeb98`, R5a at `689f8ff3`, R5b at `e18e5588`. The 458 rows were counted by script, with no `why` field rewritten;
+- the six parts' rows and notes, [`held/review-H-R1.tsv`](review-H-R1.tsv) to [`review-H-R5b.tsv`](review-H-R5b.tsv) and their `.md`, at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677): R1 at [`853dc57b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/853dc57b9e73b52a912120953073b7160c8770b9), R2 at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846), R3 at [`3c35d5cd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/3c35d5cd139c18c070b193ff9205f123504810dd), R4 at [`abfaeb98`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/abfaeb981b24b00e1877830d9a608fd22a0fe53c), R5a at [`689f8ff3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/689f8ff3b4612dedf36909f14ccbd42e56edac1a), R5b at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677). The 458 rows were counted by script, with no `why` field rewritten;
 - to settle where two parts disagree:
-  - `briefs/B-extent.md`, "Cells and evidence" and "Conventions from the dry run";
-  - `briefs/H-held.md` at `dc1e6414`. It is unchanged at `e18e5588`, so none of the fixes below is applied yet;
-  - the placements' `quality` fields at the batches' commits (`ff50bbee`, `33946dbc`). Both placement files are unchanged at `e18e5588`;
-- to say what the dry run doesn't hold: `held/batches.tsv` and `held/selection.tsv`;
-- the checker, `method/held_entries.py check`, at `e18e5588`, with the tests `1ac89d6e` added. It was run on BC-1 and ZD-1, and it writes nothing;
-- the founder's decision of 30 October on effort (`founder-decisions.tsv`, "What effort the agents run at, where the coordinator sets it").
+  - [`briefs/B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Cells and evidence" and "Conventions from the dry run";
+  - [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/studies/class-model/briefs/H-held.md) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6). It is unchanged at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677), so none of the fixes below is applied yet;
+  - the placements' `quality` fields at the batches' commits ([`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea), [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43)). Both placement files are unchanged at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677);
+- to say what the dry run doesn't hold: [`held/batches.tsv`](batches.tsv) and [`held/selection.tsv`](selection.tsv);
+- the checker, `method/held_entries.py check`, at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677), with the tests [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea) added. It was run on BC-1 and ZD-1, and it writes nothing;
+- the founder's decision of 30 October on effort ([`founder-decisions.tsv`](../../../founder-decisions.tsv), "What effort the agents run at, where the coordinator sets it").
 
 No evidence source was re-read: B-extent's and H-held's own words settle each disagreement.
 
-**A commit landed during the join:** `ccbb3037`. It turns BigCommerce's plan prices into one entry, `BC-E-f167af9a`, under the `meta:` rule, and adds it to BC-1 as its entry 101, for the batch's corrections. BC-1 now lists 148 entries, so its entry numbers after 100 run one higher than at `ff50bbee`. Below, BC-1's entries are numbered at `ff50bbee`, and lines are the placement file's. The check was run at `e18e5588`, before it. It changes nothing else this join reads: placements, notes, H-held.md and the checker are as above.
+**A commit landed during the join:** [`ccbb3037`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ccbb3037b801de67e8d8038b4d9c8ef4edbff64b). It turns BigCommerce's plan prices into one entry, `BC-E-f167af9a`, under the `meta:` rule, and adds it to BC-1 as its entry 101, for the batch's corrections. BC-1 now lists 148 entries, so its entry numbers after 100 run one higher than at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea). Below, BC-1's entries are numbered at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea), and lines are the placement file's. The check was run at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677), before it. It changes nothing else this join reads: placements, notes, [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and the checker are as above.
 
-**The costs are facts from the session's records** (`method/count_tokens.py`), given with the request for this part:
+**The costs are facts from the session's records** ([`method/count_tokens.py`](../../../method/count_tokens.py)), given with the request for this part:
 - **BC-1:** 7.9 million tokens for 147 entries, its context growing from 49,347 to 257,452 tokens over 51 requests;
 - **ZD-1:** 13.8 million for 153 entries, from 49,373 to 297,153 over 76 requests;
 - **the review's parts:** R1 11.4, R2 19.1, R3 23.9, R4 17.5, R5a 16.1, and R5b about the same, in millions.
@@ -71,7 +71,7 @@ Every line of both batches has at least one row. No line was placed `out` or `ou
 ## 2. The misses by cause and effect
 
 **The effect lists differ.**
-- R1, R2 and R3 worked from the brief at `2316f3ab`, which had no `held` effect. R4, R5a and R5b had it (`f0dd52bd`) and used it on no row.
+- R1, R2 and R3 worked from the brief at [`2316f3ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2316f3abe95a60d481ca16ea7d6e309ec4d87b43), which had no `held` effect. R4, R5a and R5b had it ([`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)) and used it on no row.
 - Under the definitions the brief gives now, 19 rows read `held`: R2's 15 CM-SEL-001 rows, given as `capability`, and R3's lines 112 (`column`) and 140, 157 and 168 (`count`). Each is a cell that held nothing becoming held, or a cell that the line alone holds holding nothing once the line moves.
 - R2's lines 92, 94 and 96, given as `capability`, read `column`: their cells, CM-PAY-016 and CM-B2B-001, already hold `core`.
 - Both counts are given below.
@@ -88,7 +88,7 @@ Every line of both batches has at least one row. No line was placed `out` or `ou
 
 Each cell gives the effect as the rows give it, then under the brief's `held`. The brief's cause is the largest: 138 of 251 rows (55%).
 
-**No row names the tool, though the leads lacked the right capability on 162 of 313 lines.** The parts couldn't see the leads the agents saw: the version before `99d429ad`, which inspection-HR's N-4 measured, and whose first-letter bug was fixed at `ff50bbee` (R2). So the tool's share is unknown, not nil (a reading).
+**No row names the tool, though the leads lacked the right capability on 162 of 313 lines.** The parts couldn't see the leads the agents saw: the version before [`99d429ad`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/99d429ad01d92495dd28e0e684609a16518ce230), which inspection-HR's N-4 measured, and whose first-letter bug was fixed at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea) (R2). So the tool's share is unknown, not nil (a reading).
 
 ### Per batch, with the lines
 
@@ -136,7 +136,7 @@ Each cell gives the effect as the rows give it, then under the brief's `held`. T
 | dashboard-page-index | 2 to 123 (122) | 48 | 40 | care filler 2, column 14; brief kind 1, column 29; evidence column 2 | Store conditions not in scope; second capabilities; app pages |
 | dashboard-route-manifest | 124 to 144 (21) | 9 | 7 | care capability 1, column 2; brief column 1; evidence count 2, capability 1, column 2 | Routes known by their names only |
 
-### Per rule of H-held.md (`dc1e6414`)
+### Per rule of [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) ([`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6))
 
 Each miss is counted under the rule its verdict tests:
 - wrong supports: rule 4;
@@ -208,7 +208,7 @@ The founder's decision of 30 October reads: "Where `high` or `xhigh` consistentl
   - the same miss is `held` on BC-1's lines 38 to 89 and 112, whose cells held nothing.
 
 **Not important on its own:** the rest of `column`, that is scope, terms, quality and readings. Two of these matter for quality, not for effort:
-- **a reading that misstates its source** goes into the model's evidence as `held_amend.py` writes it: BC-1 70 to 91; ZD-1 3, 116, 117 and 141. The checker's quote test now notes the quoted ones;
+- **a reading that misstates its source** goes into the model's evidence as [`held_amend.py`](../../../method/held_amend.py) writes it: BC-1 70 to 91; ZD-1 3, 116, 117 and 141. The checker's quote test now notes the quoted ones;
 - **a scope a store condition sets** says for which stores the model holds a page (27 rows on ZD-1). Every one of these misses is the brief's.
 
 **So counted: 92 of the 251 misses are important details.** By cause:
@@ -240,7 +240,7 @@ The founder's decision of 30 October reads: "Where `high` or `xhigh` consistentl
 - **What settles it.**
   - B-extent settles named store flags: "A released flag supports `core`, with its plan or store as its scope." These are `customerWallets`, `showNewZones`, `hasNewGifting`, `mustUseMarketsPricing` and `hasPos`.
   - It says nothing of a kind of store, a store's state or a computed condition. Those are method ruling M-11.
-- **R6's lean, a reading:** R4's split with R5b's naming. A condition left in `reading` reaches the cell only as text, since `class_slice.py` reads an entry's scope from its placement's `scope` (fact, `held_amend.py`, its header).
+- **R6's lean, a reading:** R4's split with R5b's naming. A condition left in `reading` reaches the cell only as text, since [`class_slice.py`](../../../method/class_slice.py) reads an entry's scope from its placement's `scope` (fact, [`held_amend.py`](../../../method/held_amend.py), its header).
 - **The counts:**
   - under R4's and R5b's rule, 10 more lines carry a missing scope: R5a's lines under the donation condition (80, 86 and 99 to 103; 100 adds it to its `showNewZones`), and its computed ones (84, 91, 92);
   - under R5a's rule, R4's 12 charity-condition rows (7, 12, 17 to 26) and R5b's 111 would be missing readings instead.
@@ -262,14 +262,14 @@ The founder's decision of 30 October reads: "Where `high` or `xhigh` consistentl
 - **The readings:**
   - R2 lets the gateways' marks ("Recurring Payments: ✔") stand as qualities, by H-held's rule 5, as the review brief told it to judge qualities. Its M3 names the question;
   - R3 rules that a mark of inclusion is never a quality (its F2, within B-extent). Its lines 113 and 119 are `wrong quality`;
-  - the checker at `1ac89d6e` follows R3.
+  - the checker at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea) follows R3.
 - **B-extent settles it, for R3:** a quality is "a limit, a certification, an uptime or a data location", and a mark is none of these.
 - **So 50 lines carry a miss no row counts:**
   - R2's 45 marked lines (38 to 62 but 43 and 53, and 70 to 91);
   - R3's five tax lines with `document_submission supported: true` (169, 172, 173, 175, 176).
 
   They are `brief`, `column`.
-- **The checker:** it prints them, 165 PROBLEMs on 50 lines. It misses R3's own two lines, "Custom SSL: Available (Scale), Available (Performance)" and the Shipper HQ line (113, 119), because it compares the whole value, plans and all (fact, `held_entries.py`, `MARKS`).
+- **The checker:** it prints them, 165 PROBLEMs on 50 lines. It misses R3's own two lines, "Custom SSL: Available (Scale), Available (Performance)" and the Shipper HQ line (113, 119), because it compares the whole value, plans and all (fact, [`held_entries.py`](../../../method/held_entries.py), `MARKS`).
 - Fix FX-16.
 
 **D5. The effect of a missing line on a capability that exists.**
@@ -296,7 +296,7 @@ The founder's decision of 30 October reads: "Where `high` or `xhigh` consistentl
   - R3, R5a and R5b say run steps aren't allowed as written.
 - **H-held's text settles it, for the three:**
   - rule 1 names "its item at the source and locator `entries.tsv` gives";
-  - the reading list names `index/` "by their rows" among the repository guides, and never `raw/runs/`, a run's answers or the locales.
+  - the reading list names `index/` "by their rows" among the repository guides, and never [`raw/runs/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs), a run's answers or the locales.
 - All four propose the same fix (FX-1).
 
 **D8. The platform's own list of third parties' services.**
@@ -314,23 +314,23 @@ The founder's decision of 30 October reads: "Where `high` or `xhigh` consistentl
 
 ## 5. The brief's ambiguities: the fixes, their standing, and the checker
 
-### Fixes to H-held.md
+### Fixes to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)
 
-Each fix gives its words to paste, the lines it touches, whether it stays within B-extent, and the checker test. A test marked "at `1ac89d6e`" is in the checker now.
+Each fix gives its words to paste, the lines it touches, whether it stays within B-extent, and the checker test. A test marked "at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea)" is in the checker now.
 
 **FX-1, rule 1: what else may be read** (all six parts: R1 F3, R3 F3, R4 F1, R5a F1, R5b; D6, D7). Add to rule 1:
-> **What else you may read to clarify it.** The structure's source is the file its `meta.json` names under `source` (`held_as`; `url` with `held_in`; `answer`) and the `source.*` file beside `items.jsonl`. Where `source.*` is a segment of a page, read the page around it for the definitions and the clause its words sit under, and compare its rows with the page's. You may also read the run steps `index/` names for the structure or the entry's route (`index/runs.tsv`, `index/ledger/`), the answers received at those steps, and, for a route no run opened, the locale strings of its own namespace. Cite each by file and line, or by run and step, quote it exactly, and mark the reading as one. They clarify what the entry is and whom it names. They never become entries, and the entry's `scope`, `filler` and `quality` come from its own words and its structure's source.
+> **What else you may read to clarify it.** The structure's source is the file its `meta.json` names under `source` (`held_as`; `url` with `held_in`; `answer`) and the `source.*` file beside `items.jsonl`. Where `source.*` is a segment of a page, read the page around it for the definitions and the clause its words sit under, and compare its rows with the page's. You may also read the run steps `index/` names for the structure or the entry's route ([`index/runs.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/runs.tsv), [`index/ledger/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger)), the answers received at those steps, and, for a route no run opened, the locale strings of its own namespace. Cite each by file and line, or by run and step, quote it exactly, and mark the reading as one. They clarify what the entry is and whom it names. They never become entries, and the entry's `scope`, `filler` and `quality` come from its own words and its structure's source.
 - **The lines whose verdicts rest on such files:**
   - BC-1 2 to 9 and 14 to 21 (the terms page, for the group), 29 to 37 (its definitions), 169 and 171 (steps 43 and 45);
   - ZD-1: 45 of R4's 61 readings and 39 of R5a's 41 (run pages); 7, 12 and 17 to 26 (the locales, for the charity condition); 104 and 110 (run steps); 125, 127, 130, 133, 134 and 142 (the locales).
 - **B-extent:** within it, the entry staying the statement. Two method rulings remain: M-12, and M-1 (FX-9).
-- **Test:** the quote NOTE (at `1ac89d6e`) searches the entry, the structure's sources and the run pages. Add the locales and the runs' answers, and check each quote against the file the reading cites. It then catches ZD-1 141, which cites steps whose text lacks the words, and clears 125 and 142, whose quotes are true.
+- **Test:** the quote NOTE (at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea)) searches the entry, the structure's sources and the run pages. Add the locales and the runs' answers, and check each quote against the file the reading cites. It then catches ZD-1 141, which cites steps whose text lacks the words, and clears 125 and 142, whose quotes are true.
 
 **FX-2, rule 1: footnotes** (R2's fix 6). Add:
 > A footnote that a mark of the entry points to (an asterisk on a value or a name) is part of the entry's text: place what it states.
 - **Lines:** BC-1 96, and 91.
 - **B-extent:** within it.
-- **Test:** the footnote NOTE, at `1ac89d6e`, prints line 96.
+- **Test:** the footnote NOTE, at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea), prints line 96.
 
 **FX-3, rule 2: every thing the entry's words name** (R1 F5, R2 fix 4, R3 F4, R5a F2). Replace "Where the entry is two capabilities' at once, write two lines with the same `entry_id`, each with its own `supports` and `reading`" with:
 > Read each thing the entry's words name: its title, its description or tooltip, a feature it marks, the page it opens. Where the entry is two or more capabilities' at once, write a line for each, with the same `entry_id` and its own `supports` and `reading`, even where that cell already holds `core`. Before you write one line, read the entry's leads and the cells of the capabilities its words name: where a cell's reading cites the same page, place or term, the entry is that capability's too. A second thing no capability holds takes its own `new` line.
@@ -338,7 +338,7 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
   - BC-1 29 to 37 odd, 38 to 89 (CM-SEL-001), 92, 94, 96, 112, 141, 148;
   - ZD-1 13, 14, 18, 66, 69, 71, 72, 75, 82, 87, 91, 92, 102, 104, 133.
 - **B-extent:** within it.
-- **Test:** none at `1ac89d6e` catches a missing line. Two of its tests point at some:
+- **Test:** none at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea) catches a missing line. Two of its tests point at some:
   - the mark PROBLEM's message ("a statement of the marked thing") points at the 15 CM-SEL-001 lines;
   - the footnote NOTE points at 96.
 
@@ -348,7 +348,7 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
 > Before you place a section, a route or a setting, search the model for its own place, as the navigation names it ("Settings > API and MCP > MCP") and by its path. Where another capability's cell already cites that place, the entry is that capability's.
 - **Lines:** BC-1 168; ZD-1 69 and 71.
 - **B-extent:** within it ("A place whose thing a capability already holds, as its cells' readings show, is that capability's evidence").
-- **Test:** the CHANGES print (at `1ac89d6e`) puts 157 and 168 in front as cells one line makes held. New: a NOTE for an entry whose place or path another capability's cell cites (`class_slice.py search`).
+- **Test:** the CHANGES print (at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea)) puts 157 and 168 in front as cells one line makes held. New: a NOTE for an entry whose place or path another capability's cell cites (`class_slice.py search`).
 
 **FX-5, rule 2: `new` against its parent's cells** (R3 F6). Add:
 > Where you would name a capability as a new thing's parent, read that capability's cells first: a place whose thing it already holds is its evidence, not a new thing.
@@ -375,7 +375,7 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
 > - `extension-point`: the entry shows third parties doing it through something the platform provides: an app store's category, an extension target, a provider interface, or an app's page (a route named for an application and open only to the apps permission).
 - **Lines:** BC-1 2 to 9, 14 to 21, 62, 132, 153; ZD-1 5, 13, 14.
 - **B-extent:** within it: its clauses, in its words.
-- **Tests at `1ac89d6e`:**
+- **Tests at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea):**
   - the NOTE for `extension-point` or `outside` on an entry naming a group company (BC-1 2 to 9);
   - the NOTE for `core` on a product named with the brand (BC-1 62; ZD-1 5);
   - CHANGES (BC-1 2 to 21; ZD-1 13).
@@ -387,7 +387,7 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
 > A company that a held statement places in the platform's group, in the entry, in another source of your batch (a terms page's parties or contracting entities) or in the cell's own maker evidence, is the platform's: cite that statement in `reading`. A named company that no held statement places in or out of the group is not a third party for that reason: place the line by what the entry shows, and note the gap.
 - **Lines:** BC-1 2 to 9, 14 to 21. The terms page names Feedonomics Holdings, LLC among Commerce's affiliates and subsidiaries, and as a Contracting Entity.
 - **B-extent:** the gap clause is within it. Maker evidence from another source of the batch is method ruling M-1, which the model's own CM-CHN-004 cell already follows for BC-S-0366.
-- **Test:** at `1ac89d6e`, the checker's `GROUP` list, the companies each platform's CM-ACC-002 cell names, gives:
+- **Test:** at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea), the checker's `GROUP` list, the companies each platform's CM-ACC-002 cell names, gives:
   - a PROBLEM for a group company as a filler;
   - a NOTE on `extension-point` that names one.
 
@@ -429,13 +429,13 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
 > `filler`: a third party or a law the entry's own words name as doing it or setting its terms. A party known only from the source (a link, a sibling card, a region's heading) goes in `reading`, never in `filler`, and a company of the platform's group is never a filler. A party the entry names whom the cell already holds as a filler for the same kind of line is a filler here too.
 - **Lines:** BC-1 2 to 9, 14 to 21, 99.
 - **B-extent:** within it.
-- **Tests:** at `1ac89d6e`, the two filler PROBLEMs catch all 16 of lines 2 to 9 and 14 to 21. New: a NOTE for an empty `filler` where the entry names a party the same cell holds as a filler (99).
+- **Tests:** at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea), the two filler PROBLEMs catch all 16 of lines 2 to 9 and 14 to 21. New: a NOTE for an empty `filler` where the entry names a party the same cell holds as a filler (99).
 
 **FX-16, rule 5: `quality`** (R3 F2; D4). Replace the `quality` bullet with:
 > `quality`: a limit, a certification, an uptime or a data location the entry states, as `<what>: <value in its words>`, by plan where the entry gives one. A mark that a thing is included or supported (a check mark, "Available", "Included", "Yes", `true`) is never a quality: on a plan table it gives the line its `scope`, the plans marked; on a provider's row it is a statement of the marked feature, placed on that feature's capability (rule 2).
 - **Lines:** BC-1 113, 119; by D4, also 38 to 62 but 43 and 53, 70 to 91, 169, 172, 173, 175 and 176.
 - **B-extent:** within it; these are its words.
-- **Test:** at `1ac89d6e`, the mark PROBLEM catches a bare mark. To catch 113 and 119, drop each parenthesized plan from the value and test each comma-separated piece.
+- **Test:** at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea), the mark PROBLEM catches a bare mark. To catch 113 and 119, drop each parenthesized plan from the value and test each comma-separated piece.
 
 **FX-17, rule 5: `terms`** (R5b). Add:
 > A term is the platform's word for the thing, never the store's state or a parent route's name.
@@ -447,15 +447,15 @@ Each fix gives its words to paste, the lines it touches, whether it stays within
 > A quote in `reading`, in single quotes, is copied exactly from the entry's text or from the file the reading cites, which it names. A reading that says what a cell holds quotes the cell.
 - **Lines:** BC-1 70 to 91; ZD-1 3, 116, 117, 141.
 - **B-extent:** within it ("No claim goes beyond what a cited statement says").
-- **Test:** at `1ac89d6e`, the quote NOTE catches BC-1 70 to 91 and ZD-1 141. Nothing catches 3, 116 or 117, whose claims carry no quote.
+- **Test:** at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea), the quote NOTE catches BC-1 70 to 91 and ZD-1 141. Nothing catches 3, 116 or 117, whose claims carry no quote.
 
 ### The checker, per recurring miss
 
-Run at `e18e5588` on the batches' placements:
+Run at [`e18e5588`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e18e55880d811e25248dc11d18ff74abf52b2677) on the batches' placements:
 - **BC-1:** 189 PROBLEMs, 37 NOTEs and 23 CHANGES lines;
 - **ZD-1:** no PROBLEM, 4 NOTEs and 24 CHANGES lines.
 
-| Recurring miss | Lines | Caught at `1ac89d6e`? | New test that would catch it |
+| Recurring miss | Lines | Caught at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea)? | New test that would catch it |
 | --- | --- | --- | --- |
 | A company of the group read as a third party | BC-1 2 to 9, 14 to 21 (32 rows) | yes: a group filler is a PROBLEM on all 16; the group NOTE on 2 to 9; CHANGES on all 16 | add to `GROUP` each group company a batch finds (FX-9) |
 | A filler the entry doesn't name | BC-1 14 to 21 | yes (PROBLEM) | — |
@@ -476,12 +476,12 @@ Run at `e18e5588` on the batches' placements:
 
 The rest stand.
 
-### The build, not H-held.md
+### The build, not [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)
 
 - **B-1, channel-catalog** (R1): label each entry with the store it was shown to (`meta.json`'s `source.store`: trial store, Oman, OMR). The list follows the store's country, and the 11 fillers on lines 2 to 27 then get a market.
 - **B-2, tax-services** (R3's F8): label each entry with the store's default countries under which the list was offered: the United States, Oman, the United Kingdom and Saudi Arabia, one answer.
 - **B-3, plan-comparison** (R3's F7):
-  - the `meta:` rule for `prices_above_the_table` is done at `ccbb3037`, during this join: the prices are BC-1's entry `BC-E-f167af9a`, to be placed in its corrections;
+  - the `meta:` rule for `prices_above_the_table` is done at [`ccbb3037`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ccbb3037b801de67e8d8038b4d9c8ef4edbff64b), during this join: the prices are BC-1's entry `BC-E-f167af9a`, to be placed in its corrections;
   - the billing toggle ("Annual (Save 25%)", "Monthly") and the GST line are in neither the items nor `meta.json`, which is the extractor's, read-only here. Under FX-1 the pass reads step 4's text as the structure's `held_as`.
 - **B-4, dashboard-page-index** (R4, R5a F7, R5b): carry into each entry:
   - each page object's permission;
@@ -492,7 +492,7 @@ The rest stand.
 
   This makes FX-7, FX-11 and FX-14 testable, and CM-SEL-007's titles reachable (M-14).
 - **B-5, dashboard-route-manifest** (R5b): render each route's module and its imports' names, without their hashes.
-- **B-6, contracting-entities** (R1): the segment ends at the byte where the grid's Feedonomics cell begins. The grid's last two rows are in `TERMS` only, as the evidence map records since `853dc57b`.
+- **B-6, contracting-entities** (R1): the segment ends at the byte where the grid's Feedonomics cell begins. The grid's last two rows are in `TERMS` only, as the evidence map records since [`853dc57b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/853dc57b9e73b52a912120953073b7160c8770b9).
 - **B-7, payment-gateways** (R2): the items hold the four tables only. The article's prose, 19 things in R2's list, is reachable only through FX-1 (the `held_as` text).
 
 ### The review brief, for any later review
@@ -500,7 +500,7 @@ The rest stand.
 - **H-review, "What to check", 4:** qualities are judged by B-extent's definition, as `supports` is (D4).
 - **`in_leads`:** say which capability it answers for on a `can't tell` row (D9).
 - **A line whose own placement stands beside a `missing line`** carries a `stands` row too (ZD-1 104 and 133 have none).
-- **Already corrected at `f0dd52bd`:** the R2 premise (the "65" phrase is BC-S-0150, not the article's) and the `held` effect.
+- **Already corrected at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846):** the R2 premise (the "65" phrase is BC-S-0150, not the article's) and the `held` effect.
 
 ### Method rulings for the coordinator's next report
 
@@ -525,7 +525,7 @@ Two questions are settled within B-extent here, not method rulings: the `beta` b
 
 ## 6. What the dry run doesn't hold, and so sets nothing for
 
-**Of the 144 structures the 70 batches hold, BC-1 and ZD-1 hold 8** (fact, `held/batches.tsv`). One of the 8 only in part: ZD-1 holds 34 of the route manifest's routes, all outside a store. Its in-store routes are ZD-2 to ZD-4's. The other 68 batches hold 14,580 entries.
+**Of the 144 structures the 70 batches hold, BC-1 and ZD-1 hold 8** (fact, [`held/batches.tsv`](batches.tsv)). One of the 8 only in part: ZD-1 holds 34 of the route manifest's routes, all outside a store. Its in-store routes are ZD-2 to ZD-4's. The other 68 batches hold 14,580 entries.
 
 **Values and rules the dry run never tests:**
 - **`out` and `outside`:** no line takes either. H-held's out list and the `outside` value are untested.
@@ -543,7 +543,7 @@ Two questions are settled within B-extent here, not method rulings: the `beta` b
 
 ## 7. Effort for the other batches, per kind of entry
 
-**The rule** (`founder-decisions.tsv`, 30 October, "Method (standing)"): `high` at least. A type of task moves to `xhigh` or `max` where `high` or `xhigh` "consistently misses important details", judged "by the quality and completeness of their results". The dry run ran `high` only, and its review ran at `max`. The judgement is a reading, resting on the misses named. A kind is named by what carries an entry's meaning, so that the coordinator can class the other batches' structures by it.
+**The rule** ([`founder-decisions.tsv`](../../../founder-decisions.tsv), 30 October, "Method (standing)"): `high` at least. A type of task moves to `xhigh` or `max` where `high` or `xhigh` "consistently misses important details", judged "by the quality and completeness of their results". The dry run ran `high` only, and its review ran at `max`. The judgement is a reading, resting on the misses named. A kind is named by what carries an entry's meaning, so that the coordinator can class the other batches' structures by it.
 
 | Kind of entry | Held in the dry run | Judgement | The misses it rests on |
 | --- | --- | --- | --- |
@@ -561,11 +561,11 @@ Six of them change a cell or its slots: 99, 112, 157, 161, 168, and 91 and 92 as
 
 **Why kind 2 and not kind 1:**
 - In kind 1, `high` made one choice per table, which a test now catches or which changes nothing.
-- In kind 2, `high` misses one judgement in ten lines on what a few words name, and no test at `1ac89d6e` catches most of them.
+- In kind 2, `high` misses one judgement in ten lines on what a few words name, and no test at [`1ac89d6e`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/1ac89d6ea8774d5e0360d745e55b9160719781ea) catches most of them.
 - FX-3 and FX-4, with the unplaced-lead NOTE, will catch some (24 of 36 missing lines have their capability among the leads). `xhigh` is for what they leave.
 
 **What would move kind 2 back to `high`:**
-- Place one slice of kind 2 again at `high`, with the fixed brief and checker: ZD-1's entries 59 to 100 (R5a's lines 63 to 103) and BC-1's 101 to 140 at `ff50bbee` (the settings list, R3's lines 124 to 168), 82 entries. Compare its care misses with R5a's and R3's rows.
+- Place one slice of kind 2 again at `high`, with the fixed brief and checker: ZD-1's entries 59 to 100 (R5a's lines 63 to 103) and BC-1's 101 to 140 at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea) (the settings list, R3's lines 124 to 168), 82 entries. Compare its care misses with R5a's and R3's rows.
 - If its important care misses fall to kind 1's, kind 2 runs at `high`.
 - At the measured 54,000 to 90,000 tokens an entry, that is about 4.4 to 7.4 million tokens. This assumes the per-entry cost of a smaller batch is no higher.
 
@@ -582,7 +582,7 @@ Six of them change a cell or its slots: 99, 112, 157, 161, 168, and 91 and 92 as
 
 ## 8. The leads
 
-Whether the right capability was among the entry's leads, as `show --candidates` prints them now (after `99d429ad`), not as the agents saw them. The count is per line on a capability: the line's own capability, or the one a `wrong capability` or `should not be new` row names. The `new` lines are left out.
+Whether the right capability was among the entry's leads, as `show --candidates` prints them now (after [`99d429ad`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/99d429ad01d92495dd28e0e684609a16518ce230)), not as the agents saw them. The count is per line on a capability: the line's own capability, or the one a `wrong capability` or `should not be new` row names. The `new` lines are left out.
 
 | Structure | Lines on a capability | Right capability among the leads | Missing lines with their capability among the leads |
 | --- | --- | --- | --- |
@@ -620,7 +620,7 @@ Whether the right capability was among the entry's leads, as `show --candidates`
 | channel-catalog | The store the catalog was shown to (Oman, OMR), so the fillers have no market; the Channel Manager's own place; the Storefronts block ("enable multi-geo selling", paid plans); the 19 Learn more links, which carry the maker evidence; "View more storefront platforms" (R1's table, at the catalog's source `002.frame-0.aria.yaml`) | column only (CM-CHN-001, CM-MKS-001, CM-CHN-007) | the build |
 | contracting-entities | The preamble's "any of Commerce’s affiliates, subsidiaries, including, but not limited to Feedonomics Holdings, LLC"; the definitions (Extension in full, Ecommerce Platform, Feedonomics Platform, Services, Affiliate); the Contracting Entity clause; the grid's last two rows | **count:** CM-MKT-010@bigcommerce gains `own-service`. **capability:** CM-APP-011's join (M-2). The rows: none (BC-S-0366, BC-S-0285 hold them) | the build (a segment) |
 | payment-gateways | The features' definitions with the marks; Paysafe, which sets USA ePay's terms; Accelerated Checkout's PayPal and Stripe; "Settings › Payments"; the funds held by the merchant service provider; fees, APMs, hosted gateways, Level 2 and 3 data, regulated products, notifications and Staff Action Logs, further resources (`001.text.txt`, lines 73 to 219) | **held:** CM-SEL-001@bigcommerce (with the 15 missing lines). **filler:** CM-TRU-010, CM-CHK-008. Readings: CM-PAY-001, CM-PAY-011's Q1 gap. The rest none | the build (tables only) |
-| plan-comparison | The billing period ("Annual (Save 25%)", "Monthly", "Billed Annually"); the prices; GST for Australia; Performance by quote; "Current plan: Free Trial" (step 4) | **count:** CM-PLN-002@bigcommerce, none-held, gains `core`. Readings: CM-PLN-001 (prices, an entry since `ccbb3037`), CM-PLN-007 (GST, scope Australia) | the build and the extractor |
+| plan-comparison | The billing period ("Annual (Save 25%)", "Monthly", "Billed Annually"); the prices; GST for Australia; Performance by quote; "Current plan: Free Trial" (step 4) | **count:** CM-PLN-002@bigcommerce, none-held, gains `core`. Readings: CM-PLN-001 (prices, an entry since [`ccbb3037`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ccbb3037b801de67e8d8038b4d9c8ef4edbff64b)), CM-PLN-007 (GST, scope Australia) | the build and the extractor |
 | settings-list | Each section's own address (the selection drops it; the agents took it from the source); the "new" marks on Search and MCP | none | the selection |
 | tax-services | Empty values; tax class codes; the store's default countries | none (the countries: scope, B-2) | the build |
 | dashboard-page-index | The 18 dropped pages' own titles in English and Arabic; the charity store's titles (Donations / التبرعات, Donation opportunities, Donors…); each page's permission, badge, listing condition and `alternativePaths`; Zid Ads' application 2812; Zid Voice's match; the Qitaf store list; what a donation store isn't given (stock notifications, bundle offers, Logistics) | **held:** CM-SEL-007@zid (M-14). The conditions: scope. The rest: column or none | the build (the extractor's pattern drops an empty path, a computed path or key, and a title that isn't literal) |
@@ -631,7 +631,7 @@ Whether the right capability was among the entry's leads, as `show --candidates`
 - R5a confirms that refutation for the six in its stretch;
 - R5b holds it for placements, but not for the titles, the marketplaces page's permission or its condition.
 
-The evidence map was corrected at `71fda2d8`.
+The evidence map was corrected at [`71fda2d8`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71fda2d8b9bc8272ae94ef37b7e33216f2daecee).
 
 ### The notes' claims that fail or hold only in part
 

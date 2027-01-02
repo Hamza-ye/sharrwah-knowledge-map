@@ -1,16 +1,16 @@
 # Review of the held pass's dry run, part R1: BC-1, lines 2 to 37
 
-**What this is.** Part R1 of the review that `studies/class-model/briefs/H-review.md` (at `2316f3ab`) sets: BC-1's lines 2 to 37, the structures channel-catalog (lines 2 to 27, entries 1 to 19) and contracting-entities (lines 28 to 37, entries 20 to 24). Its rows are in `review-H-R1.tsv`, one per verdict, 64 rows for 36 lines.
+**What this is.** Part R1 of the review that [`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/2316f3abe95a60d481ca16ea7d6e309ec4d87b43/studies/class-model/briefs/H-review.md) (at [`2316f3ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2316f3abe95a60d481ca16ea7d6e309ec4d87b43)) sets: BC-1's lines 2 to 37, the structures channel-catalog (lines 2 to 27, entries 1 to 19) and contracting-entities (lines 28 to 37, entries 20 to 24). Its rows are in [`review-H-R1.tsv`](review-H-R1.tsv), one per verdict, 64 rows for 36 lines.
 
 **What was read, pinned:**
-- BC-1's placements and notes at `ff50bbee`;
-- H-held.md and `held/selection.tsv` at `dc1e6414`;
-- the model at `13205959`, through `class_slice.py` and `land_points.py cell` (unchanged since in the files read);
-- other-product-class at `0d79b794f`.
+- BC-1's placements and notes at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea);
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/studies/class-model/held/selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6);
+- the model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670), through [`class_slice.py`](../../../method/class_slice.py) and `land_points.py cell` (unchanged since in the files read);
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4).
 
 **The sources, as cited below:**
-- **ARIA:** the catalog's source, `other-product-class@0d79b794f:bigcommerce/raw/runs/20261029T023811Z-channels-en/steps/002.frame-0.aria.yaml`. Its sha256 matches `meta.json`.
-- **TERMS:** the contracting entities' page, which their `meta.json` names under `source`: `https://www.commerce.com/terms/`, held in `bigcommerce/raw/runs/20261029T024622Z-legal-pricing-docs/fetch.warc.gz`. The record is `fetch.cdx` line 2, offset 1160, `urn:uuid:e7a61d91-2f1a-4a1a-ab8e-f71353f3b9ad`. A second capture, at offset 132484, reads the same. It was read with a WARC reader of my own (scratchpad), not with the repository's script.
+- **ARIA:** the catalog's source, [`other-product-class@0d79b794f:bigcommerce/raw/runs/20261029T023811Z-channels-en/steps/002.frame-0.aria.yaml`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T023811Z-channels-en/steps/002.frame-0.aria.yaml). Its sha256 matches `meta.json`.
+- **TERMS:** the contracting entities' page, which their `meta.json` names under `source`: `https://www.commerce.com/terms/`, held in [`bigcommerce/raw/runs/20261029T024622Z-legal-pricing-docs/fetch.warc.gz`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T024622Z-legal-pricing-docs/fetch.warc.gz). The record is `fetch.cdx` line 2, offset 1160, `urn:uuid:e7a61d91-2f1a-4a1a-ab8e-f71353f3b9ad`. A second capture, at offset 132484, reads the same. It was read with a WARC reader of my own (scratchpad), not with the repository's script.
 - `source.html` beside `items.jsonl` is only a segment of TERMS: the grid's header and first five rows. Its sha256 matches `meta.json`'s `sha256_of_segment`.
 
 Every claim below is a reading unless it quotes a source or the model, which are facts at the commits above.
@@ -76,10 +76,10 @@ A reading, from each card (ARIA) and its source step only, with the terms (TERMS
 | 22 | Buy Buttons | no one named. The slug `Buy-Buttons-app` is an address | `core`, maker gap | none |
 | 23 | PayPal Zettle POS | PayPal Zettle: "PayPal Zettle's all-in-one POS solution". Its Learn more is Zettle's own guide to connecting with BigCommerce (ARIA:131-132) | `extension-point` | PayPal Zettle |
 | 24 to 26 | Amazon, Walmart, eBay | no one named for the connection; the marketplace is the venue | `core`, maker gap | Amazon, Walmart, eBay |
-| 27 | impact.com | impact.com. Its Learn more is the App Marketplace's page `www.bigcommerce.com/apps/impact-partnership-cloud/` (ARIA:159-160) | `extension-point` | impact.com |
+| 27 | impact.com | impact.com. Its Learn more is the App Marketplace's page [`www.bigcommerce.com/apps/impact-partnership-cloud/`](https://www.bigcommerce.com/apps/impact-partnership-cloud/) (ARIA:159-160) | `extension-point` | impact.com |
 
 **"Who builds these connections isn't stated"** (notes, item 4: Buy Buttons, Amazon, Walmart, eBay, on lines 22 and 24 to 26). It holds, as a fact of the step: no card and no word of the step names a maker.
-- The Learn more targets are addresses: `sell.amazon.com/?ld=rpussoa-bigcommerce`, and BigCommerce's articles `Setting-Up-Walmart`, `eBay-App` and `Buy-Buttons-app` (ARIA:139-152, 123-124).
+- The Learn more targets are addresses: [`sell.amazon.com/?ld=rpussoa-bigcommerce`](https://sell.amazon.com/?ld=rpussoa-bigcommerce), and BigCommerce's articles `Setting-Up-Walmart`, `eBay-App` and `Buy-Buttons-app` (ARIA:139-152, 123-124).
 - B-extent's own-service clause settles the value: "Without a statement naming the company, place the cell by what its statements show, and note the missing maker statement as a gap". What they show is the platform's own Channel Manager offering the channel: `core`, as CM-CHN-003's cell already reads.
 - What would settle the maker is a statement naming it. The articles `eBay-App` and `Buy-Buttons-app` may hold one; this part didn't search for them beyond the step.
 - A lead, not read: TERMS defines the Feedonomics Platform as also "aggregating order data, bridging order management and fulfillment". But no marketplace card names Feedonomics, so CM-CHN-003's gap stays.
@@ -129,9 +129,9 @@ Judged by each entry's own words and its own sources only.
 
 None of my part's 36 lines does:
 - lines 11 and 14 to 21 cite ARIA, which is the structure's own source (`meta.json`'s `held_as`);
-- lines 23 and 28 to 37 cite the model's cells, which H-held.md names.
+- lines 23 and 28 to 37 cite the model's cells, which [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) names.
 
-My own verdicts on lines 2 to 9 and 14 to 21 do rest on another structure's source (TERMS). H-held.md doesn't allow that for those entries: its rule 1, and its Rules' "only from what the entry and its source state". That is fix F1.
+My own verdicts on lines 2 to 9 and 14 to 21 do rest on another structure's source (TERMS). [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) doesn't allow that for those entries: its rule 1, and its Rules' "only from what the entry and its source state". That is fix F1.
 
 ## What the batch never placed
 
@@ -143,8 +143,8 @@ My own verdicts on lines 2 to 9 and 14 to 21 do rest on another structure's sour
 | The category link "Featured channels" to `#featured-channels-by-feedonomics` | ARIA:10-11 | no. It ties the category to Feedonomics, which lines 14 to 21 rest on | the build |
 | The Storefronts block: "Create more storefronts with paid plan"; "Optimize your operations and enable multi-geo selling with Multi-storefront capabilities. Manage multiple storefronts in one place by upgrading to one of our paid plans."; "Upgrade plan" | ARIA:61-67 | Column on two cells. CM-CHN-007 takes the paid plans as scope (line 11). CM-MKS-001's BigCommerce cell is core on S-02's statements only and gains held evidence for "multi-geo selling" | the build: `meta.json`'s `items` note records it, as no item |
 | Each card's Learn more, 19 links | ARIA:32-33 ... 159-160 | No count. They carry the maker evidence above: Zettle's guide, impact.com's App Marketplace page, `Feedonomics-for-<channel>` | the build. The notes name this |
-| "View more storefront platforms", to `developer.bigcommerce.com/tools-resources#headless-integrations` | ARIA:86-87 | CM-SFR-011 at most: other storefront platforms, none named. Column | the build. The notes name this |
-| The store the catalog is shown to: `meta.json`'s `source.store`, "trial store w5pamplexj, default country Oman, currency OMR". The REGISTER notes "the list follows the store's country and currency" | `meta.json`; `structures/REGISTER.tsv` | Filler. Every channel line's scope is empty, so its fillers get no market: Google, Meta, Microsoft, Pinterest, TikTok, DEITY, PayPal Zettle, Amazon, Walmart, eBay, impact.com | the build: the entries' label is `.`. H-held rule 5 takes scope from the entry's words only |
+| "View more storefront platforms", to [`developer.bigcommerce.com/tools-resources#headless-integrations`](https://developer.bigcommerce.com/tools-resources#headless-integrations) | ARIA:86-87 | CM-SFR-011 at most: other storefront platforms, none named. Column | the build. The notes name this |
+| The store the catalog is shown to: `meta.json`'s `source.store`, "trial store w5pamplexj, default country Oman, currency OMR". The REGISTER notes "the list follows the store's country and currency" | `meta.json`; [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) | Filler. Every channel line's scope is empty, so its fillers get no market: Google, Meta, Microsoft, Pinterest, TikTok, DEITY, PayPal Zettle, Amazon, Walmart, eBay, impact.com | the build: the entries' label is `.`. H-held rule 5 takes scope from the entry's words only |
 
 ### contracting-entities (sources `source.html` and TERMS)
 
@@ -160,7 +160,7 @@ TERMS links the Professional Services program document (`/terms/professional-ser
 
 ## The notes' claims for my structures
 
-| Claim (`notes-BC-1.md` at `ff50bbee`) | Verdict | Why |
+| Claim ([`notes-BC-1.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ff50bbee922f365e346f41836e17ffc520dd9cea/studies/class-model/held/bigcommerce/notes-BC-1.md) at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea)) | Verdict | Why |
 | --- | --- | --- |
 | channel-catalog is entries 1 to 19, contracting-entities 20 to 24 | stands | `entries.tsv` locates them at `items.jsonl` lines 1 to 19 and 1 to 5. The entries' text matches the items |
 | Couldn't tell 3: the Feedonomics cards are `extension-point`, "Not `own-service`: no entry names Feedonomics as a company of Commerce's group" | wrong in its outcome | True of the channel entries. But the batch's own contracting-entities source names Feedonomics Holdings, LLC among Commerce's affiliates and subsidiaries (TERMS): `own-service`. Its "stricter reading ... would make 9 to 13 `core`" is right for that reading |
@@ -174,7 +174,7 @@ TERMS links the Professional Services program document (`/terms/professional-ser
 | Items against source, channel-catalog: the items leave out the Learn more links, the "Create more storefronts with paid plan" block with "Upgrade plan", and "View more storefront platforms" | stands, incomplete | All three are at ARIA:32-160, 61-67 and 86-87. It also leaves out the banner, "Channels" and "Add new channel" (ARIA:1-4), and the store the catalog is shown to |
 | Items against source, contracting-entities: not listed | missed | TERMS's grid has two more rows (Feedonomics, Makeswift), and the definitions the rows' words need |
 | Problems: "The supports rules don't cover a catalog card ..." | partly settled | B-extent settles it by who is named doing the work. Whether the catalog is "something the platform provides" is M2 |
-| Problems: `show --candidates` drops a word's first letter | fixed | Fixed at `ff50bbee` ("whole words only"). The current leads for entries 1 to 24 show none of those fragments |
+| Problems: `show --candidates` drops a word's first letter | fixed | Fixed at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea) ("whole words only"). The current leads for entries 1 to 24 show none of those fragments |
 | New things | none in my part | — |
 
 ## Where the model's cells differ from the held evidence (found on the way)
@@ -185,9 +185,9 @@ TERMS links the Professional Services program document (`/terms/professional-ser
 - **CM-CHN-007's note:** "no statement of BC-C-039 ties a storefront to a place". The Storefronts block reads "enable multi-geo selling with Multi-storefront capabilities" (ARIA:64).
 - **CM-ACC-002's reading:** the Feedonomics and Makeswift rows "are inventory entries no statement covers (BC-I-0547, BC-I-0548)". BC-S-0366 and BC-S-0285 are statements of the same rows, cited in CM-CHN-004 and CM-SFR-006.
 
-## Fixes to H-held.md, and the method rulings
+## Fixes to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), and the method rulings
 
-Each fix is in words the coordinator can paste, with whether it stays within B-extent.md and the checker test that would catch the miss.
+Each fix is in words the coordinator can paste, with whether it stays within [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) and the checker test that would catch the miss.
 
 - **F1, rule 4, `own-service`** (lines 2 to 9, 14 to 21). Replace the bullet with:
 
@@ -249,7 +249,7 @@ Each fix is in words the coordinator can paste, with whether it stays within B-e
 
 ## The leads
 
-`show --candidates` at HEAD is the version after `99d429ad`. The right capability is among the leads for:
+`show --candidates` at HEAD is the version after [`99d429ad`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/99d429ad01d92495dd28e0e684609a16518ce230). The right capability is among the leads for:
 - **channel-catalog: 5 of 26 lines.**
   - Leads hold the right capability: lines 12 (CM-SFR-011), 23 (CM-POS-001) and 24 to 26 (CM-CHN-003).
   - The 16 Feedonomics lines lead to CM-CAT-001, CM-API-003, CM-CHN-001, CM-AIA-005 and CM-AIA-003; never to CM-CHN-004 or CM-MKT-010.

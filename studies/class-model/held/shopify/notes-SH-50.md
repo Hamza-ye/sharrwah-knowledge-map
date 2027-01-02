@@ -1,12 +1,12 @@
 # SH-50: Shopify's `editions-page-data`, its first batch (high)
 
-**What the batch is.** 130 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
-- entries 1 to 10: the Editions index's `albumsData`, one album per edition, fall 2026 back to summer 2022 (line 1 of `items.jsonl`);
+**What the batch is.** 130 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
+- entries 1 to 10: the Editions index's `albumsData`, one album per edition, fall 2026 back to summer 2022 (line 1 of [`items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl));
 - entries 11 to 46: the Summer '22 Edition's merchant page, its six chapters (Find Customers to Scale and Build) (line 2);
 - entries 47 to 63: the Summer '22 developer page, `/editions/summer2022/dev` (line 3);
 - entries 64 to 130: 67 of the Winter '23 Edition's 136 solution items, from Boost conversion to Find & engage customers' 'Let shoppers manage orders and returns with new customer accounts' (line 4). SH-51 begins with the next item, 'Create tokengated experiences'.
 
-**No batch had placed this structure before SH-50.** `held_entries.py earlier` prints no line on the entries' own keys. Its few hits are lines of SH-34 and SH-8, both unchecked, on keys such as `markets`, `checkout`, `functions`, `balance` and `metafields`. Those are feature ids, and the lines name other things. The changelog's first batch, SH-34, ran beside this one and isn't checked; I didn't wait for it. The coordinator's rulings after SH-34 and SH-8 were added to `review-H-rulings.md` while I worked, and I applied them:
+**No batch had placed this structure before SH-50.** `held_entries.py earlier` prints no line on the entries' own keys. Its few hits are lines of SH-34 and SH-8, both unchecked, on keys such as `markets`, `checkout`, `functions`, `balance` and `metafields`. Those are feature ids, and the lines name other things. The changelog's first batch, SH-34, ran beside this one and isn't checked; I didn't wait for it. The coordinator's rulings after SH-34 and SH-8 were added to [`review-H-rulings.md`](../review-H-rulings.md) while I worked, and I applied them:
 - a preview the merchant can enable is `core`;
 - Shop's own things are `own-service`;
 - a second line on one capability is allowed under its own condition;
@@ -26,7 +26,7 @@ These rules apply to every edition of the structure. The later editions carry ot
 ### E1. What an entry is, and what to read with it
 
 - **An entry is one feature card of one edition's page.** Its edition is the page in `within`, and the reading names it ("the Winter '23 Edition"). Its section is in `within` too: summer 2022's chapter; winter 2024's `parentSection`; later editions' `within`.
-- **Winter 2023's solution items carry no section in `within`** (only `editions-winter2023`). Take it from the locator's `solutions/N/collections/M`. The titles are the page's `nav.navPillSolutions`, `solutionTitleHtml` and `collectionTitles[M]`, which the rendered page shows (`structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl`, lines 73 to 112). Read each item with its solution and collection, as rule 1 reads a list item with its heading. Winter 2023's `productList` entries do carry both in `within`.
+- **Winter 2023's solution items carry no section in `within`** (only `editions-winter2023`). Take it from the locator's `solutions/N/collections/M`. The titles are the page's `nav.navPillSolutions`, `solutionTitleHtml` and `collectionTitles[M]`, which the rendered page shows ([`structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl#L73-L112), lines 73 to 112). Read each item with its solution and collection, as rule 1 reads a list item with its heading. Winter 2023's `productList` entries do carry both in `within`.
 - **The card's own words:**
   - the title: `heading`, `title`, `cardTitle`, `headlineTitle`, `shortTitle`;
   - the subheading;
@@ -100,7 +100,7 @@ The capability is the one the card's title and description name, read with its s
 - **A preview the merchant can turn on now is `core`,** with its plans as its scope, its preview and release date in `reading` (the ruling after SH-34, 'Feature test drives').
 - **'Now available', 'new', 'now' and 'Finally—now you can'** are release markers in `reading`. The support is the one the words give.
 - **A card in a collection whose lead card states the limit inherits it.** Winter 2023's Managed Markets cards (entries 100 to 102) name the Managed Markets carrier account, its duties and its localization. They are read with their collection's first card, 'Introducing Managed Markets', 'Join the waitlist': `shows`. This is a reading.
-- **Where a card has an early-access link and an admin link too,** give each part its support on one line (`core;shows`). Order routing (entry 98): the rules at `admin.shopify.com/settings/shipping` are `core`; the market-specific routing behind 'Sign up for early access' is `shows`.
+- **Where a card has an early-access link and an admin link too,** give each part its support on one line (`core;shows`). Order routing (entry 98): the rules at [`admin.shopify.com/settings/shipping`](https://admin.shopify.com/settings/shipping) are `core`; the market-specific routing behind 'Sign up for early access' is `shows`.
 - **Where the merchant page and the dev page read differently,** each is placed by its own words. Checkout Extensibility's merchant card says 'Shopify Plus merchants can now customize their checkout using apps' and is `extension-point`, with the tray's 'Now in Developer Preview' in `reading`. The dev card says 'Deploy exclusively for Plus merchants…' and is `extension-point`, with the preview in `reading`. Data Protection's merchant card is `core` on its present tense, 'Take control over which apps access customers' personal data'. The dev card's only statement is 'APIs will redact…', so it is `shows`.
 
 ### E6. Scope
@@ -168,7 +168,7 @@ A conversion or speed claim ('70% higher checkout-to-order rate', '4X faster', '
    - Winter '23's cards sit in the collection 'Fully integrated in-person selling', and one links the admin's POS app page. I placed them `core` (POS Go `own-service`, 'our … device').
    - What would settle it: whether a collection title's 'integrated' places POS's features in the platform, or POS is a separate app whose features are `shows` without a maker statement. The model's CM-POS-001 is `core` on its plan rows, so neither changes the cell.
 2. **Tokengated Commerce (entry 26), `own-service;shows`.** The store side names a product by its brand alone. 'Tokengate in your store or Shop App' gives Shop's part. It changes CM-SEL-003, whose `extension-point` rests on the admin's `nft-application` route.
-3. **Shopify Inbox (entry 127), `core`.** Its link is `admin.shopify.com/inbox/integrations`, not under `apps/`, but the admin router held doesn't hold an `inbox` route, and the card also links `apps.shopify.com/inbox`. If `/inbox` is the app's page, the line is `shows` with a CM-APP-007 line.
+3. **Shopify Inbox (entry 127), `core`.** Its link is [`admin.shopify.com/inbox/integrations`](https://admin.shopify.com/inbox/integrations), not under `apps/`, but the admin router held doesn't hold an `inbox` route, and the card also links [`apps.shopify.com/inbox`](https://apps.shopify.com/inbox). If `/inbox` is the app's page, the line is `shows` with a CM-APP-007 line.
 4. **Shopify Payments in France (entry 86), `core`.** The card names no admin place. I read Shopify Payments as the store's own payment service ('Set up Shopify Payments'), as CM-PAY-002 holds it, not as a separate product.
 5. **Shopify Email (entries 31, 125, 126).**
    - Entry 31 is `core` on 'all within Shopify'.
@@ -190,7 +190,7 @@ Each has no place of its own in its entries: one page states it, with no admin r
 | Sanity integration: a third party's content system connected to the Online Store through an app (filler Sanity) | SH-E-64bfaaff | E, CNT, near CM-CNT-003 | sanity; CMS; content management | CM-CNT-003 (store pages), CM-ANL-003, CM-APP-010: none holds outside content |
 | Tipping: buyers' tips at the point of sale, in the Customer View app | SH-E-f70f18b8 | E, POS, under CM-POS-001 | custom line; smart grid; tipping; tip; receipt | CM-POS-001, CM-POS-004, CM-PAY-021: none. Shopify's checkout tipping settings aren't in this entry |
 | Staff sales attribution: sales credited to the staff who made them | SH-E-ada073f2 | A, STF, under CM-STF-001 | staff attribution; sales attribution; pos staff | CM-MKT-008 (credits orders to marketing: a homonym), CM-STF-004 (staff targets): neither |
-| Quantity rules: minimums, maximums, case packs and increments per product and variant, by customer | SH-E-18baf046 | D, B2B, under CM-B2B-003 (its help link is `b2b/catalogs`) | minimum quantity; maximum quantity; increment; purchase limit; quantity limit | CM-CAT-002, CM-INV-004, CM-CHK-005 (app-written rules), CM-ORD-010: none |
+| Quantity rules: minimums, maximums, case packs and increments per product and variant, by customer | SH-E-18baf046 | D, B2B, under CM-B2B-003 (its help link is [`b2b/catalogs`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/b2b/catalogs)) | minimum quantity; maximum quantity; increment; purchase limit; quantity limit | CM-CAT-002, CM-INV-004, CM-CHK-005 (app-written rules), CM-ORD-010: none |
 
 ## The CHANGES lines, and what I decided on each
 
@@ -217,9 +217,9 @@ Each line was read again against its source.
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **Summer 2022's first paragraph:** 'Welcome to Shopify Editions, where twice a year we show you everything that we’ve been building.' (`structures/shopify/editions/www.shopify.com_editions_summer2022/items.jsonl`, line 1; `fetch.warc.gz@16179`). It is a general statement of who builds the page's features. It is in the rendered page, which the held pass reads only for fall 2026.
-- **Winter 2023's solution headers.** Each `solutionHeader.headingHtml` and `subhead` (line 4 of `items.jsonl`), such as Expand with B2B's 'Since launching 6 months ago, we’ve already improved B2B on Shopify with dozens of enhancements', and its video descriptions. The `hero.subheadHtml` too: 'Over 100 product updates to help businesses and developers build for the long-term'.
-- **Winter 2023's `productNodeMap`,** the 'Product map' of 'Commerce Components' ('Navigate how the underlying technologies and components that power Shopify are associated to the product, features, and updates that we’ve shipped'). No entry holds it (`entries.tsv` has none). It is a lead for CM-API or the composable stack.
+- **Summer 2022's first paragraph:** 'Welcome to Shopify Editions, where twice a year we show you everything that we’ve been building.' ([`structures/shopify/editions/www.shopify.com_editions_summer2022/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_summer2022/items.jsonl#L1), line 1; `fetch.warc.gz@16179`). It is a general statement of who builds the page's features. It is in the rendered page, which the held pass reads only for fall 2026.
+- **Winter 2023's solution headers.** Each `solutionHeader.headingHtml` and `subhead` (line 4 of [`items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_summer2022/items.jsonl)), such as Expand with B2B's 'Since launching 6 months ago, we’ve already improved B2B on Shopify with dozens of enhancements', and its video descriptions. The `hero.subheadHtml` too: 'Over 100 product updates to help businesses and developers build for the long-term'.
+- **Winter 2023's `productNodeMap`,** the 'Product map' of 'Commerce Components' ('Navigate how the underlying technologies and components that power Shopify are associated to the product, features, and updates that we’ve shipped'). No entry holds it ([`entries.tsv`](entries.tsv) has none). It is a lead for CM-API or the composable stack.
 - **The summer 2022 chapters' subheadings,** such as 'Connect with high-value buyers and increase sales—on your own terms'. They are in the rendered page only.
 - **Leads no line takes**, all named in passing:
   - CM-CHK-009 (custom fields at checkout, which holds nothing on Shopify): 'things like additional fields' that checkout apps add (SH-E-103a51c0);
@@ -251,7 +251,7 @@ None I relied on. E3's reading of the platform's own developer tools as `core`, 
 - **The two withdrawn changes stay withdrawn:**
   - Hydrogen is `core`, as CM-DVT-001 reads the platform's own developer tools;
   - PayPal for pre-orders is `core` on CM-PAY-013 and `shows` on CM-SEL-005.
-- **New things,** decided in `held/new.tsv`: Linkpop, Try before you buy, Planet (with its CM-APP-011 `own-service` line), Sanity integration, Tipping, Staff sales attribution, Quantity rules.
+- **New things,** decided in [`held/new.tsv`](../new.tsv): Linkpop, Try before you buy, Planet (with its CM-APP-011 `own-service` line), Sanity integration, Tipping, Staff sales attribution, Quantity rules.
 - **Winter '23's Product list repeats each solution item.** It has 122 entries: 23 in SH-51, 98 in SH-52 and 1 in SH-53.
   - Each Product list entry takes the line of the item it names (the notes, under "the same feature on two pages").
   - `held_entries.py earlier` now reads a `heading:` field, so it prints the item's line in one call.

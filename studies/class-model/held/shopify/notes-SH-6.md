@@ -1,12 +1,12 @@
 # SH-6: notes (Shopify, 124 entries of `admin-role-permissions`)
 
-Batch SH-6, effort `high`, read under `briefs/H-held.md`, the coordinator's rulings to the last section of `held/review-H-rulings.md`, SH-3's P1 to P8 and SH-4's S1 to S8 as the coordinator's checks keep them, and SH-5's notes. Evidence: observed-sh at `3cae5171c`. 124 entries, 151 lines in `placements-SH-6.tsv`:
+Batch SH-6, effort `high`, read under [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), the coordinator's rulings to the last section of [`held/review-H-rulings.md`](../review-H-rulings.md), SH-3's P1 to P8 and SH-4's S1 to S8 as the coordinator's checks keep them, and SH-5's notes. Evidence: observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). 124 entries, 151 lines in [`placements-SH-6.tsv`](placements-SH-6.tsv):
 - 123 entries placed on capabilities, 1 `new`, none `out`;
 - 150 capability lines and 1 new line, all `core`.
 
 ## The structure, and where my entries stand in it
 
-The structure is the admin's Role operation as the store `ctcbwa-r1` answered it, 15 times, once per role (run `20261005T063908Z-journey-roles`; `source.0.json` to `source.14.json` beside `items.jsonl`, each holding one role's name, description, category and permissions).
+The structure is the admin's Role operation as the store `ctcbwa-r1` answered it, 15 times, once per role (run [`20261005T063908Z-journey-roles`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261005T063908Z-journey-roles); `source.0.json` to `source.14.json` beside `items.jsonl`, each holding one role's name, description, category and permissions).
 - **An entry is one handle at one access level.** It stands for every item of that handle and level across the 15 roles. Its locator names the first. `show` doesn't print which roles hold it, so I read them from each item's `source` and the roles' names in `source.N.json`, and every reading names them.
 - **The roles, by their own `category`:** POINT_OF_SALE (Associate, Limited permissions, Cashier, POS full permissions, POS device setup, POS user administrator, Sales associate, Store manager); STORE (Customer support, Marketer, Merchandiser, Online store editor); ORGANIZATION (App developer, Administrator, Organization POS administrator).
 - **My entries, in order:**
@@ -17,7 +17,7 @@ The structure is the admin's Role operation as the store `ctcbwa-r1` answered it
 
 ## What I read beyond the entry, and why
 
-- **The permissions' titles.** I read them in the admin chunk's title map (`Qn`, offset 23,934 on) in `structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js`, the permission tree's source. SH-4's notes name it as holding 58 titles with no permission object, most of them the POS roles'.
+- **The permissions' titles.** I read them in the admin chunk's title map (`Qn`, offset 23,934 on) in [`structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js), the permission tree's source. SH-4's notes name it as holding 58 titles with no permission object, most of them the POS roles'.
   - 58 of my 118 handles have a title there. The other 60 have none in the chunk, among them every organization permission.
   - I read the map as the admin's own words for the handle, the way a locale is read (rule 1). Each reading quotes the title and cites the file by that path. The checker finds a title only when the path is cited whole.
   - Terms are the handle alone, the entry's own words (rule 5).
@@ -27,7 +27,7 @@ The structure is the admin's Role operation as the store `ctcbwa-r1` answered it
   - Strictly, rule 1's list of what may be read doesn't name another structure's entries. I flag it here for the coordinator.
 - **Earlier batches' lines on the same things,** found with grep: SH-34, SH-35, SH-36, SH-38, SH-39, SH-50, SH-53 and SH-55. `earlier` printed nothing for any entry (see the problems below).
 - **SH-7,** the other 124 entries of this structure, ran beside this batch. Its files appeared as I finished. I didn't read them: the coordinator aligns the two, by the rules below.
-- **Not read:** the Help Center's POS permissions page, `manual/your-account/users/roles/permissions/pos-permissions.md`, held in `structures/shopify/help-center/help.shopify.com@en-ar/md/en/`. The coordinator's message limits what I read to the role's source and the POS runs. That page would settle most of the entries below that I couldn't tell.
+- **Not read:** the Help Center's POS permissions page, [`manual/your-account/users/roles/permissions/pos-permissions.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/your-account/users/roles/permissions/pos-permissions.md), held in [`structures/shopify/help-center/help.shopify.com@en-ar/md/en/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-center/help.shopify.com@en-ar/md/en). The coordinator's message limits what I read to the role's source and the POS runs. That page would settle most of the entries below that I couldn't tell.
 
 ## The rules I followed (for the coordinator to align with SH-7)
 
@@ -70,9 +70,9 @@ These are the coordinator's rules (the ruling after ZD-7, S4, M-6, rule 2), read
   - It is the same new thing SH-50, SH-53 and SH-55 named: sales credited to the staff who made them, at the point of sale.
   - It isn't CM-MKT-008, which credits orders to marketing (a homonym).
   - Place of its own: none in this entry, since a staff permission isn't one.
-  - The POS role pages' POS Pro panel lists 'Attribute sales to staff' (`20261005T063908Z-journey-roles/steps/005.text.txt`, line 63), among what POS Pro unlocks.
+  - The POS role pages' POS Pro panel lists 'Attribute sales to staff' ([`20261005T063908Z-journey-roles/steps/005.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/005.text.txt#L63), line 63), among what POS Pro unlocks.
   - Proposed: as SH-50 proposed it, domain A, area STF, under CM-STF-001. The alternative is domain E under CM-POS-001: the Winter 2024 Edition puts it under Channels > Shopify POS (SH-55's line), and this permission is a POS role's.
-  - Support: `core`. The staff permission is the platform's own, gating the platform's own feature, and the coordinator's check after SH-54 reads a new thing's support as 'what the platform does with it' (`notes-SH-54.md`), as SH-55's line is. SH-50's and SH-53's lines are `shows`; SH-55's notes ask for the three to be aligned.
+  - Support: `core`. The staff permission is the platform's own, gating the platform's own feature, and the coordinator's check after SH-54 reads a new thing's support as 'what the platform does with it' ([`notes-SH-54.md`](notes-SH-54.md)), as SH-55's line is. SH-50's and SH-53's lines are `shows`; SH-55's notes ask for the three to be aligned.
   - Names: English only ('Manage sales attribution for orders'; 'Attribute sales to staff'). The admin in Arabic isn't held.
   - Searched: attribution, sales attribution, attribute, staff (`caps --terms`). They found only CM-MKT-008 and CM-MKT-014, the affiliates.
 
@@ -110,7 +110,7 @@ These are the coordinator's rules (the ruling after ZD-7, S4, M-6, rule 2), read
 - **MANAGE_ACCESS_TOKENS (SH-E-eaf53b8f): CM-STF-002,** as the model places the staff permission Revoke access tokens (STAFF_API_PERMISSION_MANAGEMENT, SH-S-7166). If the tokens are apps' API tokens, it is CM-API-002's.
 - **ONDEMAND_ACCESS_TO_STORES (SH-E-e34d3781): CM-ACC-003,** the organization's stores, between which the owner moves. If it is a grant of access to staff, it is CM-STF-002's.
 - **DEVELOP_APPS (SH-E-f1a349e3): CM-APP-009,** App development, as SH-36 placed custom apps built in the Dev Dashboard. If it is read as the developer tools, it is CM-DVT-001's.
-- **CREATE_CLIENT_TRANSFER_STORES and TRANSFER_CLIENT_TRANSFER_STORES (SH-E-67132d68, SH-E-435171bc): CM-DVT-003,** a reading: stores a partner prepares for a client and transfers. The held client-transfer runs (observed-sh's `docs/GAPS.md`, runs `20261007T152806Z-journey-client-transfer`, `20261007T154445Z-journey-store-transfer-accept`) would settle it. They are leads for the second stage.
+- **CREATE_CLIENT_TRANSFER_STORES and TRANSFER_CLIENT_TRANSFER_STORES (SH-E-67132d68, SH-E-435171bc): CM-DVT-003,** a reading: stores a partner prepares for a client and transfers. The held client-transfer runs (observed-sh's [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), runs [`20261007T152806Z-journey-client-transfer`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T152806Z-journey-client-transfer), [`20261007T154445Z-journey-store-transfer-accept`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T154445Z-journey-store-transfer-accept)) would settle it. They are leads for the second stage.
 - **SELECT_EXISTING_ORG_LEGAL_ENTITY (SH-E-b6fde1d3): CM-ACC-004 alone.**
   - SH-5's SELECT_EXISTING_LEGAL_ENTITY takes CM-ACC-004 and CM-ACC-005, with the scope `multipleBusinessEntitiesPermissionEnabled`, from its tree title 'Select and assign business entities'.
   - The organization handle has no title held and names no assignment.
@@ -130,15 +130,15 @@ These are the coordinator's rules (the ruling after ZD-7, S4, M-6, rule 2), read
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **The POS role pages' POS Pro panel** (`20261005T063908Z-journey-roles/steps/005.text.txt`, lines 57 to 64; the same in steps 4, 6, 7, 10, 11 and 28 to 31, and in 040 for Add role's Point of Sale category).
+- **The POS role pages' POS Pro panel** ([`20261005T063908Z-journey-roles/steps/005.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/005.text.txt#L57-L64), lines 57 to 64; the same in steps 4, 6, 7, 10, 11 and 28 to 31, and in 040 for Add role's Point of Sale category).
   - It reads 'Unlock custom POS roles with POS Pro' and 'Upgrade to POS Pro and get 3 months for $1/month per location.', with its list 'Unlimited POS staff accounts', 'Restrict user access to certain locations', 'Manager approvals' and 'Attribute sales to staff'.
   - The store's POS roles showed this panel, not their permissions.
   - It is a lead for CM-POS-001 (POS Pro and its trial price), CM-STF-002 (custom POS roles and manager approvals behind POS Pro), Staff sales attribution, and the location restrictions of ORDERS_AT_OTHER_LOCATIONS and MANAGE_DRAFT_ORDERS_AT_OTHER_LOCATIONS.
 - **The system roles' pages, their Privileges and Limitations.**
-  - **The Administrator** (`019.text.txt`): 'View, add, edit, and delete users, roles, and groups (Plus plan only)' (line 53) and 'Assign and remove groups (Plus plan only) for users' (line 55). That is a Plus scope for the user group lines (CM-STF-003, CM-STF-002), which my entries' sources don't state. Its limitations: 'Unable to transfer organization ownership', 'Cannot have access conditions attached' (lines 58 to 61).
-  - **The POS administrator:** 'Set up new or update devices via the POS app' (`021.text.txt`, line 53).
-  - **POS device setup:** 'Can only be assigned to users with an email based Shopify account' (`025.text.txt`, line 54).
-  - **The POS user administrator:** 'Unable to perform elevated POS actions, such as returns and exchanges, custom discounts, or cash tracking, unless also assigned a POS role that grants them' (`027.text.txt`, line 57).
+  - **The Administrator** ([`019.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/019.text.txt)): 'View, add, edit, and delete users, roles, and groups (Plus plan only)' (line 53) and 'Assign and remove groups (Plus plan only) for users' (line 55). That is a Plus scope for the user group lines (CM-STF-003, CM-STF-002), which my entries' sources don't state. Its limitations: 'Unable to transfer organization ownership', 'Cannot have access conditions attached' (lines 58 to 61).
+  - **The POS administrator:** 'Set up new or update devices via the POS app' ([`021.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/021.text.txt#L53), line 53).
+  - **POS device setup:** 'Can only be assigned to users with an email based Shopify account' ([`025.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/025.text.txt#L54), line 54).
+  - **The POS user administrator:** 'Unable to perform elevated POS actions, such as returns and exchanges, custom discounts, or cash tracking, unless also assigned a POS role that grants them' ([`027.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/027.text.txt#L57), line 57).
 - **The roles' descriptions.** Sales associate: 'Manager approval needed for custom discounts, sales, returns, and exchanges.' (source.13.json). Store manager: 'Can perform all POS actions and approve staff tasks. Has access to all settings in POS app; POS channel usage of those settings requires admin access.' (source.14.json). They are leads for CM-STF-002 (approvals) and CM-POS-001.
 - **The title map's other POS titles,** with no entry of mine: 'Manage cart rules in POS editor' (MANAGE_CART_RULES) and the legacy 'Fulfill shipping and pickup orders' (ACCESS_ORDER_FULFILLMENT_LEGACY). They are for SH-7, if it holds them, or the second stage.
 - **The help center's POS permissions page,** for the entries above.
@@ -149,7 +149,7 @@ These are the coordinator's rules (the ruling after ZD-7, S4, M-6, rule 2), read
 - **The checker finds a quote from the title map** only when the reading cites `source.js` by its whole path in observed-sh. 'admin-permission-tree source.js' wasn't enough.
 - **The message's 'ALLOW or DENY'** leaves out APPROVAL_REQUIRED (above).
 - **Rule 1's list of what may be read** to clarify an entry names neither a sibling structure's source (the title map) nor another structure's entries (the help notes). I read both, and say so above.
-- Nothing in this brief read differently from B-extent.md for these entries.
+- Nothing in this brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) for these entries.
 
 ## The coordinator's check (31 October 2026, after the batch)
 

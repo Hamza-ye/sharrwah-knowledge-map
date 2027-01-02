@@ -1,15 +1,15 @@
-# Review of the documentation framework, at `4c27173c`
+# Review of the documentation framework, at [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85)
 
-**What was reviewed.** [`studies/class-model/framework.md`][fw] at commit `4c27173c`, against [`standards-catalog.md`][cat], the only authority on what a standard says; the framework's brief, [`briefs/FW-framework.md`][brief]; and the founder's messages of 27 and 28 December, [sections 1 to 4][fm], read as a stakeholder's input and never as specifications. The reviewer wrote none of them. To check the fit check's inputs and the pilot's cost, the reviewer also read the lines the framework cites in `PLAN.md`, `STATE.md` and `upward-pull.md`, the measured cost that `method-report.md` records, finding C-11 in `findings.tsv`, and one rule of `CLAUDE.md`.
+**What was reviewed.** [`studies/class-model/framework.md`][fw] at commit [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85), against [`standards-catalog.md`][cat], the only authority on what a standard says; the framework's brief, [`briefs/FW-framework.md`][brief]; and the founder's messages of 27 and 28 December, [sections 1 to 4][fm], read as a stakeholder's input and never as specifications. The reviewer wrote none of them. To check the fit check's inputs and the pilot's cost, the reviewer also read the lines the framework cites in [`PLAN.md`](../../PLAN.md), [`STATE.md`](../../STATE.md) and [`upward-pull.md`](upward-pull.md), the measured cost that [`method-report.md`](method-report.md) records, finding C-11 in [`findings.tsv`](findings.tsv), and one rule of [`CLAUDE.md`](../../CLAUDE.md).
 
 **How it was checked.** The framework's script was re-run, with and without `pilot`. Each quote in its prose was compared by script with the catalog line it cites. The concern-to-viewpoint coverage, the attributable capabilities, the links and the release-pinned locators were counted. Every command is in the appendix.
 
 **Marks.**
 - **Blocking** means it must change before part 3, the pilot or the baseline gate builds on the framework. **Minor** means it should change, but nothing that is built next goes wrong without the change.
-- F*n* is a line of the framework, C*n* a line of the catalog, S*n* of `STATE.md`, P*n* of `PLAN.md`, U*n* of `upward-pull.md`, MR*n* of `method-report.md`, FT*n* of `findings.tsv`, CL*n* of `CLAUDE.md`, and FM*n* of the founder's messages.
+- F*n* is a line of the framework, C*n* a line of the catalog, S*n* of [`STATE.md`](../../STATE.md), P*n* of [`PLAN.md`](../../PLAN.md), U*n* of [`upward-pull.md`](upward-pull.md), MR*n* of [`method-report.md`](method-report.md), FT*n* of [`findings.tsv`](findings.tsv), CL*n* of [`CLAUDE.md`](../../CLAUDE.md), and FM*n* of the founder's messages.
 - *A reading* is the reviewer's own.
 
-**Links.** Every citation is a permalink pinned to `4c27173c`, with `?plain=1` so that the line anchor lands in a Markdown file (and, *an assumption*, in a TSV file). When this was written, `4c27173c` was 4 commits ahead of `origin/capability-map`, so the links open once it is pushed.
+**Links.** Every citation is a permalink pinned to [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85), with `?plain=1` so that the line anchor lands in a Markdown file (and, *an assumption*, in a TSV file). When this was written, [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85) was 4 commits ahead of `origin/capability-map`, so the links open once it is pushed.
 
 ## Verdict
 
@@ -18,7 +18,7 @@
 **What holds** (checked, not asserted):
 - All 121 quotes that the script pairs with a cited catalog line match that line (command A1).
 - Each concern K1 to K13 is framed by at least one viewpoint. The concern table's "Framed by" column matches the viewpoints' "Frames" lines exactly (A1).
-- Every count the framework gives reproduces at `4c27173c`. Between `2fa10761` and `4c27173c`, the only files that changed besides the framework are `method/check_surface.py` and `findings.tsv`, and the script reads neither.
+- Every count the framework gives reproduces at [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85). Between [`2fa10761`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2fa10761935923e6023c5018db60285c12987776) and [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85), the only files that changed besides the framework are [`method/check_surface.py`](../../method/check_surface.py) and [`findings.tsv`](findings.tsv), and the script reads neither.
 - Where a form is not a standard's, the framework says so: V2's layers and degrees [F84], V7's requirement attributes [F148], and the texts that were not reached (OI-19).
 - The documents a reader would see are established ones: arc42 assembled from the views [F222], C4, MADR, a glossary, an entity-relationship model, state machines, a feature model, the BRS and StRS, and a utility tree.
 
@@ -58,7 +58,7 @@
 
 ### B3. A hypothesis can still order work (question 5)
 - **The rule says a hypothesis orders nothing.** "a candidate raised as a question without evidence is a hypothesis. It is recorded with the evidence that would settle it, and it orders nothing until measured" [F339].
-- **But its work still enters the queue.** "The work an issue implies goes to `STATE.md`'s queue, the only list of open work" [F327]. Nothing says where the work that would measure a hypothesis sits in that queue.
+- **But its work still enters the queue.** "The work an issue implies goes to [`STATE.md`](../../STATE.md)'s queue, the only list of open work" [F327]. Nothing says where the work that would measure a hypothesis sits in that queue.
 - **That is how the failure arose.** Money and country "were ranked riskiest from the order in which the early subjects ran" [F343]: an order of work, which then made the model deeper where it pointed (B2).
 - **The template has no state for a hypothesis.**
   - `issue_status` is "raised, argued, settled, dodged, substituted" [F297], and `status` holds MADR's five values [F298].
@@ -71,7 +71,7 @@
   - each hypothesis's outcome recorded once it is measured, confirmed or not, so that the founder can see how often belief was right.
 
 ### B4. V2's need contradicts the need that part 3 will build (question 4)
-- **V2 puts rows beneath a need.** "the need list: a statement naming no platform's mechanism, its parent, its capability, and the rows beneath it as how each platform meets it (`PLAN.md` L20)" [F87].
+- **V2 puts rows beneath a need.** "the need list: a statement naming no platform's mechanism, its parent, its capability, and the rows beneath it as how each platform meets it ([`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7346c4cb0f56883d493d317ed7b7e29cc84981fc/PLAN.md?plain=1#L20) L20)" [F87].
 - **Everywhere else, a row becomes a need.**
   - OI-1: "Part 3 makes the row a need" [F375].
   - The pilot: "All 25 rows are restated as needs" [F429], and "25 needs restated, twice" [F443].
@@ -116,7 +116,7 @@
   - a record kind for a decision the founder takes: scope, markets, business model, a gate, or a founder row restated;
   - the same fields for evidence, what it affects and deferral, under the same evidence rule;
   - for its test, *the decision is SH1's*, in place of T2;
-  - where the record lives before and after the founder decides, since `founder-decisions.tsv` holds only decided rows.
+  - where the record lives before and after the founder decides, since [`founder-decisions.tsv`](../../founder-decisions.tsv) holds only decided rows.
 
 ### B7. The pilot's acceptance criteria cannot fail on the question the pilot exists to answer (question 6)
 - **What the pilot is for.** The founder asked that the framework be "built on only once it is shown to fit, and not to stall on inputs still incomplete; a feasibility rationale before commitment" [S26].
@@ -196,7 +196,7 @@
   - 26550's basis for variability, "the careful analysis of target markets, available technologies, offerings of competitors" [C295], is wider than V3's market cause.
   - Mark features-as-needs a choice, and say that the plan narrows the basis.
 - **m6. V4 quotes a rule meant for a bounded context.** "Within its context", V4 says, a model "needs to be unified - that is to be internally consistent" [F109]. V4 is the class-wide model, which keeps homonyms as separate meanings [F246], and no context exists yet. The quote belongs to V9.
-- **m7. V5 drops half of FODA's functional model.** FODA's model is a "functional model (data-flow and finite state machine)" [C188]. V5 drops the data flow and adds "an actor-and-action table, each action with its authority" [F120], unmarked. The table follows the columns held in `actors.tsv` (`action`, `authority`), so it is a sound choice. Mark it one, and say whether data flow is out.
+- **m7. V5 drops half of FODA's functional model.** FODA's model is a "functional model (data-flow and finite state machine)" [C188]. V5 drops the data flow and adds "an actor-and-action table, each action with its authority" [F120], unmarked. The table follows the columns held in [`actors.tsv`](domain/actors.tsv) (`action`, `authority`), so it is a sound choice. Mark it one, and say whether data flow is out.
 - **m8. V7's mappings.**
   - "Its content is the founder's: mission, goals, business model and policies" [F144]. The BRS headings also hold "business environment, … information environment, business processes" [C241], which the evidence can feed. This is an unmarked choice.
   - "the StRS, as the domain requirements" [F145] maps 29148's StRS [C242] onto 26551's domain requirements [C306]. This is also a choice.
@@ -204,7 +204,7 @@
 - **m9. V8's check and verdict (also question 4).**
   - Its check asks that "each actor kind appears on it" [F158]. One of the seven kinds is `platform` (13 rows), which is, *a reading*, the system itself. C4's context diagram draws people and systems "directly connected" to "A single software system" [C83].
   - Its verdict is "**in part**" [F364], yet it names no failing check and no open issue, against the framework's own definition that "in part means the view can be produced, but a check fails and stands as a known issue" [F353].
-  - Its input "the slots stated in `PLAN.md` L10, not by element" [F364] has no producer.
+  - Its input "the slots stated in [`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/7346c4cb0f56883d493d317ed7b7e29cc84981fc/PLAN.md?plain=1#L10) L10, not by element" [F364] has no producer.
 - **m10. V9's rule and OI-19's routing.**
   - The rule "each record lies in exactly one context, or in a named Shared Kernel or Published Language" [F173] misreads Published Language. That pattern is a "well-documented shared language … as a common medium of communication" [C169], the form of a relation, not a place where a record lies.
   - The DDD quotes come from secondary sources, and "each quote must be checked against the Reference before anything rests on it" [C156].
@@ -261,7 +261,7 @@
 - **m22. "Needs" used for rows.** "Step 6 found Shopify meeting 585 of 811 needs" [F358] sits in the section that says "The rows are items, each a platform's mechanism, not needs" [F351]. Call them rows.
 - **m23. A reading quoted as a measure.** "The domain's own measure puts them at about Shopify's weight: 20.8% of rows against 22.6%" [F343]. The source says "*A reading:* by this proxy", and its 20.8% counts "EXT's three money records too" [U129]. Keep both qualifications.
 - **m24. Whether each rule holds now.** The template asks to "record whether the rule holds (is satisfied) or otherwise record all known violations" [C42]. Only CR-1 records a violation [F244]. Give each rule its standing now: it holds, it is violated, or it cannot be checked yet, with its open issue.
-- **m25. The commit the counts were made at.** "run from the repository root at `2fa10761`" [F5]: the framework did not exist at that commit. The data the script reads is unchanged up to `4c27173c`, so say that the data is at `2fa10761`.
+- **m25. The commit the counts were made at.** "run from the repository root at [`2fa10761`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2fa10761935923e6023c5018db60285c12987776)" [F5]: the framework did not exist at that commit. The data the script reads is unchanged up to [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85), so say that the data is at [`2fa10761`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2fa10761935923e6023c5018db60285c12987776).
 
 ### Question 7: heavier than it needs to be
 - **m26. Seven views that would be stubs.** The slice asks for a view of each of V1 to V13 [F428], while seven are "*Not yet*" [F403]. *A reading:* seven documents that hold only known issues serve no reader. One known-issues list for the views whose inputs are not yet produced meets "a record of any known issues within a view" [C34] just as well.
@@ -276,7 +276,7 @@
 
 ## Answers to the seven questions
 
-1. **Faithful to the standards?** Mostly. The quotes are exact (A1). Where the framework says more than its quote, it does so in m1 to m16. Every standard it applies is cited to a catalog line, except adr-tools (m14). The plan's own references (Parnas, the last responsible moment, kappa at 0.61) are cited to `PLAN.md`, their authority here. The DDD clauses rest on secondary quotes that the catalog says to check first (m10).
+1. **Faithful to the standards?** Mostly. The quotes are exact (A1). Where the framework says more than its quote, it does so in m1 to m16. Every standard it applies is cited to a catalog line, except adr-tools (m14). The plan's own references (Parnas, the last responsible moment, kappa at 0.61) are cited to [`PLAN.md`](../../PLAN.md), their authority here. The DDD clauses rest on secondary quotes that the catalog says to check first (m10).
 2. **Invented where an established form exists?** The framework's own vocabulary takes the founder's words where established names exist (m17). The choices left unmarked are listed in m18. The marked choices are reasoned, but the stakeholder choice has a cost (m19).
 3. **Does it serve what the messages are about?**
    - Documents a reader already knows: yes.
@@ -302,7 +302,7 @@
 - Whether the capability links on records carry a depth bias, as the rows do (B2): not measured. The ratios measured are for rows by hub.
 
 ## Appendix: the commands
-From the repository root, at `4c27173c`.
+From the repository root, at [`4c27173c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4c27173c2512aa9e0b008f7210dd4266b4e3cd85).
 
 ```sh
 sed -n '/^```python$/,/^```$/{//!p}' studies/class-model/framework.md | python3 -I -          # every label: all reproduce

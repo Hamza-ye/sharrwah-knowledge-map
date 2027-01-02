@@ -39,7 +39,7 @@ BigCommerce's, for every capability of the four areas (46 of the model so far, a
   lands in CM-MKT-001; the Automatic list and a promotion's condition (BC-S-0055) are cited in CM-MKT-003 too.
 - **BC-C-010** (Marketing API: coupons, banners, gift certificates; plan line Coupons, discounts, and gift cards) lands in
   CM-MKT-001; its coupons in CM-MKT-002, its gift certificates and gift cards in CM-LOY-002. Its banners fit no capability
-  of D; scope.tsv names E under `also`, so domain E's BigCommerce part may cite BC-S-0062 for them.
+  of D; [scope.tsv](../../scope.tsv) names E under `also`, so domain E's BigCommerce part may cite BC-S-0062 for them.
 - **Customer groups and segments** are cited together in CM-CUS-002, at the anchor's grain; BigCommerce names both
   (BC-S-0209, BC-I-0532, BC-S-0207) without saying how they differ. Price lists assigned to customer groups (BC-S-0048,
   BC-S-0050) are in CM-B2B-003 only.
@@ -119,7 +119,7 @@ BigCommerce's, for every capability of the four areas (46 of the model so far, a
 ### Rulings
 
 None. BigCommerce's concerns are in no Q1 match or unclear candidate (`concerns` prints none, and the brief says
-BigCommerce has none), so `rulings.tsv` holds its header only.
+BigCommerce has none), so [`rulings.tsv`](rulings.tsv) holds its header only.
 
 ### Proposed renames (for the coordinator)
 

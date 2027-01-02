@@ -1,24 +1,24 @@
 # Review of `money`: notes
 
-The independent review of the rows of DR-PAY-1 to DR-PAY-5, DR-ORD-1, DR-STO-1, DR-MKS-1 and DR-EXT-1 to DR-EXT-3. It was made under `briefs/DR-review.md` against the worktree at `ce33fbf7`. The findings are in `review/money.tsv`, one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
+The independent review of the rows of DR-PAY-1 to DR-PAY-5, DR-ORD-1, DR-STO-1, DR-MKS-1 and DR-EXT-1 to DR-EXT-3. It was made under [`briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md) against the worktree at [`ce33fbf7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ce33fbf780e3ba102b4f5bcb25aaf5f264b791fd). The findings are in [`review/money.tsv`](money.tsv), one row per finding. This file says what was checked, how much of it held, and how far the rows can be relied on.
 
 ## What was read
 
-- The rules: `briefs/DR-domain.md`, `briefs/DR-run-money.md`, and `briefs/DR-domain-design.md`, section 3.
+- The rules: [`briefs/DR-domain.md`](../../briefs/DR-domain.md), [`briefs/DR-run-money.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-money.md), and [`briefs/DR-domain-design.md`](../../briefs/DR-domain-design.md#3-what-a-row-holds), section 3.
 - The rows:
   - every file and `notes.md` of the eleven part folders;
-  - the merged `fields.tsv`, `states.tsv`, `events.tsv`, `extensions.tsv`, `settings.tsv`, `rules.tsv`, `actors.tsv` and `records.tsv`, for the computed status.
-- The evidence, through the rows' keys only: `extract/<platform>.tsv` and `extract/skeleton/shopify.tsv`; `select/money-*-statements.tsv`, `select/money-*-misses.tsv` and `select/complete-lists.tsv`; and `matrix.tsv`. Where a key's full text was needed, the source was read at its commit:
-  - observed-sa `ef100c5d`: the wallet answers 1722.json and 2917.json;
-  - observed-sh `b22c71ed`: the Admin API 2026-10 schema;
-  - sharrwah-knowledge-map `6fbd54d3`: Salla's Kuwait payouts page;
-  - sharrwah-knowledge-map `d357efa7`: Zid's webhooks page;
+  - the merged [`fields.tsv`](../fields.tsv), [`states.tsv`](../states.tsv), [`events.tsv`](../events.tsv), [`extensions.tsv`](../extensions.tsv), [`settings.tsv`](../settings.tsv), [`rules.tsv`](../rules.tsv), [`actors.tsv`](../actors.tsv) and [`records.tsv`](../records.tsv), for the computed status.
+- The evidence, through the rows' keys only: `extract/<platform>.tsv` and [`extract/skeleton/shopify.tsv`](../extract/skeleton/shopify.tsv); `select/money-*-statements.tsv`, `select/money-*-misses.tsv` and [`select/complete-lists.tsv`](../select/complete-lists.tsv); and [`matrix.tsv`](../matrix.tsv). Where a key's full text was needed, the source was read at its commit:
+  - observed-sa [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6): the wallet answers 1722.json and 2917.json;
+  - observed-sh [`b22c71ed`](https://github.com/Hamza-ye/observed-sh/commit/b22c71ed1065dea228b12ab9a43aa02d9eabaae6): the Admin API 2026-10 schema;
+  - sharrwah-knowledge-map [`6fbd54d3`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6fbd54d3a1dd8e47b0e40c6b77c84792e80b778e): Salla's Kuwait payouts page;
+  - sharrwah-knowledge-map [`d357efa7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/d357efa720980729e3b5a08b75df82227e4fb80d): Zid's webhooks page;
   - the WooCommerce 11.2.1 release: `class-wc-webhook.php`, `wc-webhook-functions.php` and `class-wc-order.php`.
 - The Shopify citations the findings add were checked with observed-sh's own `capture/check.py --cite`, and all passed:
   - `Shop` fields 16 and 18;
   - `CurrencySetting` fields 2 and 3;
   - `ShopifyPaymentsPayoutStatus` enum value 1.
-- `method/check_domain.py --part` was run on all eleven folders: 0 problems each. The tools behaved normally during this review. The one gap found in a tool: `check_domain.py` doesn't test the run sheet's rule that one platform item is written in one part only (see DRA-EXT-11, DRA-EXT-13, DRA-EXT-15 and DRR-EXT-8).
+- `method/check_domain.py --part` was run on all eleven folders: 0 problems each. The tools behaved normally during this review. The one gap found in a tool: [`check_domain.py`](../../../../method/check_domain.py) doesn't test the run sheet's rule that one platform item is written in one part only (see DRA-EXT-11, DRA-EXT-13, DRA-EXT-15 and DRR-EXT-8).
 
 ## What was checked, and how much
 

@@ -1,10 +1,10 @@
 # F-zid: notes
 
 Zid's eight concerns of domain F, mapped onto the model so far (F-anchor, F-woocommerce and its back-fill: 44
-capabilities). Read through `class_slice.py` only: `seed`, `model`, `concerns --where`, `statements`, `gaps`, `key`,
+capabilities). Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model`, `concerns --where`, `statements`, `gaps`, `key`,
 `search`, `outscope` (nothing unplaced for Zid) and `candidates`. Zid's statements are in Arabic and English; searches
 used both, Arabic terms with and without ال and in singular and plural where they differ. Every placement below is a
-reading of the statements cited. Zid has no Q1 matches or unclear candidates, so `rulings.tsv` is empty.
+reading of the statements cited. Zid has no Q1 matches or unclear candidates, so [`rulings.tsv`](rulings.tsv) is empty.
 
 ## How I cut
 

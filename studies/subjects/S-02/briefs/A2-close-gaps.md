@@ -1,17 +1,17 @@
 # Brief: S-02, closing one platform's gaps on the variation points (step 1, phase A2)
 
-This is `PLAN.md` Stage 4, subject S-02. It runs after phase B's first pass, and after your platform's absence audit (phase A3). You are one agent with one task: one part of one platform's gap-closing. The message that started you names the platform, the variation points or kinds your part takes, any leads to read, and the last ids the previous part of your platform used. A platform's parts run one after another, each continuing from the files the last one left.
+This is [`PLAN.md`](../../../../PLAN.md) Stage 4, subject S-02. It runs after phase B's first pass, and after your platform's absence audit (phase A3). You are one agent with one task: one part of one platform's gap-closing. The message that started you names the platform, the variation points or kinds your part takes, any leads to read, and the last ids the previous part of your platform used. A platform's parts run one after another, each continuing from the files the last one left.
 
 **Read only:**
 - this brief;
-- `briefs/A-one-platform.md`, whose inputs, tools and rules you follow for anything you record. Its stop at 300 statements counts only the statements you add;
+- [`briefs/A-one-platform.md`](A-one-platform.md), whose inputs, tools and rules you follow for anything you record. Its stop at 300 statements counts only the statements you add;
 - your platform's files in `studies/subjects/S-02/<platform>/`. Look rows up with scripts or `grep`, and don't load a large file whole;
-- `studies/subjects/S-02/variation-points.tsv`, and the rows of `studies/subjects/S-02/variants.tsv` for your platform only (`awk -F'\t' '$3=="<platform>"'`);
+- [`studies/subjects/S-02/variation-points.tsv`](../variation-points.tsv), and the rows of [`studies/subjects/S-02/variants.tsv`](../variants.tsv) for your platform only (`awk -F'\t' '$3=="<platform>"'`);
 - the held and live sources the steps below point you to.
 
 ## The task
 
-**Your rows.** Of your platform's rows in `variants.tsv`, under the points or kinds your message names, take each whose `variant` is:
+**Your rows.** Of your platform's rows in [`variants.tsv`](../variants.tsv), under the points or kinds your message names, take each whose `variant` is:
 - `not covered`; or
 - `gap`, where one of its gaps is of kind `page not read`, or names in its `route` a page not yet read.
 
@@ -23,12 +23,12 @@ Leave a `gap` row whose gaps are routed to a capture request (`who_can` `capture
 - rows that share a gap are one group.
 
 **For each group:**
-1. **Search the held corpora** with `python3 -I method/corpus_search.py <platform> <terms>`, two searches:
+1. **Search the held corpora** with [`python3 -I method/corpus_search.py <platform> <terms>`](../../../../method/corpus_search.py), two searches:
    - **first, the group's own phrases:** the kind's head word, as a term even when it is one word (such as `domain` or `currency`; our longer labels, such as "who sells to the buyer", are ours, not the platform's, and aren't searched; a kind whose name is all ours has no head word, and its phrases are its terms; a name of two words, such as "store status", is searched whole), and the kind's phrases from `x_words` and from your platform's `terms.tsv` and statements, each kept whole as one term, such as `"guest checkout"` or `"customer accounts"`, in every language your platform uses. Any other single generic word, such as "checkout" or "site", goes only after `--with`, beside the kind's name;
    - **then, the same terms with `--with market markets country countries`,** and your platform's own words for a market and a country.
 
    Read the titles and snippets. Past its cap, the tool lists only addresses: rerun with `--max` at the number of documents its last line reports, up to 300. Past 300, narrow the search by its terms, and say in `notes.md` how you narrowed it.
-2. **Read every listed document** that could state who or what fills the group's points, and the pages in its gaps' `route`. Run `method/held_index.py` on an address before you read it live.
+2. **Read every listed document** that could state who or what fills the group's points, and the pages in its gaps' `route`. Run [`method/held_index.py`](../../../../method/held_index.py) on an address before you read it live.
    - **Finding pages that aren't held:** follow links from the documents you read, the docs' own navigation, or the site's sitemap, as the absence audit did. Name each in `read`. Don't use a general web search.
    - **Reading live,** for this phase in place of phase A's "From what is recorded" limit, on your platform's own sites:
      - Shopify: help.shopify.com, shopify.dev, shopify.com;
@@ -42,7 +42,7 @@ Leave a `gap` row whose gaps are routed to a capture request (`who_can` `capture
 4. **Where nothing states it:**
    - where a complete list shows it absent, record an absence. The coordinator has the absence audited (phase A3);
    - where a page likely to state it couldn't be read, record a gap of kind `page not read`, whose `route` names that page;
-   - otherwise record a gap of kind `searched, not found`. Its `read` names each `corpus_search.py` command you ran and each document you read.
+   - otherwise record a gap of kind `searched, not found`. Its `read` names each [`corpus_search.py`](../../../../method/corpus_search.py) command you ran and each document you read.
 
    One new gap per point at most.
 
@@ -61,7 +61,7 @@ Leave a `gap` row whose gaps are routed to a capture request (`who_can` `capture
   - `stmt_ids`: the statements you added for it;
   - `gap_ids`: the gaps that remain for it, the ones you recorded among them;
   - `absence_ids`: the absences you recorded for it;
-  - `read`: each `corpus_search.py` command you ran for it, and each document you read: a held copy by its path, with its commit after the repository's name (`<repository>@<commit>:<path>`), and a live page by its URL and the date you read it.
+  - `read`: each [`corpus_search.py`](../../../../method/corpus_search.py) command you ran for it, and each document you read: a held copy by its path, with its commit after the repository's name (`<repository>@<commit>:<path>`), and a live page by its URL and the date you read it.
 - **`notes.md`:** a section headed "Gap-closing (phase A2)", or your part's subsection under it:
   - what you found, by group;
   - searches you narrowed, and how;

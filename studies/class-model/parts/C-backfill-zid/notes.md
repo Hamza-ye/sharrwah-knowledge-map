@@ -68,7 +68,7 @@ If the reviewer reads CM-ORD-015 as the payment state wherever it is held, Salla
 ## Checker flags, and answers
 
 The checker prints 0 problems and 4 flags:
-- **cells.tsv line 3 (Salla, `none-held`, 104 matches) and line 4 (WooCommerce, `none-held`, 20 matches):**
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/a5a00300a6705648838f0cf12fb9a1a55424c885/studies/class-model/parts/C-backfill-zid/cells.tsv?plain=1#L3) line 3 (Salla, `none-held`, 104 matches) and line 4 (WooCommerce, `none-held`, 20 matches):**
   - most matches are the generic paid and مدفوعات, which name payments, payouts, fees and paid plans;
   - the rest are the order statuses and the event order.payment.updated.
 

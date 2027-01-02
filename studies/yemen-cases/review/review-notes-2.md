@@ -1,17 +1,17 @@
 # Review of Stage 1's axes, part 2: YA-127 to YA-253
 
-This is a draft for the coordinator. The review changes nothing. Each row of `returns-2.tsv` proposes returning one group to step 2a and names the rule it breaks. The coordinator decides.
+This is a draft for the coordinator. The review changes nothing. Each row of [`returns-2.tsv`](returns-2.tsv) proposes returning one group to step 2a and names the rule it breaks. The coordinator decides.
 
 ## Scope
 
 - **Range:** 127 axes (YA-127 to YA-253), one group each, 741 rows.
-- **Checksum:** `studies/yemen-cases/axes.tsv` has sha256 cad03aa375e97aec1a93580485ecd80051db70852690c60fa8d32add1acdca79, checked at the start and again at the end.
+- **Checksum:** [`studies/yemen-cases/axes.tsv`](../axes.tsv) has sha256 cad03aa375e97aec1a93580485ecd80051db70852690c60fa8d32add1acdca79, checked at the start and again at the end.
 - **Read:**
-  - `brief.md`: Pass 2, meaning step 2a, step 2b and the build.
-  - For each axis: its rows in `axes.tsv`, `groups.tsv`, `states.tsv` and `conditions.tsv`; their quotes in `citations.tsv`; `places.tsv`.
-  - `notes.md` and `pass2/notes-1.md` to `notes-4.md`, for step 2a's and step 2b's reasons.
+  - [`brief.md`](../brief.md): Pass 2, meaning step 2a, step 2b and the build.
+  - For each axis: its rows in [`axes.tsv`](../axes.tsv), [`groups.tsv`](../groups.tsv), [`states.tsv`](../states.tsv) and [`conditions.tsv`](../conditions.tsv); their quotes in [`citations.tsv`](../citations.tsv); [`places.tsv`](../places.tsv).
+  - [`notes.md`](../notes.md) and [`pass2/notes-1.md`](../pass2/notes-1.md) to [`notes-4.md`](../pass2/notes-4.md), for step 2a's and step 2b's reasons.
 - **Not opened:** any evidence file, or anything on the brief's "Don't open" list.
-- **Not edited:** anything under `studies/` or `evidence/`. Python ran with `python3 -I`, from scripts in the scratchpad.
+- **Not edited:** anything under [`studies/`](../..) or [`evidence/`](../../../evidence). Python ran with `python3 -I`, from scripts in the scratchpad.
 
 ## Returns
 
@@ -48,10 +48,10 @@ This is a draft for the coordinator. The review changes nothing. Each row of `re
      - Hasseb (YG-243);
      - CAC Bank's cards and card requirements (YG-278, YG-280).
    - The same happens with one Packagist listing (YG-237, YE-E080) and with one E-Pay client library dated 2025-05-26 (YG-244).
-   - Step 2b's range 2 avoided this for availability by giving one label per service and date ("Availability labels", `pass2/notes-2.md`). Lists of requirements, cards and methods got no such label.
+   - Step 2b's range 2 avoided this for availability by giving one label per service and date ("Availability labels", [`pass2/notes-2.md`](../pass2/notes-2.md)). Lists of requirements, cards and methods got no such label.
 2. **Lists that add up.**
    - Where each row names only what one decision, post or report adds, the rows are parts of one list, and `today` keeps only the latest part: YG-224, YG-225, YG-310, YG-331, YG-342, YG-402, YG-473 and YG-480.
-   - Step 2a's notes name the risk ("Lists that grow", `notes.md`) and already list YG-224.
+   - Step 2a's notes name the risk ("Lists that grow", [`notes.md`](../notes.md)) and already list YG-224.
    - Two fixes would work: one cumulative label per date, or one condition per item. YG-401 is the same problem in another form: one ban at two levels of detail.
 3. **A law and its regulation, or two laws, at the unified Republic's area.**
    - Both instruments remain in force, but they share one place, so the later one's state becomes `today` and the earlier rule reads as replaced: YG-371, YG-408, YG-414, YG-415, YG-422, YG-439 and YG-446.
@@ -64,7 +64,7 @@ This is a draft for the coordinator. The review changes nothing. Each row of `re
    - wheat and all food imports (YG-502);
    - a figure and a qualitative state (YG-513, YG-551, YG-555, YG-561).
 
-   Step 2b labels measures by their figure (`pass2/notes-4.md`), so every difference in what is measured becomes a state of one axis.
+   Step 2b labels measures by their figure ([`pass2/notes-4.md`](../pass2/notes-4.md)), so every difference in what is measured becomes a state of one axis.
 5. **Condition names that join two questions.** The group's own wording often shows it. Returned:
    - "must or do" (YG-423);
    - "available, and where" (YG-509);
@@ -81,7 +81,7 @@ This is a draft for the coordinator. The review changes nothing. Each row of `re
    - Where step 2b gave one coarse label to rows that answer different questions, the axis looks sound, but the group is still too wide:
      - YG-508: "few use it" covers a share of e-money value, a lack of know-how and low use;
      - YG-511: "low" covers how widely, what for and by whom.
-   - YG-307 (delivery apps) gave up "what it delivers" the same way (`pass2/notes-3.md`). It is not returned, because its rows now agree.
+   - YG-307 (delivery apps) gave up "what it delivers" the same way ([`pass2/notes-3.md`](../pass2/notes-3.md)). It is not returned, because its rows now agree.
 7. **Procorners's per-store posts sit at one service.**
    - Item 086 is its post on buying from Alibaba, item 087 from SHEIN and item 088 from Noon. Each also shows excerpts of its other posts (Amazon, AliExpress, eBay, iHerb).
    - Every row goes to Procorners's service, so the posts' terms add up or compete in YG-315, YG-331, YG-337, YG-340, YG-342, YG-343 and YG-344. Returned: YG-331, YG-342 and YG-343.
@@ -115,7 +115,7 @@ This is a draft for the coordinator. The review changes nothing. Each row of `re
   - YG-315, YG-337 and YG-344 differ only in detail, or may be offers bound to a time.
   - In YG-340, free delivery against delivery costs is the same post's own contradiction (group note).
 - **YG-365 and YG-409.** The later law covers the earlier list or rule.
-- **YG-395.** "Prime Minister in Sana'a's area" stays apart from Houthis' area, because no cited source names him with a body grouped there (`places.tsv`). Its label matches, so this has no effect.
+- **YG-395.** "Prime Minister in Sana'a's area" stays apart from Houthis' area, because no cited source names him with a body grouped there ([`places.tsv`](../places.tsv)). Its label matches, so this has no effect.
 - **YG-401.**
   - YQ-B067 (decision 10) is at the seatless "Prime Minister's area", while YQ-F131 is at Houthis' area.
   - Cited sources use the bare title for Aden's prime minister (YE-A059) as well as Sana'a's (YE-B293), so the one-area limit keeps it apart. Not a rule 5 return.
@@ -137,17 +137,17 @@ This is a draft for the coordinator. The review changes nothing. Each row of `re
 
 ## Second review
 
-This round reviews the axes at commit `71ab056`. I checked that `axes.tsv` has sha256 0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa. The 45 axes listed in `changed-2.txt` are renumbered, and all of them rest on rows from YG-224 to YG-561.
+This round reviews the axes at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232). I checked that [`axes.tsv`](../axes.tsv) has sha256 0b7ef7ade6e5e96be8790a219a9d2581cd4681921dae243f9348cdae748f03aa. The 45 axes listed in `changed-2.txt` are renumbered, and all of them rest on rows from YG-224 to YG-561.
 
 ### What was read
 
-- **`brief.md`, again,** for two new rules:
+- **[`brief.md`](../brief.md), again,** for two new rules:
   - rule 2's new sub-bullets: lists that grow, instruments in force together, and parts of one source;
   - step 2b's new label line on one thing at different detail.
-- **`notes.md`, section "Review round":** how the fixes were made, the fixes by group, and the returns not followed.
-- **The current tables:** `axes.tsv`, `groups.tsv`, `states.tsv`, `constants.tsv` and `places.tsv`. I compared them with the same files at commit `233a74c`, which the first review read, to see each row's change.
-- **Quotes:** from `conditions.tsv` and `citations.tsv`.
-- **Nothing else.** I opened no evidence file and edited nothing under `studies/` or `evidence/`.
+- **[`notes.md`](../notes.md), section "Review round":** how the fixes were made, the fixes by group, and the returns not followed.
+- **The current tables:** [`axes.tsv`](../axes.tsv), [`groups.tsv`](../groups.tsv), [`states.tsv`](../states.tsv), [`constants.tsv`](../constants.tsv) and [`places.tsv`](../places.tsv). I compared them with the same files at commit [`233a74c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/233a74c9107b411fdd845e25338aa72619067eb0), which the first review read, to see each row's change.
+- **Quotes:** from [`conditions.tsv`](../conditions.tsv) and [`citations.tsv`](../citations.tsv).
+- **Nothing else.** I opened no evidence file and edited nothing under [`studies/`](../..) or [`evidence/`](../../../evidence).
 
 ### Results
 
@@ -156,7 +156,7 @@ Step 2a followed every first-round return in this range, either in full, in anot
 | Outcome | Axes |
 |---|---|
 | Resolved, nothing left | YA-112, 115, 125, 127, 146, 162, 164, 169, 177, 181, 185, 193, 195, 198, 230, 231, 239, 240 |
-| Still breaks a rule: `returns-2b.tsv` | YA-108, 118, 123, 124, 159, 163, 165, 170, 175, 178, 197, 206, 209, 232, 233, 241 |
+| Still breaks a rule: [`returns-2b.tsv`](returns-2b.tsv) | YA-108, 118, 123, 124, 159, 163, 165, 170, 175, 178, 197, 206, 209, 232, 233, 241 |
 | Label wording only | YA-153, 205 |
 | Unsure, not returned | YA-110, 129, 151, 180, 234, 235, 236, 237, 238 |
 
@@ -217,14 +217,14 @@ Each split kept its conditions whole, except:
 
 ## Third review
 
-This round reviews the axes at commit `f3ed2df`. I checked that `axes.tsv` has sha256 02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375. It covers the nine axes listed in `changed-3-2.txt`.
+This round reviews the axes at commit [`f3ed2df`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f3ed2df048c06491a76a8f69dbe21462ccc77507). I checked that [`axes.tsv`](../axes.tsv) has sha256 02850db51259fb99cdb706c2f5b7580c2136a5c0cb98c3238b2b9166e6812375. It covers the nine axes listed in `changed-3-2.txt`.
 
 I read three things:
-- `notes.md`, section "Second review round";
-- the current tables, compared with the same files at commit `71ab056`;
-- the rows' quotes in `citations.tsv`.
+- [`notes.md`](../notes.md), section "Second review round";
+- the current tables, compared with the same files at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232);
+- the rows' quotes in [`citations.tsv`](../citations.tsv).
 
-I opened no evidence file and edited nothing under `studies/` or `evidence/`.
+I opened no evidence file and edited nothing under [`studies/`](../..) or [`evidence/`](../../../evidence).
 
 **Second-round returns.** Step 2a followed all 16 second-round returns in my range. Each fix removed the breach it named:
 - **Four groups are still axes:** YA-104 (YG-225), YA-114 (YG-247), YA-119 (YG-278) and YA-120 (YG-279).

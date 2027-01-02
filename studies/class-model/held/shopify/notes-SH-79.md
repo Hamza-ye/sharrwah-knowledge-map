@@ -1,6 +1,6 @@
 # Held pass, Shopify, batch SH-79: notes
 
-111 entries of `pricing-page-data` (effort high), the structure's last. The evidence is at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-79`). Every entry is labelled with one site.
+111 entries of `pricing-page-data` (effort high), the structure's last. The evidence is at observed-sh@3cae5171c, in [`structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-79`). Every entry is labelled with one site.
 - **1, 2:** the last two FAQs of www.shopify.com's POS page (items.jsonl line 162).
 - **3 to 8:** www.shopify.com/sa:
   - its international page (line 170): its terms entry and its Shopify Payments processing row (3, 4);
@@ -31,7 +31,7 @@
 **With this batch, all 1,056 entries of the structure are placed,** across SH-68 to SH-79. I checked it by script against every placements file. SH-78 ran beside this batch and finished during it. I read its lines for my twins (nz's POS FAQs, SH-E-5bbca8d3 and SH-E-e09ff3ea) and its readings for Bancontact and iDEAL, and kept to them.
 
 **Sources read:**
-- **The brief and what it names:** the evidence map; the rulings, the last section; B-extent.md's "Cells and evidence" and "Conventions from the dry run", with "What a place of its own is"; observed-sh's `README.md`, `docs/READING.md` (runs, fetch runs), `structures/README.md` and `docs/GAPS.md` (searched, nothing on these pages); `structures/REGISTER.tsv` row 141; `index/ledger-summary.tsv`; the ledger `index/ledger/sitemap--shopify-com-sitemaps.tsv` for my twelve pages, all captured by run 20261031T003815Z-shopify-com-pricing-by-country; `selection.tsv`'s row; `show --meta`.
+- **The brief and what it names:** the evidence map; the rulings, the last section; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run", with "What a place of its own is"; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md) (runs, fetch runs), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md) and [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) (searched, nothing on these pages); [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) row 141; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv); the ledger [`index/ledger/sitemap--shopify-com-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/sitemap--shopify-com-sitemaps.tsv) for my twelve pages, all captured by run 20261031T003815Z-shopify-com-pricing-by-country; [`selection.tsv`](../selection.tsv)'s row; `show --meta`.
 - **The earlier batches:**
   - SH-68's notes whole (R0 to R11);
   - the rules and coordinator's checks of SH-69 to SH-77;
@@ -47,7 +47,7 @@
 - **The model:**
   - `cells` for the name and note of every capability placed on, and for the new thing's leads (CM-SFR-008, CM-CHK-002, CM-PTN-008, CM-PLN-001, CM-API-001, CM-PAY-025);
   - `land_points.py cell CM-PAY-026 shopify` for the United Kingdom's lender;
-  - `entries.tsv`, by grep, for held statements on Bancontact, iDEAL, MB WAY, Bizum, Klarna, TWINT and USDC outside these pages, as the prompt asked.
+  - [`entries.tsv`](entries.tsv), by grep, for held statements on Bancontact, iDEAL, MB WAY, Bizum, Klarna, TWINT and USDC outside these pages, as the prompt asked.
 
 ## Rules followed
 
@@ -103,7 +103,7 @@
    - sg's terms write the Basic annual price '$29.00' with no currency, beside a minimum price in Singapore dollars.
 
    This extends SH-78's rule 4, a rate written with no currency.
-2. **A separator that the item holds as a no-break space is quoted as the entry's text writes it.** za's Plus card holds 'US$2 300' with a no-break space (U+00A0, items.jsonl line 203), and `entries.tsv` renders it as a plain space.
+2. **A separator that the item holds as a no-break space is quoted as the entry's text writes it.** za's Plus card holds 'US$2 300' with a no-break space (U+00A0, items.jsonl line 203), and [`entries.tsv`](entries.tsv) renders it as a plain space.
    - The quality copies the entry's text, which the checker matches.
    - The reading names the item's byte.
 
@@ -175,9 +175,9 @@ SH-68's notes give the rest:
 
 ## Problems with the brief or the script
 
-- **`entries.tsv` renders a no-break space as a plain space** (za's Plus card). A quote copied from the item's bytes would fail the checker. I followed the entry's text and named the byte (rule 2 above).
+- **[`entries.tsv`](entries.tsv) renders a no-break space as a plain space** (za's Plus card). A quote copied from the item's bytes would fail the checker. I followed the entry's text and named the byte (rule 2 above).
 - **The held search for a payment method** found what the concern map didn't: the MB WAY help note, an entry of batch SH-31, which hasn't run. The prompt's instruction to search the held entries is what found it.
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief itself states (qualities wider than B-extent's list; the rulings).
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief itself states (qualities wider than B-extent's list; the rulings).
 - **Cost:** I can't measure it from here. The context stayed under about 200,000 tokens. Most lines follow checked twins, and the summaries were written by a script from their items.
 
 ## The coordinator's check (31 October 2026, after the batch)

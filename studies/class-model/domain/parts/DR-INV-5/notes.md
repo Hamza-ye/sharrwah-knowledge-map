@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/inv.tsv`, part INV, for this record: Shopify `admin-graphql-schema/2026-10:InventoryPurchaseOrder` (1 hop: `InventoryPurchaseOrderLineItem`, `InventorySupplierSnapshot`, `InventoryPurchaseOrderStatus`). No other platform's identifier was selected for it.
+From [`select/inv.tsv`](../../select/inv.tsv), part INV, for this record: Shopify `admin-graphql-schema/2026-10:InventoryPurchaseOrder` (1 hop: `InventoryPurchaseOrderLineItem`, `InventorySupplierSnapshot`, `InventoryPurchaseOrderStatus`). No other platform's identifier was selected for it.
 
 ## cap_ids (a reading)
 

@@ -30,7 +30,7 @@
 
 - 19 of the 239 extract rows counted to this record are cited.
 - The other 220 stay at their keys: Shopify 168, Salla 38, WooCommerce 2 and BigCommerce 12.
-- The review's corrections add six citations outside these counts: Shopify's `Shop.currencySettings` (from the skeleton), `Shop.currencyCode` and three `CurrencySetting` fields (by keys built in `domain_keys.py`'s form), and Zid's order currency code.
+- The review's corrections add six citations outside these counts: Shopify's `Shop.currencySettings` (from the skeleton), `Shop.currencyCode` and three `CurrencySetting` fields (by keys built in [`domain_keys.py`](../../../../../method/domain_keys.py)'s form), and Zid's order currency code.
 - The Shopify rows are almost all the 163 values of `CurrencyCode`. BigCommerce's are the currency's display tokens, decimal places and country.
 
 ## Readings
@@ -77,7 +77,7 @@ The pass changed no other run's cell. It filled empty cells and revised `basis` 
 
 ## What the added pass read and found
 
-- The added pass read every (b′) statement of `select/money-PAY-statements.tsv`: 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
+- The added pass read every (b′) statement of [`select/money-PAY-statements.tsv`](../../select/money-PAY-statements.tsv): 1,343 in all, BigCommerce 204, WooCommerce 512 and Shopify 627. Of them 34, 76 and 45 have no cite key and are not cited.
 - Across DR-PAY-1 to DR-PAY-5 it cited 106 statements: 30 fill a cell of an existing row (24 rows), and 76 support the 39 rows it added. The other 1,237 were left: most concern payment methods, wallets, providers' lists, point of sale, cards, credit, bill pay, accounting apps, the providers' connection, the money events and the scopes, which belong to other records or to none of this run.
 - A `not held` in a BigCommerce or WooCommerce cell now says that neither the extract rows nor the (b′) statements hold the item. It still says nothing of what those platforms hold beyond both.
 - For this record:
@@ -91,13 +91,13 @@ None.
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-PAY-53: Salla `settlement_currency`, absent; WooCommerce stays `not held` (WooPayments'). Shopify's description restates its name: `role` with BigCommerce. Established to varies.
 - DRF-PAY-49 and DRF-PAY-50: WooCommerce stays `not held`: its amounts are string fields of their records, and its currency the order's (DRF-ORD-12).
 - DRT-PAY-11: BigCommerce's description of a transactional currency (BC-S-0402) beside its instance. DRR-PAY-89 (new): a currency other than the default needs a multi-currency compatible gateway (BC-S-0404). BC-S-0399 (where currencies are added) is read and left.
 - New rows: DRR-PAY-89 (Shopify holds it too since step 6).
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRR-PAY-50** now holds Zid beside Salla: Zid's "Automatically adjust currencies based on customer location for a smooth and professional buying experience.", with the plans its entry names, moved from DR-MKS-1, whose setting row for it is removed. Salla states that the store's currency shown to the customer depends on the customer's location, not on the default currency in the store's settings; Zid states that currencies adjust to the customer's location. `declared meaning: salla, zid`, `same` (a reading: both state the currency shown follows the buyer's location; Zid's is a plan-gated feature, Salla's a statement of how the store behaves). Shopify's local currencies by region (DR-MKS-1's DRT-MKS-4) are a market's setting and are not joined.

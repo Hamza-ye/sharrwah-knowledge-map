@@ -1,9 +1,9 @@
 # Notes on ZD-9 (Zid: the last of `store-permissions`, then the first of `store-plan-policies`)
 
 **What the batch holds:** 130 entries, at `high` effort. All evidence is at other-product-class@0d79b794f.
-- Entries 1 to 28: the last 28 of `store-permissions`' 215 items (`zid/structures/store-permissions/items.jsonl`, lines 188 to 215).
-- Entry 29: the structure's one role, `meta.json`'s `roles` (`store.owner`, Store Owner), read as an entry by the `meta:roles` rule.
-- Entries 30 to 130: the first 101 of `store-plan-policies`' 633 items (`zid/structures/store-plan-policies/items.jsonl`, lines 1 to 101, `abandoned_carts_analytics` to `coupons.filter`).
+- Entries 1 to 28: the last 28 of `store-permissions`' 215 items ([`zid/structures/store-permissions/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-permissions/items.jsonl#L188-L215), lines 188 to 215).
+- Entry 29: the structure's one role, [`meta.json`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-permissions/meta.json)'s `roles` (`store.owner`, Store Owner), read as an entry by the `meta:roles` rule.
+- Entries 30 to 130: the first 101 of `store-plan-policies`' 633 items ([`zid/structures/store-plan-policies/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/items.jsonl#L1-L101), lines 1 to 101, `abandoned_carts_analytics` to `coupons.filter`).
 
 **Where the rest is.** ZD-7 and ZD-8 placed the other 187 permissions. I read their lines and the coordinator's checks first, and kept to them (below). No batch had placed `store-plan-policies` before this one. `ZD-10` to `ZD-13` hold the rest of it, from `coupons.multiple_coupons` (items line 102) on, and haven't run. The coordinator aligns them with these lines. `coupons.*` is split between this batch and ZD-10.
 
@@ -18,7 +18,7 @@ I kept ZD-7's and ZD-8's rules, as the coordinator corrected them, now the brief
 - Every `Export` permission also takes a CM-MIG-001 line (entries 15, 16, 17).
 - `relies_on` takes no line. It is named in `reading`.
 - `package_restrictions` are the plans the permission is open to, as `scope`, in package keys (entry 14, `customers.edit`).
-- **No line comes from a page's gate in `dashboard-page-index/source.js`.** I didn't read it. Each permission takes only the lines its own words name.
+- **No line comes from a page's gate in [`dashboard-page-index/source.js`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/source.js).** I didn't read it. Each permission takes only the lines its own words name.
 
 Lines beyond the permission's main capability:
 - **`orders.request.due.payment` (entry 4)** names a payment link and an order edit in its description. It takes CM-PAY-032 and CM-ORD-002, as ZD-7's flag `order_due` does.
@@ -50,7 +50,7 @@ The cell CM-STF-002 says no statement held names Zid's list of roles. This is th
 - `available_in`, the plan it is available in, `{ar, en, package_key}`, or `[]`;
 - `policies`, the older boolean.
 
-They are the policies of the Demo Store's plan, `new_professional.yearly` (`meta.json` `of`). No item has a label or description. The dashboard's locales key no string on a policy key: I grepped `dashboard-locales/items.jsonl` for 22 of the keys and found none. So each line is a reading from its key's words, and says so.
+They are the policies of the Demo Store's plan, `new_professional.yearly` (`meta.json` `of`). No item has a label or description. The dashboard's locales key no string on a policy key: I grepped [`dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl) for 22 of the keys and found none. So each line is a reading from its key's words, and says so.
 
 **Supports and scope.** I followed the brief's rule for a plan policy or entitlement listed for a store:
 - **Enabled** (`enabled: true`, a plan in `available_in`, `policies: true`): `core`. The `scope` is the plan it is available in, as its `package_key` (`new_starter`, `rise`, `new_growth`, `new_professional`, `elite`), the source's identifier, as ZD-7 and ZD-8 wrote the permissions' plans. The `reading` gives the plan's English and Arabic names, and the store's value.
@@ -61,8 +61,8 @@ They are the policies of the Demo Store's plan, `new_professional.yearly` (`meta
 
 **Where I kept to the model and to earlier batches:**
 - **`abandoned_carts_analytics` and its 19 parts (entries 30 to 49):** these are on CM-ANL-001. CM-CHK-007's own reading says of Zid's abandoned-cart plan lines (Abandoned Cart Value, Count, Stage, Sales Over Time): 'are measures, domain D's analytics, and not cited', and CM-ANL-001 holds Zid's other measures (Top Customers, Returning Customer Rate, Top-Selling Cities). `.export` also takes CM-MIG-001, as ZD-8's `analytics.exports` does.
-- **`abandoned_carts.*` (entries 50 to 57):** these are the Abandoned carts page's own features. I placed them as ZD-1 placed that page: the records and their value on CM-CHK-007, and the reminders, the converted carts and the payback on CM-MKT-022. I read the page at `20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt`, lines 30 to 48 ('Total value of all abandoned carts', 'Total value of carts that have been converted into orders', 'Payback % from carts converted into orders', 'Send reminder').
-- **`checkout_page_options.*` (entries 115 to 122):** I read them with the Checkout page options page (`20261028T150740Z-settings-gaps-en/steps/006.text.txt`), which ZD-1 placed on CM-CHK-001. Each option takes the capability its own words name. The CM-CHK-001 line goes only to the options that name the checkout itself: one-page or single-page checkout, and the checkout's last page.
+- **`abandoned_carts.*` (entries 50 to 57):** these are the Abandoned carts page's own features. I placed them as ZD-1 placed that page: the records and their value on CM-CHK-007, and the reminders, the converted carts and the payback on CM-MKT-022. I read the page at [`20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt#L30-L48), lines 30 to 48 ('Total value of all abandoned carts', 'Total value of carts that have been converted into orders', 'Payback % from carts converted into orders', 'Send reminder').
+- **`checkout_page_options.*` (entries 115 to 122):** I read them with the Checkout page options page ([`20261028T150740Z-settings-gaps-en/steps/006.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en/steps/006.text.txt)), which ZD-1 placed on CM-CHK-001. Each option takes the capability its own words name. The CM-CHK-001 line goes only to the options that name the checkout itself: one-page or single-page checkout, and the checkout's last page.
 - **ZD-6's plan lines:**
   - Apple Pay's fast checkout takes CM-CHK-008 and CM-PAY-012;
   - the API's direct integration and `zam_api_access` take CM-APP-009 and CM-API-001, as 'Connect your store with external systems (via API)';
@@ -112,7 +112,7 @@ None found. The 28 permissions are the items as ZD-7 checked them against the an
 
 ## What a source states that no entry holds (leads for the second stage)
 
-- **`20261028T150740Z-settings-gaps-en/steps/006.text.txt`, Checkout page options.** It shows settings that no policy of this batch names. ZD-10 to ZD-13 may hold some of them as policies:
+- **[`20261028T150740Z-settings-gaps-en/steps/006.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en/steps/006.text.txt), Checkout page options.** It shows settings that no policy of this batch names. ZD-10 to ZD-13 may hold some of them as policies:
   - 'Shipping and payment options display' (line 33);
   - 'Sign in with SMS messages' (52), 'Make it mandatory' (61) and 'Sign in with WhatsApp' (62), for CM-CUS-010;
   - 'Login as a pop-up' (70) and 'Buy now as a pop-up' (73), for CM-CHK-008;
@@ -121,7 +121,7 @@ None found. The 28 permissions are the items as ZD-7 checked them against the an
   - 'Customer notes' (94), for CM-CHK-009;
   - pickup items at checkout (104), for CM-SHP-007;
   - 'Allow customers to change their customer type to a company' (107), for CM-B2B-001 or CM-CUS-001.
-- **`20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt`,** lines 34 to 48: the Abandoned carts page's Analytics tab and 'Presets'. These are the analytics that `abandoned_carts_analytics.*` names, for CM-ANL-001.
+- **[`20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T160128Z-dashboard-routes-rest-en/steps/183.text.txt),** lines 34 to 48: the Abandoned carts page's Analytics tab and 'Presets'. These are the analytics that `abandoned_carts_analytics.*` names, for CM-ANL-001.
 
 ## The checker's other lines
 

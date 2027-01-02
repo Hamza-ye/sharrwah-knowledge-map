@@ -1,15 +1,15 @@
 # SH-24: notes
 
-**The batch:** Shopify, 53 entries of `dev-dashboard-scopes`, the Dev Dashboard's scope picker for an app (Create an app > Select scopes, run `20261004T174545Z-journey-dev-dashboard-app`, step 4), in observed-sh at `3cae5171c`, at effort `high`:
+**The batch:** Shopify, 53 entries of `dev-dashboard-scopes`, the Dev Dashboard's scope picker for an app (Create an app > Select scopes, run [`20261004T174545Z-journey-dev-dashboard-app`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261004T174545Z-journey-dev-dashboard-app), step 4), in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), at effort `high`:
 - the resource headings after SH-23's part: 40 under the Admin API, from Marketing Campaigns to Web Pixels; 8 under the Storefront API, from Bulk Operations to Shop Pay Installments Pricing Api; O Auth Access under the Shop API;
 - the Shop API's one scope, `shop_app:oauth`, which the concern map doesn't cite;
 - the picker's last three entries: 'No scopes found', Cancel and Done.
 
-The API labels under the headings ('Admin API; parent: <heading>') are SH-104's, which `method/held_scope_apis.py` places from these lines once SH-24 is checked. I ran it only with `--help` and with no argument (it printed `SH-24 53 entries for an agent; SH-104 62 API labels for the script`).
+The API labels under the headings ('Admin API; parent: <heading>') are SH-104's, which [`method/held_scope_apis.py`](../../../../method/held_scope_apis.py) places from these lines once SH-24 is checked. I ran it only with `--help` and with no argument (it printed `SH-24 53 entries for an agent; SH-104 62 API labels for the script`).
 
 **Counts:** 53 entries in 58 lines. By entry, 50 `capability`, no `new`, 3 `out`. By line, 49 `core`, 4 `extension-point`, 2 `own-service`, 3 `out`.
 
-**What I read:** the brief and the coordinator's message; the evidence map; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `dev-dashboard` and `dev-dashboard-scopes`; the selection row and the structure's `meta.json`; SH-23's notes and its 85 lines on the picker; the rulings' last section; B-extent's "Cells and evidence" and "Conventions from the dry run"; the Editions digest's rules 11 and 17, which the message and SH-23's notes name. For the model: the structure's `items.jsonl` and `source.html`; the concern map's 174 citations of this file (`studies/concern-map/platforms/shopify/citations.tsv`), to map each scope name to its picker statement (SH-S-0940 to SH-S-1113), as SH-23 did; the model's evidence rows that name each of my headings' scope names (`merged/evidence.tsv`, read with a script that greps each name in `why`), and the cells' terms (`merged/cells.tsv`); the cells of every capability placed or led to (`held_entries.py cells`). `held_entries.py earlier` found one key: Purchase Options (SH-17, line 41, the admin's own route, `core`).
+**What I read:** the brief and the coordinator's message; the evidence map; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), the register's rows for `dev-dashboard` and `dev-dashboard-scopes`; the selection row and the structure's `meta.json`; SH-23's notes and its 85 lines on the picker; the rulings' last section; B-extent's "Cells and evidence" and "Conventions from the dry run"; the Editions digest's rules 11 and 17, which the message and SH-23's notes name. For the model: the structure's `items.jsonl` and `source.html`; the concern map's 174 citations of this file ([`studies/concern-map/platforms/shopify/citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv)), to map each scope name to its picker statement (SH-S-0940 to SH-S-1113), as SH-23 did; the model's evidence rows that name each of my headings' scope names ([`merged/evidence.tsv`](../../merged/evidence.tsv), read with a script that greps each name in `why`), and the cells' terms ([`merged/cells.tsv`](../../merged/cells.tsv)); the cells of every capability placed or led to (`held_entries.py cells`). `held_entries.py earlier` found one key: Purchase Options (SH-17, line 41, the admin's own route, `core`).
 
 ## The rules I kept
 
@@ -23,7 +23,7 @@ Each reading is worded for the heading and for its API label, which takes the li
 ## The rules I set (R24.1 to R24.6)
 
 - **R24.1. A heading the picker lists under several APIs is one entry, and each of its items is placed.**
-  - **Why:** the structure's entries are its items' distinct texts, and `entries.tsv` locates the first item only. So 'Orders' stands for the Admin API's heading (position 199) and the Customer Account API's (position 329), and 'Metaobjects' for three. Seven of my entries are such: Markets, Metaobjects, Orders, Product Information, Store Content, Store Credit Account Transactions and Store Credit Accounts.
+  - **Why:** the structure's entries are its items' distinct texts, and [`entries.tsv`](entries.tsv) locates the first item only. So 'Orders' stands for the Admin API's heading (position 199) and the Customer Account API's (position 329), and 'Metaobjects' for three. Seven of my entries are such: Markets, Metaobjects, Orders, Product Information, Store Content, Store Credit Account Transactions and Store Credit Accounts.
   - **The test:** each item is a scope group placed by R23.9. R23.10's clause for SH-24 then applies to it: an API whose scopes the model keeps on the API's own capability goes there.
   - **One line where every item lands on one capability.** Its reading says it fits every label:
     - Markets on CM-MKS-001: read_markets (SH-S-6042), write_markets (SH-S-6232) and customer_read_markets (SH-S-5919);
@@ -137,9 +137,9 @@ A definition held for the scope would settle each of the first five; the picker 
 
 ## Problems with the brief or the script
 
-- **The script:** `held_scope_apis.py` gives each label its heading's lines (its `--help`). A heading that stands for items under two or three APIs needs its lines routed by API (above).
+- **The script:** [`held_scope_apis.py`](../../../../method/held_scope_apis.py) gives each label its heading's lines (its `--help`). A heading that stands for items under two or three APIs needs its lines routed by API (above).
 - **SH-23's twins:** SH-23's four headings that stand for other APIs' items carry readings of the Admin API's item alone (above).
-- **The brief's rule 1:** it doesn't name the concern map's `citations.tsv` or the model's `evidence.tsv` among what an agent reads. The scope names' own statements are only there: `class_slice.py search` found the picker's statement for one of my 101 scope names (SH-S-1014) and returned the inventory entries for the rest. I read both by grep, as SH-23 did.
+- **The brief's rule 1:** it doesn't name the concern map's [`citations.tsv`](../../../concern-map/platforms/shopify/citations.tsv) or the model's `evidence.tsv` among what an agent reads. The scope names' own statements are only there: `class_slice.py search` found the picker's statement for one of my 101 scope names (SH-S-1014) and returned the inventory entries for the rest. I read both by grep, as SH-23 did.
 
 ## The checker's lines, read again
 
@@ -152,7 +152,7 @@ A definition held for the scope would settle each of the first five; the picker 
 
 Measured: 15.2 million tokens over 82 requests, about 287,000 an entry. The checker prints no problem and no `CHANGES` line.
 - **Kept:** R24.1 to R24.6, the `extension-point` lines by the model's support for the same scopes, the two splits beyond R23.9 and the headings placed by their words, as the marked readings they are.
-- **Problem 1, settled:** `method/held_scope_apis.py` now gives an API label only its heading's lines that name its own API's item ('under the <API>', 'over the <API>', or an API a 'lists twice' or 'lists three times' names), so Orders, Product Information and Store Content route as this batch's table has them.
+- **Problem 1, settled:** [`method/held_scope_apis.py`](../../../../method/held_scope_apis.py) now gives an API label only its heading's lines that name its own API's item ('under the <API>', 'over the <API>', or an API a 'lists twice' or 'lists three times' names), so Orders, Product Information and Store Content route as this batch's table has them.
 - **Problem 2, settled:** SH-23's shared headings take lines for their other items, by the model's placements of those scopes: Companies under the Customer Account API on CM-B2B-007, Customer under it on CM-CUS-010 and under the Storefront API on CM-SFR-012 (SH-23's lines 141 to 143). Draft Orders' and Checkouts' other items fall on the same capability as their Admin API item, so their one line names both (the checker allows one line per capability); Draft Orders' Customer Account item is `core` by rule 4, where the model's scope is `shows`, and the cell is `core` either way.
 - **Problem 3, `unauthenticated_write_checkouts`:** CM-CHK-001 `core` stands, as this batch reads the model's `shows` on CM-CHK-002.
 - **SH-104** is placed by the script, 69 lines for its 62 labels.

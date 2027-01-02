@@ -1,20 +1,20 @@
 # SH-63: notes
 
-Batch SH-63: 84 entries of Shopify's `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`). They are Summer 2025's developer collection Extensions (`developerCollections[4]`, line 9, entries 1 to 10), then Winter 2026 (line 10) from its first section, Sidekick, through Marketing's `text-list-4` (entries 11 to 84). Winter 2026's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) opens SH-64.
+Batch SH-63: 84 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)). They are Summer 2025's developer collection Extensions (`developerCollections[4]`, line 9, entries 1 to 10), then Winter 2026 (line 10) from its first section, Sidekick, through Marketing's `text-list-4` (entries 11 to 84). Winter 2026's ChatGPT XXL card (Shopify Product Network, SH-E-7cdac625) opens SH-64.
 
 What I read:
-- the brief (`briefs/H-held.md`);
-- the digest, `held/rules/editions-page-data.md`, whole, its section 6 included;
-- the last section of `held/review-H-rulings.md`;
-- observed-sh's `README.md`, `structures/README.md` and `docs/READING.md`, with `docs/GAPS.md` and `structures/REGISTER.tsv` read by their Editions rows;
+- the brief ([`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md));
+- the digest, [`held/rules/editions-page-data.md`](../rules/editions-page-data.md), whole, its section 6 included;
+- the last section of [`held/review-H-rulings.md`](../review-H-rulings.md);
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md) and [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), with [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) and [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) read by their Editions rows;
 - the selection rows for `editions` and `editions-page-data`;
 - B-extent's "Cells and evidence" and "Conventions from the dry run";
 - the evidence map's Shopify start;
 - SH-62's last lines, the batch before mine.
 
 Earlier batches' notes, only where the digest sent me:
-- `notes-SH-60.md`, E80 (lists introduced by 'including' or ending 'and more') and E83 (a title naming the API it extends);
-- `notes-SH-61.md`, E90 (a separate tool at its own site).
+- [`notes-SH-60.md`](notes-SH-60.md), E80 (lists introduced by 'including' or ending 'and more') and E83 (a title naming the API it extends);
+- [`notes-SH-61.md`](notes-SH-61.md), E90 (a separate tool at its own site).
 
 Precedent lines, read with `earlier`, `makers` and `grep` on the placements: SH-1, SH-14, SH-30, SH-34 to SH-37, SH-56, SH-57, SH-60 to SH-62, SH-95.
 
@@ -116,7 +116,7 @@ Counts:
 
 ## What the sources state that no entry holds (for the second stage)
 
-Winter 2026's page data, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 10, under `loaderData` > `routes/($locale).editions.winter2026`:
+Winter 2026's page data, [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl#L10), line 10, under `loaderData` > `routes/($locale).editions.winter2026`:
 - **`topSkills`**: the page's Sidekick prompts, each with a command and an admin address: 'editions', 'seo-optimization', 'monthly-snapshot' and others. An example is 'Take my top-selling product and optimize it for SEO.', at `admin.shopify.com/sidekick?sk_s=seo-optimization…`. They are prompts, a lead for CM-AIA-002's second stage, not features.
 - **`globalContent`**:
   - the 'Get notified' modal, with 'This feature will be available soon. Sign up to get notified.';

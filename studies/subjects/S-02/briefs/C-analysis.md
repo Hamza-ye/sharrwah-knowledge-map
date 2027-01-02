@@ -1,16 +1,16 @@
 # Brief: S-02, cause, coexistence and what follows (step 1, phase C)
 
-This is `PLAN.md` Stage 4, subject S-02. You are one agent with one task: one part of one root decision. The message that started you names the root decision and its variation points that make your part. Other agents work on other parts, in the same folder, writing through the same tool.
+This is [`PLAN.md`](../../../../PLAN.md) Stage 4, subject S-02. You are one agent with one task: one part of one root decision. The message that started you names the root decision and its variation points that make your part. Other agents work on other parts, in the same folder, writing through the same tool.
 
-**Read only this brief and, in `studies/subjects/S-02/`:**
-- `bullets.tsv`, the questions phase A asked of each platform;
-- your points' rows, printed by `method/point_view.py`;
+**Read only this brief and, in [`studies/subjects/S-02/`](..):**
+- [`bullets.tsv`](../bullets.tsv), the questions phase A asked of each platform;
+- your points' rows, printed by [`method/point_view.py`](../../../../method/point_view.py);
 - once, what defines a market on each platform: S02-VP-26's keys as RD2's part wrote them (`analysis_edit.py studies/subjects/S-02 RD2 show S02-VP-26`), or its rows where that part hasn't run;
 - the statements, gaps and absences those rows name, printed by id;
 - the platforms' terms, from your root decision's slice;
-- your root decision's phase C files, `c/<root decision>/answers.tsv` and `points.tsv`, through the tool's `show`, only for the points your message names.
+- your root decision's phase C files, `c/<root decision>/answers.tsv` and [`points.tsv`](../points.tsv), through the tool's `show`, only for the points your message names.
 
-Don't read `notes*.md` files, any `note` column, the platforms' own folders, or `variants.tsv` whole. What this brief takes from other files, it quotes.
+Don't read `notes*.md` files, any `note` column, the platforms' own folders, or [`variants.tsv`](../variants.tsv) whole. What this brief takes from other files, it quotes.
 
 **Printing.** Never read a file whole. Print what you need:
 
@@ -21,7 +21,7 @@ python3 -I method/subject_slice.py studies/subjects/S-02 --print <RD> --what ter
 python3 -I method/subject_slice.py studies/subjects/S-02 --print <RD> --bullet <b> --platform <p> | grep -i <word>
 ```
 
-- **`point_view.py`** prints each platform's rows for a point, in the three groups below. For each row:
+- **[`point_view.py`](../../../../method/point_view.py)** prints each platform's rows for a point, in the three groups below. For each row:
   - its form;
   - its excerpt and evidence;
   - each statement with its kind, scope and release marker;
@@ -35,14 +35,14 @@ python3 -I method/subject_slice.py studies/subjects/S-02 --print <RD> --bullet <
 
 > What fills "a market": which settings bind per market, and who sets each?
 
-**Its three root decisions** (`PLAN.md`, section 6, step 1):
+**Its three root decisions** ([`PLAN.md`](../../../../PLAN.md#6-the-rules-this-plan-adopts), section 6, step 1):
 - **RD1, the store's own country:** what fills a store's country; who sets, checks and changes it; what binds to it; and the countries a platform serves.
 - **RD2, the markets a store sells into:** what defines one, how many a store can hold, and who creates them.
 - **RD3, what binds per market, and who sets it:** which settings take a value per market, which hold for the whole store, and which the platform sets and which the seller.
 
 **Step 0 is done.** The subject is about the product: it asks what Sharrwah's data model holds. Don't repeat it.
 
-**What S-02 decides, and what it leaves to other subjects** (`frame.md`). S-02 decides where a value is held and who sets it, for every kind of setting, currency and payment methods among them. The value itself, and what a party does with it, belong to the subject that covers it:
+**What S-02 decides, and what it leaves to other subjects** ([`frame.md`](../frame.md)). S-02 decides where a value is held and who sets it, for every kind of setting, currency and payment methods among them. The value itself, and what a party does with it, belong to the subject that covers it:
 - the company that sells to the buyer or contracts with the merchant, merchants of record among them: S-03;
 - payment methods' values, and the providers that process or convert payments: S-04;
 - taxes: S-05;
@@ -50,7 +50,7 @@ python3 -I method/subject_slice.py studies/subjects/S-02 --print <RD> --bullet <
 - currency's values: S-09;
 - delivery and carriers: S-10.
 
-**Then, for each point of your part,** apply the test form's steps 3 to 5 below. They are `PLAN.md`'s, section 6, as the pilot applied them. What this brief adds for S-02 is marked *(the coordinator's own, 27 October 2026)*; S-02's method report lists each, and the founder sees them in S-02's report. What the pilot added keeps its own mark.
+**Then, for each point of your part,** apply the test form's steps 3 to 5 below. They are [`PLAN.md`](../../../../PLAN.md)'s, section 6, as the pilot applied them. What this brief adds for S-02 is marked *(the coordinator's own, 27 October 2026)*; S-02's method report lists each, and the founder sees them in S-02's report. What the pilot added keeps its own mark.
 
 ## What phase B gives you
 
@@ -175,7 +175,7 @@ Give each platform the letter for how it binds its answers to the point. Where i
 
 If none applies, write `none applies`.
 
-**Expensive to change** means that getting it wrong would mean changing money flows, the legal structure, the data model or partner contracts after launch. Judge it for each key, and say why in `expensive_because`, or write `cheap:` with why. *(The coordinator's own, 27 October 2026, from `frame.md`: S-02 is expensive because every per-market binding hangs on it.)*
+**Expensive to change** means that getting it wrong would mean changing money flows, the legal structure, the data model or partner contracts after launch. Judge it for each key, and say why in `expensive_because`, or write `cheap:` with why. *(The coordinator's own, 27 October 2026, from [`frame.md`](../frame.md): S-02 is expensive because every per-market binding hangs on it.)*
 - **Where a value is held** is the data model, so expensive: the keys of `what fills`, `what decides`, `what defines`, and `a market the store sells into` under `what "X" takes its value per`. `the buyer's country`, `the store's own country` and `the whole store` are expensive where they decide what is stored. They are cheap where they only pick a default or a display: say which.
 - **Who sets, checks, creates or changes it:** judge by what the key's party does with X. Moving money, holding funds, or acting under a contract with the merchant, such as converting or processing payments, is expensive. Naming, displaying or translating is cheap, and so is a screen or a permission.
 - **`what limits "X"`:** a number, whether the platform fixes it or a plan sets it, is cheap, since Sharrwah sets its own. A rule on what a market may hold is expensive.
@@ -212,14 +212,14 @@ Phase B's parts marked these as readings, and the coordinator lists them for you
 
 - **Every reading, key and letter cites** the `stmt_ids` or `variant_id`s it rests on.
 - **No inference beyond the reading,** anywhere, including notes. No ranking of platforms, and nothing about what Sharrwah should do beyond the rule tables.
-- **Depth by risk** (`PLAN.md`, Stage 4). A key every platform gives takes a light check: confirm it from the rows, cite one statement per platform, and go on.
+- **Depth by risk** ([`PLAN.md`](../../../../PLAN.md), Stage 4). A key every platform gives takes a light check: confirm it from the rows, cite one statement per platform, and go on.
 - **Stop and report** if a point can't be analysed from these files. Name what is missing.
 - **Write as you go:** each point's keys, answers and point row as soon as they are done.
 - **Size.** Keep count of your tool calls. Write a point's answers in one `batch`. At about 100 calls, finish the point in hand, write its rows, run the check, and stop, saying which points are left. A fresh agent continues from your rows.
 
 ## Output, in `studies/subjects/S-02/c/<root decision>/`
 
-**Write everything with `method/analysis_edit.py`,** which holds a lock on the folder while it writes:
+**Write everything with [`method/analysis_edit.py`](../../../../method/analysis_edit.py),** which holds a lock on the folder while it writes:
 
 ```
 python3 -I method/analysis_edit.py studies/subjects/S-02 <RD> keys <vp_id> --row <variant_id>=<key>[;<key>] ... [--open <variant_id>=<key>] [--absent <variant_id>=<key>]
@@ -236,7 +236,7 @@ python3 -I method/analysis_edit.py studies/subjects/S-02 <RD> batch <file>
 - **`point`** writes the point's row.
 - **`show`** prints the point's keys, its answer rows and its point row.
 - **`check`** checks the rows of the points named, and names each answer row, key or point row that is missing.
-- **`notes`** appends your text to `notes-c.md` under a heading for your part.
+- **`notes`** appends your text to [`notes-c.md`](../notes-c.md) under a heading for your part.
 - **`batch`** runs a file of commands, one per line, each as it would follow `<RD>` (such as `answer S02-VP-41 'the whole store' --cause ...`), and says which lines failed. Keep the file in your scratch folder.
 
 It refuses:
@@ -255,9 +255,9 @@ It refuses:
 
 | File | Columns |
 | --- | --- |
-| `answers.tsv` | `vp_id` · `key` · `rows` (the variant_ids that give it) · `gives` · `lacks` · `open` · `not_stated` (platforms) · `cause` · `cause_basis` · `scopes_compared` · `cause_reading` · `blocked_by` · `follows` · `expensive_because` · `founder_item` · `depends_on` · `note` |
-| `points.tsv` | `vp_id` · `keys` (each row's keys, and the gaps and absences marked) · `coexistence` · `coexistence_basis` · `general_variant` · `general_basis` · `follows` · `note` |
-| `notes-c.md` | Under a heading per part: each key whose cause is `unknown`, with why; each point a `blocked_by` row would change, with the row and what it would need to show; problems with the method. |
+| [`answers.tsv`](../answers.tsv) | `vp_id` · `key` · `rows` (the variant_ids that give it) · `gives` · `lacks` · `open` · `not_stated` (platforms) · `cause` · `cause_basis` · `scopes_compared` · `cause_reading` · `blocked_by` · `follows` · `expensive_because` · `founder_item` · `depends_on` · `note` |
+| [`points.tsv`](../points.tsv) | `vp_id` · `keys` (each row's keys, and the gaps and absences marked) · `coexistence` · `coexistence_basis` · `general_variant` · `general_basis` · `follows` · `note` |
+| [`notes-c.md`](../notes-c.md) | Under a heading per part: each key whose cause is `unknown`, with why; each point a `blocked_by` row would change, with the row and what it would need to show; problems with the method. |
 
 **Before you finish,** run `check` on your points. It should list no problem and nothing missing.
 

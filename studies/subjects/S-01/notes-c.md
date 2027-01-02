@@ -1,8 +1,8 @@
 # S-01, phase C: notes
 
-Read for this phase: `briefs/C-analysis.md`; `variation-points.tsv` and `variants.tsv`; each platform's `statements.tsv`, `terms.tsv` and `absences.tsv`, all without any `note` column. No `notes*.md` file, no `note` column and no other file of the study was read. The gap rows' contents (`gaps.tsv`) are not on the brief's list, so a `gap` variant is read only as "this part is not answered".
+Read for this phase: [`briefs/C-analysis.md`](briefs/C-analysis.md); [`variation-points.tsv`](variation-points.tsv) and [`variants.tsv`](variants.tsv); each platform's `statements.tsv`, `terms.tsv` and `absences.tsv`, all without any `note` column. No `notes*.md` file, no `note` column and no other file of the study was read. The gap rows' contents (`gaps.tsv`) are not on the brief's list, so a `gap` variant is read only as "this part is not answered".
 
-For the third run, as the coordinator asked, I also read the independent review's six findings on `analysis.tsv` (`review.md`, findings 1 to 6). I found which variants phase B had changed by comparing `variants.tsv` with its second-run version in git, not from `notes-b.md`.
+For the third run, as the coordinator asked, I also read the independent review's six findings on [`analysis.tsv`](analysis.tsv) ([`review.md`](review.md), findings 1 to 6). I found which variants phase B had changed by comparing [`variants.tsv`](variants.tsv) with its second-run version in git, not from [`notes-b.md`](notes-b.md).
 
 ## Step 0: what the subject is about
 
@@ -30,7 +30,7 @@ These readings are mine where the brief leaves room. Each one is also listed und
 - **Scopes.** I count two scopes as overlapping when they name the same country, or when at least one names no country. A scope naming only a product, provider, plan or order type (for example "تمارا", "WooPayments", "باقة بلس") names no country, so I treat it as general for this test.
 - **Test 2 ("names a law or a regulator's rule").** The brief now states the reading I used in the first run: a particular law, or a particular regulator with its rule. I counted the Retail Payment Activities Act and the Personal Property Securities Act 2009 (Cth). I also counted the Saudi Central Bank with the Ministry of Commerce and Investment, the Bank of Canada, the Central Bank of Ireland and the UK Financial Conduct Authority, each with its restriction, authority or authorisation. The statement must also present the law or rule as the reason for the variant or its condition. Generic wording did not count: "Law", "applicable law", "to the extent permitted by law", "legally required", "Legal Process", "financial regulations", "a regulatory authority", "the laws of the Kingdom of Saudi Arabia", "U.S. Law", or a country's unnamed "requirements" (S01-SH-065).
 - **Test 3.** Of the eleven statements with a `marker`, only S01-BC-059 (`beta`) is cited by a variant, V-567 in VP-13.
-- **Coexistence letters.** Since the fourth run a platform carries `A+B` where its statements show both bindings, as the brief now allows. `coexistence_basis` cites the statements for both letters, and the `note` column says which statements carry which letter. `B` needs a statement that ties a variant to a market, a plan or a store setting. A statement whose scope is one market counts. `A` needs a statement, or statements that each apply in the same store, showing two or more variants in force there. I read `C` ("one per product") as one per catalog product, and no variant was bound that way. `D` needs a statement saying the platform offers only one, or an `absent` variant, and none qualified. I gave `unknown` in three cases: the platform has a single variant that answers; it has only a gap or is not covered; or the statements do not show how its variants bind (for example, Salla's تابي and تمارا on VP-22). Letters bind a platform's own variants as `variants.tsv` records them, as the brief now says. That includes a variant that names no one filling X, since the no-part rule sits in step 3 (problem 20). Since the third run, no BigCommerce letter rests on S01-BC-001 and S01-BC-047 alone: they describe a store's gateways in general and show no two of its variants together (review finding 6). Each BigCommerce letter now cites statements about the variants it binds.
+- **Coexistence letters.** Since the fourth run a platform carries `A+B` where its statements show both bindings, as the brief now allows. `coexistence_basis` cites the statements for both letters, and the `note` column says which statements carry which letter. `B` needs a statement that ties a variant to a market, a plan or a store setting. A statement whose scope is one market counts. `A` needs a statement, or statements that each apply in the same store, showing two or more variants in force there. I read `C` ("one per product") as one per catalog product, and no variant was bound that way. `D` needs a statement saying the platform offers only one, or an `absent` variant, and none qualified. I gave `unknown` in three cases: the platform has a single variant that answers; it has only a gap or is not covered; or the statements do not show how its variants bind (for example, Salla's تابي and تمارا on VP-22). Letters bind a platform's own variants as [`variants.tsv`](variants.tsv) records them, as the brief now says. That includes a variant that names no one filling X, since the no-part rule sits in step 3 (problem 20). Since the third run, no BigCommerce letter rests on S01-BC-001 and S01-BC-047 alone: they describe a store's gateways in general and show no two of its variants together (review finding 6). Each BigCommerce letter now cites statements about the variants it binds.
 - **Expensive to change.** I filled `expensive_because` on every row, including rows whose cause selects no expensive/cheap rule (market causes, no difference), so that every VP has the same columns.
 
 ## Second run, after the same rule changed
@@ -67,9 +67,9 @@ Why nothing more moved:
 ## Third run, after the independent review
 
 Three things changed:
-- phase B re-checked `variants.tsv`: since the second run it has 46 fewer variants and 6 new ones, and every `basis_evidence` now names the VP's role;
+- phase B re-checked [`variants.tsv`](variants.tsv): since the second run it has 46 fewer variants and 6 new ones, and every `basis_evidence` now names the VP's role;
 - the brief gained test 1's line on bullet (d) statements;
-- the independent review sent six findings on `analysis.tsv`.
+- the independent review sent six findings on [`analysis.tsv`](analysis.tsv).
 
 I re-applied steps 3 to 5 to all 23 VPs.
 
@@ -91,7 +91,7 @@ Founder items: 12 before, 13 after.
   - Cause: `market, named rule` → `unknown`.
   - `follows`: "the platform carries all the variants at once" → "the platform carries all the variants at once; kept open as a variation point until evidence settles it".
   - Why: under the same rule, Salla's V-148 names the platform itself, as Zid's V-144 to V-146 and WooCommerce's V-142 do. So the variant whose statement gives the Saudi Central Bank's restrictions as the reason (S01-SA-089) does not differ from the others, and test 2 does not apply.
-  - V-149 and V-150, on which the review's other possible outcome (`vendor choice`) rested, are no longer in `variants.tsv`.
+  - V-149 and V-150, on which the review's other possible outcome (`vendor choice`) rested, are no longer in [`variants.tsv`](variants.tsv).
   - BigCommerce has only a gap (V-151), and Salla's issuing bank (V-546) is an observation, so no later test can be shown (see the unknowns below).
   - Letters unchanged.
 - **S01-VP-21.**

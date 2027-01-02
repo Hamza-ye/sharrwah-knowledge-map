@@ -1,7 +1,7 @@
 # A-woocommerce: notes
 
 WooCommerce's concerns of domain A, Merchant and platform, mapped onto the model A-anchor built. The part runs in two
-batches: batch 1 takes the areas ACC, STF, PLN and ONB, batch 2 the area TRU. Read through `class_slice.py` only: `seed`,
+batches: batch 1 takes the areas ACC, STF, PLN and ONB, batch 2 the area TRU. Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`,
 `model --areas`, `concerns --where`, `statements`, `gaps`, `matches`, `key`, `search`, `caps`, `candidates` and
 `homonyms`. Searches are in English, WooCommerce's only language in the concern map. Every placement below is a reading of
 the statements cited.
@@ -309,11 +309,11 @@ The whole part's check: **0 problems, 62 flags.**
 ### For the coordinator: batch 1's rows
 
 No checker problem is on batch 1's rows. Readings that no longer say all, after batch 2's citations:
-- landings.tsv, **WC-C-023** (CM-ACC-002, strained): its reading names CM-PLN-004 and CM-PLN-007 as the other places
+- [landings.tsv](landings.tsv), **WC-C-023** (CM-ACC-002, strained): its reading names CM-PLN-004 and CM-PLN-007 as the other places
   WC-S-0458 is cited; it is now also cited in CM-TRU-018.
-- landings.tsv, **WC-C-025** (CM-ACC-011, strained): WC-S-0594 is now also cited in CM-TRU-009 (batch 1's strained-fits
+- [landings.tsv](landings.tsv), **WC-C-025** (CM-ACC-011, strained): WC-S-0594 is now also cited in CM-TRU-009 (batch 1's strained-fits
   note names CM-ACC-010 and CM-ONB-003).
-- cells.tsv, **CM-ACC-008** WooCommerce: its reading and terms are batch 1's and don't name WC-C-029's WC-S-0470 or
+- [cells.tsv](cells.tsv), **CM-ACC-008** WooCommerce: its reading and terms are batch 1's and don't name WC-C-029's WC-S-0470 or
   WC-C-028's WC-S-0657 and WC-S-0492, which batch 2 added as `shows` (and a slot filler, the export, import and sanctions
   laws).
 - **WC-C-019's WC-S-5303** ("store owner") was left uncited in CM-ACC-001, as batch 1 did: it speaks of PCI
@@ -328,4 +328,4 @@ No checker problem is on batch 1's rows. Readings that no longer say all, after 
 
 ### The coordinator, after C-woocommerce batch 4
 
-- **CM-PLN-007** cites WC-C-021/where/WC-S-5310 as `own-service`: the JCT invoices for WooPayments' fees under Payments > Documents, for Japan-based merchants. It is the same statement as WC-S-5309 for another market, and C left it uncited. scope.tsv names A under WC-C-021's `also`.
+- **CM-PLN-007** cites WC-C-021/where/WC-S-5310 as `own-service`: the JCT invoices for WooPayments' fees under Payments > Documents, for Japan-based merchants. It is the same statement as WC-S-5309 for another market, and C left it uncited. [scope.tsv](../../scope.tsv) names A under WC-C-021's `also`.

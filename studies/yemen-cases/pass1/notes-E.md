@@ -1,8 +1,8 @@
 # Pass 1, part E: notes
 
-**Part E** is the cited-sources run, `evidence/yemen/runs/20261010T050304Z-cited-sources/`, items whose `n` in its `manifest.tsv` is 132 to 280. Its `README.md` says it was fetched from a container outside Yemen on 10 October 2026, so every citation here has `fetched_from` = `outside Yemen`. Each item was read from the file named in its `text_file` column and, where the reading log says so, from its raw HTML.
+**Part E** is the cited-sources run, [`evidence/yemen/runs/20261010T050304Z-cited-sources/`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources), items whose `n` in its `manifest.tsv` is 132 to 280. Its [`README.md`](../../../evidence/yemen/runs/20261010T050304Z-cited-sources/README.md) says it was fetched from a container outside Yemen on 10 October 2026, so every citation here has `fetched_from` = `outside Yemen`. Each item was read from the file named in its `text_file` column and, where the reading log says so, from its raw HTML.
 
-**Commit** in every `source`: `9d0de523f1852ebf7716f0da01b6b619edc5e8fc`.
+**Commit** in every `source`: [`9d0de523f1852ebf7716f0da01b6b619edc5e8fc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d0de523f1852ebf7716f0da01b6b619edc5e8fc).
 
 **Resumed work.** An earlier agent wrote YQ-E001 to YQ-E009 and YE-E001 to YE-E014 (items 133 to 137) and was interrupted before writing these notes. Those rows were kept as written; the rows from item 138 on, and these notes, were written after the restart.
 
@@ -172,7 +172,7 @@ Not grouped: item 248 uses `IRG areas` and `HC areas` (YQ-E758, YQ-E759) and als
 - 182 `182-trilegal.com`: blocked (HTTP 429; the browser got 403); `text.txt` holds 58 bytes.
 - 184 `184-unctad.org`: blocked (HTTP 403); `text.txt` holds only Cloudflare's security check.
 - 196 `196-alarabiya.net`: blocked (HTTP 403); its files hold only a CAPTCHA page and an access-denied page.
-- 215 `215-cby-ye.com`: a Central Bank of Yemen PDF with no text layer, the same file as part D's item 050; OCR text in `evidence/yemen/derived/` is part F's and was not opened.
+- 215 `215-cby-ye.com`: a Central Bank of Yemen PDF with no text layer, the same file as part D's item 050; OCR text in [`evidence/yemen/derived/`](../../../evidence/yemen/derived) is part F's and was not opened.
 - 216 `216-cby-ye.com`: the same, for the file of part D's item 055.
 - 218 `218-cnbc.com`: blocked (HTTP 403); its files hold only an "Access Denied" page.
 - 220 `220-electronicpaymentsinternational.com`: blocked (HTTP 403); `text.txt` holds only a "403 Forbidden" page.
@@ -271,7 +271,7 @@ One line per item: `n`, folder, what was read, and the rows it gave.
 - 212 `212-cash.com.ye` (Cash Wallet, "Companies & Merchants Features", live page): read in full (`text.txt`). The page names no place for the service, only the company's address in Sana'a. Conditions YQ-E680, YQ-E681; citations YE-E768 to YE-E771.
 - 213 `213-cash.com.ye` (Cash Wallet, "Online Shopping", live page): read in full (`text.txt`; the page says only "SOON.."). Condition YQ-E682; citation YE-E772.
 - 214 `214-cash.com.ye` (Cash Wallet, "Transfer to bank accounts or other wallets", live page): read in full (`text.txt`). Conditions YQ-E683 to YQ-E686; citations YE-E773 to YE-E776.
-- 215 `215-cby-ye.com` (a Central Bank of Yemen PDF, `https://www.cby-ye.com/files/64dde85e0a84f.pdf`): not readable here. The manifest gives its file as `../items/050-cby-ye.com/raw.pdf` ("same file as items/050-cby-ye.com", which is in part D), and its `text.txt` holds only 31 empty pages (form feeds): the PDF has no text layer. OCR text in `evidence/yemen/derived/` belongs to part F and was not opened. 0 conditions.
+- 215 `215-cby-ye.com` (a Central Bank of Yemen PDF, `https://www.cby-ye.com/files/64dde85e0a84f.pdf`): not readable here. The manifest gives its file as `../items/050-cby-ye.com/raw.pdf` ("same file as items/050-cby-ye.com", which is in part D), and its `text.txt` holds only 31 empty pages (form feeds): the PDF has no text layer. OCR text in [`evidence/yemen/derived/`](../../../evidence/yemen/derived) belongs to part F and was not opened. 0 conditions.
 - 216 `216-cby-ye.com` (a Central Bank of Yemen PDF, `https://www.cby-ye.com/files/6875fc55a253e.pdf`): not readable here, for the same reason: the same file as `items/055-cby-ye.com` (part D), and its `text.txt` holds only 3 empty pages. 0 conditions.
 - 217 `217-cby-ye.com` (Central Bank of Yemen, Aden head office, payment systems page, live page, Arabic): read in full (`text.txt`: a list of links and a ticker of undated headlines). Rows from the page's own links take the capture date; rows from the undated headlines have no date. Conditions YQ-E687 to YQ-E690; citations YE-E777 to YE-E781 and YE-E1120 to YE-E1125.
 - 218 `218-cnbc.com` (CNBC, 16 January 2026, on US sanctions on Houthi funding networks): not readable. The run's result is "blocked from here" (HTTP 403; the browser got 403); `text.txt`, `raw.html` and `raw-browser.html` hold only an "Access Denied" page. 0 conditions.

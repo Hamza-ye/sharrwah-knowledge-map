@@ -10,13 +10,20 @@ MADR's Confirmation is to "Describe how the implementation of/compliance with th
 
 | ADR-0001 part | Confirmed by | Its check | A failure amends |
 | --- | --- | --- | --- |
-| Capability pages | the first capability's page | M: generated from ids; its parent is in the map; each heading is filled or held as a known issue. R: its name states an ability ([L273]) | that part |
-| Requirements: the needs | the first capability's needs | M: one StRS entry per row, with its parent capability, an origin at a commit and the fit's attributes; a layer from the list ([PLAN L21]); a Shopify locator at a commit for any layer but buildable or none. R: each is "well-formed" ([L253]) | that part |
-| Domain | the capability's models, dictionary entries and place on the context map | M: each model rebuilds from the tables; each relation names its target by id, or is a known issue ([F-1]); each event that moves a state names both states; each term resolves to one dictionary entry with its source ([L197]); its records lie in one context, and each relation is typed by a pattern ([L162]) | that part |
+| Capability pages | the first capability's page | M: generated from ids; its parent is in the map, or the map holds it as a top one (*amended, 1*); each heading is filled or held as a known issue. R: its name states an ability ([L273]) | that part |
+| Requirements: the needs | the first capability's needs | M: one StRS entry per need, with every row under exactly one need or a stated reason why it has none (*amended, 2*), and with its parent capability, an origin at a commit and the fit's attributes; a layer from the list ([PLAN L21]); a Shopify locator at a commit for any layer but buildable or none. R: each is "well-formed" ([L253]), by the four points of [the design](DR-needs-design.md), section 1 (*amended, 3*) | that part |
+| Domain | the capability's models, dictionary entries and place on the context map | M: each model rebuilds from the tables; each relation names its target by id, or is a known issue ([F-1]); each event that moves a state names both states, or says `not stated` for an end its source leaves open, with its question, and at least one move names both (*amended, 5*); each term resolves to one dictionary entry with its source ([L197]); its records lie in one context, and each relation that crosses two contexts is typed by a pattern ([L162]) (*amended, 4*) | that part |
 | Links | the capability's links | M: each link stores both ends' versions; each rule's standing is recorded ([L42]); in a shadow copy, a changed item marks exactly its child links suspect ([L346]) | that part |
 | Decisions, for an architecture decision | one record that the capability raises | M: MADR's sections in order, a status from its list, each option with its evidence, each affected element resolving ([L40]) | that part |
 | Conventions | all of the capability's documents | M: each rebuilds byte for byte; its diagrams are Mermaid text; each ends with its known issues as questions; every citation resolves at its pinned commit | that convention |
 | Architecture, Diagrams, the BRS, and Decisions for a founder decision | item 1b's documents only: arc42's system-level sections, among them §3, §5 and §7 ([L55], [L57], [L59]); C4's context, container and deployment diagrams ([L83], [L84], [L90]); the BRS ([L241]); the first founder decision | the same kind of check, fixed in item 1b's brief | that part |
+
+**Amended on 28 December, on the inspection of the pilot's brief** ([PL-1](../inspection-PL.md)), and in ADR-0001 with it. Each is listed for the founder's veto as ruling R14 of [the pilot's brief](PL-pilot.md):
+1. 132 of the map's 367 capabilities have no parent, so the check as written fails on any of them.
+2. Two rows can state one need, so an entry for each row would state it twice. Every row is still accounted for.
+3. The catalog holds the word and not 29148's own characteristics ([L520]), so the reader needs stated points to judge by.
+4. A pattern describes the contact between two contexts, so a relation inside one has none.
+5. Added on the re-check ([PL-32](../inspection-PL.md)): a source can say which state is reached and leave open which was left, and a guess would be worse than the question.
 
 **Two design choices for the briefs to take or refuse:**
 - **The capability page's headings, filled from the model.** *A choice, and a reading:* People from the actors, Processes from the states and events, Information from the records. TOGAF's chapter 10 headings are known, but its definition text was not reached ([L266]).
@@ -64,4 +71,5 @@ These can fail while every form is right, and pass while a form is wrong. So the
 [L253]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/studies/class-model/standards-catalog.md?plain=1#L253
 [L266]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/studies/class-model/standards-catalog.md?plain=1#L266
 [L273]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/studies/class-model/standards-catalog.md?plain=1#L273
+[L520]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6d9f54b0a8454c37646fae295e755dc52ead20d8/studies/class-model/standards-catalog.md?plain=1#L520
 [L346]: https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3/studies/class-model/standards-catalog.md?plain=1#L346

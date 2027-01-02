@@ -30,7 +30,7 @@ For each platform I ran `candidates --domain G`, read the leads with `key`, and 
 
   Salla: its `released` flags each gate one feature (C6; the anchor's EVO note). Nothing is a section where the merchant turns features on or off, so the cell is `none-held`.
 - **CM-SRF-001, mobile app.**
-  - Salla: the plan line تطبيق إدارة المتجر على أجهزة iOS و Android (SA-S-2082, Salla Plus). `scope.tsv` now names G under SA-C-001's `also` for it, so U-068's `joined:CM-SRF-001` holds. SA-C-004's iOS subscription line (SA-S-2083, A, not naming G) isn't needed and isn't cited.
+  - Salla: the plan line تطبيق إدارة المتجر على أجهزة iOS و Android (SA-S-2082, Salla Plus). [`scope.tsv`](../../scope.tsv) now names G under SA-C-001's `also` for it, so U-068's `joined:CM-SRF-001` holds. SA-C-004's iOS subscription line (SA-S-2083, A, not naming G) isn't needed and isn't cited.
   - Shopify: the anchor's searches found no merchant mobile app. This search finds Shopify's own admin routes named for mobile, whose eligibility is `"clients":["native"]`: order:mobile:record-payment, order:mobile:release-fulfillment-holds and customer:mobile:edit-marketing-status. Reading a native client served by routes for managing orders and customers as a mobile app for managing the store is a reading. No statement names the app. The routes' concerns are of C and D and don't name G, and the cell cites them because nothing else holds it. If the reviewer finds "native" too thin, the cell becomes `none-held` or `shows`.
 - **CM-MIG-006, CM-OPS-004 and CM-OPS-005, `none-held` on both platforms.** Each cell's reading names the hits and why they aren't the capability.
 
@@ -61,7 +61,7 @@ The final run prints 0 problems and 13 flags.
   - SH-C-079/decides/SH-S-5144 and SH-C-118/decides/SH-S-5145 (C) and SH-C-043/decides/SH-S-5149 (D), for CM-SRF-001.
 
   Each cell needs them, as nothing of a G concern or a concern naming G holds it, and each cell's reading says why (see "The readings"). None of them is cited in its own domain for a G capability, so the merge's check on `core` in two domains may flag them too. The reviewer decides.
-- **none-held with matching statements (8 flags), on cells.tsv lines 2, 3, 5 to 9 and 11:** each cell's reading names its hits by concern and says why none is the capability. Salla's CM-EVO-001 matches 1,311 statements, mostly through the other platforms' term Features and the flags' `released` and `enabled` keys. Salla's CM-OPS-004 matches 174, mostly order statuses and plan lines. Neither shows a section of the capability.
+- **none-held with matching statements (8 flags), on [cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b65cda38a2c7a49098425f745590b418c54f60d6/studies/class-model/parts/G-backfill-woocommerce/cells.tsv?plain=1#L2) lines 2, 3, 5 to 9 and 11:** each cell's reading names its hits by concern and says why none is the capability. Salla's CM-EVO-001 matches 1,311 statements, mostly through the other platforms' term Features and the flags' `released` and `enabled` keys. Salla's CM-OPS-004 matches 174, mostly order statuses and plan lines. Neither shows a section of the capability.
 
 ## Problems
 

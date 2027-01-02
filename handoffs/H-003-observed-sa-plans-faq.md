@@ -9,7 +9,7 @@
 
 A browser run that clicks each entry open is enough.
 
-**Already held:** the four pages' text, with the questions and no answers (`structures/salla/com-plans/{ar-sa,ar-ae,en-sa,en-ae}/text.txt`; run `20261008T133928Z-com-plans`, whose HTML holds no answer text either).
+**Already held:** the four pages' text, with the questions and no answers (`structures/salla/com-plans/{ar-sa,ar-ae,en-sa,en-ae}/text.txt`; run [`20261008T133928Z-com-plans`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133928Z-com-plans), whose HTML holds no answer text either).
 
 **Why:** S-02, root decision 1: the countries Salla serves merchants in (gap S02-SA-G04).
 

@@ -1,6 +1,6 @@
 # Batch P-1: notes for the coordinator
 
-S-01's points S01-VP-01 to S01-VP-10, landed on the model at 9d204b46 (`studies/class-model/briefs/P-points.md`). The file is `P-1.tsv`. The checker's final line: `# 10 points in P-1, 0 problems`, with no `lead:` lines.
+S-01's points S01-VP-01 to S01-VP-10, landed on the model at 9d204b46 ([`studies/class-model/briefs/P-points.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/P-points.md)). The file is [`P-1.tsv`](P-1.tsv). The checker's final line: `# 10 points in P-1, 0 problems`, with no `lead:` lines.
 
 Count by status: **4 landed** (S01-VP-01, S01-VP-06, S01-VP-07, S01-VP-10) and **6 conflict** (S01-VP-02, S01-VP-03, S01-VP-04, S01-VP-05, S01-VP-08, S01-VP-09), with 7 conflicts in all.
 
@@ -75,4 +75,4 @@ Already listed, so nothing to add:
 - **How many capabilities:** the brief's "Add another only where the platforms answer the question in different capabilities" reaches up to eight capabilities on S-01's "who fills" points, because the platforms always answer per payment flow (section 1). A rule for a main capability against the flows' own would help the other S-01 batch land the same way.
 - **The `cited` route:** `check` accepts any key a landing capability's cell holds as a `cited` basis, whether or not a subject's statement traces to it. So `cited` in my rows means "a key of the cell that bears the reading out" where no lead offered the capability (CM-PAY-011, CM-PAY-012, CM-PAY-021, CM-CHN-003, CM-PAY-013, CM-PLN-006, CM-PAY-009).
 - **Warnings:** `show` printed no warning that a domain's files changed after the merge.
-- **The BigCommerce help pages:** the subject's citations for them (`ct-class/runs/20261013T053949Z-s01-bigcommerce-help-founder-machine/...`) name no repository or commit in the citation's source field. I didn't open them; conflict 5 rests on the subject's quotes as recorded in `studies/subjects/S-01/bigcommerce/citations.tsv` (S01-BC-C200 to S01-BC-C204).
+- **The BigCommerce help pages:** the subject's citations for them (`ct-class/runs/20261013T053949Z-s01-bigcommerce-help-founder-machine/...`) name no repository or commit in the citation's source field. I didn't open them; conflict 5 rests on the subject's quotes as recorded in [`studies/subjects/S-01/bigcommerce/citations.tsv`](../../subjects/S-01/bigcommerce/citations.tsv) (S01-BC-C200 to S01-BC-C204).

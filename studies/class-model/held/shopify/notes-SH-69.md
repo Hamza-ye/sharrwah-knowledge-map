@@ -1,7 +1,7 @@
 # Held pass, Shopify, batch SH-69: notes
 
-83 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in `structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`. Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-69`).
-- **1 to 28:** the rest of www.shopify.com/ae-ar's plans page (items.jsonl line 2):
+83 entries of `pricing-page-data` (effort high), evidence at observed-sh@3cae5171c, in [`structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-69`).
+- **1 to 28:** the rest of www.shopify.com/ae-ar's plans page ([items.jsonl](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/pricing-page-data/20261031T003815Z-shopify-com-pricing-by-country/items.jsonl#L2) line 2):
   - the comparison table from 'تقدير الرسوم والضرائب وتحصيلها' to its end (rows 68 and 70 to 84 of 84, counted from 1; row 69, the note '*يتطلب Shopify Payments', is SH-68's SH-E-94cbf0aa);
   - the eight FAQs (`accordionItems`);
   - the disclaimer `apyDisclaimer` with its three footnotes.
@@ -16,8 +16,8 @@
 **Placed:** 83 entries in 179 lines: 82 entries on capabilities, 1 `out` (the Finance heading), no `new`; 54 entries take more than one line. Supports: 158 `core`, 15 `shows`, 5 `outside`; no `own-service` or `extension-point`. Five filler lines (the disclaimer's providers). 64 lines carry qualities.
 
 **Sources read:**
-- the brief and what it names: the evidence map; the rulings, the last section most; B-extent.md's "Cells and evidence" and "Conventions from the dry run"; observed-sh's `README.md`, `docs/READING.md` (fetch runs, structures, indexes), `docs/GAPS.md` (nothing on these pages), `structures/README.md`;
-- `structures/REGISTER.tsv` row 141; `index/ledger-summary.tsv`'s shopify-com-sitemaps rows; `selection.tsv`'s row; `show --meta`;
+- the brief and what it names: the evidence map; the rulings, the last section most; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run"; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md) (fetch runs, structures, indexes), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) (nothing on these pages), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md);
+- [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) row 141; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv)'s shopify-com-sitemaps rows; [`selection.tsv`](../selection.tsv)'s row; `show --meta`;
 - SH-68's notes and placements first, as the batch before mine on this structure, and kept to their R0 to R11 as the coordinator's check left them;
 - items.jsonl lines 2 and 3 (the ae-ar plans and POS pages) by the parts my entries are cut from, and the English twins on www.shopify.com/ae (its plans page's rows 68 to 84 and disclaimer, its POS page's sections and summaries), to clarify only. Every line's terms and quotes are the Arabic entry's own, but for one English quote in 66's reading, cited at its page.
 - The model: `earlier` (no earlier line on my entries' keys, but for `online_store`, below); `cells` for every capability placed on; `land_points.py cell` for CM-PAY-023 to CM-PAY-027 and CM-INV-004; `caps --terms` and `search` for the rows and items (below). The cells cite the 30 September table's twin rows: SH-S-7062 to SH-S-7065 (Finance), SH-S-7070 to SH-S-7079 (Plus rows and duties), SH-S-7195 to SH-S-7200 (the disclaimer), SH-S-7202 (the PCI FAQ), SH-I-1235 (Test new features before launch, CM-EVO-001).
@@ -126,8 +126,8 @@ None. Each row, FAQ, summary and item had a capability. Searched with `caps --te
 ## Problems with the brief or the script
 
 - **`earlier`** keyed the summaries' feature `name` `online_store` (53, 56) to SH-8's admin routes visited as the Online Store app (SH-8:29, :56), a different thing. My lines place the summaries' 'متجر إلكتروني محدود' on CM-SFR-001.
-- **`check`** printed 'SH-E-d9f8d2b2 has no placement' twice while it was unplaced; the batch list holds it once (`held/batches/SH-69.txt`, line 83).
-- **No B-extent conflict:** I found no rule of the brief that reads differently from B-extent.md, beyond the two the brief states (qualities wider than B-extent's list; the rulings). Rule 2 above departs from the brief's own rule 5, for B-extent's slot fillers.
+- **`check`** printed 'SH-E-d9f8d2b2 has no placement' twice while it was unplaced; the batch list holds it once ([`held/batches/SH-69.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/b3f4a04599a3a85b88b0fbccfc66da09e7ff0c77/studies/class-model/held/batches/SH-69.txt#L83), line 83).
+- **No B-extent conflict:** I found no rule of the brief that reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), beyond the two the brief states (qualities wider than B-extent's list; the rulings). Rule 2 above departs from the brief's own rule 5, for B-extent's slot fillers.
 
 ## The coordinator's check (31 October 2026, after the batch)
 

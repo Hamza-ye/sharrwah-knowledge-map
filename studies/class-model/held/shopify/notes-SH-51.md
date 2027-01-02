@@ -1,6 +1,6 @@
 # SH-51: Shopify's `editions-page-data`, Winter '23's last solution items and the first of its Product list (high)
 
-**What the batch is.** 92 entries of `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`, line 4, the Winter '23 Edition):
+**What the batch is.** 92 entries of `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl#L4), line 4, the Winter '23 Edition):
 - entries 1 to 69: Winter '23's solution items from SH-50's last, 'Let shoppers manage orders and returns with new customer accounts', to the end:
   - Find & engage customers, from 'Create tokengated experiences' (1 to 4);
   - Fulfill & deliver (5 to 19);
@@ -132,7 +132,7 @@ Each was read again against its entry.
 - **Fulfill & deliver's collections.** The page's nav (`items.jsonl` line 4, `nav.navPillSolutions[5].collectionTitles`) lists four collections: 'Fully outsource your logistics', 'Effectively manage orders and inventory', 'Prep and ship every order with Shopify Shipping' and 'Building for the future of returns'. The content (`solutions[5].collections`) and the Product list hold three.
   - The content's collection 1 holds both the inventory items and the returns items (SH-E-eef98b65, SH-E-95676275).
   - The Product list titles that collection 'Manage orders, inventory, and returns' (`productList.solutions[5].collections[1].heading`).
-  - The rendered page shows no heading between those items: it renders collection titles only as the nav's pills (`structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl`, lines 60 to 62 and 97 to 99, against lines 457 to 477).
+  - The rendered page shows no heading between those items: it renders collection titles only as the nav's pills ([`structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_winter2023/items.jsonl#L60-L62), lines 60 to 62 and 97 to 99, against lines 457 to 477).
 
   I gave items 10 to 15 the nav's title for index 1, 'Effectively manage orders and inventory', as E1 reads `collectionTitles[M]`. The pill 'Building for the future of returns' has no collection of its own.
 - **The Product list's headings and its collection titles differ from the items' and the nav's.** Examples are 'Checkout editor', and 'The world’s best checkout keeps getting better' against 'gets even better' (SH-50 noted the second). See E18.

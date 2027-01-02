@@ -5,8 +5,8 @@
 **Placed:** 152 entries on capabilities (in 143 lines; entries 45, 50, 52 and 100 each take two lines), 1 entry `new`, 0 `out`. Every placement supports `core` except entries 12 and 13 (`extension-point`, apps' embedded pages). No `own-service`: no entry names Zid's company as a maker. Slot fillers: ZATCA (54), Mokafaa (87), Qitaf (88, 89), WhatsApp (91).
 
 **How I read the entries.** A page-index entry gives only a pageKey, a path and a title. Where that left the thing unclear, I read:
-- the item's source, `zid/structures/dashboard-page-index/source.js`, for each page's permission, its sidebar badge (`new`, `beta`) and the condition it is listed under (cited in readings as "source.js");
-- the page as a run opened it, through `zid/index/ledger/dashboard-routes.tsv`. Readings cite it as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are:
+- the item's source, [`zid/structures/dashboard-page-index/source.js`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/source.js), for each page's permission, its sidebar badge (`new`, `beta`) and the condition it is listed under (cited in readings as "source.js");
+- the page as a run opened it, through [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv). Readings cite it as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are:
   - `rest-en`: 20261028T160128Z-dashboard-routes-rest-en;
   - `gaps-en`: 20261028T150740Z-settings-gaps-en;
   - `en-2`: 20261028T145901Z-dashboard-routes-en-2;
@@ -14,7 +14,7 @@
   - `api-en`: 20261028T155108Z-markets-api-en.
 
   The Settings landing page (gaps-en#2) gives a one-line description of each setting, and I placed the settings entries by those descriptions.
-- for routes no run opened (or that only redirected the demo store), three namespaces of `zid/structures/dashboard-locales/items.jsonl`: `access-request`, `subscription` and `onboarding-wizard`/`home`. Selection marks the locales structure as not read (`read: no`). I used it only to read these entries, never as an entry. See "Problems" below.
+- for routes no run opened (or that only redirected the demo store), three namespaces of [`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl): `access-request`, `subscription` and `onboarding-wizard`/`home`. Selection marks the locales structure as not read (`read: no`). I used it only to read these entries, never as an entry. See "Problems" below.
 
 Each of these readings is marked as one in its line.
 
@@ -103,14 +103,14 @@ The product feed's named platforms (Snapchat, TikTok, Google, Meta, X, OpenAI; r
 
 ## Problems with the brief or the script
 
-- **What may be read to clarify an entry.** The brief says to read an entry's item at the source `entries.tsv` gives. For the page index, that source (a JavaScript module) states only titles, permissions and conditions. What a page is had to come from the run steps the ledger names, which the brief lists under `index/`, and, for unopened routes, from the locales that selection marks `read: no`. I took both as allowed for reading, never as entries. The coordinator should confirm this, since most readings of this batch rest on them.
+- **What may be read to clarify an entry.** The brief says to read an entry's item at the source [`entries.tsv`](entries.tsv) gives. For the page index, that source (a JavaScript module) states only titles, permissions and conditions. What a page is had to come from the run steps the ledger names, which the brief lists under `index/`, and, for unopened routes, from the locales that selection marks `read: no`. I took both as allowed for reading, never as entries. The coordinator should confirm this, since most readings of this batch rest on them.
 - **No rule for a container entry itself**, nor for a route's release badge (`new`, `beta`). See the entries above.
 - **Store-flag conditions and `scope`.** Several pages are listed only when a store flag is set. Since the entry states no plan or store, I left `scope` empty and put the condition in the reading. A rule would make the batches consistent.
 - **The script:** the checker printed no problem besides the missing notes, which this file supplies.
 
 ## Corrections after the review (the coordinator, 30 October 2026)
 
-The review (`held/review-H.md`, parts R4, R5a and R5b) and the coordinator's rulings (`held/review-H-rulings.md`) corrected this batch. 46 verdicts were applied as they stand; the coordinator's hand pass did the rest. Line numbers below are the review's, at `33946dbc`.
+The review ([`held/review-H.md`](../review-H.md), parts R4, R5a and R5b) and the coordinator's rulings ([`held/review-H-rulings.md`](../review-H-rulings.md)) corrected this batch. 46 verdicts were applied as they stand; the coordinator's hand pass did the rest. Line numbers below are the review's, at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43).
 - **Zid Ads and Zid Voice (lines 13, 14):** `shows` on what each app does, since no maker and no gate are stated, and `core` on CM-APP-007 as the dashboard's page for an app (M-10).
 - **Scope:** every store condition the source lists a page under is the line's scope, in the source's identifiers (M-11): `not an NGO store` (the charity store), `showNewZones`, `hasNewGifting`, `not hasNewGifting`, `mustUseMarketsPricing`, `customerWallets`, `hasPos or subscription.is_trial`, and `suspended store`.
 - **Lines added:** the second capability a page names, on CM-NTF-002, CM-ACC-004 (twice), CM-ACC-007, CM-STF-002, CM-MKT-022, CM-MKT-002, CM-NTF-001 and CM-SHP-009; CM-INV-001 for the Inventory container; CM-PAY-012 for Mokafaa and Qitaf, whose points pay.
@@ -123,4 +123,4 @@ The review (`held/review-H.md`, parts R4, R5a and R5b) and the coordinator's rul
   - the platform-switch and where-do-you-sell routes;
   - who signs in by the impersonate token.
 
-**The coordinator, after SA-2 (30 October 2026):** this batch's llms.txt line on CM-AIA-005 is `shows` now, and the entry takes CM-CNT-007 `core`. A store's llms.txt is a file the platform writes for AI platforms to read the store; it gives buyers no channel and no purchase, and Zid keeps it in its SEO section (`review-H-rulings.md`, the ruling after SA-2).
+**The coordinator, after SA-2 (30 October 2026):** this batch's llms.txt line on CM-AIA-005 is `shows` now, and the entry takes CM-CNT-007 `core`. A store's llms.txt is a file the platform writes for AI platforms to read the store; it gives buyers no channel and no purchase, and Zid keeps it in its SEO section ([`review-H-rulings.md`](../review-H-rulings.md), the ruling after SA-2).

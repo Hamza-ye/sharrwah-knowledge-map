@@ -1,6 +1,6 @@
 # Q3's check, batch Q-08: notes
 
-Rows: the Knowledge Map's 20 questions on apps (APP-01 to APP-06), the API (API-01 to API-04), developer tools (DVT-01, DVT-02), partners (PTN-01 to PTN-03), automation (AUT-01, AUT-02) and AI (AIA-01 to AIA-03). Output: `check-Q-08.tsv`. The checker's last line: `20 of 20 rows placed; 0 problems`.
+Rows: the Knowledge Map's 20 questions on apps (APP-01 to APP-06), the API (API-01 to API-04), developer tools (DVT-01, DVT-02), partners (PTN-01 to PTN-03), automation (AUT-01, AUT-02) and AI (AIA-01 to AIA-03). Output: [`check-Q-08.tsv`](check-Q-08.tsv). The checker's last line: `20 of 20 rows placed; 0 problems`.
 
 Count by result: covered 17; partly 2 (PTN-02, AIA-02); beyond the class 1 (AIA-03).
 
@@ -20,7 +20,7 @@ Count by result: covered 17; partly 2 (PTN-02, AIA-02); beyond the class 1 (AIA-
   - The parts that are held: building on partner stores (CM-DVT-003), Salla's Ready stores (CM-DVT-005, whose buyer isn't stated), collaborator access (CM-STF-005), and Salla's webhook topic `store.owner.changed` (SA-C-001/boundary/SA-S-1622, cited in CM-ACC-001@salla; a reading that it is an owner change).
   - Searched with `class_slice.py search` on all five platforms: transfer ownership; client transfer; store transfer; transfer store; client store; hand over; handover; change owner; new owner; store owner transfer; billing owner. For Salla and Zid also: نقل ملكية; نقل الملكية; ملكية المتجر; نقل المتجر; تحويل ملكية; تسليم المتجر; مالك المتجر; مالك جديد. Also searched `outscope` on ownership; collaborator; ملكية; client transfer; transfer store.
   - Results: Shopify's ownership statements are about the Store Owner as contracting party (SH-C-001). BigCommerce's only hit is a webhook firing when a client store is cancelled (BC-S-0329). The `outscope` searches found nothing.
-  - What would settle it, once captured: Shopify's help pages on transferring a development store to a merchant and on changing a store's owner; Salla's Partners portal pages Ready Stores and Store management; BigCommerce's Partner Portal docs on client stores. The coordinator routes it by `PLAN.md` section 6, "Evidence".
+  - What would settle it, once captured: Shopify's help pages on transferring a development store to a merchant and on changing a store's owner; Salla's Partners portal pages Ready Stores and Store management; BigCommerce's Partner Portal docs on client stores. The coordinator routes it by [`PLAN.md`](../../../PLAN.md#6-the-rules-this-plan-adopts) section 6, "Evidence".
 - **AIA-02, rest: candidate miss, held: `SH-C-041/boundary/SH-S-2538`.** The gap is agent identity.
   - The evidence: one captured store's UCP profile lists the capability `dev.ucp.common.identity_linking`. No cell cites it. Its concern, SH-C-041, lands in CM-CUS-010 (customer accounts), which is coarser than linking a buyer's identity to an agent (a reading).
   - The profile's other capabilities are cited, as "shows", in the commerce capability each names: cart (CM-CHK-002@shopify), order (CM-ORD-001@shopify), checkout (CM-AIA-005@shopify).

@@ -1,26 +1,26 @@
 # Review of the held pass's dry run, part R4: ZD-1, lines 2 to 62
 
-**What this is.** Part R4 of the review (`briefs/H-review.md` at `f0dd52bd`). It covers ZD-1's first 61 placement lines: the first 58 entries of Zid's `dashboard-page-index`, from Analytics to URL redirects. It also tests the evidence map's reading of the 18 pages the page index drops. The rows are in `review-H-R4.tsv`, one per verdict.
+**What this is.** Part R4 of the review ([`briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f0dd52bdc996ccea8c90d6bf1559765b52f5c846/studies/class-model/briefs/H-review.md) at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)). It covers ZD-1's first 61 placement lines: the first 58 entries of Zid's `dashboard-page-index`, from Analytics to URL redirects. It also tests the evidence map's reading of the 18 pages the page index drops. The rows are in [`review-H-R4.tsv`](review-H-R4.tsv), one per verdict.
 
 **What was read, pinned:**
-- ZD-1's placements and notes at `33946dbc`;
-- `briefs/H-held.md` and `held/selection.tsv` at `dc1e6414`;
-- the model at `13205959`, through `land_points.py cell`, `class_slice.py caps --terms` and `key`, and `merged/capabilities.tsv`;
-- other-product-class at `0d79b794f`:
-  - `README.md`, then `zid/README.md` and `zid/GAPS.md`;
-  - `zid/structures/REGISTER.tsv`;
+- ZD-1's placements and notes at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43);
+- [`briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/studies/class-model/held/selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6);
+- the model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670), through `land_points.py cell`, `class_slice.py caps --terms` and `key`, and [`merged/capabilities.tsv`](../merged/capabilities.tsv);
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4):
+  - [`README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/README.md), then [`zid/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/README.md) and [`zid/GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/GAPS.md);
+  - [`zid/structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/REGISTER.tsv);
   - the structure's `meta.json`, `items.jsonl` and `source.js` (its sha256 matches `meta.json`);
-  - `zid/index/ledger/dashboard-routes.tsv`;
+  - [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv);
   - the run steps the readings cite;
-  - `zid/structures/dashboard-locales/items.jsonl`, by `grep`;
-  - the extractor `capture/structure_zid_dashboard_page_index.py`, read only for why pages are dropped.
+  - [`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl), by `grep`;
+  - the extractor [`capture/structure_zid_dashboard_page_index.py`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/capture/structure_zid_dashboard_page_index.py), read only for why pages are dropped.
 
 **Abbreviations, as in ZD-1's notes.**
-- `source.js` is `zid/structures/dashboard-page-index/source.js`.
+- `source.js` is [`zid/structures/dashboard-page-index/source.js`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/source.js).
 - `rest-en#N` is `zid/raw/runs/20261028T160128Z-dashboard-routes-rest-en/steps/NNN.text.txt`. Likewise:
-  - `gaps-en` is run `20261028T150740Z-settings-gaps-en`;
-  - `en-2` is run `20261028T145901Z-dashboard-routes-en-2`;
-  - `api-en` is run `20261028T155108Z-markets-api-en`.
+  - `gaps-en` is run [`20261028T150740Z-settings-gaps-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en);
+  - `en-2` is run [`20261028T145901Z-dashboard-routes-en-2`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T145901Z-dashboard-routes-en-2);
+  - `api-en` is run [`20261028T155108Z-markets-api-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T155108Z-markets-api-en).
 
 Every quote a reading in my lines cites was found at the step it names, and each step's URL is the entry's route.
 
@@ -55,7 +55,7 @@ Every quote a reading in my lines cites was found at the step it names, and each
   - 41, CM-SUP-006.
 
   They stand on test. Line 40 is the one with the closest alternative, CM-CNT-007.
-- **Seven standing lines fill a gap a cell's reading names.** Each cell's reading has to change when `held_amend.py` writes it:
+- **Seven standing lines fill a gap a cell's reading names.** Each cell's reading has to change when [`held_amend.py`](../../../method/held_amend.py) writes it:
   - CM-CAT-005, line 16: "no statement defines a product brand";
   - CM-SFR-006, line 29: where the landing page is made;
   - CM-CNT-003, line 35: where the pages are made;
@@ -86,10 +86,10 @@ Every quote a reading in my lines cites was found at the step it names, and each
 
 ### The pages with a release badge (lines 4, 5, 14, 16, 49)
 
-- **The badge `new` marks a page as released,** so `core` stands. The badge goes in `reading`, as H-held.md rule 4 has a help page's release marker go.
+- **The badge `new` marks a page as released,** so `core` stands. The badge goes in `reading`, as [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 4 has a help page's release marker go.
 - **Lines 4, 16 and 49 have it in their readings. Lines 5 (Zid Insights) and 14 (Zid Voice) don't,** and their rows say so.
 - **`hasPulseDot`** (Analytics, Marketing, WhatsApp) is a sidebar dot, not a release marker.
-- **A `beta` badge** is the case of a page not released (entry 86, R5a's). H-held.md's flag rule makes "a beta" `shows`, but B-extent doesn't name badges, so it is a method ruling.
+- **A `beta` badge** is the case of a page not released (entry 86, R5a's). [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s flag rule makes "a beta" `shows`, but B-extent doesn't name badges, so it is a method ruling.
 
 ### The pages listed only under a store condition (lines 7, 12, 13, 14, 17 to 26, 33, 34, 42, 49, 50, 54)
 
@@ -103,9 +103,9 @@ Every quote a reading in my lines cites was found at the step it names, and each
 - **An installed application that `oe` matches:** Zid Voice (14).
 
 **The ruling.**
-- **H-held.md rule 1 makes the source govern.** B-extent gives a released flag "its plan or store as its scope", and a statement's scope "stays its own".
+- **[H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 1 makes the source govern.** B-extent gives a released flag "its plan or store as its scope", and a statement's scope "stays its own".
 - **A condition the platform sets for a store** (a store flag, or a kind of store) is the entry's scope, in the source's identifier. That covers lines 7, 12, 17 to 26, 42, 49, 50 and 54: 16 `missing scope` rows, cause `brief`, effect `column`.
-- **A condition on the store's own data** (the blog the merchant turns on, an app installed) is one store's data by H-held.md's out list. It goes in `reading`, not scope. So lines 33 and 34 stand.
+- **A condition on the store's own data** (the blog the merchant turns on, an app installed) is one store's data by [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s out list. It goes in `reading`, not scope. So lines 33 and 34 stand.
 - **B-extent doesn't name listing conditions,** so the rule is a method ruling for the coordinator.
 - **The batch recorded none in scope.** It put the condition in `reading` for 17, 42, 49, 50 and 54 and left it out of 7, 12 and 18 to 26. Its notes' list of readings that depend on conditions ("47/48, 51, 72, 81, 88/89, 97, 41") misses these.
 
@@ -125,7 +125,7 @@ Every quote a reading in my lines cites was found at the step it names, and each
 **The ruling: `shows`,** with the missing maker statement a gap.
 - An App Market listing of app 2812 or of Zid Voice naming its developer would settle it, and so would the route's gate.
 - It is a method ruling: B-extent doesn't settle a page the platform's own navigation lists under its brand at an app's address.
-- H-held.md rule 4 lists "an app's page" under `extension-point` without B-extent's clause, so the cause is `brief`.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 4 lists "an app's page" under `extension-point` without B-extent's clause, so the cause is `brief`.
 - Both entries are also the dashboard's embedded app pages: CM-APP-007's thing ("Embedded app page"), `core` as the dashboard's own route for an app's page. The batch placed neither there (`care`; the leads didn't offer it).
 
 ### Readings that rest on a file beyond the entry's item and its source
@@ -135,8 +135,8 @@ Every quote a reading in my lines cites was found at the step it names, and each
 - **The model's cells:** many readings cite a cell's term.
 - **The locales:** no reading in my lines rests on them.
 
-**Whether H-held.md allows them.**
-- Rule 1 names only the item and its source. H-held.md's reading list names `index/` "by their rows", and the ledger joins each route to its steps.
+**Whether [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) allows them.**
+- Rule 1 names only the item and its source. [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s reading list names `index/` "by their rows", and the ledger joins each route to its steps.
 - So the brief reads two ways. The batch took run steps as allowed for reading, never as entries.
 - Some placements would be `can't tell` from the entry and source.js alone:
   - 5, Zid Insights;
@@ -159,7 +159,7 @@ The run steps hold things no entry does. If the coordinator lets their text be a
 
 **Source and items.** `source.js` holds 137 `pageKey` objects and `items.jsonl` 119; the 18 are the ones ZD-1's notes list.
 
-**Why they are dropped.** The extractor's pattern (`capture/structure_zid_dashboard_page_index.py`, line 24) is `` pageKey:`…`,path:`([^`]+)`,title:<fn>(`…` ``. It needs:
+**Why they are dropped.** The extractor's pattern ([`capture/structure_zid_dashboard_page_index.py`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/capture/structure_zid_dashboard_page_index.py#L24), line 24) is `` pageKey:`…`,path:`([^`]+)`,title:<fn>(`…` ``. It needs:
 - a non-empty literal path, so `dashboard`, whose path is empty, is dropped;
 - a title right after the path, so `settings.general`, with `alternativePaths` between them, is dropped;
 - a literal title, so the conditional `t?…ngoTitle:…` titles are dropped.
@@ -230,7 +230,7 @@ Of these, only the conditions bear on a cell, and only as scope, except the char
 | 4, Zid Insights: CM-ANL-001, or CM-ANL-005, CM-AIA-001 or new; billing apart would settle it | CM-ANL-001 stands | CM-ANL-005 is undefined (its cell: a link only); the page never says AI; CM-ANL-001 holds the thing. The page already shows a separate activation ("Start free trial", "Activate directly", "Cancel at any time", rest-en#163 lines 44 to 115), so what is missing is a maker statement, a gap the reading should name |
 | 2, All analytics: placed from its pageKey; a run opening /analytics would settle it | stands, with its reading corrected | the permission is all of five views, not every one (line 3's row) |
 | 39, llms.txt: CM-AIA-005, CM-CNT-007 the alternative | CM-AIA-005 stands | the page's words are AI platforms answering customers, not search engines; the SEO grouping decides a parent, not a placement |
-| 42 and the containers (1, 26, 42 in my lines): placed on what their children's thing makes them; `out` the alternative for 42 | stand | `out` fails H-held.md's list; CM-ACC-006 holds "General" and Salla's "Settings". Inventory (17) should have had the same treatment, a second line |
+| 42 and the containers (1, 26, 42 in my lines): placed on what their children's thing makes them; `out` the alternative for 42 | stand | `out` fails [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s list; CM-ACC-006 holds "General" and Salla's "Settings". Inventory (17) should have had the same treatment, a second line |
 | 50, orders and products: CM-ORD-001 and CM-CAT-001, CM-ORD-010 the alternative | stand | CM-ORD-010 is whether or when orders are accepted; the page's toggles are settings of orders and products. The notes miss that CM-CHK-009's Zid cell cites the same page (ZD-S-0962, ZD-I-0138) as custom fields, which the page doesn't show. Zid's custom fields are `catalog/meta-fields` (line 25). A difference with the model for the coordinator |
 | 56, API integrations: CM-APP-009, CM-API-002 the alternative | CM-APP-009 stands | its Zid cell reads the direct API connection (خدمة الربط المباشرة (APIs)) as `core`; a manager token isn't an app's OAuth authorization |
 | Badges: kept `core`, the badge in reading | stands for `new` | lines 5 and 14 leave the badge out; `beta` is a method ruling (R5a) |
@@ -241,12 +241,12 @@ Of these, only the conditions bear on a cell, and only as scope, except the char
 
 The notes name no new thing and no difference with a model cell in my lines. The differences I found are above: CM-CHK-009's reading of the orders and products page, and CM-APP-007's missing route.
 
-## Fixes to H-held.md, and the checker test for each
+## Fixes to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), and the checker test for each
 
 Each stays within B-extent, except where it is named a method ruling.
 
 - **F1, rule 1, what may be read.**
-  - Text to paste: "To clarify an entry you may also read the run steps the platform's ledger joins to its route (`index/ledger/`), cited as `page text <run>#<step>`, and the model's cells. They clarify what the entry is; its scope, terms, filler and quality come from the entry and its source."
+  - Text to paste: "To clarify an entry you may also read the run steps the platform's ledger joins to its route ([`index/ledger/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger)), cited as `page text <run>#<step>`, and the model's cells. They clarify what the entry is; its scope, terms, filler and quality come from the entry and its source."
   - Whether a run step's text may itself be a statement is a method ruling (above).
   - Test: none needed.
 - **F2, rule 4, `extension-point`.**
@@ -266,7 +266,7 @@ Each stays within B-extent, except where it is named a method ruling.
 - **F5, rule 5, `scope`.**
   - Add: "Where the entry's source lists it only under a condition the platform sets for a store (a store flag such as `mustUseMarketsPricing`, or a kind of store such as a charity store), that condition is its scope, in the source's identifier. A condition on the store's own data (a setting the merchant turns on, an installed app) goes in `reading`."
   - A method ruling: B-extent gives a flag "its plan or store as its scope", but doesn't name listing conditions.
-  - Test: the build has to carry the condition into the entry first. Either the extractor or `held_entries.py` adds a `condition` field from source.js's spreads. Then "an entry with a condition and an empty scope" catches the 16 rows.
+  - Test: the build has to carry the condition into the entry first. Either the extractor or [`held_entries.py`](../../../method/held_entries.py) adds a `condition` field from source.js's spreads. Then "an entry with a condition and an empty scope" catches the 16 rows.
 - **F6, rule 3, containers.**
   - Add: "A container, an entry whose children are other entries of its structure, is placed on the capability whose thing its group is, as the cells' readings show. Where its own page has another thing, it takes a second line."
   - A container whose group no capability holds is a method ruling.

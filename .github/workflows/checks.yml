@@ -37,3 +37,6 @@ jobs:
       - name: No term of the work before the reset reappears
         if: success() || failure()
         run: python3 -I method/check_surface.py
+      - name: Every file named in a document is a link
+        if: success() || failure()
+        run: python3 -I method/link_paths.py

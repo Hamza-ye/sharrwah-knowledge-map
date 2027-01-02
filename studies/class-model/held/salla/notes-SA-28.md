@@ -2,15 +2,15 @@
 
 ## What I read
 
-- The brief, `H-held.md`; the evidence map; the coordinator's rulings, `held/review-H-rulings.md`, to its last section; B-extent.md's "Cells and evidence" and "Conventions from the dry run".
-- observed-sa (at `b0bd0b16`): `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`; the `structures/REGISTER.tsv` rows of my four structures; `index/ledger-summary.tsv` and `index/ledger/portal-app.tsv`.
-- The four structures' `meta.json` (`show --meta`) and their `selection.tsv` rows: all four are `where`; `onboarding-missions` by the rule `nested:completed,pending,uncompleted,available,missions,tasks;drop:statistics,steps`, `onboarding-status` by `nested:steps,items,data`.
+- The brief, [`H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md); the evidence map; the coordinator's rulings, [`held/review-H-rulings.md`](../review-H-rulings.md), to its last section; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run".
+- observed-sa (at [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96)): [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md); the [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/REGISTER.tsv) rows of my four structures; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger-summary.tsv) and [`index/ledger/portal-app.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger/portal-app.tsv).
+- The four structures' `meta.json` (`show --meta`) and their [`selection.tsv`](../selection.tsv) rows: all four are `where`; `onboarding-missions` by the rule `nested:completed,pending,uncompleted,available,missions,tasks;drop:statistics,steps`, `onboarding-status` by `nested:steps,items,data`.
 - SA-27's notes and placements (its rules O1 to O5 and the coordinator's check); SA-34's, SA-35's and SA-36's notes (their rules 1 to 12, rule 5 on the portal's admin, the rules on layout-mf, and their coordinator's checks) and their lines for the routes the header and the menu open.
 - **Sources:**
-  - `onboarding-missions @public-demo@en`: `source.json` (`raw/runs/20261009T021126Z-journey-public-demo-entry-en/responses/0044.json`, step 3), the missions at `/missions/completed/9` to `/12` and their tasks, with each task's `config` (labels, `meta.template`, `helpCenterArticle`, empty for all 20) and the missions' `statistics`.
-  - `onboarding-status @merchant@ar`: `source.json` whole (`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/0013.json`, step 1), and the page of the same step, `raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt`, lines 1 to 25, where the home page shows the checklist; the demo store's English answer of the same endpoint, `raw/runs/20261008T133523Z-sweep-demo-store-en/responses/5131.json`, for the untranslated titles.
+  - `onboarding-missions @public-demo@en`: `source.json` ([`raw/runs/20261009T021126Z-journey-public-demo-entry-en/responses/0044.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T021126Z-journey-public-demo-entry-en/responses/0044.json), step 3), the missions at `/missions/completed/9` to `/12` and their tasks, with each task's `config` (labels, `meta.template`, `helpCenterArticle`, empty for all 20) and the missions' `statistics`.
+  - `onboarding-status @merchant@ar`: `source.json` whole ([`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/0013.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T122729Z-sweep-merchant-menus-ar/responses/0013.json), step 1), and the page of the same step, [`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt#L1-L25), lines 1 to 25, where the home page shows the checklist; the demo store's English answer of the same endpoint, [`raw/runs/20261008T133523Z-sweep-demo-store-en/responses/5131.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/responses/5131.json), for the untranslated titles.
   - `partners-portal-header`: both labels' `items.jsonl` and `source.html` (the `nav` of `raw/runs/20261008T114611Z-partners-portal-dashboard/steps/001.html` and `raw/runs/20261008T123118Z-sweep-partner-portal-ar/steps/003.html`), read for each link's icon and nesting.
-  - `partners-portal-navigation @partner@ar` and `@partner@en`: `items.jsonl`, lines 1 to 14; `portal-apps/prod/items.jsonl`, line 3 (layout-mf at `/` and `/conversations.*`).
+  - `partners-portal-navigation @partner@ar` and `@partner@en`: `items.jsonl`, lines 1 to 14; [`portal-apps/prod/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-apps/prod/items.jsonl#L3), line 3 (layout-mf at `/` and `/conversations.*`).
 
 ## The structures' split with other batches
 
@@ -85,7 +85,7 @@ No scope on a mission, the task's `plan` as its scope, and each thing a title or
   If the coordinator holds a received notice to be the account's own data, the six lines go `out`. No cell changes either way: CM-PTN-001, CM-PTN-002 and CM-APP-002 already hold these supports.
 - **35, the step launch (تدشين المتجر), on CM-ACC-009 `shows`**, the CHANGES below.
   - The cell's thing is the store's coming-soon mode and its launch, WooCommerce's Launch your store. The step and the home page's heading 'واصل خطواتك الأولى لتدشين متجرك' name Salla's store launch, and the answer holds `is_launched: false`.
-  - Nothing held in my sources says what launching does to the storefront. observed-sa's `docs/GAPS.md` says the merchant store's storefront answered 'ترقَّب إطلاق المتجر' (run `20261009T084616Z-journey-storefront-order-public-demo-en`), which would show a coming-soon page. I didn't read that run's step: a lead for the second stage.
+  - Nothing held in my sources says what launching does to the storefront. observed-sa's [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md) says the merchant store's storefront answered 'ترقَّب إطلاق المتجر' (run [`20261009T084616Z-journey-storefront-order-public-demo-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T084616Z-journey-storefront-order-public-demo-en)), which would show a coming-soon page. I didn't read that run's step: a lead for the second stage.
   - CM-ACC-007 (maintenance mode) is kept apart by the cell's note.
 - **31, موقع استلام الشحنات, on CM-SHP-001 `shows`:** a reading of the step as the location carriers collect the store's shipments from, part of the store's shipping setup. CM-INV-005 (branches and warehouses) is the other lead. The step's own page, not opened by the run, would settle it.
 - **28 and 29, store identity and customer service channels, on CM-ACC-006 `shows`:** the cell cites SA-C-231/boundary/SA-S-5147, the store data a merchant updates, which lists 'هوية المتجر' and 'قنوات خدمة العملاء' among them. That the step store-identity is the same identity is a reading: its title is an untranslated key, and the home page's title is 'هوية المتجر'.
@@ -106,18 +106,18 @@ No scope on a mission, the task's `plan` as its scope, and each thing a title or
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **The home page's checklist** (`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt`):
+- **The home page's checklist** ([`raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T122729Z-sweep-merchant-menus-ar/steps/001.text.txt)):
   - its progress '7/8' (line 13);
   - its eight shown steps, of the answer's thirteen;
   - the button 'فعِّله الآن' on Salla Point (line 22);
   - 'توثيق' (line 24).
 - **The onboarding answer's `subscription`** (`status`, `end_date`, `is_launched`, `renew`, `days_left`): the store's state. It is a lead only for what launching ties to the subscription (CM-ACC-009, CM-PLN-004).
-- **The storefront's 'ترقَّب إطلاق المتجر'** (observed-sa `docs/GAPS.md`, run `20261009T084616Z-journey-storefront-order-public-demo-en`): a lead for CM-ACC-009's coming-soon page on Salla.
+- **The storefront's 'ترقَّب إطلاق المتجر'** (observed-sa [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), run [`20261009T084616Z-journey-storefront-order-public-demo-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261009T084616Z-journey-storefront-order-public-demo-en)): a lead for CM-ACC-009's coming-soon page on Salla.
 - **The tasks' templates**, in their entries' text: what the dashboard prefills for the merchant. They are leads for the settings these features hold:
   - a coupon's `is_apply_with_offer`, `free_shipping`, `show_checkout_coupon`, `show_thankyou_coupon`, `exclude_sale_products` and `marketing_active`, for CM-MKT-002;
   - a bar's `pages`, `applied_in`, `versions` and `style`, for CM-SFR-007;
   - a reminder's `cart_delay`, `min_cart_value_toggle`, `channels` and `expire_after`, for CM-MKT-022.
-- **The top bar's display toggle** (`feather feather-moon`, `partners-portal-header/partner@en/source.html`): a lead, if a light or dark mode of the portal matters to anything.
+- **The top bar's display toggle** (`feather feather-moon`, [`partners-portal-header/partner@en/source.html`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/partners-portal-header/partner@en/source.html)): a lead, if a light or dark mode of the portal matters to anything.
 
 ## The checker's lines, read again
 
@@ -143,7 +143,7 @@ No scope on a mission, the task's `plan` as its scope, and each thing a title or
 
 - **The cells this batch changes stand:**
   - CM-ONB-004 gains the store's setup checklist as a second source, beside SA-7's and SA-27's lines;
-  - CM-ACC-009 is held by the launch step's `shows`. The storefront's 'ترقَّب إطلاق المتجر' before launch (observed-sa `docs/GAPS.md`) is the second stage's lead.
+  - CM-ACC-009 is held by the launch step's `shows`. The storefront's 'ترقَّب إطلاق المتجر' before launch (observed-sa [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md)) is the second stage's lead.
 - **A task line is placed by its own words.** SA-27's Salla app task, which doesn't say what the app does, stays `shows`; this batch's, which does, is `core`.
 - **The portal's header stands,** placed by the routes SA-34 to SA-36 gave its links.
 - **For SA-29:** the navigation group 'Others' is `out`, by the ruling after SA-28. It names only a grouping, over several capabilities' pages.

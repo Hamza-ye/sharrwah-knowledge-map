@@ -1,15 +1,15 @@
 # Review of inventory and customers (`inv`, `cus`): DR-INV-1 to DR-INV-5, DR-CUS-1, DR-CUS-2
 
-An independent review, written to `briefs/DR-review.md`, of rows the reviewer did not make. The rows were read from their part folders at `43fc3122`, as the merged files hold none of them. Each folder passes `method/check_domain.py --part` with 0 problems. The findings are in `inv-cus.tsv`, one row per finding.
+An independent review, written to [`briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md), of rows the reviewer did not make. The rows were read from their part folders at [`43fc3122`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/43fc3122ab8a837094b9a5490de432afe71bfe98), as the merged files hold none of them. Each folder passes `method/check_domain.py --part` with 0 problems. The findings are in [`inv-cus.tsv`](inv-cus.tsv), one row per finding.
 
 ## What was checked, and how much
 
-- **The statuses.** Each row's status was computed with `domain_merge.compute_status()` and `roles.tsv`. Inventory has 123 rows: 20 established, 11 varies, 11 inferred, 2 disputed and 79 open. Customers have 120: 14 established, 10 varies, 2 inferred, 1 disputed and 93 open.
+- **The statuses.** Each row's status was computed with `domain_merge.compute_status()` and [`roles.tsv`](../roles.tsv). Inventory has 123 rows: 20 established, 11 varies, 11 inferred, 2 disputed and 79 open. Customers have 120: 14 established, 10 varies, 2 inferred, 1 disputed and 93 open.
 - **Check 1: every join, without sampling.** This covered 141 rows: every row with two or more holders, every state and event, and every established, varies or disputed row.
   - Each evidence entry was resolved at its key, and the description it carries was read.
   - Every `declared meaning` group was checked against the quoted descriptions. Every `role` group was checked against the extract, for a description the agent missed.
 - **Check 2: every `absent`.** There are 2 such cells, Salla's and Zid's in DRE-CUS-3.
-  - Salla's three ruled event lists at `ef100c5d` name no customer deletion.
+  - Salla's three ruled event lists at [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6) name no customer deletion.
   - Zid's webhooks page (070, lines 47 to 54) has four customer events and no deletion.
   - Both cells hold.
   - Absences that were not written are reported where they change a status (below).

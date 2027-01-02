@@ -1,6 +1,6 @@
 # Brief: S-01, what one platform states (pilot, step 1, phase A)
 
-This is `PLAN.md` Stage 2, the pilot. You are one agent with one task, for one platform. The message that started you names the platform; this brief calls it "your platform". Read only this brief and the inputs it names. You don't see the other platforms' work.
+This is [`PLAN.md`](../../../../PLAN.md) Stage 2, the pilot. You are one agent with one task, for one platform. The message that started you names the platform; this brief calls it "your platform". Read only this brief and the inputs it names. You don't see the other platforms' work.
 
 ## The subject
 
@@ -31,26 +31,26 @@ If it names no payout, record that. If it names several, record each: each one b
 
 Its statements were already checked verbatim against their sources, and its gaps name pages or collections that may close them.
 
-**Your platform's own material, as held or live.** For every platform this includes any agreement its terms incorporate (`PLAN.md` section 6 allows them).
+**Your platform's own material, as held or live.** For every platform this includes any agreement its terms incorporate ([`PLAN.md`](../../../../PLAN.md#6-the-rules-this-plan-adopts) section 6 allows them).
 
 | Platform | Held | Live (declarations only) |
 | --- | --- | --- |
-| shopify | observed-sh at `e4984072995bf730a98292a1903de1a49390229a`: `structures/shopify/` and committed text under `raw/runs/` | help.shopify.com, shopify.dev, shopify.com/legal |
-| salla | observed-sa at `4ca2e896a729215f422a137a364e7e9488610ba3`: `structures/salla/`, including `help-articles/{ar,en}/texts.jsonl`, `com-policies/` and `partners-legal/` | docs.salla.dev |
-| woocommerce | WooCommerce 11.2.1 release files in `/home/user/woocommerce-release/11.2.1/woocommerce`, cited as `woocommerce-11.2.1:<path>` relative to that folder | woocommerce.com docs and legal pages |
+| shopify | observed-sh at [`e4984072995bf730a98292a1903de1a49390229a`](https://github.com/Hamza-ye/observed-sh/commit/e4984072995bf730a98292a1903de1a49390229a): [`structures/shopify/`](https://github.com/Hamza-ye/observed-sh/tree/e4984072995bf730a98292a1903de1a49390229a/structures/shopify) and committed text under [`raw/runs/`](https://github.com/Hamza-ye/observed-sh/tree/e4984072995bf730a98292a1903de1a49390229a/raw/runs) | help.shopify.com, shopify.dev, shopify.com/legal |
+| salla | observed-sa at [`4ca2e896a729215f422a137a364e7e9488610ba3`](https://github.com/Hamza-ye/observed-sa/commit/4ca2e896a729215f422a137a364e7e9488610ba3): [`structures/salla/`](https://github.com/Hamza-ye/observed-sa/tree/4ca2e896a729215f422a137a364e7e9488610ba3/structures/salla), including `help-articles/{ar,en}/texts.jsonl`, `com-policies/` and `partners-legal/` | docs.salla.dev |
+| woocommerce | WooCommerce 11.2.1 release files in [`/home/user/woocommerce-release/11.2.1/woocommerce`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce), cited as `woocommerce-11.2.1:<path>` relative to that folder | woocommerce.com docs and legal pages |
 | zid | none | docs.zid.sa, zid.sa and Zid's help pages |
 | bigcommerce | none | docs.bigcommerce.com, bigcommerce.com and its legal pages, support.bigcommerce.com where it can be read |
 
 **Tools:**
-- To find whether a page is held, run `python3 -I method/held_index.py <url>`.
-- To read a record held in a fetch archive, run `python3 -I method/warc_text.py <repository root> <location> --text`.
+- To find whether a page is held, run [`python3 -I method/held_index.py <url>`](../../../../method/held_index.py).
+- To read a record held in a fetch archive, run [`python3 -I method/warc_text.py <repository root> <location> --text`](../../../../method/warc_text.py).
 
-**Reading a live page.** Read it as the Q1 runs did: a `.md` endpoint, the raw file, or the rendered page through `method/capture/page_text.mjs`. A summary returned by a fetching tool is not the page. Don't get around logins, paywalls or bot challenges.
+**Reading a live page.** Read it as the Q1 runs did: a `.md` endpoint, the raw file, or the rendered page through [`method/capture/page_text.mjs`](../../../../method/capture/page_text.mjs). A summary returned by a fetching tool is not the page. Don't get around logins, paywalls or bot challenges.
 
 **Don't open:**
-- anything else under `studies/`, except your own output folder;
-- `PLAN.md`, `STATE.md`, `NEXT.md` and `questions/`;
-- `register/`, `model/`, `yemen-setup-options/`, `shopify-payments-study/` and `evidence/yemen/`.
+- anything else under [`studies/`](../../..), except your own output folder;
+- [`PLAN.md`](../../../../PLAN.md), [`STATE.md`](../../../../STATE.md), [`NEXT.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4923e1c96a0296abdaf3f5bdbd8c155e09acfebf/NEXT.md) and [`questions/`](../../../../questions);
+- `register/`, `model/`, `yemen-setup-options/`, `shopify-payments-study/` and [`evidence/yemen/`](../../../../evidence/yemen).
 
 ## Rules
 
@@ -70,7 +70,7 @@ Its statements were already checked verbatim against their sources, and its gaps
 
    For a help page, the question the statement answers decides its placement.
 3. **Scope.** A statement holds where the platform says it holds: a store, plan, country or role. Record that scope as stated, and leave it empty when the statement is general.
-4. **Release marker.** When the source attaches a word that marks a stage of release to what the statement describes, copy that word into `marker`, verbatim. `PLAN.md` section 6's examples are beta and sunset.
+4. **Release marker.** When the source attaches a word that marks a stage of release to what the statement describes, copy that word into `marker`, verbatim. [`PLAN.md`](../../../../PLAN.md#6-the-rules-this-plan-adopts) section 6's examples are beta and sunset.
 5. **Copying from the index.**
    - Give a statement copied from your Q1 index a new `cite_id`, keeping its index source, locator and quote unchanged.
    - Set `from` to `index:<concern_id>:<index cite_id>`.
@@ -92,14 +92,14 @@ Its statements were already checked verbatim against their sources, and its gaps
    - `gap_kind`, as Q1 defines them:
      - `page not read`: a named page or file that would likely state it hasn't been read yet;
      - `observation needed`: a journey, a store on a plan, a page saved from a browser, or a question to the platform would show it;
-     - `searched, not found`: the likely pages and structures were read, as `read` lists, and none states it. An index or a sitemap doesn't count as reading the pages it lists. A held collection of the platform's pages that you didn't search rules this kind out. Before recording one, run `python3 -I method/corpus_search.py <platform> <terms>`:
+     - `searched, not found`: the likely pages and structures were read, as `read` lists, and none states it. An index or a sitemap doesn't count as reading the pages it lists. A held collection of the platform's pages that you didn't search rules this kind out. Before recording one, run [`python3 -I method/corpus_search.py <platform> <terms>`](../../../../method/corpus_search.py):
        - with your platform's own words for what is missing, in every language it uses;
        - with each country, plan or arrangement your statements name.
 
        Read each listed document that could state it, and give the commands and the documents in `read`.
      - `stated only in general terms`: the terms speak only of the platform's services in general.
    - `who_can`: `agent`, `founder` or `either`.
-   - Before you give a gap `founder` or `either`, run `method/held_index.py` on each address in its route. If the page is held and readable, read it instead.
+   - Before you give a gap `founder` or `either`, run [`method/held_index.py`](../../../../method/held_index.py) on each address in its route. If the page is held and readable, read it instead.
 10. **Credentials.** Evidence that contains credentials, cookies or tokens is read and cited like any other evidence. Never skip, withhold or mask a file because of them. They come from synthetic environments the founder rotates.
 11. **No inference, anywhere.** Notes record what was read, what couldn't be read, and problems. They never record inference.
 12. **Stop and report** past 150 statements.

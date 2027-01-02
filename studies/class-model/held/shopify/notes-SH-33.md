@@ -1,10 +1,10 @@
 # SH-33: Shopify's Help Center notes, the last 60, and the inventory adjustment reasons (high)
 
-**What the batch is.** 66 entries of two structures (observed-sh at `3cae5171c`):
-- 60 of `help-notes` (`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`, lines 3320 to 3968): the asides of the English `.md` pages whose class is `note note-plan` (37), `note note-staff-permissions` (3) or `note note-beta` (20), as `selection.tsv` reads them, from the POS offline checkout page (`sell-in-person/shopify-pos/selling-offline/offline-checkout`) to the Partners help's page on managing roles (`partners/manage-account/manage-users/roles/manage-roles`). I kept to SH-30's rules H1 to H13, SH-31's H14 to H20 (H18 as narrowed) and SH-32's H21 to H23, with their coordinator's checks, and to `review-H-rulings.md`'s last section.
-- 6 of `inventory-adjustment-reasons` (`structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available/items.jsonl`, lines 2 to 7): the options of the reason picker of the admin's adjust-available form, read with its `source.html` and the run `20261005T124111Z-journey-product-subroutes` (steps 14, 17 and 19, an inventory item's page on capture-plus). No batch had placed this structure.
+**What the batch is.** 66 entries of two structures (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4)):
+- 60 of `help-notes` ([`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl#L3320-L3968), lines 3320 to 3968): the asides of the English `.md` pages whose class is `note note-plan` (37), `note note-staff-permissions` (3) or `note note-beta` (20), as [`selection.tsv`](../selection.tsv) reads them, from the POS offline checkout page (`sell-in-person/shopify-pos/selling-offline/offline-checkout`) to the Partners help's page on managing roles (`partners/manage-account/manage-users/roles/manage-roles`). I kept to SH-30's rules H1 to H13, SH-31's H14 to H20 (H18 as narrowed) and SH-32's H21 to H23, with their coordinator's checks, and to [`review-H-rulings.md`](../review-H-rulings.md)'s last section.
+- 6 of `inventory-adjustment-reasons` ([`structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available/items.jsonl#L2-L7), lines 2 to 7): the options of the reason picker of the admin's adjust-available form, read with its [`source.html`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/inventory-adjustment-reasons/capture-plus@adjust-available/source.html) and the run [`20261005T124111Z-journey-product-subroutes`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261005T124111Z-journey-product-subroutes) (steps 14, 17 and 19, an inventory item's page on capture-plus). No batch had placed this structure.
 
-Each help note's source is its page's record in the run `20260930T003703Z-help-en-md`. I read the page where the note's own words left its feature, its scope or its maker open: 11 pages, cited in the lines that rest on them as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`. Where only a sibling aside of the same page was needed (whether a page has a plan note, H21), I read the structure's own items of that page.
+Each help note's source is its page's record in the run [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T003703Z-help-en-md). I read the page where the note's own words left its feature, its scope or its maker open: 11 pages, cited in the lines that rest on them as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`. Where only a sibling aside of the same page was needed (whether a page has a plan note, H21), I read the structure's own items of that page.
 
 **Count.** 66 lines over 66 entries:
 - 49 entries on capabilities, 17 `out` (the admin's refreshed design, H6), no `new`;
@@ -19,7 +19,7 @@ Each help note's source is its page's record in the run `20260930T003703Z-help-e
 
 **H25. An option of the admin's adjust-available form is a kind of the form's thing (M-6), the store's stock quantities: CM-INV-001 `core`, its label the term.**
 - **The form's capability:** `earlier` found no line on the structure's keys. The placements give the form's own words to CM-INV-001: 'inventory adjustment reasons' (SH-E-3c6ba4d2, January 26, 2022: “We’ve added inventory adjustment reasons to allow you to assign, and better track changes to your inventory”; SH-E-55d73be2), and the adjust popover's Set To and Adjust By (SH-E-48519b5e). The cells of CM-INV-001 to CM-INV-004 and CM-INV-008 to CM-INV-010, read in one call, hold no other place for it: CM-INV-002, the inventory history, is where SH-E-3c6ba4d2 says the changes are viewed ('the inventory history page'), not the form.
-- **Each line:** CM-INV-001 `core`, no scope (the form's options as captured on capture-plus, a capture's label, not a condition the platform states), the label as the term, the value (`cycle_count_available`, `received`, `restock`, `damaged`, `shrinkage`, `promotion`) in `reading`, as `method/held_tracking_carriers.py` keeps a carrier's identifier in its reading (SH-102).
+- **Each line:** CM-INV-001 `core`, no scope (the form's options as captured on capture-plus, a capture's label, not a condition the platform states), the label as the term, the value (`cycle_count_available`, `received`, `restock`, `damaged`, `shrinkage`, `promotion`) in `reading`, as [`method/held_tracking_carriers.py`](../../../../method/held_tracking_carriers.py) keeps a carrier's identifier in its reading (SH-102).
 - **No filler** (see "Where B-extent and the brief differ"): a reason names no third party and no law, so it isn't a slot filler by B-extent's definition. The carriers took their label as the filler because each carrier is a third party.
 - **No line on what a reason names:** counts (CM-INV-003), returns (CM-RET-003), promotions (CM-MKT-001, CM-MKT-003) and the unavailable state Damaged (SH-E-58752638, another list of the same cell) take none, by the ruling after SA-41, as SH-102's carriers take none on CM-SHP-015. CM-RET-003 and CM-MKT-001/003 were the checker's leads, by 'return' and 'promotion' only.
 
@@ -42,7 +42,7 @@ None. The searches for things no lead or earlier line named, before placing them
 
 **CM-AUT-001 gains `own-service`** (lines 12, 13, 15 and 17: SH-E-8f852473's Flow and its Send HTTP Request action, SH-E-631f41f4's B2B workflow templates, SH-E-35a0cc4d's 'This action').
 - Each note is on Shopify Flow's own pages: 'Shopify Flow is a free app available on the Basic, Grow, Advanced, and Plus plans'.
-- Flow's maker statement is held: 'Today we’re introducing test runs in Shopify Flow' (SH-E-0678ff26; `rules/merchant-changelog.md`, section 3). The ruling after SH-55 aligned 38 Flow lines to `own-service`; 75 earlier lines that name Shopify Flow are `own-service` on CM-AUT-001.
+- Flow's maker statement is held: 'Today we’re introducing test runs in Shopify Flow' (SH-E-0678ff26; [`rules/merchant-changelog.md`](../rules/merchant-changelog.md#3-the-first-party-apps-and-products), section 3). The ruling after SH-55 aligned 38 Flow lines to `own-service`; 75 earlier lines that name Shopify Flow are `own-service` on CM-AUT-001.
 - The plans are each line's scope (the ruling after SH-30). The checker compares with the concern map's cell, which has no `own-service`. Kept.
 
 SH-E-8f852473's third line, 'tasks created by custom partner apps' on Plus, is `extension-point`, which the cell already holds.
@@ -70,13 +70,13 @@ SH-E-8f852473's third line, 'tasks created by custom partner apps' on Plus, is `
 
 ## Items and sources
 
-- **`inventory-adjustment-reasons` holds 7 items, and 6 have entries.** The first item, `{"position": 0, … "label": "Correction", "value": "correction"}` (`items.jsonl`, line 1), has no entry in `held/shopify/entries.tsv`, and no other batch holds it. `source.html` and step 19's text (`steps/019.text.txt`, line 48) state it as the first reason. It would take the same line as the others: CM-INV-001 `core`, term Correction (H25). A problem with the build (problems, 2).
+- **`inventory-adjustment-reasons` holds 7 items, and 6 have entries.** The first item, `{"position": 0, … "label": "Correction", "value": "correction"}` (`items.jsonl`, line 1), has no entry in [`held/shopify/entries.tsv`](entries.tsv), and no other batch holds it. `source.html` and step 19's text (`steps/019.text.txt`, line 48) state it as the first reason. It would take the same line as the others: CM-INV-001 `core`, term Correction (H25). A problem with the build (problems, 2).
 - **`help-notes`:** the items agree with the pages read. Each item's `text` is its aside's text, and its `html` is the aside as the page holds it. As SH-30 to SH-32 found, the text sets a space between a link's words and the punctuation after them ('Shopify POS Pro subscription .', 'Store manager , Cashier'); my quotes stop before that space.
 - SH-E-3d0e19e9 stands for two asides of one page (H26).
 
 ## For the second stage: stated on the notes' pages or held items, held by no entry
 
-In `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of `warc_text.py`'s print, unless another file is named:
+In `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of [`warc_text.py`](../../../../method/warc_text.py)'s print, unless another file is named:
 - **@9359479, lines 14 and 15, for CM-POS-001 and CM-TRU-003:** 'Events are kept in the activity log for Shopify POS for 1 year.', a retention quality; the log can't be exported from the admin. Lines 24 to 37: the events captured and not captured.
 - **@9420994, for CM-CNT-001's qualities** (the same tables SH-31 listed at @6972882):
   - line 581 on: the storage limits for each plan;
@@ -93,10 +93,10 @@ In `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the l
   - line 50: a deactivated store's myshopify.com address can't be used again;
   - line 59: invoices after deactivation.
 - **@11210750, lines 6 to 12, for CM-TRU-001:** domain verification proves ownership of the users' email domains and opens SAML, SCIM and two-step resets.
-- **Run `20261005T124111Z-journey-product-subroutes`, for CM-INV-001** (the register: 'the action types and unavailable categories are in the steps ARIA and text only'):
-  - `steps/017.text.txt`, lines 44 to 46: the adjust form's action types, Set to and Adjust by;
-  - `steps/014.text.txt`, lines 37 to 45: the unavailable inventory's categories, Damaged, Quality control, Safety stock and Other;
-  - `steps/019.text.txt`, line 48: Correction, the reason with no entry.
+- **Run [`20261005T124111Z-journey-product-subroutes`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261005T124111Z-journey-product-subroutes), for CM-INV-001** (the register: 'the action types and unavailable categories are in the steps ARIA and text only'):
+  - [`steps/017.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T124111Z-journey-product-subroutes/steps/017.text.txt#L44-L46), lines 44 to 46: the adjust form's action types, Set to and Adjust by;
+  - [`steps/014.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T124111Z-journey-product-subroutes/steps/014.text.txt#L37-L45), lines 37 to 45: the unavailable inventory's categories, Damaged, Quality control, Safety stock and Other;
+  - [`steps/019.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T124111Z-journey-product-subroutes/steps/019.text.txt#L48), line 48: Correction, the reason with no entry.
 
 ## Problems with the brief or the scripts
 
@@ -110,7 +110,7 @@ In `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the l
 
 ## Where B-extent and the brief differ
 
-- **The adjustment reasons' filler.** The message for this batch says to give each reason the form's line, 'its label the filler, as `method/held_tracking_carriers.py` did for the return form's carriers'. B-extent defines a slot filler as 'a third party or a law that a statement names as doing the capability, or as setting its terms', and the brief's rule 5 says the same. A carrier is a third party; a reason ('Damaged', 'Theft or loss') is neither. So I followed B-extent: the label is the term and the filler is empty (H25; couldn't tell, 9).
+- **The adjustment reasons' filler.** The message for this batch says to give each reason the form's line, 'its label the filler, as [`method/held_tracking_carriers.py`](../../../../method/held_tracking_carriers.py) did for the return form's carriers'. B-extent defines a slot filler as 'a third party or a law that a statement names as doing the capability, or as setting its terms', and the brief's rule 5 says the same. A carrier is a third party; a reason ('Damaged', 'Theft or loss') is neither. So I followed B-extent: the label is the term and the filler is empty (H25; couldn't tell, 9).
 - Otherwise none found in this batch.
 
 ## The coordinator's check (31 October 2026, after the batch)
@@ -120,7 +120,7 @@ In `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the l
 - **H25 stands as the batch wrote it:** the adjustment reasons take CM-INV-001 `core` with no filler. A filler is a third party or a law (the changelog digest's rule 51), and a reason such as 'Damaged' is neither. The carriers took their names as fillers because each is a third party, so the coordinator's prompt was wrong to ask for a filler here.
 - **The missing 'Correction' isn't a build fault of the kind the batch supposed.** The concern map cites the whole list (SH-S-2861, 'from line 1 (one option per line; first option quoted)'), and the build reads that citation as line 1 alone.
   - So 'Correction' was read, and so were the other six. They repeat a list the model read, on the line its cell gives it.
-  - The same holds for the tracking carriers (SH-102) and the return reasons (SH-97). The build's reading of 'from line N' and of 'lines A-B' citations is recorded in `shopify/amendment-notes.md`, for the amendment and the next rebuild.
+  - The same holds for the tracking carriers (SH-102) and the return reasons (SH-97). The build's reading of 'from line N' and of 'lines A-B' citations is recorded in [`shopify/amendment-notes.md`](amendment-notes.md), for the amendment and the next rebuild.
 - **The rules H24 to H27 stand.**
 - **The open readings stay as placed:** SCIM on CM-TRU-001, the organization's store status on CM-ACC-003, Flow's B2B companies on CM-B2B-002, Sidekick's recommendations `shows`.
 - **Cost:** 17.0 million tokens over 84 requests, about 258,000 an entry. The context reached about 310,000 tokens.

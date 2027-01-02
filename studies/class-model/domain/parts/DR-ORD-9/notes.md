@@ -2,13 +2,13 @@
 
 ## Identifiers used
 
-From `select/ord.tsv`, part ORD-B, for this record:
+From [`select/ord.tsv`](../../select/ord.tsv), part ORD-B, for this record:
 - Shopify `DeliveryProfile`, `DeliveryLocationGroupZone` (1 hop each); the Functions schema `delivery_customization/2026-10` (`Input`, `CartDeliveryOptionsTransformRunResult`, `Operation`, `CartDeliveryGroup`, `CartDeliveryOption`); the topics `profiles/create`, `profiles/update`, `profiles/delete`, `delivery_promise_settings/update` of `cli-webhook-topics`.
 - Salla `GET /shipping/zones`, `GET /shipping/zones/{zone_id}`, `GET /shipping/routes`, `GET /shipping/routes/{id}`, `GET /delivery-promises`.
 - Zid `042-docs.zid.sa` (`GET /v1/managers/store/delivery-options`).
 - WooCommerce `WC_REST_Shipping_Zones_Controller`, `WC_REST_Shipping_Zone_Locations_Controller`, `WC_REST_Shipping_Zone_Methods_Controller`; the tables `woocommerce_shipping_zones`, `woocommerce_shipping_zone_locations`, `woocommerce_shipping_zone_methods`.
 - BigCommerce `rest/admin/management/shipping.md`.
-- Statements of `select/ord-ORD-B-statements.tsv` on CM-SHP-001, CM-SHP-013, CM-SHP-016, CM-SHP-018, CM-SHP-019.
+- Statements of [`select/ord-ORD-B-statements.tsv`](../../select/ord-ORD-B-statements.tsv) on CM-SHP-001, CM-SHP-013, CM-SHP-016, CM-SHP-018, CM-SHP-019.
 
 ## cap_ids (a reading)
 
@@ -61,7 +61,7 @@ CM-SHP-001 (zones and rates), CM-SHP-013 (delivery customization: DRX-ORD-504), 
 - **Shopify's method definition** (`DeliveryMethodDefinition`, with its own id): held here within DRF-ORD-551 to DRF-ORD-554.
 - **The discount** (free shipping rules of Salla, Zid and WooCommerce): no record of this run; no row here.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DR-ORD-9, DRF-ORD-550, DRF-ORD-551, DRF-ORD-554, DRF-ORD-560: the descriptions now in the extract put BigCommerce or WooCommerce in the `declared meaning` group; statuses unchanged.
 - DRT-ORD-513 cites its own description (SA-E-394853c8), not only the page's address.
@@ -71,11 +71,11 @@ CM-SHP-001 (zones and rates), CM-SHP-013 (delivery customization: DRX-ORD-504), 
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-ORD-550: BigCommerce's zones designate where the merchant ships (BC-S-0378), `declared meaning`. DRF-ORD-560: BigCommerce's shipping origin address (BC-S-0375), `role`. DRX-ORD-504: BigCommerce's custom checkout controls the shipping options in wallet interfaces (BC-S-0164), `role`, differ; varies now.
 - DRF-ORD-552: WooCommerce stays `not held`: a rate's cost is a member of a shipping method's own settings, defined outside the REST controllers (v3 and v4).
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - The line on DRR-ORD-515 no longer says MKS's DRR-MKS-17 cites its statement: DRR-MKS-17 cites only Shopify's `PriceList` and BigCommerce's price-list lines. DR-MKS-1's notes point to DRR-ORD-515 for Zid's statement.

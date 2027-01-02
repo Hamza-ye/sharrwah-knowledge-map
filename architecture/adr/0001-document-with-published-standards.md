@@ -10,7 +10,7 @@ informed: the founder
 
 ## Context and Problem Statement
 
-The work documents the class's domain, its requirements, the architecture and the decisions. Measured at `c0fbc345` (commands below):
+The work documents the class's domain, its requirements, the architecture and the decisions. Measured at [`c0fbc345`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3) (commands below):
 - the domain holds 1,960 rows (`rows`), written as the platforms' mechanisms: in 534 of the 585 rows Shopify meets once asked how, its words differ from the row's ([STATE L33]);
 - no table has a column for a need, a fit, a definition or a context (`columns_for_need_layer_degree_definition_context`: none);
 - the working files hold no diagram and no decision record (0 and 0);
@@ -44,7 +44,7 @@ Chosen option: 4, because option 3 has no form for a capability, a need or a lin
 | Capability pages | BIZBOK's capability ([L273]) and capability map ([L274]), under TOGAF's chapter 10 headings ([L266]) | The headings only: TOGAF's text was not reached ([L262], [L266]) |
 | Domain | FODA's context, entity-relationship, features and functional models and its dictionary ([L187], [L188]), each element with its source ([L197]); DDD's "domain model and its ubiquitous language per bounded context; the context map" ([L177]) | FODA has no tailoring clause. *A departure:* its architecture models ([L189]) give way to arc42's. *A choice* where the two conflict on scope ([L443]): FODA's dictionary for the class's vocabulary, each context's language for Sharrwah's design ([L158]). DDD's quotes are secondary ([L156]) |
 | Requirements | 29148's information items ([L241–L244]) | None dropped: Annex C ([L245]) was not reached ([L236]). A need is one StRS requirement, its capability its parent ([L250]), the frame's fit its attributes ([PLAN L21–L25]): *a convention*, 29148's attribute list being unreached ([L247]) |
-| Decisions | MADR 4.0.0 ([L118]) | *A departure* from MADR's definition ([L117]): a founder's decision is proposed in the same form and, once taken, recorded as its row in `founder-decisions.tsv` |
+| Decisions | MADR 4.0.0 ([L118]) | *A departure* from MADR's definition ([L117]): a founder's decision is proposed in the same form and, once taken, recorded as its row in [`founder-decisions.tsv`](../../founder-decisions.tsv) |
 | Links | 42010's correspondences ([L28]), each rule's standing recorded ([L42]): FODA's source ([L197]), 29148's trace ([L250]), a decision's affected elements ([L40]), arc42's black box ([L68]) | Suspect on a change, to child items only ([L346]); a person sets each valid or invalid ([L339]) |
 
 **Conventions where the standards are silent,** each *a choice*:
@@ -64,6 +64,8 @@ Chosen option: 4, because option 3 has no form for a capability, a need or a lin
 ### Confirmation
 
 Confirmed when the first capability's documents and item 1b's system-level documents are built in these forms and pass each part's checks, fixed before they run ([PL-acceptance.md](../../studies/class-model/briefs/PL-acceptance.md)), under an independent review. Section 1 of that file is this confirmation: the pilot's brief takes its checks whole, and changing or dropping one amends this record first.
+
+*Amended on 28 December 2026*, on the inspection of the pilot's brief ([PL-1 and PL-32](../../studies/class-model/inspection-PL.md)): five checks of that section now read as it marks them. A capability's parent is in the map, or the map holds it as a top one; a requirement is one entry a need, with every row accounted for; "well-formed" is judged by four stated points, 29148's own being unreached; only a relation that crosses two contexts is typed by a pattern; and an event may say `not stated` for a state its source leaves open, with its question, if at least one move names both.
 
 ## Pros and Cons of the Options
 

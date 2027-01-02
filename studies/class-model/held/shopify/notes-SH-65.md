@@ -1,19 +1,19 @@
 # SH-65: notes
 
-**What this batch is.** 81 entries of Shopify's `editions-page-data` (observed-sh at `3cae5171c`, `structures/shopify/editions-page-data/loaderData/items.jsonl`):
+**What this batch is.** 81 entries of Shopify's `editions-page-data` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl)):
 - the Winter 2026 Edition's Developer collection, 'A completely new way to build for commerce with the power of AI.', its sections Platform + Tools (entries 1 to 16, its list `text-list-5`) and Storefronts + Extensions (17 to 44, its list `text-list-2`); neither section has a description of its own;
 - the Spring 2026 Edition's Agentic collection, 'The only platform you need to be in every AI channel', its sections Discovery (45 to 48) and Development (49 to 55);
 - its Sidekick collection, with no description (56 to 64);
 - its Online collection's section Online store (65 to 81).
 
-**What I read.** The brief, the digest `held/rules/editions-page-data.md` whole (its section 6 included), the last section of `held/review-H-rulings.md`, observed-sh's guides and its register and selection rows for the structure. Of the batches' notes, only `notes-SH-61.md` for E90 (a separate tool at its own site) and E95 (each place the card names), and a grep of `notes-SH-53.md` for E23. For the earlier lines I used `earlier`, `makers` and greps of the placements files; each line I kept to is named in its reading.
+**What I read.** The brief, the digest [`held/rules/editions-page-data.md`](../rules/editions-page-data.md) whole (its section 6 included), the last section of [`held/review-H-rulings.md`](../review-H-rulings.md), observed-sh's guides and its register and selection rows for the structure. Of the batches' notes, only [`notes-SH-61.md`](notes-SH-61.md) for E90 (a separate tool at its own site) and E95 (each place the card names), and a grep of [`notes-SH-53.md`](notes-SH-53.md) for E23. For the earlier lines I used `earlier`, `makers` and greps of the placements files; each line I kept to is named in its reading.
 
 **Pages read beyond the cards' own text,** each only where the card left its capability or support open (all cited in the readings):
-- `derived/intents.meta.json` (observed-sh): the Intents API's held pages are under `app-home`, `admin-extensions`, `app-home-ui-extension` and `customer-account-ui-extensions` (SH-E-376afaab);
+- [`derived/intents.meta.json`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.meta.json) (observed-sh): the Intents API's held pages are under `app-home`, `admin-extensions`, `app-home-ui-extension` and `customer-account-ui-extensions` (SH-E-376afaab);
 - `raw/runs/20260930T003705Z-shopify-dev-md/fetch.warc.gz@26254944`: the page the new code editor card links, titled 'Shopify Liquid VS Code extension' (SH-E-43f98b7e);
 - `raw/runs/20260930T003705Z-shopify-dev-md/fetch.warc.gz@23889545`: Nested cart lines, 'Your app can create nested relationships using Shopify's Cart APIs and Checkout UI extension API. Shopify renders these relationships throughout the buyer and merchant journey' (SH-E-8953e070);
 - `raw/runs/20261004T193247Z-shopify-dev-agents-md/fetch.warc.gz@24908`: agents/catalog, its section Promoted placements (SH-E-e1827630);
-- the merchant changelog's post 'Customer accounts get a design uplift' (`merchant-changelog/changelog.shopify.com@posts/items.jsonl`, position 87, the entry SH-E-ba79302c), which the Refreshed customer accounts card links (SH-E-7c6690f2).
+- the merchant changelog's post 'Customer accounts get a design uplift' ([`merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl), position 87, the entry SH-E-ba79302c), which the Refreshed customer accounts card links (SH-E-7c6690f2).
 
 ## Count
 

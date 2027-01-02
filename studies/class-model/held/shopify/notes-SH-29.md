@@ -1,26 +1,26 @@
 # SH-29: Shopify `flow-connectors`, entries 131 to 196, and `flow-workflow-limits`
 
 **The batch:** 67 entries.
-- **`flow-connectors`, 66:** the last 66 of the structure's 196 entries, the connector Shopify's actions `actionTasks/34` (Submit fulfillment request) to `actionTasks/99` (Get market data), in `structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, line 3 (observed-sh at `3cae5171c`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`). SH-28 placed the first 130.
+- **`flow-connectors`, 66:** the last 66 of the structure's 196 entries, the connector Shopify's actions `actionTasks/34` (Submit fulfillment request) to `actionTasks/99` (Get market data), in [`structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/flow-connectors/capture-plus@installed/items.jsonl#L3), line 3 (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4); run [`20261007T033925Z-journey-flow`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T033925Z-journey-flow), `getInstalledConnectors`). SH-28 placed the first 130.
   - 39 are prefixed `shopify::admin::`;
   - 26 are prefixed `shopify::flow::`: the 24 Get data actions `shopify::flow::fetch::*`, Look up customer in segment and Get analytics data;
   - 1 is prefixed `shopify::iris::`, Send Shopify alert for errors.
-- **`flow-workflow-limits`, 1:** the whole answer `getWorkflowLimits` on capture-plus (`structures/shopify/flow-workflow-limits/capture-plus/source.json`, same run).
+- **`flow-workflow-limits`, 1:** the whole answer `getWorkflowLimits` on capture-plus ([`structures/shopify/flow-workflow-limits/capture-plus/source.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/flow-workflow-limits/capture-plus/source.json), same run).
 
 **Count:** 67 entries, all `capability`; no `new`, no `out`. 68 lines:
 - CM-AUT-001 `own-service`: 67, one for each entry;
 - CM-SHP-020 `shows`: 1 (entry 53 of the batch, `actionTasks/86`, Get inventory item data, SH-E-3530b073).
 
 **What I read:**
-- the brief, the evidence map, and observed-sh's guides: `README.md`, `docs/READING.md` (its Structures and Limits sections), `docs/GAPS.md` and `structures/README.md`. None of them names Flow;
-- `structures/REGISTER.tsv`, rows 105 (`shopify/flow-connectors`) and 106 (`shopify/flow-workflow-limits`). No `index/ledger/` file enumerates either structure: each is one answer of Flow's API;
-- `selection.tsv`, rows 28 (`flow-connectors`: placement `where`, reason S-1) and 29 (`flow-workflow-limits`: placement `decides`, 'Flow's workflow limits, as its API states them');
+- the brief, the evidence map, and observed-sh's guides: [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md) (its Structures and Limits sections), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md). None of them names Flow;
+- [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv), rows 105 ([`shopify/flow-connectors`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/flow-connectors)) and 106 ([`shopify/flow-workflow-limits`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/flow-workflow-limits)). No [`index/ledger/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger) file enumerates either structure: each is one answer of Flow's API;
+- [`selection.tsv`](../selection.tsv), rows 28 (`flow-connectors`: placement `where`, reason S-1) and 29 (`flow-workflow-limits`: placement `decides`, 'Flow's workflow limits, as its API states them');
 - `show --meta`, both structures' `meta.json` and `source.json`, and `items.jsonl` line 3's `actionTasks/34` to `/99` with each task's fields;
 - B-extent's "Cells and evidence" and "Conventions from the dry run", and the rulings' last section;
 - SH-28's notes and placements;
 - the earlier lines that `earlier` printed: SH-34:137, SH-34:198, SH-35:58, SH-35:68, SH-35:166, SH-36:68, SH-37:83, SH-37:222, SH-38:39, SH-39:68, SH-40:163, SH-41:13 and SH-60:95. I also read the earlier lines on Shopify alerts, found by grep, such as SH-2's Alerts Feed (SH-E-41c00fd6) and the post SH-E-4b64cb21;
 - the cells of each task's record, with `held_entries.py cells`;
-- CM-LOY-007's Shopify row in `merged/cells.tsv`, for SH-I-2027;
+- CM-LOY-007's Shopify row in [`merged/cells.tsv`](../../merged/cells.tsv), for SH-I-2027;
 - one run step, `steps/042.frame-0.text.txt`, for the statement REGISTER row 106 names (M-12, below).
 
 ## How I kept SH-28's rules
@@ -129,7 +129,7 @@ None in substance.
 
 ## What the sources state that no entry holds (M-12), for the second stage
 
-- **Recent runs:** `raw/runs/20261007T033925Z-journey-flow/steps/042.frame-0.text.txt`, line 2: 'Workflow runs are deleted 14 days after completion'. This is a limit Flow states on its own run history, a quality of CM-AUT-001. REGISTER row 106's next/reason names it in the capture's words.
+- **Recent runs:** [`raw/runs/20261007T033925Z-journey-flow/steps/042.frame-0.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T033925Z-journey-flow/steps/042.frame-0.text.txt#L2), line 2: 'Workflow runs are deleted 14 days after completion'. This is a limit Flow states on its own run history, a quality of CM-AUT-001. REGISTER row 106's next/reason names it in the capture's words.
 - **Flow's reference pages** that each task's `documentationUrl` links to (REGISTER row 105: 'the Help Center reference pages state the triggers and actions in prose'). For my part they would settle three things:
   - Send Shopify alert for errors' recipient and channel (entry 3 above);
   - Send payment reminder's email (entry 4);

@@ -1,6 +1,6 @@
 # S-01 method report: what broke and what changed
 
-*25 October 2026: this is the pilot's record at G1. Where it differs from `PLAN.md`, the plan holds: its Stage 4 says which of these proposals and lessons apply, and how.*
+*25 October 2026: this is the pilot's record at G1. Where it differs from [`PLAN.md`](../../../PLAN.md), the plan holds: its Stage 4 says which of these proposals and lessons apply, and how.*
 
 **17 October 2026.** Written by the coordinator through the independent review (F), its two re-checks, and the fixes after them. It is complete but for G1.
 
@@ -24,8 +24,8 @@
 - **What broke.** Salla's phase A, and its A2 at `medium`, recorded settlement in Kuwait and the UAE as not stated. Help articles held since 10 October state both. The founder found it.
 - **Why.** A "searched, not found" named no search, and nothing checked it. A2's brief also limited recording to what fitted the gap, so other findings were dropped.
 - **What changed:**
-  - **A3,** a new step: an agent that made none of the claims audits every gap and absence (`briefs/A3-absence-audit.md`).
-  - **`method/corpus_search.py`** searches every held corpus in every language the platform uses. A "searched, not found" must show it, and the checker enforces that.
+  - **A3,** a new step: an agent that made none of the claims audits every gap and absence ([`briefs/A3-absence-audit.md`](briefs/A3-absence-audit.md)).
+  - **[`method/corpus_search.py`](../../../method/corpus_search.py)** searches every held corpus in every language the platform uses. A "searched, not found" must show it, and the checker enforces that.
   - **A2 and A3** record everything they find on the subject, with the scope its source gives.
   - Salla's A2 was re-run at `high`, under the effort policy's re-run rule.
 - **Result.** Over all five platforms, A2 and A3 added 220 statements to phase A's 588, BigCommerce's re-run included. The audits settled 60 claims of absence: 50 confirmed, 7 partly contradicted and 3 contradicted.
@@ -33,8 +33,8 @@
 ### 2. The tools that say what is held
 
 Each of these faults made an agent think something was missing, or readable, when it wasn't. Each is fixed:
-- **`method/held_index.py`** counted an empty capture as readable. That gave 42 false "read it instead of routing it to the founder" errors.
-- **`corpus_search.py`:**
+- **[`method/held_index.py`](../../../method/held_index.py)** counted an empty capture as readable. That gave 42 false "read it instead of routing it to the founder" errors.
+- **[`corpus_search.py`](../../../method/corpus_search.py):**
   - its host rule let `commerce.com` match `woocommerce.com`;
   - English terms matched inside words ("lien" in "client");
   - it didn't read zid.sa's raw pages, where Zid keeps its content;
@@ -71,7 +71,7 @@ Each of these faults made an agent think something was missing, or readable, whe
 ### 6. Phase C: what counts as the same answer
 
 - **What broke.** The rule for "same" treated the merchant as one party everywhere, but each platform's own name as a different party. So two platforms that each name themselves "differed".
-- **What changed.** The merchant, the buyer and the platform itself (its name, payment product or company) are one party on every platform. "Names a law" means a particular law or regulator. Both are marked as the coordinator's own, in the brief and in `PLAN.md` section 11.
+- **What changed.** The merchant, the buyer and the platform itself (its name, payment product or company) are one party on every platform. "Names a law" means a particular law or regulator. Both are marked as the coordinator's own, in the brief and in [`PLAN.md`](../../../PLAN.md#11-changes) section 11.
 - **Result.** The second run changed no cause, letter, rule or founder item. The differences come from third parties only some platforms name (Global-e, BitPay, Tamara, Trendyol), or from gaps.
 - **Problems recorded:**
   - strict set equality hides shared answers. On VP-16, Salla and Zid share minimums for Saudi Arabia and Kuwait;
@@ -90,7 +90,7 @@ Each of these faults made an agent think something was missing, or readable, whe
 ### 8. Phase D: marking the subject in Yemen's cases
 
 - **A condition nobody could check.** No Stage 1 id says where the merchant is. So a variant whose condition names only countries, such as "merchants outside the Kingdom", could never be shown met or failed. `no placement` was then impossible on 22 variation points.
-  - **What changed:** every case shares Q2's frame, that the merchant sells in the Yemeni market. A country condition is checked against it, and cited as `Q2`. This is marked as the coordinator's own in the D brief and `PLAN.md` section 11.
+  - **What changed:** every case shares Q2's frame, that the merchant sells in the Yemeni market. A country condition is checked against it, and cited as `Q2`. This is marked as the coordinator's own in the D brief and [`PLAN.md`](../../../PLAN.md#11-changes) section 11.
 - **A variant with no stated condition still blocks `no placement`.** The brief requires every answer variant's failure to be shown. A variant whose statements give no scope can't be shown to fail. The mark is then `unknown`, which is honest but uninformative. It needs settling before Stage 4.
 - **Marks rest on Stage 1's states, so Stage 1's errors become wrong marks.** At D's first checkpoint, nine marks were "carried unchanged" through PayPal, on YA-62's "Available". The independent review of Stage 1 showed Yemen is send-only. Once fixed, PayPal fails, and those marks moved to Zid's wallet or to a partner.
   - **Lesson:** the axes a subject bears on are checked against their quotes before its marks. The pilot did this as a targeted check.
@@ -100,7 +100,7 @@ Each of these faults made an agent think something was missing, or readable, whe
 
 - **Rule-based reviews missed faithfulness.** Three rounds of review against step 2a's rules settled 142, then 38, then 1 returns. They couldn't see that a state misread its quote. An independent review that read 45 sampled axes against their quotes found an error in `today` or a case on 12 of them.
 - **One cause is in the method:** `today` takes the latest state per place name, and sources name the same ground many ways. So old states survive under other names.
-  - **The fix:** a `within` relation between places, so a later state supersedes the places inside its own. It is planned before Stage 4, with a faithfulness pass over every axis (`PLAN.md` section 11).
+  - **The fix:** a `within` relation between places, so a later state supersedes the places inside its own. It is planned before Stage 4, with a faithfulness pass over every axis ([`PLAN.md`](../../../PLAN.md#11-changes) section 11).
 - **The label rule can hide what matters.** "Rows that state one thing at different detail share the label of what both state" turned PayPal's "send only" into "Sending from Yemen", and "only" went to the note. The targeted check caught it: receiving became its own condition (YK-514). An exclusion, such as "only", states a second fact, and needs its own condition.
 
 ### 10. The register entry
@@ -112,12 +112,12 @@ Each of these faults made an agent think something was missing, or readable, whe
 
 ### 11. The independent review (F)
 
-- **What it found.** Its verdict was "Not yet": 31 findings, 14 of them must-fix (`review.md`). Each option of the entry's root decision rested on a claim the files didn't support. By where each fault began:
+- **What it found.** Its verdict was "Not yet": 31 findings, 14 of them must-fix ([`review.md`](review.md)). Each option of the entry's root decision rested on a claim the files didn't support. By where each fault began:
   - **The method's rules, 5 findings:**
     - phase B rested 83 variants on meaning alone, with no word shared with the other platform, which its rules then asked for; and it placed one under a different question (findings 26 and 25);
     - phase C applied its same-party rule to some readings and not others, and its test 1 had no rule for a statement that a party has no part (1 and 2);
     - the source-kinds rules filed terms pages as `stated` (28).
-  - **Stage 1's facts behind the entry, 2 findings (13 and 14).** The facts the entry cited beyond `bears-on.tsv` had never been checked against their quotes. Two were wrong, each because a later report overrode the instrument it described: "banks only" for who may provide e-money in the government's area, and 700 million rials for a system operator's capital.
+  - **Stage 1's facts behind the entry, 2 findings (13 and 14).** The facts the entry cited beyond [`bears-on.tsv`](bears-on.tsv) had never been checked against their quotes. Two were wrong, each because a later report overrode the instrument it described: "banks only" for who may provide e-money in the government's area, and 700 million rials for a system operator's capital.
   - **The coordinator's entry, 7 findings (12 and 15 to 20).** It said more than the files hold:
     - that no reference processor serves a merchant in Yemen, with BitPay unsettled;
     - an option resting on Zid holding funds abroad, which nothing showed;
@@ -126,13 +126,13 @@ Each of these faults made an agent think something was missing, or readable, whe
     - items 2 to 12 without answer lines;
     - two misquoted Yemen lines.
 - **What changed:**
-  - **Three rulings,** each recorded in `PLAN.md` section 11 and marked in its brief as the coordinator's own:
+  - **Three rulings,** each recorded in [`PLAN.md`](../../../PLAN.md#11-changes) section 11 and marked in its brief as the coordinator's own:
     - phase B's `answers` rests on what a statement's own words name in the variation point's role, whatever its basis;
     - a statement that a party has no part names no one filling the role, whatever its bullet, and shows that the party isn't in its platform's set;
     - a platform may carry more than one coexistence letter.
   - **Phase B re-checked every variant.** It rewrote 118, removed or merged 46 and added 7, so the variants went from 653 to 614. The answer sets changed on 15 variation points.
   - **The source-kinds rules were fixed,** and 32 variants' kinds became `official page`.
-  - **Stage 1's independent reviewer checked every Yemen fact the entry cites** against its quotes. Step 2a fixed the two faults and three labels, and the coordinator checked the result (`studies/yemen-cases/review-axes.md`).
+  - **Stage 1's independent reviewer checked every Yemen fact the entry cites** against its quotes. Step 2a fixed the two faults and three labels, and the coordinator checked the result ([`studies/yemen-cases/review-axes.md`](../../yemen-cases/review-axes.md)).
   - **Salla's row on "agent",** left with no answer by phase B's re-check, went back to A2 and A3.
   - **Phase C re-derived every cause, and phase D every mark.**
     - VP-08's cause became `unknown`, and VP-21 became a founder item.
@@ -143,19 +143,19 @@ Each of these faults made an agent think something was missing, or readable, whe
   - **The coordinator's own work needs the agents' checks.** The entry's faults were the coordinator's. For later subjects, every Yemen fact an entry cites is checked against its quotes before review, and every grouping of evidence is marked as a reading.
   - **Rules that let a judgment rest on meaning drift.** Matching on meaning in phase B, and naming parties in phase C, both had to be re-ruled. Each ruling ties the judgment to what a statement's own words say.
 
-**The re-check** (`review.md`, "Re-check"). Thirteen of the 14 must-fix findings were fixed. The rewrite of the entry overreached the other way on option B. It said no processor Stage 1 covers serves merchants in Yemen, but Stage 1 shows local gateways, a card acquirer and payment APIs that do. What it doesn't show is whether any would hold funds in an account opened through a platform. The coordinator fixed this (finding 32), and the reviewer's optional findings 33, 34, 35 and 37 too.
+**The re-check** ([`review.md`](review.md), "Re-check"). Thirteen of the 14 must-fix findings were fixed. The rewrite of the entry overreached the other way on option B. It said no processor Stage 1 covers serves merchants in Yemen, but Stage 1 shows local gateways, a card acquirer and payment APIs that do. What it doesn't show is whether any would hold funds in an account opened through a platform. The coordinator fixed this (finding 32), and the reviewer's optional findings 33, 34, 35 and 37 too.
 
 **Still open after the re-check:**
 - **A variant that names only what doesn't fill the role** (finding 36). Zid's S01-V-528 names the Gulf currencies that can't be withdrawn from its wallet, yet the currency question's reading and Yemen mark rest on it. The "no part" ruling covers phase C's comparisons, not phase B's placements or phase D's marks. This needs a ruling before the next subject. The entry says what the mark carries for a merchant in Yemen: a wallet in Saudi riyals.
-- **`follows` no longer separates the variation points by binding.** Once letters can be joined, 21 of 23 variation points take both the `A` and `B` rows (`notes-c.md`, problem 18). That is what the evidence shows: several variants at once, bound per market. But the rule table's letter rows now tell the build little that one sentence wouldn't.
+- **`follows` no longer separates the variation points by binding.** Once letters can be joined, 21 of 23 variation points take both the `A` and `B` rows ([`notes-c.md`](notes-c.md), problem 18). That is what the evidence shows: several variants at once, bound per market. But the rule table's letter rows now tell the build little that one sentence wouldn't.
 - **Whether WooCommerce's policy pages are terms** (finding 29) waits for a ruling.
 
 ### 12. What a subject costs
 
 **Corrected on 18 October 2026.** The first version of this section counted each API request once for every line its transcript writes it on.
 - **What went wrong.** A transcript writes a request's reply over several lines, one per block (thinking, text, each tool call), and each line repeats the request's whole usage. So the first count roughly doubled every figure.
-- **The fix.** `method/count_tokens.py` counts each request once.
-- **What it touched.** Every figure below. Budgets set later from the first count are history (`HISTORY.md`).
+- **The fix.** [`method/count_tokens.py`](../../../method/count_tokens.py) counts each request once.
+- **What it touched.** Every figure below. Budgets set later from the first count are history ([`HISTORY.md`](../../../HISTORY.md)).
 
 **The pilot's agents processed about 1.03 billion tokens,** by their own transcripts. Most of that is context re-read on each turn.
 
@@ -194,9 +194,9 @@ Each of these faults made an agent think something was missing, or readable, whe
 3. **Keep each agent's run short.** An agent re-reads its whole history on every turn, so cost grows with the length of the run. Some ran for 800 to 1,400 turns. Give agents smaller tasks with fresh contexts, and give the mechanical steps to scripts.
 4. **Set a budget per subject,** measured on the first one, and stop to review when a phase runs past it.
 5. **Match depth to risk.** Go deep where a decision is both expensive to change and uncertain, and run a light check where the references agree and Yemen's facts don't bear on it.
-6. **Take standing decisions early.** The founder's answer to the pilot's root decision may settle parts of later subjects before they run (`PLAN.md` section 5).
+6. **Take standing decisions early.** The founder's answer to the pilot's root decision may settle parts of later subjects before they run ([`PLAN.md`](../../../PLAN.md#5-the-gates) section 5).
 7. **Keep what worked:**
-   - the rulings made in the pilot (`PLAN.md` section 11), and the checks that enforce them;
+   - the rulings made in the pilot ([`PLAN.md`](../../../PLAN.md#11-changes) section 11), and the checks that enforce them;
    - the corpus search before any claim of absence, with the audit of what is still claimed missing;
    - Stage 1's `within` relation and faithfulness pass, before the next subject's phase D;
    - every Yemen fact an entry cites checked against its quotes before review;
@@ -204,7 +204,7 @@ Each of these faults made an agent think something was missing, or readable, whe
 
 ## To complete
 
-*25 October 2026: G1's question was answered on 18 October, and on 25 October the work was reset to the plan, with these proposals (`PLAN.md`, section 11). Of the decisions the pilot raised, Decision 1 was answered on 25 October, and its follow-ons on 26 October (`founder-decisions.tsv`).*
+*25 October 2026: G1's question was answered on 18 October, and on 25 October the work was reset to the plan, with these proposals ([`PLAN.md`](../../../PLAN.md#11-changes), section 11). Of the decisions the pilot raised, Decision 1 was answered on 25 October, and its follow-ons on 26 October ([`founder-decisions.tsv`](../../../founder-decisions.tsv)).*
 
-- **The independent review's verdict, after two re-checks:** the entry lets the founder decide (`review.md`, "Second re-check"). No must-fix finding is open.
+- **The independent review's verdict, after two re-checks:** the entry lets the founder decide ([`review.md`](review.md), "Second re-check"). No must-fix finding is open.
 - **G1:** whether the founder can decide from the entry, and the founder's choice to scale up, change the method, or re-frame.

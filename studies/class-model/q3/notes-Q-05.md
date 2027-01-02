@@ -1,6 +1,6 @@
 # Q3's check, batch Q-05: notes
 
-Rows: km:PAY-01 to km:PAY-07, km:SHP-01 to km:SHP-06, km:RET-01 to km:RET-03 (16). The check file is `check-Q-05.tsv`, beside this one.
+Rows: km:PAY-01 to km:PAY-07, km:SHP-01 to km:SHP-06, km:RET-01 to km:RET-03 (16). The check file is [`check-Q-05.tsv`](check-Q-05.tsv), beside this one.
 
 ## Count by result
 
@@ -40,7 +40,7 @@ All three are **not held**: no statement and no out-of-scope entry matched. Each
    - The matches were return reasons (SH-I-2096, in CM-RET-003), return-policy pages (CM-CNT-008), Salla Point's return-policy permission (SA-S-2655) and the platforms' own refund policies for their plans (not the merchant's).
    - Assumption: Shopify has a return-rules setting. This comes from general knowledge, not from the evidence; a capture would confirm or refute it.
 
-The pages that would settle each miss are named in the row's `what_would_settle_it`. The coordinator routes them by `PLAN.md`, section 6, "Evidence".
+The pages that would settle each miss are named in the row's `what_would_settle_it`. The coordinator routes them by [`PLAN.md`](../../../PLAN.md#6-the-rules-this-plan-adopts), section 6, "Evidence".
 
 ## Time bombs
 

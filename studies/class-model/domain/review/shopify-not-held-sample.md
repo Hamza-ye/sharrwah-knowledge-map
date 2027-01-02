@@ -2,9 +2,9 @@
 
 # Shopify "not held" sample: result
 
-I checked 50 of the 813 merged domain rows whose Shopify cell is `- | not held` while another platform holds the item. The rows are a sample the coordinator drew, stratified by file, with seed 20261215. The population is `shopify-not-held-population.tsv`, and the result is `shopify-not-held-sample.tsv`. The evidence is observed-sh at `b22c71ed10`: the admin GraphQL schema 2026-10 (`structures/shopify/admin-graphql-schema/2026-10/items.jsonl`), its `WebhookSubscriptionTopic` enum (236 values), and the help center (`structures/shopify/help-center/help.shopify.com@en-ar/md/en/`). Each row's locator and quote are in `sample-result.tsv`.
+I checked 50 of the 813 merged domain rows whose Shopify cell is `- | not held` while another platform holds the item. The rows are a sample the coordinator drew, stratified by file, with seed 20261215. The population is [`shopify-not-held-population.tsv`](shopify-not-held-population.tsv), and the result is [`shopify-not-held-sample.tsv`](shopify-not-held-sample.tsv). The evidence is observed-sh at [`b22c71ed10`](https://github.com/Hamza-ye/observed-sh/commit/b22c71ed1065dea228b12ab9a43aa02d9eabaae6): the admin GraphQL schema 2026-10 ([`structures/shopify/admin-graphql-schema/2026-10/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-graphql-schema/2026-10/items.jsonl)), its `WebhookSubscriptionTopic` enum (236 values), and the help center ([`structures/shopify/help-center/help.shopify.com@en-ar/md/en/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en)). Each row's locator and quote are in `sample-result.tsv`.
 
-Every classification is a reading by one reader. Nobody else has checked them, and `check_report.py` has not been run on the quotes.
+Every classification is a reading by one reader. Nobody else has checked them, and [`check_report.py`](../../../../method/check_report.py) has not been run on the quotes.
 
 ## Counts by class
 
@@ -99,7 +99,7 @@ A reading: the Shopify cells look as if they were filled mainly from the schema,
 This run's pace, from my own run:
 - I made about 33 tool calls for the 50 rows, roughly 0.7 per row. Searches were batched, and one help page often answered several rows. The VAT invoice pages answered 6 invoice rows.
 - The wall clock read 325 s from the first `date` to the last. That looks low for this amount of work, so treat the clock as unreliable and use the call count instead.
-- The context reached roughly 100k tokens. Counting cached re-reads across the calls, total input was probably 1.5 to 2.5M tokens. That figure is an estimate; `count_tokens.py` was not run.
+- The context reached roughly 100k tokens. Counting cached re-reads across the calls, total input was probably 1.5 to 2.5M tokens. That figure is an estimate; [`count_tokens.py`](../../../../method/count_tokens.py) was not run.
 
 Estimate for the remaining 763 rows (an assumption: the pace stays the same):
 - about 15 runs of 50 rows, or 8 runs of about 100 rows if each run gets one or two files, so the help pages are reused within a run;
@@ -109,7 +109,7 @@ Estimate for the remaining 763 rows (an assumption: the pace stays the same):
 
 Two more checks would add about 20%:
 - a second reader on the "held differently" and "unclear" rows;
-- `check_report.py` on the quotes.
+- [`check_report.py`](../../../../method/check_report.py) on the quotes.
 
 A cheaper first pass:
 - First, check only the rules and fields files (411 rows, half the population). They hold most of the "not Shopify's" rows and most of the misses.

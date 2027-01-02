@@ -48,8 +48,8 @@ One consequence of that later reading is kept. Item 17 says online buyers pay in
 
 All five are in the cited-sources run, before the stop:
 
-- **Item 2** (`nbyemen.com/creditCard_en.html`): a 404 page.
-- **Item 15** (`almahrahpost.com/news/14745`): the domain now shows an unrelated casino page.
+- **Item 2** ([`nbyemen.com/creditCard_en.html`](https://nbyemen.com/creditCard_en.html)): a 404 page.
+- **Item 15** ([`almahrahpost.com/news/14745`](https://almahrahpost.com/news/14745)): the domain now shows an unrelated casino page.
 - **Items 18, 19 and 20** (`almasdaronline.com` articles): bot-check pages, HTTP 403.
 
 ## How candidates were identified

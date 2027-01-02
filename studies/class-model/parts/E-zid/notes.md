@@ -1,7 +1,7 @@
 # E-zid: notes
 
 Domain E, Store presence and channels: Zid mapped onto the model of E-anchor and E-woocommerce. The part runs in two
-batches. Read through `class_slice.py` only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`,
+batches. Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`,
 `matches`, `key`, `search`, `caps` and `candidates`. Searches are in English and Arabic, singular and plural, with and
 without ال. Every placement below is a reading of the statements cited. Nothing outside the concern map is cited.
 
@@ -161,7 +161,7 @@ Cited only where the cell would otherwise be `none-held`, as B-zid and D-zid did
 
 ### Rulings
 
-None. Q1's unclear candidates cover Shopify, Salla and WooCommerce only (`matches`); Zid has none. `rulings.tsv` holds its
+None. Q1's unclear candidates cover Shopify, Salla and WooCommerce only (`matches`); Zid has none. [`rulings.tsv`](rulings.tsv) holds its
 header only.
 
 ### For batch 2 (areas POS and MKS)
@@ -181,7 +181,7 @@ header only.
 
 ## The coordinator's corrections after batch 1 (30 October)
 
-- **scope.tsv:** ZD-C-070, Zid's App Market, names D and E under `also`, since its categories are cited as `extension-point` for the capabilities they name in both; ZD-C-100 (custom fields) and ZD-C-106 (its SEO plan line) name E. If domain C also counts ZD-S-0963 as `core`, the merge flags it, and it counts once.
+- **[scope.tsv](../../scope.tsv):** ZD-C-070, Zid's App Market, names D and E under `also`, since its categories are cited as `extension-point` for the capabilities they name in both; ZD-C-100 (custom fields) and ZD-C-106 (its SEO plan line) name E. If domain C also counts ZD-S-0963 as `core`, the merge flags it, and it counts once.
 - **CM-CNT-009, URL redirects,** is new: `E-backfill-zid` writes its Shopify, Salla and WooCommerce cells after batch 2.
 
 
@@ -189,7 +189,7 @@ header only.
 
 Concerns: ZD-C-108, ZD-C-033, ZD-C-034 and ZD-C-050. Zid's cell is written for all 13 capabilities of the two areas
 (4 POS, 9 MKS): 9 cite statements, 4 are `none-held` (CM-POS-003, CM-POS-004, CM-MKS-002, CM-MKS-003). No capability
-added. Read through `class_slice.py` only (`model --areas POS,MKS`, `statements`, `gaps`, `key`, `candidates`,
+added. Read through [`class_slice.py`](../../../../method/class_slice.py) only (`model --areas POS,MKS`, `statements`, `gaps`, `key`, `candidates`,
 `search`, `caps`).
 
 ### How the concerns landed
@@ -319,11 +319,11 @@ All four joined existing capabilities; none made a new one; none moved.
 
 ### Rulings
 
-None: Q1's unclear candidates cover Shopify, Salla and WooCommerce only, so none holds a Zid concern. `rulings.tsv`
+None: Q1's unclear candidates cover Shopify, Salla and WooCommerce only, so none holds a Zid concern. [`rulings.tsv`](rulings.tsv)
 keeps its header only.
 
 ### The whole part's check
 
-`python3 -I method/check_class_part.py studies/class-model/parts/E-zid`: 0 problems, 14 flags for the reviewer
+[`python3 -I method/check_class_part.py studies/class-model/parts/E-zid`](../../../../method/check_class_part.py): 0 problems, 14 flags for the reviewer
 (14 landings, 41 cells, 136 evidence rows). No problem on batch 1's rows. The part still needs `E-backfill-zid` for
 CM-CNT-009's Shopify, Salla and WooCommerce cells.

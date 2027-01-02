@@ -1,10 +1,10 @@
 # SH-61: notes
 
-Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at `3cae5171c`. They come from `structures/shopify/editions-page-data/loaderData/items.jsonl`:
+Batch SH-61: 82 entries of Shopify's `editions-page-data`, read in observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They come from [`structures/shopify/editions-page-data/loaderData/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions-page-data/loaderData/items.jsonl):
 - line 8, Winter 2025's developer collections: Growth <developer> (12 cards, entries 1 to 12) and Tools <developer> (10, entries 13 to 22);
 - line 9, Summer 2025's collections: Sidekick (5, entries 23 to 27), Retail (11, 28 to 38), Checkout (11, 39 to 49), Global (19, 50 to 68) and Marketing (14, 69 to 82).
 
-I worked from the brief, the rules digest (`held/rules/editions-page-data.md`, section 6 included) and the last section of `review-H-rulings.md`. I read one batch's notes beyond the digest: `notes-SH-50.md`, its E3 only, to see what rule 19's "one with no maker named" covers (entry 71). Every placement rests on the card's own words, its section's title, its CTAs' addresses (in `reading`) and the cells. I read no shopify.dev, help or blog page.
+I worked from the brief, the rules digest ([`held/rules/editions-page-data.md`](../rules/editions-page-data.md#6-rules-added-since-the-digest-as-the-coordinator-kept-them), section 6 included) and the last section of [`review-H-rulings.md`](../review-H-rulings.md). I read one batch's notes beyond the digest: [`notes-SH-50.md`](notes-SH-50.md), its E3 only, to see what rule 19's "one with no maker named" covers (entry 71). Every placement rests on the card's own words, its section's title, its CTAs' addresses (in `reading`) and the cells. I read no shopify.dev, help or blog page.
 
 **The split with SH-60.** SH-60's last lines are Winter 2025's developer Extensions cards; this batch starts at the next collection, Growth. Its lines on the developer cards (API, pixels, GraphQL) were read for their patterns. SH-62 to SH-67, which may run beside this batch, weren't read.
 
@@ -25,7 +25,7 @@ I worked from the brief, the rules digest (`held/rules/editions-page-data.md`, s
 - **`new:Planet`** (SH-E-bf8da5d5, 'Carbon-neutral shipping in checkout'): the name SH-50 keeps (the digest's section 4), `own-service` on its maker statement SH-E-bc581483, scoped Plus ('Exclusive to Plus.').
   - The checkout it acts on takes no line (E81).
   - Its leads CM-LOY-008 (referral) and CM-SHP-019 (delivery option generators) aren't its thing.
-  - Nothing new to add to SH-50's description of it: no place of its own in this entry. Its only address is the App Store's `apps.shopify.com/planet`.
+  - Nothing new to add to SH-50's description of it: no place of its own in this entry. Its only address is the App Store's [`apps.shopify.com/planet`](https://apps.shopify.com/planet).
 
 ## The checker's lines, and what I decided
 

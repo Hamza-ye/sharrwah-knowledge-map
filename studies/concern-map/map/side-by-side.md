@@ -1,6 +1,6 @@
 # Q1 map, side by side
 
-Each match pairs concerns whose platforms' own terms clearly match (`matches.tsv`). Under each placement, each platform is quoted in its own words: the identifier it uses, an excerpt of its statement (cut at 160 characters where marked), the scope it holds for, and the citation. A gap shows its kind. Differences are left for the reader.
+Each match pairs concerns whose platforms' own terms clearly match ([`matches.tsv`](../matches.tsv)). Under each placement, each platform is quoted in its own words: the identifier it uses, an excerpt of its statement (cut at 160 characters where marked), the scope it holds for, and the citation. A gap shows its kind. Differences are left for the reader.
 
 ## M-001
 
@@ -32,7 +32,7 @@ Basis: SH-C-002 platform_terms "Shopify Contracting Party"; statement SH-S-0001 
   - `13. Shopify Contracting Party and Forum, table row "Asia Pacific"`: Shopify Commerce Singapore Pte. Ltd, a corporation formed under the laws of Singapore [scope: billing address in Asia Pacific (including Australia, New Zealand, China, Japan, and Singapore)] (SH-S-0005)
   - `13. Shopify Contracting Party and Forum, table row "All other jurisdictions"`: Shopify International Limited, a private company limited by shares incorporated in Ireland under registration number 560279 [scope: billing address in all other jurisdictions (including EMEA, Europe, the Middle East, Africa, South America, the Caribbean, and Mexico)] (SH-S-0007)
   - `Shopify's primary contracting entities`: Shopify International Limited: An Irish-registered entity contracting with merchants in Europe, the Middle East, and Africa (EMEA) and Latin America (LATAM). [scope: merchants in EMEA and LATAM] (SH-S-0241)
-  - and 4 more statements in `platforms/shopify/statements.tsv`
+  - and 4 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `سياسة الشروط والاستخدام – متجر تطبيقات سلة > المقدّمة`: ترحب منصة "سلّة" المملوكة لشركة تطبيق سلة لتقنية المعلومات (س.ت: 4031200589) (SA-S-0015)
   - `سياسة الانضمام إلى برنامج شركاء سلة > تمهيد`: ترحّب بكم منصة شركاء سلّة، التابعة لمنصة سلّة والمملوكة لشركة تطبيق سلّة لتقنية المعلومات، والمسجلة لدى وزارة التجارة في المملكة العربية السعودية بالسجل التجاري [cut] (SA-S-0016)
@@ -40,7 +40,7 @@ Basis: SH-C-002 platform_terms "Shopify Contracting Party"; statement SH-S-0001 
   - `الشروط والأحكام لاستخدام متجر الثيمات > المقدمة`: ترحب منصة «سلة» (المملوكة لشركة منصة سلة للاتصالات وتقنية المعلومات، سجل تجاري رقم: 7011845513) (SA-S-0018)
   - `اتفاقية استخدام برنامج التسويق بالعمولة > المقدمة`: تُرحّب منصة سلّة المملوكة لشركة منصة سلة للاتصالات وتقنية المعلومات (شركة شخص واحد) ذات السجل التجاري رقم: 4031200589 (SA-S-0019)
   - `footer`: جميع الحقوق محفوظة لشركة سلة القابضة © 2026 (SA-S-0020)
-  - and 5 more statements in `platforms/salla/statements.tsv`
+  - and 5 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `1. Who's Who: Woo Services`: Woo services include WooCommerce, WooPayments, WooCommerce Shipping, WooCommerce Tax, MailPoet, and other products or services available at WooCommerce.com. (WC-S-0458)
   - `1. Who's Who: Woo Services`: If you reside outside of the Designated Countries: WooCommerce, Inc. [scope: residents outside the Designated Countries] (WC-S-0459)
@@ -48,7 +48,7 @@ Basis: SH-C-002 platform_terms "Shopify Contracting Party"; statement SH-S-0001 
   - `1. Who's Who`: We refer to Automattic Inc., Aut O’Mattic A8C Ireland Ltd., WooCommerce, Inc., and WooCommerce Ireland Ltd. collectively as “Automattic,” “us,” or “we” througho [cut] (WC-S-0461)
   - `Terms of Service (opening)`: Please note that Woo-related products and services are intended for commercial use and you acknowledge that your use is that of a representative of a business ( [cut] (WC-S-0456)
   - `Terms of Service (opening)`: These Terms govern your access to and use of the software, applications, extensions, and other products and services we provide through or for WordPress.com, Wo [cut] (WC-S-0643)
-  - and 2 more statements in `platforms/woocommerce/statements.tsv`
+  - and 2 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### How it meets the rest
 
@@ -137,13 +137,13 @@ Basis: SH-C-068 platform_terms "read_financial_kyc_information"; statement SH-S-
 ### Who decides
 
 - **Shopify**
-  - `help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin`: Your business is evaluated when you first apply for Shopify Payments, and risk is continuously monitored throughout your use of the platform. (SH-S-0331)
-  - `help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin`: If a review identifies practices that create elevated risk or undermine customer trust, then your account might be declined, deactivated, or subject to restrict [cut] (SH-S-0332)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin`](https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin): Your business is evaluated when you first apply for Shopify Payments, and risk is continuously monitored throughout your use of the platform. (SH-S-0331)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin`](https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/acceptable-busin): If a review identifies practices that create elevated risk or undermine customer trust, then your account might be declined, deactivated, or subject to restrict [cut] (SH-S-0332)
   - `Review criteria, Transaction and operational patterns`: Historical patterns across any businesses that you operate. (SH-S-0337)
   - `Account holds after receiving orders`: However, if Shopify's banking partners require more information for your business, then your Shopify Payments account is put on hold until your details can be v [cut] (SH-S-0357)
   - `Part I, B. Verification and Underwriting`: The Payment Processors may hold funds in your Shopify Payments Account while awaiting the information requested above. (SH-S-0106)
   - `Part I, A. Onboarding, KYC and underwriting`: Before you can use the Payment Services, you need to pass our identity and KYC checks. [scope: EU / EEA and United Kingdom (Payment Facilitator Terms)] (SH-S-0132)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `business_certificate_management`: "label": "account setting management"}, {"id": 266864793, "name": "business_certificate_management", "label": "business certificate management"}, {"id": 1505040 [cut] (SA-S-2410)
   - `business_certificate_management`: "en": "account setting management"}}, {"id": 266864793, "key": "business_certificate_management", "name": {"ar": "شهادة توثيق منصة الأعمال", "en": "business cer [cut] (SA-S-2627)
@@ -151,7 +151,7 @@ Basis: SH-C-068 platform_terms "read_financial_kyc_information"; statement SH-S-
   - `wathq-v6`: {"position": 223, "name": "wathq-v6", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3184)
   - `sbc-registration`: {"position": 224, "name": "sbc-registration", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3185)
   - `ثانياً: نظرة عامة عن متجرك`: 🌍دولة المتجر حدد من أي دولة تسجل متجرك، لأن ذلك يحدد الوثائق الحكومية لتهيئة متجرك وفق أنظمتها. [scope: الإمارات (article: إنشاء متجر جديد خارج السعودية - الإمارات)] (SA-S-0141)
-  - and 5 more statements in `platforms/salla/statements.tsv`
+  - and 5 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `“Know your customer”`: Because the payments sector is heavily regulated, we must gather certain information from you before you’ll be able to use WooPayments. (WC-S-0516)
   - `How do I delete my WooPayments account?`: WooPayments accounts contain information that we must retain for tax and compliance purposes. (WC-S-0558)
@@ -174,7 +174,7 @@ Basis: SH-C-068 platform_terms "read_financial_kyc_information"; statement SH-S-
   - `read_financial_kyc_information`: The webhook topic for `finance_app_staff_member/update` events. Triggers when a staff's information has been updated. Requires the `read_financial_kyc_informati [cut] (SH-S-5993)
   - `read_financial_kyc_information`: The webhook topic for `finance_kyc_information/update` events. Occurs whenever shop's finance KYC information was updated Requires the `read_financial_kyc_infor [cut] (SH-S-5994)
   - `read_financial_kyc_information`: `read_financial_kyc_information` (SH-S-1122)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `1. ادخل بيانات مالك المتجر بدقة`: سترسل رسالة نصية من أبشر إلى رقم مالك المتجر الذي تم تسجيله في الخطوة السابقة. [scope: السعودية (article: توثيق متجرك الجديد في السعودية)] (SA-S-0132)
   - `توثيق متجرك في الإمارات`: يُعد توثيق المتجر من الخطوات الأخيرة لتجهيز متجرك على سلة للعمل في الإمارات، كما يتيح لك الانتقال إلى تفعيل المدفوعات الإلكترونية لعملائك. [scope: الإمارات (article: توثيق متجرك في الإمارات)] (SA-S-0137)
@@ -224,7 +224,7 @@ Basis: SH-C-009 platform_terms "Staff Accounts" | SH-C-010 platform_terms "Roles
   - `2.2 Staff Accounts`: Based on your Shopify pricing plan, you can create one or more staff accounts ("Staff Accounts") allowing other people to access the Account. (SH-S-0020)
   - `settings:organizations:accounts`: "eligibility":{"oneOf":[{"features":["hasOrgSettings"]},{"features":["rbacEnabled"]}]} (SH-S-5233)
   - `settings:organizations:accounts:create`: "eligibility":{"organizationPermissions":["INVITE_USERS"]} (SH-S-5240)
-  - and 19 more statements in `platforms/shopify/statements.tsv`
+  - and 19 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `زيادة عدد المستخدمين *برسوم إضافية`: "sub_features": [{"parent_code": "mothfo-almtgr", "title": "زيادة عدد المستخدمين *برسوم إضافية", "description": null, "icon": null, "icon_color": null, "icon_ba [cut] [scope: plan: سلة بلس] (SA-S-2078)
   - `إدارة الأدوار الوظيفية`: "extra_icons": null}, {"parent_code": "mothfo-almtgr", "title": "إدارة الأدوار الوظيفية", "description": null, "icon": null, "icon_color": null, "icon_backgroun [cut] [scope: plan: سلة بلس] (SA-S-2079)
@@ -232,7 +232,7 @@ Basis: SH-C-009 platform_terms "Staff Accounts" | SH-C-010 platform_terms "Roles
   - `users_browse`: "permissions": [{"id": 1714257133, "name": "users_browse", "label": "users browse"}, {"id": 806067182, "name": "users_management", "label": "users management"}, [cut] (SA-S-2426)
   - `users_management`: "label": "users browse"}, {"id": 806067182, "name": "users_management", "label": "users management"}, {"id": 231783151, "name": "roles_browse", "label": "roles  [cut] (SA-S-2427)
   - `roles_browse`: "label": "users management"}, {"id": 231783151, "name": "roles_browse", "label": "roles browse"}, {"id": 1606277608, "name": "roles_management", "label": "roles [cut] (SA-S-2428)
-  - and 3 more statements in `platforms/salla/statements.tsv`
+  - and 3 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `WooCommerce user roles`: To assign roles, go to Users > All Users in the WordPress admin, select a user, and choose a role from the Role dropdown. (WC-S-0884)
   - `WC_Install::get_core_capabilities`: * Get capabilities for WooCommerce - these are assigned to admin/shop manager during installation or reset. (WC-S-5415)
@@ -256,7 +256,7 @@ Basis: SH-C-009 platform_terms "Staff Accounts" | SH-C-010 platform_terms "Roles
   - `read_users`: \| `read_users`Shopify approval required \| `StaffMember` Shopify PlusThis type is available to finance embedded apps, and to apps installed on a store on the Sho [cut] (SH-S-6145)
   - `read_users`: `read_users` (SH-S-1146)
   - `ServerIntent create user`: "variables": {"action": "create", "type": "user" [scope: store ts15uk-ug] (SH-S-7244)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Employees`: "id": 841813, "name": "Employees", "key": "apiDetailFolder.841813", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSe [cut] (SA-S-1066)
 - **WooCommerce**
@@ -298,7 +298,7 @@ Basis: SH-C-012 platform_terms "MerchantAuditLog"; platform_terms "read_audit_ev
   - `export_logs_management`: "label": "whatsapp chat browse"}, {"id": 1895195893, "name": "export_logs_management", "label": "export logs management"}, {"id": 1121747958, "name": "custom_fi [cut] (SA-S-2423)
   - `audit_logs_management`: "en": "payments operations management"}}, {"id": 339762668, "key": "audit_logs_management", "name": {"ar": "سجل العمليات", "en": "audit logs management"}}, {"id [cut] (SA-S-2638)
   - `export_logs_management`: "en": "whatsapp chat browse"}}, {"id": 1895195893, "key": "export_logs_management", "name": {"ar": "سجل التصدير", "en": "export logs management"}}, {"id": 11217 [cut] (SA-S-2640)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -348,7 +348,7 @@ Basis: SH-C-013 platform_terms "General" | SA-C-002 platform_terms "General"; co
   - `تخصيص خيارات المتجر`: "title": "تخصيص خيارات المتجر", "description": "تحكم أكبر بخيارات متجرك من خلال:\r\n\r\nتخصيص الطلبات (حد أدنى، أوقات استقبال، تفعيل الكوبونات، إعادة الطلب)\r\n [cut] [scope: plan: سلة بلس] (SA-S-2097)
   - `store_setting_browse`: "permissions": [{"id": 1309137353, "name": "store_setting_browse", "label": "store setting browse"}, {"id": 468515018, "name": "store_setting_edit_basic_info",  [cut] (SA-S-2384)
   - `store_setting_edit_basic_info`: "label": "store setting browse"}, {"id": 468515018, "name": "store_setting_edit_basic_info", "label": "store setting edit basic info"}, {"id": 1976109003, "name [cut] (SA-S-2385)
-  - and 10 more statements in `platforms/salla/statements.tsv`
+  - and 10 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -386,7 +386,7 @@ Basis: SH-C-015 platform_terms "Plan"; platform_terms "Basic" | SA-C-004 platfor
   - `plus`: "path":"plus" (SH-S-5093)
   - `billing_plan`: "title": "Plan" (SH-S-1487)
   - `Plus`: "section":"Plus" (SH-S-1591)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Store plan`: {"position": 3, "kind": "link", "text": "Store plan", "href": "/plan"} (SA-S-1679)
 
@@ -399,7 +399,7 @@ Basis: SH-C-015 platform_terms "Plan"; platform_terms "Basic" | SA-C-004 platfor
   - `plus_inactive_account`: "eligibility":{"permissions":["MANAGE_PAYMENTS_SETTINGS"]} (SH-S-5092)
   - `plan.name basic`: "plan.name": "basic" [scope: store 2jiwxs-gr (trial), the admin's BillingPlan list] (SH-S-2076)
   - `merchant-checkout:subscribe:plans`: "eligibility":{"oneOf":[{"permissions":["BILLING_INVOICES_VIEW"]},{"permissions":["BILLING_CHARGES"]},{"permissions":["BILLING_PAYMENT_METHODS_VIEW"]}]} (SH-S-5070)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `إدارة الاشتراك في تطبيق سلة على iOS برصيد آيتونز`: "extra_icons": null}, {"parent_code": "adar-alhsab-oalmtgr", "title": "إدارة الاشتراك في تطبيق سلة على iOS برصيد آيتونز", "description": null, "icon": null, "ic [cut] [scope: plan: سلة بلس] (SA-S-2083)
   - `إمكانية تجميد الاشتراك السنوي حتى 30 يومًا`: "extra_icons": null}, {"parent_code": "adar-alhsab-oalmtgr", "title": "إمكانية تجميد الاشتراك السنوي حتى 30 يومًا", "description": null, "icon": null, "icon_col [cut] [scope: plan: سلة بلس] (SA-S-2085)
@@ -407,7 +407,7 @@ Basis: SH-C-015 platform_terms "Plan"; platform_terms "Basic" | SA-C-004 platfor
   - `enable-special-plan-purchase`: {"position": 434, "name": "enable-special-plan-purchase", "value": {"enabled": true, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3395)
   - `renew-price-by-slug`: {"position": 477, "name": "renew-price-by-slug", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3438)
   - `plan-free-trial`: {"position": 491, "name": "plan-free-trial", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3452)
-  - and 1 more statements in `platforms/salla/statements.tsv`
+  - and 1 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -459,7 +459,7 @@ Basis: SH-C-016 platform_terms "Billing"; platform_terms "Billing history" | SA-
   - `inactive-account-pay-bills:list`: "eligibility":{"permissions":["BILLING_SUBSCRIPTIONS","BILLING_PAYMENT_METHODS_VIEW","BILLING_INVOICES_VIEW"]} (SH-S-5075)
   - `inactive-account:profile`: "eligibility":{"betas":["7aca6635"],"oneOf":[{"organizationPermissions":["VIEW_BILLING"]},{"organizationPermissions":["MANAGE_BILLING"]}]} (SH-S-5076)
   - `inactive-account:profile:billing:profile:delete-payment-method`: "eligibility":{"organizationPermissions":["MANAGE_BILLING"]} (SH-S-5077)
-  - and 10 more statements in `platforms/shopify/statements.tsv`
+  - and 10 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `إضافة وسحب رصيد المتجر`: "sub_features": [{"parent_code": "mhfth-almtgr-oalfotr", "title": "إضافة وسحب رصيد المتجر", "description": null, "icon": null, "icon_color": null, "icon_backgro [cut] [scope: plan: سلة بلس] (SA-S-2062)
   - `إعدادات الفوترة`: "extra_icons": null}, {"parent_code": "mhfth-almtgr-oalfotr", "title": "إعدادات الفوترة", "description": null, "icon": null, "icon_color": null, "icon_backgroun [cut] [scope: plan: سلة بلس] (SA-S-2064)
@@ -467,7 +467,7 @@ Basis: SH-C-016 platform_terms "Billing"; platform_terms "Billing history" | SA-
   - `wallet_and_invoices_management`: "label": "shipping options management"}, {"id": 273807752, "name": "wallet_and_invoices_management", "label": "wallet and invoices management"}, {"id": 16482366 [cut] (SA-S-2393)
   - `store_setting_purchase_from_salla_store`: "en": "restore data management"}}, {"id": 1957673870, "key": "store_setting_purchase_from_salla_store", "name": {"ar": "الشراء من متجر سلة", "en": "store settin [cut] (SA-S-2608)
   - `wallet_and_invoices_management`: "en": "shipping options management"}}, {"id": 273807752, "key": "wallet_and_invoices_management", "name": {"ar": "المحفظة والفواتير", "en": "wallet and invoices [cut] (SA-S-2610)
-  - and 6 more statements in `platforms/salla/statements.tsv`
+  - and 6 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -547,7 +547,7 @@ Basis: SH-C-019 platform_terms "app_subscriptions/update"; platform_terms "Manag
   - `billing:ot-complete-auth:list`: "path":"charges/:appId/:chargeId/:chargeType/complete_payment_authentication" (SH-S-5063)
   - `billing:charge:approval:list`: "path":"charges/:appId/:chargeId/:chargeType/:chargeTypeUrl" (SH-S-5065)
   - `billing:managed-pricing:charge-approval`: "path":"charges/:appId/plans/:planHandle" (SH-S-5078)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Billing System Salla partners`: "id": "01KFDMDX1KTKJJP5AEX2H8JDZK", "title": "Billing System Salla partners", "target": "blank", "to": "https://salla.dev/tutorial/salla-partners-billing-system [cut] (SA-S-1174)
   - `App Subscriptions`: {"position": 24, "kind": "link", "text": "App Subscriptions", "href": "/subscriptions/apps", "parent": 23, "list": 8} (SA-S-1927)
@@ -565,7 +565,7 @@ Basis: SH-C-019 platform_terms "app_subscriptions/update"; platform_terms "Manag
   - `Shopify App Pricing, Important note`: All apps published on the Shopify App Store are required to use a Shopify provided billing solution and adhere to the terms and conditions of the [Shopify Partn [cut] (SH-S-0284)
   - `billing:charge:approval:list`: "eligibility":{"permissions":["BILLING_APPLICATION_CHARGES"]} (SH-S-5066)
   - `billing:charge:approval:add-payment-method`: "eligibility":{"clients":["web"]} (SH-S-5067)
-  - and 6 more statements in `platforms/shopify/statements.tsv`
+  - and 6 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `المادة (5) – العمولات والدفع`: تحتفظ منصة سلة بحقها في اقتطاع نسبة من قيمة الاشتراك مقابل خدمات الاستضافة والتكامل. (SA-S-0026)
   - `المادة (5) – العمولات والدفع`: تُصرف مستحقات المطورين بعد مرور فترة ضمان الجودة والاسترداد (عادة 15 يومًا). (SA-S-0027)
@@ -617,7 +617,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `product:bulk-import`: "path":"bulk/import" (SH-S-5011)
   - `products`: "path":"products" (SH-S-5015)
   - `product:try-media-gen`: "path":"try-media-gen" (SH-S-5025)
-  - and 3 more statements in `platforms/shopify/statements.tsv`
+  - and 3 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `ProductsNew`: {"position": 14, "kind": "link", "text": "ProductsNew", "href": "/products"} (SA-S-1690)
   - `Show “You may also like” section on product page`: "products/products.recommendations":"Show “You may also like” section on product page" (SA-S-1749)
@@ -625,7 +625,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `Show number of purchases`: "products/products.purchase_count":"Show number of purchases" (SA-S-1753)
   - `Product filter settings`: "products/filters":"Product filter settings" (SA-S-1756)
   - `Product sorting options`: "products/products.product_sorting":"Product sorting options" (SA-S-1759)
-  - and 13 more statements in `platforms/salla/statements.tsv`
+  - and 13 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `Products`: $this->label = __( 'Products', 'woocommerce' ); (WC-S-0002)
   - `Products > General`: '' => __( 'General', 'woocommerce' ), (WC-S-0012)
@@ -633,7 +633,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `Products > All Products`: 'all_items' => __( 'All Products', 'woocommerce' ), (WC-S-0050)
   - `Products > Add New`: 'add_new' => __( 'Add New', 'woocommerce' ), (WC-S-0051)
   - `Products > Categories`: 'menu_name' => _x( 'Categories', 'Admin menu name', 'woocommerce' ), (WC-S-0052)
-  - and 5 more statements in `platforms/woocommerce/statements.tsv`
+  - and 5 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who decides
 
@@ -644,7 +644,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `products`: "eligibility":{"permissions":["PRODUCTS"],"entitlements":["products"]} (SH-S-5016)
   - `products:imports`: "eligibility":{"permissions":["MANAGE_PRODUCTS"],"betas":["78e33675"]} (SH-S-5017)
   - `products:create`: "eligibility":{"permissions":["MANAGE_PRODUCTS"]} (SH-S-5018)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `عدد لا محدود من المنتجات`: "sub_features": [{"parent_code": "mzaya-asasy", "title": "عدد لا محدود من المنتجات", "description": null, "icon": null, "icon_color": null, "icon_background": n [cut] [scope: plan: سلة بلس] (SA-S-1949)
   - `إضافة كل أنواع المنتجات`: "extra_icons": null}, {"parent_code": "mzaya-asasy", "title": "إضافة كل أنواع المنتجات", "description": null, "icon": null, "icon_color": null, "icon_background [cut] [scope: plan: سلة بلس] (SA-S-1952)
@@ -652,7 +652,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `عرض المنتجات التي نفدت في نهاية الصفحة`: "extra_icons": null}, {"parent_code": "adar-almntgat", "title": "عرض المنتجات التي نفدت في نهاية الصفحة", "description": null, "icon": null, "icon_color": null, [cut] [scope: plan: سلة بلس] (SA-S-1978)
   - `عرض منتجات قد تعجبك في صفحة المنتج`: "extra_icons": null}, {"parent_code": "adar-almntgat", "title": "عرض منتجات قد تعجبك في صفحة المنتج", "description": null, "icon": null, "icon_color": null, "ic [cut] [scope: plan: سلة بلس] (SA-S-1979)
   - `إضافة كل أنواع المنتجات`: "extra_icons": null}, {"parent_code": "adar-almntgat", "title": "إضافة كل أنواع المنتجات", "description": null, "icon": null, "icon_color": null, "icon_backgrou [cut] [scope: plan: سلة بلس] (SA-S-1981)
-  - and 61 more statements in `platforms/salla/statements.tsv`
+  - and 61 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `product (post type)`: 'capability_type' => 'product', 'map_meta_cap' => true, (WC-S-5387)
 
@@ -673,7 +673,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `unauthenticated_read_product_listings`: * To read disclosures from a custom storefront, a Storefront API access token with the `unauthenticated_read_product_listings` and `unauthenticated_read_metaobj [cut] (SH-S-6154)
   - `unauthenticated_read_product_listings`: Make sure you have the correct [access scopes](https://shopify.dev/docs/api/usage/access-scopes#unauthenticated-access-scopes). The Storefront API requires the  [cut] (SH-S-6156)
   - `unauthenticated_read_product_listings`: * Your Headless channel or custom app has the `unauthenticated_read_product_listings`, `unauthenticated_read_customers` and `unauthenticated_write_checkouts` [a [cut] (SH-S-6152)
-  - and 7 more statements in `platforms/shopify/statements.tsv`
+  - and 7 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Products`: "id": 841792, "name": "Products", "key": "apiDetailFolder.841792", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSet [cut] (SA-S-1022)
   - `Product Tags`: "id": 841793, "name": "Product Tags", "key": "apiDetailFolder.841793", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayin [cut] (SA-S-1024)
@@ -681,7 +681,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `products`: {"id": 7, "slug": "products", "icon": "sicon-t-shirt", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_wri [cut] (SA-S-1552)
   - `product.created`: {"id": 439420598, "slug": "product.created", "url": "https://docs.salla.dev/doc-433805#product-webhook-events-model", "order": 0, "is_enabled": true, "name": {" [cut] (SA-S-1591)
   - `product.updated`: {"id": 1225523539, "slug": "product.updated", "url": "https://docs.salla.dev/doc-433805#product-webhook-events-model", "order": 0, "is_enabled": true, "name": { [cut] (SA-S-1592)
-  - and 22 more statements in `platforms/salla/statements.tsv`
+  - and 22 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `wc/v3 > product-attribute-terms`: 'product-attribute-terms' => 'WC_REST_Product_Attribute_Terms_Controller', (WC-S-0093)
   - `wc/v3 > product-attributes`: 'product-attributes' => 'WC_REST_Product_Attributes_Controller', (WC-S-0094)
@@ -689,7 +689,7 @@ Basis: SH-C-020 platform_terms "Products"; platform_terms "products/create"; inv
   - `wc/v3 > product-custom-fields`: 'product-custom-fields' => 'WC_REST_Product_Custom_Fields_Controller', (WC-S-0096)
   - `wc/v3 > product-tags`: 'product-tags' => 'WC_REST_Product_Tags_Controller', (WC-S-0099)
   - `wc/v3 > products`: 'products' => 'WC_REST_Products_Controller', (WC-S-0100)
-  - and 33 more statements in `platforms/woocommerce/statements.tsv`
+  - and 33 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Stated reason
 
@@ -718,7 +718,7 @@ Basis: SH-C-022 platform_terms "Inventory"; platform_terms "Inventory management
   - `Exclude products from inventory sync`: "products/sync_ignore_sku":"Exclude products from inventory sync" (SA-S-1758)
   - `Inventory management`: {"position": 27, "kind": "link", "text": "Inventory management", "href": "/products/quantities/bulk", "parent": 0, "list": 2} (SA-S-1797)
   - `Inventory audit`: {"position": 33, "kind": "link", "text": "Inventory audit", "href": "/products/quantities", "parent": 0, "list": 2} (SA-S-1803)
-  - and 3 more statements in `platforms/salla/statements.tsv`
+  - and 3 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Products > Inventory`: 'inventory' => __( 'Inventory', 'woocommerce' ), (WC-S-0013)
   - `Analytics > Stock`: 'title' => __( 'Stock', 'woocommerce' ), (WC-S-0074)
@@ -732,7 +732,7 @@ Basis: SH-C-022 platform_terms "Inventory"; platform_terms "Inventory management
   - `products:inventory:counts`: "eligibility":{"betas":["4d3efaac"],"permissions":["PRODUCTS"],"entitlements":["inventory.counts"]} (SH-S-5194)
   - `products:inventory:counts:list`: "eligibility":{"betas":["4d3efaac"],"entitlements":["inventory.counts"],"permissions":["PRODUCTS"]} (SH-S-5195)
   - `products:inventory:counts:create`: "eligibility":{"betas":["4d3efaac"],"permissions":["PRODUCTS","MANAGE_INVENTORY"],"entitlements":["inventory.counts"]} (SH-S-5196)
-  - and 12 more statements in `platforms/shopify/statements.tsv`
+  - and 12 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `تعديل الكميات`: "extra_icons": null}, {"parent_code": "adar-almntgat", "title": "تعديل الكميات", "description": null, "icon": null, "icon_color": null, "icon_background": null, [cut] [scope: plan: سلة بلس] (SA-S-1975)
   - `إدارة المخزون`: "extra_icons": null}, {"parent_code": "adar-almntgat", "title": "إدارة المخزون", "description": null, "icon": null, "icon_color": null, "icon_background": null, [cut] [scope: plan: سلة بلس] (SA-S-1976)
@@ -740,7 +740,7 @@ Basis: SH-C-022 platform_terms "Inventory"; platform_terms "Inventory management
   - `product_browse_quantity_logs`: "label": "product search"}, {"id": 1314842132, "name": "product_browse_quantity_logs", "label": "product browse quantity logs"}, {"id": 1641439138, "name": "pro [cut] (SA-S-2252)
   - `products_stock_management`: "label": "categories management"}, {"id": 1600568493, "name": "products_stock_management", "label": "products stock management"}, {"id": 692313006, "name": "imp [cut] (SA-S-2256)
   - `inventory_browse`: "label": "inventory transfer show"}, {"id": 1821209542, "name": "inventory_browse", "label": "inventory browse"}, {"id": 1047237319, "name": "inventory_manageme [cut] (SA-S-2307)
-  - and 14 more statements in `platforms/salla/statements.tsv`
+  - and 14 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `woocommerce_manage_stock`: 'id' => 'woocommerce_manage_stock', 'default' => 'yes', 'type' => 'checkbox', (WC-S-5400)
   - `woocommerce_hold_stock_minutes`: 'desc' => __( 'Hold stock (for unpaid orders) for x minutes. When this limit is reached, the pending order will be cancelled. Leave blank to disable.', 'woocomm [cut] (WC-S-5401)
@@ -761,7 +761,7 @@ Basis: SH-C-022 platform_terms "Inventory"; platform_terms "Inventory management
   - `read_inventory`: Requires `read_inventory` access scope or `read_products` access scope. (SH-S-6005)
   - `read_inventory`: Requires `read_inventory` access scope. (SH-S-6006)
   - `write_inventory`: "text": "write_inventory" (SH-S-0997)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Product Quantity`: "id": 841796, "name": "Product Quantity", "key": "apiDetailFolder.841796", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDispl [cut] (SA-S-1030)
   - `product.available`: {"id": 318898285, "slug": "product.available", "url": "https://docs.salla.dev/doc-433805#product-webhook-events-model", "order": 0, "is_enabled": true, "name":  [cut] (SA-S-1594)
@@ -797,7 +797,7 @@ Basis: SH-C-025 platform_terms "Gift cards" | SA-C-063 platform_terms "Gift card
   - `Gift cards`: "wallet/gift-card":"Gift cards" (SA-S-1767)
   - `Wallet & Cashback Notifications`: "wallet/notifications":"Wallet & Cashback Notifications" (SA-S-1768)
   - `Customer wallet`: {"position": 50, "kind": "link", "text": "Customer wallet", "href": "/marketing/customer_wallet", "parent": 0, "list": 3} (SA-S-1820)
-  - and 4 more statements in `platforms/salla/statements.tsv`
+  - and 4 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who decides
 
@@ -815,12 +815,12 @@ Basis: SH-C-025 platform_terms "Gift cards" | SA-C-063 platform_terms "Gift card
   - `manage_cashback_offers`: "label": "browse cashback offers"}, {"id": 64974077, "name": "manage_cashback_offers", "label": "manage cashback offers"}, {"id": 1571130366, "name": "delete_ca [cut] (SA-S-2366)
   - `delete_cashback_offers`: "label": "manage cashback offers"}, {"id": 1571130366, "name": "delete_cashback_offers", "label": "delete cashback offers"}, {"id": 326407111, "name": "coupon_d [cut] (SA-S-2367)
   - `browse_cashback_offers`: "en": "sweply management"}}, {"id": 837963260, "key": "browse_cashback_offers", "name": {"ar": "الاطلاع على عروض الكاش باك", "en": "browse cashback offers"}}, { [cut] (SA-S-2582)
-  - and 8 more statements in `platforms/salla/statements.tsv`
+  - and 8 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
 - **Shopify**
-  - `www.shopify.com/legal/terms-gift-cards`: Please note that you are legally responsible for all gift card or store credit issuance and management; Shopify merely provides software to assist with such act [cut] (SH-S-0676)
+  - [`www.shopify.com/legal/terms-gift-cards`](https://www.shopify.com/legal/terms-gift-cards): Please note that you are legally responsible for all gift card or store credit issuance and management; Shopify merely provides software to assist with such act [cut] (SH-S-0676)
   - `3. Compliance with Laws`: You are responsible for the handling of any amounts loaded on the Gift Card or offered as Store Credit in compliance with Applicable Laws, including, if require [cut] (SH-S-0677)
   - `4. Gift Card & Store Credit Terms and Issuance`: You will be responsible for supervising and managing all daily funds flow associated with Gift Cards and Store Credit (SH-S-0678)
 - **Salla**: gap (observation needed)
@@ -882,7 +882,7 @@ Basis: SH-C-029 platform_terms "Themes and templates"; platform_terms "read_them
   - `جدولة نشر النسخ`: "extra_icons": null}, {"parent_code": "tsmym-almtgr", "title": "جدولة نشر النسخ", "description": null, "icon": null, "icon_color": null, "icon_background": null [cut] [scope: plan: سلة بلس] (SA-S-2034)
   - `حماية محتوى المتجر`: "extra_icons": null}, {"parent_code": "tsmym-almtgr", "title": "حماية محتوى المتجر", "description": null, "icon": null, "icon_color": null, "icon_background": n [cut] [scope: plan: سلة بلس] (SA-S-2035)
   - `تصميم واجهة المتجر`: "sub_features": []}, {"title": "تصميم واجهة المتجر", "description": "ميّز متجرك الإلكتروني عبر اختيار أحد قوالب التصميم المتنوعة التي تمنح جمالية ومرونة وسهولة  [cut] [scope: plan: سلة بلس] (SA-S-2101)
-  - and 20 more statements in `platforms/salla/statements.tsv`
+  - and 20 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**: gap (searched, not found)
 
 ### Who is legally responsible
@@ -904,7 +904,7 @@ Basis: SH-C-029 platform_terms "Themes and templates"; platform_terms "read_them
   - `read_themes`: The webhook topic for `themes/publish` events. Occurs whenever a theme with the main or mobile (deprecated) role is published. Requires the `read_themes` scope. (SH-S-6137)
   - `read_themes`: The webhook topic for `themes/update` events. Occurs whenever a theme is updated. Does not occur when theme files are updated. Requires the `read_themes` scope. (SH-S-6138)
   - `write_script_tags`: Requires `write_script_tags` access scope. Also: Requires access to script tags. (SH-S-6291)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Layouts`: "id": 846214, "name": "Layouts", "key": "apiDetailFolder.846214", "shareSettings": {"directoryTreeDisplayStyle": "MODULE_TITLE", "folderContentsDisplayingSettin [cut] (SA-S-1120)
   - `Hooks`: "id": 8372592, "name": "Hooks", "key": "apiDetailFolder.8372592", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSett [cut] (SA-S-1121)
@@ -912,7 +912,7 @@ Basis: SH-C-029 platform_terms "Themes and templates"; platform_terms "read_them
   - `Product Pages`: "id": 849311, "name": "Product Pages", "key": "apiDetailFolder.849311", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayi [cut] (SA-S-1123)
   - `Customer Pages`: "id": 849314, "name": "Customer Pages", "key": "apiDetailFolder.849314", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplay [cut] (SA-S-1124)
   - `Blog Pages`: "id": 849315, "name": "Blog Pages", "key": "apiDetailFolder.849315", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingS [cut] (SA-S-1125)
-  - and 6 more statements in `platforms/salla/statements.tsv`
+  - and 6 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `wc/private`: $this->register_routes( 'private', 'wc/private' ); (WC-S-0082)
   - `wc/private > /patterns`: const IDENTIFIER = 'patterns'; (WC-S-0178)
@@ -947,7 +947,7 @@ Basis: SH-C-030 platform_terms "Blog posts"; platform_terms "Pages" | SH-C-031 p
   - `Blog homepage SEO`: "blog/blogs.homepage_title":"Blog homepage SEO" (SA-S-1705)
   - `@salla.sa/ui-merchant-blog`: {"id": 1733145423329, "name": "@salla.sa/ui-merchant-blog", "Prod": {}, "env": "prod", "path": "/marketing/blog", "position": 26} (SA-S-3555)
   - `Information pages`: {"position": 61, "kind": "link", "text": "Information pages", "href": "/channel/pages", "parent": 0, "list": 4} (SA-S-1831)
-  - and 4 more statements in `platforms/salla/statements.tsv`
+  - and 4 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who decides
 
@@ -958,7 +958,7 @@ Basis: SH-C-030 platform_terms "Blog posts"; platform_terms "Pages" | SH-C-031 p
   - `entitlements.storefront.enabled`: {"set": 0, "section": "entitlements", "key": "storefront", "value": {"enabled": true, "__typename": "StorefrontType"}} [scope: 2jiwxs-gr (trial); capture-advanced (Advanced App Development, development store); capture-client-store-vny2vy5w (Custom plan, development store); capture-gb-plus (Shopify Plus App Development, development store); capture-grow (Grow App Development, development store); capture-plus (Shopify Plus App Development, development store); capture-plus-dev (Shopify Plus App Development, development store); ctcbwa-r1 (trial); ctcbwa-r1 (Advanced); demo-fake-dev-store (Basic App Development, development store); fake-demo-sharrwah (trial); fake-demo-sharrwah (Advanced); ibx5bt-xy (trial); ts15uk-ug (trial); zyd38b-ze (trial)] (SH-S-5364)
   - `content:parent`: "eligibility":{"entitlements":["metaobjects.enabled"]} (SH-S-5120)
   - `menus:list`: "eligibility":{"entitlements":["storefront.enabled"],"permissions":["LINKS"]} (SH-S-5123)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `مدونة المتجر`: "extra_icons": null}, {"parent_code": "adoat-altsoyk", "title": "مدونة المتجر", "description": null, "icon": null, "icon_color": null, "icon_background": null,  [cut] [scope: plan: سلة بلس] (SA-S-2011)
   - `blog_browse`: {"id": 1830458757, "name": "المدونة", "label": "المدونة", "permissions": [{"id": 308885434, "name": "blog_browse", "label": "blog browse"}, {"id": 1815500475, " [cut] (SA-S-2345)
@@ -966,7 +966,7 @@ Basis: SH-C-030 platform_terms "Blog posts"; platform_terms "Pages" | SH-C-031 p
   - `blog_browse`: "permissions": [{"id": 308885434, "key": "blog_browse", "name": {"ar": "الاطلاع على المدونة", "en": "blog browse"}}, {"id": 1815500475, "key": "blog_management" [cut] (SA-S-2562)
   - `blog_management`: "en": "blog browse"}}, {"id": 1815500475, "key": "blog_management", "name": {"ar": "إدارة المدونة", "en": "blog management"}}], "position": 8} (SA-S-2563)
   - `store-blog`: {"position": 428, "name": "store-blog", "value": {"enabled": false, "released": false, "type": "app", "app_id": "870050397", "plans": ["special", "pro", "plus"] [cut] [scope: plans: special, pro, plus] (SA-S-3389)
-  - and 13 more statements in `platforms/salla/statements.tsv`
+  - and 13 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -982,7 +982,7 @@ Basis: SH-C-030 platform_terms "Blog posts"; platform_terms "Pages" | SH-C-031 p
   - `read_online_store_pages`: All triggers require one of the `read_content` or `read_online_store_pages` access scopes. Those triggers that require additional scopes are documented where re [cut] (SH-S-6062)
   - `unauthenticated_read_content`: Requires `unauthenticated_read_content` access scope. (SH-S-6148)
   - `write_content`: Requires Any of `write_content`, `write_online_store_pages` access scopes. (SH-S-6178)
-  - and 9 more statements in `platforms/shopify/statements.tsv`
+  - and 9 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Custom URLs`: "id": 2108762, "name": "Custom URLs", "key": "apiDetailFolder.2108762", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayi [cut] (SA-S-1069)
 
@@ -1023,7 +1023,7 @@ Basis: SH-C-032 platform_terms "Languages"; platform_terms "read_translations" |
   - `languages_management`: "label": "size guides management"}, {"id": 165693067, "name": "languages_management", "label": "languages management"}, {"id": 1540187540, "name": "landing_page [cut] (SA-S-2396)
   - `languages_management`: "en": "size guides management"}}, {"id": 165693067, "key": "languages_management", "name": {"ar": "إعدادات اللغات", "en": "languages management"}}, {"id": 15401 [cut] (SA-S-2613)
   - `languages`: {"position": 12, "name": "languages", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature", "de [cut] [scope: plans: plus, pro, special] (SA-S-2973)
-  - and 1 more statements in `platforms/salla/statements.tsv`
+  - and 1 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -1039,7 +1039,7 @@ Basis: SH-C-032 platform_terms "Languages"; platform_terms "read_translations" |
   - `read_locales`: Requires `read_locales` access scope or `read_markets_home` access scope. (SH-S-6023)
   - `read_translations`: Requires `read_translations` access scope. (SH-S-6140)
   - `read_translations`: * Your app has the `read_translations` [access scope](https://shopify.dev/docs/api/usage/access-scopes#read_translations), and the read scope for each resource  [cut] (SH-S-6141)
-  - and 6 more statements in `platforms/shopify/statements.tsv`
+  - and 6 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Multi-Language Support`: {"position": 9, "pointer": "/9", "depth": 0, "parent": null, "type": "doc", "id": 421122, "name": "Multi-Language Support", "key": "doc.421122", "parentId": 841 [cut] (SA-S-1010)
   - `Languages`: "id": 841811, "name": "Languages", "key": "apiDetailFolder.841811", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSe [cut] (SA-S-1065)
@@ -1079,7 +1079,7 @@ Basis: SH-C-033 platform_terms "Domains"; inventory SH-I-1002 "Transfer domain t
   - `domains:buy`: "eligibility":{"entitlements":["sellsOnShopifyPlatforms","customDomains"]} (SH-S-5156)
   - `2.9 Domain Names`: Upon purchasing a domain name through Shopify, domain registration will be preset to automatically renew each year so long as your Shopify Account remains activ [cut] (SH-S-0029)
   - `entitlements.customDomains`: {"set": 0, "section": "entitlements", "key": "customDomains", "value": true} [scope: 2jiwxs-gr (trial); capture-advanced (Advanced App Development, development store); capture-client-store-vny2vy5w (Custom plan, development store); capture-gb-plus (Shopify Plus App Development, development store); capture-grow (Grow App Development, development store); capture-plus (Shopify Plus App Development, development store); capture-plus-dev (Shopify Plus App Development, development store); ctcbwa-r1 (trial); ctcbwa-r1 (Advanced); demo-fake-dev-store (Basic App Development, development store); fake-demo-sharrwah (trial); fake-demo-sharrwah (Advanced); ibx5bt-xy (trial); ts15uk-ug (trial); zyd38b-ze (trial)] (SH-S-5700)
-  - and 3 more statements in `platforms/shopify/statements.tsv`
+  - and 3 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `دومين سلة الافتراضي`: "sub_features": [{"parent_code": "domyn-almtgr", "title": "دومين سلة الافتراضي", "description": null, "icon": null, "icon_color": null, "icon_background": null, [cut] [scope: plan: سلة بلس] (SA-S-2037)
   - `شهادة SSL مجانية`: "extra_icons": null}, {"parent_code": "domyn-almtgr", "title": "شهادة SSL مجانية", "description": null, "icon": null, "icon_color": null, "icon_background": nul [cut] [scope: plan: سلة بلس] (SA-S-2038)
@@ -1087,7 +1087,7 @@ Basis: SH-C-033 platform_terms "Domains"; inventory SH-I-1002 "Transfer domain t
   - `نقل أو ربط دومين من طرف ثالث`: "extra_icons": null}, {"parent_code": "domyn-almtgr", "title": "نقل أو ربط دومين من طرف ثالث", "description": null, "icon": null, "icon_color": null, "icon_back [cut] [scope: plan: سلة بلس] (SA-S-2040)
   - `إدارة إعدادات DNS`: "extra_icons": null}, {"parent_code": "domyn-almtgr", "title": "إدارة إعدادات DNS", "description": null, "icon": null, "icon_color": null, "icon_background": nu [cut] [scope: plan: سلة بلس] (SA-S-2041)
   - `حجز اسم دومين (رابط) مُخصص لموقع متجرك`: "sub_features": []}, {"title": "حجز اسم دومين (رابط) مُخصص لموقع متجرك", "description": "سهّل على عملائك الوصول لمتجرك عبر حجز نطاق (دومين) خاص بك مثل:\r\nwww.m [cut] [scope: plan: سلة بلس] (SA-S-2104)
-  - and 4 more statements in `platforms/salla/statements.tsv`
+  - and 4 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -1148,7 +1148,7 @@ Basis: SH-C-039 platform_terms "Customers"; platform_terms "customers/create" | 
   - `customer-payment-methods:show`: "eligibility":{"clients":["native"]} (SH-S-5145)
   - `customer:merge`: "eligibility":{"permissions":["MERGE_CUSTOMERS"]} (SH-S-5146)
   - `read_customer_merge`: Requires The user must have `read_customer_merge` permissions. (SH-S-5962)
-  - and 7 more statements in `platforms/shopify/statements.tsv`
+  - and 7 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `فرز العملاء`: "sub_features": [{"parent_code": "alaamlaaa", "title": "فرز العملاء", "description": null, "icon": null, "icon_color": null, "icon_background": null, "extra_ico [cut] [scope: plan: سلة بلس] (SA-S-2055)
   - `حظر العميل`: "extra_icons": null}, {"parent_code": "alaamlaaa", "title": "حظر العميل", "description": null, "icon": null, "icon_color": null, "icon_background": null, "extra [cut] [scope: plan: سلة بلس] (SA-S-2056)
@@ -1156,7 +1156,7 @@ Basis: SH-C-039 platform_terms "Customers"; platform_terms "customers/create" | 
   - `تعديل معلومات العميل`: "extra_icons": null}, {"parent_code": "alaamlaaa", "title": "تعديل معلومات العميل", "description": null, "icon": null, "icon_color": null, "icon_background": nu [cut] [scope: plan: سلة بلس] (SA-S-2058)
   - `كشف العملاء غير الجادين`: "extra_icons": null}, {"parent_code": "alaamlaaa", "title": "كشف العملاء غير الجادين", "description": null, "icon": null, "icon_color": null, "icon_background": [cut] [scope: plan: سلة بلس] (SA-S-2060)
   - `إدارة مجموعة عملاء كدفعة واحدة`: "extra_icons": null}, {"parent_code": "alaamlaaa", "title": "إدارة مجموعة عملاء كدفعة واحدة", "description": null, "icon": null, "icon_color": null, "icon_backg [cut] [scope: plan: سلة برو] (SA-S-2118)
-  - and 20 more statements in `platforms/salla/statements.tsv`
+  - and 20 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Accounts and Privacy Settings`: Use these settings to enable or disable guest checkout, control customer account creation, decide how your store retains or removes personal data, and set your  [cut] (WC-S-0881)
   - `woocommerce_enable_guest_checkout`: 'desc' => __( 'Enable guest checkout (recommended)', 'woocommerce' ), (WC-S-0928)
@@ -1178,7 +1178,7 @@ Basis: SH-C-039 platform_terms "Customers"; platform_terms "customers/create" | 
   - `customer_read_customers`: Metafield writes require `customer_read_customers` and `customer_write_customers` [access scopes](https://shopify.dev/docs/apps/build/cli-for-apps/app-configura [cut] (SH-S-5916)
   - `customer_write_customers`: Requires `customer_write_customers` access scope or `customer_write_companies` access scope. (SH-S-5926)
   - `customer_write_customers`: Requires `customer_write_customers` access scope. (SH-S-5927)
-  - and 37 more statements in `platforms/shopify/statements.tsv`
+  - and 37 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Customers`: "id": 841780, "name": "Customers", "key": "apiDetailFolder.841780", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSe [cut] (SA-S-1032)
   - `customers`: {"id": 1, "slug": "customers", "icon": "sicon-users", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_writ [cut] (SA-S-1546)
@@ -1191,7 +1191,7 @@ Basis: SH-C-039 platform_terms "Customers"; platform_terms "customers/create" | 
   - `wc/store/v1 > /cart/update-customer`: const IDENTIFIER = 'cart-update-customer'; (WC-S-0161)
   - `wc-analytics > customers (Customers)`: 'Automattic\WooCommerce\Admin\API\Customers', (WC-S-0223)
   - `wc-analytics > reports/customers (Reports/Customers/Controller)`: 'Automattic\WooCommerce\Admin\API\Reports\Customers\Controller', (WC-S-0244)
-  - and 5 more statements in `platforms/woocommerce/statements.tsv`
+  - and 5 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -1270,7 +1270,7 @@ Basis: SH-C-044 platform_terms "B2B"; platform_terms "Companies" | WC-C-103 plat
   - `companyLocation:create`: "eligibility":{"oneOf":[{"entitlements":["markets.b2b.enabled"],"permissions":["CREATE_AND_EDIT_COMPANIES"]},{"features":["b2bEnabled"],"permissions":["CREATE_A [cut] (SH-S-5117)
   - `companyLocation:storeCreditTransactionHistory`: "eligibility":{"permissions":["VIEW_COMPANY_STORE_CREDIT_ACCOUNT_TRANSACTIONS"]} (SH-S-5118)
   - `help.shopify.com/en/manual/b2b/getting-started.md`: Before you start using Shopify B2B, you need to decide whether to create a blended store for both B2B and D2C customers and orders, or a dedicated B2B-only stor [cut] (SH-S-0740)
-  - and 11 more statements in `platforms/shopify/statements.tsv`
+  - and 11 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `Remove the gateway entirely`: If you only need to stop accepting purchase orders, disable the gateway in its settings instead. [scope: WooCommerce Purchase Order Gateway] (WC-S-5471 WC-S-5472)
 
@@ -1288,7 +1288,7 @@ Basis: SH-C-044 platform_terms "B2B"; platform_terms "Companies" | WC-C-103 plat
   - `read_companies`: Requires `read_customers` access scope or `read_companies` access scope. Also: The shop must have access to B2B. Some operations may require additional plan cap [cut] (SH-S-5949)
   - `read_companies`: **Requires `read_companies` access scope.:** (SH-S-5950)
   - `read_companies`: All triggers require the `read_companies` access scope. Those triggers that require additional scopes are documented where relevant. Deprecated triggers are lis [cut] (SH-S-5951)
-  - and 4 more statements in `platforms/shopify/statements.tsv`
+  - and 4 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `_po_number`: The purchase order number is stored on the order in the _po_number meta key. [scope: WooCommerce Purchase Order Gateway (version 1.5.12)] (WC-S-5473 WC-S-5472)
 
@@ -1325,7 +1325,7 @@ Basis: SH-C-046 platform_terms "Cart"; platform_terms "carts/create" | SH-C-047 
   - `4. Your Responsibilities`: You agree to use Shopify Checkout for any sales associated with your online store. (SH-S-0015)
   - `1. Account Terms`: You agree not to work around, bypass, or circumvent any of the technical limitations of the Services, including to process orders outside Shopify's Checkout (SH-S-0016)
   - `2. Using the Shopify API`: not, except with Shopify’s express written authorization, (i) use an alternative to Shopify Checkout for checkout or payment processing for Shopify Merchants (SH-S-0216)
-  - and 4 more statements in `platforms/shopify/statements.tsv`
+  - and 4 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `store-checkout`: {"position": 151, "name": "store-checkout", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3112)
   - `guest-checkout`: {"position": 152, "name": "guest-checkout", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3113)
@@ -1351,7 +1351,7 @@ Basis: SH-C-046 platform_terms "Cart"; platform_terms "carts/create" | SH-C-047 
   - `carts/update`: "value": "carts/update" (SH-S-1160)
   - `read_orders`: The webhook topic for `carts/create` events. Occurs when a cart is created in the online store. Other types of carts aren't supported. For example, the webhook  [cut] (SH-S-6066)
   - `read_orders`: The webhook topic for `carts/update` events. Occurs when a cart is updated in the online store. Other types of carts aren't supported. For example, the webhook  [cut] (SH-S-6067)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Cart`: "id": 8189800, "name": "Cart", "key": "apiDetailFolder.8189800", "shareSettings": {"directoryTreeDisplayStyle": "MODULE_TITLE", "folderContentsDisplayingSetting [cut] (SA-S-1080)
   - `Cart Items`: "id": 8189801, "name": "Cart Items", "key": "apiDetailFolder.8189801", "shareSettings": {"directoryTreeDisplayStyle": "MODULE_TITLE", "folderContentsDisplayingS [cut] (SA-S-1081)
@@ -1363,7 +1363,7 @@ Basis: SH-C-046 platform_terms "Cart"; platform_terms "carts/create" | SH-C-047 
   - `wc/store/v1 > /cart/items/(?P<key>[\w-]{32})`: const IDENTIFIER = 'cart-items-by-key'; (WC-S-0156)
   - `wc/store/v1 > /cart/remove-item`: const IDENTIFIER = 'cart-remove-item'; (WC-S-0158)
   - `wc/store/v1 > /cart/update-item`: const IDENTIFIER = 'cart-update-item'; (WC-S-0160)
-  - and 2 more statements in `platforms/woocommerce/statements.tsv`
+  - and 2 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -1415,7 +1415,7 @@ Basis: SH-C-049 inventory SH-I-2421 "Shopify Checkout Extensibility"; platform_t
   - `ExtendSchema`: final class ExtendSchema { (WC-S-0453)
   - `woocommerce_register_additional_checkout_field`: function woocommerce_register_additional_checkout_field( $options ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionDoubleUnderscore,PHP [cut] (WC-S-0454)
   - `Extending the Store API`: [Extending the Store API](https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/docs/apis/store-api/extending-store-api/README.md) (WC-S-0773)
-  - and 27 more statements in `platforms/woocommerce/statements.tsv`
+  - and 27 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -1438,7 +1438,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `Orders`: "text": "Orders" (SH-S-1507)
   - `Order`: "label": "Order" (SH-S-0929)
   - `order:edit`: "section":"Orders","path":":orderId/edit","title":{"value":"Edit order"} (SH-S-7095)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Orders`: {"position": 15, "kind": "link", "text": "Orders", "href": "/orders"} (SA-S-1691)
   - `Customer notes`: "orders/customer-notes":"Customer notes" (SA-S-1744)
@@ -1446,7 +1446,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `Order editing`: "orders/edit-policy":"Order editing" (SA-S-1747)
   - `All orders`: {"position": 2, "kind": "link", "text": "All orders", "href": "/orders", "parent": 0, "list": 1} (SA-S-1772)
   - `Order settings`: {"position": 4, "kind": "link", "text": "Order settings", "href": "/?settings=%2Forders", "parent": 0, "list": 1} (SA-S-1774)
-  - and 9 more statements in `platforms/salla/statements.tsv`
+  - and 9 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `WooCommerce > Orders`: 'menu_name' => _x( 'Orders', 'Admin menu name', 'woocommerce' ), (WC-S-0041)
 
@@ -1466,7 +1466,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `تعديل الطلب`: "extra_icons": null}, {"parent_code": "adar-altlbat", "title": "تعديل الطلب", "description": null, "icon": null, "icon_color": null, "icon_background": null, "e [cut] [scope: plan: سلة بلس] (SA-S-1990)
   - `تتبع الطلب عبر محفظة أبل (Apple Wallet)`: "extra_icons": null}, {"parent_code": "adar-altlbat", "title": "تتبع الطلب عبر محفظة أبل (Apple Wallet)", "description": null, "icon": null, "icon_color": null, [cut] [scope: plan: سلة بلس] (SA-S-1995)
   - `إدارة مجموعة طلبات كدفعة واحدة`: "extra_icons": null}, {"parent_code": "adar-altlbat", "title": "إدارة مجموعة طلبات كدفعة واحدة", "description": null, "icon": null, "icon_color": null, "icon_ba [cut] [scope: plan: سلة بلس] (SA-S-1996)
-  - and 72 more statements in `platforms/salla/statements.tsv`
+  - and 72 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `shop_order (post type)`: 'capability_type' => 'shop_order', 'map_meta_cap' => true, (WC-S-5406)
   - `woocommerce (admin menu)`: add_menu_page( __( 'WooCommerce', 'woocommerce' ), __( 'WooCommerce', 'woocommerce' ), 'edit_others_shop_orders', 'woocommerce', null, $woocommerce_icon, '55.5' [cut] (WC-S-0039)
@@ -1488,7 +1488,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `customer_read_orders`: In your app’s `shopify.app.toml` file, include the `customer_read_orders` and `customer_read_customers` access scopes to display a customer’s information using  [cut] (SH-S-5923)
   - `read_all_orders`: \| `read_all_orders`Shopify approval required \| All relevant [orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) rather than the default wi [cut] (SH-S-5929)
   - `read_all_orders`: * You need to [request](https://shopify.dev/docs/api/usage/access-scopes#orders-permissions) the `read_all_orders` access scope. You will need this for your ext [cut] (SH-S-5930)
-  - and 24 more statements in `platforms/shopify/statements.tsv`
+  - and 24 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Orders`: "id": 841785, "name": "Orders", "key": "apiDetailFolder.841785", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSetti [cut] (SA-S-1016)
   - `Order Histories`: "id": 841790, "name": "Order Histories", "key": "apiDetailFolder.841790", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDispla [cut] (SA-S-1018)
@@ -1496,7 +1496,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `orders`: {"id": 2, "slug": "orders", "icon": "sicon-box", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_write", " [cut] (SA-S-1547)
   - `order.coupon.updated`: {"id": 257821489, "slug": "order.coupon.updated", "url": "https://docs.salla.dev/doc-433804#orders-webhook-events-model", "order": 0, "is_enabled": true, "name" [cut] (SA-S-1573)
   - `order.shipping.address.updated`: {"id": 1731593753, "slug": "order.shipping.address.updated", "url": "https://docs.salla.dev/doc-433804#orders-webhook-events-model", "order": 0, "is_enabled": t [cut] (SA-S-1574)
-  - and 23 more statements in `platforms/salla/statements.tsv`
+  - and 23 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `wc/v3 > network-orders`: 'network-orders' => 'WC_REST_Network_Orders_Controller', (WC-S-0089)
   - `wc/v3 > order-notes`: 'order-notes' => 'WC_REST_Order_Notes_Controller', (WC-S-0090)
@@ -1504,7 +1504,7 @@ Basis: SH-C-054 platform_terms "Orders"; platform_terms "orders/create"; invento
   - `wc/v4 > order-notes`: 'order-notes' => OrderNotesController::class, (WC-S-0134)
   - `wc/v4 > orders`: 'orders' => OrdersController::class, (WC-S-0137)
   - `wc/store/v1 > /order/(?P<id>[\d]+)`: const IDENTIFIER = 'order'; (WC-S-0164)
-  - and 8 more statements in `platforms/woocommerce/statements.tsv`
+  - and 8 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -1567,7 +1567,7 @@ Basis: SH-C-057 platform_terms "refunds/create"; platform_terms "Refund" | SH-C-
   - `read_marketplace_returns`: **Requires one of the `read_returns` or `read_marketplace_returns` access scopes.:** (SH-S-6039)
   - `read_marketplace_returns`: All triggers require one of the `read_returns` or `read_marketplace_returns` access scopes. Those triggers that require additional scopes are documented where r [cut] (SH-S-6040)
   - `read_returns`: Requires `read_order_edits` access scope or `read_returns` access scope. (SH-S-6063)
-  - and 9 more statements in `platforms/shopify/statements.tsv`
+  - and 9 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `order.shipment.return.cancelled`: {"id": 809174908, "slug": "order.shipment.return.cancelled", "url": "https://docs.salla.dev/doc-433804#order-shipment-cancelled-webhook-event-model", "order": 0 [cut] (SA-S-1575)
   - `order.shipment.return.created`: {"id": 488637663, "slug": "order.shipment.return.created", "url": "https://docs.salla.dev/doc-433804#order-shipments-webhook-events-model", "order": 0, "is_enab [cut] (SA-S-1576)
@@ -1603,7 +1603,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `Build options`: There are five types of payments extensions: (SH-S-0445)
   - `Payments Apps API`: "label": "Payments Apps API" (SH-S-0813)
   - `payments:settings:third-party-providers:list`: "section":"Payments","title":{"value":"Third-party payment providers"} (SH-S-7114)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `أولاً: طريقة الوصول لصفحة طرق الدفع`: بوابات الدفع الأخرى (ميسر - هايبر باي) (SA-S-0069)
   - `gateway_settings.tutorial_alert_text`: ستُحصَّل مدفوعاتك عبر {{name}} بدلًا من مدفوعات سلة. لمعرفة المزيد، (SA-S-0099)
@@ -1614,7 +1614,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `Types of payment gateway: Form based`: This is where the user must click a button on a form that then redirects them to the payment processor on the gateway's own website. [scope: gateway type: Form based] (WC-S-0624)
   - `WooCommerce Payment Gateway API`: Payment gateways in WooCommerce are class based and can be added through traditional plugins. (WC-S-0623)
   - `Creating a basic payment gateway`: Payment gateways should be created as additional plugins that hook into WooCommerce. (WC-S-0627)
-  - and 12 more statements in `platforms/woocommerce/statements.tsv`
+  - and 12 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who decides
 
@@ -1625,7 +1625,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `help.shopify.com/en/manual/payments/third-party-providers/payment-gateway-availa`: When setting up payments on your Shopify store, select payment gateways and providers that are compatible and available in your region. (SH-S-0584)
   - `Stripe availability in Shopify Payments regions`: then standalone Stripe isn't available as an alternative. [scope: Shopify Payments regions] (SH-S-0384)
   - `help.shopify.com/en/manual/payments/getting-paid.md`: These providers might charge extra fees and enforce rules about what products you can sell using their service. (SH-S-0309)
-  - and 7 more statements in `platforms/shopify/statements.tsv`
+  - and 7 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `bayan-pay`: {"position": 146, "name": "bayan-pay", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3107)
   - `pay-tabs`: {"position": 150, "name": "pay-tabs", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3111)
@@ -1633,7 +1633,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `hyperpay`: {"position": 169, "name": "hyperpay", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3130)
   - `moyasar`: {"position": 170, "name": "moyasar", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3131)
   - `knet`: {"position": 171, "name": "knet", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3132)
-  - and 9 more statements in `platforms/salla/statements.tsv`
+  - and 9 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `8. j. Ecommerce Services: Third-Party Services`: You may decide to use third-party services, like Stripe or PayPal to collect payment or EasyPost to manage shipping. Please note that WooPayments is powered by  [cut] (WC-S-0651)
   - `8. j. Ecommerce Services: Third-Party Services`: You may decide to use third-party services, like Stripe or PayPal to collect payment or EasyPost to manage shipping. Please note that WooPayments is powered by  [cut] (WC-S-0651)
@@ -1665,7 +1665,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `write_payment_gateways`: Requires `write_payment_gateways` access scope. (SH-S-6261)
   - `write_payment_gateways`: The `write_payment_gateways` and `write_payment_sessions` [access scopes](https://shopify.dev/docs/api/usage/access-scopes#authenticated-access-scopes) are auto [cut] (SH-S-6262)
   - `write_payment_gateways`: The `write_payment_gateways` and `write_payment_sessions` [access scopes](https://shopify.dev/docs/api/usage/access-scopes#authenticated-access-scopes) are auto [cut] (SH-S-6263)
-  - and 7 more statements in `platforms/shopify/statements.tsv`
+  - and 7 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `gateway_settings.credentials_desc`: يمكنك الحصول على البيانات التالية من حسابك في بوابة الدفع، ثم نسخها وإضافتها في الحقول المخصصة. انتقل إلى (SA-S-0205)
 - **WooCommerce**
@@ -1675,7 +1675,7 @@ Basis: SH-C-062 platform_terms "Payments"; platform_terms "Payment providers"; s
   - `woocommerce_payment_gateways`: $load_gateways = apply_filters( 'woocommerce_payment_gateways', $load_gateways ); (WC-S-0435)
   - `WC_Payment_Gateway_CC`: class WC_Payment_Gateway_CC extends WC_Payment_Gateway { (WC-S-0436)
   - `WC_Payment_Gateway_ECheck`: class WC_Payment_Gateway_ECheck extends WC_Payment_Gateway { (WC-S-0437)
-  - and 7 more statements in `platforms/woocommerce/statements.tsv`
+  - and 7 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -1700,7 +1700,7 @@ Basis: SH-C-063 statement SH-S-0382 "Shopify Payments is the only payment gatewa
   - `Part I, A. The Shopify Payments Service, Our Role`: The Shopify Payments service ("Shopify Payments" or the "Payments Services") is Shopify's integrated payments solution that arranges for the financial services  [cut] (SH-S-0078)
   - `help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility.md`: Shopify Payments is an integrated payment gateway offered by Shopify. Only eligible merchants can use Shopify Payments. (SH-S-0325)
   - `Stripe availability in Shopify Payments regions`: Shopify Payments is the only payment gateway designed and operated by Shopify. (SH-S-0382)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Payments`: {"position": 7, "kind": "link", "text": "Payments", "href": "/payments"} (SA-S-1683)
   - `Payment methods`: {"position": 105, "kind": "link", "text": "Payment methods", "href": "/payments", "parent": 0, "list": 9} (SA-S-1875)
@@ -1723,7 +1723,7 @@ Basis: SH-C-063 statement SH-S-0382 "Shopify Payments is the only payment gatewa
   - `payments:settings:worldfirst-setup`: "eligibility":{"permissions":["SHOPIFY_PAYMENTS"],"betas":["822a3c21"]} (SH-S-5250)
   - `read_shopify_payments`: Requires `read_shopify_payments` access scope or `read_financial_kyc_information` access scope. Also: The app must have the Shopify Payments or Financial KYC In [cut] (SH-S-6120)
   - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries.md`: You can use Shopify Payments to accept payments at checkout if your business is located in one of the supported countries listed on this page. (SH-S-0323)
-  - and 10 more statements in `platforms/shopify/statements.tsv`
+  - and 10 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `تفعيل الدفع الإلكتروني`: "extra_icons": null}, {"parent_code": "mzaya-asasy", "title": "تفعيل الدفع الإلكتروني", "description": null, "icon": null, "icon_color": null, "icon_background" [cut] [scope: plan: سلة بلس] (SA-S-1953)
   - `الدفع عبر مدى`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "الدفع عبر مدى", "description": null, "icon": null, "icon_color": null, "icon_background": null, "extra [cut] [scope: plan: سلة بلس] (SA-S-1959)
@@ -1731,7 +1731,7 @@ Basis: SH-C-063 statement SH-S-0382 "Shopify Payments is the only payment gatewa
   - `Apple Pay الدفع عبر`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "Apple Pay الدفع عبر", "description": null, "icon": null, "icon_color": null, "icon_background": null,  [cut] [scope: plan: سلة بلس] (SA-S-1962)
   - `stc pay الدفع عبر`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "stc pay الدفع عبر", "description": null, "icon": null, "icon_color": null, "icon_background": null, "e [cut] [scope: plan: سلة بلس] (SA-S-1963)
   - `Google Pay الدفع عبر`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "Google Pay الدفع عبر", "description": null, "icon": null, "icon_color": null, "icon_background": null, [cut] [scope: plan: سلة بلس] (SA-S-1964)
-  - and 28 more statements in `platforms/salla/statements.tsv`
+  - and 28 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `Local payment methods`: By default, WooPayments accepts payments via credit and debit cards. (WC-S-0871)
   - `Is WooPayments required to take payments with WooCommerce?`: WooPayments is not required for your WooCommerce site to take payments. WooPayments is only one of many payment gateways available for WooCommerce. (WC-S-0556)
@@ -1739,7 +1739,7 @@ Basis: SH-C-063 statement SH-S-0382 "Shopify Payments is the only payment gatewa
   - `Supported countries`: WooPayments is available for individuals and businesses in: (WC-S-0511)
   - `Supported countries`: NOTE: If you’re using WooPayments for a business, the relevant country is the one where your business is registered — not the one in which you personally live. (WC-S-0512)
   - `Other countries`: We prioritize new countries and currencies based on a number of factors, including the number of requests by WooCommerce store owners in that country. (WC-S-0515)
-  - and 6 more statements in `platforms/woocommerce/statements.tsv`
+  - and 6 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -1819,7 +1819,7 @@ Basis: SH-C-069 platform_terms "Payouts"; inventory SH-I-2224 "Bank account requ
   - `help.shopify.com/en/manual/payments/shopify-payments/payouts/payout-timing.md`: Payout settlement times vary by country and risk level. (SH-S-0340)
   - `help.shopify.com/en/manual/payments/shopify-payments/payouts.md`: In certain countries, there's a minimum payout amount for Shopify Payments. (SH-S-0339)
   - `Requirements for Multi-Currency Payouts, Plan requirements`: If your store is on the Basic, Grow, or Shopify plan, then you aren't eligible for Multi-Currency Payouts. [scope: stores on the Basic, Grow, or Shopify plan] (SH-S-0365)
-  - and 3 more statements in `platforms/shopify/statements.tsv`
+  - and 3 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `سجل المدفوعات الإلكترونية`: "extra_icons": null}, {"parent_code": "mhfth-almtgr-oalfotr", "title": "سجل المدفوعات الإلكترونية", "description": null, "icon": null, "icon_color": null, "icon [cut] [scope: plan: سلة بلس] (SA-S-2063)
   - `سجل المدفوعات الإلكترونية`: "extra_icons": null}, {"parent_code": "mhfth-almtgr-oalfotr", "title": "سجل المدفوعات الإلكترونية", "description": null, "icon": null, "icon_color": null, "icon [cut] [scope: plan: سلة بلس] (SA-S-2065)
@@ -1827,7 +1827,7 @@ Basis: SH-C-069 platform_terms "Payouts"; inventory SH-I-2224 "Bank account requ
   - `list_epayments`: "label": "bank accounts management"}, {"id": 1591178023, "name": "list_epayments", "label": "list epayments"}], "position": 12} (SA-S-2436)
   - `list_epayments`: "en": "bank accounts management"}}, {"id": 1591178023, "key": "list_epayments", "name": {"ar": "المدفوعات الإلكترونية", "en": "list epayments"}}], "position": 1 [cut] (SA-S-2646)
   - `دورة تحويل المدفوعات الإلكترونية`: ⚠️ تنويه هام: يجب أن يصل إجمالي المبلغ المستحق للتحويل إلى 100 ريال سعودي على الأقل حتى يتم تحويله إلى حسابك البنكي. (SA-S-0077)
-  - and 15 more statements in `platforms/salla/statements.tsv`
+  - and 15 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `Payout timing`: It explains how often your balance will be paid out depending on your business location, as well as other important details to keep in mind when it comes to get [cut] (WC-S-0531)
   - `Eligibility`: If your country only has a single currency listed, that means you can only accept payouts in that currency, and those payouts can only be sent to banks in your  [cut] (WC-S-0536)
@@ -2005,7 +2005,7 @@ Basis: SH-C-072 platform_terms "Disputes"; platform_terms "disputes/create"; inv
   - `help.shopify.com/en/manual/payments/chargebacks.md`: Some disputes are resolved automatically. If your store is enrolled in a network dispute resolution program, then disputes are (SH-S-0397)
   - `Part I, C. Contesting Chargebacks and Disputes`: We may enroll you in automated dispute resolution programs, including those offered by Payment Networks, if we determine, in our sole discretion, that there is  [cut] (SH-S-0114)
   - `Part I, C. Contesting Chargebacks and Disputes`: You or Shopify may elect to contest chargebacks or other disputes assessed to your account. (SH-S-0115)
-  - and 4 more statements in `platforms/shopify/statements.tsv`
+  - and 4 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `Managing Disputes with WooPayments`: A dispute (also called a “chargeback”) occurs when a cardholder contests a payment made with their card. (WC-S-0866)
   - `How disputes work`: The card issuer (i.e. the customer's bank) decides the outcome. (WC-S-5321)
@@ -2029,7 +2029,7 @@ Basis: SH-C-072 platform_terms "Disputes"; platform_terms "disputes/create"; inv
   - `read_shopify_payments_disputes`: \| `DISPUTES_CREATE` \| A webhook is sent every time a dispute is created. This requires the `read_shopify_payments_disputes` scope on your custom app. \| (SH-S-6126)
   - `read_shopify_payments_disputes`: \| `DISPUTES_UPDATE` \| A webhook is sent every time a dispute is updated. This requires the `read_shopify_payments_disputes` scope on your custom app. \| (SH-S-6127)
   - `help.shopify.com/en/manual/payments/chargebacks.md`: If you're using Shopify Payments and you're issued a chargeback, then the amount is deducted from your next available payout. (SH-S-0398)
-  - and 3 more statements in `platforms/shopify/statements.tsv`
+  - and 3 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `Dispute notifications`: An email to the address we have on file for your account. (WC-S-5319)
   - `How disputes work`: The disputed amount and the dispute fee are immediately withdrawn from your account and returned to the card issuing bank. (WC-S-5320)
@@ -2067,7 +2067,7 @@ Basis: SH-C-075 platform_terms "Shop Pay Installments" | SA-C-118 platform_terms
   - `klarna`: {"position": 165, "name": "klarna", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3126)
   - `deema`: {"position": 166, "name": "deema", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3127)
   - `tabby`: {"position": 167, "name": "tabby", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3128)
-  - and 6 more statements in `platforms/salla/statements.tsv`
+  - and 6 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -2122,7 +2122,7 @@ Basis: SH-C-077 platform_terms "PayPal Express Checkout" | SA-C-119 platform_ter
   - `payment providers table, row PayPal Wallet, column How you get paid`: Through Shopify Payments for only France and the United States [scope: PayPal Wallet: France and the United States] (SH-S-0312)
   - `help.shopify.com/en/manual/payments/paypal.md`: For security, only the store owner can edit your store's PayPal Express information. (SH-S-0418)
   - `PayPal Wallet rates`: {"kind": "row", "section": 1, "position": 32, "cells": [{"tag": "th", "text": "PayPal Wallet rates", "scope": "row"}, {"tag": "td", "text": "Starting at 3.49% + [cut] [scope: plans, one cell each, in the order of the table header: BasicStart for free, GrowStart for free, AdvancedStart for free, PlusTry for $399] (SH-S-7024)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `PayPal الدفع عبر`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "PayPal الدفع عبر", "description": null, "icon": null, "icon_color": null, "icon_background": null, "ex [cut] [scope: plan: سلة بلس] (SA-S-1961)
   - `stc pay الدفع عبر`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "stc pay الدفع عبر", "description": null, "icon": null, "icon_color": null, "icon_background": null, "e [cut] [scope: plan: سلة بلس] (SA-S-1963)
@@ -2130,7 +2130,7 @@ Basis: SH-C-077 platform_terms "PayPal Express Checkout" | SA-C-119 platform_ter
   - `mokafaa-alrajhi`: {"position": 179, "name": "mokafaa-alrajhi", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special", "pro"], "countries": [], "type":  [cut] [scope: plans: plus, pro, special, pro] (SA-S-3140)
   - `paypal`: {"position": 184, "name": "paypal", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3145)
   - `المحافظ الرقمية`: يتوفر PayPal كخيار للمحفظة الرقمية. اختر PayPal من صفحة «طرق الدفع» وأدخل بيانات الحساب المطلوبة لإتمام الربط. [scope: الإمارات] (SA-S-0199)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `WC_Gateway_Paypal::should_load`: * By default PayPal Standard isn't loaded on new installs or on existing sites which haven't set up the gateway. (WC-S-0608)
   - `8. j. Ecommerce Services: Third-Party Services`: You may decide to use third-party services, like Stripe or PayPal to collect payment or EasyPost to manage shipping. Please note that WooPayments is powered by  [cut] (WC-S-0651)
@@ -2189,7 +2189,7 @@ Basis: SH-C-079 platform_terms "Manual payment methods"; statement SH-S-0322 "ma
   - `Payments > cheque`: const CHEQUE_SECTION_NAME = 'cheque'; // Cheque payments. (WC-S-0033)
   - `Direct bank transfer`: $this->method_title = __( 'Direct bank transfer', 'woocommerce' ); (WC-S-0280)
   - `Check payments`: $this->method_title = _x( 'Check payments', 'Check payment method', 'woocommerce' ); (WC-S-0281)
-  - and 5 more statements in `platforms/woocommerce/statements.tsv`
+  - and 5 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who decides
 
@@ -2207,7 +2207,7 @@ Basis: SH-C-079 platform_terms "Manual payment methods"; statement SH-S-0322 "ma
   - `cod`: {"position": 187, "name": "cod", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3148)
   - `cash-on-delivery-settings`: {"position": 303, "name": "cash-on-delivery-settings", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type [cut] [scope: plans: plus, pro, special] (SA-S-3264)
   - `2- الحد الأقصى للطلب`: 📝 ملاحظة: في حال كانت شركة الشحن المختارة ضمن بوليصات سلة فسيُطبق الحد الأعلى وهو 1000 ريال سعودي. (SA-S-0123)
-  - and 15 more statements in `platforms/salla/statements.tsv`
+  - and 15 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `woocommerce_bacs_settings: enabled`: 'enabled' => array( 'title' => __( 'Enable/Disable', 'woocommerce' ), 'type' => 'checkbox', 'label' => __( 'Enable bank transfer', 'woocommerce' ), 'default' => [cut] [scope: Direct bank transfer (bacs)] (WC-S-5001)
   - `woocommerce_cheque_settings: enabled`: 'enabled' => array( 'title' => __( 'Enable/Disable', 'woocommerce' ), 'type' => 'checkbox', 'label' => __( 'Enable check payments', 'woocommerce' ), 'default' = [cut] [scope: Check payments (cheque)] (WC-S-5002)
@@ -2336,7 +2336,7 @@ Basis: SH-C-085 platform_terms "read_customer_payment_methods"; statement SH-S-0
   - `read_customer_payment_methods`: Requires `read_customers` access scope. Also: Requires `read_customer_payment_methods` scope. (SH-S-5967)
   - `read_customer_payment_methods`: Requires `read_payment_mandate` access scope or `read_customer_payment_methods` access scope. (SH-S-5968)
   - `read_payment_mandate`: Requires `read_payment_mandate` access scope. (SH-S-6078)
-  - and 6 more statements in `platforms/shopify/statements.tsv`
+  - and 6 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **WooCommerce**
   - `add_exporter: WooCommerce Customer Payment Tokens`: $this->add_exporter( 'woocommerce-customer-tokens', __( 'WooCommerce Customer Payment Tokens', 'woocommerce' ), array( 'WC_Privacy_Exporters', 'customer_tokens_ [cut] (WC-S-0360)
   - `add_eraser: WooCommerce Customer Payment Tokens`: $this->add_eraser( 'woocommerce-customer-tokens', __( 'WooCommerce Customer Payment Tokens', 'woocommerce' ), array( 'WC_Privacy_Erasers', 'customer_tokens_eras [cut] (WC-S-0364)
@@ -2359,7 +2359,7 @@ Basis: SH-C-086 platform_terms "In-person card rates"; platform_terms "Tap to Pa
 
 - **Shopify**
   - `apps/point-of-sale-channel`: [**Point of Sale**](https://admin.shopify.com/apps/point-of-sale-channel) (SH-S-6329)
-  - `help.shopify.com/en/manual/sell-in-person/getting-started/setup-payment-method/s`: After you set up Shopify Payments in your Shopify admin, your customers can make payment card payments in your store with Shopify POS and a (SH-S-0436)
+  - [`help.shopify.com/en/manual/sell-in-person/getting-started/setup-payment-method/s`](https://help.shopify.com/en/manual/sell-in-person/getting-started/setup-payment-method/s): After you set up Shopify Payments in your Shopify admin, your customers can make payment card payments in your store with Shopify POS and a (SH-S-0436)
   - `card_present_payments`: "identifier": "card_present_payments" (SH-S-2248)
 - **WooCommerce**
   - `WooPayments: In-Person Payments`: With WooPayments’ In-Person Payments feature, your customers can pay via tap, swipe, chip card, or mobile wallet payments, all using our mobile app and a simple [cut] (WC-S-0868)
@@ -2369,7 +2369,7 @@ Basis: SH-C-086 platform_terms "In-person card rates"; platform_terms "Tap to Pa
 - **Shopify**
   - `Supported countries and regions`: Only countries where Shopify Payments supports both online and in-person processing are available. (SH-S-0435)
   - `9.3 POS Services`: If your POS Services are enabled with Shopify Payments, you cannot concurrently use any other payment processing service. The payment gateway used for your POS  [cut] (SH-S-0047)
-  - `help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-pa`: Offline payments is an optional feature that extends [offline checkout](/manual/sell-in-person/shopify-pos/selling-offline/offline-checkout) to let you accept c [cut] (SH-S-0585)
+  - [`help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-pa`](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/selling-offline/offline-pa): Offline payments is an optional feature that extends [offline checkout](/manual/sell-in-person/shopify-pos/selling-offline/offline-checkout) to let you accept c [cut] (SH-S-0585)
   - `Considerations for using offline payments`: Canadian businesses can't accept Interac card payments when offline. [scope: Canadian businesses] (SH-S-0588)
   - `In-person card rates`: {"kind": "row", "section": 1, "position": 35, "cells": [{"tag": "th", "text": "In-person card rates", "scope": "row"}, {"tag": "td", "text": "2.6% + 10¢"}, {"ta [cut] [scope: plans, one cell each, in the order of the table header: BasicStart for free, GrowStart for free, AdvancedStart for free, PlusTry for $399] (SH-S-7027)
   - `In-person manual rates`: {"kind": "row", "section": 1, "position": 37, "cells": [{"tag": "th", "text": "In-person manual rates", "scope": "row"}, {"tag": "td", "text": "3.5% + 10¢"}, {" [cut] [scope: plans, one cell each, in the order of the table header: BasicStart for free, GrowStart for free, AdvancedStart for free, PlusTry for $399] (SH-S-7029)
@@ -2418,8 +2418,8 @@ Basis: SH-C-064 platform_terms "Payment Processor"; statement SH-S-0085 "We rese
 - **Shopify**
   - `Part I, A. The Payment Processor`: You authorize Shopify to determine which Payment Processor Account(s) we will facilitate opening on your behalf, and where you have multiple Payment Processor A [cut] (SH-S-0084)
   - `Part I, A. The Payment Processor`: We reserve the right to change the Payment Processors, subject to the terms of our agreement with each Payment Processor. (SH-S-0085)
-  - `help.shopify.com/en/manual/payments/payment-authorization.md`: If you use Shopify Payments, then it automatically routes each payment to the processor most likely to authorize it. (SH-S-0389)
-  - `www.shopify.com/legal/processor-list`: The following tables identify, for each Designated Country, (a) the Payment Processor(s), and (b) the agreements and documents that comprise the Payment Process [cut] (SH-S-0143)
+  - [`help.shopify.com/en/manual/payments/payment-authorization.md`](https://help.shopify.com/en/manual/payments/payment-authorization.md): If you use Shopify Payments, then it automatically routes each payment to the processor most likely to authorize it. (SH-S-0389)
+  - [`www.shopify.com/legal/processor-list`](https://www.shopify.com/legal/processor-list): The following tables identify, for each Designated Country, (a) the Payment Processor(s), and (b) the agreements and documents that comprise the Payment Process [cut] (SH-S-0143)
   - `Part I, D. Termination`: If a Payment Processor terminates its Payment Processor Terms or indicates its intention to do so, or if you elect to cease processing with such Payment Process [cut] (SH-S-0116)
   - `Part I, D. Termination`: or, (iii) upon request of the Payment Network, a Payment Processor, or a provider of Payment Methods including a Card issuer. (SH-S-0117)
 - **WooCommerce**
@@ -2439,7 +2439,7 @@ Basis: SH-C-064 platform_terms "Payment Processor"; statement SH-S-0085 "We rese
   - `C. EMEA, row Austria`: Stripe Payments Europe, Limited. [scope: Designated Country Austria (the row cited)] (SH-S-0158)
   - `C. EMEA, row United Arab Emirates`: Stripe Payments Europe, Limited, organized under the laws of Ireland [scope: Designated Country United Arab Emirates] (SH-S-0159)
   - `D. Asia-Pacific, row Japan`: Stripe Japan, Ltd. [scope: Designated Country Japan] (SH-S-0161)
-  - and 11 more statements in `platforms/shopify/statements.tsv`
+  - and 11 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **WooCommerce**
   - `8. j. Ecommerce Services: Third-Party Services`: You may decide to use third-party services, like Stripe or PayPal to collect payment or EasyPost to manage shipping. Please note that WooPayments is powered by  [cut] (WC-S-0651)
   - `Stripe agreement updates`: Occasionally, Stripe may update their Connected Account Agreement, which contains the terms you agreed to during the WooPayments signup process. (WC-S-0507)
@@ -2448,7 +2448,7 @@ Basis: SH-C-064 platform_terms "Payment Processor"; statement SH-S-0085 "We rese
 
 - **Shopify**
   - `10 Tips for Building Resilient Payment Systems, idempotency`: makes sure we send only a single request to our financial partners (SH-S-0453)
-  - `www.shopify.com/legal/processor-list`: By accepting the Shopify Payments Terms of Service, you accept and agree to be bound by the Payment Processor Terms identified for your Designated Country. (SH-S-0144)
+  - [`www.shopify.com/legal/processor-list`](https://www.shopify.com/legal/processor-list): By accepting the Shopify Payments Terms of Service, you accept and agree to be bound by the Payment Processor Terms identified for your Designated Country. (SH-S-0144)
   - `Part I, B. Registration`: You understand that by registering for a Shopify Payments Account, you are also registering for one or more Payment Processor Account(s) under the Payment Proce [cut] (SH-S-0105)
   - `Part I, A. The Shopify Payments Service, Our Role`: You hereby appoint us as your agent to deliver information and instructions on your behalf to one or more payment processors that provide such financial service [cut] (SH-S-0079)
   - `10 Tips for Building Resilient Payment Systems, 2. Install Circuit Breakers`: For Shopify Payments credit card transactions, we add the merchant's country code to the endpoint host and port to create a more fine-grained Semian identifier, [cut] (SH-S-0451)
@@ -2460,7 +2460,7 @@ Basis: SH-C-064 platform_terms "Payment Processor"; statement SH-S-0085 "We rese
 ### Stated reason
 
 - **Shopify**
-  - `help.shopify.com/en/manual/payments/payment-authorization.md`: This can improve authorization rates without any extra setup from you. (SH-S-0577)
+  - [`help.shopify.com/en/manual/payments/payment-authorization.md`](https://help.shopify.com/en/manual/payments/payment-authorization.md): This can improve authorization rates without any extra setup from you. (SH-S-0577)
 - **WooCommerce**: gap (searched, not found)
 
 ## M-038
@@ -2478,7 +2478,7 @@ Basis: SH-C-091 platform_terms "Capital - US loan"; statement SH-S-0482 "Loan re
   - `finance`: [**Finance**](https://admin.shopify.com/finance) (SH-S-6336)
   - `finance/capital`: [Capital transaction history](https://admin.shopify.com/finance/capital) (SH-S-6338)
   - `Capital`: "section":"Capital" (SH-S-1551)
-  - and 27 more statements in `platforms/shopify/statements.tsv`
+  - and 27 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `capital.active.payment_details.footnote`: يُحسب مبلغ التحصيل بنسبة %25 من صافي المبيعات لكل دفعة، ويُحوّل المتبقي إلى حسابك البنكي. يُدار الاستثمار من خلال صندوق سلة بالشراكة مع تنامي. (SA-S-0111)
 - **WooCommerce**
@@ -2489,12 +2489,12 @@ Basis: SH-C-091 platform_terms "Capital - US loan"; statement SH-S-0482 "Loan re
 
 - **Shopify**
   - `capital:root`: "eligibility":{"entitlements":["shopifyFinance.capital"]} (SH-S-5097)
-  - `help.shopify.com/en/manual/finance/shopify-capital/eligibility.md`: Eligibility is automatically evaluated based on a variety of factors including sales, disputes, customer interactions, the time you've been a Shopify platform u [cut] (SH-S-0474)
+  - [`help.shopify.com/en/manual/finance/shopify-capital/eligibility.md`](https://help.shopify.com/en/manual/finance/shopify-capital/eligibility.md): Eligibility is automatically evaluated based on a variety of factors including sales, disputes, customer interactions, the time you've been a Shopify platform u [cut] (SH-S-0474)
   - `Application process for Shopify Capital`: an underwriting review is conducted by Shopify Capital to determine if your store is eligible for funding. (SH-S-0480)
-  - `help.shopify.com/en/manual/finance/shopify-capital/eligibility.md`: You need to be a store owner to apply for funding through Shopify Capital. (SH-S-0475)
-  - `help.shopify.com/en/manual/finance/shopify-capital.md`: Eligible businesses based in Australia, Canada, France, Germany, Ireland, the Netherlands, Spain, the United Kingdom, and the United States can apply for Shopif [cut] [scope: businesses based in Australia, Canada, France, Germany, Ireland, the Netherlands, Spain, the United Kingdom, and the United States] (SH-S-0472)
+  - [`help.shopify.com/en/manual/finance/shopify-capital/eligibility.md`](https://help.shopify.com/en/manual/finance/shopify-capital/eligibility.md): You need to be a store owner to apply for funding through Shopify Capital. (SH-S-0475)
+  - [`help.shopify.com/en/manual/finance/shopify-capital.md`](https://help.shopify.com/en/manual/finance/shopify-capital.md): Eligible businesses based in Australia, Canada, France, Germany, Ireland, the Netherlands, Spain, the United Kingdom, and the United States can apply for Shopif [cut] [scope: businesses based in Australia, Canada, France, Germany, Ireland, the Netherlands, Spain, the United Kingdom, and the United States] (SH-S-0472)
   - `Countries where Shopify Capital is available`: To be eligible for Capital in a country, your principal place of business must be within the country, and your bank account must be located in the country. (SH-S-0479)
-  - and 42 more statements in `platforms/shopify/statements.tsv`
+  - and 42 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `financial-support`: {"position": 526, "name": "financial-support", "value": {"enabled": false, "released": true, "plans": ["pro", "special"], "countries": [], "type": "feature"}} [scope: plans: pro, special] (SA-S-3487)
   - `capital.status.whats_next.steps.auto_verify.description`: يتحقق مدير الصندوق من بيانات منشأتك وحسابك البنكي. (SA-S-0113)
@@ -2507,10 +2507,10 @@ Basis: SH-C-091 platform_terms "Capital - US loan"; statement SH-S-0482 "Loan re
   - `note at end of page`: All funding through Shopify Capital in the United States is issued by WebBank. [scope: United States] (SH-S-0483)
   - `www.shopify.com/pricing (footnote)`: All funding through Shopify Capital in the U.S. is issued by WebBank. [scope: U.S.] (SH-S-7198)
   - `admin plan page (settings/plan) (footnote)`: All funding through Shopify Capital in the United States is issued by WebBank. [scope: United States; store ibx5bt-xy] (SH-S-7199)
-  - `apps.shopify.com/built-in-features/shopify-capital`: * Funding through Shopify Capital is available in select countries either as a loan or merchant cash advance. All loans through Shopify Capital are issued by We [cut] (SH-S-7218)
-  - `help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md`: Shopify provides merchant cash advances in the United Kingdom through our partner YouLend under the receivables purchase agreement. [scope: United Kingdom] (SH-S-0484)
+  - [`apps.shopify.com/built-in-features/shopify-capital`](https://apps.shopify.com/built-in-features/shopify-capital): * Funding through Shopify Capital is available in select countries either as a loan or merchant cash advance. All loans through Shopify Capital are issued by We [cut] (SH-S-7218)
+  - [`help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md`](https://help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md): Shopify provides merchant cash advances in the United Kingdom through our partner YouLend under the receivables purchase agreement. [scope: United Kingdom] (SH-S-0484)
   - `note at end of page`: All merchant cash advances through Shopify Capital in the United Kingdom are issued by YouLend. [scope: United Kingdom] (SH-S-0485)
-  - and 7 more statements in `platforms/shopify/statements.tsv`
+  - and 7 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `capital.faq.items.shariah.answer`: نعم، الهيكل الاستثماري متوافق مع الشريعة، وبإدارة مدير الصندوق تنامي. (SA-S-0112)
   - `capital.active.payment_details.footnote`: يُحسب مبلغ التحصيل بنسبة %25 من صافي المبيعات لكل دفعة، ويُحوّل المتبقي إلى حسابك البنكي. يُدار الاستثمار من خلال صندوق سلة بالشراكة مع تنامي. (SA-S-0111)
@@ -2521,13 +2521,13 @@ Basis: SH-C-091 platform_terms "Capital - US loan"; statement SH-S-0482 "Loan re
 ### How it meets the rest
 
 - **Shopify**
-  - `help.shopify.com/en/manual/finance/shopify-capital/united-states.md`: Loan repayments are made from a daily percentage rate of your daily sales. [scope: United States] (SH-S-0482)
-  - `help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md`: Shopify provides merchant cash advances in the United Kingdom through our partner YouLend under the receivables purchase agreement. [scope: United Kingdom] (SH-S-0484)
+  - [`help.shopify.com/en/manual/finance/shopify-capital/united-states.md`](https://help.shopify.com/en/manual/finance/shopify-capital/united-states.md): Loan repayments are made from a daily percentage rate of your daily sales. [scope: United States] (SH-S-0482)
+  - [`help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md`](https://help.shopify.com/en/manual/finance/shopify-capital/united-kingdom.md): Shopify provides merchant cash advances in the United Kingdom through our partner YouLend under the receivables purchase agreement. [scope: United Kingdom] (SH-S-0484)
   - `bank account changes`: If you want to change your bank account for Shopify Payments payouts and your repayments after accepting a loan, then you need to complete a new pre-authorized  [cut] [scope: Canada] (SH-S-0488)
   - `read_capital`: Requires `read_capital` access scope, `read_financial_kyc_information` access scope or `read_shopify_payments_legal_entities` access scope. Also: The app must h [cut] (SH-S-7310)
   - `read_capital`: Requires `read_capital` access scope, `read_financial_kyc_information` access scope or `read_shopify_payments_legal_entities` access scope. Also: The app must h [cut] (SH-S-7310)
   - `read_capital`: Requires `read_capital` access scope, `read_financial_kyc_information` access scope or `read_shopify_payments_legal_entities` access scope. Also: The app must h [cut] (SH-S-7310)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `capital.active.payment_details.footnote`: يُحسب مبلغ التحصيل بنسبة %25 من صافي المبيعات لكل دفعة، ويُحوّل المتبقي إلى حسابك البنكي. يُدار الاستثمار من خلال صندوق سلة بالشراكة مع تنامي. (SA-S-0111)
 - **WooCommerce**
@@ -2560,8 +2560,8 @@ Basis: SH-C-099 platform_terms "VIEW_TAX_DOCUMENTS"; platform_terms "1099-MISC f
 ### Who decides
 
 - **Shopify**
-  - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`: In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
-  - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`: Depending on your jurisdiction, Shopify might also be required to report your sales to the local tax authorities. (SH-S-0504)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-): In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-): Depending on your jurisdiction, Shopify might also be required to report your sales to the local tax authorities. (SH-S-0504)
   - `Part I, A. Taxes`: Shopify retains the right, but not the obligation, at its sole discretion, to complete and file tax or related reports with tax authorities regarding Transactio [cut] (SH-S-0096)
   - `balance:inactive:tax-forms:1099-misc`: "eligibility":{"permissions":["VIEW_TAX_DOCUMENTS"]} (SH-S-5045)
   - `finance:tax-forms:1099-misc`: "eligibility":{"features":["hasInitiatedOnboardingToBanking"],"permissions":["VIEW_TAX_DOCUMENTS"]} (SH-S-5054)
@@ -2573,8 +2573,8 @@ Basis: SH-C-099 platform_terms "VIEW_TAX_DOCUMENTS"; platform_terms "1099-MISC f
 ### Who is legally responsible
 
 - **Shopify**
-  - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`: In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
-  - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`: If your business accepts online or in-person payments, then you're responsible for reporting this income on your tax returns. (SH-S-0503)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-): In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-): If your business accepts online or in-person payments, then you're responsible for reporting this income on your tax returns. (SH-S-0503)
 - **WooCommerce**
   - `Form 1099-K for U.S. merchants`: WooPayments is required to issue a Form 1099-K to U.S. persons if their total payments exceeds a specific minimum threshold. [scope: U.S. persons] (WC-S-0547)
 
@@ -2588,7 +2588,7 @@ Basis: SH-C-099 platform_terms "VIEW_TAX_DOCUMENTS"; platform_terms "1099-MISC f
 ### Stated reason
 
 - **Shopify**
-  - `help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`: In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
+  - [`help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-`](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-): In the United States, tax laws require Payment Settlement Entities (PSEs) such as Shopify Payments to file a Form 1099-K with the Internal Revenue Service (IRS) [cut] [scope: United States] (SH-S-0502)
 - **WooCommerce**
   - `Form 1099-K for U.S. merchants`: In the U.S., a Form 1099-K is an information filing required by the Internal Revenue Service (IRS). [scope: U.S.] (WC-S-0860)
 
@@ -2617,7 +2617,7 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `Tax > Reduced rate rates`: WC_Tax::create_tax_class( __( 'Reduced rate', 'woocommerce' ) ); (WC-S-0034)
   - `Tax > Zero rate rates`: WC_Tax::create_tax_class( __( 'Zero rate', 'woocommerce' ) ); (WC-S-0035)
   - `Analytics > Taxes`: 'title' => __( 'Taxes', 'woocommerce' ), (WC-S-0072)
-  - and 4 more statements in `platforms/woocommerce/statements.tsv`
+  - and 4 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Who decides
 
@@ -2627,8 +2627,8 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `tax-settings:shared:switch-tax-product`: "eligibility":{"betas":["4d063e20"],"permissions":["MANAGE_TAXES_SETTINGS"],"entitlements":["shopifyTax.enabled"]} (SH-S-5275)
   - `Tax service availability by region`: The tax services or settings that you can use for your Shopify store depend on the location of your business. (SH-S-0508)
   - `Tax service availability by region, row The United States`: In the United States, you can use <a href="/manual/taxes/shopify-tax">Shopify Tax</a>. [scope: United States] (SH-S-0509)
-  - `help.shopify.com/en/manual/taxes/shopify-tax/considerations.md`: Calculations using Shopify Tax are available only for certain transactions, where the order's destination is a location in the United States, European Union, Un [cut] (SH-S-0514)
-  - and 8 more statements in `platforms/shopify/statements.tsv`
+  - [`help.shopify.com/en/manual/taxes/shopify-tax/considerations.md`](https://help.shopify.com/en/manual/taxes/shopify-tax/considerations.md): Calculations using Shopify Tax are available only for certain transactions, where the order's destination is a location in the United States, European Union, Un [cut] (SH-S-0514)
+  - and 8 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `تفعيل فوري لضريبة القيمة المضافة`: "extra_icons": null}]}, {"title": "تفعيل فوري لضريبة القيمة المضافة", "description": "فعّل إظهار الرقم الضريبي وعرض واحتساب الضريبة على المنتجات والشحن", "icon" [cut] [scope: plan: سلة برو] (SA-S-2125)
   - `ضريبة القيمة المضافة`: "sub_features": [{"parent_code": "aldfaa", "title": "ضريبة القيمة المضافة", "description": null, "icon": null, "icon_color": null, "icon_background": null, "ext [cut] [scope: plan: سلة برو] (SA-S-2138)
@@ -2636,7 +2636,7 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `tax_management`: "label": "gift system management"}, {"id": 374975390, "name": "tax_management", "label": "tax management"}, {"id": 1613154975, "name": "webhook_management", "la [cut] (SA-S-2407)
   - `tax_management`: "en": "gift system management"}}, {"id": 374975390, "key": "tax_management", "name": {"ar": "إعدادات الضريبة", "en": "tax management"}}, {"id": 1613154975, "key [cut] (SA-S-2624)
   - `tax-profiles`: {"position": 74, "name": "tax-profiles", "value": {"enabled": false, "released": true, "plans": ["pro", "special"], "countries": [], "type": "feature"}} [scope: plans: pro, special] (SA-S-3035)
-  - and 7 more statements in `platforms/salla/statements.tsv`
+  - and 7 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `woocommerce_calc_taxes`: 'desc' => __( 'Enable tax rates and calculations', 'woocommerce' ), (WC-S-0601)
   - `Setting up taxes in WooCommerce`: This documentation covers how to set up tax rates in WooCommerce, as well as how the platform handles taxes/VAT/GST based on these settings — not when or what t [cut] (WC-S-0878)
@@ -2651,7 +2651,7 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `7. Limitation of Liability and Indemnification`: Shopify is not responsible for any of your tax obligations or liabilities related to the use of Shopify's Services. (SH-S-0041)
   - `2. Merchant Obligations`: You are solely responsible for all aspects of tax compliance and obligations related to your Store, including without limitation, the determination, collection, [cut] (SH-S-0596)
   - `2. Merchant Obligations`: You are solely responsible for the classification of products you sell and determining the appropriate Sales Tax treatment of such products. (SH-S-0597)
-  - `www.shopify.com/legal/shopify-tax-terms`: “Shopify” means Shopify Inc. and its Affiliates (SH-S-0594)
+  - [`www.shopify.com/legal/shopify-tax-terms`](https://www.shopify.com/legal/shopify-tax-terms): “Shopify” means Shopify Inc. and its Affiliates (SH-S-0594)
   - `2. Merchant Obligations`: Shopify makes no guarantees to you in relation to the availability or uptime of Shopify Tax (SH-S-0598)
 - **Salla**
   - `شروط التسجيل في هيئة الزكاة والضريبة والجمارك`: إذا كان دخلك أكبر أو يساوي 375 ألف ريال في السنة فأنت ملزم بالتسجيل، أما إذا كان أقل من ذلك فالتسجيل اختياري. [scope: هيئة الزكاة والضريبة والجمارك] (SA-S-5073)
@@ -2662,7 +2662,7 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `8. j. Ecommerce Services: Tax Calculations`: While some Ecommerce Services allow you to include sales taxes in transactions — for example, tax calculations may be provided by Taxamo — you shouldn’t rely so [cut] (WC-S-0473)
   - `8. j. Ecommerce Services: Tax Calculations`: we can’t guarantee that tax calculations you receive through or in connection with our Services are complete and accurate. (WC-S-0474)
   - `Understand the primary tax location`: It calculates automated rates for that location; it does not discover or maintain every state where your business may have a tax obligation. (WC-S-0636)
-  - and 1 more statements in `platforms/woocommerce/statements.tsv`
+  - and 1 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### How it meets the rest
 
@@ -2673,7 +2673,7 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `read_taxes`: Requires `read_customers` access scope or `read_taxes` access scope. (SH-S-6133)
   - `read_taxes`: \| `read_taxes`Shopify approval required \| `TaxAppConfiguration` and `TaxSettings` objects.Reading `TaxAppConfiguration` also requires the user to have permissio [cut] (SH-S-6134)
   - `write_taxes`: Requires `write_taxes` access scope. Also: The caller must be a tax calculations app. (SH-S-6298)
-  - and 6 more statements in `platforms/shopify/statements.tsv`
+  - and 6 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Taxes`: "id": 841784, "name": "Taxes", "key": "apiDetailFolder.841784", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSettin [cut] (SA-S-1062)
   - `taxes`: {"id": 10, "slug": "taxes", "icon": "sicon-newspaper-alt", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read [cut] (SA-S-1555)
@@ -2686,12 +2686,12 @@ Basis: SH-C-100 platform_terms "Taxes and duties"; platform_terms "Automated sal
   - `Tax rates`: The taxes API allows you to create, view, update, and delete individual tax rates, or a batch of tax rates. (WC-S-0681)
   - `Tax classes`: The tax classes API allows you to create, view, and delete individual tax classes. (WC-S-0682)
   - `Set up WooCommerce Tax: Before you start`: The connection is required to authenticate the site with the WooCommerce Tax service. (WC-S-0634)
-  - and 2 more statements in `platforms/woocommerce/statements.tsv`
+  - and 2 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Stated reason
 
 - **Shopify**
-  - `help.shopify.com/en/manual/taxes/shopify-tax.md`: Shopify Tax offers the highest level of sales tax compliance with the least amount of upkeep for merchants that sell to customers in the United States, European [cut] (SH-S-0513)
+  - [`help.shopify.com/en/manual/taxes/shopify-tax.md`](https://help.shopify.com/en/manual/taxes/shopify-tax.md): Shopify Tax offers the highest level of sales tax compliance with the least amount of upkeep for merchants that sell to customers in the United States, European [cut] (SH-S-0513)
 - **Salla**: gap (searched, not found)
 - **WooCommerce**
   - `Important notes`: WooCommerce Tax is designed to remove the work of building and updating custom tax rate tables by automating tax calculations for supported countries. (WC-S-0639)
@@ -2705,7 +2705,7 @@ Basis: SH-C-102 platform_terms "VAT validation, exemptions, and invoicing" | WC-
 ### Where it lives
 
 - **Shopify**
-  - `help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`: VAT validation lets your business customers enter a VAT number at checkout to claim the reverse charge exemption on eligible cross-border orders. (SH-S-0535)
+  - [`help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`](https://help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md): VAT validation lets your business customers enter a VAT number at checkout to claim the reverse charge exemption on eligible cross-border orders. (SH-S-0535)
   - `tax-settings:shared:vat-number-validation`: "section":"Taxes","path":"vat-number-validation" (SH-S-7126)
 - **WooCommerce**
   - `Settings`: EU VAT Number settings in WooCommerce > Settings > Tax. (WC-S-0964)
@@ -2715,7 +2715,7 @@ Basis: SH-C-102 platform_terms "VAT validation, exemptions, and invoicing" | WC-
 
 - **Shopify**
   - `Activate VAT validation in checkout`: VAT validation in checkout is available only for stores that use Shopify Tax to calculate tax in the European Union or the United Kingdom. [scope: stores that use Shopify Tax to calculate tax in the European Union or the United Kingdom] (SH-S-0536)
-  - `help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`: VAT validation lets your business customers enter a VAT number at checkout to claim the reverse charge exemption on eligible cross-border orders. (SH-S-0535)
+  - [`help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`](https://help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md): VAT validation lets your business customers enter a VAT number at checkout to claim the reverse charge exemption on eligible cross-border orders. (SH-S-0535)
   - `VAT validation, exemptions, and invoicing`: {"kind": "row", "section": 1, "position": 89, "cells": [{"tag": "th", "text": "VAT validation, exemptions, and invoicing", "scope": "row"}, {"tag": "td", "text" [cut] [scope: plans, one cell each, in the order of the table header: BasicStart for free, GrowStart for free, AdvancedStart for free, PlusTry for $399] (SH-S-7068)
 - **WooCommerce**
   - `Remove VAT for Businesses in Your Base Country`: Remove VAT for Businesses in Your Base Country: If activated, businesses with a valid number in your base country will be VAT exempt. [scope: EU VAT Number] (WC-S-5462)
@@ -2724,7 +2724,7 @@ Basis: SH-C-102 platform_terms "VAT validation, exemptions, and invoicing" | WC-
 ### Who is legally responsible
 
 - **Shopify**
-  - `help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`: When the exemption applies, VAT is removed from the order and the customer is responsible for reporting and paying VAT on their own tax return. [scope: orders where the reverse charge exemption applies] (SH-S-0633)
+  - [`help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md`](https://help.shopify.com/en/manual/taxes/shopify-tax/vat-validate.md): When the exemption applies, VAT is removed from the order and the customer is responsible for reporting and paying VAT on their own tax return. [scope: orders where the reverse charge exemption applies] (SH-S-0633)
 - **WooCommerce**
   - `5. Fees, Payment, and Renewal: a. Automattic Fees`: Some of our Services are offered for a fee, like certain WordPress.com plans or Woo themes or extensions (collectively, “Paid Services”). (WC-S-0644)
 
@@ -2751,7 +2751,7 @@ Basis: SH-C-105 platform_terms "Duties and import tax transaction fees"; platfor
 
 - **Shopify**
   - `markets`: [**Markets**](https://admin.shopify.com/markets) (SH-S-6323)
-  - `help.shopify.com/en/manual/international/duties-and-import-taxes.md`: You can collect an estimate of those amounts at checkout instead, which helps your customers avoid unexpected charges on delivery. (SH-S-0538)
+  - [`help.shopify.com/en/manual/international/duties-and-import-taxes.md`](https://help.shopify.com/en/manual/international/duties-and-import-taxes.md): You can collect an estimate of those amounts at checkout instead, which helps your customers avoid unexpected charges on delivery. (SH-S-0538)
   - `tax-settings:duties-and-taxes`: "section":"Taxes","path":"duties" (SH-S-7129)
 - **Salla**
   - `Taxes`: {"position": 10, "kind": "link", "text": "Taxes", "href": "/taxes-and-duties"} (SA-S-1686)
@@ -2763,7 +2763,7 @@ Basis: SH-C-105 platform_terms "Duties and import tax transaction fees"; platfor
 
 - **Shopify**
   - `Understanding what your customer is charged`: Customs authorities set the amount from the product's classification, its origin, and the destination's rules. (SH-S-0537)
-  - `help.shopify.com/en/manual/international/duties-and-import-taxes.md`: You can collect an estimate of those amounts at checkout instead, which helps your customers avoid unexpected charges on delivery. (SH-S-0538)
+  - [`help.shopify.com/en/manual/international/duties-and-import-taxes.md`](https://help.shopify.com/en/manual/international/duties-and-import-taxes.md): You can collect an estimate of those amounts at checkout instead, which helps your customers avoid unexpected charges on delivery. (SH-S-0538)
   - `Estimate and collect duties and taxes`: {"kind": "row", "container": 9, "position": 5, "label": "Estimate and collect duties and taxes", "cells": ["enabled", "enabled", "enabled", "enabled"]} [scope: store ibx5bt-xy (trial), Compare plans table in Settings > Plan] (SH-S-7079)
 - **Salla**
   - `إظهار حقل المعلومات الجمركية`: 2. فعّل خيار (إظهار حقل المعلومات الجمركية). [scope: الشحن الدولي إلى قطر وعُمان] (SA-S-5074)
@@ -2775,7 +2775,7 @@ Basis: SH-C-105 platform_terms "Duties and import tax transaction fees"; platfor
 - **Shopify**
   - `5. Payment of Fees and Taxes`: You are solely responsible for determining, collecting, withholding, reporting, and remitting applicable taxes, duties, fees, surcharges and additional charges  [cut] (SH-S-0037)
   - `B. Your Responsibilities`: Shopify is not responsible or liable for any local customs charges, import taxes, duties, or other similar charges associated with your shipments. (SH-S-0618)
-  - `help.shopify.com/en/manual/international/managed-markets.md`: When using Managed Markets, you don't need tax registration in the countries you sell to. Global-e provides the tax registration, allowing you to comply when se [cut] [scope: stores using Managed Markets] (SH-S-0564)
+  - [`help.shopify.com/en/manual/international/managed-markets.md`](https://help.shopify.com/en/manual/international/managed-markets.md): When using Managed Markets, you don't need tax registration in the countries you sell to. Global-e provides the tax registration, allowing you to comply when se [cut] [scope: stores using Managed Markets] (SH-S-0564)
   - `Managed Markets benefits`: When the amount charged by customs is different, Managed Markets covers the difference, and you don't have to pay any additional fees. [scope: stores using Managed Markets] (SH-S-0571)
 - **Salla**: gap (observation needed)
 - **WooCommerce**
@@ -2827,7 +2827,7 @@ Basis: SH-C-106 platform_terms "Markets"; platform_terms "markets/create" | SA-C
   - `Customizing market experiences`: Customizations control settings, such as currency, product availability, theme content, domains, languages, and taxes. (SH-S-0541)
   - `features.marketDrivenShipping`: {"set": 0, "section": "features", "key": "marketDrivenShipping", "value": true} [scope: 2jiwxs-gr (trial); capture-client-store-vny2vy5w (Custom plan, development store); capture-plus-dev (Shopify Plus App Development, development store)] (SH-S-5777)
   - `features.marketDrivenShipping`: {"set": 0, "section": "features", "key": "marketDrivenShipping", "value": false} [scope: capture-advanced (Advanced App Development, development store); capture-gb-plus (Shopify Plus App Development, development store); capture-grow (Grow App Development, development store); capture-plus (Shopify Plus App Development, development store); ctcbwa-r1 (trial); ctcbwa-r1 (Advanced); demo-fake-dev-store (Basic App Development, development store); fake-demo-sharrwah (trial); fake-demo-sharrwah (Advanced); ibx5bt-xy (trial); ts15uk-ug (trial); zyd38b-ze (trial)] (SH-S-5778)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `multi-market-origin-country-filter`: {"position": 50, "name": "multi-market-origin-country-filter", "value": {"enabled": true, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3011)
   - `multi-countries-activate`: {"position": 378, "name": "multi-countries-activate", "value": {"enabled": false, "released": true, "plans": ["pro"], "countries": [], "type": "feature"}} [scope: plans: pro] (SA-S-3339)
@@ -2835,7 +2835,7 @@ Basis: SH-C-106 platform_terms "Markets"; platform_terms "markets/create" | SA-C
   - `customize-login-for-multi-markets`: {"position": 381, "name": "customize-login-for-multi-markets", "value": {"enabled": false, "released": true, "plans": ["pro", "special"], "countries": [], "type [cut] [scope: plans: pro, special] (SA-S-3342)
   - `multi-countries`: {"position": 539, "name": "multi-countries", "value": {"enabled": false, "released": true, "plans": ["special", "pro"], "countries": [], "type": "feature", "cou [cut] [scope: plans: special, pro] (SA-S-3500)
   - `multi-countries-link`: {"position": 563, "name": "multi-countries-link", "value": {"enabled": false, "released": false, "plans": ["special"], "type": "feature"}} [scope: plans: special] (SA-S-3524)
-  - and 4 more statements in `platforms/salla/statements.tsv`
+  - and 4 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -2852,7 +2852,7 @@ Basis: SH-C-106 platform_terms "Markets"; platform_terms "markets/create" | SA-C
   - `read_markets`: The webhook topic for `markets/delete` events. Occurs when a market is deleted. Requires the `read_markets` scope. (SH-S-6043)
   - `read_markets`: The webhook topic for `markets/update` events. Occurs when a market is updated. Requires the `read_markets` scope. (SH-S-6044)
   - `read_markets`: Requires Any of `orders` or `shipping` access scopes, `read_markets` access scope or `manage_delivery_settings` user permission. (SH-S-6045)
-  - and 6 more statements in `platforms/shopify/statements.tsv`
+  - and 6 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Store Scopes`: "id": 3291929, "name": "Store Scopes", "key": "apiDetailFolder.3291929", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplay [cut] (SA-S-1055)
   - `line 191 (GET /scopes, List Store Scopes)`: This endpoint allows you to list store scopes for multi-country functionality. (SA-S-0184)
@@ -2892,7 +2892,7 @@ Basis: SH-C-107 platform_terms "store currency" | SH-C-108 platform_terms "Show 
   - `Shopify Payments and other payment providers`: Only stores with [Shopify Payments](/manual/payments/shopify-payments) or [Adyen](/manual/payments/third-party-providers/adyen-gateway) as the primary gateway c [cut] (SH-S-0545)
   - `Shopify Payments and other payment providers`: At checkout, the price will be converted to your store's default currency, and your customer will be charged in that currency. (SH-S-0546)
   - `help.shopify.com/en/manual/international/pricing.md (note)`: Only stores using Shopify Payments with access to <a href="/en/manual/checkout-settings/customize-checkout-configurations/one-page-checkout">one-page checkout</ [cut] [scope: stores using Shopify Payments with access to one-page checkout] (SH-S-0543)
-  - and 13 more statements in `platforms/shopify/statements.tsv`
+  - and 13 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `إتاحة الدفع عبر +33 عملة`: "extra_icons": null}, {"parent_code": "aldfaa", "title": "إتاحة الدفع عبر +33 عملة", "description": null, "icon": null, "icon_color": null, "icon_background": n [cut] [scope: plan: سلة بلس] (SA-S-1970)
   - `currency_setting_edit`: "label": "store setting edit social media account"}, {"id": 16435258, "name": "currency_setting_edit", "label": "currency setting edit"}, {"id": 1318388567, "na [cut] (SA-S-2388)
@@ -2900,7 +2900,7 @@ Basis: SH-C-107 platform_terms "store currency" | SH-C-108 platform_terms "Show 
   - `reflect-market-currency`: {"position": 362, "name": "reflect-market-currency", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3323)
   - `currency`: {"position": 397, "name": "currency", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3358)
   - `currency-exchange`: {"position": 478, "name": "currency-exchange", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3439)
-  - and 5 more statements in `platforms/salla/statements.tsv`
+  - and 5 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `Payout currencies`: If you take a payment in a currency that doesn’t match the currency of one of your bank accounts, it will be converted into your default currency and paid out i [cut] (WC-S-0535)
   - `What currency conversion fees are charged with WooPayments?`: When the currency of a customer payment differs from the currency of any bank account you have on file, WooPayments charges a currency conversion fee as part of [cut] (WC-S-0540)
@@ -2908,7 +2908,7 @@ Basis: SH-C-107 platform_terms "store currency" | SH-C-108 platform_terms "Show 
   - `What currency is used to determine fees`: If the currency in which the customer paid does not match the currency of any bank account on file, the order total is converted to the default currency and the [cut] (WC-S-0539)
   - `Payout currencies`: When using multiple bank accounts, one must be chosen as the default. (WC-S-5314)
   - `Shop currency`: WooCommerce only allows for one base currency per store. (WC-S-0874)
-  - and 6 more statements in `platforms/woocommerce/statements.tsv`
+  - and 6 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -2964,7 +2964,7 @@ Basis: SH-C-114 platform_terms "Shipping and delivery"; platform_terms "profiles
   - `Shipping > Classes`: 'classes' => __( 'Classes', 'woocommerce' ), (WC-S-0019)
   - `Flat rate (flat_rate)`: $this->method_title = __( 'Flat rate', 'woocommerce' ); (WC-S-0284)
   - `Free shipping (free_shipping)`: $this->method_title = __( 'Free shipping', 'woocommerce' ); (WC-S-0285)
-  - and 10 more statements in `platforms/woocommerce/statements.tsv`
+  - and 10 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who decides
 
@@ -2979,7 +2979,7 @@ Basis: SH-C-114 platform_terms "Shipping and delivery"; platform_terms "profiles
   - `قيود الشحن والتوصيل`: "sub_features": []}, {"title": "قيود الشحن والتوصيل", "description": "قيود الشحن والتوصيل", "icon": null, "code": "kyod-alshhn-oaltosyl", "icon_color": null, "i [cut] [scope: plan: سلة برو] (SA-S-2146)
   - `shipping_options_management`: "label": "store setting purchase from salla store"}, {"id": 1182063247, "name": "shipping_options_management", "label": "shipping options management"}, {"id": 2 [cut] (SA-S-2392)
   - `shipping_rules_management`: "label": "quick donation management"}, {"id": 1365099159, "name": "shipping_rules_management", "label": "shipping rules management"}, {"id": 591061392, "name":  [cut] (SA-S-2400)
-  - and 13 more statements in `platforms/salla/statements.tsv`
+  - and 13 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `store_address`: 'desc' => __( 'This is where your business is located. Tax rates and shipping rates will use this address.', 'woocommerce' ), (WC-S-0599)
   - `woocommerce_enable_shipping_calc`: 'id' => 'woocommerce_enable_shipping_calc', 'default' => 'yes', 'type' => 'checkbox', (WC-S-5411)
@@ -3000,7 +3000,7 @@ Basis: SH-C-114 platform_terms "Shipping and delivery"; platform_terms "profiles
   - `write_shipping`: To manage delivery profiles on your selling plans, your app needs the `read_shipping` and `write_shipping` [access scopes](https://shopify.dev/docs/api/usage/ac [cut] (SH-S-6295)
   - `write_shipping`: "text": "write_shipping" (SH-S-1067)
   - `dev.ucp.shopping.fulfillment`: "dev.ucp.shopping.fulfillment" [scope: store capture-plus (its UCP profile)] (SH-S-2531)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `Shipping Zones`: "id": 841809, "name": "Shipping Zones", "key": "apiDetailFolder.841809", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplay [cut] (SA-S-1046)
   - `shippings`: {"id": 16, "slug": "shippings", "icon": "sicon-shipping-fast", "options": [{"item": "read", "name": "read", "disabled": true}, {"item": "read_write", "name": "r [cut] (SA-S-1559)
@@ -3013,7 +3013,7 @@ Basis: SH-C-114 platform_terms "Shipping and delivery"; platform_terms "profiles
   - `wc/v3 > shipping-zone-methods`: 'shipping-zone-methods' => 'WC_REST_Shipping_Zone_Methods_Controller', (WC-S-0115)
   - `wc/v3 > shipping-methods`: 'shipping-methods' => 'WC_REST_Shipping_Methods_Controller', (WC-S-0122)
   - `wc/v4 > shipping-zones`: 'shipping-zones' => ShippingZonesController::class, (WC-S-0135)
-  - and 10 more statements in `platforms/woocommerce/statements.tsv`
+  - and 10 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -3093,7 +3093,7 @@ Basis: SH-C-116 platform_terms "Shipping labels"; platform_terms "Buy and print 
   - `Getting started with shipping labels`: Discounts for shipping labels vary based on your Shopify plan. (SH-S-0719)
   - `A. Shopify Shipping`: Depending on your location, Shopify Shipping provides you with access to purchase third-party shipping services (SH-S-0609)
   - `entitlements.shipping.labels`: {"set": 0, "section": "entitlements", "key": "shipping", "value": {"settingsAccess": true, "labels": true, "__typename": "ShippingType"}} [scope: 2jiwxs-gr (trial); capture-advanced (Advanced App Development, development store); capture-client-store-vny2vy5w (Custom plan, development store); capture-gb-plus (Shopify Plus App Development, development store); capture-grow (Grow App Development, development store); capture-plus (Shopify Plus App Development, development store); capture-plus-dev (Shopify Plus App Development, development store); ctcbwa-r1 (trial); ctcbwa-r1 (Advanced); demo-fake-dev-store (Basic App Development, development store); fake-demo-sharrwah (trial); fake-demo-sharrwah (Advanced); ibx5bt-xy (trial); ts15uk-ug (trial); zyd38b-ze (trial)] (SH-S-5842)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `بوليصات شحن سلة المُخفضة`: "extra_icons": null}, {"parent_code": "mzaya-asasy", "title": "بوليصات شحن سلة المُخفضة", "description": null, "icon": null, "icon_color": null, "icon_backgroun [cut] [scope: plan: سلة بلس] (SA-S-1951)
   - `بوليصات شحن سلة المُخفضة`: "sub_features": [{"parent_code": "alshhn-oaltosyl", "title": "بوليصات شحن سلة المُخفضة", "description": null, "icon": null, "icon_color": null, "icon_background [cut] [scope: plan: سلة بلس] (SA-S-2018)
@@ -3101,7 +3101,7 @@ Basis: SH-C-116 platform_terms "Shipping labels"; platform_terms "Buy and print 
   - `الشحن الاقتصادي عبر مندوبي، ريدبوكس، سمسا (استلام وتسليم من الفرع)`: "extra_icons": null}, {"parent_code": "alshhn-oaltosyl", "title": "الشحن الاقتصادي عبر مندوبي، ريدبوكس، سمسا (استلام وتسليم من الفرع)", "description": null, "ic [cut] [scope: plan: سلة بلس] (SA-S-2020)
   - `مستويات تسعير البوليصات`: "extra_icons": null}, {"parent_code": "alshhn-oaltosyl", "title": "مستويات تسعير البوليصات", "description": null, "icon": null, "icon_color": null, "icon_backgr [cut] [scope: plan: سلة بلس] (SA-S-2022)
   - `حاسبة تكلفة الشحن`: "extra_icons": null}, {"parent_code": "alshhn-oaltosyl", "title": "حاسبة تكلفة الشحن", "description": null, "icon": null, "icon_color": null, "icon_background": [cut] [scope: plan: سلة بلس] (SA-S-2024)
-  - and 3 more statements in `platforms/salla/statements.tsv`
+  - and 3 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `WooCommerce Shipping`: It does not provide live shipping rates at checkout. (WC-S-0906)
   - `WooCommerce Shipping`: WooCommerce Shipping is currently available to stores based in the United States, including U.S. territories, that use U.S. dollars. (WC-S-0905)
@@ -3170,7 +3170,7 @@ Basis: SH-C-118 platform_terms "fulfillments/create"; platform_terms "Fulfill an
   - `write_merchant_managed_fulfillment_orders`: Requires `write_merchant_managed_fulfillment_orders` access scope or `write_third_party_fulfillment_orders` access scope. Also: The user must have fulfill\_and\ [cut] (SH-S-6234)
   - `write_merchant_managed_fulfillment_orders`: Requires `write_merchant_managed_fulfillment_orders` access scope. Also: The user must have fulfill\_and\_ship\_orders permission. (SH-S-6235)
   - `write_third_party_fulfillment_orders`: Requires `write_merchant_managed_fulfillment_orders` access scope, `write_third_party_fulfillment_orders` access scope or `write_marketplace_fulfillment_orders` [cut] (SH-S-6302)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `fulfillments`: 'Enable the Order Fulfillments feature to manage order fulfillment and shipping.', (WC-S-0938)
   - `fulfillments`: 'enabled_by_default' => false, 'disable_ui' => true, (WC-S-5444)
@@ -3190,7 +3190,7 @@ Basis: SH-C-118 platform_terms "fulfillments/create"; platform_terms "Fulfill an
   - `read_assigned_fulfillment_orders`: Requires `read_orders` access scope, `read_assigned_fulfillment_orders` access scope, `read_merchant_managed_fulfillment_orders` access scope, `read_third_party [cut] (SH-S-5936)
   - `read_assigned_fulfillment_orders`: Requires `read_assigned_fulfillment_orders` access scope, `read_merchant_managed_fulfillment_orders` access scope, `read_third_party_fulfillment_orders` access  [cut] (SH-S-5937)
   - `read_marketplace_fulfillment_orders`: Requires `read_orders` access scope, `read_marketplace_orders` access scope, `read_assigned_fulfillment_orders` access scope, `read_merchant_managed_fulfillment [cut] (SH-S-6030)
-  - and 9 more statements in `platforms/shopify/statements.tsv`
+  - and 9 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **WooCommerce**
   - `wc/v4 > fulfillments`: 'fulfillments' => FulfillmentsController::class, (WC-S-0131)
   - `Order Fulfillment`: This system includes both a user-friendly interface and a robust API for integration with your favorite shipping tools and providers. (WC-S-0897)
@@ -3270,7 +3270,7 @@ Basis: SA-C-070 platform_terms "Coupons"; platform_terms "coupon.applied"; conce
   - `إطلاق عروض وخصومات`: "sub_features": []}, {"title": "إطلاق عروض وخصومات", "description": "اجذب المزيد من العملاء عبر تقديم خصومات وعروض خاصة تُطبق تلقائيًا عند الطلب، مع التحكم بنوع [cut] [scope: plan: سلة بلس] (SA-S-2103)
   - `كوبونات تسويقية`: "sub_features": [{"parent_code": "adoat-altsoyk", "title": "كوبونات تسويقية", "description": null, "icon": null, "icon_color": null, "icon_background": null, "e [cut] [scope: plan: سلة برو] (SA-S-2108)
   - `coupon_browse`: "permissions": [{"id": 1209997307, "name": "coupon_browse", "label": "coupon browse"}, {"id": 1041462660, "name": "coupon_management", "label": "coupon manageme [cut] (SA-S-2348)
-  - and 15 more statements in `platforms/salla/statements.tsv`
+  - and 15 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `woocommerce_enable_coupons`: 'id' => 'woocommerce_enable_coupons', 'default' => 'yes', 'type' => 'checkbox', (WC-S-5409)
   - `shop_coupon (post type)`: 'capability_type' => 'shop_coupon', 'map_meta_cap' => true, (WC-S-5410)
@@ -3294,7 +3294,7 @@ Basis: SA-C-070 platform_terms "Coupons"; platform_terms "coupon.applied"; conce
   - `wc/store/v1 > /cart/coupons/(?P<code>[\w-]+)`: const IDENTIFIER = 'cart-coupons-by-code'; (WC-S-0153)
   - `wc/store/v1 > /cart/remove-coupon`: const IDENTIFIER = 'cart-remove-coupon'; (WC-S-0157)
   - `wc-analytics > Coupons`: 'Automattic\WooCommerce\Admin\API\Coupons', (WC-S-0208)
-  - and 7 more statements in `platforms/woocommerce/statements.tsv`
+  - and 7 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -3328,7 +3328,7 @@ Basis: SH-C-129 platform_terms "Marketing"; platform_terms "Campaigns"; inventor
   - `Extensions > Marketing`: Marketing (WC-S-0705)
   - `Extensions > Marketing > Advertising and promotions`: Advertising and promotions (WC-S-0755)
   - `Extensions > Marketing > Automation`: Automation (WC-S-0756)
-  - and 6 more statements in `platforms/woocommerce/statements.tsv`
+  - and 6 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Who decides
 
@@ -3345,7 +3345,7 @@ Basis: SH-C-129 platform_terms "Marketing"; platform_terms "Campaigns"; inventor
   - `campaign_browse`: "label": "coupon management"}, {"id": 1061081537, "name": "campaign_browse", "label": "campaign browse"}, {"id": 200905861, "name": "campaign_management", "labe [cut] (SA-S-2350)
   - `campaign_management`: "label": "campaign browse"}, {"id": 200905861, "name": "campaign_management", "label": "campaign management"}, {"id": 576560079, "name": "forget_cart_browse", " [cut] (SA-S-2351)
   - `campaign_browse`: "en": "coupon management"}}, {"id": 1061081537, "key": "campaign_browse", "name": {"ar": "الاطلاع على الحملات التسويقية", "en": "campaign browse"}}, {"id": 2009 [cut] (SA-S-2567)
-  - and 7 more statements in `platforms/salla/statements.tsv`
+  - and 7 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 - **WooCommerce**
   - `woocommerce-marketing`: 'id' => 'woocommerce-marketing', 'title' => 'Marketing', 'capability' => 'manage_woocommerce', (WC-S-5425)
   - `General product information`: Since these are required fields for any product to be approved in Google Merchant Center, Google for WooCommerce will not sync WooCommerce products that do not  [cut] [scope: Google for WooCommerce] (WC-S-5492 WC-S-5493)
@@ -3372,7 +3372,7 @@ Basis: SH-C-129 platform_terms "Marketing"; platform_terms "Campaigns"; inventor
   - `wc-admin > marketing/channels (MarketingChannels)`: 'Automattic\WooCommerce\Admin\API\MarketingChannels', (WC-S-0189)
   - `wc-admin > marketing/campaigns (MarketingCampaigns)`: 'Automattic\WooCommerce\Admin\API\MarketingCampaigns', (WC-S-0190)
   - `wc-admin > marketing/campaign-types (MarketingCampaignTypes)`: 'Automattic\WooCommerce\Admin\API\MarketingCampaignTypes', (WC-S-0191)
-  - and 1 more statements in `platforms/woocommerce/statements.tsv`
+  - and 1 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -3496,7 +3496,7 @@ Basis: SH-C-135 platform_terms "Sales channels"; inventory SH-I-0552 "product_pu
   - `write_publications`: Requires `write_publications` access scope. Also: The user must have a permission to unpublish a product. (SH-S-6284)
   - `write_publications`: Requires `write_publications` access scope. Also: The user must have a permission to create and edit catalogs. (SH-S-6285)
   - `When to create a sales channel?`: Only create a sales channel if you own and operate, or are contracted to represent, a distinct surface where merchants can promote or sell products outside Shop [cut] (SH-S-0701)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `الربط بمنصات التسوّق العالمية`: الربط بمنصات التسوّق العالمية [scope: plan: سلة سبيشل] (SA-S-2195)
   - `instagram-api`: {"position": 1, "name": "instagram-api", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-2962)
@@ -3517,7 +3517,7 @@ Basis: SH-C-135 platform_terms "Sales channels"; inventory SH-I-0552 "product_pu
   - `read_publications`: The webhook topic for `collection_publications/update` events. Occurs whenever a collection publication listing is updated. Requires the `read_publications` sco [cut] (SH-S-6103)
   - `read_publications`: The webhook topic for `product_publications/create` events. Occurs whenever a product publication for an active product is created, or whenever an existing prod [cut] (SH-S-6104)
   - `read_resource_feedbacks`: Requires `read_resource_feedbacks` access scope. Also: App must be configured to use the Storefront API or as a Sales Channel. (SH-S-6105)
-  - and 3 more statements in `platforms/shopify/statements.tsv`
+  - and 3 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `product.channels.changed`: {"id": 822945434, "slug": "product.channels.changed", "url": "https://docs.salla.dev/doc-433805#product-channels-changed-webhook-events-model", "order": 6, "is_ [cut] (SA-S-1596)
   - `product.unpublish`: {"id": 1388460461, "slug": "product.unpublish", "url": "https://docs.salla.dev/433805m0", "order": 15, "is_enabled": true, "name": {"ar": "تم إلغاء نشر المنتج ف [cut] (SA-S-1598)
@@ -3544,7 +3544,7 @@ Basis: SH-C-146 platform_terms "Customer events"; platform_terms "Web pixel"; in
   - `customer_events`: "title": "Customer events" (SH-S-1498)
   - `How web pixels work`: Pixels are JavaScript code snippets that run on the online store and collect behavioral data, referred to as (SH-S-0706)
   - `Benefits`: by loading pixels in a secure sandbox environment with APIs for subscribing to customer events. (SH-S-0708)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `ads Track`: {"id": 343420743, "name": "ads Track", "type": "app", "position": 2} (SA-S-1189)
   - `Pixels & feeds`: {"position": 43, "kind": "link", "text": "Pixels & feeds", "href": "/marketing/integration-tools/snapchat", "parent": 0, "list": 3} (SA-S-1813)
@@ -3560,7 +3560,7 @@ Basis: SH-C-146 platform_terms "Customer events"; platform_terms "Web pixel"; in
   - `write_pixels`: Requires `write_pixels` access scope. Also: The app must have the write\_server\_pixels access scope, and user access permission. (SH-S-6272)
   - `9.11 Shopify Pixel Manager`: Shopify allows you to add pixels to your Shopify Store to enable you or a third party to track customer events (the "Shopify Pixel Manager"). (SH-S-0066)
   - `Requesting consent`: In regions where customers must consent to tracking, app extension callbacks are executed only after consent is given. [scope: regions where customers must consent to tracking] (SH-S-0707)
-  - and 1 more statements in `platforms/shopify/statements.tsv`
+  - and 1 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `الربط مع الخدمات الإعلانية`: "sub_features": []}, {"title": "الربط مع الخدمات الإعلانية", "description": "قم بإدارة حملاتك التسويقية باحترافية عبر ربط متجرك بخدمات إعلانية مثل Google Ads, S [cut] [scope: plan: سلة برو] (SA-S-2149)
   - `google-tag`: {"position": 20, "name": "google-tag", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-2981)
@@ -3568,7 +3568,7 @@ Basis: SH-C-146 platform_terms "Customer events"; platform_terms "Web pixel"; in
   - `google-merchant-feed`: {"position": 240, "name": "google-merchant-feed", "value": {"enabled": false, "released": true, "type": "app", "app_id": null, "plans": ["plus", "pro", "special [cut] [scope: plans: plus, pro, special] (SA-S-3201)
   - `google-site-verification`: {"position": 241, "name": "google-site-verification", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type" [cut] [scope: plans: plus, pro, special] (SA-S-3202)
   - `facebook-catalog-feed`: {"position": 242, "name": "facebook-catalog-feed", "value": {"enabled": false, "released": true, "type": "app", "app_id": null, "plans": ["plus", "pro", "specia [cut] [scope: plans: plus, pro, special] (SA-S-3203)
-  - and 8 more statements in `platforms/salla/statements.tsv`
+  - and 8 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -3585,7 +3585,7 @@ Basis: SH-C-146 platform_terms "Customer events"; platform_terms "Web pixel"; in
   - `read_product_listings`: The webhook topic for `product_feeds/create` events. Triggers when product feed is created Requires the `read_product_listings` scope. (SH-S-6093)
   - `read_product_listings`: The webhook topic for `product_feeds/full_sync` events. Triggers when a full sync for a product feed is performed Requires the `read_product_listings` scope. (SH-S-6094)
   - `write_product_feeds`: "text": "write_product_feeds" (SH-S-1047)
-  - and 11 more statements in `platforms/shopify/statements.tsv`
+  - and 11 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `meta.meta_type_1_desc`: اجمع بيانات التتبع من المتصفح والخادم معًا لتحصل على قياس أكثر دقة لأداء الإعلانات. (SA-S-5136)
   - `Device Mode Events`: "id": 5449698, "name": "Device Mode Events", "key": "apiDetailFolder.5449698", "shareSettings": {"directoryTreeDisplayStyle": "MODULE_TITLE", "folderContentsDis [cut] (SA-S-1082)
@@ -3593,7 +3593,7 @@ Basis: SH-C-146 platform_terms "Customer events"; platform_terms "Web pixel"; in
   - `Product Added`: {"position": 0, "line": 7, "headings": ["Cart & Checkout Events", "Available Events"], "indent": 0, "item": "`Product Added` - Customer adds a product to cart"} (SA-S-1339)
   - `Product Removed`: {"position": 1, "line": 8, "headings": ["Cart & Checkout Events", "Available Events"], "indent": 0, "item": "`Product Removed` - Customer removes a product from [cut] (SA-S-1340)
   - `Cart Viewed`: {"position": 2, "line": 9, "headings": ["Cart & Checkout Events", "Available Events"], "indent": 0, "item": "`Cart Viewed` - Customer views their shopping cart" [cut] (SA-S-1341)
-  - and 61 more statements in `platforms/salla/statements.tsv`
+  - and 61 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Stated reason
 
@@ -3644,7 +3644,7 @@ Basis: SH-C-139 platform_terms "Storefront API" | SA-C-101 statement SA-S-5140 "
   - `unauthenticated_read_customers`: * Your app has the `unauthenticated_read_customers`, `unauthenticated_write_customers`, `read_products`, `write_products`, `read_draft_orders`, and `write_draft [cut] (SH-S-6151)
   - `unauthenticated_read_customers`: * Your Headless channel or custom app has the `unauthenticated_read_product_listings`, `unauthenticated_read_customers` and `unauthenticated_write_checkouts` [a [cut] (SH-S-6152)
   - `unauthenticated_read_metaobjects`: Requires `unauthenticated_read_metaobjects` access scope. (SH-S-6153)
-  - and 13 more statements in `platforms/shopify/statements.tsv`
+  - and 13 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Twilight JS SDK`: Twilight comes with a JavaScript SDK for the Salla storefront APIs. (SA-S-5140)
 - **WooCommerce**
@@ -3654,7 +3654,7 @@ Basis: SH-C-139 platform_terms "Storefront API" | SA-C-101 statement SA-S-5140 "
   - `wc/store/v1 > /cart/add-item`: const IDENTIFIER = 'cart-add-item'; (WC-S-0150)
   - `wc/store/v1 > /cart/apply-coupon`: const IDENTIFIER = 'cart-apply-coupon'; (WC-S-0151)
   - `wc/store/v1 > /cart/coupons`: const IDENTIFIER = 'cart-coupons'; (WC-S-0152)
-  - and 38 more statements in `platforms/woocommerce/statements.tsv`
+  - and 38 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Stated reason
 
@@ -3687,7 +3687,7 @@ Basis: SH-C-142 platform_terms "Point of Sale"; platform_terms "Shopify Point of
   - `Extensions > Official payments > In-person payments`: In-person payments (WC-S-0711)
   - `Extensions > Store management > Point of sale`: Point of sale (WC-S-0753)
   - `point_of_sale`: 'Enable Point of Sale functionality in the WooCommerce mobile apps.', (WC-S-0937)
-  - and 1 more statements in `platforms/woocommerce/statements.tsv`
+  - and 1 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Who decides
 
@@ -3704,7 +3704,7 @@ Basis: SH-C-142 platform_terms "Point of Sale"; platform_terms "Shopify Point of
   - `salla_point_manage_accounts`: "label": "salla point add employees"}, {"id": 1403796940, "name": "salla_point_manage_accounts", "label": "salla point manage accounts"}, {"id": 763976909, "nam [cut] (SA-S-2443)
   - `salla_point_manage_payments`: "label": "salla point manage accounts"}, {"id": 763976909, "name": "salla_point_manage_payments", "label": "salla point manage payments"}, {"id": 2136374222, "n [cut] (SA-S-2444)
   - `salla_point_return_policy`: "label": "salla point manage payments"}, {"id": 2136374222, "name": "salla_point_return_policy", "label": "salla point return policy"}, {"id": 1228708559, "name [cut] (SA-S-2445)
-  - and 25 more statements in `platforms/salla/statements.tsv`
+  - and 25 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Requirements`: Your store address must be in one of the supported countries. (WC-S-0893)
   - `Requirements`: You must be using that country’s native currency as the store currency. (WC-S-0894)
@@ -3757,7 +3757,7 @@ Basis: SH-C-145 platform_terms "Analytics"; platform_terms "Reports" | SA-C-220 
   - `Store performance`: {"position": 85, "kind": "link", "text": "Store performance", "href": "/reports/performance", "parent": 0, "list": 6} (SA-S-1855)
   - `Smart analytics`: {"position": 86, "kind": "link", "text": "Smart analytics", "href": "/reports/smart-analysis", "parent": 0, "list": 6} (SA-S-1856)
   - `Reports`: {"position": 87, "kind": "link", "text": "Reports", "href": "/reports", "parent": 0, "list": 6} (SA-S-1857)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `WooCommerce > Reports`: add_submenu_page( 'woocommerce', __( 'Reports', 'woocommerce' ), __( 'Reports', 'woocommerce' ), 'view_woocommerce_reports', 'wc-reports', array( $this, 'report [cut] (WC-S-0043)
   - `Analytics`: 'title' => __( 'Analytics', 'woocommerce' ), (WC-S-0064)
@@ -3765,7 +3765,7 @@ Basis: SH-C-145 platform_terms "Analytics"; platform_terms "Reports" | SA-C-220 
   - `Analytics > Products`: 'title' => __( 'Products', 'woocommerce' ), (WC-S-0066)
   - `Analytics > Revenue`: 'title' => __( 'Revenue', 'woocommerce' ), (WC-S-0067)
   - `Analytics > Orders`: 'title' => __( 'Orders', 'woocommerce' ), (WC-S-0068)
-  - and 8 more statements in `platforms/woocommerce/statements.tsv`
+  - and 8 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Who decides
 
@@ -3783,7 +3783,7 @@ Basis: SH-C-145 platform_terms "Analytics"; platform_terms "Reports" | SA-C-220 
   - `تحليلات المبيعات`: "extra_icons": null}, {"parent_code": "altkaryr", "title": "تحليلات المبيعات", "description": null, "icon": null, "icon_color": null, "icon_background": null, " [cut] [scope: plan: سلة بلس] (SA-S-2046)
   - `تحليلات العملاء`: "extra_icons": null}, {"parent_code": "altkaryr", "title": "تحليلات العملاء", "description": null, "icon": null, "icon_color": null, "icon_background": null, "e [cut] [scope: plan: سلة بلس] (SA-S-2047)
   - `تحليلات الزيارات`: "extra_icons": null}, {"parent_code": "altkaryr", "title": "تحليلات الزيارات", "description": null, "icon": null, "icon_color": null, "icon_background": null, " [cut] [scope: plan: سلة بلس] (SA-S-2048)
-  - and 72 more statements in `platforms/salla/statements.tsv`
+  - and 72 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `analytics (woocommerce_analytics_enabled)`: 'option_key' => Analytics::TOGGLE_OPTION_NAME, 'is_experimental' => false, 'enabled_by_default' => true, 'disable_ui' => false, (WC-S-5374)
   - `wc-reports`: add_submenu_page( 'woocommerce', __( 'Reports', 'woocommerce' ), __( 'Reports', 'woocommerce' ), 'view_woocommerce_reports', 'wc-reports', array( $this, 'report [cut] (WC-S-0043)
@@ -3804,7 +3804,7 @@ Basis: SH-C-145 platform_terms "Analytics"; platform_terms "Reports" | SA-C-220 
   - `read_reports`: 2. Request the `read_reports` access scope so that your app can read analytics and reporting data. (SH-S-5905)
   - `read_reports`: Running `shopifyqlQuery` requires the [`read_reports`](https://shopify.dev/docs/api/usage/access-scopes#authenticated-access-scopes) access scope, [Level 2 acce [cut] (SH-S-5906)
   - `read_reports`: [`shopifyqlQuery`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyqlQuery) requires the [`read_reports`](https://shopify.dev/docs/api/usage/ac [cut] (SH-S-5907)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Report Creator`: The Report Creator is a powerful new feature in the Salla Partners Portal that enables developers to build custom analytical reports to be displayed on the Sall [cut] (SA-S-5146)
 - **WooCommerce**
@@ -3814,7 +3814,7 @@ Basis: SH-C-145 platform_terms "Analytics"; platform_terms "Reports" | SA-C-220 
   - `wc/v3 > reports-orders-totals`: 'reports-orders-totals' => 'WC_REST_Report_Orders_Totals_Controller', (WC-S-0105)
   - `wc/v3 > reports-products-totals`: 'reports-products-totals' => 'WC_REST_Report_Products_Totals_Controller', (WC-S-0106)
   - `wc/v3 > reports-customers-totals`: 'reports-customers-totals' => 'WC_REST_Report_Customers_Totals_Controller', (WC-S-0107)
-  - and 44 more statements in `platforms/woocommerce/statements.tsv`
+  - and 44 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Stated reason
 
@@ -3832,7 +3832,7 @@ Basis: SH-C-148 platform_terms "Cookie banner"; platform_terms "Customer privacy
 
 - **Shopify**
   - `privacy`: "title": "Customer privacy" (SH-S-1502)
-  - `help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting`: Because privacy laws and regulations vary across different regions, the **Customer privacy** settings lets you customize your privacy settings for each country  [cut] (SH-S-0662)
+  - [`help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting`](https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting): Because privacy laws and regulations vary across different regions, the **Customer privacy** settings lets you customize your privacy settings for each country  [cut] (SH-S-0662)
   - `Customer Privacy API`: "label": "Customer Privacy API" (SH-S-0835)
   - `customers`: [**Customers**](https://admin.shopify.com/customers) (SH-S-6362)
 - **Salla**
@@ -3847,10 +3847,10 @@ Basis: SH-C-148 platform_terms "Cookie banner"; platform_terms "Customer privacy
   - `customer-privacy`: "eligibility":{"permissions":["PREFERENCES"]} (SH-S-5131)
   - `customer-privacy-policy-modal`: "eligibility":{"permissions":["MANAGE_POLICIES"]} (SH-S-5253)
   - `customer-privacy:consent-banner`: "eligibility":{"entitlements":["storefront.enabled"]} (SH-S-5031)
-  - `help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting`: Because privacy laws and regulations vary across different regions, the **Customer privacy** settings lets you customize your privacy settings for each country  [cut] (SH-S-0662)
+  - [`help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting`](https://help.shopify.com/en/manual/privacy-and-security/privacy/customer-privacy-setting): Because privacy laws and regulations vary across different regions, the **Customer privacy** settings lets you customize your privacy settings for each country  [cut] (SH-S-0662)
   - `entitlements.storefront.enabled`: {"set": 0, "section": "entitlements", "key": "storefront", "value": {"enabled": true, "__typename": "StorefrontType"}} [scope: 2jiwxs-gr (trial); capture-advanced (Advanced App Development, development store); capture-client-store-vny2vy5w (Custom plan, development store); capture-gb-plus (Shopify Plus App Development, development store); capture-grow (Grow App Development, development store); capture-plus (Shopify Plus App Development, development store); capture-plus-dev (Shopify Plus App Development, development store); ctcbwa-r1 (trial); ctcbwa-r1 (Advanced); demo-fake-dev-store (Basic App Development, development store); fake-demo-sharrwah (trial); fake-demo-sharrwah (Advanced); ibx5bt-xy (trial); ts15uk-ug (trial); zyd38b-ze (trial)] (SH-S-5364)
-  - `apps.shopify.com/built-in-features/automated-privacy`: Your Shopify plan includes automated privacy features that are enabled by default and automatically update as both your store and privacy regulations change. (SH-S-7210)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - [`apps.shopify.com/built-in-features/automated-privacy`](https://apps.shopify.com/built-in-features/automated-privacy): Your Shopify plan includes automated privacy features that are enabled by default and automatically update as both your store and privacy regulations change. (SH-S-7210)
+  - and 2 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `customer-account-deletion`: {"position": 213, "name": "customer-account-deletion", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3174)
   - `customer-data-export`: {"position": 214, "name": "customer-data-export", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3175)
@@ -3867,7 +3867,7 @@ Basis: SH-C-148 platform_terms "Cookie banner"; platform_terms "Customer privacy
   - `Configuration options`: Using Shopify alone doesn't guarantee that a merchant complies with the General Data Protection Regulation (GDPR). (SH-S-0646)
   - `9.11 Shopify Pixel Manager (summary)`: If you use the Shopify Pixel Manager, you are responsible for obtaining all necessary consents from store visitors and customers whose events you track. (SH-S-0067)
   - `Processing erasure requests`: When you submit a request to erase a customer's personal data from their profile, Shopify processes the request for you. (SH-S-0666)
-  - `help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data`: As a Shopify merchant, you're responsible for complying with the privacy and data protection laws and regulations that apply to your business. (SH-S-0663)
+  - [`help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data`](https://help.shopify.com/en/manual/privacy-and-security/privacy/processing-customer-data): As a Shopify merchant, you're responsible for complying with the privacy and data protection laws and regulations that apply to your business. (SH-S-0663)
   - `Erasing a customer's personal data`: It's your responsibility to contact any other companies that you've shared the customer's personal data with. (SH-S-0665)
   - `Erasing a customer's personal data`: In response to a request to erase, Shopify erases personal data, such as your customer's name and address. (SH-S-0664)
 - **Salla**
@@ -3885,7 +3885,7 @@ Basis: SH-C-148 platform_terms "Cookie banner"; platform_terms "Customer privacy
   - `read_privacy_settings`: "text": "read_privacy_settings" (SH-S-1044)
   - `Customer Privacy API`: "label": "Customer Privacy API" (SH-S-0835)
   - `2. Using the Shopify API`: integrate with Shopify's Consent Tracking API (also referred to as the "Customer Privacy API") (SH-S-0224)
-  - and 4 more statements in `platforms/shopify/statements.tsv`
+  - and 4 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `عرض سياسة الخصوصية أثناء تسجيل العميل`: عند قيام العميل بإنشاء حساب جديد في متجرك، تظهر له نافذة تسجيل تتضمن تنبيه واضح يفيد بأن إتمام عملية التسجيل يُعد موافقة على سياسة الخصوصية الخاصة بالمتجر، مع إ [cut] (SA-S-5023)
 - **WooCommerce**
@@ -3895,7 +3895,7 @@ Basis: SH-C-148 platform_terms "Cookie banner"; platform_terms "Customer privacy
   - `add_exporter: WooCommerce Customer Payment Tokens`: $this->add_exporter( 'woocommerce-customer-tokens', __( 'WooCommerce Customer Payment Tokens', 'woocommerce' ), array( 'WC_Privacy_Exporters', 'customer_tokens_ [cut] (WC-S-0360)
   - `add_eraser: WooCommerce Customer Data`: $this->add_eraser( 'woocommerce-customer-data', __( 'WooCommerce Customer Data', 'woocommerce' ), array( 'WC_Privacy_Erasers', 'customer_data_eraser' ) ); (WC-S-0361)
   - `add_eraser: WooCommerce Customer Orders`: $this->add_eraser( 'woocommerce-customer-orders', __( 'WooCommerce Customer Orders', 'woocommerce' ), array( 'WC_Privacy_Erasers', 'order_data_eraser' ) ); (WC-S-0362)
-  - and 2 more statements in `platforms/woocommerce/statements.tsv`
+  - and 2 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### Stated reason
 
@@ -3945,7 +3945,7 @@ Basis: SH-C-180 platform_terms "Data Processing Addendum"; platform_terms "Data 
   - `Controllers and Responsible Companies: Woo Services`: Automattic Inc. and WooCommerce, Inc. are also the joint controllers for some of the processing activities related to Services provided by WooCommerce Ireland L [cut] (WC-S-0497)
   - `Request a data processing agreement`: The Data Processing Agreement is an amendment to our Terms of Service and is available to all WordPress.com site owners. [scope: WordPress.com site owners] (WC-S-0847)
   - `19. Data Processing Agreement`: If you need a data processing agreement (DPA) with us for the GDPR requirements that apply to us as a data processor for your website, please follow these instr [cut] (WC-S-0658)
-  - and 1 more statements in `platforms/woocommerce/statements.tsv`
+  - and 1 more statements in [`platforms/woocommerce/statements.tsv`](../platforms/woocommerce/statements.tsv)
 
 ### How it meets the rest
 
@@ -3992,12 +3992,12 @@ Basis: SH-C-181 inventory SH-I-2285 "International transfers of personal data" |
 
 - **Shopify**
   - `Where we send your information, Transfers outside of the EEA, the UK and Switzer`: If you are located in the EEA, the UK, or Switzerland, your Personal Data is received by our Irish affiliate, Shopify International Ltd. [scope: people located in the EEA, the UK, or Switzerland] (SH-S-0227)
-  - `help.shopify.com/en/manual/your-account/privacy/subprocessors.md`: All personal data from customers in the European Economic Area (EEA), the United Kingdom (U.K.), and Switzerland is initially processed by Shopify International [cut] [scope: personal data from customers in the EEA, the UK and Switzerland] (SH-S-0194)
+  - [`help.shopify.com/en/manual/your-account/privacy/subprocessors.md`](https://help.shopify.com/en/manual/your-account/privacy/subprocessors.md): All personal data from customers in the European Economic Area (EEA), the United Kingdom (U.K.), and Switzerland is initially processed by Shopify International [cut] [scope: personal data from customers in the EEA, the UK and Switzerland] (SH-S-0194)
   - `Onward transfers of personal data from the EEA and the UK`: International Limited also acts as Shopify’s main establishment for General Data Protection Regulation (GDPR) purposes. (SH-S-0641)
   - `How Shopify meets the GDPR requirements for international data transfers`: Shopify relies on the European Commission’s adequacy decision for Canada when Shopify International Limited transfers personal data to its Canadian-registered c [cut] (SH-S-0640)
   - `Where we send your information`: We are a Canadian company, but we work with and process data about individuals across the world. To operate our business, we may send your Personal Data outside [cut] (SH-S-0175)
   - `Where we send your information, Transfers outside of the EEA, the UK and Switzer`: Your information is then sent to other Shopify locations and to service providers who may be located in other regions, including Canada (where we are headquarte [cut] (SH-S-0226)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **WooCommerce**
   - `Transferring Information`: These measures include entering into European Commission or UK government approved standard contractual arrangements with entities based in countries outside th [cut] (WC-S-0499)
 
@@ -4007,7 +4007,7 @@ Basis: SH-C-181 inventory SH-I-2285 "International transfers of personal data" |
   - `A. Global Data Transfers`: You acknowledge that Your Customer Personal Data may be transferred and processed in any country in which Shopify, its affiliated companies or third party servi [cut] (SH-S-0188)
   - `Appendix C, 8. International Transfers`: Subject to compliance with European Data Protection Laws, Shopify International Ltd. may transfer Your Customer Personal Data processed under this Appendix outs [cut] (SH-S-0191)
   - `How Shopify meets the GDPR requirements for international data transfers`: Shopify also employs comprehensive data transfer and processing agreements (DPAs) incorporating the latest version of the Standard Contractual Clauses (SCCs) ap [cut] (SH-S-0643)
-  - `www.shopify.com/legal/binding-corporate-rules`: The links below reflect our most recent BCRs, which took effect on July 8, 2026. (SH-S-0648)
+  - [`www.shopify.com/legal/binding-corporate-rules`](https://www.shopify.com/legal/binding-corporate-rules): The links below reflect our most recent BCRs, which took effect on July 8, 2026. (SH-S-0648)
   - `Where we send your information, Transfers outside of the EEA, the UK and Switzer`: If you are in the EEA or Switzerland, when we send your Personal Data to any other Shopify entity outside the EEA or Switzerland, it is transferred in accordanc [cut] [scope: people in the EEA or Switzerland] (SH-S-0176)
 - **WooCommerce**: gap (searched, not found)
 
@@ -4100,7 +4100,7 @@ Basis: SH-C-150 platform_terms "Notifications" | SA-C-011 platform_terms "Notifi
   - `store_notification_settings_management`: "label": "sms archive message view"}, {"id": 1930408679, "name": "store_notification_settings_management", "label": "store notification settings management"}, { [cut] (SA-S-2416)
   - `sms_archive_browse`: "en": "app builder management"}}, {"id": 1464104165, "key": "sms_archive_browse", "name": {"ar": "استعراض إرشيف الرسائل", "en": "sms archive browse"}}, {"id": 5 [cut] (SA-S-2631)
   - `sms_archive_message_view`: "en": "sms archive browse"}}, {"id": 555914214, "key": "sms_archive_message_view", "name": {"ar": "مشاهدة محتوى الرسائل", "en": "sms archive message view"}}, {" [cut] (SA-S-2632)
-  - and 7 more statements in `platforms/salla/statements.tsv`
+  - and 7 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -4172,7 +4172,7 @@ Basis: SH-C-154 platform_terms "Reviews"; platform_terms "Product review apps" |
   - `Add media to reviews`: "feedback/image_attachment":"Add media to reviews" (SA-S-1720)
   - `Edit or delete review`: "feedback/update_rating":"Edit or delete review" (SA-S-1721)
   - `Reviews & questions`: {"position": 90, "kind": "link", "text": "Reviews & questions", "href": "/feedback", "parent": 0, "list": 7} (SA-S-1860)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Products > Reviews`: __( 'Reviews', 'woocommerce' ), (WC-S-0056)
   - `Review request (WC_Email_Customer_Review_Request)`: $this->title = __( 'Review request', 'woocommerce' ); (WC-S-0313)
@@ -4188,7 +4188,7 @@ Basis: SH-C-154 platform_terms "Reviews"; platform_terms "Product review apps" |
   - `reviews_management`: "label": "ask browse review shipping companies"}, {"id": 1742602672, "name": "reviews_management", "label": "reviews management"}, {"id": 834347185, "name": "qu [cut] (SA-S-2311)
   - `questions_management`: "label": "reviews management"}, {"id": 834347185, "name": "questions_management", "label": "questions management"}, {"id": 58740658, "name": "reviews_and_questi [cut] (SA-S-2312)
   - `reviews_and_questions_browse`: "label": "questions management"}, {"id": 58740658, "name": "reviews_and_questions_browse", "label": "reviews and questions browse"}], "position": 5} (SA-S-2313)
-  - and 14 more statements in `platforms/salla/statements.tsv`
+  - and 14 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `woocommerce_review_rating_verification_required`: 'desc' => __( 'Reviews can only be left by "verified owners"', 'woocommerce' ), (WC-S-0950)
   - `woocommerce_enable_reviews`: 'id' => 'woocommerce_enable_reviews', 'default' => 'yes', 'type' => 'checkbox', (WC-S-5389)
@@ -4290,7 +4290,7 @@ Basis: SH-C-156 platform_terms "Apps"; platform_terms "Third Party Services"; in
   - `apps:request_grant`: "path":"oauth/request_grant" (SH-S-5039)
   - `apps`: "title": "Apps" (SH-S-1495)
   - `Apps`: "text": "Apps" (SH-S-1535)
-  - and 2 more statements in `platforms/shopify/statements.tsv`
+  - and 2 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `Installed apps`: {"position": 26, "kind": "link", "text": "Installed apps", "href": "/apps"} (SA-S-1702)
   - `My apps`: {"position": 113, "kind": "link", "text": "My apps", "href": "/apps/installed", "parent": 0, "list": 10} (SA-S-1883)
@@ -4298,7 +4298,7 @@ Basis: SH-C-156 platform_terms "Apps"; platform_terms "Third Party Services"; in
   - `My Apps`: {"position": 3, "kind": "link", "text": "My Apps", "href": "/apps", "list": 2} (SA-S-1906)
   - `@salla.sa/ui-merchant-apps`: {"id": 1728399567489, "name": "@salla.sa/ui-merchant-apps", "Prod": {}, "env": "prod", "path": "/apps", "position": 12} (SA-S-3541)
   - `## 2. What Salla is and is not`: Salla also offers connected products such as Salla Point, Salla Ads, Mahally, an app maker, an app marketplace, and enterprise-oriented services. (SA-S-0002)
-  - and 1 more statements in `platforms/salla/statements.tsv`
+  - and 1 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Extensions`: Extensions (WC-S-0694)
 
@@ -4307,11 +4307,11 @@ Basis: SH-C-156 platform_terms "Apps"; platform_terms "Third Party Services"; in
 - **Shopify**
   - `apps:list`: "eligibility":{"oneOf":[{"permissions":["APPLICATIONS"]},{"permissions":["LIMITED_APPLICATIONS"]}]} (SH-S-5028)
   - `apps:extension_details`: "eligibility":{"betas":["700dab93"],"oneOf":[{"permissions":["APPLICATIONS"]},{"permissions":["LIMITED_APPLICATIONS"]}]} (SH-S-5037)
-  - `shopify.dev/docs/api/usage/access-scopes.md`: Merchants approve the scopes when they install it. (SH-S-0755)
+  - [`shopify.dev/docs/api/usage/access-scopes.md`](https://shopify.dev/docs/api/usage/access-scopes.md): Merchants approve the scopes when they install it. (SH-S-0755)
   - `9.9 Third Party Services and Third Party Partners`: Shopify does not guarantee the availability of Third Party Services and you acknowledge that Shopify may disable access to any Third Party Services at any time  [cut] (SH-S-0060)
   - `Integrate with 1000s of apps`: {"kind": "row", "section": 1, "position": 68, "cells": [{"tag": "th", "text": "Integrate with 1000s of apps", "scope": "row"}, {"tag": "td", "text": "Included"} [cut] [scope: plans, one cell each, in the order of the table header: BasicStart for free, GrowStart for free, AdvancedStart for free, PlusTry for $399] (SH-S-7052)
   - `Shopify App Pricing, Important note`: All apps published on the Shopify App Store are required to use a Shopify provided billing solution and adhere to the terms and conditions of the [Shopify Partn [cut] (SH-S-0284)
-  - and 5 more statements in `platforms/shopify/statements.tsv`
+  - and 5 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `marketplace_apps_management`: "label": "store design management"}, {"id": 731002523, "name": "marketplace_apps_management", "label": "marketplace apps management"}, {"id": 92231140, "name":  [cut] (SA-S-2412)
   - `marketplace_apps_management`: "en": "store design management"}}, {"id": 731002523, "key": "marketplace_apps_management", "name": {"ar": "التطبيقات المثبتة", "en": "marketplace apps managemen [cut] (SA-S-2629)
@@ -4319,7 +4319,7 @@ Basis: SH-C-156 platform_terms "Apps"; platform_terms "Third Party Services"; in
   - `zapier-service`: {"position": 239, "name": "zapier-service", "value": {"enabled": false, "released": true, "plans": ["pro", "special"], "countries": [], "type": "feature"}} [scope: plans: pro, special] (SA-S-3200)
   - `poptin`: {"position": 246, "name": "poptin", "value": {"enabled": false, "released": false, "type": "app", "app_id": null, "plans": ["plus", "pro", "special"], "countrie [cut] [scope: plans: plus, pro, special] (SA-S-3207)
   - `convert-flow`: {"position": 247, "name": "convert-flow", "value": {"enabled": false, "released": false, "type": "app", "app_id": "2055995646", "plans": ["plus", "pro", "specia [cut] [scope: plans: plus, pro, special] (SA-S-3208)
-  - and 28 more statements in `platforms/salla/statements.tsv`
+  - and 28 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `1.1.3`: 1.1.3. The Product must be GPL compatible and shall be licensed under the GPL. (WC-S-0577)
   - `11. Third-Party Services`: While using the Services, you may enable, use, or purchase services, products, software, embeds, or applications (like themes, extensions, plugins, blocks, or p [cut] (WC-S-0852)
@@ -4328,8 +4328,8 @@ Basis: SH-C-156 platform_terms "Apps"; platform_terms "Third Party Services"; in
 ### Who is legally responsible
 
 - **Shopify**
-  - `help.shopify.com/en/manual/apps/apps-by-shopify.md`: Apps that are made by Shopify are usually free and are supported by Shopify. (SH-S-0738)
-  - `help.shopify.com/en/manual/apps/apps-by-shopify.md`: Apps that are developed by a third-party developer might have [app charges](/manual/your-account/manage-billing/billing-charges/types-of-charges/third-party-cha [cut] (SH-S-0739)
+  - [`help.shopify.com/en/manual/apps/apps-by-shopify.md`](https://help.shopify.com/en/manual/apps/apps-by-shopify.md): Apps that are made by Shopify are usually free and are supported by Shopify. (SH-S-0738)
+  - [`help.shopify.com/en/manual/apps/apps-by-shopify.md`](https://help.shopify.com/en/manual/apps/apps-by-shopify.md): Apps that are developed by a third-party developer might have [app charges](/manual/your-account/manage-billing/billing-charges/types-of-charges/third-party-cha [cut] (SH-S-0739)
   - `9.9 Third Party Services and Third Party Partners`: Such Third Party Services are made available only as a convenience, and your purchase, access or use of any such Third Party Services is solely between you and  [cut] (SH-S-0058)
   - `9.9 Third Party Services and Third Party Partners`: You acknowledge that Shopify has no control over Third Party Services or Third Party Providers and will not be responsible or liable to you or anyone else for s [cut] (SH-S-0059)
   - `6. Merchant Agreement, Privacy and Data Security, Merchant Agreement and Privacy`: Developer must inform Merchants in the Merchant Agreement that: (i) Developer is solely responsible for the Application; (ii) Shopify is not liable for any faul [cut] (SH-S-0217)
@@ -4391,7 +4391,7 @@ Basis: SH-C-158 platform_terms "Access scopes" | SA-C-191 concern "App Scope"; s
   - `read_shopify_payments`: Requires `read_shopify_payments` access scope or `read_financial_kyc_information` access scope. Also: The app must have the Shopify Payments or Financial KYC In [cut] (SH-S-6120)
   - `write_assigned_fulfillment_orders`: Requires `write_assigned_fulfillment_orders` access scope, `write_merchant_managed_fulfillment_orders` access scope or `write_third_party_fulfillment_orders` ac [cut] (SH-S-6168)
   - `write_assigned_fulfillment_orders`: Requires `write_assigned_fulfillment_orders` access scope. Also: The user must have fulfill\_and\_ship\_orders permission. (SH-S-6169)
-  - and 45 more statements in `platforms/shopify/statements.tsv`
+  - and 45 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `## OAuth`: Merchants are asked to authorize you, as the service provider, to access only specific portions of their account. (SA-S-0185)
 
@@ -4410,7 +4410,7 @@ Basis: SH-C-158 platform_terms "Access scopes" | SA-C-191 concern "App Scope"; s
   - `customer_read_customers`: To read or write metafield data on the `CUSTOMER` resource using the Customer Account API, you'll need to include the `customer_read_customers` and `customer_wr [cut] (SH-S-5915)
   - `customer_read_customers`: Metafield writes require `customer_read_customers` and `customer_write_customers` [access scopes](https://shopify.dev/docs/apps/build/cli-for-apps/app-configura [cut] (SH-S-5916)
   - `customer_read_draft_orders`: Requires `customer_read_orders` access scope or `customer_read_draft_orders` access scope. (SH-S-5917)
-  - and 352 more statements in `platforms/shopify/statements.tsv`
+  - and 352 more statements in `[platforms/shopify/statements.tsv](../platforms/shopify/statements.tsv)`
 - **Salla**
   - `settings`: {"id": 13, "slug": "settings", "icon": "sicon-settings", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_w [cut] (SA-S-1545)
   - `customers`: {"id": 1, "slug": "customers", "icon": "sicon-users", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_writ [cut] (SA-S-1546)
@@ -4418,7 +4418,7 @@ Basis: SH-C-158 platform_terms "Access scopes" | SA-C-191 concern "App Scope"; s
   - `carts`: {"id": 3, "slug": "carts", "icon": "sicon-shopping", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_write [cut] (SA-S-1548)
   - `branches`: {"id": 4, "slug": "branches", "icon": "sicon-store", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "read_write [cut] (SA-S-1549)
   - `categories`: {"id": 5, "slug": "categories", "icon": "sicon-inbox-multi", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write", "name": "re [cut] (SA-S-1550)
-  - and 18 more statements in `platforms/salla/statements.tsv`
+  - and 18 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Stated reason
 
@@ -4484,7 +4484,7 @@ Basis: SH-C-162 platform_terms "Webhooks"; platform_terms "webhook topics" | SA-
   - `coupon.deleted`: 'coupon.deleted' => __( 'Coupon deleted', 'woocommerce' ), (WC-S-0256)
   - `coupon.restored`: 'coupon.restored' => __( 'Coupon restored', 'woocommerce' ), (WC-S-0257)
   - `customer.created`: 'customer.created' => __( 'Customer created', 'woocommerce' ), (WC-S-0258)
-  - and 16 more statements in `platforms/woocommerce/statements.tsv`
+  - and 16 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -4539,7 +4539,7 @@ Basis: SH-C-163 platform_terms "Shopify Functions"; statement SH-S-0681 "Shopify
   - `Order Completed`: {"position": 1, "line": 33, "headings": ["Supported Events", "Merchant Actions & Events", "📦 Orders"], "table": 0, "cells": {"Event Name": "**Order Completed**" [cut] (SA-S-1264)
   - `Order Updated`: {"position": 2, "line": 34, "headings": ["Supported Events", "Merchant Actions & Events", "📦 Orders"], "table": 0, "cells": {"Event Name": "**Order Updated**",  [cut] (SA-S-1265)
   - `Order Status Updated`: {"position": 3, "line": 35, "headings": ["Supported Events", "Merchant Actions & Events", "📦 Orders"], "table": 0, "cells": {"Event Name": "**Order Status Updat [cut] (SA-S-1266)
-  - and 73 more statements in `platforms/salla/statements.tsv`
+  - and 73 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Stated reason
 
@@ -4565,7 +4565,7 @@ Basis: SH-C-168 platform_terms "Partner Terms of Service"; platform_terms "Partn
   - `Settings`: {"position": 36, "kind": "link", "text": "Settings", "href": "/settings", "list": 2} (SA-S-1939)
   - `Chats`: {"position": 39, "kind": "link", "text": "Chats", "href": "/conversations", "list": 2} (SA-S-1942)
   - `Message Center`: {"position": 40, "kind": "link", "text": "Message Center", "href": "/message-center", "list": 2} (SA-S-1943)
-  - and 5 more statements in `platforms/salla/statements.tsv`
+  - and 5 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who decides
 
@@ -4597,7 +4597,7 @@ Basis: SH-C-168 platform_terms "Partner Terms of Service"; platform_terms "Partn
   - `app.uninstalled`: {"id": 1535775013, "slug": "app.uninstalled", "url": "https://docs.salla.dev/doc-421413/?nav=01HNA8M216X4HFNGWM9TWSTCKQ#app-uninstall", "order": 3, "is_enabled" [cut] (SA-S-1569)
   - `app.trial.started`: {"id": 243601858, "slug": "app.trial.started", "url": "https://docs.salla.dev/doc-421413/?nav=01HNA8M216X4HFNGWM9TWSTCKQ#app-trial-start", "order": 4, "is_enabl [cut] (SA-S-1570)
   - `app.trial.expired`: {"id": 710552341, "slug": "app.trial.expired", "url": "https://docs.salla.dev/doc-421413/?nav=01HNA8M216X4HFNGWM9TWSTCKQ#app-trial-expire", "order": 5, "is_enab [cut] (SA-S-1571)
-  - and 10 more statements in `platforms/salla/statements.tsv`
+  - and 10 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Stated reason
 
@@ -4633,7 +4633,7 @@ Basis: SH-C-170 platform_terms "Expert services fees"; statement SH-S-7146 "book
   - `external-services`: {"position": 237, "name": "external-services", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3198)
   - `services-redesign`: {"position": 459, "name": "services-redesign", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3420)
   - `partners-chat`: {"position": 461, "name": "partners-chat", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3422)
-  - and 6 more statements in `platforms/salla/statements.tsv`
+  - and 6 more statements in `[platforms/salla/statements.tsv](../platforms/salla/statements.tsv)`
 
 ### Who is legally responsible
 
@@ -4716,7 +4716,7 @@ Basis: SH-C-171 platform_terms "Versioning"; platform_terms "API rate limits"; i
   - `wc/v4`: $namespaces['wc/v4'] = $this->get_v4_controllers(); (WC-S-0080)
   - `wc/v3 > settings`: 'settings' => 'WC_REST_Settings_Controller', (WC-S-0111)
   - `wc/v3 > settings-options`: 'settings-options' => 'WC_REST_Setting_Options_Controller', (WC-S-0112)
-  - and 12 more statements in `platforms/woocommerce/statements.tsv`
+  - and 12 more statements in `[platforms/woocommerce/statements.tsv](../platforms/woocommerce/statements.tsv)`
 
 ### Stated reason
 
@@ -4775,7 +4775,7 @@ Basis: SH-C-186 platform_terms "Subscription apps"; platform_terms "subscription
   - `read_own_subscription_contracts`: The webhook topic for `subscription_billing_cycle_edits/create` events. Occurs whenever a subscription contract billing cycle is edited. Requires the `read_own_ [cut] (SH-S-6074)
   - `read_own_subscription_contracts`: The webhook topic for `subscription_billing_cycle_edits/delete` events. Occurs whenever a subscription contract billing cycle edit is deleted. Requires the `rea [cut] (SH-S-6075)
   - `unauthenticated_read_selling_plans`: Requires `unauthenticated_read_selling_plans` access scope. (SH-S-6161)
-  - and 8 more statements in `platforms/shopify/statements.tsv`
+  - and 8 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **Salla**
   - `APIs`: "id": 7100503, "name": "APIs", "key": "apiDetailFolder.7100503", "shareSettings": {"directoryTreeDisplayStyle": "MODULE_TITLE", "folderContentsDisplayingSetting [cut] (SA-S-1100)
   - `subscriptions`: {"id": 26, "slug": "subscriptions", "icon": "sicon-chat-conversation-alt", "options": [{"item": "read", "name": "read", "disabled": false}, {"item": "read_write [cut] (SA-S-1567)
@@ -4783,7 +4783,7 @@ Basis: SH-C-186 platform_terms "Subscription apps"; platform_terms "subscription
   - `subscription.created`: {"id": 886585575, "slug": "subscription.created", "url": "https://docs.salla.dev/1650531m0", "order": 21, "is_enabled": true, "name": {"ar": "تم انشاء اشتراك",  [cut] (SA-S-1642)
   - `subscription.charge.succeeded`: {"id": 1809005444, "slug": "subscription.charge.succeeded", "url": "https://docs.salla.dev/1650531m0", "order": 21, "is_enabled": true, "name": {"ar": "تم دفع ا [cut] (SA-S-1643)
   - `subscription.charge.failed`: {"id": 514734625, "slug": "subscription.charge.failed", "url": "https://docs.salla.dev/1650531m0", "order": 21, "is_enabled": true, "name": {"ar": "فشلت عملية ا [cut] (SA-S-1644)
-  - and 1 more statements in `platforms/salla/statements.tsv`
+  - and 1 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `woocommerce_scheduled_subscription_payment`: Description: Fired once when a subscription renewal payment should be processed. [scope: WooCommerce Subscriptions] (WC-S-5469)
 
@@ -4811,12 +4811,12 @@ Basis: SH-C-187 platform_terms "Loyalty and reward apps"; platform_terms "Custom
   - `Rewards banner`: "loyalty-program/prize-promotion":"Rewards banner" (SA-S-1733)
   - `Markets`: "loyalty-program/markets-activation":"Markets" (SA-S-1734)
   - `Loyalty program`: {"position": 53, "kind": "link", "text": "Loyalty program", "href": "/marketing/loyalty", "parent": 0, "list": 3} (SA-S-1823)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who decides
 
 - **Shopify**
-  - `shopify.dev/docs/api/usage/access-scopes.md`: Merchants approve the scopes when they install it. (SH-S-0755)
+  - [`shopify.dev/docs/api/usage/access-scopes.md`](https://shopify.dev/docs/api/usage/access-scopes.md): Merchants approve the scopes when they install it. (SH-S-0755)
 - **Salla**
   - `نظام ولاء العملاء *برسوم إضافية`: "extra_icons": null}, {"parent_code": "adoat-altsoyk", "title": "نظام ولاء العملاء *برسوم إضافية", "description": null, "icon": null, "icon_color": null, "icon_ [cut] [scope: plan: سلة بلس] (SA-S-2016)
   - `loyalty_system_management`: "label": "affiliate management"}, {"id": 448961677, "name": "loyalty_system_management", "label": "loyalty system management"}, {"id": 172494834, "name": "swepl [cut] (SA-S-2362)
@@ -4864,7 +4864,7 @@ Basis: SH-C-190 inventory SH-I-1886 "Digital product apps"; platform_terms "Digi
 
 - **Shopify**
   - `blockchain`: "eligibility":{"permissions":["APPLICATIONS"]} (SH-S-5095)
-  - `shopify.dev/docs/api/usage/access-scopes.md`: Merchants approve the scopes when they install it. (SH-S-0755)
+  - [`shopify.dev/docs/api/usage/access-scopes.md`](https://shopify.dev/docs/api/usage/access-scopes.md): Merchants approve the scopes when they install it. (SH-S-0755)
 - **Salla**
   - `إرسال محتوى المنتجات الرقمية`: "extra_icons": null}, {"parent_code": "adar-altlbat", "title": "إرسال محتوى المنتجات الرقمية", "description": null, "icon": null, "icon_color": null, "icon_back [cut] [scope: plan: سلة بلس] (SA-S-1999)
   - `browse_digital_codes_logs`: "label": "brands management"}, {"id": 797092607, "name": "browse_digital_codes_logs", "label": "browse digital codes logs"}, {"id": 1651844564, "name": "pre_ord [cut] (SA-S-2261)
@@ -4910,7 +4910,7 @@ Basis: SH-C-191 platform_terms "Accounting apps"; platform_terms "ERP apps" | SA
 ### Who decides
 
 - **Shopify**
-  - `shopify.dev/docs/api/usage/access-scopes.md`: Merchants approve the scopes when they install it. (SH-S-0755)
+  - [`shopify.dev/docs/api/usage/access-scopes.md`](https://shopify.dev/docs/api/usage/access-scopes.md): Merchants approve the scopes when they install it. (SH-S-0755)
 - **Salla**
   - `الربط مع الخدمات المحاسبية`: "sub_features": []}, {"title": "الربط مع الخدمات المحاسبية", "description": "أدر شؤونك المالية مثل القوائم والضرائب عبر خدمات مالية متوافقة مع هيئة الزكاة والضر [cut] [scope: plan: سلة برو] (SA-S-2148)
   - `ربط المتجر بخدمات محاسبية ومالية متكاملة`: "sub_features": []}, {"title": "ربط المتجر بخدمات محاسبية ومالية متكاملة", "description": "عزّز ظهور صفحات منتجاتك عند البحث عنها في محركات البحث مثل Google", " [cut] [scope: plan: سلة برو] (SA-S-2152)
@@ -4918,7 +4918,7 @@ Basis: SH-C-191 platform_terms "Accounting apps"; platform_terms "ERP apps" | SA
   - `daftra-service`: {"position": 14, "name": "daftra-service", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature" [cut] [scope: plans: plus, pro, special] (SA-S-2975)
   - `qoyod-service`: {"position": 33, "name": "qoyod-service", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"} [cut] [scope: plans: plus, pro, special] (SA-S-2994)
   - `zoho-books-service`: {"position": 132, "name": "zoho-books-service", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "fea [cut] [scope: plans: plus, pro, special] (SA-S-3093)
-  - and 1 more statements in `platforms/salla/statements.tsv`
+  - and 1 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -4959,7 +4959,7 @@ Basis: SH-C-195 platform_terms "Mobile app builder apps" | SA-C-094 platform_ter
 ### Who decides
 
 - **Shopify**
-  - `shopify.dev/docs/api/usage/access-scopes.md`: Merchants approve the scopes when they install it. (SH-S-0755)
+  - [`shopify.dev/docs/api/usage/access-scopes.md`](https://shopify.dev/docs/api/usage/access-scopes.md): Merchants approve the scopes when they install it. (SH-S-0755)
 - **Salla**
   - `صانع التطبيقات *برسوم إضافية`: "extra_icons": null}, {"parent_code": "knoat-albyaa", "title": "صانع التطبيقات *برسوم إضافية", "description": null, "icon": null, "icon_color": null, "icon_back [cut] [scope: plan: سلة بلس] (SA-S-2068)
   - `تطبيق خاص بمتجرك`: تطبيق خاص بمتجرك [scope: plan: سلة سبيشل] (SA-S-2192)
@@ -4967,7 +4967,7 @@ Basis: SH-C-195 platform_terms "Mobile app builder apps" | SA-C-094 platform_ter
   - `app_builder_management`: "en": "marketplace apps management"}}, {"id": 92231140, "key": "app_builder_management", "name": {"ar": "صانع التطبيقات", "en": "app builder management"}}, {"id [cut] (SA-S-2630)
   - `app-maker-ai-components`: {"position": 199, "name": "app-maker-ai-components", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type" [cut] [scope: plans: plus, pro, special] (SA-S-3160)
   - `store-app-request`: {"position": 366, "name": "store-app-request", "value": {"enabled": false, "released": false, "plans": ["plus", "pro", "special"], "countries": [], "type": "fea [cut] [scope: plans: plus, pro, special] (SA-S-3327)
-  - and 8 more statements in `platforms/salla/statements.tsv`
+  - and 8 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 
 ### Who is legally responsible
 
@@ -5015,7 +5015,7 @@ Basis: SA-C-012 platform_terms "salla-mcp"; platform_terms "Salla AI Connector" 
   - `salla-mcp`: {"position": 227, "name": "salla-mcp", "value": {"enabled": false, "released": true, "plans": ["plus", "pro", "special"], "countries": [], "type": "feature"}} [scope: plans: plus, pro, special] (SA-S-3188)
   - `salla_gpt`: {"position": 439, "name": "salla_gpt", "value": {"enabled": true, "released": true, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3400)
   - `ai-product`: {"position": 440, "name": "ai-product", "value": {"enabled": false, "released": false, "plans": [], "countries": [], "type": "feature"}} [scope: the answering store (merchant@en)] (SA-S-3401)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `mcp_integration`: 'enabled_by_default' => false, 'disable_ui' => false, 'is_experimental' => true, (WC-S-5452)
 
@@ -5137,13 +5137,13 @@ Basis: SA-C-166 platform_terms "Countries"; platform_terms "countries" | WC-C-09
 - **Salla**
   - `Countries`: "id": 841804, "name": "Countries", "key": "apiDetailFolder.841804", "shareSettings": {"directoryTreeDisplayStyle": "GENERAL_FOLDER", "folderContentsDisplayingSe [cut] (SA-S-1048)
 - **WooCommerce**
-  - `i18n/countries.php`: * Returns an array of countries and codes. (WC-S-5459)
+  - [`i18n/countries.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/i18n/countries.php): * Returns an array of countries and codes. (WC-S-5459)
 
 ### Who decides
 
 - **Salla**: gap (searched, not found)
 - **WooCommerce**
-  - `i18n/countries.php`: * Country codes and names should follow the Unicode CLDR recommendation (https://cldr.unicode.org/translation/displaynames/countryregion-territory-names). (WC-S-5460)
+  - [`i18n/countries.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/i18n/countries.php): * Country codes and names should follow the Unicode CLDR recommendation (https://cldr.unicode.org/translation/displaynames/countryregion-territory-names). (WC-S-5460)
 
 ### Who is legally responsible
 
@@ -5186,7 +5186,7 @@ Basis: SA-C-027 platform_terms "Import & export"; inventory SA-I-2225 "import-pr
   - `Export templates`: {"position": 37, "kind": "link", "text": "Export templates", "href": "/products/exports", "parent": 0, "list": 2} (SA-S-1807)
   - `Import customers`: {"position": 77, "kind": "link", "text": "Import customers", "href": "/customers/imports", "parent": 0, "list": 5} (SA-S-1847)
   - `Export log`: {"position": 120, "kind": "link", "text": "Export log", "href": "/logs/export", "parent": 0, "list": 11} (SA-S-1890)
-  - and 2 more statements in `platforms/salla/statements.tsv`
+  - and 2 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `Products > Product Import`: 'name' => __( 'Product Import', 'woocommerce' ), (WC-S-0057)
   - `Products > Product Export`: 'name' => __( 'Product Export', 'woocommerce' ), (WC-S-0058)
@@ -5201,7 +5201,7 @@ Basis: SA-C-027 platform_terms "Import & export"; inventory SA-I-2225 "import-pr
   - `import_export_management`: "label": "products stock management"}, {"id": 692313006, "name": "import_export_management", "label": "import export management"}, {"id": 2066283183, "name": "p [cut] (SA-S-2257)
   - `custom_importer_management`: "label": "pre order campaigns management"}, {"id": 1577858085, "name": "custom_importer_management", "label": "custom importer management"}, {"id": 736711462, " [cut] (SA-S-2263)
   - `custom_importer_view`: "label": "custom importer management"}, {"id": 736711462, "name": "custom_importer_view", "label": "custom importer view"}], "position": 1} (SA-S-2264)
-  - and 18 more statements in `platforms/salla/statements.tsv`
+  - and 18 more statements in [`platforms/salla/statements.tsv`](../platforms/salla/statements.tsv)
 - **WooCommerce**
   - `import_allowed`: return current_user_can( 'edit_products' ) && current_user_can( 'import' ); (WC-S-5396)
   - `export_allowed`: return current_user_can( 'edit_products' ) && current_user_can( 'export' ); (WC-S-5397)
@@ -5241,11 +5241,11 @@ Basis: SH-C-174 platform_terms "Sanctions"; platform_terms "Sanctioned Person"; 
 - **Shopify**
   - `Part I, D. (after limitation of liability)`: You may not use the Payments Services if you are a resident of a sanctioned country or region embargoed by the United States, Canada, or the European Union, or  [cut] (SH-S-0122)
   - `Part I, A. Onboarding, KYC and underwriting`: Neither you nor your legal representatives, authorized representatives, ultimate beneficial owners, or controlling owners may be subject to trade sanctions impo [cut] [scope: EU / EEA and United Kingdom (Payment Facilitator Terms)] (SH-S-0131)
-  - `help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.`: Shopify is unable to support business involving certain regions due to local regulatory requirements, commercial partnerships, and/or other pertinent factors. (SH-S-0298)
+  - [`help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.`](https://help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.): Shopify is unable to support business involving certain regions due to local regulatory requirements, commercial partnerships, and/or other pertinent factors. (SH-S-0298)
   - `list of unsupported countries and regions`: * Cuba (SH-S-0299)
   - `list of unsupported countries and regions`: * Iran (SH-S-0300)
   - `list of unsupported countries and regions`: * North Korea (SH-S-0301)
-  - and 8 more statements in `platforms/shopify/statements.tsv`
+  - and 8 more statements in [`platforms/shopify/statements.tsv`](../platforms/shopify/statements.tsv)
 - **WooCommerce**
   - `18. US Economic Sanctions`: We reserve the right to restrict or block your access, or access by any of your customers or potential customers (if applicable), to the Services and/or to term [cut] (WC-S-0493)
   - `18. US Economic Sanctions`: You agree that our ability to provide our Services to you is subject to compliance with US sanctions that restrict or prohibit who or from where our Services ca [cut] (WC-S-0490)
@@ -5273,7 +5273,7 @@ Basis: SH-C-174 platform_terms "Sanctions"; platform_terms "Sanctioned Person"; 
 ### Stated reason
 
 - **Shopify**
-  - `help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.`: Shopify is unable to support business involving certain regions due to local regulatory requirements, commercial partnerships, and/or other pertinent factors. (SH-S-0298)
+  - [`help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.`](https://help.shopify.com/en/manual/your-account/legal/unsupported-countries-and-regions.): Shopify is unable to support business involving certain regions due to local regulatory requirements, commercial partnerships, and/or other pertinent factors. (SH-S-0298)
   - `Part A, definitions, "Unsupported Region"`: “Unsupported Region” means a region where Shopify is unable to operate due to local legal and regulatory requirements, commercial partnerships, and/or other per [cut] (SH-S-0289)
 - **WooCommerce**
   - `18. US Economic Sanctions`: You agree that our ability to provide our Services to you is subject to compliance with US sanctions that restrict or prohibit who or from where our Services ca [cut] (WC-S-0490)
@@ -5343,7 +5343,7 @@ Basis: SH-C-175 statement SH-S-0236 "You are responsible for the creation and op
 ### Who decides
 
 - **Shopify**
-  - `help.shopify.com/en/manual/compliance/legal.md`: You also need to consider the implications of selling in different jurisdictions, including researching the relevant import and export laws and regulations, and [cut] (SH-S-0667)
+  - [`help.shopify.com/en/manual/compliance/legal.md`](https://help.shopify.com/en/manual/compliance/legal.md): You also need to consider the implications of selling in different jurisdictions, including researching the relevant import and export laws and regulations, and [cut] (SH-S-0667)
 - **WooCommerce**
   - `8. j. Ecommerce Services: Your responsibilities`: You have control over your store, and with great power comes great responsibility. (WC-S-0848)
 
@@ -5354,7 +5354,7 @@ Basis: SH-C-175 statement SH-S-0236 "You are responsible for the creation and op
   - `4. Your Responsibilities`: You acknowledge and agree that the Services are not a marketplace, and any contract of sale made through the Services is directly and only between you and the c [cut] (SH-S-0011)
   - `4. Your Responsibilities`: You are responsible for the creation and operation of your Shopify Store, your Materials, the goods and services that you may sell through the Services, and all [cut] (SH-S-0236)
   - `4. Your Responsibilities`: For the avoidance of doubt, Shopify is not the seller or merchant of record and has no responsibility for your Store, your Materials, the goods or services you  [cut] (SH-S-0013)
-  - `help.shopify.com/en/manual/compliance/legal.md`: Shopify can set you up for success, but there are also steps that you need to take, especially if you plan to sell regulated products. (SH-S-0668)
+  - [`help.shopify.com/en/manual/compliance/legal.md`](https://help.shopify.com/en/manual/compliance/legal.md): Shopify can set you up for success, but there are also steps that you need to take, especially if you plan to sell regulated products. (SH-S-0668)
   - `4. Your Responsibilities`: This includes, but is not limited to, authorizing the charge to the customer in respect of the customer's purchase, determining and collecting taxes, refunds, r [cut] (SH-S-0012)
 - **WooCommerce**
   - `8. j. Ecommerce Services: Your responsibilities`: We’re not involved in your relationships or transactions with any customer or potential customer, and you’re solely responsible for all of your ecommerce activi [cut] (WC-S-0466)

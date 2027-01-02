@@ -1,18 +1,18 @@
 # Inspection of the held pass's rewritten brief (30 October 2026)
 
-**What this is:** the inspection, before the other 68 batches run, of `studies/class-model/briefs/H-held.md` at `657cd861`, rewritten after the dry run (BC-1, ZD-1), its review (`held/review-H.md`) and the coordinator's rulings (`held/review-H-rulings.md`). `PLAN.md`, section 3: "Before a brief runs, a separate agent reads it for anything that presupposes the answer" (Fagan 1976). The inspector wrote none of the files read and changed none but this one.
+**What this is:** the inspection, before the other 68 batches run, of [`studies/class-model/briefs/H-held.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/657cd861d2be2a0e9921c7db068b89f885209392/studies/class-model/briefs/H-held.md) at [`657cd861`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/657cd861d2be2a0e9921c7db068b89f885209392), rewritten after the dry run (BC-1, ZD-1), its review ([`held/review-H.md`](held/review-H.md)) and the coordinator's rulings ([`held/review-H-rulings.md`](held/review-H-rulings.md)). [`PLAN.md`](../../PLAN.md#3-who-does-what), section 3: "Before a brief runs, a separate agent reads it for anything that presupposes the answer" (Fagan 1976). The inspector wrote none of the files read and changed none but this one.
 - **Read:**
-  - the brief, against its previous version (`dc1e6414`, which the dry run followed) and that version's inspection (`inspection-H.md`);
-  - `B-extent.md`, "Cells and evidence" and "Conventions from the dry run";
+  - the brief, against its previous version ([`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6), which the dry run followed) and that version's inspection ([`inspection-H.md`](inspection-H.md));
+  - [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Cells and evidence" and "Conventions from the dry run";
   - the review's sections 4 to 7, and the rulings;
-  - the checker (`method/held_entries.py`: `cmd_check`, `show --candidates`), and `method/held_amend.py` with `class_slice.py`'s `held_items`, which carry placements into the model;
-  - `held/batches.tsv`, `held/selection.tsv`, and the entries of the kinds the dry run didn't hold, with their sources.
+  - the checker ([`method/held_entries.py`](../../method/held_entries.py): `cmd_check`, `show --candidates`), and [`method/held_amend.py`](../../method/held_amend.py) with [`class_slice.py`](../../method/class_slice.py)'s `held_items`, which carry placements into the model;
+  - [`held/batches.tsv`](held/batches.tsv), [`held/selection.tsv`](held/selection.tsv), and the entries of the kinds the dry run didn't hold, with their sources.
 - **Pinned:**
-  - every line number is at `657cd861`, the head when this ran. `B-extent.md` is unchanged since `04aefe93`;
-  - the evidence was read at observed-sh `f02a9da9f`, observed-sa `b0bd0b16` and other-product-class `0d79b79`, through their guides first, and the WooCommerce release at `/home/user/woocommerce-release/11.2.1/woocommerce` (cited `woocommerce-11.2.1:<path>`).
-- **Tests that write** ran on a copy of `studies/class-model/` in the session's scratchpad, with `CLASS_MODEL_DIR` set. BC-1's and ZD-1's placement files were removed from the copy. The inspector didn't read them, nor the calibration's batches (BC-CH, BC-CX, ZD-CH, ZD-CX).
+  - every line number is at [`657cd861`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/657cd861d2be2a0e9921c7db068b89f885209392), the head when this ran. [`B-extent.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) is unchanged since [`04aefe93`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/04aefe93f73c3f1334cfd01a3d8d07705244f4a0);
+  - the evidence was read at observed-sh [`f02a9da9f`](https://github.com/Hamza-ye/observed-sh/commit/f02a9da9fdc2848518024a5b3398c2eb86f795da), observed-sa [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96) and other-product-class [`0d79b79`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), through their guides first, and the WooCommerce release at [`/home/user/woocommerce-release/11.2.1/woocommerce`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce) (cited `woocommerce-11.2.1:<path>`).
+- **Tests that write** ran on a copy of [`studies/class-model/`](.) in the session's scratchpad, with `CLASS_MODEL_DIR` set. BC-1's and ZD-1's placement files were removed from the copy. The inspector didn't read them, nor the calibration's batches (BC-CH, BC-CX, ZD-CH, ZD-CX).
 
-Severity, as in `inspection-H.md`:
+Severity, as in [`inspection-H.md`](inspection-H.md):
 - **must fix:** an agent following the brief would write wrong placements, or the entries lose evidence;
 - **should fix:** the output would be less consistent, harder to check, or more expensive than it needs to be;
 - **note:** for the record.
@@ -22,7 +22,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
 **In short:** 8 must fix, 15 should fix, 12 notes.
 - **Two rules of the brief undo others:**
   - "How to work" limits the lookups that rule 2 requires, and drops the one FX-3 added. These are the lookups whose absence made the dry run's care misses (MF-1);
-  - "B-extent.md governs" lets an agent overturn the rulings the rewrite applies, since none is marked as one (MF-2).
+  - "[B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) governs" lets an agent overturn the rulings the rewrite applies, since none is marked as one (MF-2).
 - **Kinds the dry run didn't hold, which the brief decides wrongly or leaves open:**
   - flags in four more forms, and the early-access case the join left open (MF-3);
   - WooCommerce's own "Built by WooCommerce" maker statement, which the field rule discards (MF-4);
@@ -43,13 +43,13 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     - line 49: "Read the placed capability's note";
     - line 50: "Every thing the entry names takes a line, on its own capability".
   - **Line 105 allows a lookup only** "where the entry's thing is unclear from its text and sources, or where its placement would change a cell: a cell that holds nothing, a new thing, or a `supports` the cell doesn't hold yet. The leads print each cell's state. Where the entry's words plainly name a lead's thing and that cell already holds the same placement, place it from its text."
-  - **The two read two ways on the misses the review found effort couldn't avoid at `high`** (`review-H.md`, section 7, kind 2's misses):
+  - **The two read two ways on the misses the review found effort couldn't avoid at `high`** ([`review-H.md`](held/review-H.md#7-effort-for-the-other-batches-per-kind-of-entry), section 7, kind 2's misses):
     - "a capability, or `new`, where a cell already holds the place or the thing: BC-1 157, 161, 168";
     - "a second capability the words name, left without its line", on 16 lines;
     - by line 105, an entry whose words plainly name a lead with the same placement is placed from its text. Its place isn't searched, its second thing isn't looked up, and its capability's note isn't read. The Extensions homonym (M-2) was of this kind: "Extension" plainly named CM-APP-011, whose cell held `own-service`.
-  - **FX-3's instruction for this isn't in the brief:** "Before you write one line, read the entry's leads and the cells of the capabilities its words name: where a cell's reading cites the same page, place or term, the entry is that capability's too" (`review-H.md`, line 336). `grep -c "cells of the capabilities its words name"` on the brief gives 0.
-  - **Line 105's list leaves out `scope`, `filler` and `quality`.** Rules 1 and 5 (lines 37, 39 and 78) need the source read for them: a table's heading, a plan card, a country's line, a listing condition. All 28 missing-scope rows of the dry run were the brief's, and fillers are among its important details (`review-H.md`, sections 1 and 3).
-  - **"The leads print each cell's state" holds only for the leads, three at most** (`held_entries.py`, line 678, `most_common(3)`). Over the 14,580 entries of the 68 batches:
+  - **FX-3's instruction for this isn't in the brief:** "Before you write one line, read the entry's leads and the cells of the capabilities its words name: where a cell's reading cites the same page, place or term, the entry is that capability's too" ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L336), line 336). `grep -c "cells of the capabilities its words name"` on the brief gives 0.
+  - **Line 105's list leaves out `scope`, `filler` and `quality`.** Rules 1 and 5 (lines 37, 39 and 78) need the source read for them: a table's heading, a plan card, a country's line, a listing condition. All 28 missing-scope rows of the dry run were the brief's, and fillers are among its important details ([`review-H.md`](held/review-H.md#1-counts-of-verdicts), sections 1 and 3).
+  - **"The leads print each cell's state" holds only for the leads, three at most** ([`held_entries.py`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/method/held_entries.py#L678), line 678, `most_common(3)`). Over the 14,580 entries of the 68 batches:
     - 3,297 have no lead;
     - on SA-4, SA-6 and SA-7, the first lead is CM-ACC-001 "by merchant" on 130 of 151, 123 of 153 and 132 of 156 entries;
     - on ZD-5 and ZD-6, it is CM-ACC-008 "by available in" on 193 of 390 and 173 of 243 (SF-10).
@@ -74,18 +74,18 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     >
     >   About a quarter of the entries have no lead. A lead whose `by` is only a field's name, or a word every entry of the structure holds, is no lead.
 
-**MF-2. "B-extent.md governs" lets an agent undo the rulings the rewrite applies.**
+**MF-2. "[B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) governs" lets an agent undo the rulings the rewrite applies.**
 - *Found:*
-  - **Line 29:** "Where this brief and B-extent.md read differently, B-extent.md governs: say so in your notes."
-  - **The rulings are readings "where B-extent.md doesn't settle a case"** (`review-H-rulings.md`, line 3). Three of them read differently from B-extent's general clauses, which an agent can set against them:
+  - **Line 29:** "Where this brief and [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) read differently, [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) governs: say so in your notes."
+  - **The rulings are readings "where [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) doesn't settle a case"** ([`review-H-rulings.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H-rulings.md?plain=1#L3), line 3). Three of them read differently from B-extent's general clauses, which an agent can set against them:
     - M-4 (line 66: a list the platform calls its integrations is `core`) against B-extent's `extension-point`, "a provider interface" (line 116);
     - M-10 (line 72: a page at an app's address, with no maker or gate stated, is `shows`) against B-extent's `core`, "its own admin section, setting, route" (line 114);
     - S7 as the brief widens it (line 74: "A partner's or an app's permission or access is `shows`") against B-extent's S7, which is only "A permission listed for staff and for partners" (line 142), and against its API convention (line 140; MF-6).
-  - **No rule of the brief is marked as a ruling,** and the reading list (lines 17 to 29) doesn't name `review-H-rulings.md`.
-  - **The join used the review brief's same clause to settle D1 for B-extent's reading** ("the review brief makes B-extent govern", `review-H.md`, section 4, D1). An agent on the other batches can do the same against a ruling.
+  - **No rule of the brief is marked as a ruling,** and the reading list (lines 17 to 29) doesn't name [`review-H-rulings.md`](held/review-H-rulings.md).
+  - **The join used the review brief's same clause to settle D1 for B-extent's reading** ("the review brief makes B-extent govern", [`review-H.md`](held/review-H.md#4-where-the-parts-disagree-and-what-settles-each), section 4, D1). An agent on the other batches can do the same against a ruling.
 - *Fix:*
   - **Replace line 29's last sentence with:**
-    > The rules marked (M-n) or (ruling) are the coordinator's, on cases B-extent.md leaves open (`held/review-H-rulings.md`), each listed for the founder's veto: follow them. Where any other rule of this brief reads differently from B-extent.md, B-extent.md governs: say so in your notes.
+    > The rules marked (M-n) or (ruling) are the coordinator's, on cases [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) leaves open ([`held/review-H-rulings.md`](held/review-H-rulings.md)), each listed for the founder's veto: follow them. Where any other rule of this brief reads differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) governs: say so in your notes.
   - **Mark each ruling where it stands:**
     - (M-12) at line 40;
     - (M-6) at line 50;
@@ -95,7 +95,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     - (M-3, M-7) at line 69;
     - (M-10; M-3) at line 72;
     - (M-9) at line 73;
-    - (ruling: S7 widened, `inspection-H.md`, B-1) at line 74;
+    - (ruling: S7 widened, [`inspection-H.md`](inspection-H.md), B-1) at line 74;
     - (M-11) at line 78;
     - (M-5) at line 94;
     - and the rulings MF-3, MF-4 and MF-6 add.
@@ -111,14 +111,14 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     | `is_experimental` with `enabled_by_default` | WooCommerce `release-features` (WC-2) | 25 | 12 experimental; 6 not experimental and off by default | the same |
     | a store's flag stated only by its value | Zid `store-feature-flags` (ZD-4) | 73: 58 `false`, 15 `true` | ZD-E-36d3e78f "key: is_reverse_order_enabled; value: false"; ZD-E-5360f48c "key: is_mazeed_pilot; value: false" | nothing: neither "released" nor a badge |
     | a limited early release, in a help page's note | Shopify `help-notes`, class `note note-beta` (SH-15 to SH-17) | 69 | SH-E-8de52e75 "Early access Sidekick Pulse is in early access and is available only to certain merchants."; SH-E-2f5b7ba4 "Shopify Capital flex accounts are in early access, and are available only to certain Shopify merchants in the United States who use Shopify Capital." | the release-marker clause (line 76) is for titles only; the badge clause gives `core` |
-    | a preview | Shopify `dev-store-feature-previews` (SH-14) | 6 | its source step, `raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt`, line 21: "Preview changes to Shopify and APIs before they're generally available" | nothing |
+    | a preview | Shopify `dev-store-feature-previews` (SH-14) | 6 | its source step, [`raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261007T010009Z-journey-partner-dashboard/steps/065.text.txt#L21), line 21: "Preview changes to Shopify and APIs before they're generally available" | nothing |
     | a route gated by a beta | Shopify `admin-router` (SH-4 to SH-10) | 37 | SH-E-b16b7f2a `eligibilityMatch: [eligibility: {betas: [29ece4dc]}]` | the gate is the `scope` (line 78), but is it released? |
 
   - **For the routes gated by a beta:**
     - the evidence map (line 84): "Shopify's beta flags are held under hashed names, so nothing can be placed from them";
     - `structures/shopify/admin-betas/<store>/items.jsonl` gives each hash's `enabled` value per held store. 29ece4dc is `{"position": 29, "name": "29ece4dc", "enabled": false}` in both stores;
     - the brief names neither.
-  - **The join left the early-access case open:** "A method ruling would remain only for a badged page the platform states can't be used. The dry run holds none." (`review-H.md`, line 232). Section 6 (line 532): "Flags: none held ... The flag clause is untested".
+  - **The join left the early-access case open:** "A method ruling would remain only for a badged page the platform states can't be used. The dry run holds none." ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L232), line 232). Section 6 (line 532): "Flags: none held ... The flag clause is untested".
   - **A reading: line 75 as written splits agents two ways on each case:**
     - "in early access ... available only to certain merchants" read as a badge (`core`) or as not released (`shows`);
     - Zid's `value: false` read as off for that store (`shows`) or as a released flag (`core`).
@@ -146,16 +146,16 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     - `true`: WooPayments, WooCommerce Shipping, WooCommerce Tax, Google for WooCommerce, Pinterest for WooCommerce, Snapchat Ads, Reddit Ads, ShipStation and MailPoet (WC-E-c5b3bb15, WC-E-b840b778, WC-E-8bc33809 and others);
     - `false`: Jetpack, Klaviyo, Mailchimp, PayPal Payments for WooCommerce, "Meta Ads & Pixel by Kliken" and "Print on Demand with Printful" (WC-E-5954b83f, WC-E-2d8663f2, WC-E-d1b71f8e and others).
   - **The field is WooCommerce's statement, not the capture's:**
-    - the release declares it: `woocommerce-11.2.1:src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php`, line 123, `'is_built_by_wc'  => true,` for Google for WooCommerce, and line 149, `'is_built_by_wc' => false,` for Facebook for WooCommerce;
+    - the release declares it: [`woocommerce-11.2.1:src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php), line 123, `'is_built_by_wc'  => true,` for Google for WooCommerce, and line 149, `'is_built_by_wc' => false,` for Facebook for WooCommerce;
     - its admin shows it to the merchant as a pill reading "Built by WooCommerce": `woocommerce-11.2.1:assets/client/admin/chunks/3799.js`, line 1, `isBuiltByWC:r` … `r&&(0,k.jsx)(x.Pill,{children:(0,a.__)("Built by WooCommerce","woocommerce")})`.
-  - **B-extent's `own-service` asks only that "the statement names the platform's company ... as the maker or provider"** (line 115), and says nothing of fields. Line 67's blanket rule came from `inspection-H.md`'s S-7, about Salla's `type: salla`, whose meaning no source states.
+  - **B-extent's `own-service` asks only that "the statement names the platform's company ... as the maker or provider"** (line 115), and says nothing of fields. Line 67's blanket rule came from [`inspection-H.md`](inspection-H.md)'s S-7, about Salla's `type: salla`, whose meaning no source states.
   - **A reading:**
     - the rule decides against a statement whose meaning the platform's own code states;
     - it would make WooPayments, WooCommerce Shipping and Google for WooCommerce `core` or `extension-point` by what they show, with a "missing maker" gap the evidence fills.
 
     The brand NOTE (line 865) misses WooPayments and MailPoet, whose names have no space after the brand.
 - *Fix:* replace, in line 67, "A brand in a product's name, a field's value such as `type: salla` or `type: platform`, and a capture's label never name a maker" with:
-  > A brand in a product's name, a field's value whose meaning the source doesn't state (Salla's `type: salla`, `type: platform`), and a capture's label never name a maker. A field that the platform's own code shows as a maker statement does, as a reading (ruling): WooCommerce's `is_built_by_wc: true`, which its admin shows as "Built by WooCommerce" (`woocommerce-11.2.1:assets/client/admin/chunks/3799.js`; `src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php`, line 123), names WooCommerce as the maker: `own-service`, citing both in `reading`. `is_built_by_wc: false` names no maker.
+  > A brand in a product's name, a field's value whose meaning the source doesn't state (Salla's `type: salla`, `type: platform`), and a capture's label never name a maker. A field that the platform's own code shows as a maker statement does, as a reading (ruling): WooCommerce's `is_built_by_wc: true`, which its admin shows as "Built by WooCommerce" (`woocommerce-11.2.1:assets/client/admin/chunks/3799.js`; [`src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/src/Internal/Admin/RemoteFreeExtensions/DefaultFreeExtensions.php#L123), line 123), names WooCommerce as the maker: `own-service`, citing both in `reading`. `is_built_by_wc: false` names no maker.
 
 **MF-5. WooCommerce's lists by country, and Zid's plan advantages, lose their country and their plan.**
 - *Found:*
@@ -175,7 +175,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
     - the entry doesn't state the country, and its locator names one;
     - a reading: which providers WooCommerce lists for Saudi Arabia and Yemen, and which plan includes each of Zid's advantages, reach the model under one country or one plan, or under none.
 - *Fix:*
-  - **In the build** (`method/held_entries.py`, `name_of`, line 124): read also `display_name`, `duration_code`, `location` and `store_country`, so that `within` carries the package, the variant and the country. Then rebuild WooCommerce and Zid, and cut WC-1, WC-2 and ZD-4 again. No placement names their entries yet, and ZD-1's structures don't use `nested:`.
+  - **In the build** ([`method/held_entries.py`](../../method/held_entries.py), `name_of`, line 124): read also `display_name`, `duration_code`, `location` and `store_country`, so that `within` carries the package, the variant and the country. Then rebuild WooCommerce and Zid, and cut WC-1, WC-2 and ZD-4 again. No placement names their entries yet, and ZD-1's structures don't use `nested:`.
   - **Until then, add to the brief's known cases (line 41):**
     > - WooCommerce's `payments-providers` and `core-profiler-free-extensions`: each line of `items.jsonl` is one country (`location`, `store_country`), and the rendering leaves it out. An entry stands for the same element in every country that lists it, at the first one's line. Find its `id` or `key` in every line, and write each country that lists it as its `scope`. A country that leaves it out goes in `reading`.
     > - Zid's `plans-offered`: an advantage's package (`display_name`) and variant (`duration_code`) are its ancestors on its pointer, and the rendering leaves them out. An advantage several packages share is one entry. Find it in each package, and write each package as its `scope`.
@@ -190,7 +190,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - **Line 74:** "A partner's or an app's permission or access is `shows` (the dry run's S7)".
   - **SH-12 holds 200 entries of `dev-dashboard-scopes`,** the Dev Dashboard's scope picker: scope groups ("Analytics", "Cash Tracking", "Audit Events") and each one's API ("Admin API; parent: 39"). Its selection row is `boundary`, with no S7 note.
   - **The model places the same scopes `core` on their feature:** CM-POS-003's Shopify cell cites `SH-C-087/boundary/SH-S-5940` as "own access scope read_cash_tracking", `core` (`land_points.py cell CM-POS-003 shopify`).
-  - **`inspection-H.md`'s B-1 fix had the sentence** "An API's own access scope is `core` for its own feature (C1)" (line 351). The coordinator took B-1, but the sentence isn't in the brief, at `dc1e6414` or now (`grep -c "access scope"`: 0).
+  - **[`inspection-H.md`](inspection-H.md)'s B-1 fix had the sentence** "An API's own access scope is `core` for its own feature (C1)" (line 351). The coordinator took B-1, but the sentence isn't in the brief, at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6) or now (`grep -c "access scope"`: 0).
   - **The other batches of B-extent's API kinds:**
     - webhook events: SA-12 (`dashboard-webhook-events`, 63; `docs-event-lists`, 169) and WC-3 (`release-webhook-topics`, 16);
     - REST controllers: WC-2 (52);
@@ -227,8 +227,8 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
 
 **MF-8. Salla's published plans: the entries hold no plan marks, and the brief gives no route to the page that holds them.**
 - *Found:*
-  - **The structure:** `com-plans` (SA-2, 319 entries) is read by the `text:` rule, one entry per line of `text.txt`, "the page's text nodes in document order, one per line" (its `meta.json`). Its `source` is an archive record: `warc` `raw/runs/20261008T133928Z-com-plans/fetch.warc.gz`, `uri` `https://salla.com/en-sa/plans`, and a `record_id`. It has no `held_as`, no `answer` and no `source.*` file.
-  - **The page's "Key features" rows hold each plan's mark in the HTML only.** `python3 -I method/warc_text.py /home/user/observed-sa raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@555939` (the offset `held_index.py` gives for the address) prints the page. Its rows:
+  - **The structure:** `com-plans` (SA-2, 319 entries) is read by the `text:` rule, one entry per line of `text.txt`, "the page's text nodes in document order, one per line" (its `meta.json`). Its `source` is an archive record: `warc` [`raw/runs/20261008T133928Z-com-plans/fetch.warc.gz`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133928Z-com-plans/fetch.warc.gz), `uri` `https://salla.com/en-sa/plans`, and a `record_id`. It has no `held_as`, no `answer` and no `source.*` file.
+  - **The page's "Key features" rows hold each plan's mark in the HTML only.** [`python3 -I method/warc_text.py /home/user/observed-sa raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@555939`](../../method/warc_text.py) (the offset [`held_index.py`](../../method/held_index.py) gives for the address) prints the page. Its rows:
 
     | Row | Marks |
     | --- | --- |
@@ -241,11 +241,11 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - **Rule 1's sources (line 36) are `held_as`, `answer` and `source.*`;** none of them is this record. Line 105 allows no lookup for a scope.
   - **A reading:**
     - an agent writes "Built-in SEO" with no plan, where the page includes it on one plan only: the third column, Pro, by the cards' order Basic, Plus, Pro;
-    - `inspection-H.md`'s E-5, where BigCommerce's plan rows would have been read on the wrong plans, was a must fix for the same reason.
+    - [`inspection-H.md`](inspection-H.md)'s E-5, where BigCommerce's plan rows would have been read on the wrong plans, was a must fix for the same reason.
 
     `com-specialplan` (SA-3), from the same extractor, has 6 checks and no cross on en-sa.
 - *Fix:* add to the brief's known cases (line 41):
-  > - Salla's `com-plans` holds the plans page's text nodes only. Its "Key features" rows mark each plan in the page's HTML, not in `text.txt`: `data-framer-name="Included (Check)"` or `"Not Included (Cross)"`, one per plan, in the cards' order. The page is the archive record its `meta.json` names: `python3 -I method/held_index.py <uri>` gives its offset, and `python3 -I method/warc_text.py /home/user/observed-sa <warc>@<offset>` prints it. Write the plans each row is included in as its `scope`. A line the page repeats is one entry: grep `text.txt` for each place it stands.
+  > - Salla's `com-plans` holds the plans page's text nodes only. Its "Key features" rows mark each plan in the page's HTML, not in `text.txt`: `data-framer-name="Included (Check)"` or `"Not Included (Cross)"`, one per plan, in the cards' order. The page is the archive record its `meta.json` names: [`python3 -I method/held_index.py <uri>`](../../method/held_index.py) gives its offset, and [`python3 -I method/warc_text.py /home/user/observed-sa <warc>@<offset>`](../../method/warc_text.py) prints it. Write the plans each row is included in as its `scope`. A line the page repeats is one entry: grep `text.txt` for each place it stands.
 
 ---
 
@@ -271,7 +271,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   > - a run's step (`run_id` with `step` or `steps`: `raw/runs/<run_id>/steps/<NNN>.*`, with its `.text.txt`);
   > - an archive record (`warc`, `record_id`, `uri`): `held_index.py <uri>` gives its offset, and `warc_text.py <repository> <warc>@<offset>` prints it.
   >
-  > Also the `source.*` file beside `items.jsonl`, and, for a structure built by a rule, the files its rule names in `selection.tsv`.
+  > Also the `source.*` file beside `items.jsonl`, and, for a structure built by a rule, the files its rule names in [`selection.tsv`](held/selection.tsv).
 
 **SF-2. Line 39 lets `terms` and `filler` come from the sources, where rule 5 and the checker don't.**
 - *Found:*
@@ -282,7 +282,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - The checker follows rule 5. On the scratch copy, a WC-1 line with a term and a filler taken from beyond the entry gave:
     - `PROBLEM placements-WC-1.tsv line 265: term 'payment gateway' is not in the text of each of its entries`;
     - `PROBLEM ... filler 'Stripe' is not named in the text of each of its entries: a party known only from a source goes in reading`.
-  - FX-1 and FX-15 read the same two ways (`review-H.md`, lines 321 and 432).
+  - FX-1 and FX-15 read the same two ways ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L321), lines 321 and 432).
 - *Fix:* replace that sentence of line 39 with:
   > What such a file states clarifies the entry. The entry's `terms` and `filler` still come from its own text (rule 5, which the checker tests), and its `scope` and `quality` from its text and its structure's sources.
 
@@ -291,9 +291,9 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - **Line 81:** "a limit or value the entry states, as `<what>: <value in its words>`: a maximum, a rate, a fee, a duration, a certification, an uptime, a data location".
   - **The sources it departs from:**
     - B-extent (line 125): "a limit, a certification, an uptime or a data location a platform states";
-    - FX-16 (`review-H.md`, line 435): the same, "by plan where the entry gives one". The brief drops "by plan".
-  - **The fees, rates and durations it adds are the model's practice:** `merged/qualities.tsv` holds "transaction fees per plan", "checkout rate limit", "days logs are kept, by default". But "value" also takes in a store's own value of a setting. On the scratch copy, `approved directories mode: enabled` (a WooCommerce option's value) passed as a quality, while `autodetect done: yes` was refused as a mark.
-  - **`inspection-H.md`'s B-5 fix had "Its value for that store goes in `reading`, if anywhere"** (line 410), which line 59 doesn't hold. It matters for WooCommerce's `options` (237 entries), Shopify's `shop-request-details` (49), Zid's flags (73) and Salla's `enabled` (241).
+    - FX-16 ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L435), line 435): the same, "by plan where the entry gives one". The brief drops "by plan".
+  - **The fees, rates and durations it adds are the model's practice:** [`merged/qualities.tsv`](merged/qualities.tsv) holds "transaction fees per plan", "checkout rate limit", "days logs are kept, by default". But "value" also takes in a store's own value of a setting. On the scratch copy, `approved directories mode: enabled` (a WooCommerce option's value) passed as a quality, while `autodetect done: yes` was refused as a mark.
+  - **[`inspection-H.md`](inspection-H.md)'s B-5 fix had "Its value for that store goes in `reading`, if anywhere"** (line 410), which line 59 doesn't hold. It matters for WooCommerce's `options` (237 entries), Shopify's `shop-request-details` (49), Zid's flags (73) and Salla's `enabled` (241).
 - *Fix:*
   - **Replace the first clause of line 81 with:**
     > `quality`: a limit, a certification, an uptime or a data location the entry states, or a value of the kind the model's `qualities.tsv` records (a maximum, a rate, a fee, a price, a duration), as `<what>: <value in its words>`, by plan where the entry gives one. A store's own value of a setting or a flag (an option's value, `enabled: true`, `value: false`) is never a quality: it goes in `reading`.
@@ -305,26 +305,26 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - Line 106 gives "routes under one section" as a run decided "from its first entries".
   - In Shopify's `admin-router` (1,046 entries, SH-4 to SH-10), the 30 sections of ten routes or more lead to a median of 4 distinct first leads: "Orders" 50 routes and 16, "Payments" 52 and 14, "OrganizationSettings" 85 and 11.
   - Rule 3 places each sub-page on its own capability's thing.
-  - The dry run's whole-table choices are the precedent: one term and one misquote went down 44 and 22 rows (`review-H.md`, section 2).
+  - The dry run's whole-table choices are the precedent: one term and one misquote went down 44 and 22 rows ([`review-H.md`](held/review-H.md#2-the-misses-by-cause-and-effect), section 2).
 - *Fix:* in line 106, replace "(a list of carriers, gateways, permissions or routes under one section)" with:
   > (a list of carriers, gateways or permissions). Routes and settings are placed one by one, since a section's routes are many capabilities' (rule 3)
 
-**SF-5. The brief says a batch holds about 150 entries; `batches.tsv` wasn't cut again.**
+**SF-5. The brief says a batch holds about 150 entries; [`batches.tsv`](held/batches.tsv) wasn't cut again.**
 - *Found:*
   - Line 102: "Your batch holds about 150 entries. Your context should stay under about 200,000 tokens."
-  - The 68 batches to run hold 20 to 390 entries: 30 hold more than 200, and 16 more than 300 (ZD-5 390, SA-15 381, SA-8 378, SH-3 373). The commit's message says "batches of about 150"; `batches.tsv` changed at `657cd861` only in two rows' counts.
-  - The dry run's contexts reached 257,452 and 297,153 tokens at 148 and 153 entries. The review: "Keep kind 2's batches within the dry run's size" (`review-H.md`, line 574).
+  - The 68 batches to run hold 20 to 390 entries: 30 hold more than 200, and 16 more than 300 (ZD-5 390, SA-15 381, SA-8 378, SH-3 373). The commit's message says "batches of about 150"; [`batches.tsv`](held/batches.tsv) changed at [`657cd861`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/657cd861d2be2a0e9921c7db068b89f885209392) only in two rows' counts.
+  - The dry run's contexts reached 257,452 and 297,153 tokens at 148 and 153 entries. The review: "Keep kind 2's batches within the dry run's size" ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L574), line 574).
   - A reading: on a 390-entry batch, the brief's cap can be kept only by skipping lookups (MF-1).
 - *Fix:*
   1. Remove the files and rows of the 68 batches.
-  2. Cut them again with `python3 -I method/held_entries.py batches --size 150`. Its rule makes batches of about 75 to 195 entries, ending where a structure or section ends.
-  3. Set each new batch's effort by its kind of entry (`review-H.md`, section 7).
+  2. Cut them again with [`python3 -I method/held_entries.py batches --size 150`](../../method/held_entries.py). Its rule makes batches of about 75 to 195 entries, ending where a structure or section ends.
+  3. Set each new batch's effort by its kind of entry ([`review-H.md`](held/review-H.md#7-effort-for-the-other-batches-per-kind-of-entry), section 7).
 
 **SF-6. Reading every `meta.json` at the start costs up to about 900 kB a batch.**
 - *Found:*
   - Line 23 says "and the rest of a structure's `meta.json`", and line 103 "Read once, at the start: ... your structures' `meta.json`".
   - SH-15, SH-16 and SH-17 each name `help-notes`, whose two `meta.json` files are 453 kB each: about 900 kB of archive records. SA-13's `meta.json` files come to 209 kB.
-  - The previous version said "Read the rest of a `meta.json` only where an entry needs it" (`dc1e6414`, line 21, after `inspection-H.md`'s B-9).
+  - The previous version said "Read the rest of a `meta.json` only where an entry needs it" ([`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6), line 21, after [`inspection-H.md`](inspection-H.md)'s B-9).
 - *Fix:*
   - **Line 23:** "`show --meta` prints each structure's descriptive keys. Read any other key of a `meta.json` only where an entry needs it, by that key."
   - **Line 103:** "your structures' descriptive keys (`show --meta`)".
@@ -349,7 +349,7 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   - 1,475 such entries carry no other group name:
     - Shopify: `mobile-app-settings-index` 350, `mobile-app-navigation` 188, `pos-settings` 135, `dev-dashboard-scopes` 101, `pos-app-navigation` 94, `tinker-tools` 88, `dev-nav` 70, `admin-main-nav` 44;
     - Salla: `portal-menu-definitions` 131, `dashboard-main-navigation` 126.
-  - Rule 3's containers and rule 2's "parent's thing" need the group. `inspection-H.md`'s E-4 fix was "rendering `parent` as the parent's label or id".
+  - Rule 3's containers and rule 2's "parent's thing" need the group. [`inspection-H.md`](inspection-H.md)'s E-4 fix was "rendering `parent` as the parent's label or id".
   - Example: in `dev-dashboard-scopes`, "Admin API" with `parent: 39` sits under position 39, "Cash Tracking".
 - *Fix:*
   - **In the build:** render a numeric `parent` or `within` as the `name_of` of the item at that `position`, in the same file.
@@ -358,12 +358,12 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
 
 **SF-9. The repositories' derived tables mix the platform's words with the capture's.**
 - *Found:*
-  - Salla's `plan-gates` (SA-16, 284) and `permission-gates` (SA-15, 330) are rows of `derived/*.tsv`: "What a plan, a permission or a store's state allows, in Salla's words, beside what each store's pages showed" (observed-sa `docs/READING.md`, line 122).
+  - Salla's `plan-gates` (SA-16, 284) and `permission-gates` (SA-15, 330) are rows of `derived/*.tsv`: "What a plan, a permission or a store's state allows, in Salla's words, beside what each store's pages showed" (observed-sa [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md?plain=1#L122), line 122).
   - Their columns mix the two:
     - Salla's words: "merchant: Available on Plus, Pro, and Special / Upgrade to Plus …", and `edu_allowedPlans: plus, team, special`;
     - the capture's observations: "demo: (not swept)", "held: in /me's permissions: manage-services yes", "public_demo_or_shown: not in the rendered side menu".
   - Shopify's `admin-router-changes` (SH-10, 81) is the repository's diff of two router versions.
-  - The brief says nothing of derived tables. `inspection-H.md`'s S-9 had "where a placement rests on one, cite the bytes it names".
+  - The brief says nothing of derived tables. [`inspection-H.md`](inspection-H.md)'s S-9 had "where a placement rests on one, cite the bytes it names".
 - *Fix:* add to the known cases:
   > A row of a repository's derived table (Salla's `plan-gates` and `permission-gates`, Shopify's `admin-router-changes`) joins bytes the repository holds. The columns that quote the platform (`merchant`, `edu_allowedPlans`, `permissions`, `eligibility before` and `after`) are the entry's text. The repository's own columns (`demo`, `held`, `demo_or_admin`, `public_demo_or_shown`) are its observations: never the platform's terms, a scope or a quote. Where a placement rests on a row, cite the step or file it was built from.
 
@@ -393,11 +393,11 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
 
 **SF-12. Smaller clauses of the rulings and fixes are left out.**
 - *Found* (`grep -c` on the brief: "computed" 0, "grouping" 0, "conditional title" 0, "CM-ACC-002" 0):
-  - **M-11, a computed listing condition:** "A computed one with no name of its own is named by the module it comes from (`use-is-ngo-store`), marked as a reading" (`review-H-rulings.md`, line 22). The same goes for FX-14's parent route state (`$lang.suspended.$storeId`) and its "Where your reading rests on the source's words for a plan, a country or a store (a region's "with paid plan"), put them in `scope`" (`review-H.md`, line 421).
+  - **M-11, a computed listing condition:** "A computed one with no name of its own is named by the module it comes from (`use-is-ngo-store`), marked as a reading" ([`review-H-rulings.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H-rulings.md?plain=1#L22), line 22). The same goes for FX-14's parent route state (`$lang.suspended.$storeId`) and its "Where your reading rests on the source's words for a plan, a country or a store (a region's "with paid plan"), put them in `scope`" ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L421), line 421).
   - **M-13:** "A section whose title names only a grouping is placed the same way" (line 26).
   - **M-14:** "A conditional title is a statement of its own ...: the platform states the page under each condition, and the condition is its scope" (line 24).
   - **FX-9:**
-    - "A named company that no held statement places in or out of the group is not a third party for that reason" (`review-H.md`, line 387);
+    - "A named company that no held statement places in or out of the group is not a third party for that reason" ([`review-H.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ec59a84e784354f3100386f94a236a8d150aec/studies/class-model/held/review-H.md?plain=1#L387), line 387);
     - the join's test notes say a batch names a group company that the checker's `GROUP` list (line 717) lacks, so that the coordinator adds it.
 
     The brief doesn't say where the group's companies are held: CM-ACC-002's cells, from which `GROUP` is drawn.
@@ -431,14 +431,14 @@ Every claim below that isn't a quoted text, a count or a command's output is a r
   >
   > `core-profiler-free-extensions`: the free extensions the set-up offers to install, by country, bundle and plugin
 
-**SF-15. `class_slice.py` takes an entry's scope from any placement file, the calibration's included, and one per entry.**
+**SF-15. [`class_slice.py`](../../method/class_slice.py) takes an entry's scope from any placement file, the calibration's included, and one per entry.**
 - *Found:*
   - `held_items` reads every `placements-*.tsv` (line 185) and keeps the first non-empty `scope` per entry (line 188).
-  - `held_amend.py` skips the batches `batches.tsv` doesn't list, "a calibration's batches" (line 53). `held_items` doesn't.
+  - [`held_amend.py`](../../method/held_amend.py) skips the batches [`batches.tsv`](held/batches.tsv) doesn't list, "a calibration's batches" (line 53). `held_items` doesn't.
   - So where BC-1's or ZD-1's line has no scope and a calibration line has one, the calibration's reaches the model. Files are read in name order, BC-1 before BC-CH.
   - The brief gives each line its own `scope` (lines 50 and 78), but the model keeps one per entry, whichever line comes first.
 - *Fix:*
-  - In `held_items`, skip a placement file whose batch `batches.tsv` doesn't list.
+  - In `held_items`, skip a placement file whose batch [`batches.tsv`](held/batches.tsv) doesn't list.
   - Key the scope by entry and capability, or tell agents (line 50) that an entry's lines share its first line's scope.
 
 ---
@@ -479,7 +479,7 @@ So the safety net is narrower than the join proposed.
 
 **N-9.** The selection's `placement` column (`where`, `decides`, `boundary`, `responsible`) is the concern map's kind of statement (B-extent, "What the concern map holds", lines 18 to 23). The brief sends agents to it (line 24) without saying so, and its own output has a `placement` column with other values.
 
-**N-10.** `payments-providers`' rule drops `supports` (`selection.tsv`). That is the providers' feature marks, `["products", "refunds", "tokenization", "add_payment_method"]` on 8 provider elements (one provider, in each of the 8 locations), which rule 2 would place. Their cells (CM-PAY-022, CM-RET-002) already hold statements, so no count moves, a reading.
+**N-10.** `payments-providers`' rule drops `supports` ([`selection.tsv`](held/selection.tsv)). That is the providers' feature marks, `["products", "refunds", "tokenization", "add_payment_method"]` on 8 provider elements (one provider, in each of the 8 locations), which rule 2 would place. Their cells (CM-PAY-022, CM-RET-002) already hold statements, so no count moves, a reading.
 
 **N-11.** A changelog post or FAQ that names a third party doing something reads `shows` by line 76 ("`shows` where it names only ... a third party") and `outside` by line 73 ("a third party named as doing it"). No dry-run line took either.
 
@@ -502,7 +502,7 @@ The founder's rules stand:
 
 ## The review's fixes and the rulings, one by one
 
-| Fix or ruling | At `657cd861` | Brief's lines | Finding |
+| Fix or ruling | At [`657cd861`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/657cd861d2be2a0e9921c7db068b89f885209392) | Brief's lines | Finding |
 | --- | --- | --- | --- |
 | FX-1, what else may be read | in part: the forms of a source, and terms and filler "from its sources" | 36, 39, 40 | SF-1, SF-2 |
 | FX-2, footnotes | applied | 37 | — |
@@ -538,13 +538,13 @@ The founder's rules stand:
 | D1, a badge | applied; the limited release it left open isn't | 75 | MF-3 |
 | D4, a mark is never a quality | in part: the marked feature's `supports` is out | 50, 81 | MF-7 |
 | Section 7, effort | applied | 31 | — |
-| Section 7, size | stated, not applied to `batches.tsv` | 102 | SF-5 |
+| Section 7, size | stated, not applied to [`batches.tsv`](held/batches.tsv) | 102 | SF-5 |
 
 ---
 
 ## The kinds the dry run didn't hold, and what an agent on them is unsure of
 
-These are the kinds `review-H.md`'s section 6 lists, read entry by entry from `show --candidates` and their sources.
+These are the kinds [`review-H.md`](held/review-H.md#6-what-the-dry-run-doesnt-hold-and-so-sets-nothing-for)'s section 6 lists, read entry by entry from `show --candidates` and their sources.
 
 | Kind | Batches, entries | What the brief tells the agent | What it leaves the agent unsure of |
 | --- | --- | --- | --- |
@@ -569,7 +569,7 @@ These are the kinds `review-H.md`'s section 6 lists, read entry by entry from `s
 
 ## What I ran
 
-All commands ran from `/home/user/sharrwah-knowledge-map`, with `python3 -I`. Scripts were kept in the session's scratchpad, not in the repository.
+All commands ran from [`/home/user/sharrwah-knowledge-map`](https://github.com/Hamza-ye/sharrwah-knowledge-map), with `python3 -I`. Scripts were kept in the session's scratchpad, not in the repository.
 1. **The two briefs:** `git show 657cd861:` and `dc1e6414:studies/class-model/briefs/H-held.md`, `git diff --stat dc1e6414 657cd861`, and `grep -c` on the brief for each clause of the fixes and rulings.
 2. **The entries:**
    - `held_entries.py show --platform P --batch B --candidates` and `--meta` on SH-4, SH-12, SA-4, ZD-2, ZD-4 and ZD-5;
@@ -583,9 +583,9 @@ All commands ran from `/home/user/sharrwah-knowledge-map`, with `python3 -I`. Sc
    - the admin router's gates, its sections' distinct first leads, and the leads that only `nextRoutes` give.
 4. **The evidence:**
    - Shopify: `dev-dashboard-scopes`' items; `dev-store-feature-previews`' step `065.text.txt`; `admin-betas`;
-   - Salla: `com-plans`' `text.txt` and its archive record, through `held_index.py` and `warc_text.py`, counting the plan marks; the same for `com-specialplan`; `permission-gates.tsv`'s header and `docs/READING.md`, line 122; the concern map's citations of `portal-stores-access-requests-permissions`;
+   - Salla: `com-plans`' `text.txt` and its archive record, through [`held_index.py`](../../method/held_index.py) and [`warc_text.py`](../../method/warc_text.py), counting the plan marks; the same for `com-specialplan`; `permission-gates.tsv`'s header and `docs/READING.md`, line 122; the concern map's citations of `portal-stores-access-requests-permissions`;
    - WooCommerce: the release's `DefaultFreeExtensions.php`, `ContextPluginsRuleProcessor.php` and `assets/client/admin/chunks/3799.js`; `payments-providers`' and `core-profiler-free-extensions`' items.
-5. **The model:** `land_points.py cell` for CM-SHP-017 and CM-POS-003; `class_slice.py caps --terms` for tracking, Flow and saved payment methods; `merged/qualities.tsv`'s kinds; `merged/cells.tsv` for CM-ACC-002, CM-MKS-009, CM-PAY-022 and CM-RET-002.
+5. **The model:** `land_points.py cell` for CM-SHP-017 and CM-POS-003; `class_slice.py caps --terms` for tracking, Flow and saved payment methods; [`merged/qualities.tsv`](merged/qualities.tsv)'s kinds; [`merged/cells.tsv`](merged/cells.tsv) for CM-ACC-002, CM-MKS-009, CM-PAY-022 and CM-RET-002.
 6. **The checker on fixtures,** on the scratch copy:
    - SH-21 and SH-17, each entry placed on its last lead;
    - WC-1 likewise, with three lines of a term, a filler and two option values that the brief and the checker read differently.
@@ -595,6 +595,6 @@ All commands ran from `/home/user/sharrwah-knowledge-map`, with `python3 -I`. Sc
 - I placed no entry beyond the fixtures, and judged no placement but the examples cited.
 - I read no line of BC-1's or ZD-1's placements or notes, nor of the calibration's batches.
 - I checked items against their sources for about eight structures (those in "What I ran", item 4), not all 145.
-- I didn't run `held_amend.py`, which needs placements, nor measure what the fixes cost.
+- I didn't run [`held_amend.py`](../../method/held_amend.py), which needs placements, nor measure what the fixes cost.
 - I read Arabic entries only where they are cited above.
 - Whether `is_built_by_wc: true` names WooCommerce as the maker is the reading MF-4 proposes, not a fact. The release states the field and shows it as "Built by WooCommerce", and the coordinator rules.

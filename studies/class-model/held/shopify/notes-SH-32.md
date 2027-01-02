@@ -1,8 +1,8 @@
 # SH-32: Shopify's Help Center notes, the third 80 (high)
 
-**What the batch is.** 80 entries of `help-notes` (observed-sh at `3cae5171c`, `structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`, lines 2579 to 3297): the asides of the English `.md` pages whose class is `note note-plan` (44), `note note-staff-permissions` (33) or `note note-beta` (3), as `selection.tsv` reads them, from the Launchpad page (`promoting-marketing/create-marketing/launchpad`) to the Tap to Pay on iPhone page (`sell-in-person/shopify-pos/payment-management/tap-to-pay-iphone`). I kept to SH-30's rules H1 to H13 and SH-31's H14 to H20, with H18 as the coordinator narrowed it, and to the rulings in `review-H-rulings.md`'s last section, among them the ruling after SH-43, which came in during the batch (problems, 3).
+**What the batch is.** 80 entries of `help-notes` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl#L2579-L3297), lines 2579 to 3297): the asides of the English `.md` pages whose class is `note note-plan` (44), `note note-staff-permissions` (33) or `note note-beta` (3), as [`selection.tsv`](../selection.tsv) reads them, from the Launchpad page ([`promoting-marketing/create-marketing/launchpad`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/promoting-marketing/create-marketing/launchpad)) to the Tap to Pay on iPhone page (`sell-in-person/shopify-pos/payment-management/tap-to-pay-iphone`). I kept to SH-30's rules H1 to H13 and SH-31's H14 to H20, with H18 as the coordinator narrowed it, and to the rulings in [`review-H-rulings.md`](../review-H-rulings.md)'s last section, among them the ruling after SH-43, which came in during the batch (problems, 3).
 
-Each item holds the aside's heading, text and `html`. Its source is the page's record in the run `20260930T003703Z-help-en-md`. I read the page where the note's own words left its feature, its scope or its maker open: 32 pages, cited in the lines that rest on them as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`. Most of them are POS pages whose only note is 'This feature is available only for locations that are currently on the Shopify POS Pro subscription', whose feature only the page's title and first paragraph name.
+Each item holds the aside's heading, text and `html`. Its source is the page's record in the run [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T003703Z-help-en-md). I read the page where the note's own words left its feature, its scope or its maker open: 32 pages, cited in the lines that rest on them as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`. Most of them are POS pages whose only note is 'This feature is available only for locations that are currently on the Shopify POS Pro subscription', whose feature only the page's title and first paragraph name.
 
 **Count.** 86 lines over 80 entries:
 - 79 entries on capabilities alone, 1 with a `new` line beside its capability line (SH-E-cb64a6a1, `new:Staff sales attribution`), no `out`;
@@ -35,7 +35,7 @@ Each item holds the aside's heading, text and `html`. Its source is the page's r
 - The page: 'you can add staff to the sale to credit it to the staff member who makes the sale', from the cart or the Smart Grid (@9128724). The note states it for POS Pro locations.
 - It is SH-50's new thing (SH-E-ada073f2), named the same way, beside CM-POS-001, as the corrections with the changelog digest place a post that credits a sale to a staff member. SH-50 proposed domain A, area STF, under CM-STF-001; the terms it searched were 'staff attribution; sales attribution; pos staff'.
 - **Place of its own:** none in this entry. The help page is a guide, and its POS role permission is held elsewhere.
-- **Its support:** earlier lines on it read `core` (SH-E-ced38862, SH-E-03c207ce) and `shows` (SH-E-1c0bb5d3 and five others). I wrote `core`, the POS's released feature on POS Pro, for the coordinator to decide with the others in `held/new.tsv`.
+- **Its support:** earlier lines on it read `core` (SH-E-ced38862, SH-E-03c207ce) and `shows` (SH-E-1c0bb5d3 and five others). I wrote `core`, the POS's released feature on POS Pro, for the coordinator to decide with the others in [`held/new.tsv`](../new.tsv).
 - **The checker's leads:** CM-POS-001 takes its own line from this entry. CM-INV-005 matched only 'locations', the POS Pro subscription's unit, and CM-PLN-001 only the plan's words: no lead.
 - In English only, since this batch reads no Arabic.
 
@@ -55,7 +55,7 @@ Each item holds the aside's heading, text and `html`. Its source is the page's r
 
 **CM-TAX-007 holds nothing and becomes held** (line 24: SH-E-464baca7, `shows`, scope Spain).
 - **The note:** 'To install the Comply app, staff members must have the Manage and install apps and channels permission', in the section 'Set up the Comply App for fiscal compliance in Spain'.
-- **The page** (@8870790, lines 110 to 135 of `warc_text.py`'s print): 'With Comply, Shopify POS operates in compliance with current Veri*Factu obligations in Spain'. 'It automates the generation of invoices, QR codes, and linked digital signatures, and real-time submissions to the Tax Office'. The merchant installs 'the free Comply app from the Shopify App Store', adds it to the POS smart grid and activates its Comply POS UI Assistant through POS UI extensions.
+- **The page** (@8870790, lines 110 to 135 of [`warc_text.py`](../../../../method/warc_text.py)'s print): 'With Comply, Shopify POS operates in compliance with current Veri*Factu obligations in Spain'. 'It automates the generation of invoices, QR codes, and linked digital signatures, and real-time submissions to the Tax Office'. The merchant installs 'the free Comply app from the Shopify App Store', adds it to the POS smart grid and activates its Comply POS UI Assistant through POS UI extensions.
 - **Why CM-TAX-007:** the capability is 'the store's tax invoices linked and uploaded electronically to the tax authority through the platform', and the cell's reading says no held statement 'reports the store's invoices to a tax authority electronically'. This one does, for POS sales in Spain.
 - **Why `shows`:** no held statement names Comply's maker (`makers` finds only the verb 'comply'), so by the ruling after SH-43 it is `shows`, the maker a gap. I first wrote `extension-point`, an app through the App Store and POS UI extensions. The ruling allows that only where a statement shows a third party making it. The page shows none: its guides at help.complyapp.io are only links.
 - The cell becomes held with no placement. Kept.
@@ -86,8 +86,8 @@ Each item holds the aside's heading, text and `html`. Its source is the page's r
 3. **Launchpad** (line 2).
    - On CM-MKS-002, scheduled changes to the live store.
    - Alternatives:
-     - CM-MKT-005, marketing campaigns, since the page sits under `promoting-marketing/create-marketing`;
-     - a new thing for sales events. Launchpad has no admin route or plan line held, only its App Store listing (the page's `note-app` aside, `apps.shopify.com/launchpad`).
+     - CM-MKT-005, marketing campaigns, since the page sits under [`promoting-marketing/create-marketing`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/promoting-marketing/create-marketing);
+     - a new thing for sales events. Launchpad has no admin route or plan line held, only its App Store listing (the page's `note-app` aside, [`apps.shopify.com/launchpad`](https://apps.shopify.com/launchpad)).
    - Settled by: the coordinator's reading of CM-MKS-002 beyond Rollouts' own route.
 4. **The Brand settings' secondary colors** (SH-E-9595a8ff).
    - `shows` on CM-ACC-006, scope Starter: stated unavailable on that plan (the ruling after WC-5).
@@ -120,8 +120,8 @@ Each item holds the aside's heading, text and `html`. Its source is the page's r
 
 ## For the second stage: stated on the notes' pages, held by no entry
 
-All in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of `warc_text.py`'s print:
-- **The Stocky app's end,** on seven pages, each in an aside of class `note` that `selection.tsv` doesn't select: 'The Stocky app will no longer be available after August 31st, 2026.' (@9031919, @9051943, @9055268, @9076900, @9089335, @9099910, @9104751; line 4 of each). This is for every Stocky line on CM-INV-006 and CM-INV-007.
+All in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of [`warc_text.py`](../../../../method/warc_text.py)'s print:
+- **The Stocky app's end,** on seven pages, each in an aside of class `note` that [`selection.tsv`](../selection.tsv) doesn't select: 'The Stocky app will no longer be available after August 31st, 2026.' (@9031919, @9051943, @9055268, @9076900, @9089335, @9099910, @9104751; line 4 of each). This is for every Stocky line on CM-INV-006 and CM-INV-007.
 - **@9051943, for CM-INV-006:** the section 'Stocky Transfers migration to the Shopify admin': stock transfers 'have moved to the' admin's Transfers page.
 - **@7388344, lines 10 to 20, for CM-MKS-002:** Launchpad's event tasks: product pricing, channel availability, inventory, theme customizations, line item and shipping scripts, password protection, and its real-time analytic dashboard.
 - **@7588096, for CM-ACC-006 or a new Brand thing:**

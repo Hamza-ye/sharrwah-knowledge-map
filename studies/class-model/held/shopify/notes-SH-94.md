@@ -12,9 +12,9 @@
 
 **Sources read beyond SH-93's:**
 - **The twins' lines:** SH-72's lines 2 to 17 (the FAQ), SH-74's line 30 (Balance), SH-78's lines 179 to 185 (the disclaimer), and SH-92's lines 2, 3, 10, 11 and 37.
-- **The twins' texts in `entries.tsv`,** compared by script with each entry's (the 31 October markup's `<br />`, links and logo taken out). Each answer and disclaimer is its twin's in the same words, but for the Balance date (below).
+- **The twins' texts in [`entries.tsv`](entries.tsv),** compared by script with each entry's (the 31 October markup's `<br />`, links and logo taken out). Each answer and disclaimer is its twin's in the same words, but for the Balance date (below).
 - **`source.html`:** the closing banner's markup (line 4): its subhead's two arrow images, with an empty `alt`, and its form, which posts to https://admin.shopify.com/signup, with two submit buttons; Melio's logo, its `alt` 'Melio'.
-- **`held_index.py`** for the three pages the disclaimer links: Issuing Bank Terms, Program Terms and Reward Terms are all held (observed-sh's `20260930T050139Z-shopify-com-pages` and `20260930T003703Z-help-en-md`).
+- **[`held_index.py`](../../../../method/held_index.py)** for the three pages the disclaimer links: Issuing Bank Terms, Program Terms and Reward Terms are all held (observed-sh's [`20260930T050139Z-shopify-com-pages`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T050139Z-shopify-com-pages) and [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T003703Z-help-en-md)).
 
 ## Rules my lines follow, beyond SH-93's
 

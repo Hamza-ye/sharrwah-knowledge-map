@@ -1,6 +1,6 @@
 # Scope notes
 
-Every row of `scope.tsv` is a reading. Sources read: `class_slice.py seed` and `class_slice.py concerns --platform P --all --where` for each platform, plus, for SH-C-112, SH-C-082 and eight Zid concerns whose names didn't settle them, `class_slice.py statements` (keys cited below).
+Every row of [`scope.tsv`](scope.tsv) is a reading. Sources read: `class_slice.py seed` and `class_slice.py concerns --platform P --all --where` for each platform, plus, for SH-C-112, SH-C-082 and eight Zid concerns whose names didn't settle them, `class_slice.py statements` (keys cited below).
 
 Checker (`check_class_part.py studies/class-model/scope.tsv`): `concerns per domain: A 110, B 40, C 218, D 98, E 98, F 72, G 16; 1 matches split`, 0 problems, 1 flag (M-055, below).
 

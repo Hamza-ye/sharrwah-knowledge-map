@@ -1,6 +1,6 @@
 # Review of `cat`: DR-CAT-1 to DR-CAT-7 (independent review)
 
-The rows reviewed are the seven part folders `parts/DR-CAT-1` to `parts/DR-CAT-7` at HEAD `e082600c`. The merged files (`d3f75d77`) hold none of them. `python3 -I method/check_domain.py --part` passes on all seven (0 problems). Its one note is that DR-CAT-4 and DR-CAT-7 both cite WooCommerce's categories schema key, L99. I took each row's status from `domain_merge.compute_status()` with `roles.tsv`. The findings are in `cat.tsv`, one row per finding.
+The rows reviewed are the seven part folders [`parts/DR-CAT-1`](../parts/DR-CAT-1) to [`parts/DR-CAT-7`](../parts/DR-CAT-7) at HEAD [`e082600c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/e082600cbe7251165420cb56cd383e108119b314). The merged files ([`d3f75d77`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/d3f75d7733876429ec75fa2945dc2e54a829c845)) hold none of them. [`python3 -I method/check_domain.py --part`](../../../../method/check_domain.py) passes on all seven (0 problems). Its one note is that DR-CAT-4 and DR-CAT-7 both cite WooCommerce's categories schema key, L99. I took each row's status from `domain_merge.compute_status()` with [`roles.tsv`](../roles.tsv). The findings are in [`cat.tsv`](cat.tsv), one row per finding.
 
 ## What I checked, and how much
 
@@ -11,11 +11,11 @@ The seven folders hold 154 item rows: 7 records, 61 fields, 18 states, 34 events
    - Joins resting on names alone: DRF-CAT-10 (the word "taxonomy") and DRR-CAT-35 (the flag names "brands" and "products.brands").
 2. **Absences: none to check.** No cell in the seven folders is `absent from a complete list at its commit`.
 3. **A sample of the rest: 24 of the 120 inferred and open rows.** 4 of the 24 have a finding.
-   - Three of them are also join rows, and `cat.tsv` lists them under check 1: DRE-CAT-7, DRF-CAT-10 and DR-CAT-7.
+   - Three of them are also join rows, and [`cat.tsv`](cat.tsv) lists them under check 1: DRE-CAT-7, DRF-CAT-10 and DR-CAT-7.
    - The fourth, DRR-CAT-11, misses a second Salla bound on images.
 4. **Answers.** I read every answer in the seven `notes.md` files and tested each "not stated" against the extracts, the statements and the sources the rows already cite.
 5. **Steering.** I searched the rows and notes for words that frame a choice, or that lean one way. Nothing was found. "Premium extension" (DRR-CAT-34) and "sole discretion" (DRA-CAT-1) are the platforms' own words.
-6. **Missed evidence.** I searched the extracts, `matrix.tsv`, `select/cat-CAT-misses.tsv`, the BigCommerce pages the run already cites (010 and 088), Shopify's schema `Mutation` type and its dev-access lines, and the WooCommerce release's `src/Enums`. Before writing an item as missed, I grepped the part folders of every hub (CFG, INV, CUS, STO, EXT and the rest). Items another hub holds are not counted as missed here: DRA-STO-48 to DRA-STO-57, DRA-EXT-28, DRA-EXT-29 and DRA-EXT-57.
+6. **Missed evidence.** I searched the extracts, [`matrix.tsv`](../matrix.tsv), [`select/cat-CAT-misses.tsv`](../select/cat-CAT-misses.tsv), the BigCommerce pages the run already cites (010 and 088), Shopify's schema `Mutation` type and its dev-access lines, and the WooCommerce release's [`src/Enums`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce/src/Enums). Before writing an item as missed, I grepped the part folders of every hub (CFG, INV, CUS, STO, EXT and the rest). Items another hub holds are not counted as missed here: DRA-STO-48 to DRA-STO-57, DRA-EXT-28, DRA-EXT-29 and DRA-EXT-57.
 
 ## The seed
 

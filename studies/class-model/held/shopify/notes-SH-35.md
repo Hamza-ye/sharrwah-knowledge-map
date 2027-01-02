@@ -1,11 +1,11 @@
 # SH-35: Shopify's merchant changelog, posts 131 to 260 (notes)
 
-**The batch:** platform `shopify`, batch `SH-35`, effort `high`. Its 130 entries are posts 131 to 260 of `merchant-changelog` as `@posts` holds them: `structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`, lines 131 to 260 (positions 130 to 259), at observed-sh `3cae5171c`. They are dated 27 April 2026 back to 20 November 2025, and all come from the run `20261007T071251Z-published-changelog-posts`.
+**The batch:** platform `shopify`, batch `SH-35`, effort `high`. Its 130 entries are posts 131 to 260 of `merchant-changelog` as `@posts` holds them: [`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl#L131-L260), lines 131 to 260 (positions 130 to 259), at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4). They are dated 27 April 2026 back to 20 November 2025, and all come from the run [`20261007T071251Z-published-changelog-posts`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T071251Z-published-changelog-posts).
 
 **What I read:** the brief, and what it names:
 - the evidence map;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, and its `REGISTER.tsv` row for `shopify/merchant-changelog`. The changelog has no ledger file: it has no sitemap (the register: 'no sitemap: 404');
-- `show --meta`, `selection.tsv`'s row (`placement` `where`) and `@posts/meta.json`;
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), and its [`REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) row for [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog). The changelog has no ledger file: it has no sitemap (the register: 'no sitemap: 404');
+- `show --meta`, [`selection.tsv`](../selection.tsv)'s row (`placement` `where`) and `@posts/meta.json`;
 - B-extent's "Cells and evidence" and its conventions;
 - the coordinator's rulings. They changed during the batch: three rulings were added after SA-49 (a settings tree's gate nodes, a settings redirect, the admin's own interface language). None of them changes a line here: no post of this batch is about the admin's language;
 - SH-34's notes, with the coordinator's check, and its placements, summed by capability and support.
@@ -63,7 +63,7 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 - **The post:** 'Filters, search, and saved views now work together in one bar on your Orders, Products, Customers, Discounts, Collections, and Metaobjects pages', and 'Save any filter, column, and sort configuration as a named view'. Its Sidekick item takes its own line, on CM-AIA-002.
 - **A place of its own:** none in the post. It is a bar inside each list page, and the pages are a list of places (the ruling after SA-41).
 - **Proposed:** domain F, near the admin's AI and tools, with no parent. Or no capability at all, if the coordinator reads it as the admin itself, as SH-34's new admin look was read (the ruling after SA-21).
-- **Its name:** English 'saved views'. No Arabic is held: the admin in Arabic isn't captured (`docs/GAPS.md`).
+- **Its name:** English 'saved views'. No Arabic is held: the admin in Arabic isn't captured ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md)).
 - **The terms I searched** (`caps --terms`): saved view, saved search, search bar, filter.
   - CM-CUS-002's 'customer saved searches' are customer segments, not this.
   - CM-SFR-013 is the storefront's search.
@@ -125,11 +125,11 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
 2. **SH-E-1dc0cd80, saved views:** `new`, or no capability, like the admin's own look. To settle: the coordinator's decision whether the admin's list tools are a capability.
 3. **SH-E-a2643162, the Checkout Blocks app:** `core` on CM-CHK-003, and `shows` on CM-CHK-004 for the app's own blocks.
    - The post says 'we’re upgrading the Checkout Blocks app to the latest API version'. In Shopify's own changelog, 'we' is Shopify, so this may be a maker statement. B-extent asks for 'a statement naming the company', and 'we' doesn't name it.
-   - To settle: the coordinator's reading of 'we', or the listing `apps.shopify.com/checkout-blocks` (`not-attempted`). If Shopify is the maker, this line and SH-E-673a419b's are `own-service`, and SH-34's too.
+   - To settle: the coordinator's reading of 'we', or the listing [`apps.shopify.com/checkout-blocks`](https://apps.shopify.com/checkout-blocks) (`not-attempted`). If Shopify is the maker, this line and SH-E-673a419b's are `own-service`, and SH-34's too.
 4. **SH-E-a603e0a5, CM-MKT-005 `own-service`:** subscribing through Shop's recognition is lead capture done by Shop (a reading). The forms themselves are the Shopify Forms app's, whose maker isn't stated. The alternative is CM-CUS-007, marketing consent. To settle: the coordinator's reading of what CM-MKT-005's 'Capture customer leads' covers.
 5. **SH-E-eda9f84c and SH-E-a8864b63, SimGym:** `core` on CM-AIA-001, an AI tool for the merchant.
    - The second post's 'AI Research Preview' is offered 'to all eligible merchants with no waitlist required'. I read that as a badge with no limit stated, so `core` (D1). If the coordinator reads a research preview as a preview for some merchants only, both lines are `shows`.
-   - The maker isn't stated: `apps.shopify.com/simgym` is `not-attempted`.
+   - The maker isn't stated: [`apps.shopify.com/simgym`](https://apps.shopify.com/simgym) is `not-attempted`.
 6. **SH-E-e4ed9ee3, AI-powered defense:** on CM-AIA-003, text the platform's AI writes ('AI-enhanced PDF documents'), a reading. The alternative is CM-AIA-001 alone.
 7. **SH-E-c7c17cbb, the US sales tax reports:** on CM-ANL-002 alone. The alternative is CM-TAX-001, whose own reports these are. To settle: whether tax reports are the reports' capability or the taxes'.
 8. **SH-E-da68e961, app activity:**
@@ -137,8 +137,8 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
    - The alternatives are CM-API-001 for the API activity, and CM-API-003, access scopes, for the grants.
 9. **SH-E-9869aa49, adaptive pricing:** on CM-MKS-006, as the coordinator placed Managed Markets' prices. It also takes CM-TAX-008, CM-MKS-007, CM-MKS-003, CM-MKS-001 (the market's toggle) and CM-PAY-005 (the payout breakdown). Six lines, by SH-34's rule 7. The coordinator may prefer fewer.
 10. **SH-E-f26e209f, Avalara Tax Compliance:** `extension-point` on CM-TAX-004, Avalara the filler. M-8 would also place Avalara's return filing on CM-TAX-006, but the post doesn't state what 'Avalara Tax Compliance' does beyond the orders being 'recalculated'. To settle: a held statement of that product.
-11. **SH-E-1b3f0ff8, SH-E-90b81d95, bundles:** on CM-SEL-006 `core`. Shopify Bundles' maker isn't stated: `apps.shopify.com/shopify-bundles` is `not-attempted`.
-12. **SH-E-90b81d95, publishing to Google:** CM-CHN-001 `core`, Google the venue and filler (M-3). The Google & YouTube app's maker isn't stated: `apps.shopify.com/google` is `not-attempted`.
+11. **SH-E-1b3f0ff8, SH-E-90b81d95, bundles:** on CM-SEL-006 `core`. Shopify Bundles' maker isn't stated: [`apps.shopify.com/shopify-bundles`](https://apps.shopify.com/shopify-bundles) is `not-attempted`.
+12. **SH-E-90b81d95, publishing to Google:** CM-CHN-001 `core`, Google the venue and filler (M-3). The Google & YouTube app's maker isn't stated: [`apps.shopify.com/google`](https://apps.shopify.com/google) is `not-attempted`.
 
 ## Items and sources
 
@@ -157,12 +157,12 @@ Where a kind of post came up that those rules don't cover, I followed the rule b
   - SH-E-578fcd32's Analytics insights ('automated data summaries', 'over 80 new data combinations'), placed on CM-ANL-003 as SH-34 placed insights;
   - SH-E-b2b09e1f's Sidekick Pulse.
 - **CM-TRU-008,** the platform's own use of customer data across merchants: SH-E-c801d763's recommendations are 'powered by data from hundreds of millions of buyers'. This is named in passing, so it takes no line.
-- **App listings that would give maker statements,** each `not-attempted` in `index/ledger/sitemap--apps-shopify-sitemaps.tsv`:
-  - `apps.shopify.com/simgym`, `product-network`, `shopify-bundles`, `google`, `checkout-blocks`, `flow` and `shopify-forms`.
+- **App listings that would give maker statements,** each `not-attempted` in [`index/ledger/sitemap--apps-shopify-sitemaps.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/sitemap--apps-shopify-sitemaps.tsv):
+  - [`apps.shopify.com/simgym`](https://apps.shopify.com/simgym), `product-network`, `shopify-bundles`, `google`, `checkout-blocks`, `flow` and `shopify-forms`.
 
   They are exists-not-captured, for the coordinator to decide. They would settle `core` against `own-service` for those apps' lines.
-- **The Shopify Scripts customizations report** at `admin.shopify.com/settings/checkout/customizations-report` (SH-E-677df824's link) is an admin address. I didn't look it up in the router.
-- **Two posts link YouTube walkthroughs:** SH-E-7f303534 (returns in the POS cart) and SH-E-bb18c07a (custom discounts per item). Their subtitles are in `structures/shopify/embedded-videos/` (the register), not read here.
+- **The Shopify Scripts customizations report** at [`admin.shopify.com/settings/checkout/customizations-report`](https://admin.shopify.com/settings/checkout/customizations-report) (SH-E-677df824's link) is an admin address. I didn't look it up in the router.
+- **Two posts link YouTube walkthroughs:** SH-E-7f303534 (returns in the POS cart) and SH-E-bb18c07a (custom discounts per item). Their subtitles are in [`structures/shopify/embedded-videos/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/embedded-videos) (the register), not read here.
 - **Each post's Help Center link** describes its feature further. They aren't read by this pass.
 - **Named in passing, with no line:**
   - Visa's Rapid Dispute Resolution (SH-E-9e761fef);

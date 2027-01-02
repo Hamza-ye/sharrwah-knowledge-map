@@ -9,11 +9,11 @@ Entry numbers below are the batch's order (`held_entries.py show --batch ZD-5`).
 ## How I read the entries
 
 As in ZD-1 and ZD-4, a route entry gives only its id, parent, path and index flag. Where the path left the thing unclear, I read:
-- the route's item in `zid/structures/dashboard-route-manifest/items.jsonl`, for its `module` and `imports`. Readings cite these as "module imports ...". Every line was decided from the module, the page and the cells. The leads (`--candidates`) now read a route's path segments, as the coordinator's check of ZD-4 added, and I read each one. I left out the leads that came only from a word every route of a section holds.
-- the page as a run opened it, through `zid/index/ledger/dashboard-routes.tsv`, cited as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are ZD-1's and ZD-4's (`rest-en`, `gaps-en`, `en`, `en-2`, `en-3`, `devstore-markets-en`), and also:
+- the route's item in [`zid/structures/dashboard-route-manifest/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest/items.jsonl), for its `module` and `imports`. Readings cite these as "module imports ...". Every line was decided from the module, the page and the cells. The leads (`--candidates`) now read a route's path segments, as the coordinator's check of ZD-4 added, and I read each one. I left out the leads that came only from a word every route of a section holds.
+- the page as a run opened it, through [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv), cited as "page text <run>#<step>", meaning `zid/raw/runs/<run>/steps/<NNN>.text.txt`. The run labels are ZD-1's and ZD-4's (`rest-en`, `gaps-en`, `en`, `en-2`, `en-3`, `devstore-markets-en`), and also:
   - `devstore-billing-en`: 20261028T190230Z-devstore-billing-en;
   - `devstore-tracking-apps-en`: 20261028T185150Z-devstore-tracking-apps-en;
-- for four routes, strings of `zid/structures/dashboard-locales/items.jsonl`, cited by namespace and key: charity fostering (20), the five sales journey (134), the App Market's solution page (150), and the Services and Search names (164, 183).
+- for four routes, strings of [`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl), cited by namespace and key: charity fostering (20), the five sales journey (134), the App Market's solution page (150), and the Services and Search names (164, 183).
 
 Where ZD-1 (the page index) or ZD-4 placed the same page or a sibling route, I kept to its capability, its second lines and its filler. The reading says so ("ZD-1's ...", "as ZD-4's ..."). Where the review corrected a ZD-1 line by adding a second capability, the same page's route here takes that second line too: SHP-009 for shipments, NTF-001 for automated messages, ACC-007 for hours of operation, MKT-022 for abandoned carts, MKT-002 for discounts, PAY-012 for Qitaf and Mokafaa, ACC-004 for store information, STF-002 for team, and INV-001 for the Inventory container. Several CHANGES lines come only from this: ZD-1's corrections aren't amended into the model yet.
 
@@ -143,7 +143,7 @@ All the files below are `zid/raw/runs/<run>/steps/<NNN>.text.txt` unless another
 - **Containers by path.** The checker's container note sees only `channels/online-store/pages` and `settings/gifting-settings`, whose children name them as `parentId`. Most of this batch's containers are the sections' index routes (`marketing._index`, `customers._index`, `catalog._index`, `finance._index`, `services._index`, `support._index`, `orders._index`, `apps._index`, `settings._index`, `channels._index`), whose children hold them by path, so the checker doesn't flag them. I placed each by rule 3 (above).
 - **A filler spelled by the path.** The checker takes a filler only from the entry's text, so MISpay's filler is written `mis-pay`, as its path spells it. The page spells it 'MiS Pay', 'Mispay' and 'MISpay' (rest-en#154).
 - **ZD-6** hasn't run. It holds the rest of the manifest.
-- No rule of the brief read differently from B-extent.md for this batch.
+- No rule of the brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) for this batch.
 - The checker's final line: see the report.
 
 ## The coordinator's check (30 October 2026, after the batch)

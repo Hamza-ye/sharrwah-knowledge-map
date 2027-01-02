@@ -1,7 +1,7 @@
 # F-anchor: notes
 
 The anchor part of domain F, Platform and ecosystem (areas APP, API, DVT, PTN, AUT, AIA), from Shopify's and Salla's
-concerns that `scope.tsv` gives the domain: 19 Shopify and 22 Salla. It runs in four batches
+concerns that [`scope.tsv`](../../scope.tsv) gives the domain: 19 Shopify and 22 Salla. It runs in four batches
 (`class_slice.py batches --domain F --platforms shopify,salla`). Every row is a reading of the statements its keys cite;
 a fact is only what a cited statement says. Where the brief left a choice to me, this file says so ("my judgment").
 
@@ -13,7 +13,7 @@ SA-C-196, SA-C-197. This batch created the part's files.
 **Result:** 9 capabilities, all in APP and all in one tree under CM-APP-001; 12 landings (8 joined by a Q1 match, 1 by
 identifier, 2 on role, SH-C-164 into the parent CM-APP-006 and SA-C-197 into CM-APP-007, and 1 single); 18 cells (16 held, 2 none-held, both Salla's);
 134 evidence rows; 4 qualities; no slot fillers; 5 rulings. Check:
-`python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas APP`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas APP`](../../../../method/check_class_part.py):
 0 problems, 3 flags, answered below.
 
 ### How I cut, and why
@@ -139,15 +139,15 @@ places its App Store as `core`.
 
 ### What the checker flagged
 
-1. *cells.tsv line 12, CM-APP-006 for Shopify: core rests only on boundary statements.* It rests on Polaris references
+1. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/87bf2540977abe28b1e6fd04678e2fe6832d1a33/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L12) line 12, CM-APP-006 for Shopify: core rests only on boundary statements.* It rests on Polaris references
    (SH-S-0817), Shopify's own reference of UI components for apps in its admin: its own API for its own feature, `core`
    by the dry run's rule. Shopify hosting an app's UI is also shown in the child CM-APP-007 (the admin route
    apps:embedded_parent, a `where` statement, and the App Home APIs).
-2. *cells.tsv line 17, CM-APP-008 for Salla, none-held with 8 matches.* Six are storefront web components found by
+2. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/87bf2540977abe28b1e6fd04678e2fe6832d1a33/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L17) line 17, CM-APP-008 for Salla, none-held with 8 matches.* Six are storefront web components found by
    "widget" (SA-C-091: SA-S-1420, SA-S-1445, SA-S-1448, SA-S-1529, SA-S-1537, SA-I-0445), not admin extensions. Two are
    the flag app-actions-history (SA-S-3419, SA-I-2419), found by "app-action": a released flag whose name doesn't say
    what it records or where, so not evidence. none-held stands.
-3. *cells.tsv line 19, CM-APP-009 for Salla, none-held with 2 matches.* تطبيق خاص بمتجرك (SA-S-2192, SA-I-1192) is the
+3. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/87bf2540977abe28b1e6fd04678e2fe6832d1a33/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L19) line 19, CM-APP-009 for Salla, none-held with 2 matches.* تطبيق خاص بمتجرك (SA-S-2192, SA-I-1192) is the
    app maker's own-store mobile app, a homonym (above). none-held stands.
 
 ### For the later batches
@@ -204,7 +204,7 @@ SA-C-201, SA-C-202. Appended to the part's files; no earlier row rewritten.
 **Result:** 12 capabilities: CM-APP-010 in APP, under CM-APP-001; CM-API-001 to CM-API-011 in API, one tree under
 CM-API-001. 12 landings, all in new capabilities (6 by a Q1 match, 2 by terms, 4 single); 24 cells (19 held, 5 none-held);
 92 evidence rows (one added to batch 1's cell CM-APP-004 for Shopify, below); 4 qualities; no slot fillers; 5 rulings.
-Check: `python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas APP,API`:
+Check: [`python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas APP,API`](../../../../method/check_class_part.py):
 0 problems, 9 flags (3 of them batch 1's, answered there), the others answered below; a tenth, on SH-C-162, went once I
 made it strained.
 
@@ -309,7 +309,7 @@ each is a reading of what the shared word names, and the readings say so.
 
 ### Rulings
 
-- **U-045:** (SH-C-171, SA-C-201) `joined:CM-API-005`; (SH-C-051, SA-C-201) `apart`: scope.tsv gives SH-C-051 domain A.
+- **U-045:** (SH-C-171, SA-C-201) `joined:CM-API-005`; (SH-C-051, SA-C-201) `apart`: [scope.tsv](../../scope.tsv) gives SH-C-051 domain A.
 - **U-046:** (SH-C-171, SA-C-190) `joined:CM-API-002`.
 - **U-047:** (SH-C-171, SA-C-203) `apart` for now: SH-C-171's only entry for it, Shopify.dev, Dev docs, CLI, and more
   (SH-I-1990), is cited nowhere, and the Salla CLI is batch 3's (DVT). The pair (SH-C-171, SA-C-209) has no ruling: the
@@ -320,22 +320,22 @@ each is a reading of what the shared word names, and the readings say so.
 
 ### What the checker flagged
 
-1. *cells.tsv line 20, CM-APP-010 for Shopify, none-held with 255 matches.* They come from Salla's terms "Settings" and
+1. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L20) line 20, CM-APP-010 for Shopify, none-held with 255 matches.* They come from Salla's terms "Settings" and
    "App API": Shopify's admin settings routes and their eligibility (such as SH-S-5003, SH-S-5084), not app settings. My own
    searches found app-owned metaobjects (SH-S-6237), an app's own data, which needs no scope: not parameters the platform
    holds for an app (a reading). none-held stands.
-2. *cells.tsv line 29, CM-API-004 for Salla, none-held with 26 matches:* privacy policies of the store and of Salla
+2. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L29) line 29, CM-API-004 for Salla, none-held with 26 matches:* privacy policies of the store and of Salla
    (SA-C-066, SA-C-171), the Maḥallī platform's privacy terms (SA-C-096), partner identity terms (SA-C-204) and a customer
    webhook (SA-C-060). None approves or bounds an app's access to buyers' data. none-held stands.
-3. *cells.tsv line 35, CM-API-007 for Salla, none-held with 15 matches:* the dashboard's bulk edits (homonyms above).
+3. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L35) line 35, CM-API-007 for Salla, none-held with 15 matches:* the dashboard's bulk edits (homonyms above).
    none-held stands.
-4. *cells.tsv line 40, CM-API-010 for Shopify, none-held with 4 matches:* Conditional admin action and Filters (homonyms
+4. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L40) line 40, CM-API-010 for Shopify, none-held with 4 matches:* Conditional admin action and Filters (homonyms
    above). none-held stands.
-5. *cells.tsv line 41, CM-API-010 for Salla: core rests only on boundary statements.* SA-S-1009 is Salla's own page of its
+5. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L41) line 41, CM-API-010 for Salla: core rests only on boundary statements.* SA-S-1009 is Salla's own page of its
    API docs, Conditional Webhooks: its own API for its own feature, `core` by the dry run's rule. Q1 placed it as boundary.
-6. *cells.tsv line 43, CM-API-011 for Salla, none-held with 21 matches:* privacy policies (SA-C-066, SA-C-171, SA-C-096,
+6. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/54369f699b85ec4504feac98098e7147614f8223/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L43) line 43, CM-API-011 for Salla, none-held with 21 matches:* privacy policies (SA-C-066, SA-C-171, SA-C-096,
    SA-C-174's consent label), not webhooks or requirements passing data subject requests to apps. none-held stands.
-7. *landings.tsv, SH-C-162 clean with statements cited in CM-APP-004:* made strained (above), so the final check no
+7. *[landings.tsv](landings.tsv), SH-C-162 clean with statements cited in CM-APP-004:* made strained (above), so the final check no
    longer prints it.
 8. Lines 12, 17 and 19 are batch 1's cells, answered in its section.
 
@@ -388,7 +388,7 @@ SA-C-304. Appended to the part's files; no earlier batch's row rewritten.
 CM-DVT-003 with CM-DVT-004 and CM-DVT-005); CM-PTN-001 to CM-PTN-009 in PTN, one tree under CM-PTN-001. 12 landings, all in
 new capabilities (5 by a Q1 match, 2 by terms, 1 on role, 4 single); 28 cells (23 held, 5 none-held, all Shopify's);
 123 evidence rows; 4 qualities; no slot fillers; 10 rulings. Check:
-`python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas DVT,PTN`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/F-anchor --concerns <the twelve> --areas DVT,PTN`](../../../../method/check_class_part.py):
 1 problem, on batch 2's U-047 row (below, for the coordinator), and 16 flags: 9 are batch 1's and 2's cells, answered in
 their sections; the other 7 are answered below.
 
@@ -503,7 +503,7 @@ are the partner's view of the subscriptions, for the coordinator.
 
 ### For the coordinator: an earlier batch's ruling that no longer holds
 
-- **rulings.tsv line 10, U-047 (SH-C-171, SA-C-203), `apart`** (batch 2's). The checker prints it as a problem: CM-DVT-002
+- **[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10, U-047 (SH-C-171, SA-C-203), `apart`** (batch 2's). The checker prints it as a problem: CM-DVT-002
   cites both sides' keys, SH-I-1990 (Shopify.dev, "Dev docs, CLI, and more") and SA-C-203/where/SA-S-1179 (Salla CLI). The
   row foresaw this. The ruling should be `joined:CM-DVT-002`, with the same keys; I didn't rewrite it. It is this batch's
   only remaining problem.
@@ -533,31 +533,31 @@ are the partner's view of the subscriptions, for the coordinator.
   a ruling. (SH-C-171, SA-C-203) is batch 2's row, which no longer holds (above).
 - **U-052:** (SH-C-168, SA-C-194) `apart`; (SH-C-168, SA-C-195) `joined:CM-PTN-003`, on the Partner API's Transactions
   (SH-I-0175) and Salla's Payouts (SA-S-1936). With batch 1's four rows, the candidate's six Shopify–Salla pairs are ruled.
-- **U-056:** (SH-C-134, SA-C-206) and (SH-C-194, SA-C-206) `apart`: scope.tsv gives both Shopify concerns domain D without F
+- **U-056:** (SH-C-134, SA-C-206) and (SH-C-194, SA-C-206) `apart`: [scope.tsv](../../scope.tsv) gives both Shopify concerns domain D without F
   under also. A first draft cited Collabs (SH-S-0731, SH-S-0732) in CM-PTN-009's Shopify cell as `shows`; the brief's rule for
   such pairs ("Otherwise the ruling is apart") and the checker's apart test made me take them out, so the cell is
   none-held. Whether Collabs and Salla's partner affiliates are one capability is for the merge of D and F.
 - **U-066:** (SH-C-170, SA-C-205) `joined:CM-PTN-005`; (SH-C-170, SA-C-303) `nested:CM-PTN-006`.
-- **U-076:** (SH-C-110, SA-C-304) `apart`: scope.tsv gives SH-C-110 domain E without F under also.
+- **U-076:** (SH-C-110, SA-C-304) `apart`: [scope.tsv](../../scope.tsv) gives SH-C-110 domain E without F under also.
 
 ### What the checker flagged
 
-1. *rulings.tsv line 10* (a problem): batch 2's U-047 row, above.
-2. *cells.tsv line 68, CM-PTN-006 for Shopify, none-held with 6 matches:* accelerated checkouts (homonyms above). none-held
+1. *[rulings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/rulings.tsv?plain=1#L10) line 10* (a problem): batch 2's U-047 row, above.
+2. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L68) line 68, CM-PTN-006 for Shopify, none-held with 6 matches:* accelerated checkouts (homonyms above). none-held
    stands.
-3. *cells.tsv line 69, CM-PTN-007 for Shopify, none-held with 34 matches:* Shopify's own selling abroad and its terms
+3. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L69) line 69, CM-PTN-007 for Shopify, none-held with 34 matches:* Shopify's own selling abroad and its terms
    (Managed Markets' Global-e flow of funds, SH-S-0566; "Shopify is not the seller or merchant of record", SH-S-0013),
    VAT validation, multiple entities, and an export route of the merchant's billing (SH-S-5073). None is a programme for
    partners. none-held stands.
-4. *cells.tsv line 70, CM-PTN-008 for Shopify, none-held with 10 matches:* "referred to as", "preferred", Collabs'
+4. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L70) line 70, CM-PTN-008 for Shopify, none-held with 10 matches:* "referred to as", "preferred", Collabs'
    commissions (SH-C-134, domain D), the charge category Partner application commission (SH-I-1336, SH-C-016, undefined).
    None is a referral programme for Shopify's plans. none-held stands.
-5. *cells.tsv line 71, CM-PTN-009 for Shopify, none-held with 24 matches:* Shopify's group companies and payment providers'
+5. *[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/895f63de0eac5ae5363306bccb89e5e19aace5df/studies/class-model/parts/F-anchor/cells.tsv?plain=1#L71) line 71, CM-PTN-009 for Shopify, none-held with 24 matches:* Shopify's group companies and payment providers'
    "affiliates" (homonyms above) and Collabs and Affiliate program apps, domain D's (Rulings, U-056). none-held stands.
 6. *M-010's concerns land in more than one tree* (SH-C-169 in CM-PTN-003; SH-C-019 and SA-C-195 in CM-APP-003): a
    difference of grain, grain 3 above, as batch 1 foresaw.
 7. *M-071's concerns land in more than one tree* (SA-C-193 in CM-APP-004): batch 1's grain 5; the other three are here.
-8. *landings.tsv line 19, SH-C-171 clean with statements cited in CM-DVT-001 and CM-DVT-002:* batch 2's landing; it should
+8. *[landings.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4ac5e4b776d5776bb0bd388968d364e00ab8cc86/studies/class-model/parts/F-anchor/landings.tsv?plain=1#L19) line 19, SH-C-171 clean with statements cited in CM-DVT-001 and CM-DVT-002:* batch 2's landing; it should
    be strained (above).
 9. Lines 12, 17, 19, 20, 29, 35, 40, 41 and 43 are batch 1's and 2's cells, answered in their sections.
 
@@ -619,7 +619,7 @@ six are new: CM-AUT-001, CM-AIA-001 to CM-AIA-005. Every reading below is mine, 
    its AI agent app, its generators and other flags; Shopify cuts the same ground into Sidekick (SH-C-152) and Shopify Magic
    (SH-C-202). SA-C-012 is the coarser side, so it lands in the parent.
    - **The grouping (S2):** Shopify's help center keeps both Sidekick and Shopify Magic in its manual section ai-powered-tools.
-     SH-S-0736's identifier is the path ai-powered-tools/sidekick.md; SH-S-7488's citation is ai-powered-tools/shopify-magic.md.
+     SH-S-0736's identifier is the path [ai-powered-tools/sidekick.md](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/ai-powered-tools/sidekick.md); SH-S-7488's citation is ai-powered-tools/shopify-magic.md.
    - **Salla:** no Salla statement groups its AI features. Each is a flag, a setting or a dashboard app on its own; that is a
      gap.
    - **The children:** CM-AIA-002 (assistant), CM-AIA-003 (content generation) and CM-AIA-004 (AI connector). They keep
@@ -693,7 +693,7 @@ six rows:
 | SH-C-140, SA-C-012 | apart | MCP, point 3 above |
 | SH-C-152, SA-C-012 | joined:CM-AIA-002 | |
 | SH-C-202, SA-C-012 | joined:CM-AIA-003 | |
-| SH-C-140, SA-C-100 | apart | scope.tsv gives SA-C-100 domain C |
+| SH-C-140, SA-C-100 | apart | [scope.tsv](../../scope.tsv) gives SA-C-100 domain C |
 | SH-C-152, SA-C-100 | apart | the same |
 | SH-C-202, SA-C-100 | apart | the same |
 

@@ -1,7 +1,7 @@
 # A-anchor: notes
 
 The anchor part of domain A, Merchant and platform (areas ACC, STF, PLN, ONB, TRU), from Shopify's and Salla's concerns
-that `scope.tsv` gives the domain. It runs in 7 batches. Every row is a reading of the statements its keys cite; a fact
+that [`scope.tsv`](../../scope.tsv) gives the domain. It runs in 7 batches. Every row is a reading of the statements its keys cite; a fact
 is only what a cited statement says. Where the brief left a choice to me, this file says so ("my judgment").
 
 ## Batch 1: ACC, Accounts, organizations and stores
@@ -107,7 +107,7 @@ Left, with the batch that lands the other side:
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-001,SH-C-002,SH-C-003,SH-C-004,SH-C-005,SH-C-013,SA-C-001,SA-C-002,SA-C-003,SA-C-167 --areas ACC`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-001,SH-C-002,SH-C-003,SH-C-004,SH-C-005,SH-C-013,SA-C-001,SA-C-002,SA-C-003,SA-C-167 --areas ACC`](../../../../method/check_class_part.py):
 0 problems, 3 flags.
 - *CM-ACC-009 shopify none-held, 6 statements match:* SH-S-6059 is the access scope for `AndroidApplication` and
   `AppleApplication` objects (SH-C-158, SH-C-159, SH-C-195), SH-S-0723 is Shop, the buyers' app (SH-C-136), and
@@ -236,7 +236,7 @@ Left, with the batch that lands the other side:
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SA-C-170,SA-C-230,SH-C-009,SH-C-010,SH-C-011,SA-C-009,SA-C-013 --areas ACC,STF`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SA-C-170,SA-C-230,SH-C-009,SH-C-010,SH-C-011,SA-C-009,SA-C-013 --areas ACC,STF`](../../../../method/check_class_part.py):
 0 problems, 2 flags.
 - *CM-STF-003 salla none-held, 27 statements match:* all are buyers' groups (Customer groups, customer-group,
   تصنيف العملاء إلى مجموعات), coupon groups (coupon-group, إنشاء مجموعة كوبونات) and batch actions on orders or
@@ -363,7 +363,7 @@ plan or bills.
 Ruled here:
 - **U-077** (SH-C-018 against SA-C-004): joined:CM-PLN-003.
 - **U-029** (SH-C-017 against SA-C-113): joined:CM-PLN-007. **For the coordinator:** the brief says a pair whose
-  other concern is in another domain that doesn't name A is apart, with the basis "scope.tsv gives SA-C-113 domain C";
+  other concern is in another domain that doesn't name A is apart, with the basis "[scope.tsv](../../scope.tsv) gives SA-C-113 domain C";
   the checker, following "a ruling follows the cells", refuses apart while CM-PLN-007 cites both sides. I first wrote
   apart and the checker printed a problem. I kept the citation, since the brief also says never to leave a statement
   uncited to keep a ruling apart, and wrote joined, with the domain in the basis. If the coordinator prefers apart, the
@@ -380,7 +380,7 @@ Left for later batches:
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-015,SH-C-016,SH-C-017,SH-C-018,SH-C-201,SA-C-004,SA-C-005 --areas PLN`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-015,SH-C-016,SH-C-017,SH-C-018,SH-C-201,SA-C-004,SA-C-005 --areas PLN`](../../../../method/check_class_part.py):
 0 problems, 6 flags.
 - *SA-S-0105 of SA-C-113, domain C without A:* answered above.
 - *CM-PLN-006 shopify none-held, 86 statements match:* the homonym Balance, answered above.
@@ -493,7 +493,7 @@ Left for the TRU batches:
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-006,SH-C-014,SH-C-155,SA-C-014 --areas ONB`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-006,SH-C-014,SH-C-155,SA-C-014 --areas ONB`](../../../../method/check_class_part.py):
 0 problems, 8 flags.
 - *SA-C-167/decides/SA-S-0141 in CM-ACC-008 and CM-ONB-001,* and *SA-C-167 clean in CM-ACC-008, its statements cited
   in CM-ONB-001:* see below, for the coordinator.
@@ -571,7 +571,7 @@ Every capability has a Shopify and a Salla cell, so batches 6 and 7 find them re
   statement gives sanctions screening a place of its own, and Salla holds no sanctions term (Q1's U-035). Its Shopify
   Payments sanctions clauses (SH-S-0122, SH-S-0131), the processors' KYC/AML duties (SH-S-0099, SH-S-0100) and the
   sanctions account hold (SH-S-0353, which doesn't say whose account) are left uncited for domain C's Payments
-  eligibility, and the app developer's export classification (SH-S-0296) for domain F. scope.tsv names C under SH-C-174's
+  eligibility, and the app developer's export classification (SH-S-0296) for domain F. [scope.tsv](../../scope.tsv) names C under SH-C-174's
   `also`, so domain C may cite them; domain F, not named, would cite SH-S-0296 only with a reason (the brief's rule).
 - **CM-TRU-010, the merchant's legal compliance as the seller,** Q1's M-086. Shopify's help Compliance section and its
   product disclosures give it a place. Salla's cell holds the e-commerce laws' requirements (SA-S-0160, SA-S-0118) as
@@ -634,7 +634,7 @@ Every capability has a Shopify and a Salla cell, so batches 6 and 7 find them re
 Ruled here: U-006 twice (SH-C-007 against SA-C-001 and against SA-C-234, both joined:CM-TRU-001); U-007 (joined:CM-TRU-002,
 following the cells for SA-C-006); U-034 (joined:CM-ACC-008); U-036 for SH-C-172 against SA-C-170 (apart: SA-C-170's
 held statements are the registration step and the agreement's page, cited in CM-ACC-001, and the usage policy's text
-isn't held); U-045 for SH-C-051 against SA-C-201 (apart: scope.tsv gives SA-C-201 domain F).
+isn't held); U-045 for SH-C-051 against SA-C-201 (apart: [scope.tsv](../../scope.tsv) gives SA-C-201 domain F).
 
 Left for batch 7 (Salla's TRU concerns):
 - **U-035, SH-C-174 against SA-C-232:** SH-C-174 is in CM-ACC-008; if no CM-ACC-008 cell cites an SA-C-232 key, apart.
@@ -656,7 +656,7 @@ Left for batch 7 (Salla's TRU concerns):
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-007,SH-C-008,SH-C-012,SH-C-051,SH-C-147,SH-C-148,SH-C-149,SH-C-172,SH-C-174,SH-C-175 --areas TRU`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-007,SH-C-008,SH-C-012,SH-C-051,SH-C-147,SH-C-148,SH-C-149,SH-C-172,SH-C-174,SH-C-175 --areas TRU`](../../../../method/check_class_part.py):
 0 problems, 13 flags.
 - *CM-TRU-004 salla none-held, 24 statements match:* reCAPTCHA at buyers' sign-in (SA-S-1715, SA-S-3100, SA-S-3368,
   domain D's CM-CUS-012), the PDPL's protection of data (SA-S-0168, SA-S-0169), payment restrictions and fraud protection
@@ -784,8 +784,8 @@ company), SA-C-150 (C, quality gateway), SA-C-090 (E, content protection) and SA
 
 ### Rulings, and the pairs left for batch 7
 
-Ruled here: U-043 twice (SH-C-182 against SA-C-118 and against SA-C-119, apart: scope.tsv gives both domain C); U-064
-(SH-C-196 against SA-C-210, apart: scope.tsv gives SA-C-210 domain C).
+Ruled here: U-043 twice (SH-C-182 against SA-C-118 and against SA-C-119, apart: [scope.tsv](../../scope.tsv) gives both domain C); U-064
+(SH-C-196 against SA-C-210, apart: [scope.tsv](../../scope.tsv) gives SA-C-210 domain C).
 
 Left for batch 7:
 - **M-060, SA-C-171** lands in CM-TRU-013 by match. Its Salla cell already cites SA-C-171's SA-S-2209 (core) and
@@ -803,7 +803,7 @@ Left for batch 7:
 
 ### What the checker flagged
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-176,SH-C-177,SH-C-178,SH-C-179,SH-C-180,SH-C-181,SH-C-182,SH-C-183,SH-C-184,SH-C-196 --areas TRU`:
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor --concerns SH-C-176,SH-C-177,SH-C-178,SH-C-179,SH-C-180,SH-C-181,SH-C-182,SH-C-183,SH-C-184,SH-C-196 --areas TRU`](../../../../method/check_class_part.py):
 0 problems, 17 flags. Mine are the none-held Salla cells of CM-TRU-012 and CM-TRU-014 to CM-TRU-019, each with
 matches; every cell's reading says what its matches are and why none shows the capability. The other ten flags are
 earlier batches' (CM-STF-003, CM-PLN-006, CM-TRU-004, CM-TRU-006, CM-TRU-008, SA-S-5002, SA-S-0089, SA-S-0141,
@@ -858,7 +858,7 @@ app store, and for store policies and the privacy page.
   find CM-SUP-008, "Customer complaints about the store", though. D-anchor built it from Salla's merchant-side
   Complaints page (/manage/complaints, complaint_management), and **D-zid then landed Zid Assurance there**: Zid
   handles complaints against stores (ZD-S-0998, ZD-S-0935, own-service). That is the same role as Salla's mediation. I followed the
-  message and kept SA-C-178 in A, which is where scope.tsv puts it, with D under its also. Under the brief's "One thing, one domain", the coordinator may
+  message and kept SA-C-178 in A, which is where [scope.tsv](../../scope.tsv) puts it, with D under its also. Under the brief's "One thing, one domain", the coordinator may
   judge CM-TRU-020 the same thing as CM-SUP-008. In that case SA-C-178 lands as `moved:D` and CM-TRU-020's rows go.
 - **SA-C-180 in CM-PLN-001, `single`, strained.** Q1 holds only the page's URL (SA-S-2213), with its content "not
   reached". As context, not cited: observed-sa at b0bd0b16 holds the page's text
@@ -926,7 +926,7 @@ These are the joins batch 5 wrote for the Shopify side. Batch 7 adds the Salla l
 
 - None was cited.
 - I read D's CM-SUP-008 (SA-C-179's statements and its Zid cell) to rule on SA-C-178.
-- scope.tsv names D under SA-C-178's also, so D's CM-SUP-008 may cite SA-C-178's statements.
+- [scope.tsv](../../scope.tsv) names D under SA-C-178's also, so D's CM-SUP-008 may cite SA-C-178's statements.
 
 ### Rulings, and the matches
 
@@ -943,7 +943,7 @@ These are the joins batch 5 wrote for the Shopify side. Batch 7 adds the Salla l
 | U-040 | SH-C-178 against SA-C-178 | apart | Same. |
 | U-042 | SH-C-181 against SA-C-233 | apart | SA-C-233 has no statement. |
 | U-044 | SH-C-012 against SA-C-010 | joined:CM-TRU-003 | |
-| U-012 | SH-C-034 against SA-C-066 | apart | scope.tsv gives SH-C-034 domain E, and no capability of A cites it. |
+| U-012 | SH-C-034 against SA-C-066 | apart | [scope.tsv](../../scope.tsv) gives SH-C-034 domain E, and no capability of A cites it. |
 
 **Matches:** SA-C-010 is written as match:M-005, SA-C-066 as M-059 and SA-C-171 as M-060. Each sits with its match's
 Shopify concerns, in the same capability or in its children.
@@ -952,7 +952,7 @@ If CM-SUP-008 takes SA-C-178, U-040's rulings stay apart. CM-SUP-008's Shopify c
 
 ### What the checker flagged
 
-The whole part: `python3 -I method/check_class_part.py studies/class-model/parts/A-anchor`.
+The whole part: [`python3 -I method/check_class_part.py studies/class-model/parts/A-anchor`](../../../../method/check_class_part.py).
 
 - **First run, 1 problem:** no CM-PLN-001 Salla evidence cited SA-C-180. I fixed it with the `shows` row above.
 - **Final, 0 problems and 19 flags.**

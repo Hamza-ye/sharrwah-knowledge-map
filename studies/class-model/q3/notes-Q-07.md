@@ -1,6 +1,6 @@
 # Q3's check, batch Q-07: notes
 
-Rows: 23. These are the Knowledge Map's questions on the storefront (SFR-01 to SFR-07), content (CNT-01 to CNT-04), channels (CHN-01 to CHN-05), point of sale (POS-01 to POS-03) and markets (MKS-01 to MKS-04). The results are in `check-Q-07.tsv`. `q3.py check --batch Q-07` reports 23 of 23 rows placed and 0 problems.
+Rows: 23. These are the Knowledge Map's questions on the storefront (SFR-01 to SFR-07), content (CNT-01 to CNT-04), channels (CHN-01 to CHN-05), point of sale (POS-01 to POS-03) and markets (MKS-01 to MKS-04). The results are in [`check-Q-07.tsv`](check-Q-07.tsv). `q3.py check --batch Q-07` reports 23 of 23 rows placed and 0 problems.
 
 ## Count by result
 

@@ -1,6 +1,6 @@
 # S-01 register entry: who holds the merchant's funds between the buyer's payment and the payout
 
-**For the founder, at G1.** Written by the coordinator on 17 October 2026, and rewritten the same day after the independent review (`review.md`). It rests on the pilot's files in this folder at commit `44e09ab`, and on Stage 1's in `studies/yemen-cases/` at commit `4e3f3dd`.
+**For the founder, at G1.** Written by the coordinator on 17 October 2026, and rewritten the same day after the independent review ([`review.md`](review.md)). It rests on the pilot's files in this folder at commit [`44e09ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/44e09ab6f98c0dbb78d2fccf2363b9b639b00665), and on Stage 1's in [`studies/yemen-cases/`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff/studies/yemen-cases) at commit [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff).
 
 **The ids:**
 - `S01-SA`, `S01-ZD`, `S01-SH`, `S01-WC` and `S01-BC` are statements of Salla, Zid, Shopify, WooCommerce and BigCommerce;
@@ -15,8 +15,8 @@
 
 ## In short
 
-- **14 decisions are yours.** Phase C found 13 (`analysis.tsv`, column `founder_item`). Phase D found one more: a security interest over the merchant's funds, where no reference arrangement works for a merchant in Yemen (`yemen-marks.tsv`, S01-VP-10). Each decision below has its evidence, its options, a recommendation and its own answer line.
-- **Most of them hang on the first** *(the coordinator's reading)*. In the references, the party that holds the merchant's funds is mostly also the one that settles them, pays them out, collects them, deducts from them, keeps the merchant's account and sets the timing. So Decisions 2 to 12 follow from Decision 1 in most cases. The table "What Decision 1 implies for the others" gives each one's answer under each option. You can answer Decision 1 and let it settle those as a standing decision (`PLAN.md` section 5), or answer each one.
+- **14 decisions are yours.** Phase C found 13 ([`analysis.tsv`](analysis.tsv), column `founder_item`). Phase D found one more: a security interest over the merchant's funds, where no reference arrangement works for a merchant in Yemen ([`yemen-marks.tsv`](yemen-marks.tsv), S01-VP-10). Each decision below has its evidence, its options, a recommendation and its own answer line.
+- **Most of them hang on the first** *(the coordinator's reading)*. In the references, the party that holds the merchant's funds is mostly also the one that settles them, pays them out, collects them, deducts from them, keeps the merchant's account and sets the timing. So Decisions 2 to 12 follow from Decision 1 in most cases. The table "What Decision 1 implies for the others" gives each one's answer under each option. You can answer Decision 1 and let it settle those as a standing decision ([`PLAN.md`](../../../PLAN.md#5-the-gates) section 5), or answer each one.
 - **The references.** All five keep the merchant's funds in a balance under their own name or their payment product's. Behind it, Shopify, WooCommerce and BigCommerce name the processors that hold the money. Salla and Zid name partners without saying who holds. BigCommerce also leaves funds in the merchant's own account with their provider.
 - **Yemen,** from Stage 1, checked against its quotes:
   - none of the references' processors that Stage 1 covers serves a merchant in Yemen, and Stage 1 has nothing on the others. Local card gateways, a card acquirer, and wallets' and banks' payment APIs do serve merchants there. Stage 1 doesn't show whether any of them would hold funds in an account opened through a platform;
@@ -43,7 +43,7 @@
 
 ## What Yemen shows
 
-These are Stage 1's states for today, at `4e3f3dd`. Stage 1's independent reviewer checked each one against its quotes, and step 2a fixed each error that bore on what this entry quotes (`studies/yemen-cases/review-independent.md`, "Check of S-01's axes" and "Check of the S-01 entry's axes"). The exceptions are YA-107 and YK-131, which were in neither check: read them as unchecked.
+These are Stage 1's states for today, at [`4e3f3dd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/4e3f3ddcd3f1d68a6c5f5409d44dd5f96885d7ff). Stage 1's independent reviewer checked each one against its quotes, and step 2a fixed each error that bore on what this entry quotes ([`studies/yemen-cases/review-independent.md`](../../yemen-cases/review-independent.md), "Check of S-01's axes" and "Check of the S-01 entry's axes"). The exceptions are YA-107 and YK-131, which were in neither check: read them as unchecked.
 
 **Processors:**
 - The references' processors that Stage 1 covers don't serve a merchant in Yemen (YA-62):
@@ -63,7 +63,7 @@ These are Stage 1's states for today, at `4e3f3dd`. Stage 1's independent review
   - "banks and licensed non-bank institutions @ the internationally recognized government's area";
   - "banks and non-bank institutions @ Houthis' area".
 
-  `today` has two more parts. "banks only @ Central Bank of Yemen's area" is the undivided central bank's rule of 2014, which both areas' later rules replace. "unknown @ place not stated" is unknown because the two sources that name no place give "banks only" only as a past rule: before 2014, and until 2020 (`unknowns.tsv`).
+  `today` has two more parts. "banks only @ Central Bank of Yemen's area" is the undivided central bank's rule of 2014, which both areas' later rules replace. "unknown @ place not stated" is unknown because the two sources that name no place give "banks only" only as a past rule: before 2014, and until 2020 ([`unknowns.tsv`](../../yemen-cases/unknowns.tsv)).
 - A provider licence in the government's area needs "a joint-stock company with paid-up capital of at least 500 million rials, 750 million for a system operator" (YK-515). Such a provider may offer "Transfers, collections, prepaid cards, remittances, payment instruments and e-money" (YK-87).
 - Who licenses: "the central bank in Aden @ the internationally recognized government's area" (YA-103). The funds behind e-money are "held at a bank" (YA-106).
 - Banks answer to "The Sana'a central bank's" licence and rules in the Houthis' area, and to "The Aden central bank's" in the government's area. Institutions working in both answer to "Both central banks'" (YA-44).
@@ -98,7 +98,7 @@ These are Stage 1's states for today, at `4e3f3dd`. Stage 1's independent review
 
 **The evidence:** "What the references do", above.
 
-**Yemen's mark: `unknown`,** in every case (`yemen-marks.tsv`).
+**Yemen's mark: `unknown`,** in every case ([`yemen-marks.tsv`](yemen-marks.tsv)).
 - **Shown to fail:**
   - Stripe's variants (S01-V-009, S01-V-010, S01-V-012 to S01-V-014) and WooPayments' (S01-V-015), on YA-62;
   - Zid Pay's balance (S01-V-023), on Q2 and YA-62: Zid Pay is for merchants in Saudi Arabia and Kuwait;
@@ -364,8 +364,8 @@ Phase C's rule table settles these. "What follows" gives every rule each one tak
 ## What this entry rests on, and what would change it
 
 **The Yemen facts were checked.**
-- Every Stage 1 fact above was checked against its quotes by Stage 1's independent reviewer, except YA-107, YK-131 and YK-452. Step 2a fixed each error that bore on what this entry quotes (`studies/yemen-cases/review-independent.md` and `review-axes.md`). Two minor items of that check weren't applied, and this entry quotes neither: YA-68's Cash part, and YA-103's seat.
-- Phase D later added to `bears-on.tsv` axes and constants that those checks didn't cover: YA-28, YA-120, YA-122, YA-124, YA-125, YK-127, YK-335, YK-350, YK-352 to YK-354 and YK-392. No mark rests on them.
+- Every Stage 1 fact above was checked against its quotes by Stage 1's independent reviewer, except YA-107, YK-131 and YK-452. Step 2a fixed each error that bore on what this entry quotes ([`studies/yemen-cases/review-independent.md`](../../yemen-cases/review-independent.md) and [`review-axes.md`](../../yemen-cases/review-axes.md)). Two minor items of that check weren't applied, and this entry quotes neither: YA-68's Cash part, and YA-103's seat.
+- Phase D later added to [`bears-on.tsv`](bears-on.tsv) axes and constants that those checks didn't cover: YA-28, YA-120, YA-122, YA-124, YA-125, YK-127, YK-335, YK-350, YK-352 to YK-354 and YK-392. No mark rests on them.
 
 **Which Yemen cases vary these facts.**
 - Phase D marked every case that changes an axis a variation point bears on, and no case changes any mark from today's.
@@ -380,9 +380,9 @@ Phase C's rule table settles these. "What follows" gives every rule each one tak
 - No case varies YA-103, YA-106, YA-109, YA-217 or YK-515.
 
 **What would change this entry:**
-- **The pages still with you:** Salla's payment services contract, and Zid's two dashboard pages (`evidence/product-class/to-save-for-s01.md`). They would say who holds behind Salla's and Zid's balances, and which bank holds Zid's wallet.
+- **The pages still with you:** Salla's payment services contract, and Zid's two dashboard pages ([`evidence/product-class/to-save-for-s01.md`](../../../evidence/product-class/to-save-for-s01.md)). They would say who holds behind Salla's and Zid's balances, and which bank holds Zid's wallet.
 - **Evidence that a local gateway, acquirer or payment API would hold funds in accounts merchants open through a platform** would settle option B.
 - **A licence, or a licensed partner, for Sharrwah** would open option A.
 - **Evidence that an arrangement for who holds the funds serves a merchant in the Yemeni market,** such as Zid's courier service, would settle Decision 1's `unknown` mark.
-- **BitPay:** BigCommerce says "cryptocurrency payments are enabled for all merchants" (S01-BC-033). Read as met, BitPay would carry Decisions 2 and 3 unchanged (`notes-d.md`). Stage 1 doesn't settle it.
+- **BitPay:** BigCommerce says "cryptocurrency payments are enabled for all merchants" (S01-BC-033). Read as met, BitPay would carry Decisions 2 and 3 unchanged ([`notes-d.md`](notes-d.md)). Stage 1 doesn't settle it.
 - **Stage 1's faithfulness pass over every axis,** planned before Stage 4.

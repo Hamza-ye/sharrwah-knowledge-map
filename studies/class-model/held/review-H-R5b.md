@@ -1,28 +1,28 @@
 # Review of the held pass's dry run, part R5b: ZD-1, lines 104 to 144
 
-**What this is.** Part R5b of the review (`studies/class-model/briefs/H-review.md` at `f0dd52bd`). It covers lines 104 to 144 of `held/zid/placements-ZD-1.tsv` at `33946dbc`:
+**What this is.** Part R5b of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f0dd52bdc996ccea8c90d6bf1559765b52f5c846/studies/class-model/briefs/H-review.md) at [`f0dd52bd`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/f0dd52bdc996ccea8c90d6bf1559765b52f5c846)). It covers lines 104 to 144 of [`held/zid/placements-ZD-1.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/33946dbc6fc072f3ffee0886f4de86e756756d43/studies/class-model/held/zid/placements-ZD-1.tsv) at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43):
 - lines 104 to 123: the last 20 entries of `dashboard-page-index` (batch entries 100 to 119, its items 100 to 119);
 - lines 124 to 144: the 34 routes of `dashboard-route-manifest` in ZD-1 (batch entries 120 to 153, its items 2 to 35).
 
-The verdicts are in `review-H-R5b.tsv`: 47 rows, at least one per line.
+The verdicts are in [`review-H-R5b.tsv`](review-H-R5b.tsv): 47 rows, at least one per line.
 
 **What was read, pinned:**
-- H-held.md, `held/selection.tsv` and the evidence map at `dc1e6414`;
-- B-extent.md, "Cells and evidence" and "Conventions from the dry run" (the same at `dc1e6414` and now);
-- ZD-1's placements and notes at `33946dbc` (the working file is the same);
-- the model at `13205959`: the merged model and its parts are unchanged since, so the cells read now (`land_points.py cell`) are that commit's;
-- other-product-class at `0d79b794f`.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), [`held/selection.tsv`](selection.tsv) and the evidence map at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6);
+- [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md), "Cells and evidence" and "Conventions from the dry run" (the same at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6) and now);
+- ZD-1's placements and notes at [`33946dbc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/33946dbc6fc072f3ffee0886f4de86e756756d43) (the working file is the same);
+- the model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670): the merged model and its parts are unchanged since, so the cells read now (`land_points.py cell`) are that commit's;
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4).
 
 **Abbreviations.** Every file below is at other-product-class@0d79b794f:
-- `source.js`: `zid/structures/dashboard-page-index/source.js`;
-- `manifest item N`: line N of `zid/structures/dashboard-route-manifest/items.jsonl`;
-- `locales`: `zid/structures/dashboard-locales/items.jsonl`, cited by `<namespace>:<key>`;
-- `ledger`: `zid/index/ledger/dashboard-routes.tsv`;
+- `source.js`: [`zid/structures/dashboard-page-index/source.js`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-page-index/source.js);
+- `manifest item N`: line N of [`zid/structures/dashboard-route-manifest/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest/items.jsonl);
+- `locales`: [`zid/structures/dashboard-locales/items.jsonl`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-locales/items.jsonl), cited by `<namespace>:<key>`;
+- `ledger`: [`zid/index/ledger/dashboard-routes.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger/dashboard-routes.tsv);
 - `rest-en#N`: `zid/raw/runs/20261028T160128Z-dashboard-routes-rest-en/steps/NNN.text.txt`;
-- `gaps-en#N`: the same in `20261028T150740Z-settings-gaps-en`;
-- `en#N`: the same in `20261028T144855Z-dashboard-routes-en`;
-- `devstore-billing-en#N`: the same in `20261028T190230Z-devstore-billing-en`;
-- `signup-en`: run `20261028T155912Z-signup-en`.
+- `gaps-en#N`: the same in [`20261028T150740Z-settings-gaps-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T150740Z-settings-gaps-en);
+- `en#N`: the same in [`20261028T144855Z-dashboard-routes-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T144855Z-dashboard-routes-en);
+- `devstore-billing-en#N`: the same in [`20261028T190230Z-devstore-billing-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T190230Z-devstore-billing-en);
+- `signup-en`: run [`20261028T155912Z-signup-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/raw/runs/20261028T155912Z-signup-en).
 
 `<cap>@zid` is that capability's Zid cell.
 
@@ -86,7 +86,7 @@ In my lines all three stand:
   - Its children are App Market, My apps and, when the App Market answers with categories, a Categories group (`source.js`).
   - Its sidebar is `childrenOnly`, and its path `apps` is the App Market's too.
 
-**Fix to H-held.md, rule 3** (within B-extent; add after its second point):
+**Fix to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), rule 3** (within B-extent; add after its second point):
 > A container itself (a section with children, such as Payments, Channels or Apps) is a place of its own when the navigation or page index names it with its own title. Place it on the capability whose admin place it is, as the cells' readings show, `core`. Where no capability's cells read it, write `new`. It is never `out`.
 
 **Checker:** no test can judge the capability. The build could mark a page object that has `children` (in `source.js`) as a container in the entry's text, and the checker could print a NOTE for each container line, for a second reading.
@@ -107,13 +107,13 @@ Line 116's reading says the POS condition ("listed only with POS or a trial") an
 
 **Ruling:** the condition is the `scope`, in the source's identifiers. `supports` stays `core`, since the page is the platform's own admin place.
 - B-extent gives the model: "A released flag supports `core`, with its plan or store as its scope."
-- H-held.md's rule 2 places a listed feature "with the plan or store it is stated for as its scope".
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s rule 2 places a listed feature "with the plan or store it is stated for as its scope".
 - Rule 1 makes the source govern where it and the item differ. Here the item leaves the condition out.
 - The ambiguity is rule 5's "the entry states it for", which the agent read as the item alone (notes, "Store-flag conditions and scope").
 
 Line 143 is the same case in the manifest. The wallet's four routes are children of `$lang.suspended.$storeId` (manifest items 31 to 34), so they are stated for a suspended store. The batch put `suspended` in `terms` instead (a `care` miss) and left `scope` empty.
 
-**Fix to H-held.md, rule 5** (within B-extent):
+**Fix to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), rule 5** (within B-extent):
 > `scope`: the plan, country, market, store or store condition the entry states it for, with its item's source. Where the source lists the entry only under a condition, write that condition in the source's identifiers. A condition can be:
 > - a store flag, such as `hasPos`;
 > - a store's state, such as `subscription.is_trial` or a parent route `suspended`;
@@ -121,7 +121,7 @@ Line 143 is the same case in the manifest. The wallet's four routes are children
 >
 > A condition the source names only by a minified variable takes the name of the module it is imported from, or of what it is computed from. Mark it as a reading.
 
-**Checker:** the present checker can't catch it, because the items don't carry the condition (the evidence map says so too). The build of `held_entries.py` should render each page's condition into the entry's text, as `listed_if: <condition>`, from `source.js`. A test would then flag a line with an empty `scope` whose entries carry `listed_if`. For the manifest, the parent's id is already in the text: a NOTE could flag a line whose entries' `parentId` names a store state (`suspended`) when its scope is empty.
+**Checker:** the present checker can't catch it, because the items don't carry the condition (the evidence map says so too). The build of [`held_entries.py`](../../../method/held_entries.py) should render each page's condition into the entry's text, as `listed_if: <condition>`, from `source.js`. A test would then flag a line with an empty `scope` whose entries carry `listed_if`. For the manifest, the parent's id is already in the text: a NOTE could flag a line whose entries' `parentId` names a store state (`suspended`) when its scope is empty.
 
 ### The bank accounts page against CM-PAY-030's cell (line 110)
 
@@ -143,7 +143,7 @@ Line 143 is the same case in the manifest. The wallet's four routes are children
 - The notes say this "contradicts" CM-PAY-030's cell. That is half right. The cell's reading is true of ZD-C-004: its statements describe the deposit account, not the accounts shown at checkout. But the cell doesn't know that the dashboard's Bank accounts page is the transfer page.
 - So ZD-C-004 stays on CM-PAY-005, and the notes' "the coordinator may want to move ZD-C-004's page there" isn't supported.
 
-**What to change.** When `held_amend.py` writes CM-PAY-030@zid's reading, it should say this: the dashboard's Bank accounts page holds the accounts shown at checkout, and by its own words the payout account is managed separately.
+**What to change.** When [`held_amend.py`](../../../method/held_amend.py) writes CM-PAY-030@zid's reading, it should say this: the dashboard's Bank accounts page holds the accounts shown at checkout, and by its own words the payout account is managed separately.
 
 **For the coordinator, a reading:** الحسابات البنكية means two things on Zid, the transfer accounts and the deposit account. CM-PAY-005's note could gain Zid's homonym, as CM-PAY-030's note already holds Salla's.
 
@@ -162,11 +162,11 @@ Without the page's text, the entry and the cells' terms would have led to CM-PAY
 - CM-ONB-003's note says: "Salla's support team's temporary access requests (SA-S-5132) are cited in CM-STF-005."
 
 **Ruling:** `core` on CM-STF-005 stands.
-- H-held.md rule 4's S7 makes a partner's or an app's access `shows`. These requests are the platform's own team's, so S7 doesn't apply.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) rule 4's S7 makes a partner's or an app's access `shows`. These requests are the platform's own team's, so S7 doesn't apply.
 - B-extent's `core` ("the platform itself does it for the merchant", by its own route) applies, as the cell's own reading of SA-S-5132 does.
 
 Two points for the coordinator:
-- **Who requests rests on the locales**, which H-held.md doesn't let an agent read and the selection marks `read: no`. The route's own item names no requester. Under H-held.md as written, the line would have been a "can't tell", or `shows` by S7 if read as a partner's. See the fix below.
+- **Who requests rests on the locales**, which [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) doesn't let an agent read and the selection marks `read: no`. The route's own item names no requester. Under [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) as written, the line would have been a "can't tell", or `shows` by S7 if read as a partner's. See the fix below.
 - **CM-STF-005's name is "Third-party access to the merchant's admin"**, and its note says "a partner outside the store's staff". The model already holds the platform's support team there, by CM-ONB-003's note, and Zid's requester is the platform's own team. B-extent's "Names" rule lets a part propose a rename: "Access to the merchant's admin by people outside its staff (partners, the platform's support), requested and granted per store". This stays within B-extent. The coordinator renames.
 
 ### The notes' other "couldn't tell" items in my lines
@@ -177,7 +177,7 @@ Two points for the coordinator:
   - The locales' `auth:forgotPassword.title` is "Password recovery!".
 - **138, login/impersonate/:token (line 135): can't tell.**
   - No Zid run's actions name `impersonate` (searched: partner-signup-en, devstore-markets-en).
-  - `index/instruments.json` says the development store is signed in to by "a one-time link to dashboard.zid.sa". Whether that link is this route isn't held.
+  - [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json) says the development store is signed in to by "a one-time link to dashboard.zid.sa". Whether that link is this route isn't held.
   - CM-TRU-001 is the weakest of three. The alternatives are CM-ACC-001 (sign-in pages) and CM-STF-005: `core` if Zid's team uses it, `shows` if a partner does.
 - **143, 146, 147, register OTP (lines 138, 141): stand on CM-ACC-001.**
   - The notes' "No capability holds merchant sign-up as such" misses two things. CM-ACC-001@shopify holds "what Account registration requires" (SH-S-0017), and its reading defines the Store Owner as the person who signs up. Salla's sign-in app is CM-ACC-001's `core` (SA-S-3534).
@@ -193,9 +193,9 @@ Two points for the coordinator:
 
 ### Readings that rest on files beyond the entry's item and source
 
-H-held.md's rule 1 names the item and its source. Its read list names `index/` as a guide.
+[H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)'s rule 1 names the item and its source. Its read list names `index/` as a guide.
 
-| What the reading rests on | Lines | Does H-held.md allow it? |
+| What the reading rests on | Lines | Does [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) allow it? |
 | --- | --- | --- |
 | `source.js`, the item's source | 105, 106, 107, 109, 110, 111, 113, 114, 116, 121 | yes (rule 1) |
 | the item's own fields beyond the rendering (the manifest's imports) | 144 | yes (rule 1: the item) |
@@ -207,9 +207,9 @@ H-held.md's rule 1 names the item and its source. Its read list names `index/` a
 
 The run steps decided the placements at lines 104 and 110, and the locales decided `core` at 125, 127 and 134. Without them those lines would have read differently, so these files bear real weight.
 
-**Fix to H-held.md, rule 1** (within B-extent: the entry stays the statement, and these only clarify it):
+**Fix to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), rule 1** (within B-extent: the entry stays the statement, and these only clarify it):
 > Where the item and its source leave a page or route unclear, you may also read:
-> - the run steps the platform's ledger names for its route (`index/ledger/`), and a run's answers received at those steps, cited by run, step and file;
+> - the run steps the platform's ledger names for its route ([`index/ledger/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/index/ledger)), and a run's answers received at those steps, cited by run, step and file;
 > - for a route no run opened, the locale strings of the route's own namespace, cited by `<namespace>:<key>`. Never place a string as an entry.
 >
 > Mark each reading that rests on them as a reading, and quote them exactly. An unopened route's placement that rests on nothing but its name is listed in your notes.

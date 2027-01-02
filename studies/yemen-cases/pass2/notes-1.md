@@ -2,10 +2,10 @@
 
 ## What was done
 
-- 633 rows in 76 groups labelled in `pass2/states-1.tsv`: 624 `held`, 8 `ended`, 1 `proposed`; `now` set on 2 rows; 3 rows placed `across Yemen`.
+- 633 rows in 76 groups labelled in [`pass2/states-1.tsv`](states-1.tsv): 624 `held`, 8 `ended`, 1 `proposed`; `now` set on 2 rows; 3 rows placed `across Yemen`.
 - 49 groups carry more than one label among their `held`, `ended` and `provided for` rows; 27 carry one.
-- Four places added in `pass2/places-1.tsv`, each grouped with itself: `Sana'a-Based Authority (SBA)'s area` (YQ-D528), `Ministry of Justice's area` (YQ-E631, YQ-E889), `Arab Bank's service` (YQ-E502) and `Kuraimi Islamic Bank's service` (YQ-C397, YQ-C398). Step 2c may find the SBA a variant of `the Sana'a authorities' area (سلطات صنعاء)`, and Kuraimi Islamic Bank one with `Kuraimi Islamic Microfinance Bank's service`. I did not join them, since no source here uses both names.
-- **Sources opened: none.** Every judgment rests on the rows, their notes and their citations' quotes in `citations.tsv`.
+- Four places added in [`pass2/places-1.tsv`](places-1.tsv), each grouped with itself: `Sana'a-Based Authority (SBA)'s area` (YQ-D528), `Ministry of Justice's area` (YQ-E631, YQ-E889), `Arab Bank's service` (YQ-E502) and `Kuraimi Islamic Bank's service` (YQ-C397, YQ-C398). Step 2c may find the SBA a variant of `the Sana'a authorities' area (سلطات صنعاء)`, and Kuraimi Islamic Bank one with `Kuraimi Islamic Microfinance Bank's service`. I did not join them, since no source here uses both names.
+- **Sources opened: none.** Every judgment rests on the rows, their notes and their citations' quotes in [`citations.tsv`](../citations.tsv).
 - Each row's `note` starts with pass 1's state and `held_at`, which give the source's words. Where I moved a row to an authority's area or a party's service, the note names who set the rule or whose service it is, citing the quote.
 
 ## How labels were made

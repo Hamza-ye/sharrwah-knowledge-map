@@ -1,6 +1,6 @@
 # SH-20: notes (Shopify, the held pass)
 
-**The batch:** 130 entries of four structures, read at observed-sh `3cae5171c`:
+**The batch:** 130 entries of four structures, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4):
 - `admin-router-versions`, entries 1 to 9: the routes only the later router holds (`router-dd413330f40a`);
 - `admin-settings-nav`, entries 10 to 50: the admin's settings navigation on demo-fake-dev-store (22) and fake-demo-sharrwah (19);
 - `app-install-consent`, entries 51 to 79: the install dialogs of Collabs and Search & Discovery and Marketplace Connect's grant page;
@@ -12,12 +12,12 @@
 
 ## `admin-router-versions` (entries 1 to 9)
 
-- **Its twins.** Each of the nine routes is a route the later version adds, so no router batch placed it. SH-19 placed each one's change row in `admin-router-changes` (its lines 79 to 93). I placed each route by the digest's rules (`held/rules/admin-router.md`), and each takes its change row's line.
+- **Its twins.** Each of the nine routes is a route the later version adds, so no router batch placed it. SH-19 placed each one's change row in `admin-router-changes` (its lines 79 to 93). I placed each route by the digest's rules ([`held/rules/admin-router.md`](../rules/admin-router.md)), and each takes its change row's line.
   - The terms are the title, then the id; an untitled route takes its id and its own path (the digest's rule 4).
   - Each reading names the change row it agrees with.
 - **One correction to SH-19's reading.** SH-19's line 84 (`market:managed:biggest`, SH-E-c699983c) says 'no run opened it'. A run did:
-  - run `20261007T215203Z-journey-admin-router-new-routes`, step 3, opened `markets/managed/biggest/` on fake-demo-sharrwah;
-  - it landed on `markets`, as every `markets/managed*` route does on the held stores (`docs/GAPS.md`).
+  - run [`20261007T215203Z-journey-admin-router-new-routes`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T215203Z-journey-admin-router-new-routes), step 3, opened `markets/managed/biggest/` on fake-demo-sharrwah;
+  - it landed on `markets`, as every `markets/managed*` route does on the held stores ([`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md)).
 
   I kept SH-19's `core` on CM-MKS-003. The landing reads as the store not being eligible (R14.1), not as the loader's own redirect, and the digest's rule 11 keeps a loader-only route whose names don't say redirect `core`. The other reading is that the visit shows the loader sending elsewhere (rule 11's exception), which would make it `shows` on `markets`' capability, CM-MKS-001. Neither changes a cell. A visit from a store eligible for Managed Markets would settle it.
 - **The same run's other steps agree with SH-19's `shows` lines.** Steps 1, 4 and 5 (payments_summary, market-picker, market-picker-changes) all met “There's no page at this address”, as the betas false on both held stores predict.
@@ -40,7 +40,7 @@ The coordinator's message for this batch asked me to take each twin's line from 
 
 ## `app-install-consent` (entries 51 to 79): the rules I set
 
-The sources are three steps of run `20261007T131249Z-journey-shopify-apps-2`:
+The sources are three steps of run [`20261007T131249Z-journey-shopify-apps-2`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T131249Z-journey-shopify-apps-2):
 - step 013: Search & Discovery's dialog, over `apps/search-and-discovery`;
 - step 019: Collabs' dialog, over `apps/collabs`;
 - step 038: Marketplace Connect's grant page at `app/grant`, which its App Store listing's Install opened.
@@ -51,7 +51,7 @@ The items agree with each step's `text.txt` and HTML.
   - The checker notes these lines: 'the dry run's S7 makes it shows'.
   - I read S7 (the brief's rule 4) as covering what the app asks for, not the platform's own install step. That covers the access categories and their texts, which I placed `shows` (R20.5).
   - If the coordinator reads the whole consent as `shows`, the two lines become `shows` on CM-APP-001. No cell changes either way.
-- **R20.5: what the app asks for is `shows`** (the brief's rule 4; the dry run's S7; `selection.tsv`'s note):
+- **R20.5: what the app asks for is `shows`** (the brief's rule 4; the dry run's S7; [`selection.tsv`](../selection.tsv)'s note):
   - the heading 'This app needs access to:' and the categories 'View staff and contributor data' and 'View and edit store data', with their texts, go on CM-API-003, the access scopes the merchant grants. Its cell holds that merchants approve the scopes when they install an app (SH-S-0755);
   - 'View customer data' and 'Sensitive data, device and activity data' go on CM-API-004, protected customer data, the narrower capability;
   - the data a category lists (customers, products, orders, store owner, staff members, blog contributors) takes no line (the ruling after SA-41). The terms of those list texts are left empty, so the words don't become CM-API-003's terms.
@@ -82,7 +82,7 @@ Each page is one feature 'Included with Shopify' (B2B: 'Included with Shopify Pl
 - Do more with Shopify tools: cards (h4), each with a paragraph and a link into the admin;
 - Learn more: links.
 
-Only h3, h4, h5 and span are entries (`selection.tsv`). The paragraphs, list items and links are read as each entry's words.
+Only h3, h4, h5 and span are entries ([`selection.tsv`](../selection.tsv)). The paragraphs, list items and links are read as each entry's words.
 
 - **R20.9: the badge 'Included with Shopify' takes one line per page** (entry 80, SH-E-1b715d89, which stands for 28 pages). Each line is `core` on the capability the page's title names. This is how the model places B2B's 'Included with Shopify Plus' (SH-S-7211, CM-B2B-001 `core`).
   - 27 lines: the two Shopify Magic pages share CM-AIA-003, so they take one line.
@@ -199,7 +199,7 @@ None.
 
 ## Problems with the brief or the scripts
 
-- **`held_entries.py earlier` finds no twin across structures,** as the coordinator's message said. SH-97's `settings-panel` twins and the concern map's `admin-settings-nav` statements were found by `class_slice.py key` and `merged/evidence.tsv`.
+- **`held_entries.py earlier` finds no twin across structures,** as the coordinator's message said. SH-97's `settings-panel` twins and the concern map's `admin-settings-nav` statements were found by `class_slice.py key` and [`merged/evidence.tsv`](../../merged/evidence.tsv).
 - **The checker's S7 note fires on every `core` line of `app-install-consent`,** the platform's own install step and pages included (R20.4, R20.8).
 
 ## The coordinator's check
@@ -208,4 +208,4 @@ Measured: 23.7 million tokens over 102 requests, about 182,000 an entry. The che
 - **Kept:** R20.1 to R20.12, every `CHANGES` line, the settings navigation's lines (each its SH-97 twin's), and the app consent's `core` lines on CM-APP-001 and CM-TRU-013 that the checker's S7 note names.
 - **R20.6, accepted:** the install page's 'Shopify' under the app's name, with its developer's privacy policy Shopify's, names the app's developer, as a store listing does (the rulings after SH-2 and WC-4). So Marketplace Connect's maker is held, and its own features are `own-service` (the ruling after SH-43). Seven lines that had it `core` or `shows` for want of a maker are aligned: SH-41:33, SH-53:19, SH-53:98, SH-55:69, SH-55:72, SH-58:75 and SH-58:78. SH-55:74 stays `shows`, a case study's claim.
 - **SH-19's line 84:** its reading said no run opened `market:managed:biggest`. The run this batch names opened it and landed on markets; the reading is corrected and the line stands.
-- **The build's settings items:** three items with neither an entry nor a model statement (fake-demo-sharrwah's `billing` and `user_permissions`, ibx5bt-xy's `markets`) go to `amendment-notes.md` for the omission review; each cell already holds those pages.
+- **The build's settings items:** three items with neither an entry nor a model statement (fake-demo-sharrwah's `billing` and `user_permissions`, ibx5bt-xy's `markets`) go to [`amendment-notes.md`](amendment-notes.md) for the omission review; each cell already holds those pages.

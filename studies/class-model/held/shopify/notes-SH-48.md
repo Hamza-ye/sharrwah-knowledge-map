@@ -1,6 +1,6 @@
 # SH-48: Shopify’s `editions`, Fall 2026, from Payments to Fulfillment (96 entries)
 
-The batch reads `shopify/editions` at observed-sh `3cae5171c`, `structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`: the rendered page's sections Payments, Operations, Shop, Marketing and Fulfillment, whole (96 entries, from the heading Payments to the last Fulfillment card; SH-49 starts at Developer). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` (`source.html`). It follows SH-47's rules R47.1 to R47.6, as the coordinator's check after SH-47 narrowed R47.1, the Editions digest (`held/rules/editions-page-data.md`, its section 6 included) and the rulings in `review-H-rulings.md`'s last section.
+The batch reads [`shopify/editions`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions) at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_fall2026/items.jsonl): the rendered page's sections Payments, Operations, Shop, Marketing and Fulfillment, whole (96 entries, from the heading Payments to the last Fulfillment card; SH-49 starts at Developer). Its source is the archive record `raw/runs/20261030T162210Z-shopify-editions/fetch.warc.gz@1760606` ([`source.html`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/editions/www.shopify.com_editions_fall2026/source.html)). It follows SH-47's rules R47.1 to R47.6, as the coordinator's check after SH-47 narrowed R47.1, the Editions digest ([`held/rules/editions-page-data.md`](../rules/editions-page-data.md), its section 6 included) and the rulings in [`review-H-rulings.md`](../review-H-rulings.md)'s last section.
 
 96 entries, 160 lines:
 - 90 entries on capabilities only;
@@ -113,7 +113,7 @@ These are leads for CM-PAY-009's qualities.
 
 - The checker's `CHANGES` compares with the merged model as it stands, so CM-AIA-004 and CM-CHK-010 read as becoming held although SH-47's unamended lines already hold them.
 - `earlier` found almost nothing, since Fall 2026's keys are new. Its 'Read help doc' label prints the same unrelated SH-57 lines for every card that has one. Searching the placements for the cards' distinctive words found the changelog's and the Editions' lines (R47.5).
-- No conflict with B-extent.md was found. R48.4 follows the digest's rule 42 against two changelog batches' lines, which the coordinator aligns.
+- No conflict with [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) was found. R48.4 follows the digest's rule 42 against two changelog batches' lines, which the coordinator aligns.
 
 ## The coordinator's check
 
@@ -121,4 +121,4 @@ Measured: 21.5 million tokens over 95 requests, about 224,000 an entry. The chec
 - **Kept:** every `CHANGES` line, R48.1 to R48.6 and the two new things. The Editions digest's section 6 takes the rules, beside R47's.
 - **R48.4, decided:** rule 42 holds. The changelog's eight CM-SHP-015 `core` lines for carriers of the platform's own labels are aligned to `shows`, their carriers left as the CM-SHP-002 lines' fillers: SH-34:59, SH-35:113, SH-35:124, SH-36:128, SH-36:196, SH-36:200, SH-38:52 and SH-46:51 (the changelog digest's C47). The merchant's own carrier accounts stay `core` (SH-34:77, SH-35:142, SH-36:201, SH-46:113).
 - **The rule-4 `NOTE` on line 124:** Shopify Catalog is a part of the platform, so `core` stands (the ruling after SH-45: a possessive on a part of the platform names its own feature).
-- **The new things** and the open cases go to `amendment-notes.md`.
+- **The new things** and the open cases go to [`amendment-notes.md`](amendment-notes.md).

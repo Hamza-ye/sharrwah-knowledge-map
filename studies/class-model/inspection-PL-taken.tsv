@@ -1,0 +1,46 @@
+finding	verdict	how it is taken
+PL-1	taken	The four checks are amended in PL-acceptance section 1 and ADR-0001's Confirmation, and listed as R14; each link rule's standing is printed (design, section 7; L1)
+PL-2	taken	Rules `of` and `names` added (design, section 7); I1 also refuses an item in the set without a path the reader accepts
+PL-3	taken	A decision's reach starts from the rows under its need, and ranks by records, capabilities and needs reached (design, section 7; R7); M applies the filter and lists each need left out, R checks them; T's fixture has two candidates of different reach
+PL-4	taken	T tests on fixtures; R writes the pilot's expected sets after step 4 and before the check; the chain says what edit is made at each step, with the case where the row is still right (design, section 7; task sheets T and R)
+PL-5	taken	The design, section 8: commands, exit codes, output lines, the five views and their contents; incoming relations are lines of rows.tsv
+PL-6	taken	Columns assigned to A or M (task sheets); N5 checks variability; N3 reads each other platform's cell that decides a status; the features model is kept as a table in views/domain.md; a cell joined by role alone says so
+PL-7	taken	needs.tsv has an evidence column, which the `fit` link reads
+PL-8	taken	The status rules rewritten; `fitted in part` with its own unmet_status; `not read` gives `unread`; two kinds added for a row outside the class or with no need behind it
+PL-9	taken	Scope is carried onto the need, and a market's rule is tried first; the plan's sentence on a variant is quoted (design, section 4); region reported as not tested where unused
+PL-10	taken	moves.tsv, one line a direction and platform, with `not stated`; move_of on state rows; R2 rules what an event row's need is
+PL-11	taken	The layers are defined with an order, examples and a rule for API and webhook evidence; B gets a blind file made by script, A a sheet without the realization labels; both read task sheets that state no expected value; kappa on all is named as describing a mix
+PL-12	taken	The conditions now come from the adopted checks, with an actor and a parented capability; the choice becomes DR-INV-1, and section 2 says that the actor condition decides it. Beyond the finding: DR-ORD-7 is nearer the medians and is out on a reading of its events, now stated
+PL-13	taken	N1 cites L242; views/requirements.md keeps StRS's headings, each unused one marked as not in the extract
+PL-14	taken	L1 names the links R clears: every fit, target and affects link, every key behind another platform's deciding cell, and a seeded 20 of the rest
+PL-15	taken	One question for each row whose meanings differ or conflict, checked by count (D2)
+PL-16	taken	The script refuses platforms' names and names written as code; R reads each braced term as a possible mechanism
+PL-17	taken	The boundary's test is a word that needs two definitions; no boundary found is reported
+PL-18	taken	The expected values are in PL-pilot.md, which no reader of the pilot gets; the task sheets state none
+PL-19	taken	The page lists the record's needs under other capabilities apart
+PL-20	taken	The cold read counts in Go and Recycle; the growth test is dropped, and the brief says growth is not claimed
+PL-21	moot	The record changed; M and R now read every relation field's shape, and the coordinator's floor for DR-INV-1 is in PL-pilot.md section 2
+PL-22	taken in part	The sample leaves out suspect rows and the design's example rows. DRF-ORD-539 is not a suspect: no line of upward-pull-suspects.tsv holds it, and the re-check agrees (inspection-PL.md, 7.1)
+PL-23	taken	The retirement list leaves this brief: the cutover's own brief lists it by a search for callers. basis stays on the rows (design, section 2)
+PL-24	taken	The design is a file of its own that stands alone, and section 16 will point to it
+PL-25	taken	need, target and move_of are in rows.tsv, outside a row's version; the links carry them
+PL-26	taken	A line for corrections is in the cost, marked as an assumption; the outcome is named Kill
+PL-27	taken	A fourth kind, `not known`, with its question; no fit, no status, counted apart (design, section 1; N1)
+PL-28	taken	`not held` in every row gives `not read`, `none` needs a complete list; the unmet part is unread where any other platform is anything but `none`; the form of a cell with no layer is stated (design, section 3)
+PL-29	taken	`alternative` is tried before `optional, by the merchant` (design, section 4)
+PL-30	taken	What a decision reaches, when a record or a capability counts as reached, and where the walk stops are stated (design, section 7)
+PL-31	taken	The command `needs_model.py suspects <file>`, its columns, and a shadow copy whose links all start valid (design, section 8; L2)
+PL-32	taken	Amendment 5 in PL-acceptance, ADR-0001 and R14; a rule for the state an event's words name. The rule added for `becomes` was wrong and is replaced by PL-42's
+PL-33	taken	sample/rows.tsv added; `blind` takes a second folder; the command `kappa`
+PL-34	taken	design/capabilities.tsv holds the pages to write and their names; V1 covers every view section 8 lists
+PL-35	taken	A link not yet reviewed is told apart from one that changed; R is called again after the corrections, and the cost carries it
+PL-36	taken	D3 passes on the records placed, and no crossing is a result; where two outcomes apply, the heavier holds
+PL-37	taken	R2 now reads: the need its change serves, or the need it lets someone meet
+PL-38	taken	The blind file leaves out the keys the first reader added
+PL-39	taken	The columns the other kinds fill, and a scope of two markets, are stated
+PL-40	taken	For a record placed by a relation alone, the test reads its own rows' words, marked as a reading
+PL-41	taken	DRF-INV-21 is in the coordinator's floor
+PL-42	taken	Word for word, all three changes: design sections 2, 5 and 9, and R15 in PL-pilot.md; compared by script with inspection-PL.md 8.2. That is the condition on which its section 8 clears the brief without another reading
+PL-43	taken	`misfit in part`, and the rest one of the document's questions (design, section 3); in R5's row for the veto
+PL-44	taken	`none` only where every row under the need says `absent from a complete list`. The value the migration needs for `searched, not found` is open in findings.tsv
+PL-45	taken	N3's script check says `where there is an unmet part`

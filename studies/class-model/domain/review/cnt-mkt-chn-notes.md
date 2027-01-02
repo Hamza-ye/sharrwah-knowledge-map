@@ -1,17 +1,17 @@
 # Independent review of custom data, discounts and the sales channel (`cnt`, `mkt`, `chn`)
 
-Brief: `studies/class-model/briefs/DR-review.md`. Rows reviewed whole: DR-CNT-1, DR-CNT-2 (`DR-run-cnt.md`), DR-MKT-1, DR-MKT-2 (`DR-run-mkt.md`), DR-CHN-1, DR-CHN-2 (`DR-run-chn.md`), read from their part folders at `79e8bae4`. Findings: `cnt-mkt-chn.tsv`, one row each. Counts, ids and quotes are facts from the files and runs named; each judgement is marked *a reading*.
+Brief: [`studies/class-model/briefs/DR-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-review.md). Rows reviewed whole: DR-CNT-1, DR-CNT-2 ([`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md)), DR-MKT-1, DR-MKT-2 ([`DR-run-mkt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-mkt.md)), DR-CHN-1, DR-CHN-2 ([`DR-run-chn.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-chn.md)), read from their part folders at [`79e8bae4`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/79e8bae4a2d585e2734c6db2d645579d14a83f13). Findings: [`cnt-mkt-chn.tsv`](cnt-mkt-chn.tsv), one row each. Counts, ids and quotes are facts from the files and runs named; each judgement is marked *a reading*.
 
 ## What was run
 
-- `python3 -I method/check_domain.py --part <folder>` for the six folders: 0 problems each.
-- The six parts merged with `domain_merge.merge()` into the scratchpad, to read each row's status: 6 records, 61 fields, 26 states, 20 events, 9 extension points, 16 settings, 40 rules, 13 actors, 1 quality. No role change is reported for these hubs: `roles.tsv` puts CNT, MKT and CHN under the commerce concepts, all five platforms witnessing.
-- `python3 -I method/check_domain.py` on the whole domain: no line names a CNT, MKT or CHN row, so no platform key is written twice.
-- `method/domain_extract.py --show` for `cnt`/CNT, `mkt`/MKT and `chn`/CHN, for the items' own descriptions. These rows aren't yet in `domain/extract/`.
-- The admin schema at `observed-sh@b22c71ed`, for enum values and descriptions: `MetafieldAdminAccess`, `MetaobjectAdminAccess`, `DiscountStatus`, `WebhookSubscriptionTopic`, `MetafieldOwnerType`.
+- [`python3 -I method/check_domain.py --part <folder>`](../../../../method/check_domain.py) for the six folders: 0 problems each.
+- The six parts merged with `domain_merge.merge()` into the scratchpad, to read each row's status: 6 records, 61 fields, 26 states, 20 events, 9 extension points, 16 settings, 40 rules, 13 actors, 1 quality. No role change is reported for these hubs: [`roles.tsv`](../roles.tsv) puts CNT, MKT and CHN under the commerce concepts, all five platforms witnessing.
+- [`python3 -I method/check_domain.py`](../../../../method/check_domain.py) on the whole domain: no line names a CNT, MKT or CHN row, so no platform key is written twice.
+- `method/domain_extract.py --show` for `cnt`/CNT, `mkt`/MKT and `chn`/CHN, for the items' own descriptions. These rows aren't yet in [`domain/extract/`](../extract).
+- The admin schema at [`observed-sh@b22c71ed`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6), for enum values and descriptions: `MetafieldAdminAccess`, `MetaobjectAdminAccess`, `DiscountStatus`, `WebhookSubscriptionTopic`, `MetafieldOwnerType`.
 - The complete lists the absent cells cite:
-  - Salla's portal, dashboard and docs event lists at `ef100c5d`;
-  - Zid's webhooks page (070) at `d357efa7`;
+  - Salla's portal, dashboard and docs event lists at [`ef100c5d`](https://github.com/Hamza-ye/observed-sa/commit/ef100c5dc6274cbbdd3628d140e7c83de50257e6);
+  - Zid's webhooks page (070) at [`d357efa7`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/d357efa720980729e3b5a08b75df82227e4fb80d);
   - the WooCommerce release's `src/` for channel controllers.
 - The held pages behind cells that say "not stated":
   - BigCommerce 008 (store metafields), 022 (channel statuses) and 030 L9;

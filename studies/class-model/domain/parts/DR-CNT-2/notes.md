@@ -1,4 +1,4 @@
-# DR-CNT-2, the custom record type and its entries (part CNT, run sheet `DR-run-cnt.md`)
+# DR-CNT-2, the custom record type and its entries (part CNT, run sheet [`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md))
 
 A grouping: each platform's records stay apart. Only Shopify's held evidence shows one; Salla, Zid and BigCommerce are not held, WooCommerce absent from its REST controllers. Rows: DR-CNT-2 (record), DRF-CNT-10 to DRF-CNT-15, DRS-CNT-4, DRS-CNT-5, DRE-CNT-7 to DRE-CNT-9, DRX-CNT-1 to DRX-CNT-3, DRT-CNT-4 to DRT-CNT-7, DRR-CNT-10 to DRR-CNT-14, DRA-CNT-5 to DRA-CNT-9. Ids run across the CNT hub with DR-CNT-1's.
 
@@ -54,7 +54,7 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+From the independent review ([`review/cnt-mkt-chn.tsv`](../../review/cnt-mkt-chn.tsv)); each finding's outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
 - **DR-CNT-2, Salla: `not held`, not absent.** Salla's `docs-operations` (285 operations) has no `/metadata` path: the custom-field groups are held only as the dashboard's answers (DR-CNT-1). A list that holds none of a platform's custom data can't show its custom record type absent. The cell is `- | not held`; `closes_by` stays `capture`.
 - **DRA-CNT-6.** `MetaobjectAdminAccess.PRIVATE` is "The merchant and other apps have no access." It no longer stands in the merchant's cell; it is in DRA-CNT-5, beside the owning app's full access. The cells now quote each value's own description.
@@ -62,7 +62,7 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 - **The answer** to question 4 and the record's opening line say what is held: only Shopify's held evidence shows a custom record type; Salla, Zid and BigCommerce are not held; WooCommerce is absent from its REST controllers.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-SFR-001`: held by DRX-CNT-3 (Q3 rows SFR-01).
 - `CM-CNT-007`: held by DRT-CNT-6 (Q3 rows CNT-03).

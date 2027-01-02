@@ -11,14 +11,14 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 
 **Sources read:** the brief and what it names. Then:
 - SA-34's to SA-37's notes and placements, with each coordinator's check, and the rulings' last section;
-- observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for the three structures, and `index/ledger-summary.tsv`;
+- observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md), the register's rows for the three structures, and [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger-summary.tsv);
 - each structure's `source.json` and `meta.json`.
 
 To clarify the entries only, I also read:
-- **The portal bundles** of run `20261008T134145Z-portal-bundles`, the records SA-34 to SA-37 read: partners-mf @1510962, layout-mf @1861581, ui-partners-portal-layout @928505, services-mf @1178908 and ui-partners-portal-services @540183. I grepped each for the feature's name, the constant it is held under, and the route or menu item whose `feature` is that constant. That is one step: the bundle's features table and the route that names the constant. I didn't trace the constants further.
+- **The portal bundles** of run [`20261008T134145Z-portal-bundles`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T134145Z-portal-bundles), the records SA-34 to SA-37 read: partners-mf @1510962, layout-mf @1861581, ui-partners-portal-layout @928505, services-mf @1178908 and ui-partners-portal-services @540183. I grepped each for the feature's name, the constant it is held under, and the route or menu item whose `feature` is that constant. That is one step: the bundle's features table and the route that names the constant. I didn't trace the constants further.
 - **`portal-menu-definitions`,** both labels, for the 12 features its items name.
-- **`portal-me/partner@en/source.json`:** the account's id 1739047897, from the same run and step as the features list, and its permissions.
-- **`dashboard-features/demo@en`,** for the six names the merchant stores' features list shares with this one.
+- **[`portal-me/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-me/partner@en/source.json):** the account's id 1739047897, from the same run and step as the features list, and its permissions.
+- **[`dashboard-features/demo@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en),** for the six names the merchant stores' features list shares with this one.
 - **The other answers of `/partners/v1/api/private-settings`** in `raw/runs/*/responses.jsonl`, for whether the list changes (see "Items against sources").
 
 ## The rules my lines follow
@@ -46,7 +46,7 @@ To clarify the entries only, I also read:
 
 **Dark mode** (entry 24, `dark-mode`), `new:Dark mode`, `shows`:
 - It has no place of its own: one flag, and the header's `dark-Toggler` in layout-mf (@1861581).
-- The merchant stores' features list holds the same name, released on plus, pro and special (`dashboard-features/demo@en/items.jsonl`, line 376).
+- The merchant stores' features list holds the same name, released on plus, pro and special ([`dashboard-features/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en/items.jsonl#L376), line 376).
 - Proposed: domain A or G, near the admin's own display, no parent. The coordinator may rather make it `out` as the portal's display preference.
 - Its Arabic name isn't held in the entry.
 - Searched: dark mode; dark; الوضع الداكن.
@@ -78,13 +78,13 @@ The held bundles name none of these, or name only a constant. The lazy chunks th
 
 - **The items hold only `data.features`.** The answer's `settings` object has no entry: `app_invoices []`, `dev_stores_publish_limit 2`, `dev_stores_create_limit 1`, `maximum_plans 4`, `max_trial_days 7` (`source.json`). See the second stage below.
 - **The list changes over time.** Of the account's `/partners/v1/api/private-settings` answers:
-  - `20261008T123118Z-sweep-partner-portal-ar` step 27 (`responses/0242.json`) has the same features, with `dev_stores_create_limit 0`;
-  - `20261028T160451Z-journey-portal-demo-store-new-en` steps 2 and 9 (`responses/0006.json`, `0015.json`) add six features: `domain_requests`, `login-app-info`, `temp-influencer-campaign-redesign`, `temp-influencer-redesign`, `temp-service-orders-redesign` and `temp-services-redesign`.
+  - [`20261008T123118Z-sweep-partner-portal-ar`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T123118Z-sweep-partner-portal-ar) step 27 ([`responses/0242.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T123118Z-sweep-partner-portal-ar/responses/0242.json)) has the same features, with `dev_stores_create_limit 0`;
+  - [`20261028T160451Z-journey-portal-demo-store-new-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en) steps 2 and 9 ([`responses/0006.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json), [`0015.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0015.json)) add six features: `domain_requests`, `login-app-info`, `temp-influencer-campaign-redesign`, `temp-influencer-redesign`, `temp-service-orders-redesign` and `temp-services-redesign`.
   - So on 28 October the account held `temp-services-redesign` and `temp-influencer-redesign`. SA-34's rule 3 made their routes `shows` because the 8 October list lacks them. The structure is the 8 October answer, so my lines follow it. The later answers are a lead for the coordinator, for the 16 `shows` lines SA-34 (8), SA-35 (3) and SA-37 (5) scoped by those two features, on CM-PTN-005, CM-MKT-015 and CM-PTN-009.
 
 ## For the second stage: what the sources state that no entry holds
 
-- **CM-DVT-004:** the account may publish 2 development stores and create 1 (`dev_stores_publish_limit 2`, `dev_stores_create_limit 1`; 0 in the later answers). The cell holds 'up to ten each' (SA-S-5108). Qualities, in `portal-private-settings/partner@en/source.json`.
+- **CM-DVT-004:** the account may publish 2 development stores and create 1 (`dev_stores_publish_limit 2`, `dev_stores_create_limit 1`; 0 in the later answers). The cell holds 'up to ten each' (SA-S-5108). Qualities, in [`portal-private-settings/partner@en/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-private-settings/partner@en/source.json).
 - **CM-APP-003:** `maximum_plans 4` and `max_trial_days 7`, an app's plans and trial days by their names, are qualities; `app_invoices []` is the account's own data (same file).
 - **CM-SFR-003:** the themes' locale states 'The maximum number of  preview stores are 4 stores' (Salla's two spaces) and 'The maximum number of requested is 10 Requests' (partners-mf, @1510962). These are qualities of a theme's preview stores and requests.
 - **CM-APP-003:** partners-mf's locale names 'App Addons Commission Percentage', 'Payment Link Commission Percentage' and 'Influencer Commission Percentage' (@1510962), terms of Salla's commission on what apps charge.
@@ -124,7 +124,7 @@ The checker's last line, for SA-44: `88 of 88 entries placed; 0 problems` (after
 ## The coordinator's check (31 October 2026, after the batch)
 
 - **The flag rule as the notes read it is the ruling after SA-44:** a partner's feature takes the support of the page it gates.
-- **The features list of 28 October is read for the two redesign features.** The same account's later answer (`raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`) lists 74 features, among them `temp-services-redesign` and `temp-influencer-redesign`. So the 20 portal lines that were `shows` behind them, in SA-34, SA-35, SA-37 and SA-38, are `extension-point` now. The other gates (`temp-payments-billing`, `temp-unified-reviews-page`, `temp-home-page`, `domain-purchase`) are still absent, and their lines stay. `evidence-map.md` notes the difference.
+- **The features list of 28 October is read for the two redesign features.** The same account's later answer ([`raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261028T160451Z-journey-portal-demo-store-new-en/responses/0006.json)) lists 74 features, among them `temp-services-redesign` and `temp-influencer-redesign`. So the 20 portal lines that were `shows` behind them, in SA-34, SA-35, SA-37 and SA-38, are `extension-point` now. The other gates (`temp-payments-billing`, `temp-unified-reviews-page`, `temp-home-page`, `domain-purchase`) are still absent, and their lines stay. [`evidence-map.md`](../../evidence-map.md) notes the difference.
 - **Dark mode is `out`:** a preference of the interface's display, which places nothing of the class. The portal's interface language stays a new thing (SA-28), since it bears on a market.
 - **The report builder's lines stand on CM-ANL-006.** SA-45 to SA-47 place the dashboard's own reports on CM-ANL-002, and keep the partner's Report Creator apart.
 - **The account's settings** (`dev_stores_publish_limit 2`, `dev_stores_create_limit 1`, `maximum_plans 4`, `max_trial_days 7`) are qualities for CM-DVT-004 and CM-APP-003, for the second stage.

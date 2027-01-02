@@ -66,7 +66,7 @@
 
 ## What could not be shown
 
-- **Help Center.** `https://support.bigcommerce.com/llms.txt` redirects to the Help Center login page. Article pages answer HTTP 200, but the Salesforce site's script bundles (`/s/sfsites/l/.../resources.js`) answer HTTP 400 to headless Chromium from this session: the same URL answered 200 to curl, and disabling HTTP/2 did not change it. The raw HTML is a script shell without article text. The capture tool would meet the same failure, so no Help Center quote could be verified. The articles that BigCommerce's developer docs link to are listed in `not-reached.tsv` for the founder to save. Most "decides" gaps point there.
+- **Help Center.** `https://support.bigcommerce.com/llms.txt` redirects to the Help Center login page. Article pages answer HTTP 200, but the Salesforce site's script bundles (`/s/sfsites/l/.../resources.js`) answer HTTP 400 to headless Chromium from this session: the same URL answered 200 to curl, and disabling HTTP/2 did not change it. The raw HTML is a script shell without article text. The capture tool would meet the same failure, so no Help Center quote could be verified. The articles that BigCommerce's developer docs link to are listed in [`not-reached.tsv`](not-reached.tsv) for the founder to save. Most "decides" gaps point there.
 - **Platform Trust Center.** `https://security.bigcommerce.com/` answers with a Cloudflare security verification (HTTP 403). It was not worked around.
 - **Plan cells shown as icons.** On the pricing page many plan cells are images (alt text `blue-checkmark`) rather than text. Statements quote the line and its tooltip. The notes give the cells as they appear; reading a check mark as "included" is marked as inference.
 - **Holding money.** No page read names who holds shoppers' funds for BigCommerce Payments or for the other payment providers, or under which licence. BigCommerce Payments terms are not among the Incorporated Terms listed in the MSA. These points are recorded as gaps.
@@ -82,16 +82,16 @@ Each case below is recorded with its own citation and not resolved.
 
 ## Method notes
 
-- **Quotes.** Quotes are copied from the fetched text and checked with the checker's own matching rules before capture (`scripts/qcheck.py`). Statements that quote a markdown table row join cells with " | ". The checker's "markup removed" form drops pipes, backticks and links, so these match. Webhook topics that support data filtering carry an asterisk after the topic, as on the page.
+- **Quotes.** Quotes are copied from the fetched text and checked with the checker's own matching rules before capture ([`scripts/qcheck.py`](scripts/qcheck.py)). Statements that quote a markdown table row join cells with " | ". The checker's "markup removed" form drops pipes, backticks and links, so these match. Webhook topics that support data filtering carry an asterisk after the topic, as on the page.
 - **commerce.com pages.** Plain curl loops between `/terms/` and `/en/terms/` on a locale cookie (HTTP 307). The pages were read and captured through the browser render, which keeps the cookie; the capture keeps the browser's body.
 - **Hidden content.** Some bigcommerce.com content is collapsed on the rendered page: the comparison tables, and the FAQ answers on the BigCommerce Payments and product pages. It was quoted from the raw HTML, and those citations say `raw`.
 - **Rate.** Fetches were spaced at about one per second per host. Every working-copy fetch is in `fetched/log.tsv`.
 - **Inference.** Inference appears only in notes and is marked "Inference:".
 - **A slip, undone.** During the webhook parse check, a scratch file was written to `/tmp/x_all`, outside the run folder. It was deleted.
-- **Platform terms.** In `concerns.tsv`, BigCommerce's names in `platform_terms` are separated by " | ", because one heading, "Checkout Environment; PCI", contains a semicolon.
+- **Platform terms.** In [`concerns.tsv`](concerns.tsv), BigCommerce's names in `platform_terms` are separated by " | ", because one heading, "Checkout Environment; PCI", contains a semicolon.
 
 ## Capture and check
 
-- **Captures:** the cited web pages were captured with `method/capture/run.sh` (CAPTURE_LANG `en,ar;q=0.8`) in two runs: `2026-10-12T0419Z-q1-bigcommerce-sources` (120 URLs) and `2026-10-12T0426Z-q1-bigcommerce-sources-2` (23 URLs added after the guide pages were read). Both runs are under `q1n/bigcommerce/capture/`. All 143 URLs were captured; the 16 commerce.com pages were captured through the browser.
-- **Checker:** `method/check_concern_map.py` was run on `check/run/bigcommerce` (a symlink to `final/`) with both capture runs. It reported no issues. All citation quotes were found: most exactly, the rest in the "markup removed" form, which drops markdown pipes, backticks and links.
+- **Captures:** the cited web pages were captured with [`method/capture/run.sh`](../../../../method/capture/run.sh) (CAPTURE_LANG `en,ar;q=0.8`) in two runs: `2026-10-12T0419Z-q1-bigcommerce-sources` (120 URLs) and `2026-10-12T0426Z-q1-bigcommerce-sources-2` (23 URLs added after the guide pages were read). Both runs are under `q1n/bigcommerce/capture/`. All 143 URLs were captured; the 16 commerce.com pages were captured through the browser.
+- **Checker:** [`method/check_concern_map.py`](../../../../method/check_concern_map.py) was run on `check/run/bigcommerce` (a symlink to `final/`) with both capture runs. It reported no issues. All citation quotes were found: most exactly, the rest in the "markup removed" form, which drops markdown pipes, backticks and links.
 - **Working copies:** every working-copy fetch is logged in `fetched/log.tsv`, along with the debugging requests made to diagnose the Help Center. One stray request went to `0.0.0.32` when a count line was read as a URL; the proxy refused it.

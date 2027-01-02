@@ -17,9 +17,15 @@ done_() { git -C "$root" worktree remove --force "$tmp/tree"; }
 if [ -s "$tmp/staged.patch" ] && ! git -C "$tmp/tree" apply --index "$tmp/staged.patch"; then
   echo "pre-commit: the staged changes did not apply to HEAD in the separate worktree" >&2; done_; exit 1
 fi
+# The checks only read, so they run side by side. Each leaves its exit code in a file, and one with none has failed.
 fail=0
-for c in check_decisions check_retractions check_discovery check_surface check_domain; do
-  (cd "$tmp/tree" && python3 -I "method/$c.py") > "$tmp/$c.out" 2>&1 || { echo "pre-commit: $c failed: $tmp/$c.out" >&2; fail=1; }
+checks="check_decisions check_retractions check_discovery check_surface check_domain link_paths"
+for c in $checks; do
+  (cd "$tmp/tree" && python3 -I "method/$c.py" > "$tmp/$c.out" 2>&1; echo $? > "$tmp/$c.code") &
+done
+wait
+for c in $checks; do
+  [ "$(cat "$tmp/$c.code" 2>/dev/null)" = 0 ] || { echo "pre-commit: $c failed: $tmp/$c.out" >&2; fail=1; }
 done
 done_
 [ $fail = 0 ] && rm -rf "$tmp"

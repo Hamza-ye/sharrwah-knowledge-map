@@ -1,4 +1,4 @@
-# DR-CHN-2, the publication (part CHN, run sheet `DR-run-chn.md`)
+# DR-CHN-2, the publication (part CHN, run sheet [`DR-run-chn.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-chn.md))
 
 Rows: DR-CHN-2 (record), DRF-CHN-10 to DRF-CHN-16, DRS-CHN-5, DRS-CHN-6, DRE-CHN-2 to DRE-CHN-5, DRT-CHN-1, DRR-CHN-8 to DRR-CHN-10.
 
@@ -50,7 +50,7 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+From the independent review ([`review/cnt-mkt-chn.tsv`](../../review/cnt-mkt-chn.tsv)); each finding's outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
 - **DR-CHN-2, Salla: `not held`, not absent.** Salla's `docs-operations` holds no channel operation: its channels are held only as the settings center's answer (DR-CHN-1), and the list holds only a product's channel names (`ProductDetails.channels`, DRF-CAT-2). A list that does not reach where a platform keeps its channels can't show its publication absent.
 - **DRE-CHN-5, `publications/delete`.** Shopify's `WebhookSubscriptionTopic.PUBLICATIONS_DELETE` ("Occurs whenever a publication is deleted. Requires the `read_publications` scope.") was held by no row. Salla and Zid are absent from their event lists, as for DRE-CHN-1.

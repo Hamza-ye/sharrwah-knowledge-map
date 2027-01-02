@@ -1,34 +1,34 @@
-# Review of ADR-0001, at `502b8715`
+# Review of ADR-0001, at [`502b8715`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/502b8715668a2962dda5133130e5894bb78d0012)
 
 **What was reviewed.**
 - [`architecture/adr/0001-document-with-published-standards.md`][adr], a MADR 4.0 record whose status is proposed.
-- `PLAN.md` section 3's new lines, from "As the engineering lead" [P94] to "Independent readers" [P101], and the last two entries of section 11 ([P897], [P899]).
+- [`PLAN.md`](../../PLAN.md#3-who-does-what) section 3's new lines, from "As the engineering lead" [P94] to "Independent readers" [P101], and the last two entries of section 11 ([P897], [P899]).
 - [`standards-catalog.md`][cat], the only authority on what a standard says.
-- Rows C-13, C-14, C-15 and F-1 of `findings.tsv` ([FT140] to [FT143]).
+- Rows C-13, C-14, C-15 and F-1 of [`findings.tsv`](findings.tsv) ([FT140] to [FT143]).
 
 The reviewer wrote none of these. It did write the review of the draft this record replaces ([`review-framework.md`][rf]), and that review is cited below as RF.
 
 To check the claims the record rests on, the reviewer also read:
-- the lines it cites in `STATE.md` and `PLAN.md`;
+- the lines it cites in [`STATE.md`](../../STATE.md) and [`PLAN.md`](../../PLAN.md);
 - PLAN's rules for agents, inspections and reviews ([P104] to [P108]), since question 3 turns on them;
 - the founder's saved message that names the capability page ([FM16]).
 
 **Marks.**
 - **Blocking** means it must change before the record stands as the proposal the first capability tests. **Minor** means it should change, but the test can run without the change.
-- A*n* is a line of the record, P*n* of `PLAN.md`, C*n* of the catalog, S*n* of `STATE.md`, FT*n* of `findings.tsv`, FM*n* of the founder's messages.
+- A*n* is a line of the record, P*n* of [`PLAN.md`](../../PLAN.md), C*n* of the catalog, S*n* of [`STATE.md`](../../STATE.md), FT*n* of [`findings.tsv`](findings.tsv), FM*n* of the founder's messages.
 - *A reading* is the reviewer's own.
-- Every link is pinned to `502b8715` with `?plain=1`. That commit was 1 ahead of `origin/capability-map` when this was written, so the links open once it is pushed. The record's own links are pinned to `c0fbc345`, which is pushed.
+- Every link is pinned to [`502b8715`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/502b8715668a2962dda5133130e5894bb78d0012) with `?plain=1`. That commit was 1 ahead of `origin/capability-map` when this was written, so the links open once it is pushed. The record's own links are pinned to [`c0fbc345`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3), which is pushed.
 
 ## Verdict
 
-**Not ready to stand as proposed yet.** Five changes come first, D1 to D5. Two are in the record and its confirmation (D1, D2), two in `PLAN.md` section 3 (D3, D4), and one in both (D5).
+**Not ready to stand as proposed yet.** Five changes come first, D1 to D5. Two are in the record and its confirmation (D1, D2), two in [`PLAN.md`](../../PLAN.md#3-who-does-what) section 3 (D3, D4), and one in both (D5).
 
 The direction is right. Compared with the draft, this is adoption. Each part names a published form, most tailorings quote the standard's own words, and the work's own conventions are marked as choices. The record also says plainly what stays the work's own: "Bad: the trace, suspect links and ranking remain conventions of the work's own" [A77].
 
 **What holds** (checked by script, commands in the appendix):
 - The record's 27 quotes of the catalog each match the line they cite.
 - Its 59 link definitions each resolve to a file at the pinned commit, and every line anchor lies inside its file.
-- Its four counts reproduce: 1,960 rows; no column for a need, a fit, a definition or a context; 0 diagrams and 0 MADR records at `c0fbc345`; a draft of 9,184 words.
+- Its four counts reproduce: 1,960 rows; no column for a need, a fit, a definition or a context; 0 diagrams and 0 MADR records at [`c0fbc345`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c0fbc345ebdb7c40996f0baaf34292d4fccf75a3); a draft of 9,184 words.
 - It follows MADR 4.0.0's order [C118]:
   - the metadata `status`, `date`, `decision-makers`, `consulted` and `informed`;
   - Context and Problem Statement, Decision Drivers and Considered Options;
@@ -81,7 +81,7 @@ The direction is right. Compared with the draft, this is adoption. Each part nam
 ### D3. Section 3's new rules are sourced to the founder's chat, while C-14 is open (question 3)
 - **The header of the new lines:** "**As the engineering lead, it also** (the founder, 28 December):" [P94]. Section 11's entry gives the same source: "the engineering lead's roles (section 3; the founder, 28 December)" [P899].
 - **C-15's rule rests on the founder's words alone.** It is "applies, in every step it runs, the judgment it shows in discussion" [P96], and C-15's source is "i do not want this smartness turned off" [FT142].
-- **So does the rule against asking the founder too early.** "No question about what Sharrwah is, its scope, markets or business model comes before the domain's views lay out its options (`studies/class-model/findings.tsv`, C-13)" [P67] cites a register row whose source is the founder's chat [FT140]. The record repeats it as a driver: "The founder's corrections hold" [A27].
+- **So does the rule against asking the founder too early.** "No question about what Sharrwah is, its scope, markets or business model comes before the domain's views lay out its options ([`studies/class-model/findings.tsv`](findings.tsv), C-13)" [P67] cites a register row whose source is the founder's chat [FT140]. The record repeats it as a driver: "The founder's corrections hold" [A27].
 - **C-14 forbids this pattern.** It is open and blocking: "the founder's messages are one stakeholder's input, never the origin of an engineering rule" [FT141].
 - **The catalog holds a clause for most of these rules:**
   - **tailoring by a standard's own guidance:** 29148's "Annex C (normative): tailoring policies" [C245]; and 42010, where "Tailoring" is "neither required nor permitted" when conformance is claimed [C15];
@@ -99,7 +99,7 @@ The direction is right. Compared with the draft, this is adoption. Each part nam
 - **A refusal cannot bind.** "A review tries to refute ... The coordinator checks each finding against its evidence before applying it" [P105]. A reviewer writes findings, and the engineering lead who wrote the brief decides whether to take them. C-15 itself places the check after the fact: "checked by each review from step (d2), and by the gate's audit (f)" [FT142].
 - **What must change:**
   - the pre-run inspection holds the check: for each product, a catalog line and a check, and the design choices with their reasons;
-  - its refusal stops the brief, unless the coordinator records an override in `findings.tsv` with its reason, so that the override is visible at the gate's audit;
+  - its refusal stops the brief, unless the coordinator records an override in [`findings.tsv`](findings.tsv) with its reason, so that the override is visible at the gate's audit;
   - a script lists, in every brief, each product line that names no catalog line and no check, as the commit gate already does for other rules ([P110]).
 
 ### D5. The ranking rule is a method rule in a documentation record. It cannot run until F-1 is fixed, yet the gate's re-ranking assumes it can (questions 2 and 4)
@@ -109,7 +109,7 @@ The direction is right. Compared with the draft, this is adoption. Each part nam
 - **It is in the wrong place.** How candidates are ranked and how the queue is ordered are rules of how the work runs, the plan's ("the queue ordered by measured risk" [P97]). They are not a form a document takes.
 - **Why it blocks:** without an interim rule, the gate's re-ranking falls back on belief, which is RF's B1 in another form.
 - **What must change:**
-  - move the rule to `PLAN.md`, beside the queue;
+  - move the rule to [`PLAN.md`](../../PLAN.md), beside the queue;
   - state the interim: until relations name their targets, candidates are listed unranked, each with its evidence and its starting set, and nothing re-orders the queue by risk at the gate;
   - cite F-1 in the record's Consequences.
 
@@ -172,7 +172,7 @@ The direction is right. Compared with the draft, this is adoption. Each part nam
   - See D3 for C-13's own source.
 - **Is any rule sourced to the founder's chat rather than a standard?** Yes, D3.
 - **Can a review refuse a brief under section 3's new rule?** No, not as written: D4.
-- **n12. 12207's tailoring sits outside any record.** PLAN section 4 tailors ISO/IEC/IEEE 12207, "12207:2017, tailored; the founder's agreement of 26 December", with "the tailoring and its reasons" in `reports/lifecycle-framing.md` [P119]. Section 3 now says that each choice is recorded "in the decision record that adopts the standard" [P95], so that tailoring is outside any record. Bring it under the rule, or scope the rule to the documentation standards.
+- **n12. 12207's tailoring sits outside any record.** PLAN section 4 tailors ISO/IEC/IEEE 12207, "12207:2017, tailored; the founder's agreement of 26 December", with "the tailoring and its reasons" in [`reports/lifecycle-framing.md`](../../reports/lifecycle-framing.md) [P119]. Section 3 now says that each choice is recorded "in the decision record that adopts the standard" [P95], so that tailoring is outside any record. Bring it under the rule, or scope the rule to the documentation standards.
 
 ### Question 4: the right size and the right instrument
 - **What belongs elsewhere:**
@@ -188,7 +188,7 @@ The direction is right. Compared with the draft, this is adoption. Each part nam
 Yes, on four conditions that can be run by script. But it does not fail on the architecture row or the founder-decision use, and three of its conditions test the frame or the cost rather than the forms (D2). It also fails predictably on "the impact set comes only from its author's list" [A67] unless the first capability's relations name their targets, which F-1 says 225 of 243 fields don't [FT143]. The brief that chooses the record by measure has to account for that (*a reading*; the record chosen was DR-ORD-10, by representativeness [S27]).
 
 ## Appendix: the commands
-From the repository root, at `502b8715`.
+From the repository root, at [`502b8715`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/502b8715668a2962dda5133130e5894bb78d0012).
 
 **The record's quotes against the catalog** (prints `checked 27`, each `ok`):
 
@@ -231,8 +231,8 @@ The record took the findings in its amendment ([the record at `b3d00b8c`][adr-am
 | --- | --- | --- |
 | D1 | Added the capability page (BIZBOK, under TOGAF's headings, its unreached text said so), the need as a 29148 stakeholder requirement carrying the frame's fit as attributes (marked a convention), and the links as 42010's correspondences, each named by its standard | In the record's outcome table: the capability pages, requirements and links rows |
 | D2 | Gave one check per part, the part a failure amends, and the parts only item 1b can confirm; moved the frame's conditions and the cost to the pilot's brief | The table and the conditions are in [PL-acceptance.md](briefs/PL-acceptance.md). The record's Confirmation is one sentence citing it |
-| D3 | Taken in `PLAN.md`. In the record, the C-13 driver rested on [C305] and [C371], and the C-14 driver was dropped | The C-13 driver is gone: how the founder is engaged is the plan's ([P67]) |
-| D4 | Taken in `PLAN.md` ([P104b]) | No change |
+| D3 | Taken in [`PLAN.md`](../../PLAN.md). In the record, the C-13 driver rested on [C305] and [C371], and the C-14 driver was dropped | The C-13 driver is gone: how the founder is engaged is the plan's ([P67]) |
+| D4 | Taken in [`PLAN.md`](../../PLAN.md) ([P104b]) | No change |
 | D5 | The ranking rule was removed; [P97] and [FT143] were cited instead | The ranking stays at [P97]. F-1 stays in the record as a consequence for the entity-relationship model |
 | n1 | §1's stakeholders became people and organizations, not the `app` and `platform` kinds, marked a choice | Moved to [PL-acceptance.md](briefs/PL-acceptance.md), for item 1b's arc42 §1 |
 | n2 | MADR for the founder's decisions was marked a departure, resting on [C117] | In the record's decisions row |

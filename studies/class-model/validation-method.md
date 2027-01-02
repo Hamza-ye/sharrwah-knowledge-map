@@ -1,6 +1,6 @@
 # Validation of the method against the stakeholder's messages of 27 December 2026
 
-**What was read, and nothing else:** at commit `c6b8d03b`, `founder-messages/2026-12-27-frame-method-and-memory.md` (cited **[F §n]**, by its sections) and `reports/method-assessment.md` (cited **[M §n]**, by its sections, its failure rows A to M and its mechanisms 1 to 8). No other file, report or review was read. The harness showed the repository's `CLAUDE.md` when the session started. Nothing in it was used. Every claim below quotes the line it rests on. Where a judgement goes beyond the quoted lines, it is marked *a reading*.
+**What was read, and nothing else:** at commit [`c6b8d03b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c6b8d03bac003c5251a110d2711a0e20991e1266), [`founder-messages/2026-12-27-frame-method-and-memory.md`](../../founder-messages/2026-12-27-frame-method-and-memory.md) (cited **[F §n]**, by its sections) and [`reports/method-assessment.md`](../../reports/method-assessment.md) (cited **[M §n]**, by its sections, its failure rows A to M and its mechanisms 1 to 8). No other file, report or review was read. The harness showed the repository's [`CLAUDE.md`](../../CLAUDE.md) when the session started. Nothing in it was used. Every claim below quotes the line it rests on. Where a judgement goes beyond the quoted lines, it is marked *a reading*.
 
 **Verdict:** not yet. Moving checks out of the checked party's hands, into blocking tests and independent readers, is the right kind of change. But the method misses the stakeholder's own account of why they have had to guard the work. It keeps stale documents in place with marks. It leaves discussion and work in progress in one session's memory, and it adds controls without retiring any. 8 blocking, 3 minor.
 
@@ -64,7 +64,7 @@ The one real reduction is that the `*-taken.tsv` files "become one findings regi
 **Yes:**
 - The assessment of whether housekeeping goes first [F §4] is asserted, not assessed (VM-3).
 - "established agentic work" [F §5]: no mechanism applies it, and the context risk has no mechanism (VM-4).
-- "check my last draft, and what you said about it" and "mechanism comparison without maturity measurement will even make it worse" [F §3] are not routed anywhere the method shows. The message file says it is the basis of both "the frame (`reports/frame-reference-model.md`) and the method" [F, header], so these may be answered in the frame report, which this validation was not given. The method does not say which parts it leaves to that report (VM-5).
+- "check my last draft, and what you said about it" and "mechanism comparison without maturity measurement will even make it worse" [F §3] are not routed anywhere the method shows. The message file says it is the basis of both "the frame ([`reports/frame-reference-model.md`](../../reports/frame-reference-model.md)) and the method" [F, header], so these may be answered in the frame report, which this validation was not given. The method does not say which parts it leaves to that report (VM-5).
 - "what do you think?" about the notes [F §6] (VM-7).
 - "how it manages risks in itself" [F §5] is answered in [M §5], but without context loss (VM-4) and without the method itself turning into the smell, beyond one control that has no measure (VM-6).
 
@@ -94,7 +94,7 @@ The one real reduction is that the `*-taken.tsv` files "become one findings regi
 **Rests on:**
 - The stakeholder: "to be fixed, or go away" [F §3], and "the docs that already there" as a reason for resets [F §2].
 - The method: "The marks are written from that list" [M §2, 5]. "Done" is "the 38 briefs marked as not current, the 7 GM materials marked under change" [M §4, 1].
-- Its own record shows marks failing: "`PLAN.md`'s 'witnesses by role' and `domain_merge.py` had no mark while `STATE.md` said the rule was marked" [M §1, C].
+- Its own record shows marks failing: "[`PLAN.md`](../../PLAN.md)'s 'witnesses by role' and [`domain_merge.py`](../../method/domain_merge.py) had no mark while [`STATE.md`](../../STATE.md) said the rule was marked" [M §1, C].
 
 *A reading:* a document marked "not current" still sits where agents read it, and still costs them context.
 
@@ -190,7 +190,7 @@ Mechanism 7's question "whether the frame serves the need" [M §2, 7] goes to th
 ### VM-9 (minor): the method fails its own checks and skips its own sample-first lesson
 
 **Rests on:**
-- "**Done** (`ed123915`)" and "the 38 briefs marked as not current" [M §4, 1] use status words with no passed check, which mechanism 3's test fails [M §2, 3].
+- "**Done** ([`ed123915`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ed123915b86308d593ea86d758ffe23c64f43da5))" and "the 38 briefs marked as not current" [M §4, 1] use status words with no passed check, which mechanism 3's test fails [M §2, 3].
 - "The rule ran on all 1,960 rows" [M §1, A] is a number and an "all" with no script named [M §2, 4].
 - Mechanism 2 requires that "A rule the answer creates runs first on a seeded sample" [M §2, 2], but the gate is to block commits [M §2, 8] with no sample run of the checks planned [M §4, 2].
 
@@ -214,15 +214,15 @@ Mechanism 7's question "whether the frame serves the need" [M §2, 7] goes to th
 
 ---
 
-## Re-check of the fourth version (`95649b9a`)
+## Re-check of the fourth version ([`95649b9a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95649b9abf43669a36d54b511638d2b1c4c37062))
 
-**What was read:** at `95649b9a`, `reports/method-assessment.md`, the fourth version (cited **[A4 §n]**); the founder's messages, unchanged since `c6b8d03b` (**[F §n]**); this report, in which line 174's "restated" became "restated"; and `reports/frame-reference-model.md`, only for the rows of [A4 §6] that say a point is answered there (**[FR §n]**). `python3 -I method/method_measures.py` was run from the worktree (**[script]**). No other file was read.
+**What was read:** at [`95649b9a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95649b9abf43669a36d54b511638d2b1c4c37062), [`reports/method-assessment.md`](../../reports/method-assessment.md), the fourth version (cited **[A4 §n]**); the founder's messages, unchanged since [`c6b8d03b`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c6b8d03bac003c5251a110d2711a0e20991e1266) (**[F §n]**); this report, in which line 174's "restated" became "restated"; and [`reports/frame-reference-model.md`](../../reports/frame-reference-model.md), only for the rows of [A4 §6] that say a point is answered there (**[FR §n]**). [`python3 -I method/method_measures.py`](../../method/method_measures.py) was run from the worktree (**[script]**). No other file was read.
 
 **Two files changed in the worktree while this re-check ran.** Neither change was committed, and this re-check made neither:
-- `method/method_measures.py` gained three measures of citations and changes none of the existing ones.
-- The founder's messages file gained 10 lines. They were not read: this re-check works from that file as it stands at `95649b9a`.
+- [`method/method_measures.py`](../../method/method_measures.py) gained three measures of citations and changes none of the existing ones.
+- The founder's messages file gained 10 lines. They were not read: this re-check works from that file as it stands at [`95649b9a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95649b9abf43669a36d54b511638d2b1c4c37062).
 
-To be sure of the values, the script as committed at `95649b9a` was also run on the same data, and it gives the same 17 values.
+To be sure of the values, the script as committed at [`95649b9a`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95649b9abf43669a36d54b511638d2b1c4c37062) was also run on the same data, and it gives the same 17 values.
 
 **Verdict:** much closer, not yet. VM-1, VM-2, VM-4, VM-10 and VM-11 are taken, and VM-3 and VM-5 to VM-9 are taken in part. The fourth version brings four new blocking findings:
 - a remark the founder repeats can still be absorbed (VM-13);
@@ -244,7 +244,7 @@ The script also prints `resume_here_words: 824`, which the report doesn't quote.
 
 What this re-check did not verify:
 - The script's inputs.
-- Whether its row numbering matches `decisions-in-force.tsv`.
+- Whether its row numbering matches [`decisions-in-force.tsv`](../../decisions-in-force.tsv).
 - One gap between label and code: `rows_in_force` tests `d["standing"].startswith("in")`, but its label says "whose standing is 'in force'". The two agree only if no other standing begins with "in".
 
 ### 1. VM-1 to VM-11
@@ -256,7 +256,7 @@ What this re-check did not verify:
 - On re-check, the fix I proposed is not enough for a remark the founder repeats: see VM-13.
 
 **VM-2: taken.**
-- "A document no longer current leaves the working tree and stays reachable at a commit `HISTORY.md` pins", and "A mark is allowed only inside an open change, and names the queue item that ends it" [A4 §2, 5].
+- "A document no longer current leaves the working tree and stays reachable at a commit [`HISTORY.md`](../../HISTORY.md) pins", and "A mark is allowed only inside an open change, and names the queue item that ends it" [A4 §2, 5].
 - It is not done yet: "not_current_present: 45 (of those, still in the working tree)" [script]. That is step 1 [A4 §4, 1].
 - *Remains:* the frame report disagrees (VM-18).
 
@@ -264,7 +264,7 @@ What this re-check did not verify:
 - Taken: housekeeping now comes first ("1. **What is no longer current leaves the agents' path.**" [A4 §4]), and "The rules table moved from the registers into step 4, so nothing is built from the old frame's governing text" [A4 §4].
 - *Remains (minor):*
   - **The order can't be tested by its own rule.** Mechanism 6 defines exposure as "how many rows or decisions the risk reaches ... times its measured error rate" [A4 §2, 6]. Step 1's measure is "every agent whose brief or search opens these folders", and step 3 gives none [A4 §4]. So the test "an item ranked below one of lower exposure" can't be run on this order.
-  - **The "widest reach" claim is wrong.** "Step 1 removes the widest stale reach" [A4 §4], yet step 4's own risk is "the old frame where every agent reads: 2 of its terms in `CLAUDE.md`, which every agent loads" [A4 §4, 4], which is wider.
+  - **The "widest reach" claim is wrong.** "Step 1 removes the widest stale reach" [A4 §4], yet step 4's own risk is "the old frame where every agent reads: 2 of its terms in [`CLAUDE.md`](../../CLAUDE.md), which every agent loads" [A4 §4, 4], which is wider.
   - **Old dispositions migrate unexamined.** Step 3's register "is built from dispositions already recorded" [A4 §4, 3]. Those include the dispositions of the "Four inspections [that] then hardened it (DR2-4, DR3-3, DR3-6, RS1-2)" [A4 §1, A], and nothing marks them to be examined again in step 4.
 - *Fix:*
   - Each migrated disposition carries the frame it was made under, and those that rest on the old frame are reopened in step 4.
@@ -284,12 +284,12 @@ What this re-check did not verify:
 
 **VM-6: taken in part.**
 - Taken: there is a retirements table, and the counts have bounds: "25,292 words [first_read_words], down to at most 4,000" and "The change is not done while a count after it is past its bound" [A4 §3].
-- The word lists are gone, and the quote now has its source: "(the founder, 26 December, as `STATE.md` quotes it)" [A4 §5].
+- The word lists are gone, and the quote now has its source: "(the founder, 26 December, as [`STATE.md`](../../STATE.md) quotes it)" [A4 §5].
 - *Remains:* the retirements are made after the additions (VM-15); the hooks are undercounted (VM-17); and the removal rule reaches only controls that refuse (VM-19).
 
 **VM-7: taken in part.**
 - Taken: "**Your question, 'what do you think?'** Yes." [A4 §0], and "the 15 rows in force that rest on an earlier message are examined under mechanism 1, and kept, restated or retired" [A4 §4, 4].
-- *Remains:* the measure counts rows that *cite a file*, "rows of founder-decisions.tsv that cite a file in founder-messages/" [script], not rows that rest on a note.
+- *Remains:* the measure counts rows that *cite a file*, "rows of [founder-decisions.tsv](../../founder-decisions.tsv) that cite a file in founder-messages/" [script], not rows that rest on a note.
   - A row resting on a remark that was never saved goes unexamined: "the remark of 26 December was never saved verbatim" [A4 §4, 3].
   - Section 0 promises more than the measure covers: "Your older notes, and the rules built on them ... each is examined" [A4 §0].
 - *Fix:* a reader independent of the coordinator lists the rows and rules that rest on the founder's words, saved or not.
@@ -302,13 +302,13 @@ What this re-check did not verify:
 **VM-9: taken in part.**
 - Taken: the measures script exists, and its values match (above). "Each check runs first in report mode on the current tree" [A4 §2, 8].
 - *Remains (minor):*
-  - The report says "Each number is computed by `method/method_measures.py`" [MQ4, header], and mechanism 4 says "A number in ... a report is computed by a script and quoted by name. This report is the first" [A4 §2, 4]. Yet these numbers are not from the script:
+  - The report says "Each number is computed by [`method/method_measures.py`](../../method/method_measures.py)" [MQ4, header], and mechanism 4 says "A number in ... a report is computed by a script and quoted by name. This report is the first" [A4 §2, 4]. Yet these numbers are not from the script:
     - "Four inspections" [A4 §1, A];
     - "two in the step 7 sheet" [A4 §1, F; §4, 2];
     - "part 1 (10.0 million against 8), part 2 (11.8 against 10.5) ..." [A4 §1, G];
     - "6 of 27 and 5 of 20" [A4 §1, I];
     - "measured once on 27 December" [A4 §4, 2].
-  - "81 documents on the agents' path [path_documents] held the old frame" [A4 §1, C] claims more than its measure, which counts "rows of reports/agent-path-inventory.tsv" [script]. The inventory's own groups add up to 80 (45 not current, 15 to rewrite, 20 to check), and no measure says which documents hold the old frame.
+  - "81 documents on the agents' path [path_documents] held the old frame" [A4 §1, C] claims more than its measure, which counts "rows of [reports/agent-path-inventory.tsv](../../reports/agent-path-inventory.tsv)" [script]. The inventory's own groups add up to 80 (45 not current, 15 to rewrite, 20 to check), and no measure says which documents hold the old frame.
 - *Fix:* compute those numbers with the script, or narrow the claim.
 
 **VM-10: taken.** "The list is fixed here, not chosen by the coordinator" [A4 §2, 7].
@@ -384,7 +384,7 @@ What this re-check did not verify:
 - *Rests on:*
   - "Each mechanism retires the prose it now enforces, in the same change" [A4 §3], against "section 3's retirements are made" in the step that "waits on the founder's go on the frame" [A4 §4, 4].
   - The gate blocks commits from step 2, while the prose it retires, "Merging doesn't wait on them" [A4 §3], stands until step 4.
-  - Steps 1 to 3, which add the hooks, the register and the gate, "go ahead now" [A4 §4]. The trim of what is read first, the halving of section 9 and the retirements in `CLAUDE.md` all wait on the go.
+  - Steps 1 to 3, which add the hooks, the register and the gate, "go ahead now" [A4 §4]. The trim of what is read first, the halving of section 9 and the retirements in [`CLAUDE.md`](../../CLAUDE.md) all wait on the go.
   - The retirements for mechanisms 8 and 9 are method, which is "the coordinator's job" [MQ4, header], so nothing requires them to wait.
   - If the go is slow, the work carries old and new rules together: the "same smell", by order though not by design.
 - *Fix:*
@@ -399,7 +399,7 @@ What this re-check did not verify:
 **VM-17 (minor): the hooks are miscounted, and they would save prompts that are not the founder's.**
 - *Rests on:*
   - The report lists "three hooks (commit, message, reply)" [A4 §3], but mechanism 8 also needs "a session-start hook" [A4 §2, 8].
-  - Messages are saved "by a hook (`UserPromptSubmit`, into `founder-messages/`)" [A4 §2, 1], and "the reply by a `Stop` hook, both in `founder-messages/`" [A4 §2, 9].
+  - Messages are saved "by a hook (`UserPromptSubmit`, into [`founder-messages/`](../../founder-messages))" [A4 §2, 1], and "the reply by a `Stop` hook, both in [`founder-messages/`](../../founder-messages)" [A4 §2, 9].
   - *A reading:* a prompt hook tracked in the repository fires in every session that loads it. A coordinator's brief to a session it starts, or a message from another session (as this re-check request arrived), would then be saved as the founder's, and the team's replies would sit among the founder's words.
 - *Fix:* save only the coordinating session's human turns as the founder's, marked with their origin; keep the replies apart and marked as the team's; count the hooks as they are.
 

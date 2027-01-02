@@ -1,6 +1,6 @@
 # S-02: what each run taught
 
-**What this file is:** what each of S-02's runs taught about running the agents and planning the work, and what changed for the next run (`PLAN.md`, Stage 4, "Each run's lessons"). Costs are by `method/count_tokens.py`, on the agents' transcripts.
+**What this file is:** what each of S-02's runs taught about running the agents and planning the work, and what changed for the next run ([`PLAN.md`](../../../PLAN.md), Stage 4, "Each run's lessons"). Costs are by [`method/count_tokens.py`](../../../method/count_tokens.py), on the agents' transcripts.
 
 ## 1. The briefs' inspection (26 October)
 
@@ -12,7 +12,7 @@
 
 **What it produced:** 319 statements for Shopify and 304 for Salla, 216 and 220 of them from new reading; every quote found, and no checker error on either.
 
-**What it cost:** 104.7 million tokens for Shopify (226 requests) and 117.8 million for Salla (276), against the 60 million the frame set for both. S-02 stopped at 250.4 million (`PLAN.md`, section 8), and the founder said to continue (`founder-decisions.tsv`, 27 October).
+**What it cost:** 104.7 million tokens for Shopify (226 requests) and 117.8 million for Salla (276), against the 60 million the frame set for both. S-02 stopped at 250.4 million ([`PLAN.md`](../../../PLAN.md#8-when-work-stops-and-comes-to-the-founder), section 8), and the founder said to continue ([`founder-decisions.tsv`](../../../founder-decisions.tsv), 27 October).
 
 **What it taught:**
 - **An agent's context is what it costs.** Each request reads the whole context again. Shopify's context grew from 183 thousand tokens to 746 thousand, with a median of 477 thousand; Salla's reached 781 thousand. An average request cost 0.45 million.
@@ -20,11 +20,11 @@
 - **Two agents at once didn't hit the usage limit.** They ran for about an hour together; in the pilot, five at once stopped within 35 minutes (S-01's method report, section 12).
 - **Agents copy what is recorded selectively,** and say why: Shopify left out 52 of its 139 recorded rows, each with its reason in its notes.
 - **The agents found faults in the tools,** each fixed in the run:
-  - Shopify's held schema cuts descriptions at their first line break (`method/schema_type.py` reads them in full);
-  - quotes from JSON in a fetch archive didn't match (`method/quote_check.py`);
-  - the search listed help articles by a position one less than their line (`method/corpus_search.py`);
-  - each check against the schema read the 7 MB record again (`method/quote_check.py` keeps it by offset).
-- **Gaps that only an observation would close** went to the founder (Salla's four). Each is a run the local agent could make, so each became a handoff (`handoffs/`; the founder, 27 October).
+  - Shopify's held schema cuts descriptions at their first line break ([`method/schema_type.py`](../../../method/schema_type.py) reads them in full);
+  - quotes from JSON in a fetch archive didn't match ([`method/quote_check.py`](../../../method/quote_check.py));
+  - the search listed help articles by a position one less than their line ([`method/corpus_search.py`](../../../method/corpus_search.py));
+  - each check against the schema read the 7 MB record again ([`method/quote_check.py`](../../../method/quote_check.py) keeps it by offset).
+- **Gaps that only an observation would close** went to the founder (Salla's four). Each is a run the local agent could make, so each became a handoff ([`handoffs/`](../../../handoffs); the founder, 27 October).
 
 **What changed for the next runs:**
 - **Each remaining reading list is split into parts,** each read by a fresh agent that continues from the files and notes, so no context grows past a few hundred thousand tokens. The paused agents' work is in their files, so nothing is read twice.
@@ -46,7 +46,7 @@
 - **A container restart stopped two agents.** Both had written as they went, so nothing was lost, and both were resumed from their transcripts.
 - **Agents shared one scratch folder,** and one overwrote another's script. That one had already finished. Each agent now gets its own folder (phase A brief, rule 12).
 - **The quote tester read a large file again for each quote,** nine seconds a call on Shopify's 8.8 MB admin controls. It now tests a batch in one process (`method/quote_check.py --batch`).
-- **"No ellipses" turned away the platform's own text,** such as a field's "Search countries…". An ellipsis is now refused only where its source doesn't hold it (`method/check_subject.py`). The pilot's check is unchanged.
+- **"No ellipses" turned away the platform's own text,** such as a field's "Search countries…". An ellipsis is now refused only where its source doesn't hold it ([`method/check_subject.py`](../../../method/check_subject.py)). The pilot's check is unchanged.
 
 **What changed for the next runs:**
 - Shopify's remaining reading is split in two parts: the observed runs not yet read, then the plan tables, the leads and the gaps' re-check.
@@ -54,7 +54,7 @@
 
 ## 4. Phase A finished: Shopify parts 2 and 3, Zid, WooCommerce and BigCommerce (27 October)
 
-**What it produced:** phase A for all five platforms, 1,458 statements: Shopify 588, Salla 310, WooCommerce 227, Zid 172 and BigCommerce 161. The checker found every quote, 3,193 of them, and no error. Seven gaps that only an observation would close went to the local agent as capture requests (`handoffs/`, H-001 to H-007).
+**What it produced:** phase A for all five platforms, 1,458 statements: Shopify 588, Salla 310, WooCommerce 227, Zid 172 and BigCommerce 161. The checker found every quote, 3,193 of them, and no error. Seven gaps that only an observation would close went to the local agent as capture requests ([`handoffs/`](../../../handoffs), H-001 to H-007).
 
 **What it cost:**
 
@@ -75,7 +75,7 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 - **The frame's estimates were low.** It set 45 to 75 million for Zid, WooCommerce and BigCommerce, which cost 145 million, and 30 to 50 million to finish Shopify and Salla, which cost 135 million.
 
 **What changed for the next runs:**
-- **Phase B runs in parts** (`b/parts.tsv`), each a root decision's bullets, or one bullet for some of its platforms. Each part's size is counted in statement-bullet pairs before it runs, and its cost is measured after it.
+- **Phase B runs in parts** ([`b/parts.tsv`](b/parts.tsv)), each a root decision's bullets, or one bullet for some of its platforms. Each part's size is counted in statement-bullet pairs before it runs, and its cost is measured after it.
 - **An inspector tries each brief on a sample before it runs.** For phase B, a dry run of 30 statements gives the rate each part's size is checked against.
 
 ## 5. Phase B's brief, inspected twice, with a dry run (27 October)
@@ -91,8 +91,8 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 **What changed:**
 - **X matches by its role,** which each question fixes: one variation point per question under (a), (b), (d) and (e), and one per bound thing or setting under (c) and (f). Each platform's own words go in `x_words`. The brief now defines the store's own country, a setting of the store, and a market a store sells into, with what each excludes.
 - **What a value is taken per is named in one of four phrases,** which the checker reads, so the answers compare across platforms.
-- **Earlier parts' rows are found by search,** since each earlier part placed its statements under every question they answer. The searches are named in `notes-b.md`.
-- **The caps were set again** for points that match by role (`b/ranges.tsv`), and RD3's last part was split in two: ten parts.
+- **Earlier parts' rows are found by search,** since each earlier part placed its statements under every question they answer. The searches are named in [`notes-b.md`](notes-b.md).
+- **The caps were set again** for points that match by role ([`b/ranges.tsv`](b/ranges.tsv)), and RD3's last part was split in two: ten parts.
 - **The slice printer refuses an empty or unknown option,** where it had printed the whole slice; the join writes nothing unless every file joins.
 
 ## 6. The third check of phase B's brief, and the absence audit's inspection (27 October)
@@ -106,7 +106,7 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 - **A rule merged unrelated points** answered by the same list statement, such as prices with shipping options.
 
 **What changed:**
-- **(c) and (f) take X from a list of kinds:** under (c), from (c)'s own words in `bullets.tsv`; under (f), from the platforms' own groupings of a market's settings (Shopify's market page, Salla's sections for a market, BigCommerce's channel-specific settings). A new kind is raised only where none fits.
+- **(c) and (f) take X from a list of kinds:** under (c), from (c)'s own words in [`bullets.tsv`](bullets.tsv); under (f), from the platforms' own groupings of a market's settings (Shopify's market page, Salla's sections for a market, BigCommerce's channel-specific settings). A new kind is raised only where none fits.
 - **The search reads the earlier platforms' identifiers first,** then searches their words and the point's `x_words`, and logs the words used.
 - **Notes count only on lines that start with the id and its bullet,** so a search log can't mark a statement as noted.
 - **Answers that rest only on a statement that a platform has no market of the kind say `no market`,** which the checker reads.
@@ -117,7 +117,7 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 - **The checker let some of phase A's searched gaps through without an audit row.**
 
 **What changed:**
-- `method/corpus_search.py` names every address past its cap, matches a Zid help page on its article alone, and shows a captured page's title.
+- [`method/corpus_search.py`](../../../method/corpus_search.py) names every address past its cap, matches a Zid help page on its article alone, and shows a captured page's title.
 - The brief names the live hosts for each platform, how to run each search, and what to record whatever the result.
 - The checker asks for a row for every claim except the gaps phase A2 leaves after its own searches.
 
@@ -180,7 +180,7 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 **What RD3-3 taught:**
 - **A later part's cost is in its rows under the earlier points, not its statements:** 126 pairs gave 142 rows, since Zid and BigCommerce each needed a row under every one of the 44 earlier points, 35 of them `not covered`. That made it the costliest part per pair (1.6).
 - **The kinds needed four new ones** where BigCommerce's channel settings go past them: the store's country as a channel's setting, apps, analytics, and notifications to the merchant.
-- **Rules widened after a part ran leave its notes on the older rule.** RD3-1 noted Shopify's permission statements as conditions of access, and its "you can't change" statements as kept out, before rule 4 took a permission, and "no one can", as answers; RD3-3 read BigCommerce's alike under the new rule. The statements to read again are in `b/second-pass.md`, which the second pass now reads.
+- **Rules widened after a part ran leave its notes on the older rule.** RD3-1 noted Shopify's permission statements as conditions of access, and its "you can't change" statements as kept out, before rule 4 took a permission, and "no one can", as answers; RD3-3 read BigCommerce's alike under the new rule. The statements to read again are in [`b/second-pass.md`](b/second-pass.md), which the second pass now reads.
 
 **What RD3-4 taught:**
 - **RD3's first pass is complete:** 50 points, each with a row for all five platforms; 361 rows.
@@ -196,7 +196,7 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 - **Phase B's first pass is complete:** 73 variation points (RD1 19, RD2 4, RD3 50), each with a row for every platform; 671 rows; every statement-bullet pair placed or noted; no checker error in any part.
 - **It cost 146 million tokens over 631 requests,** about 2.7 pairs a request, within the 150 to 300 million the frame set for phase B with its second pass.
 - **Parts kept to their size:** none passed 80 requests, and none stopped short. Parts that placed a platform under many earlier points cost more per pair (RD3-3, RD2-2); the first parts of each root decision cost least.
-- **Each part's lessons went into the brief before the next,** 14 rulings in all, and the statements earlier parts noted under a narrower rule are listed for the second pass (`b/second-pass.md`).
+- **Each part's lessons went into the brief before the next,** 14 rulings in all, and the statements earlier parts noted under a narrower rule are listed for the second pass ([`b/second-pass.md`](b/second-pass.md)).
 
 ## 8. Phase A3, the absence audit (27 October)
 
@@ -212,20 +212,20 @@ Phase A cost 504 million in all, against the 325 to 375 million the frame set fo
 | BigCommerce | 2 absences | both confirmed | 43 | 46 | 6.5 |
 
 **What it taught:**
-- **Two of the six gaps routed to capture requests were answered, in whole or in part, by what is held.** Salla's onboarding list of countries is in two runs, as the page and as the API's saved answer. `method/held_index.py` didn't list saved answers, so the gap had gone to capture. It lists them now, and H-002 is narrowed. Shopify's Help Center page on business entities, not read before, says who verifies an entity and what changes with the store's country, so H-007's second step is narrowed.
+- **Two of the six gaps routed to capture requests were answered, in whole or in part, by what is held.** Salla's onboarding list of countries is in two runs, as the page and as the API's saved answer. [`method/held_index.py`](../../../method/held_index.py) didn't list saved answers, so the gap had gone to capture. It lists them now, and H-002 is narrowed. Shopify's Help Center page on business entities, not read before, says who verifies an entity and what changes with the store's country, so H-007's second step is narrowed.
 - **The absence audit can run beside phase B,** since it adds statements the slices don't hold. Each part leaves them for the second pass, as the brief now says.
 - **A Shopify search took 10 to 15 minutes with three running at once,** against 3 minutes alone. Searching by names with `--with` returned thousands of the runs' saved answers. The auditor narrowed them by more searches and read the Help Center documents by title and snippet, as its notes say.
 - **The held corpus doesn't hold every Zid help page:** Zid's first part found Zid Pay's and Zid Financing's requirement pages, the national address article and the financing page only through the help centre's sitemaps, read live as indexes. It read twelve pages live; the coordinator captured them afterwards.
-- **One lead was left unread:** the Help Center's `organization-settings/expansion-stores.md`, for how a store made inside an organization takes its country (S02-SH-G02). It goes to gap-closing (phase A2).
+- **One lead was left unread:** the Help Center's [`organization-settings/expansion-stores.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/help-center/help.shopify.com@en-ar/md/en/manual/organization-settings/expansion-stores.md), for how a store made inside an organization takes its country (S02-SH-G02). It goes to gap-closing (phase A2).
 
 **What WooCommerce's audit taught:**
-- **A held page was taken for unheld.** WordPress.com's Terms, which name WooCommerce's contracting entity, are held whole by the raw fetch in three runs. The browser was refused, and `method/held_index.py` judged the capture by the browser's status alone, so the auditor read them as unreadable. The tool now lists the raw body as readable, and the auditor reads the Terms for S02-WC-G01.
+- **A held page was taken for unheld.** WordPress.com's Terms, which name WooCommerce's contracting entity, are held whole by the raw fetch in three runs. The browser was refused, and [`method/held_index.py`](../../../method/held_index.py) judged the capture by the browser's status alone, so the auditor read them as unreadable. The tool now lists the raw body as readable, and the auditor reads the Terms for S02-WC-G01.
 - **A slip of the coordinator's:** a message to the auditor named a commit from memory, not from git; it was corrected in the next message. Commits are named only from `git rev-parse`.
 
 **What BigCommerce's audit taught, and the audit as a whole:**
 - **Every claim of absence is now audited:** 24 across the five platforms; 2 contradicted and 3 partly contradicted, about one claim in five. The audit added 122 statements.
 - **An audit that confirms its claims still adds evidence:** BigCommerce's two absences stand, and the pages read to test them added 43 statements on what a storefront channel holds per country.
-- **Markdown escapes hid an identifier from the search:** `store\_country` didn't match `store_country`. `method/corpus_search.py` now reads Markdown's escapes as the characters they escape.
+- **Markdown escapes hid an identifier from the search:** `store\_country` didn't match `store_country`. [`method/corpus_search.py`](../../../method/corpus_search.py) now reads Markdown's escapes as the characters they escape.
 
 ## 9. Phase A2, gap-closing (27 October)
 
@@ -270,13 +270,13 @@ After the second pass:
 - **A `page not read` gap ends once its pages are read.** G04's page answered with statements. G02's two release files gave way to G06, of kind `searched, not found`.
 
 **What ZD-1 taught:**
-- **The help centre's sitemaps found what the held corpus lacked.** Its nine sitemaps list 656 addresses. The two FAQs on the entities Zid Financing takes (S02-ZD-210, S02-ZD-211) came from them. The coordinator captured them with the pages read (run `20261027T092047Z-s02-a2-zid-sources`). ZD-2 starts from ZD-1's decoded list, with the one FAQ it left unread as a lead.
+- **The help centre's sitemaps found what the held corpus lacked.** Its nine sitemaps list 656 addresses. The two FAQs on the entities Zid Financing takes (S02-ZD-210, S02-ZD-211) came from them. The coordinator captured them with the pages read (run [`20261027T092047Z-s02-a2-zid-sources`](../../../evidence/product-class/runs/20261027T092047Z-s02-a2-zid-sources)). ZD-2 starts from ZD-1's decoded list, with the one FAQ it left unread as a lead.
 - **A page whose content a script loads can't be quoted from its capture.** zid.sa's and zid.eg's pricing pages render only Zid's error text, and their raw HTML holds no prices.
 - **Pointing to a statement under another bullet doesn't place it.** ZD-1 named statements under (a), (b) and (c) as bearing on (f) points: the store's country in the store's settings for S02-VP-85, and the business details for S02-VP-63 and S02-VP-64. Phase B places a statement only under its own bullets, and it has placed these under RD1's points: the store's country (S02-VP-01, S02-VP-06 and S02-VP-07), and documents and checks (S02-VP-10). Zid's row under S02-VP-85 stays the gap S02-ZD-G01, which the absence audit confirmed. So these statements aren't on the second pass's list.
 
 **What WC-2 taught:**
 - **Reading a gap's route in full answers more than the gap asked.** G05's five release files and the setup wizard's page gave 41 statements under six points: the currency and units the setup wizard sets from the store's country, the site's language, and where the postcode rules apply.
-- **A route can name values that nothing applies.** G05 named locale-info's `direction` and `default_locale`, which no file of the release reads by name. The language points are answered by the site's language, which the merchant sets, so the coordinator judged that no gap takes G05's place for them. The continents route returns each country's locale information whole, so the two values are served as data, and no setting takes them. That is the coordinator's reading of `woocommerce-11.2.1:includes/rest-api/Controllers/Version3/class-wc-rest-data-continents-controller.php`, lines 118 to 134.
+- **A route can name values that nothing applies.** G05 named locale-info's `direction` and `default_locale`, which no file of the release reads by name. The language points are answered by the site's language, which the merchant sets, so the coordinator judged that no gap takes G05's place for them. The continents route returns each country's locale information whole, so the two values are served as data, and no setting takes them. That is the coordinator's reading of [`woocommerce-11.2.1:includes/rest-api/Controllers/Version3/class-wc-rest-data-continents-controller.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/rest-api/Controllers/Version3/class-wc-rest-data-continents-controller.php), lines 118 to 134.
 - **Code names and site chrome flood the searches.** `domain` matched the namespace `Automattic\WooCommerce\Blocks\Domain` in 239 release files. woocommerce.com's header selectors for the site's currency and language matched most of its pages. The part narrowed its first search from 982 files to 170 by dropping single words, as the brief says.
 
 **What ZD-2 taught:**
@@ -300,7 +300,7 @@ After the second pass:
 
 **The render failed some sites, not only the pages it was blamed on** (the coordinator, 27 October):
 - **What happened.** BC-1 found that every BigCommerce Help Center article not held rendered as an empty page, and ZD-1 had found that Zid's pricing pages rendered only Zid's error text. In this session the browser's own requests for those sites' scripts came back as HTTP 400, or aborted, while the same requests made outside the browser succeeded. So the pages never ran their scripts.
-- **The fix.** `method/capture/render.mjs` and `page_text.mjs` now fetch every request with Playwright's own request client and hand its answer to the page. Pages that rendered before render the same, and the Help Center article went from 0 characters to 17,870, Zid's pricing page from 50 to 4,725.
+- **The fix.** [`method/capture/render.mjs`](../../../method/capture/render.mjs) and [`page_text.mjs`](../../../method/capture/page_text.mjs) now fetch every request with Playwright's own request client and hand its answer to the page. Pages that rendered before render the same, and the Help Center article went from 0 characters to 17,870, Zid's pricing page from 50 to 4,725.
 - **What it had hidden.** 32 pages are now held as they render with the fix:
   - BigCommerce's five Help Center articles behind G04, G05, G07 and G08, now read by a short part, BC-1b;
   - Zid's pricing pages, read by ZD-3;
@@ -308,8 +308,8 @@ After the second pass:
 - **What agents had read in its place.** Agents had read those pages' raw HTML. 130 of the 135 Zid quotes from them are in the pages as shown, and three more are FAQ answers shown on a click. But zid.eg's Terms page holds the Saudi Terms in its raw HTML, and its scripts replace them with the Terms of شركة زد مصر, under Egyptian law, in Egyptian pounds. So S02-ZD-179 and S02-ZD-180 quote text the page doesn't show. The absence audit confirmed S02-ZD-G03 (who contracts with a merchant outside Saudi Arabia) on them, and is to be redone.
 - **The rule now in phase A's brief:** quote a raw file only for what the rendered page shows, or shows on a click; a page that renders empty or as an error isn't read from its raw file instead.
 - **A slip of the coordinator's, again:** a message to an agent named the new run from memory, and was corrected in the next message. Run names, like commits, are named only from the file system.
-- **The correction of S02-ZD-179 and S02-ZD-180:** the coordinator added a dated note to each, and listed them in `b/second-pass.md` as statements the second pass notes and doesn't place. ZD-4 redoes the audit of S02-ZD-G03 from the page as shown. The coordinator made the change while ZD-3 was appending to the same file; ZD-3's rows came through whole, but a platform's files are changed only between its parts.
-- **Runs without a README.** BC-1b found that its capture run had none, though `method/capture/README.md` asks every run for one, saying where it was fetched from and when. 37 of the 43 runs had none, all made in cloud sessions since 10 October. The coordinator wrote each one from the run's own files, marked as written afterwards, and changed nothing else in the runs. Each says whether its render fetched requests outside the browser.
+- **The correction of S02-ZD-179 and S02-ZD-180:** the coordinator added a dated note to each, and listed them in [`b/second-pass.md`](b/second-pass.md) as statements the second pass notes and doesn't place. ZD-4 redoes the audit of S02-ZD-G03 from the page as shown. The coordinator made the change while ZD-3 was appending to the same file; ZD-3's rows came through whole, but a platform's files are changed only between its parts.
+- **Runs without a README.** BC-1b found that its capture run had none, though [`method/capture/README.md`](../../../method/capture/README.md) asks every run for one, saying where it was fetched from and when. 37 of the 43 runs had none, all made in cloud sessions since 10 October. The coordinator wrote each one from the run's own files, marked as written afterwards, and changed nothing else in the runs. Each says whether its render fetched requests outside the browser.
 
 **What BC-1b taught:**
 - **Reading what the tool had failed closed gaps cheaply:** six gaps for 6.4 million. The articles answer who may change the store's country (the Manage Settings permission, and a channel's Edit Channels, which only the store owner grants) and the default language a new store takes from its country.
@@ -326,15 +326,15 @@ After the second pass:
 
 **What ZD-4 taught:**
 - **The audit's result moved from confirmed to partly contradicted.** For a merchant in Egypt, the contract is with شركة زد مصر, under Egyptian law and courts, with fees in Egyptian pounds and VAT (S02-ZD-367 to S02-ZD-382), and zid.eg's privacy policy names Zid Egypt as data controller. For the UAE, Oman, Bahrain, Qatar, Syria, and Kuwait outside Zid Pay, nothing read names the contracting party; their country pages link to zid.sa's Terms.
-- **The tools now tell a page's source from what it shows.** ZD-4 found that `corpus_search.py` searched a page's rendered text and its source together, and that the checker passed a quote found only in the source. Both are changed:
-  - `quote_check.py` reports a quote found only in a page's source (its body as served, or its markup's scripts and data) while a capture renders the page without it;
+- **The tools now tell a page's source from what it shows.** ZD-4 found that [`corpus_search.py`](../../../method/corpus_search.py) searched a page's rendered text and its source together, and that the checker passed a quote found only in the source. Both are changed:
+  - [`quote_check.py`](../../../method/quote_check.py) reports a quote found only in a page's source (its body as served, or its markup's scripts and data) while a capture renders the page without it;
   - the checker lists such a quote for review;
-  - `corpus_search.py` lists the source's extra text as its own document, labelled as text the rendered page doesn't show, and drops a capture that rendered nothing where another rendered the page.
+  - [`corpus_search.py`](../../../method/corpus_search.py) lists the source's extra text as its own document, labelled as text the rendered page doesn't show, and drops a capture that rendered nothing where another rendered the page.
 
   On Zid's files, exactly five quotes come up for review: S02-ZD-C313 and C314, the Saudi Terms in zid.eg's source, and three FAQ answers held in pages' data, shown on a click.
 - **Some answers show only on a click.** The Syria page's FAQ answers after the first, and the payments pages' answers, are in neither the rendered text nor the source: the render doesn't click. They wait on a capture that opens them.
 - **Opening what a click shows.** The capture tools now open each closed part of a page in turn (`CAPTURE_EXPAND=1`) and keep the lines that appear in `expanded.txt`; opening them all at once failed, since an FAQ closes one answer as it opens the next. Captured so, zid.sa's Syria page shows all ten of its FAQ answers, among them that no commercial registration is needed to open a store, and zid.sa has no Bahrain or Qatar page. ZD-5 reads what these pages add.
-- **The coordinator's ruling on S02-ZD-C008 and C086:** their quotes keep the page data's punctuation (`","answer":"`), so the checker lists them for review. Their answers, "Currently in Saudi Arabia and Kuwait." and "K-Net, Apple Pay, Visa, American Express.", are shown on a click (run `20261027T121854Z-s02-a2-sources-batch-3`, item 023, `expanded.txt`), so the statements stand.
+- **The coordinator's ruling on S02-ZD-C008 and C086:** their quotes keep the page data's punctuation (`","answer":"`), so the checker lists them for review. Their answers, "Currently in Saudi Arabia and Kuwait." and "K-Net, Apple Pay, Visa, American Express.", are shown on a click (run [`20261027T121854Z-s02-a2-sources-batch-3`](../../../evidence/product-class/runs/20261027T121854Z-s02-a2-sources-batch-3), item 023, `expanded.txt`), so the statements stand.
 
 **What SH-2a taught:**
 - **Shopify's own words answered every row, with no gap.** Its documents say what a setting holds for, even where that is the whole store: private mode is for the online store as a whole, and staff notifications are per recipient and per point-of-sale location. A market changes what consent allows: in markets set to require consent, web pixels run only with the visitor's permission (S02-SH-731).
@@ -364,7 +364,7 @@ After the second pass:
 
 **What ZD-5 taught:**
 - **The FAQ answers a click shows are Zid's statements on each country.** Zid Pay in Saudi Arabia and Kuwait gives its own banks, deposit fees, payout schedules and minimums, and Mada's cap. Zid Syria needs no commercial registration and takes payments through Bemira (S02-ZD-396 to S02-ZD-423). Zid's plans by country add branches, warehouses and features (S02-ZD-425 to S02-ZD-443).
-- **Opening each part in turn wasn't enough while a repeated line was dropped.** The step kept only lines not yet seen on the page, so the Arabic Syria page's answers were lost, and an answer was tied to its question only by click order. Each click's new lines are now kept under the control's label. Captured so, the Arabic Syria page gives all six of its closed answers, which match the English ones recorded (run `20261027T135846Z-s02-a2-sources-batch-4`).
+- **Opening each part in turn wasn't enough while a repeated line was dropped.** The step kept only lines not yet seen on the page, so the Arabic Syria page's answers were lost, and an answer was tied to its question only by click order. Each click's new lines are now kept under the control's label. Captured so, the Arabic Syria page gives all six of its closed answers, which match the English ones recorded (run [`20261027T135846Z-s02-a2-sources-batch-4`](../../../evidence/product-class/runs/20261027T135846Z-s02-a2-sources-batch-4)).
 
 
 **What SH-2d, WC-5 and SH-2e taught:**
@@ -372,19 +372,19 @@ After the second pass:
 - **Leads left unread are closed before a phase ends.** After the twenty parts, the coordinator read each part's notes for what it left. Three leads remained: Shopify Messaging's requirements page and the Arabic twins of four Help Center pages, from SH-2d; and WooPayments' troubleshooting page, which WC-1 listed as "not held and not read". Two short parts read them, for 5.5 million:
   - SH-2e recorded five statements under (h): Shopify Messaging needs an active, paid plan, the Online Store channel and a payment provider, and on a trial, campaigns go only to the merchant. The Arabic pages say what the English ones do, and gave the Arabic of five terms.
   - WC-5 recorded two statements: at sign-up, WooPayments verifies "information about you and your business" through Stripe's embedded form, and a test account "requires no personal information". Neither names a country, so G06 and G07 stand.
-  - The other address in G06's `read`, WooPayments' onboarding troubleshooting page, answers with HTTP 404 (run `20261027T141859Z-s02-a2-sources-batch-5`, item 2).
+  - The other address in G06's `read`, WooPayments' onboarding troubleshooting page, answers with HTTP 404 (run [`20261027T141859Z-s02-a2-sources-batch-5`](../../../evidence/product-class/runs/20261027T141859Z-s02-a2-sources-batch-5), item 2).
 - **From now on,** a phase closes only after the coordinator has read each part's list of what it left, and given each lead a part or a reason.
 
 **What A2-T taught.** WooCommerce's settings pages in its release are read as the complete list of a store's core settings. They hold four absences: no limit on how many countries a store sells to, no business entity, nothing that places a buyer in a market, and nothing that sets extensions per country. But the part noted two caveats. The release lets other code add settings pages through a filter, and some settings sit outside the 13 files, such as the tax options' view and the shipping zones. So each absence is audited before phase C reads it.
 
 **What the founder's local agent showed: a search that couldn't read code** (27 October, evening).
 - **What happened.** The local agent read the observed-sh capture requests before running them. Much of what H-006 to H-008 ask is already held in tracked files of observed-sh: the admin's other answers, the admin's code bundles, and the sign-up bundle.
-- **Why the searches missed it.** `method/corpus_search.py` read only the text, HTML and JSON records of the fetch archives, so JavaScript bundles were never searched. The admin's and sign-up's own code was searched by no one.
+- **Why the searches missed it.** [`method/corpus_search.py`](../../../method/corpus_search.py) read only the text, HTML and JSON records of the fetch archives, so JavaScript bundles were never searched. The admin's and sign-up's own code was searched by no one.
 - **What changed.** The tool now reads JavaScript records too, in pieces of 200,000 characters. A new part, A2-SH-H, reads the held files the local agent points to, as leads, before any run goes ahead.
-- **The lesson.** `CLAUDE.md` already says to look evidence up through each evidence repository's own guide (`docs/READING.md`). Before a gap goes to a capture request, every surface that guide lists is searched, and the tool is checked to reach it.
+- **The lesson.** [`CLAUDE.md`](../../../CLAUDE.md) already says to look evidence up through each evidence repository's own guide ([`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md)). Before a gap goes to a capture request, every surface that guide lists is searched, and the tool is checked to reach it.
 
 **What A2-SH-H and A2-SA-H taught: held evidence first** (27 October, evening).
-- **Of the leads A2-SH-H read, every one was borne out but one.** Six it left unread, each named in `shopify/notes.md`. The admin's answers and code hold:
+- **Of the leads A2-SH-H read, every one was borne out but one.** Six it left unread, each named in [`shopify/notes.md`](shopify/notes.md). The admin's answers and code hold:
   - Managed Markets refused on every store held, for two reasons: an unsupported region, and no Shopify Payments;
   - which kinds of market each plan enables, and the limit on B2B catalogs;
   - the 100-market limit on the "All" condition;
@@ -428,14 +428,14 @@ Each takes markets only where the store has the feature `multi-countries`, which
   - **Documents rarely say whether a setting differs by market.** That is what most of the gaps left ask: 11 of Zid's, 5 of Salla's, and some of BigCommerce's. Only a store with two markets answers them. So at the next subject's framing, the coordinator lists the points that only an observation can answer, and raises their capture requests before phase A, so that the captures run while the agents read.
   - **A search left past 300 hides evidence:** SH-2c's narrowed searches gave as many statements as the part before it.
   - **A site is checked to render before agents read it.** The render fault was found only after agents had read raw pages, and it cost an audit done again.
-  - **The coordinator's own quotes are checked as an agent's are.** In the founder's request, the coordinator first quoted Zid's developer blog from a search's snippet. The snippet came from that page's raw HTML, and the page, rendered again after the fix, shows "Oops! Page not found" (run `20261027T112044Z-zid-rerender`, item 012). The request quotes Zid's developer documentation instead, as its capture shows it.
+  - **The coordinator's own quotes are checked as an agent's are.** In the founder's request, the coordinator first quoted Zid's developer blog from a search's snippet. The snippet came from that page's raw HTML, and the page, rendered again after the fix, shows "Oops! Page not found" (run [`20261027T112044Z-zid-rerender`](../../../evidence/product-class/runs/20261027T112044Z-zid-rerender), item 012). The request quotes Zid's developer documentation instead, as its capture shows it.
 
 ## 10. Phase B's second pass (27 October)
 
 **The dry run of its brief** (5.4 million, 39 requests) did 35 tasks on a copy, in two small parts: Zid's (c) under RD1 and WooCommerce's (f) under RD3. Its check passed, and its tasks left `unplaced.tsv`. It found eleven defects:
 - **Two would have failed every part's check:**
   - joining a statement to a row must also take the row's `kind` again, which the brief didn't say;
-  - the work lists' folder, `b/second-pass/`, made `merge_slices.py` refuse the copy.
+  - the work lists' folder, [`b/second-pass/`](b/second-pass), made [`merge_slices.py`](../../../method/merge_slices.py) refuse the copy.
 - **Seven would have made two agents differ:**
   - a `place` task could answer a point that a later `revisit` replaces: 738 of RD3's `place` rows were leads of its revisits;
   - revisits named statements outside the root decision's slice, which the printer dropped in silence;
@@ -447,10 +447,10 @@ Each takes markets only where the store has the feature `multi-countries`, which
 - **Its rate was about one task a request,** a third of the first pass's, mostly spent editing long rows by hand.
 
 **What changed:**
-- **The work lists** (`method/second_pass_list.py`) put revisits first. Each revisit names its leads, the statements gap-closing found for the point under its bullet, which it places or notes; those leads have no `place` row of their own. Statements outside the decision's slice are named apart. A reread has one row per bullet of the decision.
-- **A tool writes the rows** (`method/variants_edit.py`): join, add, replace, remove, the ledger of outcomes, and `x_words`. It takes `kind` and `scope` again from the statements, gives the next free id, checks that an excerpt is in its statements, and holds a lock while it writes, so that two parts of one root decision can work on different platforms at once.
+- **The work lists** ([`method/second_pass_list.py`](../../../method/second_pass_list.py)) put revisits first. Each revisit names its leads, the statements gap-closing found for the point under its bullet, which it places or notes; those leads have no `place` row of their own. Statements outside the decision's slice are named apart. A reread has one row per bullet of the decision.
+- **A tool writes the rows** ([`method/variants_edit.py`](../../../method/variants_edit.py)): join, add, replace, remove, the ledger of outcomes, and `x_words`. It takes `kind` and `scope` again from the statements, gives the next free id, checks that an excerpt is in its statements, and holds a lock while it writes, so that two parts of one root decision can work on different platforms at once.
 - **The ledger:** each revisit, reread and note task's outcome goes in `b/<root decision>/done.tsv`, and `second_pass_list.py --check` lists what has none.
-- **The checker** refuses a `not covered` row beside another row of its platform, and a copy that holds one root decision no longer flags the others' points. `merge_slices.py` skips the work lists' folder. The slice printer names on its standard error each id it doesn't hold.
+- **The checker** refuses a `not covered` row beside another row of its platform, and a copy that holds one root decision no longer flags the others' points. [`merge_slices.py`](../../../method/merge_slices.py) skips the work lists' folder. The slice printer names on its standard error each id it doesn't hold.
 - **The brief's second-pass section** says how a revisit ends (replace, join and remove, `absent`, or `gap` with only the gaps gap-closing left) and how to write. Rule 4 now says what an answer under (c) names: a decider from rule 1's table, or `every store` where the statement applies the thing to all stores and names no country, site or region. A statement with another decider, or none, is noted.
 - **The parts were cut again:** ten parts, sized by their tasks with each revisit's leads counted. Parts of RD3 work one platform each.
 
@@ -478,15 +478,15 @@ Each takes markets only where the store has the feature `multi-countries`, which
 
 **What the two pilots taught:**
 - **The tool and the order tripled the rate:** about three statements a request, against about one in the dry run, at about 0.05 million a statement. At that rate the second pass comes to about 115 million in all, inside the frame's 100 to 160.
-- **Some statements answer a question no point asks:** under (c), statements on returns and on Salla's national address; under (f), BigCommerce's order statuses, and who sets units or the store's country. The second pass raises no point, so they are noted. From RD3-S1 on, each part lists them under "Candidates for a new point" in `notes-b.md`, and the coordinator decides on them when the pass ends.
+- **Some statements answer a question no point asks:** under (c), statements on returns and on Salla's national address; under (f), BigCommerce's order statuses, and who sets units or the store's country. The second pass raises no point, so they are noted. From RD3-S1 on, each part lists them under "Candidates for a new point" in [`notes-b.md`](notes-b.md), and the coordinator decides on them when the pass ends.
 - **Matching the first pass's deciders took new rows:** RD1's first parts split the store's country finely (its country, its location, where the business is based), so RD1-S2 gave six new answer rows to keep to the same split.
 - **Each part marks its readings in the row** (`basis_evidence`): for example, a law named only as its country's own is read as part of X, not as a limit on which stores, so Salla's and Shopify's privacy statements answer `every store`.
 
 **What RD3-S2 and RD3-S3 taught:**
 - **A revisit's leads may answer nothing.** Six of WooCommerce's revisited rows had leads that answered other points, and no gap or absence, so they stayed `not covered`. RD3-S3's statements under (g) answered two: who sells to the buyer, and returns, each for the whole store. The four left (who sets the business entity, market selection's two points, and apps) take a gap when the pass ends, so that phase C reads what is missing rather than a blank.
-- **A checker rule split one answer into two rows.** It wanted `answers` alone on any row holding a statement under (g), so RD3-S3 could not join such statements to rows that also match by `term`, and wrote two rows that repeat answers already held. The rule now binds only rows that rest on statements under (g) alone, as rule 4 meant, and the coordinator joined the two rows to the rows they repeat (`b/RD3/notes-b.md`).
+- **A checker rule split one answer into two rows.** It wanted `answers` alone on any row holding a statement under (g), so RD3-S3 could not join such statements to rows that also match by `term`, and wrote two rows that repeat answers already held. The rule now binds only rows that rest on statements under (g) alone, as rule 4 meant, and the coordinator joined the two rows to the rows they repeat ([`b/RD3/notes-b.md`](b/RD3/notes-b.md)).
 
-**What RD1-S3 taught: a rule that hid the evidence it was meant to sort.** The clause added to rule 4 after the dry run kept a statement whose scope names a site from answering `every store`. Read with rule 1's table of deciders, it also kept zid.eg's Terms and Privacy Policy, both sites' prices, Zid's country pages and Zid Payments' sections for Saudi and Kuwaiti merchants from answering anything: 51 statements were noted, among them that a merchant in Egypt contracts with Zid Egypt, under Egyptian law, paying in Egyptian pounds with VAT. That is what RD1 asks: what a store's country decides. The part applied the rule as written, and said so. Rule 4 now says that the merchant's country is the decider where the platform's own words tie the site, page or section to one country and address it to merchants. The 51 statements are read again in a part of their own, RD1-S4, through the second pass's `reread` task (`b/second-pass.md`). The coordinator's lesson: a rule that narrows what counts as an answer is checked against the evidence it would exclude before parts run on it.
+**What RD1-S3 taught: a rule that hid the evidence it was meant to sort.** The clause added to rule 4 after the dry run kept a statement whose scope names a site from answering `every store`. Read with rule 1's table of deciders, it also kept zid.eg's Terms and Privacy Policy, both sites' prices, Zid's country pages and Zid Payments' sections for Saudi and Kuwaiti merchants from answering anything: 51 statements were noted, among them that a merchant in Egypt contracts with Zid Egypt, under Egyptian law, paying in Egyptian pounds with VAT. That is what RD1 asks: what a store's country decides. The part applied the rule as written, and said so. Rule 4 now says that the merchant's country is the decider where the platform's own words tie the site, page or section to one country and address it to merchants. The 51 statements are read again in a part of their own, RD1-S4, through the second pass's `reread` task ([`b/second-pass.md`](b/second-pass.md)). The coordinator's lesson: a rule that narrows what counts as an answer is checked against the evidence it would exclude before parts run on it.
 
 **What RD3-S6 taught: a second rule that left answers out.** Rule 4 let a statement under (g) answer a `who sets` point only beside its own whole-store answer. So statements that name only who sets a setting were noted: on Salla, the pixel the platform connects "automatically", and a staff permission over notification settings; on WooCommerce, who maintains return policies, who applies coupons, and which roles may change what. Fourteen statements in all. Rule 4 now lets them answer the `who sets` point, and they are read again in RD3-S7. With RD3-S6, the ten parts first planned are done.
 
@@ -498,7 +498,7 @@ Each takes markets only where the store has the feature `multi-countries`, which
 
 Four points now hold both `every store`, from zid.sa's own pages, and a country's answer, from zid.eg's: the contracting party, the terms, taxes on the fees, and the store's data. Each point's note says so, and phase C compares them by scope.
 - **The coordinator's list missed six statements.** Six statements from zid.sa's one-country pages were noted under the same rule, but their notes gave other reasons as well, so the list left them out (S02-ZD-420, S02-ZD-436, S02-ZD-440, S02-ZD-443, S02-ZD-445, S02-ZD-446). They are read again in RD1-S5. The lesson: when a rule widens, list every statement whose note cites it, whatever other reasons the note gives.
-- **A row's own note could go stale,** since the tool couldn't change it. S02-V-177's note still said S02-ZD-112 was noted. `method/variants_edit.py` now has `rownote`, which appends to a row's note, and S02-V-177's note now says what changed.
+- **A row's own note could go stale,** since the tool couldn't change it. S02-V-177's note still said S02-ZD-112 was noted. [`method/variants_edit.py`](../../../method/variants_edit.py) now has `rownote`, which appends to a row's note, and S02-V-177's note now says what changed.
 - **Two of Zid's gaps stand beside new answers:** which Zid company contracts in each country (S02-ZD-G03), and which tax its fees carry (S02-ZD-G08). zid.eg now answers both for Egypt. They stay open for the other countries.
 - **Four of its calls are readings,** marked in their rows:
   - `where the merchant is` and `the merchant's country` read as one decider;
@@ -511,7 +511,7 @@ Four points now hold both `every store`, from zid.sa's own pages, and a country'
 - **The coordinator changed RD3's points while RD3-S7 ran.** It added the two new `who sets` points, below, then took them out again until the part had finished. So the part's first check flagged twelve errors on them, none on its own ids, and it checked a second copy. The lesson: the coordinator changes a root decision's folder only while no part of that decision runs.
 - **Five of its calls are readings,** for phase C to weigh, each marked in its row: handling withdrawal requests read as setting the store's returns (S02-WC-283, S02-VP-66); a staff permission over the store's notification settings placed under notifications to the merchant, not messages to buyers (S02-SA-419); the Meta pixel's connection as the platform's, the seller's part being to link the account (S02-SA-407); the Shop Manager role's default editable role, `customer`, read as what it is kept out of (S02-WC-473); and RD3-S2's split between who gives access while the store is in coming soon mode and whom that mode lets through (S02-WC-489, S02-WC-507).
 
-**The coordinator's rulings when the parts ended** (`b/second-pass.md`). The parts listed 35 statements that answer a question of their bullet for an X no point asks it of. Under (f) each setting has two points, so the coordinator raised the two missing `who sets` twins: S02-VP-91 for units and time zone, and S02-VP-92 for apps. RD3 now has 52 points, within its cap of 59. Personal data retention and a store's other legal pages are read under kinds that have their points: privacy and consent, and storefront design. The rest stay noted, each with its reason. Part RD3-S8 gives the two new points a row for every platform and reads the 24 statements again. 
+**The coordinator's rulings when the parts ended** ([`b/second-pass.md`](b/second-pass.md)). The parts listed 35 statements that answer a question of their bullet for an X no point asks it of. Under (f) each setting has two points, so the coordinator raised the two missing `who sets` twins: S02-VP-91 for units and time zone, and S02-VP-92 for apps. RD3 now has 52 points, within its cap of 59. Personal data retention and a store's other legal pages are read under kinds that have their points: privacy and consent, and storefront design. The rest stay noted, each with its reason. Part RD3-S8 gives the two new points a row for every platform and reads the 24 statements again. 
 
 **What RD3-S8 taught.**
 - **The two new points needed no search.** Every platform's answer came from the rereads or from the statements already placed under the twin points. S02-VP-91 has a row on all five platforms. S02-VP-92 has one on four. BigCommerce's only statement on apps names no one who installs them, so its row is `not covered` and goes to gap-closing (A2-SA-H).
@@ -639,14 +639,14 @@ The letters' rules moved to a row per point. Expense is judged per key, so a pay
 
 ## 12. The capture round: the local agent's runs for H-006 to H-008 (27 October)
 
-**What arrived.** The founder's local agent pushed observed-sh to `f02a9da9f`. It holds eleven runs from the Yemen line, each with its `trace.zip`, and the founder relayed the agent's notes:
+**What arrived.** The founder's local agent pushed observed-sh to [`f02a9da9f`](https://github.com/Hamza-ye/observed-sh/commit/f02a9da9fdc2848518024a5b3398c2eb86f795da). It holds eleven runs from the Yemen line, each with its `trace.zip`, and the founder relayed the agent's notes:
 - what the runs found, per capture request;
 - pointers to held evidence, a Help Center passage or the schema, for five keys phase C had kept open.
 
 The notes went to the parts as leads. The parts recorded only what the run files and pages show, and left the notes' readings out.
 
 **Before the parts, three things the coordinator found:**
-- **The joined phase B files were behind their folders.** The subject's `variants.tsv` lacked the last round's ten rows, and 45 rows differed, because the folders had not been joined after the last round. The gap-closing brief reads the joined files, so they were joined again. Phase C reads the folders, so it wasn't affected.
+- **The joined phase B files were behind their folders.** The subject's [`variants.tsv`](variants.tsv) lacked the last round's ten rows, and 45 rows differed, because the folders had not been joined after the last round. The gap-closing brief reads the joined files, so they were joined again. Phase C reads the folders, so it wasn't affected.
 - **The full check needs the capture runs.** Run without `evidence/product-class/runs/*` as arguments, every web quote reads "not captured", and a quote with an ellipsis becomes an error. Run with them, the subject had no error, and every quote was found.
 - **The search tool's caches are rebuilt per commit:** about six and a half minutes for observed-sh's fetch archives. The coordinator built them before the first part ran.
 
@@ -684,10 +684,10 @@ The notes went to the parts as leads. The parts recorded only what the run files
   - Four rows are new: S02-V-302 under S02-VP-07, S02-V-1121 under S02-VP-62 and S02-V-1122 under S02-VP-86, and S02-V-303, which the coordinator's ruling removed.
   - The subject holds 906 rows. The full check finds no error and nothing unplaced, and every ledger task is recorded.
 - **Three slips of the coordinator's, which the parts worked around:**
-  - **The slices weren't cut again after gap-closing,** so `variants_edit.py` refused every new statement. RD1-S6 and RD3-S11 each cut a copy's slices and wrote through the tool into the real folder, under its lock. The coordinator then cut the real slices again, before RD2-S3 started. The slicer's own instructions say to cut again after anything adds to phase A's files, after the full check has written `kinds.tsv`. The coordinator had skipped that step.
+  - **The slices weren't cut again after gap-closing,** so [`variants_edit.py`](../../../method/variants_edit.py) refused every new statement. RD1-S6 and RD3-S11 each cut a copy's slices and wrote through the tool into the real folder, under its lock. The coordinator then cut the real slices again, before RD2-S3 started. The slicer's own instructions say to cut again after anything adds to phase A's files, after the full check has written [`kinds.tsv`](kinds.tsv). The coordinator had skipped that step.
   - **The task builder dropped a revisit's leads.** It appended only the revisits of rows naming a settled gap. A revisit it didn't append, of a gap row under S02-VP-26, took three statements as its leads, so they had no task (S02-SH-1092, S02-SH-1094, S02-SH-1095). RD2-S3 found them unplaced in its slice and placed them by the brief's last step.
   - **The parts' message pointed to Shopify's `notes.md`,** which the phase B brief forbids, a slip made once before. The parts read only what the brief allows. RD2-S3's message no longer names it.
-- **The coordinator's rulings** are in `b/second-pass.md`:
+- **The coordinator's rulings** are in [`b/second-pass.md`](b/second-pass.md):
   - **S02-V-303 removed.** A form's required fields aren't a check of who checks: S02-VP-05's "new information" is what Shopify's banking partners verify. The two statements joined the seller's row, as the same form's others had.
   - **The Backup Region control's two placements are left as they are,** since neither changes a key.
   - **The other readings stand.**
@@ -718,9 +718,9 @@ After C-R, RD2's and RD3's 247 keys stand as follows.
 ## 13. Salla and Zid: the local agent's captures of 28 October
 
 **What arrived.**
-- **Salla:** observed-sa at `b0bd0b16` holds the runs for H-001 to H-005. H-004 stopped at Salla's review, and H-005 at Salla's gate.
-- **Zid:** a new repository, `other-product-class`, folder `zid/`. It holds a public demo store and a development store, both with Zid's feature flag `must_use_markets_pricing` false, so neither shows Zid's markets screens. It also holds the dashboard's route manifest, page index, strings and code.
-- **Access:** this session's GitHub access couldn't reach the new repository. The founder's local agent pushed it to this repository's branch `evidence/other-product-class`, which the session reads as a detached worktree (`CLAUDE.md`).
+- **Salla:** observed-sa at [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96) holds the runs for H-001 to H-005. H-004 stopped at Salla's review, and H-005 at Salla's gate.
+- **Zid:** a new repository, `other-product-class`, folder [`zid/`](zid). It holds a public demo store and a development store, both with Zid's feature flag `must_use_markets_pricing` false, so neither shows Zid's markets screens. It also holds the dashboard's route manifest, page index, strings and code.
+- **Access:** this session's GitHub access couldn't reach the new repository. The founder's local agent pushed it to this repository's branch `evidence/other-product-class`, which the session reads as a detached worktree ([`CLAUDE.md`](../../../CLAUDE.md)).
 
 **The founder's rule for what remains:** pursue a gap only if closing it could change an S-02 decision and a proportionate route exists. Otherwise leave it open, or close it. [`gap-assessment.tsv`](gap-assessment.tsv) gives each gap's verdict.
 
@@ -757,16 +757,16 @@ After C-R, RD2's and RD3's 247 keys stand as follows.
 
 - **What it changed:** twelve of Zid's gap rows under RD3 now give `the whole store`. Each is a reading of a setting shown once, with no market field, on the two-market store, beside the audited absence. Where gap-closing narrowed a gap, a gap row stands beside the answer.
 - **The full check:** the subject holds 923 rows under 75 points. It finds no error and nothing unplaced, and every quote is found.
-- **The coordinator's rulings** are in `b/second-pass.md`. Two change rows:
+- **The coordinator's rulings** are in [`b/second-pass.md`](b/second-pass.md). Two change rows:
   - **An answer the platform's own assistant generates is a lead, not an answer.** Salla's dashboard assistant answers under the notice "Responses are AI-generated. Verify what matters most."
   - **Salla's default currency gets its row:** the store whose onboarding answered the UAE holds currency AED.
 
 **What the round taught about the tools.** The coordinator fixed each before the next part ran:
-- **The task builder dropped a revisit's leads again,** the slip of section 12. It is now `method/round_tasks.py`. It appends every revisit whose leads have no other task, and dedupes within a round. Run again, it found the 13 Salla statements the round's first list had dropped.
+- **The task builder dropped a revisit's leads again,** the slip of section 12. It is now [`method/round_tasks.py`](../../../method/round_tasks.py). It appends every revisit whose leads have no other task, and dedupes within a round. Run again, it found the 13 Salla statements the round's first list had dropped.
 - **`variants_edit.py add` gave a removed row's id to a new row** (S02-V-303). It now skips every id the ledger, notes or rulings name, and the new row is renumbered S02-V-307.
 - **JSONL was split with Python's `splitlines()`,** which also breaks on U+2028 inside a JSON string, and so dropped records: 13 of Zid's `answers.jsonl` and one Salla structure, of 2,531 held JSONL files. The search, run and quote tools now split on newlines alone, so their line numbers are the files' own.
 - **Zid's fetch archives were outside the search.** `corpus_search.py zid` now reads them, so the dashboard's code is searched.
-- **The dashboard's strings had no kind.** Their structure names its source in another field. `source_kinds.py` now reads it, so they are `shipped`.
+- **The dashboard's strings had no kind.** Their structure names its source in another field. [`source_kinds.py`](../../../method/source_kinds.py) now reads it, so they are `shipped`.
 - **The slices were cut again while parts ran,** to carry those kinds. Each file was replaced whole and at once, so a part read either the old file or the new one.
 - **`xwords` added duplicates.** It no longer does.
 
@@ -809,13 +809,13 @@ Phase C is complete for all three root decisions, and the full check finds no er
   - 4.2 GB of obsolete scratch copies and search caches for old commits were deleted, so the disk is at 76% of the allowance, from 86%.
 - **The lesson:** commit a running part's rows when its neighbour finishes, and keep scratch copies of the subject short-lived. The full check copies the subject each time it runs.
 
-**RD1's calls worth the review's eye,** all in `c/RD1/notes-c.md`:
+**RD1's calls worth the review's eye,** all in [`c/RD1/notes-c.md`](c/RD1/notes-c.md):
 - S02-VP-13's `every store` as a named rule (the Saudi Central Bank's authority);
 - S02-VP-19's `every store` as business model;
 - the WooPayments account country keyed as `the store's country` throughout;
 - test 2's "particular law" counted only where a regulator and its rule are named.
 
-**What comes next changed order.** The register is drafted first (`briefs/D-register.md`), so that the Yemen row and the scenario walk test a handful of decisions, not 142 founder items. Agents draft steps 2 to 4, and the coordinator checks each (`frame.md`, "How it runs").
+**What comes next changed order.** The register is drafted first ([`briefs/D-register.md`](briefs/D-register.md)), so that the Yemen row and the scenario walk test a handful of decisions, not 142 founder items. Agents draft steps 2 to 4, and the coordinator checks each ([`frame.md`](frame.md), "How it runs").
 
 ## 15. S-02's end: the register, the Yemen row, the scenario walk, designs beyond the references, and the review (29 October)
 
@@ -854,27 +854,27 @@ The founder was asleep, and nothing was decided for them. Each step was drafted 
 
 **Lessons:**
 1. **The register's checks pass while its claims fail.**
-   - `register_items.py` and `check_register.py` were clean at every pass.
+   - [`register_items.py`](../../../method/register_items.py) and [`check_register.py`](../../../method/check_register.py) were clean at every pass.
    - The walk and the review found what they can't see: claims that contradict each other or the evidence. So the tests come after the checks, never in their place.
 2. **A fix can bring its own error.** The second pass called gap 3 met. It read S02-SH-568 without S02-SH-104, and took S02-SA-302, an order field, for a rate per market. Only the review after the fixes caught it. So the review runs after the fixes, and re-checks them.
 3. **The coordinator's own lead was wrong.**
    - The message to REG-1 said no reference keys a seller's rule below the country. The coordinator's search had read only the statements' identifiers, not their text.
    - REG-1 was asked to verify it, and found Shopify's and WooCommerce's tax keys by province and state (S02-SH-513, S02-SH-931, S02-WC-118).
    - A coordinator's lead to an agent is a lead to verify, like the local agent's notes.
-4. **Designs beyond the references change recommendations.** PLAN.md section 6 asks for them where a recommendation goes past the references. Read late here, they turned two recommendations from building room now to keeping it. From the next subject on, the register's brief has them read before a recommendation that goes past the references is drafted.
+4. **Designs beyond the references change recommendations.** [PLAN.md](../../../PLAN.md#6-the-rules-this-plan-adopts) section 6 asks for them where a recommendation goes past the references. Read late here, they turned two recommendations from building room now to keeping it. From the next subject on, the register's brief has them read before a recommendation that goes past the references is drafted.
 5. **Resuming an agent for a later pass is cheap,** about 1.5 to 5 million for each pass on average. Each pass is a short message naming the rows that changed.
 6. **Brief and tool fixes:**
    - the briefs' `--print RD` usage was wrong, and is now `--print RD1` (D, F, G);
-   - two checkers were added, `check_yemen_row.py` and `check_scenario_walk.py`, whose first versions were too strict for rows that need nothing in particular and for a constraint on two root decisions.
+   - two checkers were added, [`check_yemen_row.py`](../../../method/check_yemen_row.py) and [`check_scenario_walk.py`](../../../method/check_scenario_walk.py), whose first versions were too strict for rows that need nothing in particular and for a constraint on two root decisions.
 7. **No restart overnight.** None from 23:47 UTC on 28 October to about 03:00 UTC on 29 October, while the main session kept working and a check-in was always set. The two restarts of 28 October both came while it was idle. That is consistent with idleness playing a part, but it isn't proof.
 
 ## 16. BigCommerce and WooCommerce: the local agent's captures of 29 October
 
-**What arrived, at 05:00 UTC.** The founder's local agent pushed two stores of our own to this repository's branch `evidence/other-product-class` (at `3f2438f3`):
+**What arrived, at 05:00 UTC.** The founder's local agent pushed two stores of our own to this repository's branch `evidence/other-product-class` (at [`3f2438f3`](https://github.com/Hamza-ye/other-product-class/commit/3f2438f357e99696a23a3684f34add4e0be15027)):
 - **BigCommerce:** a free trial store, `w5pamplexj`, with online payments off and one storefront, made only through the Yemeni network after a VPN was refused;
 - **WooCommerce:** a test store run on the agent's machine, with WooPayments short of an account at a human check.
 
-`method/corpus_search.py` now reads both: the runs' step text and answers, BigCommerce's standard formats, the test store's options table, and their fetch archives.
+[`method/corpus_search.py`](../../../method/corpus_search.py) now reads both: the runs' step text and answers, BigCommerce's standard formats, the test store's options table, and their fetch archives.
 
 **What ran:**
 
@@ -911,12 +911,12 @@ The founder was asleep, and nothing was decided for them. Each step was drafted 
    - All three restarts came while the main session was idle. None came during the night's long stretch of work, when the session stayed busy and a check-in was always set.
    - So a check-in is armed whenever agents run.
 2. **Two gaps in the tools.**
-   - `method/quote_check.py` can't read a file inside a zip within a fetch archive, so WooPayments' code was read but not recorded as statements. Its lines are in `woocommerce/notes.md`.
-   - `corpus_search.py` doesn't read the test store's `wordpress.sql`.
+   - [`method/quote_check.py`](../../../method/quote_check.py) can't read a file inside a zip within a fetch archive, so WooPayments' code was read but not recorded as statements. Its lines are in [`woocommerce/notes.md`](woocommerce/notes.md).
+   - [`corpus_search.py`](../../../method/corpus_search.py) doesn't read the test store's `wordpress.sql`.
    - Neither gap stopped a decision. Each is fixed when a subject needs that evidence.
-3. **The pipeline for late evidence ran end to end in under two hours:** gap-closing, `round_tasks.py`, phase B, `refresh`, phase C, and the register's bookkeeping.
+3. **The pipeline for late evidence ran end to end in under two hours:** gap-closing, [`round_tasks.py`](../../../method/round_tasks.py), phase B, `refresh`, phase C, and the register's bookkeeping.
 
-**Later the same morning: WooPayments with an account (10:45 to 11:15 UTC).** The founder's local agent pushed test and live WooPayments accounts, other-product-class at `0d79b794`, with notes that are leads, not evidence. Only what a change of country does once an account exists could change a decision: S02-D2 cites S02-WC-182 as a confirmed fact.
+**Later the same morning: WooPayments with an account (10:45 to 11:15 UTC).** The founder's local agent pushed test and live WooPayments accounts, other-product-class at [`0d79b794`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4), with notes that are leads, not evidence. Only what a change of country does once an account exists could change a decision: S02-D2 cites S02-WC-182 as a confirmed fact.
 
 | Part | What | Requests | Millions |
 | --- | --- | --- | --- |

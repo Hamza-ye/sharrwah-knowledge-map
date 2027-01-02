@@ -1,4 +1,4 @@
-# DR-CNT-1, the custom field: its definition and its value (part CNT, run sheet `DR-run-cnt.md`)
+# DR-CNT-1, the custom field: its definition and its value (part CNT, run sheet [`DR-run-cnt.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cnt.md))
 
 A grouping: each platform's records stay apart, joined only on a basis. Rows: DR-CNT-1 (record), DRF-CNT-1 to DRF-CNT-9, DRF-CNT-16 to DRF-CNT-19, DRS-CNT-1 to DRS-CNT-3, DRE-CNT-1 to DRE-CNT-6, DRT-CNT-1 to DRT-CNT-3, DRR-CNT-1 to DRR-CNT-9, DRA-CNT-1 to DRA-CNT-4, DRA-CNT-10 to DRA-CNT-12, DRQ-CNT-1. The part's other record is DR-CNT-2 (the custom record type).
 
@@ -6,8 +6,8 @@ A grouping: each platform's records stay apart, joined only on a basis. Rows: DR
 
 - Shopify: `Metafield`, `MetafieldDefinition` and, one hop away, `HasMetafields`, `MetafieldAccess`, `MetafieldCapabilities`, `MetafieldDefinitionValidation`, `MetafieldDefinitionValidationStatus`, `MetafieldOwnerType`, `MetafieldReference`, `StandardMetafieldDefinitionTemplate`; the topics `metafield_definitions/create`, `/update`, `/delete` (`cli-webhook-topics`), and `WebhookSubscriptionTopic` for the absences of DRE-CNT-4 to DRE-CNT-6. Read at their keys in the admin schema, as relation targets of `MetafieldAccess` and `MetafieldCapabilities`: `MetafieldAdminAccess` (its values, DRA-CNT-2, DRA-CNT-3) and `MetafieldCapabilityCartToOrderCopyable` (DRT-CNT-3); `MetafieldStorefrontAccess` and `MetafieldCustomerAccountAccess` are named through DRF-CNT-8's fields.
 - Salla: `GET api.salla.dev/admin/v2/metadata/` and `.../metadata/{id}` (a custom-field group, run 20261008T154940Z-journey-custom-fields-demo), `POST .../metadata/` (refused, 422), `GET .../metadata/values/order/{id}` and `.../values/product/{id}` (empty in every run held).
-- Zid: the product's `ProductMetaFieldObject` and `ProductItemObject.metafields` (`extract/zid.tsv`, page 056; held only inside the product pages, as the run sheet says), and the store profile's `is_metafields_enabled` (page 027). `GET hermod.zid.sa/v1/managers/metafields/` (an empty list) is left at its key.
-- WooCommerce: `meta_data` of `WC_REST_Products_Controller`, `WC_REST_Product_Variations_Controller` and `WC_REST_Orders_Controller` (`extract/woocommerce.tsv`); the customer's is DRF-CUS-30's.
+- Zid: the product's `ProductMetaFieldObject` and `ProductItemObject.metafields` ([`extract/zid.tsv`](../../extract/zid.tsv), page 056; held only inside the product pages, as the run sheet says), and the store profile's `is_metafields_enabled` (page 027). `GET hermod.zid.sa/v1/managers/metafields/` (an empty list) is left at its key.
+- WooCommerce: `meta_data` of `WC_REST_Products_Controller`, `WC_REST_Product_Variations_Controller` and `WC_REST_Orders_Controller` ([`extract/woocommerce.tsv`](../../extract/woocommerce.tsv)); the customer's is DRF-CUS-30's.
 - BigCommerce: the store metafields page (044, BC-S-0276) and guide (BC-S-0277, `20261012T0426Z-q1-bigcommerce-sources-2` item 008); held page lines read at their keys, since its guide pages can't be selected: the catalog overview (003 L261, L286), the store metafields guide's limit and example (008 L13, L53), carts (021 L9), locations (066 L46, L48, L91), the carrier guide (084 L532, L536 to L538) and the webhook events page (088 L491 to L493, L598).
 
 ## cap_ids (a reading)
@@ -18,7 +18,7 @@ A grouping: each platform's records stay apart, joined only on a basis. Rows: DR
 
 - Class items Shopify alone holds: 19 (DRF-CNT-3, DRF-CNT-8, DRF-CNT-9, DRF-CNT-17, DRS-CNT-1 to DRS-CNT-3, DRE-CNT-1 to DRE-CNT-3, DRT-CNT-2, DRT-CNT-3, DRR-CNT-3, DRR-CNT-4, DRR-CNT-5, DRR-CNT-7, DRA-CNT-2, DRA-CNT-3, DRA-CNT-12; after the corrections below). DRE-CNT-1 to DRE-CNT-3 hold Salla and Zid as absent from their event lists.
 - Extract rows: the part's extract has 258 rows (Shopify 202, Salla 47, Zid 8, BigCommerce 1); 77 are cited across DR-CNT-1 and DR-CNT-2 (Shopify 66, Salla 11) and 181 stay at their keys. Most of those left: `Translation` and its members, `Metafield.compareDigest`, `createdAt`, `updatedAt`, `legacyResourceId`, `sizeInBytes`, `translatable`, `translations`, `description` (deprecated); `MetafieldDefinition.name`, `description`, `pinnedPosition`, `metafieldsCount`, `useAsCollectionCondition`, `constraints` and `MetafieldDefinitionConstraints`; `MetafieldDefinitionType`'s category, supported validations and migrations; the capabilities `adminFilterable`, `analyticsQueryable`, `smartCollectionCondition`; the 26 `MetafieldOwnerType` values (named through DRF-CNT-2, cited at the enum); `StandardMetafieldDefinitionTemplate`'s members; Salla's answers' envelopes, translations, `icon`, `sort`, `visible`, `owner` (`salla_metadata`), `scopes` (`dashboard`), `conditions.groups` and the merchant persona's refusal message (`$.data.message`); Zid's answer envelope; BigCommerce's 044 heading (its statement BC-S-0276 is cited instead).
-- Zid's `ProductVariantObject.metafields` (same page) has no description of its own, so it is not in DRF-CNT-1's `declared meaning` cell; it is held at its key in `extract/zid.tsv` (`GET /v1/products/ ProductVariantObject.metafields`).
+- Zid's `ProductVariantObject.metafields` (same page) has no description of its own, so it is not in DRF-CNT-1's `declared meaning` cell; it is held at its key in [`extract/zid.tsv`](../../extract/zid.tsv) (`GET /v1/products/ ProductVariantObject.metafields`).
 
 ## Readings, for the review
 
@@ -41,7 +41,7 @@ A grouping: each platform's records stay apart, joined only on a basis. Rows: DR
 
 ## Where "not stated" was written, after a search
 
-Searched: the part's extract, `extract/zid.tsv` and `extract/woocommerce.tsv` for `metafield`, `meta_data` and `custom_field`; the skeletons of all five platforms (no Salla, WooCommerce or BigCommerce rows on it); the 85 statements; BigCommerce's held pages for `metafield`.
+Searched: the part's extract, [`extract/zid.tsv`](../../extract/zid.tsv) and [`extract/woocommerce.tsv`](../../extract/woocommerce.tsv) for `metafield`, `meta_data` and `custom_field`; the skeletons of all five platforms (no Salla, WooCommerce or BigCommerce rows on it); the 85 statements; BigCommerce's held pages for `metafield`.
 - A definition, and the value's link to one: WooCommerce (its custom fields are keys and values only; the product custom fields controller "allows you to view the custom field names", WC-S-0675, has no cite key and its schema reader gives no row: the selection's gap), Zid (name, slug and data type sit beside the value), BigCommerce (namespace, key and permission set on each metafield). Salla's values are empty, so how a value names its field is not stated.
 - The value's shape: Salla (DRF-CNT-5). BigCommerce's value is a string in its store metafield example (DRF-CNT-5); its type is not stated (DRF-CNT-17: its guide pages can't be selected and its API reference pages for metafields are not held).
 - Who reads or writes: Salla and Zid values (only the permissions, STO's, and Zid's route to create one, DRA-CNT-1); WooCommerce (its REST capabilities are STO's). Who reads through Shopify's Storefront and Customer Account APIs is not named beyond the APIs (DRF-CNT-8).
@@ -77,7 +77,7 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+From the independent review ([`review/cnt-mkt-chn.tsv`](../../review/cnt-mkt-chn.tsv)); each finding's outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
 - **A definition's items apart from a value's.** Shopify keeps the definition and the value as records with their own ids, so each has rows of its own:
   - the key: DRF-CNT-4 is now the definition's (Shopify `MetafieldDefinition.namespace` and `.key`; Salla's group field id; Zid's slug, held on the product's metafield with its value), and DRF-CNT-16 the value's (Shopify `Metafield.namespace` and `.key`; WooCommerce's meta key; BigCommerce's namespace and key, page 008 L50 and L51);
@@ -98,13 +98,13 @@ From the independent review (`review/cnt-mkt-chn.tsv`); each finding's outcome i
 
 BigCommerce's order metafield topics, which the corrections named as in no event row, are added to BigCommerce's cells of the value events, each at its own line of the webhooks page: `store/order/metafield/created` to DRE-CNT-4 (088 L598), `/updated` to DRE-CNT-5 (L599), `/deleted` to DRE-CNT-6 (L600). DRA-CNT-10 and DRA-CNT-11 cite L598 for who creates an order's value; these rows cite it for the event.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **BigCommerce's order metafields.** Page 030 L9 states "manage order-level metafields". DRF-ORD-18 cites the same line for "Retrieve order transactions" (the order's transactions), not for metafields, so BigCommerce's order-level custom fields are written in no field row. The cause is the merge's key test: a key is the file, the line and its sha256, so two items on one line cannot both be cited in fields. Who creates an order metafield is held (DRA-CNT-10, DRA-CNT-11, from the webhook statement); the order as an owner of custom fields is not, at BigCommerce. Reported to the coordinator as a tool limit: two items on one line need distinct keys (a character range, for example).
 
 ## Shopify's not-held cells read again (part 13 of the not-held reading)
 
-Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run13.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part13.tsv`. Every basis and `meanings` below is a reading, for the review.
+Each row's outcome, steps and note are in [`studies/class-model/domain/review/shopify-not-held-run13.tsv`](../../review/shopify-not-held-run13.tsv); where each row left `not held` was looked for, in [`studies/class-model/domain/review/not-held-reads-part13.tsv`](../../review/not-held-reads-part13.tsv). Every basis and `meanings` below is a reading, for the review.
 
 - **Held as itself:** DRF-CNT-19 (app-owned metafield definitions are created by an app, the owner being the definition's app: `role: shopify, bigcommerce`, `differ`).
 - **Not held:** DRA-CNT-4, DRR-CNT-1, DRR-CNT-6, DRR-CNT-8, DRT-CNT-1.

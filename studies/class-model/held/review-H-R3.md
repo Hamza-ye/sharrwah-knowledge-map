@@ -1,20 +1,20 @@
 # Review of the held pass's dry run, part R3: BC-1, lines 97 to 176
 
-**What this is.** Part R3 of the review (`studies/class-model/briefs/H-review.md` at `2316f3ab`). It covers lines 97 to 176 of `held/bigcommerce/placements-BC-1.tsv` at `ff50bbee`, which are BC-1's entries 82 to 147:
+**What this is.** Part R3 of the review ([`studies/class-model/briefs/H-review.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/2316f3abe95a60d481ca16ea7d6e309ec4d87b43/studies/class-model/briefs/H-review.md) at [`2316f3ab`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/2316f3abe95a60d481ca16ea7d6e309ec4d87b43)). It covers lines 97 to 176 of [`held/bigcommerce/placements-BC-1.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/ff50bbee922f365e346f41836e17ffc520dd9cea/studies/class-model/held/bigcommerce/placements-BC-1.tsv) at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea), which are BC-1's entries 82 to 147:
 - plan-comparison, lines 97 to 123;
 - settings-list, lines 124 to 168;
 - tax-services, lines 169 to 176.
 
-The rows are in `review-H-R3.tsv`: 84 rows on 80 lines.
+The rows are in [`review-H-R3.tsv`](review-H-R3.tsv): 84 rows on 80 lines.
 
 **What was read, and at which commit:**
-- H-held.md and `held/selection.tsv` at `dc1e6414`.
-- The model at `13205959`. The merged files are unchanged since then; `class_slice.py` changed only in how it reads held items.
-- other-product-class at `0d79b794f` (`opc` below), through its README, then `bigcommerce/README.md`, `GAPS.md`, `structures/REGISTER.tsv` and `index/`.
+- [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md) and [`held/selection.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc1e6414a063d83d0286c29636c85fe2e88333f6/studies/class-model/held/selection.tsv) at [`dc1e6414`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/dc1e6414a063d83d0286c29636c85fe2e88333f6).
+- The model at [`13205959`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/13205959d30512fb615aee445d551ce1b8be0670). The merged files are unchanged since then; [`class_slice.py`](../../../method/class_slice.py) changed only in how it reads held items.
+- other-product-class at [`0d79b794f`](https://github.com/Hamza-ye/other-product-class/commit/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4) (`opc` below), through its README, then [`bigcommerce/README.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/README.md), [`GAPS.md`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/GAPS.md), [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/REGISTER.tsv) and [`index/`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/index).
 - Each structure's `meta.json`, its `source.*` or `held_as`/`answer` file, and the run steps that the notes and readings cite.
-- The leads as `show --candidates` prints them at `0018e2bc`.
+- The leads as `show --candidates` prints them at [`0018e2bc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/0018e2bcba6fdce396f3f44a91cb5fbf2a1ad677).
 
-BigCommerce's entries and selection rows are the same at `ff50bbee` and at HEAD.
+BigCommerce's entries and selection rows are the same at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea) and at HEAD.
 
 **How to read the rows:**
 - Every `why` is a reading unless it says it is a fact. A fact is cited at its file and line in `opc`, or by the model's key.
@@ -93,13 +93,13 @@ A reading: the misses gather in settings-list, whose one-line descriptions need 
   - the channels' venues (line 103).
 
   It leaves the wallets out (line 99), which CM-PAY-012's cell makes fillers from the same kind of line.
-- **What the row leaves unsaid, the run says.** The surcharge rate (line 116) is the platform's fee. This is a fact: the Core checkout states "Payment method platform fee: This plan includes a 2% platform fee on order GMV processed through non-preferred payment methods" (`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt:26`, also in `index/runs.tsv`'s note for the run).
+- **What the row leaves unsaid, the run says.** The surcharge rate (line 116) is the platform's fee. This is a fact: the Core checkout states "Payment method platform fee: This plan includes a 2% platform fee on order GMV processed through non-preferred payment methods" ([`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt:26`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/012.text.txt#L26), also in [`index/runs.tsv`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/index/runs.tsv)'s note for the run).
 
 ### BC-1's settings sections (lines 124 to 168)
 
 **The rule, by B-extent.** Each section the Settings list names, with its own title and address, is an admin section ("What a place of its own is"). It is `core` where its words name the platform's own feature. Where a capability already holds its thing, it is that capability's evidence, not `new`.
 
-**Every section's own address checks out.** This is a fact, for all 40 sections. Each item carries the next section's address, item 40 carries none, and the source holds each section's own (`opc:bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml`, lines 7 to 227). Every address in the batch's readings is the section's own.
+**Every section's own address checks out.** This is a fact, for all 40 sections. Each item carries the next section's address, item 40 carries none, and the source holds each section's own ([`opc:bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T012951Z-store-settings-en/steps/002.frame-0.aria.yaml), lines 7 to 227). Every address in the batch's readings is the section's own.
 
 **What the review found:**
 - **The platform's own place for third parties' services.**
@@ -154,11 +154,11 @@ The entries carry no label of the store's default country (`labels` is `.`). H-h
 
 **CM-CHN-007's storefronts (line 101): the difference holds; its explanation fails.**
 - The facts:
-  - the table states 4, 5, 8 and 15 storefronts, at $30, $50, $100 and $100 (`opc:bigcommerce/structures/plan-comparison/items.jsonl:2-3`);
+  - the table states 4, 5, 8 and 15 storefronts, at $30, $50, $100 and $100 ([`opc:bigcommerce/structures/plan-comparison/items.jsonl:2-3`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/structures/plan-comparison/items.jsonl#L2-L3));
   - BC-S-0228 states "Add storefront $30/mo (max. 3) Add storefront $50/mo (max. 5) Add storefront $100/mo (max. 8) Contact Sales".
 - They differ on Core (4 against 3) and on Performance (15 at $100, against Contact Sales). They agree on Growth (5) and Scale (8).
 - So the notes' "one counts the first storefront and the other doesn't" fails: it would make every plan differ by one.
-- A reading: these are two surfaces read at different times. BC-S-0228 is the concern map's, finished on 12 October (H-held.md). This one is the control panel's, on 29 October. Neither states a change.
+- A reading: these are two surfaces read at different times. BC-S-0228 is the concern map's, finished on 12 October ([H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md)). This one is the control panel's, on 29 October. Neither states a change.
 - B-extent's practice settles what to do: keep each as stated, each with its source, as CM-INV-005's cell does ("the qualities keep each as stated").
 
 **CM-INV-005's limit (line 120): holds.** These are facts:
@@ -187,7 +187,7 @@ Keep both.
 - Entry 98: "Sell and fulfill orders ... including in-store pick up and curbside". `core`, line 121.
 - B-extent's `core` is "a plan line that includes it". Whether a tooltip's "or even" includes a thing is for the coordinator. CM-LOY-004's BigCommerce cell, none-held, turns held either way, and `core` only if ruled so.
 
-## Fixes to H-held.md, each in words to paste, with its lines and the checker test
+## Fixes to [H-held.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/H-held.md), each in words to paste, with its lines and the checker test
 
 **F1, rule 4: restore B-extent's own clauses.** Within B-extent. Lines 132 and 153.
 
@@ -234,7 +234,7 @@ Rule 1 names only the item and its source, so none of them is allowed as written
 - **Test T6** (new): flag a `new` line whose capability, named in the notes as its parent, is among the entry's leads.
 
 **F7, the selection and the build, for plan-comparison.** Within B-extent. No line; "What the batch never placed" below.
-- The `meta:` rule (`0018e2bc`) applied to BigCommerce's `prices_above_the_table`.
+- The `meta:` rule ([`0018e2bc`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/0018e2bcba6fdce396f3f44a91cb5fbf2a1ad677)) applied to BigCommerce's `prices_above_the_table`.
 - The plan page's billing toggle and GST line, which neither the items nor `meta.json` hold. That is the evidence repository's extraction, read-only here; the held pass can read step 4's text as the structure's `held_as`.
 
 **F8, the build, for tax-services.** Within B-extent. Lines 169 to 176.
@@ -250,16 +250,16 @@ Rule 1 names only the item and its source, so none of them is allowed as written
 
 **plan-comparison.** The items match `source.html` row for row; that is a fact. The page the table was cut from, step 4 (`held_as`), and `meta.json` state more, and no entry holds any of it:
 
-| Thing | Where (`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.text.txt`) | Would change | Left out by |
+| Thing | Where ([`opc:bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.text.txt`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.text.txt)) | Would change | Left out by |
 | --- | --- | --- | --- |
 | **Prices:** Core $39 monthly or $29/mo billed annually, Growth $105/$79, Scale $399/$299, Performance by quote | 15 to 37; `meta.json` `prices_above_the_table` | CM-PLN-001's reading: "no statement gives the plans' prices, and no plan page of the control panel is held" goes. The cell stays `core`; a price-per-plan quality, as the model records GMV caps | the build (the `meta:` rule is Zid's only); the extractor kept them in `meta.json`, not in the items |
 | **Billing period:** "Annual (Save 25%)" and "Monthly"; "Billed Annually" on each plan; "All prices in US Dollars. Billed annually." | 13-14; 18, 24, 30, 35; 38 (the last in `meta.json`) | **CM-PLN-002, a count:** its BigCommerce cell is none-held, searched "monthly; annual; annually; renewal; …", and would gain `core` | the extractor ("Annual (Save 25%)" is in neither items nor meta) and the build |
-| **GST:** "All prices shown in US Dollars. Purchases in Australia will be assessed GST." | 65 (`004.aria.yaml:257`) | CM-PLN-007's reading: "No tax on BigCommerce's own fees or rate is named (searched: VAT; GST; …)" goes. The cell stays `core` (from S-02's statements); scope Australia; GST possibly a filler | the extractor and the selection (the table only) |
+| **GST:** "All prices shown in US Dollars. Purchases in Australia will be assessed GST." | 65 ([`004.aria.yaml:257`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.aria.yaml#L257)) | CM-PLN-007's reading: "No tax on BigCommerce's own fees or rate is named (searched: VAT; GST; …)" goes. The cell stays `core` (from S-02's statements); scope Australia; GST possibly a filler | the extractor and the selection (the table only) |
 | **Performance by quote:** "Contact sales or call 1-855-884-6731 for custom pricing"; "Performance? Call 1-855-884-6731, UK: +0808-1893323 for pricing tailored to your business" | 34; 64 | CM-PLN-001, column | as prices |
 | **"Current plan: Free Trial"** | 11 | none: one store's state, out by H-held; it shows a trial plan exists (CM-PLN-001) | the extractor |
-| **The plans' taglines and "MOST POPULAR"** | 19, 25, 31, 36; `004.aria.yaml:44` | none (shows, or a UI string) | the extractor |
+| **The plans' taglines and "MOST POPULAR"** | 19, 25, 31, 36; [`004.aria.yaml:44`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T015915Z-plan-upgrade-en/steps/004.aria.yaml#L44) | none (shows, or a UI string) | the extractor |
 
-Beyond the structure, the same run's checkout steps (12 to 113) hold the platform fee disclosure and the Taxes by billing address in 15 places. No structure holds them (`structures/REGISTER.tsv` lists none). They bear on CM-PLN-003 and CM-PLN-007, both already `core`.
+Beyond the structure, the same run's checkout steps (12 to 113) hold the platform fee disclosure and the Taxes by billing address in 15 places. No structure holds them ([`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/REGISTER.tsv) lists none). They bear on CM-PLN-003 and CM-PLN-007, both already `core`.
 
 **settings-list.** The items and the source agree on all 40 sections, their groups, positions and descriptions; that is a fact. Two things are in no entry:
 - **Each section's own address.** The selection drops it (`drop:address`), as the items carry the next section's. The extractor's pairing left it out, and the selection's rule took it away. The agents took every address from the source, so the lines lose nothing.
@@ -322,7 +322,7 @@ Neither changes a cell.
   - The 10 icons in the feature cells are tooltip icons (`ic-info-outline`), not marks.
 
 **The notes' problems that bear on these lines:**
-- **The leads' first-letter bug** is fixed at `ff50bbee`. No lead of entries 82 to 147 now rests on a broken word.
+- **The leads' first-letter bug** is fixed at [`ff50bbee`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/ff50bbee922f365e346f41836e17ffc520dd9cea). No lead of entries 82 to 147 now rests on a broken word.
 - **Two other faults of the leads remain:**
   - 10 of the 19 plan entries lead to CM-PLN-001 "by performance", the plan column's name, not the entry's words. Only for entry 99 is it the right capability.
   - No tax entry has a CM-TAX lead.

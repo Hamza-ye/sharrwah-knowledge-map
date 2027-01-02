@@ -4,14 +4,14 @@ A grouping: each platform's subscription record stays apart, joined only on a ba
 
 ## Identifiers used
 
-From `select/ext.tsv`, part EXT-B:
-- Shopify: `admin-graphql-schema/2026-10:WebhookSubscription` (hop 1), `webhook-subscription-answers/demo-fake-dev-store@2026-11-02` (the create, create-after-scopes and delete answers).
+From [`select/ext.tsv`](../../select/ext.tsv), part EXT-B:
+- Shopify: `admin-graphql-schema/2026-10:WebhookSubscription` (hop 1), [`webhook-subscription-answers/demo-fake-dev-store@2026-11-02`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/webhook-subscription-answers/demo-fake-dev-store@2026-11-02) (the create, create-after-scopes and delete answers).
 - Salla: `POST /webhooks/subscribe`, `GET /webhooks`, `PUT /webhooks/{id}`, `DELETE /webhooks/unsubscribe`, `GET /webhooks/events` (read, not cited); the answers `GET api.salla.dev/admin/v2/webhooks`, `POST` and `GET api.salla.dev/partners/v1/api/app/{id}/webhooks`, `.../webhooks/secret-regenerate`; the delivery `app.installed` (for the delivery's envelope).
 - Zid: 014 (Create Webhook), 022 (Delete Webhook By subscriber), 032 (Health Summary), 055 (Recover Broken Webhooks), and the page `webhook-health-tracking` (069).
 - WooCommerce: `WC_REST_Webhooks_Controller`, the table `wc_webhooks`, and `wc_get_webhook_statuses`.
 - BigCommerce: the page `rest/integrations/webhooks.md` (061).
 
-Beyond the extract (step 6, a source through a row's key): WooCommerce's `includes/class-wc-webhook.php`, the file DRQ-EXT-8 (DR-EXT-1) cites, for `WC_Webhook::deliver`, `WC_Webhook::failed_delivery` and `WC_Webhook::get_status` (DRS-EXT-7, DRS-EXT-8, DRE-EXT-21, DRQ-EXT-15 to DRQ-EXT-17); `includes/rest-api/Server.php` L84 and `includes/admin/settings/class-wc-settings-advanced.php` L59, the lines statements WC-S-0080 and WC-S-0025 cite, re-keyed as code items (the check reads every release key as code).
+Beyond the extract (step 6, a source through a row's key): WooCommerce's [`includes/class-wc-webhook.php`](../../../../../evidence/product-class/woocommerce-11.2.1/files/includes/class-wc-webhook.php), the file DRQ-EXT-8 (DR-EXT-1) cites, for `WC_Webhook::deliver`, `WC_Webhook::failed_delivery` and `WC_Webhook::get_status` (DRS-EXT-7, DRS-EXT-8, DRE-EXT-21, DRQ-EXT-15 to DRQ-EXT-17); [`includes/rest-api/Server.php`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/evidence/product-class/woocommerce-11.2.1/files/includes/rest-api/Server.php#L84) L84 and [`includes/admin/settings/class-wc-settings-advanced.php`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dc5df8eaa8a54917e839de8d0c07c3089e17b1b1/evidence/product-class/woocommerce-11.2.1/files/includes/admin/settings/class-wc-settings-advanced.php#L59) L59, the lines statements WC-S-0080 and WC-S-0025 cite, re-keyed as code items (the check reads every release key as code).
 
 Statements cited: SH-S-0685, SH-S-0690, SH-S-0691, SH-S-0697, SH-S-1197, SH-S-1203, SH-S-1356, SH-S-6111, SH-S-7142, SH-S-7256; SA-S-0207, SA-S-0208, SA-S-3078, SA-E-f3a4f1c6; ZD-S-0880, ZD-S-0881; WC-S-0885; BC-S-0317, BC-S-0320, BC-S-0321, BC-S-0323. Their counts, with DR-EXT-5's, are in DR-EXT-5's notes.
 
@@ -88,13 +88,13 @@ None.
 
 ## Corrections after review
 
-As `review/sto-ext-corrections.tsv` lists them:
+As [`review/sto-ext-corrections.tsv`](../../review/sto-ext-corrections.tsv) lists them:
 - DRF-EXT-16 now holds Salla's `Webhook.headers` and `Webhook.headers.Authorization` (the subscribe operation's own headers, "Details included in webhook requests, such as authentication and content metadata"), part of how a delivery is verified.
 - Question 1 no longer answers Shopify's delivery format, which no row holds.
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-EXT-18: WooCommerce `webhook_filter`, absent from the webhooks controller; no `src/` controller holds webhooks. Established to varies.
 - DRS-EXT-6 and DRS-EXT-8: Shopify `WebhookSubscription.status`, absent (WebhookSubscription has no status); DRS-EXT-8: Salla `deactivated`, absent from the webhook operations. Both established to varies.

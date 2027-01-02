@@ -1,10 +1,10 @@
 # F-amend: capabilities made from the held pass
 
-Written by the agent of `briefs/M-amend.md`, 31 October 2026, from the coordinator's decisions in `held/new.tsv` (N14, N15) and the facts, places and proposed definitions in `held/new-proposals.tsv` and `.md`. The part holds two capabilities and their ten cells. No concern lands here: the capabilities come from the held pass, not from the concern map. It has every file `E-amend` has; `derived.tsv` and `derived-qualities.tsv` are the checker's.
+Written by the agent of [`briefs/M-amend.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/M-amend.md), 31 October 2026, from the coordinator's decisions in [`held/new.tsv`](../../held/new.tsv) (N14, N15) and the facts, places and proposed definitions in [`held/new-proposals.tsv`](../../held/new-proposals.tsv) and `.md`. The part holds two capabilities and their ten cells. No concern lands here: the capabilities come from the held pass, not from the concern map. It has every file `E-amend` has; [`derived.tsv`](derived.tsv) and [`derived-qualities.tsv`](derived-qualities.tsv) are the checker's.
 
 ## The held pass's new capabilities (31 October)
 
-**How the cells were made.** As in `C-amend`: each capability's terms were searched over the five platforms' statements in one run of `class_slice.py search`, in English and, for Salla and Zid, in Arabic. Every hit was read, and each cell's reading names its hits by key. `searched` is a plain `;`-separated list, so that the checker re-runs every term. A term read only in domain F's concerns ('transfer', 'نقل', 'تحويل', WooCommerce's 'updates') says so in brackets. All ten cells are `none-held`: no platform's concern-map statement holds either thing. The held pass names both, Shopify's App versions in sixteen lines and Salla's Transfer Requests in ten. `held_amend.py` adds those lines later, as each of those two cells' readings says.
+**How the cells were made.** As in `C-amend`: each capability's terms were searched over the five platforms' statements in one run of `class_slice.py search`, in English and, for Salla and Zid, in Arabic. Every hit was read, and each cell's reading names its hits by key. `searched` is a plain `;`-separated list, so that the checker re-runs every term. A term read only in domain F's concerns ('transfer', 'نقل', 'تحويل', WooCommerce's 'updates') says so in brackets. All ten cells are `none-held`: no platform's concern-map statement holds either thing. The held pass names both, Shopify's App versions in sixteen lines and Salla's Transfer Requests in ten. [`held_amend.py`](../../../../method/held_amend.py) adds those lines later, as each of those two cells' readings says.
 
 **CM-APP-013, App versions** (N14; parent CM-APP-001).
 - **Places of its own:** the Dev Dashboard's item Versions on an app's page (observed-sh@3cae5171c:structures/shopify/dev-dashboard-nav/app-431413264385/items.jsonl line 9, SH-23:46), and the Partner Dashboard's route /:orgId/apps/:appId/versions (partners-dashboard-routes line 70, SH-86:100).
@@ -27,7 +27,7 @@ Written by the agent of `briefs/M-amend.md`, 31 October 2026, from the coordinat
 - **Homonyms:** inventory transfers (CM-INV-006; Shopify's read_inventory_transfers), a domain's transfer (Salla, CM-SFR-008), and the App Maker's app moved to the merchant's own accounts on Apple's and Google's stores (SA-S-5035, CM-CHN-006's, the store's own mobile app).
 - **Parent:** the partner programme, by the coordinator's decision. CM-PTN-002, the partner account, is the alternative.
 
-## The checker's flags, read (`check_class_part.py`, 31 October)
+## The checker's flags, read ([`check_class_part.py`](../../../../method/check_class_part.py), 31 October)
 
 The last run printed "0 problems, 9 flags for the reviewer". All nine are none-held cells whose searched terms match statements, and none changes a cell:
 - **CM-APP-013,** cells lines 2 to 6.

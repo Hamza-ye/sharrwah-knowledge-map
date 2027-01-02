@@ -1,12 +1,12 @@
 # SH-13: Shopify's admin router, 84 entries of Flow, GiftCards, Growth, Intents, Inventory, Listings, Location and Marketing (notes)
 
-**What this batch is.** The router's sixth batch, items 617 to 731 of `structures/shopify/admin-router/items.jsonl` (the routes the concern map doesn't already cite). SH-8 to SH-12 ran before it, and their rules, with the coordinator's checks and the rulings after them (`held/review-H-rulings.md`, its last section), are the ones these lines follow. SH-14 to SH-18 may run beside it.
+**What this batch is.** The router's sixth batch, items 617 to 731 of [`structures/shopify/admin-router/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router/items.jsonl) (the routes the concern map doesn't already cite). SH-8 to SH-12 ran before it, and their rules, with the coordinator's checks and the rulings after them ([`held/review-H-rulings.md`](../review-H-rulings.md), its last section), are the ones these lines follow. SH-14 to SH-18 may run beside it.
 
 - **Entries:** 84, from eight sections: Flow (1), GiftCards (2), Growth (27), Intents (1), Inventory (15), Listings (7), Location (8) and Marketing (23).
 - **Placements:** 84 `capability`, no `new`, no `out`. 90 lines, since six entries take two lines.
 - **By support, counting each entry of a line:** 66 `core`, 21 `shows` (redirects, and two routes behind a beta), 18 `extension-point` (documented intents, apps' extensions, app-controlled metafields, an ad platform's account), 1 `own-service` (Shopify Flow).
 - **The checker's last run:** no problem; two `CHANGES` lines (section 4).
-- **What I read:** the brief and what it names; observed-sh at `3cae5171c` (its `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, `REGISTER.tsv`'s router rows, `index/ledger-summary.tsv` and `index/ledger/admin-route.tsv`); the structure's `meta.json`, `items.jsonl` and `source.jsonl`; `derived/intents.tsv`; `structures/shopify/admin-betas/` (both held stores); and the step texts the ledger names, listed in the lines' readings.
+- **What I read:** the brief and what it names; observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (its [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), [`REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv)'s router rows, [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv) and [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv)); the structure's `meta.json`, `items.jsonl` and `source.jsonl`; [`derived/intents.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/intents.tsv); [`structures/shopify/admin-betas/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/admin-betas) (both held stores); and the step texts the ledger names, listed in the lines' readings.
 
 ## 1. Lines by capability
 
@@ -29,7 +29,7 @@
 
 These are for the coordinator to align with SH-14 to SH-18. Each is a reading.
 
-- **D1. A legacy address sent on by its parent's redirect loader.** The Marketing section's routes (`marketing:channels`, `marketing:activities`, `marketing:integrated-campaigns` and the rest) are Growth's pages again, at `marketing/…`, each with its own loader and component, the same modules as Growth's. Their parent `marketing` (cited by CM-MKT-005) loads `growth-section-redirect-loader`, and six stores' sweeps of each were sent on to the `growth/…` twin (`index/ledger/admin-route.tsv`). By SH-8's 2.4 they aren't redirect-only (no `redirect` key, and neither their own loader nor their component is named for one), and SH-10's A2 covers loader-only routes. So I kept them `core` on their twins' capabilities, the redirect named in `reading`. The other reading is `shows` on the twin's capability. The capabilities are the same, so no cell changes either way.
+- **D1. A legacy address sent on by its parent's redirect loader.** The Marketing section's routes (`marketing:channels`, `marketing:activities`, `marketing:integrated-campaigns` and the rest) are Growth's pages again, at `marketing/…`, each with its own loader and component, the same modules as Growth's. Their parent `marketing` (cited by CM-MKT-005) loads `growth-section-redirect-loader`, and six stores' sweeps of each were sent on to the `growth/…` twin ([`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger/admin-route.tsv)). By SH-8's 2.4 they aren't redirect-only (no `redirect` key, and neither their own loader nor their component is named for one), and SH-10's A2 covers loader-only routes. So I kept them `core` on their twins' capabilities, the redirect named in `reading`. The other reading is `shows` on the twin's capability. The capabilities are the same, so no cell changes either way.
 - **D2. An `eligibilityMatch` whose alternative is a redirect.** `growth:autopilot` and `growth-configuration` carry `eligibilityMatch: [{eligibility: {excluded: {features: [growthAgentEnabled]}}, redirect: /growth}]`: where the store lacks that feature, the page sends the request to Growth's overview. It acts as a gate. SH-8's 2.5 says an `eligibilityMatch` gates nothing, so I named it in `reading`. The coordinator may prefer `growthAgentEnabled` as the scope.
 - **D3. A redirect whose target page takes two lines** takes a `shows` line on each, as SH-10's A2 did for Capital's remediation. That covers the three redirects to Shopify Catalog Mapping (CM-CHN-004 and CM-AIA-005).
 - **D4. A redirect whose own words name a thing its held target doesn't.**
@@ -69,7 +69,7 @@ None. Every entry's thing is a capability the model holds. Searched for things t
 - **`flow-custom-configuration-page` (SH-E-f9c1276d), its support.**
   - Placed `own-service`.
   - The held post says 'Steps that use a custom configuration page, such as Send Marketing Email, can't be copied.' (SH-E-699b03b8), as the Help Center's workflow editor page does.
-  - shopify.dev's navigation lists 'Build a configuration page' under apps' marketing automations (`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`). That suggests apps supply such pages, which would make the route the admin's host for an app's page: `extension-point`, or CM-APP-006's `core`, as SH-12's C6 places the hosts.
+  - shopify.dev's navigation lists 'Build a configuration page' under apps' marketing automations ([`structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/dev-docs-nav/shopify.dev@2026-10-07/items.jsonl)). That suggests apps supply such pages, which would make the route the admin's host for an app's page: `extension-point`, or CM-APP-006's `core`, as SH-12's C6 places the hosts.
   - What would settle it: a visit to the route on a workflow with such a step, which no run made (needs an instance).
 - **`growth:automations:redirect` (SH-E-7b060fd9):** a redirect or a page (D5). A visit with an extension's automation id would settle it.
 - **`growth:automation-summary:flow` and `marketing:automation-summary:flow`:** their targets aren't held (D4). A visit with an automation's id would settle it.
@@ -79,8 +79,8 @@ None. Every entry's thing is a capability the model holds. Searched for things t
 
 ## 6. What sources state that no entry holds, for the second stage
 
-All are in `derived/step-text-from-html/`, quoted as held:
-- **Growth's overview** (`20261002T003931Z-sweep-capture-advanced/266.html.txt`, lines 27 and 29): 'Early access' and 'Campaign Autopilot promotes your products across top channels, and keeps refining the strategy while you stay in control.' That would be the platform running campaigns on third parties' channels: a lead for CM-MKT-010's own side, and for CM-MKT-006's note, 'how Autopilot relates to it, is not stated'. 'Early access' is a badge with no limit stated (the join's D1, within B-extent.md), so Autopilot's line stays `core`.
+All are in [`derived/step-text-from-html/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/derived/step-text-from-html), quoted as held:
+- **Growth's overview** (`20261002T003931Z-sweep-capture-advanced/266.html.txt`, lines 27 and 29): 'Early access' and 'Campaign Autopilot promotes your products across top channels, and keeps refining the strategy while you stay in control.' That would be the platform running campaigns on third parties' channels: a lead for CM-MKT-010's own side, and for CM-MKT-006's note, 'how Autopilot relates to it, is not stated'. 'Early access' is a badge with no limit stated (the join's D1, within [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)), so Autopilot's line stays `core`.
 - **Campaign Autopilot** (`…/269.html.txt`, lines 28 to 52 and on), under 'Channels':
   - 'Find new customers through targeted campaigns on Facebook and Instagram Meta Ads';
   - 'Promote your products to millions of ready-to-buy shoppers in the Shop app Shop Campaigns' (CM-MKT-012);
@@ -134,15 +134,15 @@ Several intents carry tool descriptions written for Shopify's own admin agent, a
 - **'status':** CM-OPS-004 and CM-ORD-015 were leads by the word, for the mapping's filter status.
 - **'Automations':** Growth's automations are marketing automations (CM-MKT-006). Flow's workflows (CM-AUT-001) take a line only where a route's own words name a flow.
 
-## 10. This brief, B-extent.md and the scripts
+## 10. This brief, [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) and the scripts
 
-- **The checker's quote lookup** doesn't follow an entry id (`SH-E-…`) to its text. A quote from another held entry, such as a changelog post, passed only once the reading named the structure's file (`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`).
+- **The checker's quote lookup** doesn't follow an entry id (`SH-E-…`) to its text. A quote from another held entry, such as a changelog post, passed only once the reading named the structure's file ([`structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog/changelog.shopify.com@posts/items.jsonl)).
 - **Cost:** this batch read its chunks once each, with the lookups batched. Its context stayed under the brief's limit.
 
 ## The coordinator's check (31 October 2026, after the batch)
 
 - **The checker passes:** 84 of 84 entries, no problem.
-- **Ancestors' gates:** 21 lines of 20 routes now name them in `reading`, by `method/held_router_gates.py`.
+- **Ancestors' gates:** 21 lines of 20 routes now name them in `reading`, by [`method/held_router_gates.py`](../../../../method/held_router_gates.py).
 - **Two changes:**
   - **`flow-custom-configuration-page` is `extension-point` on CM-AUT-001, with a CM-APP-006 `core` line,** not `own-service`. The page is one an app supplies for its own Flow step: shopify.dev's 'Build a configuration page' stands under apps' marketing automations, and a held post names steps that use one, such as Send Marketing Email (SH-E-699b03b8). The route is the admin's host for that page, as SH-12's C6 places the hosts. Flow's own features stay `own-service` elsewhere.
   - **D7's scope is cleared.** `a07955ff;not a07955ff` holds on every store, its two alternatives each other's negation, so `purchaseOrder:view` takes no scope (SH-4's S1).

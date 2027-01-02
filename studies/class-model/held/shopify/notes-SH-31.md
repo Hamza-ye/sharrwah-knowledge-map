@@ -1,8 +1,8 @@
 # SH-31: Shopify's Help Center notes, the second 80 (high)
 
-**What the batch is.** 80 entries of `help-notes` (observed-sh at `3cae5171c`, `structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`): the asides of the English `.md` pages whose class is `note note-plan`, `note note-staff-permissions` or `note note-beta`, as `selection.tsv` reads them, from the draft orders page (`fulfillment/managing-orders/create-orders/create-draft`) to the abandoned checkouts page (`promoting-marketing/create-marketing/abandoned-checkouts`). SH-30 placed the 80 before them; I kept to its rules H1 to H13 and its coordinator's check, and to the ruling after SH-30.
+**What the batch is.** 80 entries of `help-notes` (observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4), [`structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/help-notes/help.shopify.com@en-md/items.jsonl)): the asides of the English `.md` pages whose class is `note note-plan`, `note note-staff-permissions` or `note note-beta`, as [`selection.tsv`](../selection.tsv) reads them, from the draft orders page (`fulfillment/managing-orders/create-orders/create-draft`) to the abandoned checkouts page (`promoting-marketing/create-marketing/abandoned-checkouts`). SH-30 placed the 80 before them; I kept to its rules H1 to H13 and its coordinator's check, and to the ruling after SH-30.
 
-Each item holds the aside's heading, text and `html`. Its source is the page's record in the run `20260930T003703Z-help-en-md`. I read the page where the note's own words left its feature, its scope or its maker open: 25 pages, each cited in the line that rests on it as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`.
+Each item holds the aside's heading, text and `html`. Its source is the page's record in the run [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T003703Z-help-en-md). I read the page where the note's own words left its feature, its scope or its maker open: 25 pages, each cited in the line that rests on it as `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz@<offset>`.
 
 **Count.** 88 lines over 80 entries:
 - 77 entries on capabilities, 1 `new` (SH-E-24e89d53, Planet), 2 `out` (SH-E-ed5a8135, SH-E-2742525b: the admin's refreshed design, H6);
@@ -128,7 +128,7 @@ No container, footnote mark or app's embedded page is in the batch, and no quote
 
 ## For the second stage: stated on the notes' pages, held by no entry
 
-All in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of `warc_text.py`'s print:
+All in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and the line of [`warc_text.py`](../../../../method/warc_text.py)'s print:
 - **@6972882, for CM-CNT-001's qualities:**
   - lines 163 to 212, the file storage limits by plan: Starter, Pause and Build, Retail and Basic 100 GB, Grow 300 GB, Advanced 500 GB, Plus 1 TB, Enterprise 10 TB;
   - lines 216 to 245, the paid storage increases: $100 USD/month per 1 TB on Plus, $1,000 USD/month per 10 TB on Enterprise;
@@ -145,7 +145,7 @@ All in `raw/runs/20260930T003703Z-help-en-md/fetch.warc.gz`, at the record and t
 - **@3642300, lines 272 to 286, for CM-POS-001 and CM-PLN-002:**
   - POS subscriptions are chosen per location, monthly or yearly on Retail, Basic, Grow and Advanced, a 30-day cycle on Plus;
   - 'The first 20 POS Pro locations are included in all Shopify Plus plans'.
-- **@7312257, line 28, for CM-MKT-022 and CM-B2B-001:** 'Abandoned checkouts are turned off by default for Shopify B2B', turned on by the owner through Shopify Support. It is an aside of class `note`, which `selection.tsv` doesn't select.
+- **@7312257, line 28, for CM-MKT-022 and CM-B2B-001:** 'Abandoned checkouts are turned off by default for Shopify B2B', turned on by the owner through Shopify Support. It is an aside of class `note`, which [`selection.tsv`](../selection.tsv) doesn't select.
 - **@2488605, lines 6 to 10, for CM-SHP-001:** shipping options by market roll out gradually, stores using shipping apps are upgraded later, and an opt-out window follows.
 - **@2227111, lines 23 and 72, for CM-RET-003 and CM-B2B-001:**
   - return rules apply to B2B orders;

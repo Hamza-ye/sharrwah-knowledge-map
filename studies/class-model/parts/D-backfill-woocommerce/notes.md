@@ -18,7 +18,7 @@ Both cells are `statements`.
 
 ## The concerns read under `also`, and what is left to C
 
-SH-C-050 and SA-C-048 are domain C in scope.tsv, both with D under `also`, so they may support a placement here
+SH-C-050 and SA-C-048 are domain C in [scope.tsv](../../scope.tsv), both with D under `also`, so they may support a placement here
 (convention 8). I cite only what is about recovering the sale: reminders, messages and apps addressed to the buyer who
 left. Domain C may build its own capability for abandoned checkouts as records, and these statements are left to it:
 - **Shopify (SH-C-050):** the admin path `checkouts` (SH-S-5001), the navigation Abandoned checkouts (SH-S-1538), the
@@ -60,7 +60,7 @@ left. Domain C may build its own capability for abandoned checkouts as records, 
 SA-S-5017, from Salla's abandoned-carts FAQ, says discount messages can't be sent at any time "تماشياً مع الشروط
 والأحكام الخاصة بتقديم الخدمة التي أقرتها هيئة الاتصالات وتقنية المعلومات السعودية". It names a regulator as setting
 the terms of the messages: a slot filler for CM-MKT-022 on Salla, with no scope stated on the statement. A back-fill
-writes only cells, evidence and notes, so it isn't in a `slot-fillers.tsv`; the coordinator may add it.
+writes only cells, evidence and notes, so it isn't in a [`slot-fillers.tsv`](slot-fillers.tsv); the coordinator may add it.
 
 ## Gaps
 
@@ -85,4 +85,4 @@ The checker printed no problem and no flag.
 
 ## The coordinator's addition (30 October)
 
-- **The slot filler** this part named in its notes is written to `slot-fillers.tsv`: the Saudi communications regulator, هيئة الاتصالات وتقنية المعلومات السعودية, which sets the terms on which Salla's discount messages to abandoned carts may be sent (SA-S-5017), by convention 9, as D-anchor wrote الهيئة العامة للنقل for CM-CUS-008.
+- **The slot filler** this part named in its notes is written to [`slot-fillers.tsv`](slot-fillers.tsv): the Saudi communications regulator, هيئة الاتصالات وتقنية المعلومات السعودية, which sets the terms on which Salla's discount messages to abandoned carts may be sent (SA-S-5017), by convention 9, as D-anchor wrote الهيئة العامة للنقل for CM-CUS-008.

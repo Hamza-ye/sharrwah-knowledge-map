@@ -1,6 +1,6 @@
 # SH-28: Shopify `flow-connectors`, entries 1 to 130
 
-**The batch:** the first 130 of the structure's 196 entries, the tasks Shopify Flow's API listed as the installed connectors on capture-plus (`structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`, observed-sh at `3cae5171c`; run `20261007T033925Z-journey-flow`, `getInstalledConnectors`):
+**The batch:** the first 130 of the structure's 196 entries, the tasks Shopify Flow's API listed as the installed connectors on capture-plus ([`structures/shopify/flow-connectors/capture-plus@installed/items.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/flow-connectors/capture-plus@installed/items.jsonl), observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4); run [`20261007T033925Z-journey-flow`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261007T033925Z-journey-flow), `getInstalledConnectors`):
 - entry 1: the connector Shop's one trigger;
 - entries 2 to 14: the connector Flow's 2 triggers, 1 condition, 8 actions, 1 for each loop and 1 wait step;
 - entries 15 to 96: the connector Shopify's 82 triggers;
@@ -12,16 +12,16 @@
 - CM-NTF-002 `own-service`: 1 (entry 9, Send internal email).
 
 **What I read:**
-- the brief, the evidence map and observed-sh's guides (`README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`);
-- `structures/REGISTER.tsv`, row 105 (`shopify/flow-connectors`). No `index/ledger/` denominator lists this structure: it is one answer of Flow's API, not a sitemap, route or mutation;
-- `selection.tsv`, row 28 (rule `nested:triggerTasks,conditionTasks,actionTasks,forEachTasks,waitTasks`, placement `where`, reason S-1) and `inspection-H.md`'s S-1, which that reason names;
+- the brief, the evidence map and observed-sh's guides ([`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md));
+- [`structures/REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv), row 105 ([`shopify/flow-connectors`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/flow-connectors)). No [`index/ledger/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger) denominator lists this structure: it is one answer of Flow's API, not a sitemap, route or mutation;
+- [`selection.tsv`](../selection.tsv), row 28 (rule `nested:triggerTasks,conditionTasks,actionTasks,forEachTasks,waitTasks`, placement `where`, reason S-1) and [`inspection-H.md`](../../inspection-H.md)'s S-1, which that reason names;
 - `show --meta`, and both labels' `meta.json`, `items.jsonl` and `source.json`;
 - B-extent's "Cells and evidence" and "Conventions from the dry run", and the rulings;
 - the digests' parts my message names:
   - the router digest's rule 17 and its section 3 table;
   - the Editions digest's section 3 table, rule 16, E73 and E81;
   - the changelog digest's C43.10 and rule 14;
-- the earlier lines `earlier` printed, with the SH-34, SH-35, SH-36, SH-38 to SH-41, SH-44, SH-57 and SH-60 lines they lead to. SA-23's webhook events (`placements-SA-23.tsv`, its notes' rules 3 to 5) I read only to compare.
+- the earlier lines `earlier` printed, with the SH-34, SH-35, SH-36, SH-38 to SH-41, SH-44, SH-57 and SH-60 lines they lead to. SA-23's webhook events ([`placements-SA-23.tsv`](../salla/placements-SA-23.tsv), its notes' rules 3 to 5) I read only to compare.
 
 I read no help page. The tasks' `documentationUrl` links to Flow's reference pages, which the brief's rule 1 doesn't list among the files that may clarify an entry.
 
@@ -163,7 +163,7 @@ The rendering (`show`) leaves some things out: the Shop task's id `8a9252b0-7760
 
 ## What the source states that no entry holds (M-12), for the second stage
 
-- **The connectors themselves,** in `capture-plus@installed/items.jsonl`, lines 1 to 3. They are no entry, since the structure's rule nests only their tasks. The concern map cites their names (SH-S-2461 to SH-S-2463, at `b46731d0`). Their own fields:
+- **The connectors themselves,** in `capture-plus@installed/items.jsonl`, lines 1 to 3. They are no entry, since the structure's rule nests only their tasks. The concern map cites their names (SH-S-2461 to SH-S-2463, at [`b46731d0`](https://github.com/Hamza-ye/observed-sh/commit/b46731d0e0e59495c2a29e431baa2f36d5846fe5)). Their own fields:
   - **Shop** ('Reach millions of high-intent shoppers on Shop'): `publisher` 'Shopify', with `externalUrl` `https://apps.shopify.com/532861601aa89a5e70f5d56d075e82ac/partner`; `installUrl` on apps.shopify.com; `configUrl` `https://capture-plus.myshopify.com/admin/apps/shop-72`;
   - **Flow** ('Logic tasks within Shopify Flow'): `publisher` 'Shopify', with `externalUrl` `https://www.shopify.com`;
   - **Shopify:** `publisher` 'Shopify'; its 15 `taskCategories`, Orders to Shopify markets (line 3).
@@ -182,6 +182,6 @@ The rendering (`show`) leaves some things out: the Shop task's id `8a9252b0-7760
 ## The coordinator's check
 
 Measured: 15.9 million tokens over 79 requests, about 122,000 an entry. The checker prints no problem.
-- **Kept:** R28.1 and R28.3 to R28.6, every line on CM-AUT-001 `own-service`, CM-SUP-001 `own-service` (the Shop app provides its own reviews, the Editions digest's rule 16) and CM-NTF-002 `own-service` (Flow sends the staff email itself, rule 16). SH-35's post on the same action now takes CM-NTF-002 `own-service` as well, a line added at the end of `placements-SH-35.tsv`.
+- **Kept:** R28.1 and R28.3 to R28.6, every line on CM-AUT-001 `own-service`, CM-SUP-001 `own-service` (the Shop app provides its own reviews, the Editions digest's rule 16) and CM-NTF-002 `own-service` (Flow sends the staff email itself, rule 16). SH-35's post on the same action now takes CM-NTF-002 `own-service` as well, a line added at the end of [`placements-SH-35.tsv`](placements-SH-35.tsv).
 - **R28.2, amended:** the record a task acts on takes no `own-service` line, since Flow doesn't provide it (rule 16; the changelog digest's rule 14). Where the record's capability holds nothing on Shopify, the task takes a `shows` line on it, since it shows the platform has the record (B-extent's `shows`; the brief's rule 2). So three lines are added: order tags on CM-ORD-011 (Add order tags, Remove order tags) and the order note on CM-ORD-013 (Update order note). A draft order's tags and note stay with the draft order. The other leads the checker names (CM-ORD-003, CM-OPS-004, CM-API-010, CM-DVT-006) are words only. CM-ORD-008's invoices stay a lead.
 - **R28.6, for SH-29:** a task listed on the held store with `badgeType: LIMITED_RELEASE` is offered on that store, so it takes the support an offered task takes (Flow's own task `own-service`, R28.1), the badge its quality; a release the held stores lack is `shows`. (Corrected after SH-29, which read the first wording's `core` as this.)

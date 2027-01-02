@@ -1,13 +1,13 @@
 # SH-7: notes (Shopify, 124 entries of `admin-role-permissions`)
 
-**What the batch is.** 124 entries of the role permissions the store `ctcbwa-r1` answered with: the admin's Role operation, 15 answers, one per role (run `20261005T063908Z-journey-roles`, `structures/shopify/admin-role-permissions/ctcbwa-r1/source.0.json` to `source.14.json`). An entry is one handle at one access level; its locator names the first item that holds it. 121 of my entries are held by the organization's Administrator role (`source.8.json`, 317 permissions), many also by the POS roles. The last three (122 to 124) are the Sales associate's (`source.13.json`) at the level `APPROVAL_REQUIRED`.
+**What the batch is.** 124 entries of the role permissions the store `ctcbwa-r1` answered with: the admin's Role operation, 15 answers, one per role (run [`20261005T063908Z-journey-roles`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles), [`structures/shopify/admin-role-permissions/ctcbwa-r1/source.0.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-role-permissions/ctcbwa-r1/source.0.json) to [`source.14.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-role-permissions/ctcbwa-r1/source.14.json)). An entry is one handle at one access level; its locator names the first item that holds it. 121 of my entries are held by the organization's Administrator role ([`source.8.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-role-permissions/ctcbwa-r1/source.8.json), 317 permissions), many also by the POS roles. The last three (122 to 124) are the Sales associate's ([`source.13.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-role-permissions/ctcbwa-r1/source.13.json)) at the level `APPROVAL_REQUIRED`.
 
 The Administrator's list falls into blocks, in its own order: organization permissions (positions 0 to 39, SH-6's), user management (40 to 80), store permissions in alphabetical order (81 to 235), the older staff and collaborator permissions (236 to 244), partner permissions (245 to 255), then `COLLABORATOR_STORE_ACCESS`, `INITIALIZE_POS_DEVICES`, `VIEW_ABANDONED_CHECKOUTS` and the POS permissions (259 to 316). My entries are positions 54 to 316 of that list, less SH-5's and SH-6's.
 
 **What I read, beyond the brief's list.** The handles carry no titles. Where a handle's name left its thing open, I read:
 - the role's own source: each role's `name`, `description`, `systemRoleHandle` and `pointOfSaleAccess`;
 - the run's role pages (`raw/runs/20261005T063908Z-journey-roles/steps/*.text.txt`);
-- the admin's own English permission titles. The map `Qn` in the permission tree's source holds titles for many permissions that have no permission object in the tree (`structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js`, offsets 23,936 to 32,750). These are SH-4's "58 titles with no permission object", most of them the POS roles'. I read them as the platform's locale strings for the handles, the brief's rule 1, and each reading quotes the title with its offset. The terms stay the handle, the entry's own text (rule 5).
+- the admin's own English permission titles. The map `Qn` in the permission tree's source holds titles for many permissions that have no permission object in the tree ([`structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-permission-tree/use-store-options-f948ecd551d0/source.js), offsets 23,936 to 32,750). These are SH-4's "58 titles with no permission object", most of them the POS roles'. I read them as the platform's locale strings for the handles, the brief's rule 1, and each reading quotes the title with its offset. The terms stay the handle, the entry's own text (rule 5).
 
 ## SH-6, which runs beside this batch
 
@@ -89,7 +89,7 @@ P1 to P8 and S1 to S8 (SH-3's and SH-4's notes), the rule after SH-4 (a role's p
 
 ## Entries I couldn't tell, and what would settle each
 
-For every handle below, the admin router's routes gated by it would settle it (`structures/shopify/admin-router/`, its `permissions` and `organizationPermissions`). The admin bundle that titles the organization's and the store's legacy permissions would too: the role pages show none of these titles, and the tree's map holds none of them. Neither was traced: the brief keeps the read to the entry's own sources.
+For every handle below, the admin router's routes gated by it would settle it ([`structures/shopify/admin-router/`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/admin-router), its `permissions` and `organizationPermissions`). The admin bundle that titles the organization's and the store's legacy permissions would too: the role pages show none of these titles, and the tree's map holds none of them. Neither was traced: the brief keeps the read to the entry's own sources.
 - `CUSTOMER_PRIVATE_DATA`: CM-TRU-005, customers' personal data. It could instead be CM-CUS-001 (the records) or CM-API-004 (protected customer data, for apps).
 - `MANAGE_TERMS_OF_SERVICE`: CM-CNT-008, the store's published policies, whose note names terms. The tree's own Manage store policies is `MANAGE_POLICIES`, so this may instead be the store's acceptance of the platform's terms (CM-ACC-001).
 - `SQLITE_BULK_DATA_TRANSFER`: CM-MIG-001, a bulk transfer of store data, beside the tree's Bulk data (Export, Import). It is held only by the Administrator, not by a POS role.
@@ -105,12 +105,12 @@ For every handle below, the admin router's routes gated by it would settle it (`
 
 None in the items. Two things to note:
 - **My brief's message** says each entry is ALLOW or DENY. The source also holds `APPROVAL_REQUIRED`: three of my entries, and SH-6's `ENABLE_OFFLINE_CHECKOUT`.
-- **The structure's label is `ctcbwa-r1`,** while the run's pages are at `admin.shopify.com/store/fake-demo-sharrwah` ('fake-demo-sharrwah.myshopify.com', `steps/001.text.txt`). This is a finding aid, not a fault I can see.
+- **The structure's label is `ctcbwa-r1`,** while the run's pages are at [`admin.shopify.com/store/fake-demo-sharrwah`](https://admin.shopify.com/store/fake-demo-sharrwah) ('fake-demo-sharrwah.myshopify.com', `steps/001.text.txt`). This is a finding aid, not a fault I can see.
 
 ## What the sources state that no entry holds (for the second stage)
 
-All are in run `20261005T063908Z-journey-roles`.
-- **The POS Pro card on every POS role's page** (`steps/029.text.txt`, lines 59 to 65; the same in `031.text.txt` and `040.text.txt`):
+All are in run [`20261005T063908Z-journey-roles`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles).
+- **The POS Pro card on every POS role's page** ([`steps/029.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/029.text.txt#L59-L65), lines 59 to 65; the same in [`031.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/031.text.txt) and [`040.text.txt`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261005T063908Z-journey-roles/steps/040.text.txt)):
   - 'Unlock custom POS roles with POS Pro';
   - 'Upgrade to POS Pro and get 3 months for $1/month per location.';
   - 'Unlimited POS staff accounts', 'Restrict user access to certain locations', 'Manager approvals', 'Attribute sales to staff'.

@@ -18,17 +18,17 @@
 | RD3-S8, (g) | S02-WC-339, S02-WC-444, S02-WC-447 | The coordinator's reading when the parts ended: personal data retention is of the kind privacy and consent (below) |
 | RD3-S8, (f) | S02-ZD-213, S02-ZD-217, S02-ZD-219 | The coordinator's reading when the parts ended: a store's other legal pages are of the kind storefront design (below) |
 
-**Statements not to place** (the coordinator, 27 October 2026). Note each in `notes-b.md` with this reason, and place none of them:
+**Statements not to place** (the coordinator, 27 October 2026). Note each in [`notes-b.md`](../notes-b.md) with this reason, and place none of them:
 
 | Statements | Why |
 | --- | --- |
-| S02-ZD-179, S02-ZD-180 | They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words (`method-report.md`, section 9). The statements recorded from the page as shown take their place. |
+| S02-ZD-179, S02-ZD-180 | They quote the Saudi Terms that zid.eg's Terms page holds in its raw HTML. The page's scripts replace them with the Terms of شركة زد مصر, under Egyptian law, so the page doesn't show these words ([`method-report.md`](../method-report.md#9-phase-a2-gap-closing-27-october), section 9). The statements recorded from the page as shown take their place. |
 
 ## The coordinator's rulings when the parts ended (27 October 2026)
 
-The parts listed in `notes-b.md` the statements that answer one of their bullet's questions for an X no point asks it of. The second pass raises no point of its own, so the coordinator rules on them once, here.
+The parts listed in [`notes-b.md`](../notes-b.md) the statements that answer one of their bullet's questions for an X no point asks it of. The second pass raises no point of its own, so the coordinator rules on them once, here.
 
-**Raised: two `who sets` points.** Under (f) each setting has two points, what its value is taken per and who sets it (`b/ranges.tsv`). The parts found statements naming who sets two settings whose first point exists:
+**Raised: two `who sets` points.** Under (f) each setting has two points, what its value is taken per and who sets it ([`b/ranges.tsv`](ranges.tsv)). The parts found statements naming who sets two settings whose first point exists:
 - **S02-VP-91,** who sets "measurement and weight units, and time zone", S02-VP-77's twin: S02-WC-244, S02-WC-288, S02-WC-289, S02-WC-291, S02-WC-292, S02-WC-312, S02-ZD-346 and S02-BC-257 (parts RD3-S2 to RD3-S5);
 - **S02-VP-92,** who sets "apps", S02-VP-86's twin: S02-ZD-300 to S02-ZD-302, S02-ZD-304, S02-ZD-306 and S02-ZD-330 (part RD3-S4).
 
@@ -51,7 +51,7 @@ RD3 now has 52 points, within its cap of 59. Part RD3-S8 gives each a row for ev
 
 ## The coordinator's rulings when the capture round's parts ended (28 October 2026)
 
-The capture round placed Shopify's statements from A2-SH-R1 and A2-SH-R2 (parts RD1-S6, RD2-S3 and RD3-S11). Each part listed its calls for review in its section of `notes-b.md`. The coordinator rules on these:
+The capture round placed Shopify's statements from A2-SH-R1 and A2-SH-R2 (parts RD1-S6, RD2-S3 and RD3-S11). Each part listed its calls for review in its section of [`notes-b.md`](../notes-b.md). The coordinator rules on these:
 - **S02-V-303 removed; S02-SH-1083 and S02-SH-1084 joined S02-V-053.** RD1-S6 read the business details form's required fields as the platform checking the business entity, under S02-VP-05, who checks. They are "Registered legal business name is required" and "Legal entity must have exactly one account representative.". The point's X is Shopify's "new information", which its banking partners re-run "through their verification process" (S02-SH-580). A form that refuses to save until its fields are filled verifies nothing the details say. It is a condition of the seller's own save, as S02-SH-437 is, which S02-V-053 holds beside the same form's S02-SH-1082 and S02-SH-1085. The word "Legal entity" the part added to S02-VP-05's x_words goes with the row.
 - **The Backup Region control, left as each part placed it.** Earlier parts placed the control observed in Settings > General (S02-SH-345, S02-SH-398 to S02-SH-404) under S02-V-668 only (S02-VP-73, the whole store). RD3-S11 placed the capture round's observations of it under S02-V-668 and also under S02-V-669 (S02-VP-74, the seller), by rule 4. Shopify already gives `the seller` under S02-VP-74 from a stated source (S02-SH-233), so the earlier statements' absence from S02-V-669 changes no key. They are left as they are.
 - **The other calls stand,** each a reading its part recorded:
@@ -62,7 +62,7 @@ The capture round placed Shopify's statements from A2-SH-R1 and A2-SH-R2 (parts 
 
 ## The coordinator's rulings in the Salla and Zid round (28 October 2026)
 
-The round places what A2-SA-R, A2-ZD-R and A3-ZD-R recorded (parts RD1-S7, RD1-S8, RD2-S4, RD3-S12 and RD3-S13). Each part lists its calls in its section of `notes-b.md`. The coordinator rules on them here, part by part. A ruling that changes a row is a task in the round's work list, for the part named.
+The round places what A2-SA-R, A2-ZD-R and A3-ZD-R recorded (parts RD1-S7, RD1-S8, RD2-S4, RD3-S12 and RD3-S13). Each part lists its calls in its section of [`notes-b.md`](../notes-b.md). The coordinator rules on them here, part by part. A ruling that changes a row is a task in the round's work list, for the part named.
 
 **RD1-S7's calls:**
 1. **Salla's dashboard assistant isn't an answer.** S02-SA-483 is Mushammir's reply, under Salla's notice "Responses are AI-generated. Verify what matters most." An answer the platform's own assistant generates, under a notice that it may be wrong, is a lead to the gap it bears on, not an answer. A2-SA-R read it so: it narrowed S02-SA-G01 into S02-SA-G16 rather than answering it. So S02-SA-483 is noted under (b) with this reason, and its two placements go:
@@ -108,13 +108,13 @@ The round places what A2-SA-R, A2-ZD-R and A3-ZD-R recorded (parts RD1-S7, RD1-S
 6. **The others** (S02-ZD-467 and S02-ZD-468 not joined to S02-V-256; S02-SA-295's decider from its page's path) follow the brief's rules.
 
 **Problems it raised:**
-- **S02-ZD-G33 cites S02-ZD-N17,** which the audit contradicts. What G33 says stands: the Business address list holds none of the five. The audit's row says the list isn't all the countries Zid holds. The gap is closed for S-02 and goes to S-07 (`gap-assessment.tsv`), so its text is left as it is.
+- **S02-ZD-G33 cites S02-ZD-N17,** which the audit contradicts. What G33 says stands: the Business address list holds none of the five. The audit's row says the list isn't all the countries Zid holds. The gap is closed for S-02 and goes to S-07 ([`gap-assessment.tsv`](../gap-assessment.tsv)), so its text is left as it is.
 - **`xwords` added duplicates.** It no longer adds a word the platform's list already holds, and the one duplicate under S02-VP-11 is removed.
 - **S02-SA-499, S02-SA-500 and S02-SA-515** (the UAE store's prices in AED) had no task. They would read as S02-SA-501 does under ruling 8. Phase C may cite them under S02-VP-14 as it may any statement, so no part is run for them.
 
 ## The coordinator's rulings in the BigCommerce and WooCommerce round (29 October 2026)
 
-Parts RD1-S9 and RD3-S14 placed what gap-closing's A2-BC-R and A2-WC-R found in the founder's local agent's captures (other-product-class at `3f2438f3`). No part raised a candidate for a new point.
+Parts RD1-S9 and RD3-S14 placed what gap-closing's A2-BC-R and A2-WC-R found in the founder's local agent's captures (other-product-class at [`3f2438f3`](https://github.com/Hamza-ye/other-product-class/commit/3f2438f357e99696a23a3684f34add4e0be15027)). No part raised a candidate for a new point.
 
 **RD1-S9's calls:**
 - **S02-BC-385 is noted, not placed.** It was joined to S02-V-228 (VP-11) on its scope alone. Its own words name no decider of payment services, and placement rests on what a statement's words name (the role test).

@@ -3,7 +3,7 @@
 ## The run
 
 - **A stop, then a resume.** The run stopped at S02-VP-05 when `cell` warned that C-anchor's and C-bigcommerce's model files had changed after the last merge. The coordinator merged again at a11d4727, and the run resumed from there.
-- **VP-01 to VP-04 were re-checked.** They land in domain A. Between 03699d92 and the merge, `merged/cells.tsv` changed only in C's CM-PAY-006, 009, 011, 015, 016, 029 and 030, so those four rows stand as drafted.
+- **VP-01 to VP-04 were re-checked.** They land in domain A. Between 03699d92 and the merge, [`merged/cells.tsv`](../merged/cells.tsv) changed only in C's CM-PAY-006, 009, 011, 015, 016, 029 and 030, so those four rows stand as drafted.
 - **The count:** 12 points, 7 landed and 5 with conflicts (8 conflicts in all).
 - **The checker's final line:** `# 12 points in P-3, 0 problems`. It printed no `lead:` lines.
 

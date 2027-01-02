@@ -1,7 +1,7 @@
 # A-bigcommerce: notes
 
 Domain A, Merchant and platform: BigCommerce mapped onto the model of A-anchor, A-woocommerce, A-backfill-woocommerce and
-A-zid. The part runs in two batches. Read through `class_slice.py` only: `seed`, `model --areas`, `concerns --where`,
+A-zid. The part runs in two batches. Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model --areas`, `concerns --where`,
 `statements`, `gaps`, `matches`, `key`, `search`, `caps`, `outscope` and `candidates`. BigCommerce's statements are in
 English only, so every search is in English. Every placement below is a reading of the statements cited. Nothing outside
 the concern map is cited.
@@ -61,7 +61,7 @@ BC-C-060, BC-C-078 and BC-C-084 bear on no capability of these areas.
 
 ### Unclear candidates
 
-Q1 never matched BigCommerce, so no unclear candidate holds these concerns, and `rulings.tsv` has only its header.
+Q1 never matched BigCommerce, so no unclear candidate holds these concerns, and [`rulings.tsv`](rulings.tsv) has only its header.
 
 ### The checker's flags, answered
 
@@ -87,7 +87,7 @@ Q1 never matched BigCommerce, so no unclear candidate holds these concerns, and 
 ### Gaps
 
 - Storefront Status (BC-S-0265) is a setting whose statement doesn't say what it holds. A capture of the store's v3
-  settings/storefront/status in other-product-class (`bigcommerce/raw/runs/20261029T023811Z-channels-en`, read for
+  settings/storefront/status in other-product-class ([`bigcommerce/raw/runs/20261029T023811Z-channels-en`](https://github.com/Hamza-ye/other-product-class/tree/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/bigcommerce/raw/runs/20261029T023811Z-channels-en), read for
   context, never cited) holds `down_for_maintenance_message`, `prelaunch_message` and `prelaunch_password`. With a
   statement holding them, CM-ACC-007 (maintenance mode) and CM-ACC-009 (before launch) could be cited. Both are
   `none-held` until then.
@@ -196,7 +196,7 @@ not cited. BC-C-026, BC-C-029, BC-C-063, BC-C-066, BC-C-084 and BC-C-087 bear on
 
 ### Unclear candidates
 
-None: Q1 never matched BigCommerce. `rulings.tsv` keeps only its header.
+None: Q1 never matched BigCommerce. [`rulings.tsv`](rulings.tsv) keeps only its header.
 
 ### The checker's flags, answered
 

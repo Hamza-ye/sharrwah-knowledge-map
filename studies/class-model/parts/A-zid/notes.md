@@ -1,7 +1,7 @@
 # A-zid: notes
 
 Domain A, Merchant and platform: Zid mapped onto the model of A-anchor, A-woocommerce and A-backfill-woocommerce. The part
-runs in two batches. Read through `class_slice.py` only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`,
+runs in two batches. Read through [`class_slice.py`](../../../../method/class_slice.py) only: `seed`, `model --areas`, `concerns --where`, `statements`, `gaps`,
 `matches`, `key`, `search`, `caps` and `candidates`. Searches are in English and Arabic, singular and plural, with and
 without ال. Every placement below is a reading of the statements cited. Nothing outside the concern map is cited.
 
@@ -67,7 +67,7 @@ None new. Two words to watch: Zid's فرع / branches are inventory locations (d
 
 ### The two leads from E-zid (ZD-C-033)
 
-ZD-C-033 names A under `also` in scope.tsv (the coordinator's correction, 30 October).
+ZD-C-033 names A under `also` in [scope.tsv](../../scope.tsv) (the coordinator's correction, 30 October).
 - ZD-S-0746, changing the store's country in its settings with the wallet balance zeroed first, is cited in CM-ACC-006
   (`core`).
 - ZD-S-0747, "set your location or your stock's location", is cited in **CM-ONB-001**, not CM-ACC-006 or B's CM-INV-005:
@@ -87,7 +87,7 @@ ZD-C-033 names A under `also` in scope.tsv (the coordinator's correction, 30 Oct
 
 ### What the checker flagged, answered
 
-- **evidence.tsv line 36, ZD-S-0970 (ZD-C-104, domain C, also E, not A).** Cited in CM-ACC-007 because it is the only
+- **[evidence.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3910ef42c239377e42505fabb8dc25510da09c74/studies/class-model/parts/A-zid/evidence.tsv?plain=1#L36) line 36, ZD-S-0970 (ZD-C-104, domain C, also E, not A).** Cited in CM-ACC-007 because it is the only
   statement held that takes the store offline for a time ("إغلاق المتجر بشكل كلي مؤقتاً", from Settings > Store > working
   hours), and no capability of any domain holds closing the store (`caps`: working hours; أوقات العمل; close the store;
   إغلاق المتجر; store closed). If domain C's Zid part lands ZD-C-104 in a working-hours capability and cites ZD-S-0970 as
@@ -121,7 +121,7 @@ ZD-C-033 names A under `also` in scope.tsv (the coordinator's correction, 30 Oct
 
 ### Rulings
 
-None: Q1 never matched Zid, so no unclear candidate holds a Zid concern (`matches` confirms). `rulings.tsv` holds its
+None: Q1 never matched Zid, so no unclear candidate holds a Zid concern (`matches` confirms). [`rulings.tsv`](rulings.tsv) holds its
 header only.
 
 ### For batch 2 (area TRU)
@@ -136,11 +136,11 @@ header only.
   ZD-S-0944, ZD-S-0945) for CM-TRU-001; licences of regulated goods (ZD-S-0761, ZD-C-036) for CM-TRU-010; Zid Pay's
   prohibited activities (ZD-C-037, domain C, A under also) for CM-TRU-009; Zid Assurance (ZD-C-111, domain D, A under
   also) where a TRU capability holds it.
-- Files: append to every file; `capabilities.tsv` and `rulings.tsv` hold their headers only.
+- Files: append to every file; [`capabilities.tsv`](capabilities.tsv) and [`rulings.tsv`](rulings.tsv) hold their headers only.
 
 ## The coordinator's corrections after batch 1 (30 October)
 
-- **ZD-C-017, Zid's wallet, lands here,** in CM-PLN-006, moved from domain C: it is the merchant's prepaid balance with the platform, and batch 1 cites all its statements in CM-PLN-006 and -005. scope.tsv now gives it domain A, with C under `also`.
+- **ZD-C-017, Zid's wallet, lands here,** in CM-PLN-006, moved from domain C: it is the merchant's prepaid balance with the platform, and batch 1 cites all its statements in CM-PLN-006 and -005. [scope.tsv](../../scope.tsv) now gives it domain A, with C under `also`.
 - **ZD-C-104 names A under `also`,** for ZD-S-0970 (closing the store temporarily), cited in CM-ACC-007.
 
 
@@ -209,7 +209,7 @@ all six, ZD-S-0998 and ZD-S-0935 as `own-service`. **They belong in CM-TRU-020.*
 of its customers' complaints (Salla إدارة الشكاوى); what these statements show is Zid itself taking buyers' complaints
 about stores, which is the platform as mediator, CM-TRU-020's role (Salla's SA-S-5087). Counted once, Zid's CM-SUP-008
 would keep only what is the merchant's (none of these statements is), so it would fall to `none-held` or to Zid Assurance's
-WhatsApp order updates (ZD-S-0999), which D may place elsewhere. ZD-C-092 doesn't name A under `also` in scope.tsv; if the
+WhatsApp order updates (ZD-S-0999), which D may place elsewhere. ZD-C-092 doesn't name A under `also` in [scope.tsv](../../scope.tsv); if the
 coordinator keeps ZD-S-0935 and ZD-I-0413 here, ZD-C-092's row should name A.
 
 ### Concerns read under `also`
@@ -230,11 +230,11 @@ coordinator keeps ZD-S-0935 and ZD-I-0413 here, ZD-C-092's row should name A.
 
 ### What the checker flagged, answered
 
-- **evidence.tsv lines 142 and 146, ZD-S-0935 and ZD-I-0413 (ZD-C-092, domain D, not naming A):** cited in CM-TRU-020,
+- **[evidence.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c97e7cb4c9bb9433f18e789620e89cd805b1ae2a/studies/class-model/parts/A-zid/evidence.tsv?plain=1#L142) lines 142 and 146, ZD-S-0935 and ZD-I-0413 (ZD-C-092, domain D, not naming A):** cited in CM-TRU-020,
   because they are the only statements held of Zid taking a complaint against a store; see above.
-- **cells.tsv line 38, CM-TRU-010, `core` on a boundary statement only:** ZD-S-0763 says the CR number, email and phone
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c97e7cb4c9bb9433f18e789620e89cd805b1ae2a/studies/class-model/parts/A-zid/cells.tsv?plain=1#L38) line 38, CM-TRU-010, `core` on a boundary statement only:** ZD-S-0763 says the CR number, email and phone
   "ستظهر للعملاء في أسفل صفحة المتجر": Zid's storefront shows them, a built-in behaviour, not an API object.
-- **cells.tsv line 45, CM-TRU-017, `core` on a boundary statement only:** ZD-S-0792 is the Privacy Policy's rule for when
+- **[cells.tsv](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/c97e7cb4c9bb9433f18e789620e89cd805b1ae2a/studies/class-model/parts/A-zid/cells.tsv?plain=1#L45) line 45, CM-TRU-017, `core` on a boundary statement only:** ZD-S-0792 is the Privacy Policy's rule for when
   Zid itself discloses data to a public entity, Zid's own action.
 - **ZD-S-0902 in CM-ACC-001 and CM-TRU-001:** the merchant's duty to protect its account with a strong password is shown in
   both, as Shopify's SH-S-0230 is in CM-TRU-001. ZD-C-077 is already `strained`; **for the coordinator,** its reading
@@ -270,11 +270,11 @@ coordinator keeps ZD-S-0935 and ZD-I-0413 here, ZD-C-092's row should name A.
 
 ### Rulings
 
-None: Zid was never matched, so no unclear candidate holds a Zid concern (`matches`). `rulings.tsv` holds its header only.
+None: Zid was never matched, so no unclear candidate holds a Zid concern (`matches`). [`rulings.tsv`](rulings.tsv) holds its header only.
 
 ### The whole part's check
 
-`python3 -I method/check_class_part.py studies/class-model/parts/A-zid`: 0 problems, 25 flags for the reviewer (the
+[`python3 -I method/check_class_part.py studies/class-model/parts/A-zid`](../../../../method/check_class_part.py): 0 problems, 25 flags for the reviewer (the
 batch 1 flags answered in its section, and the batch 2 flags answered above).
 
 ## The coordinator's corrections after batch 2 (30 October)
@@ -286,4 +286,4 @@ batch 1 flags answered in its section, and the batch 2 flags answered above).
 
 ### ZD-C-018, the wallet deduction (the coordinator, after C-zid batch 3)
 
-- **Moved from C and landed in CM-PLN-006 by terms**, against Salla's Wallet (SA-S-1876): the deduction takes a fixed amount or a percentage of the store's Zid Pay payments into Zid's merchant wallet (ZD-S-0660, ZD-S-0662, ZD-S-0664), for Saudi and Kuwaiti merchants with Zid Pay (ZD-S-0661). Six evidence rows are added to the wallet's Zid cell, each marked, and the cell's reading names them. scope.tsv gives ZD-C-018 domain A, naming C under `also`.
+- **Moved from C and landed in CM-PLN-006 by terms**, against Salla's Wallet (SA-S-1876): the deduction takes a fixed amount or a percentage of the store's Zid Pay payments into Zid's merchant wallet (ZD-S-0660, ZD-S-0662, ZD-S-0664), for Saudi and Kuwaiti merchants with Zid Pay (ZD-S-0661). Six evidence rows are added to the wallet's Zid cell, each marked, and the cell's reading names them. [scope.tsv](../../scope.tsv) gives ZD-C-018 domain A, naming C under `also`.

@@ -21,13 +21,13 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 
 ## What I read
 
-- The brief and what it names: the evidence map; observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`; the register rows of the three structures; `index/ledger-summary.tsv` and `index/ledger/nav-page.tsv` (the nav pages), with `index/ledger/feature.tsv` for the features each nav item names; the three structures' `meta.json` and selection rows; the rulings, their last section included.
+- The brief and what it names: the evidence map; observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md); the register rows of the three structures; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger-summary.tsv) and [`index/ledger/nav-page.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger/nav-page.tsv) (the nav pages), with [`index/ledger/feature.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/ledger/feature.tsv) for the features each nav item names; the three structures' `meta.json` and selection rows; the rulings, their last section included.
 - The sources:
-  - for the menus, `merchant@en/` and `merchant@ar/` `items.jsonl` and `source.html` (the open `div.header-dropdown`), and run `20261008T113513Z-dashboard-menus`, `actions.jsonl` steps 14, 15, 23 and 24, and `steps/014.text.txt`;
-  - for the nav, `dashboard-nav/prod/source.json` (the answer of `api.salla.dev/ui/v1/nav/prod/nav`), which holds each item's `icon`, `sort` and `id` beside what the entry renders, and the top-level items' own fields.
+  - for the menus, `merchant@en/` and `merchant@ar/` `items.jsonl` and `source.html` (the open `div.header-dropdown`), and run [`20261008T113513Z-dashboard-menus`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T113513Z-dashboard-menus), [`actions.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T113513Z-dashboard-menus/actions.jsonl) steps 14, 15, 23 and 24, and [`steps/014.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T113513Z-dashboard-menus/steps/014.text.txt);
+  - for the nav, [`dashboard-nav/prod/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav/prod/source.json) (the answer of [`api.salla.dev/ui/v1/nav/prod/nav`](https://api.salla.dev/ui/v1/nav/prod/nav)), which holds each item's `icon`, `sort` and `id` beside what the entry renders, and the top-level items' own fields.
 - Salla's earlier batches: SA-7 to SA-10 (the routes), SA-32 and SA-33 (the plan gates of the same addresses), each with its coordinator's check.
 - The model: the cells of every capability a line names, and `caps --terms` for the product types (`service; خدمة; food; digital card; bundle; product type; options; size guide`).
-- **To clarify only:** the features list, `structures/salla/dashboard-features/demo@en/items.jsonl`, for each nav feature's `released` and `plans`. Each reading cites it by position.
+- **To clarify only:** the features list, [`structures/salla/dashboard-features/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en/items.jsonl), for each nav feature's `released` and `plans`. Each reading cites it by position.
   - The ledger's `feature.tsv` joins each feature to its nav item.
   - SA-32 read the same list for the same addresses.
   - It gives the `shows` lines and the plans in `reading`, never the scope.
@@ -75,7 +75,7 @@ None. Every entry's thing is a capability the model holds, and the cells already
 - **39, Digital card** ('Prepaid cards or licensed subscriptions', `type=codes`). I placed it on CM-SEL-002 with the digital codes. Its child CM-SEL-003 is NFTs and holds nothing on Salla; this isn't it.
 - **50, Import from platforms.** Two `shows` lines:
   - CM-MIG-001, as SA-32 placed the address;
-  - CM-MIG-005, since its words name the import from other platforms, as SA-7 placed `/persona/scrapper` and SA-3 and SA-4 placed the FAQ on moving a store. observed-sa's `docs/GAPS.md` holds the Shopify import form under Products > Import from platforms > Shopify.
+  - CM-MIG-005, since its words name the import from other platforms, as SA-7 placed `/persona/scrapper` and SA-3 and SA-4 placed the FAQ on moving a store. observed-sa's [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md) holds the Shopify import form under Products > Import from platforms > Shopify.
 
   The alternative is CM-MIG-001 alone. The feature's release would turn both lines to `core`.
 - **57, Pixels & feeds.** Three lines: CM-MKT-009 (the pixels, its cell's link), CM-CHN-004 (the feeds, which CM-MKT-009's note leaves to it, and whose terms hold Pixels & feeds) and CM-MKT-010 (its gate salla-ads, as SA-32 placed the address).
@@ -93,7 +93,7 @@ None. Every entry's thing is a capability the model holds, and the cells already
 
 ## What a source states that no entry holds (for the second stage)
 
-- **The top-level nav items** (`dashboard-nav/prod/source.json`, `data[1]` to `data[5]`) hold the dashboard's own sections, each with its own address:
+- **The top-level nav items** ([`dashboard-nav/prod/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav/prod/source.json), `data[1]` to `data[5]`) hold the dashboard's own sections, each with its own address:
   - Orders (`/orders`), Products (`/products`), Marketing (`/marketing`, `options.visibility: desktop`), Store & Channels (`/channel`, `visibility: desktop`) and Reports (`/reports/performance`);
   - the Arabic labels الطلبات, المنتجات, التسويق, المتجر وقنوات البيع and التقارير;
   - each section's permission list.
@@ -101,7 +101,7 @@ None. Every entry's thing is a capability the model holds, and the cells already
   No entry holds them. The selection's rule `nested:children` gives each child an entry and the parent none. They are containers that would go on CM-ORD-001, CM-CAT-001, CM-MKT-005, CM-SFR-001 or CM-CHN-001, and CM-ANL-001 (a reading).
 - **Store & Channels' permission list** names permissions that none of its children holds: currency_setting_edit, languages_management, store_setting_edit_basic_info, advertisements_browse and advertisements_management. Products' list names product_sorting_edit. These are leads for the store's currencies and languages (CM-MKS-006, CM-MKS-008), its store details (CM-ACC-006), the storefront's advertisements (CM-SFR-007) and product sorting. Which page each opens isn't stated.
 - **The Reports parent's permissions** name every report (report_sales to report_selling_channels). SA-21's Reports children carry the same list.
-- **The menu run's step 14** (`20261008T113513Z-dashboard-menus/steps/014.text.txt`, lines 20 to 37) shows the merchant store's plan, 'Basic', and its setup tasks: 'Continue setting up your store 🚀', 'Set up Salla Point', 'Verify your store'. These are leads for CM-ONB-004, which SA-7 to SA-9 placed from the routes.
+- **The menu run's step 14** ([`20261008T113513Z-dashboard-menus/steps/014.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T113513Z-dashboard-menus/steps/014.text.txt#L20-L37), lines 20 to 37) shows the merchant store's plan, 'Basic', and its setup tasks: 'Continue setting up your store 🚀', 'Set up Salla Point', 'Verify your store'. These are leads for CM-ONB-004, which SA-7 to SA-9 placed from the routes.
 
 ## The checker's lines, read again
 
@@ -119,7 +119,7 @@ The checker's last line, for SA-20: `82 of 82 entries placed; 0 problems` (after
 
 ## The coordinator's check (31 October 2026, after the batch)
 
-- **The navigation's five sections are entries now.** The nested rule had dropped every item that holds a list, so Orders, Products, Marketing, Store & Channels and Reports, with their permission lists, had none. The build now keeps an item the platform names (its name, title or label) as an entry of its own, without its lists (`method/held_entries.py`). Salla gains 21 entries:
+- **The navigation's five sections are entries now.** The nested rule had dropped every item that holds a list, so Orders, Products, Marketing, Store & Channels and Reports, with their permission lists, had none. The build now keeps an item the platform names (its name, title or label) as an entry of its own, without its lists ([`method/held_entries.py`](../../../../method/held_entries.py)). Salla gains 21 entries:
   - these five sections, added to SA-21;
   - the restriction groups, added to SA-23;
   - the partners' help centre's categories, added to SA-39;

@@ -4,7 +4,7 @@
 
 F-bigcommerce added three capabilities to domain F: CM-API-013 (account-level API, under CM-API-001), CM-DVT-006 (staging environments) and CM-PTN-010 (Commerce-as-a-Service for partners, under CM-PTN-001). This part writes their twelve cells for Shopify, Salla, WooCommerce and Zid. It adds no capabilities, lands no concerns, and writes no rulings, qualities or slot fillers.
 
-For each platform I ran `candidates --domain F --platform P --areas API,DVT,PTN`, read the leads with `key`, then searched further with `search`: Salla and Zid in English and in Arabic, each Arabic term in its singular and its plural, with and without ال. The terms are in each cell's `searched`. All twelve cells are `none-held`, and `evidence.tsv` has only its header. `none-held` means only that the concern map holds nothing found by those terms. It never means the platform lacks the capability. Each judgment that a hit is something else is a reading.
+For each platform I ran `candidates --domain F --platform P --areas API,DVT,PTN`, read the leads with `key`, then searched further with `search`: Salla and Zid in English and in Arabic, each Arabic term in its singular and its plural, with and without ال. The terms are in each cell's `searched`. All twelve cells are `none-held`, and [`evidence.tsv`](evidence.tsv) has only its header. `none-held` means only that the concern map holds nothing found by those terms. It never means the platform lacks the capability. Each judgment that a hit is something else is a reading.
 
 | Capability | Shopify | Salla | WooCommerce | Zid |
 |---|---|---|---|---|

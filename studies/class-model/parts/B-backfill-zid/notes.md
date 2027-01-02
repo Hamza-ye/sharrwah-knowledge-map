@@ -30,7 +30,7 @@ CM-INV-009 has a definition: 'Set inventory withdrawal priority to avoid stockou
   statement is a name only: none says the badge is shown on a product as a thing the merchant sets. Context read beyond
   the statements, not cited: the Shopify category's page puts it under Store design > Design elements, with the intro
   'Build customer confidence with visual icons that draw attention to your products, social links, and major selling
-  points.' (observed-sh, `structures/shopify/app-store-taxonomy/apps.shopify.com_categories/pages.jsonl` line 105), which
+  points.' (observed-sh, [`structures/shopify/app-store-taxonomy/apps.shopify.com_categories/pages.jsonl`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/app-store-taxonomy/apps.shopify.com_categories/pages.jsonl#L105) line 105), which
   is wider than a product's badge. WooCommerce's On-Sale Badge is the nearest lead, a badge shown on a product on sale;
   a reviewer who reads Zid's Product Badge as including it could cite WC-S-0800 as `core`, flagged as domain C's.
   Salla's product tags (وسوم المنتجات, SA-S-1982; Product Tags, SA-S-1024) are tags, and its flag
@@ -51,7 +51,7 @@ CM-INV-009 has a definition: 'Set inventory withdrawal priority to avoid stockou
     is a label that doesn't say the order decides which stock an order draws. Context read beyond the statement, not
     cited: the setting's description in the same dashboard translations, 'Once branch-based inventory is enabled,
     orders are fulfilled based on product availability and the priority order of branches and warehouses.'
-    (`products#products.branch_sorting.description`, observed-sa `structures/salla/dashboard-translations/`). It isn't
+    (`products#products.branch_sorting.description`, observed-sa [`structures/salla/dashboard-translations/`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations)). It isn't
     in the concern map: a gap. SA-C-026 is landed in CM-INV-005; this cell cites another of its statements, which no
     other cell cites (B-anchor's CM-INV-005/salla cites Branches Allocations, SA-S-1043).
   - **Shopify, none-held.** Order routing, 'You can set up order routing to automatically assign orders to fulfillment
@@ -74,7 +74,7 @@ CM-INV-009 has a definition: 'Set inventory withdrawal priority to avoid stockou
   centre also opens from the inventory (`from=inventory`), titled 'Customize Store browsing experience', with options
   such as 'Inventory will be deducted from an automatically selected branch or warehouse, with no option to switch
   locations.' and 'Choose how branches or warehouses are shown to customers on their first visit.'
-  (`structures/salla/settings-center/merchant@en/markets~browse_product_method.json` and the dashboard translations).
+  ([`structures/salla/settings-center/merchant@en/markets~browse_product_method.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/settings-center/merchant@en/markets~browse_product_method.json) and the dashboard translations).
   That reads like browsing by the customer's branch, close to Zid's capability, but none of it is a statement in the
   concern map: a gap. WooCommerce's geolocation sets tax rates and shipping methods (WC-C-046), not products.
 
@@ -92,7 +92,7 @@ CM-INV-009 has a definition: 'Set inventory withdrawal priority to avoid stockou
 
 ## What the checker flagged
 
-`check_class_part.py`: 0 problems, 11 flags. Each flag is one of the eleven none-held cells: statements match its
+[`check_class_part.py`](../../../../method/check_class_part.py): 0 problems, 11 flags. Each flag is one of the eleven none-held cells: statements match its
 searched terms or the other platforms' terms for the capability. The counts are high because the searched terms
 include general words (label, tag, print, priority, location, availability, region) and because Zid's terms hold
 common words; on Salla, 'label' and 'tag' also match the JSON keys of its permission lists and web components. Every

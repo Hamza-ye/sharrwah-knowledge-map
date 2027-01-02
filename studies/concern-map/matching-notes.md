@@ -1,21 +1,21 @@
 # Q1 concern map: matching pass (2026-10-11)
 
-This pass says which concerns are the same across the three platform maps (Shopify, Salla, WooCommerce). It matches only where the platforms' own terms, identifiers or definitions clearly match. Every other likely pair is on the unclear list for the founder, unsettled. The rule is step 4 of "How the run works" in `questions/Q1-concern-map.md`.
+This pass says which concerns are the same across the three platform maps (Shopify, Salla, WooCommerce). It matches only where the platforms' own terms, identifiers or definitions clearly match. Every other likely pair is on the unclear list for the founder, unsettled. The rule is step 4 of "How the run works" in [`questions/Q1-concern-map.md`](../../questions/Q1-concern-map.md).
 
 The evidence is only `concerns.tsv`, `inventory.tsv` and `statements.tsv` in `studies/concern-map/platforms/{shopify,salla,woocommerce}/`. Nothing else in the repository was read, and nothing from the web.
 
 ## Files
 
-- `matches.tsv`: 88 match rows (M-001 to M-088). Each row gives the concern ids per platform, a verbatim `basis` with its source, `granularity`, and a `note` that starts with the basis kind.
+- [`matches.tsv`](matches.tsv): 88 match rows (M-001 to M-088). Each row gives the concern ids per platform, a verbatim `basis` with its source, `granularity`, and a `note` that starts with the basis kind.
 - `unclear.tsv`: 84 candidates (U-001 to U-084), each with `why_unclear` and `what_would_settle_it`. When a concern in a candidate is already in a match row, `why_unclear` ends with "Already in match rows: …".
 - `scripts/`:
-  - `load.py`: reads the three files per platform.
-  - `candidates.py`: generates candidate pairs.
-  - `dossier.py`, `dossier_lite.py`, `compact.py`: write per-concern reading files.
-  - `show.py`, `find.py`: look up statements, and where a quote appears.
-  - `decisions.py`: the judged rows.
-  - `build.py`: verifies the rows and writes the two tables and `work/stats.json`.
-  - `crosscheck.py`: lists generated pairs that no row covers.
+  - [`load.py`](matching-scripts/load.py): reads the three files per platform.
+  - [`candidates.py`](matching-scripts/candidates.py): generates candidate pairs.
+  - [`dossier.py`](matching-scripts/dossier.py), [`dossier_lite.py`](matching-scripts/dossier_lite.py), [`compact.py`](matching-scripts/compact.py): write per-concern reading files.
+  - [`show.py`](matching-scripts/show.py), [`find.py`](matching-scripts/find.py): look up statements, and where a quote appears.
+  - [`decisions.py`](matching-scripts/decisions.py): the judged rows.
+  - [`build.py`](matching-scripts/build.py): verifies the rows and writes the two tables and `work/stats.json`.
+  - [`crosscheck.py`](matching-scripts/crosscheck.py): lists generated pairs that no row covers.
   - All scripts run with `python3 -I`.
 - `work/`:
   - `candidates.tsv`: 1,870 scored pairs.
@@ -26,7 +26,7 @@ The evidence is only `concerns.tsv`, `inventory.tsv` and `statements.tsv` in `st
 
 ## How candidates were generated
 
-`candidates.py` pairs every concern with every concern on the other two platforms. It uses three generators and records the evidence for each pair:
+[`candidates.py`](matching-scripts/candidates.py) pairs every concern with every concern on the other two platforms. It uses three generators and records the evidence for each pair:
 
 1. **Shared terms.** It normalises the concern name and its parts, the platform terms and the linked inventory entries. Normalising means lower case, no ®/™/footnote marks, punctuation removed and simple singulars. Pairs that share an exact phrase are scored at 1/(number of concerns holding the phrase). A looser key drops brand words (Shopify, Salla, سلة, WooCommerce, Woo, WC) and a trailing "app(s)", and scores at half weight.
 2. **Identifier families.** It reduces each identifier to a resource noun:
@@ -44,11 +44,11 @@ This gave 1,870 pairs:
 - 349 share an identifier family.
 - 1,306 have a TF-IDF score, and 1,096 of these come from TF-IDF alone.
 
-The candidates were a guide, not the decision. Every concern on all three platforms was read in full in its dossier (terms, inventory entries, statements), and each row was judged by hand into `decisions.py`. As a check:
+The candidates were a guide, not the decision. Every concern on all three platforms was read in full in its dossier (terms, inventory entries, statements), and each row was judged by hand into [`decisions.py`](matching-scripts/decisions.py). As a check:
 
 - 86 of the 88 match rows contain at least one generated pair. M-037 (payment processor) and M-070 (Shopify Functions / App Functions) were found by reading.
 - 61 of the 84 unclear rows contain at least one generated pair. The others came from reading, and from searching the words of concerns that were left without a row.
-- `crosscheck.py` lists generated pairs that score 0.45 or more and that no row covers. 67 remain (`work/crosscheck-leftovers.txt`). They were set aside because they share only generic words, country lists or identifiers that sit as items in another concern's lists. Examples: Salla's country reference data against Shopify's POS hardware (shared country names); App Functions against Webhooks (shared event names).
+- [`crosscheck.py`](matching-scripts/crosscheck.py) lists generated pairs that score 0.45 or more and that no row covers. 67 remain (`work/crosscheck-leftovers.txt`). They were set aside because they share only generic words, country lists or identifiers that sit as items in another concern's lists. Examples: Salla's country reference data against Shopify's POS hardware (shared country names); App Functions against Webhooks (shared event names).
 
 ## How matches were judged
 
@@ -63,7 +63,7 @@ The candidates were a guide, not the decision. Every concern on all three platfo
   - When platforms split a subject differently, all the pieces that carry the term sit in one row and `granularity` says how. 27 rows are one-to-many or many-to-many. Example: Shopify Capital has one concern per country (M-038).
   - App-store and Marketplace categories were matched only headline to headline.
 - **One match row per concern.** If a concern could join two rows, it stays in the row of its headline term, and the other overlap becomes an unclear row.
-- **Verification.** `build.py` checks every quote verbatim against the cited field: the concern name, its platform_terms, an inventory entry linked to that concern, or a statement of that concern with that cite id. It checks that every concern in a row is quoted. It also checks that no concern is in two match rows and that every row spans at least two platforms. The last build ran clean.
+- **Verification.** [`build.py`](matching-scripts/build.py) checks every quote verbatim against the cited field: the concern name, its platform_terms, an inventory entry linked to that concern, or a statement of that concern with that cite id. It checks that every concern in a row is quoted. It also checks that no concern is in two match rows and that every row spans at least two platforms. The last build ran clean.
 - **Basis kinds** (first words of each note):
 
   | Basis kind | Rows |

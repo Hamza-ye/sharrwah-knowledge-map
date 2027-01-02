@@ -1,6 +1,6 @@
 # SH-21: notes (Shopify, the held pass)
 
-**The batch:** 130 entries of `app-store-built-in-features`, its entries 52 to 181 of 201, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). They are the App Store's pages on features 'Included with Shopify':
+**The batch:** 130 entries of `app-store-built-in-features`, its entries 52 to 181 of 201, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (the clone is at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), which changes no structure the pass reads). They are the App Store's pages on features 'Included with Shopify':
 - Draft orders, Gift cards, Inventory management;
 - Shopify Magic for blog posts and for product descriptions;
 - Managed Markets, Shopify Markets, Metafields and metaobjects, Order tracking;
@@ -31,7 +31,7 @@
   - what a paragraph lists in passing takes no line (the ruling after SA-41);
   - a shared point takes one line per page.
 - **What SH-20 made second-stage leads (M-12), and I did too:**
-  - the items of the pages' lists, each marked Supported or Not supported. They are `li` and aren't entries (`selection.tsv` reads h3, h4, h5 and span);
+  - the items of the pages' lists, each marked Supported or Not supported. They are `li` and aren't entries ([`selection.tsv`](../selection.tsv) reads h3, h4, h5 and span);
   - the section paragraphs' sentence on apps, with its link to an App Store category.
 
   Both are listed below.
@@ -208,5 +208,5 @@ The tax pages' apps sentence also names what the apps add:
 
 Measured: 21.8 million tokens over 95 requests, about 168,000 an entry. The checker prints no problem.
 - **Kept:** every line and every `CHANGES` line: CM-INV-008 by the draft orders' reserved inventory (a marked reading), CM-B2B-004 by the card's sales quotes, and Shop's tracking, Flow and Translate & Adapt `own-service` by their makers held. R21.1 to R21.4 stand for SH-22.
-- **Shopify Capital:** this batch's lines follow the router digest's table: the admin's Capital section and its application `core`, Capital's own features `own-service`, its maker held (SH-S-0484, SH-S-0491, SH-S-0493). SH-35:57, an application 'directly through their Shopify admin', stays `core`, as the changelog digest's table has it. The Editions digest's rule 21 and E156 still name Capital `shows` by its brand alone; that predates the maker the router batches found, so those lines go to Shopify's amendment with the other no-maker lines (`amendment-notes.md`).
+- **Shopify Capital:** this batch's lines follow the router digest's table: the admin's Capital section and its application `core`, Capital's own features `own-service`, its maker held (SH-S-0484, SH-S-0491, SH-S-0493). SH-35:57, an application 'directly through their Shopify admin', stays `core`, as the changelog digest's table has it. The Editions digest's rule 21 and E156 still name Capital `shows` by its brand alone; that predates the maker the router batches found, so those lines go to Shopify's amendment with the other no-maker lines ([`amendment-notes.md`](amendment-notes.md)).
 - **The lists' Supported and Not supported items** stay second-stage leads, as SH-20 had them; the contradictions between pages (low stock alerts, branded tracking, pre-orders, translation) and the tax number validation against CM-TAX-005 are leads in this batch's notes.

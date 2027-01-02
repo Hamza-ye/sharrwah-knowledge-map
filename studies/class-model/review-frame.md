@@ -1,6 +1,6 @@
-# Review of the proposed frame (`reports/frame-reference-model.md`), at `c9097585`
+# Review of the proposed frame ([`reports/frame-reference-model.md`](../../reports/frame-reference-model.md)), at [`c9097585`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c9097585a8a43fe95b8ba742b445a07de6d8769e)
 
-An independent review under `studies/class-model/briefs/IN-frame-reference-model.md`. The reviewer made none of the proposal. 25 tool calls. Counts were run with `python3 -I` from `/home/user/capability-map`. Scripts were in the scratchpad, and no repository file other than this one was changed.
+An independent review under [`studies/class-model/briefs/IN-frame-reference-model.md`](briefs/IN-frame-reference-model.md). The reviewer made none of the proposal. 25 tool calls. Counts were run with `python3 -I` from `/home/user/capability-map`. Scripts were in the scratchpad, and no repository file other than this one was changed.
 
 **Verdict.** The direction holds: the measure does show that Shopify was under-read, and that both the mechanism-shaped rows and the agreement rule played a part. The frame as written does not yet remove the cause. Its central step, one platform as "the reference model", is not what its sources say. "Met" has no bound once the extension model counts. Its maturity measures can't be computed from the records. And it keeps three mechanism- and agreement-shaped rules it doesn't name. Eight findings are blocking and five are minor.
 
@@ -21,7 +21,7 @@ An independent review under `studies/class-model/briefs/IN-frame-reference-model
 
 - **The counts agree** (fact, from the 13 run logs): 811 rows. 399 are held: 295 `held as itself`, 103 `held another way` and 1 `held, no kind fits`. 186 are `held in another row`. That makes 585, or 72.1%. 57 rows carry the kind `a broader item`. The rest are 155 `not held` and 71 `absent`.
 - **The 57 is a floor, not a measure.** Only 95 of the 186 `held in another row` rows carry a kind (57 broader, 38 same item). The 91 in runs 2 to 6 carry none.
-- **"In every counterpart found, Shopify's words differed from the row's" is false as stated.** I joined the run logs to the domain files by id. DRS-STO-3 has "active" against Shopify's "Active", and DRS-ORD-16 has "delivered" against "Delivered". 20 more overlap as substrings, such as DRF-PAY-70 ("the transaction's refund status" against "refund status"). The claim carries over the design's 27 rows of the migration's first part (`DR-domain-design.md`, section 15) to all 585.
+- **"In every counterpart found, Shopify's words differed from the row's" is false as stated.** I joined the run logs to the domain files by id. DRS-STO-3 has "active" against Shopify's "Active", and DRS-ORD-16 has "delivered" against "Delivered". 20 more overlap as substrings, such as DRF-PAY-70 ("the transaction's refund status" against "refund status"). The claim carries over the design's 27 rows of the migration's first part ([`DR-domain-design.md`](briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed), section 15) to all 585.
 - **The measure shows more causes than the frame treats** (fact: the `found_by`, `tree`, `schema` and `lookup` columns):
   - `found_by` is tree 250, lookup 237, none 232, other 89 and schema 3. In 227 rows the tree missed and the lookup found. In 250 rows Shopify's own held tree had the item and the row was still marked not held. *A reading:* that is a failure to match items, and a narrow search, besides the wording of the rows;
   - the 186 `held in another row` are the domain's own rows splitting one need into several;
@@ -43,7 +43,7 @@ An independent review under `studies/class-model/briefs/IN-frame-reference-model
 
 ## Check 3. Its own risks
 
-- **Met has no bound** (RF-5). Once custom data and apps count, nearly any need is "met". The current guard, "That an app could do it is not enough" (`DR-domain-design.md` section 15; `DR-domain.md` L66), is neither kept nor replaced. The product-gap list would empty and regional needs would be absorbed.
+- **Met has no bound** (RF-5). Once custom data and apps count, nearly any need is "met". The current guard, "That an app could do it is not enough" ([`DR-domain-design.md`](briefs/DR-domain-design.md#15-the-change-of-27-december-realization-and-three-rules-removed) section 15; [`DR-domain.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/95e31e2362604f25ef5060ef5de9e8aaff29248c/studies/class-model/briefs/DR-domain.md?plain=1#L66) L66), is neither kept nor replaced. The product-gap list would empty and regional needs would be absorbed.
 - **Shopify's shape becomes the default** (RF-3). The control is "decided in architecture against its own markets", with no measure. That is the defect the 27 December change removed F2's rules for (design, section 15: a method rule rests on a measure). Naming Shopify's implementation "the reference model" makes its shape the model by definition.
 - **Regional needs** (RF-2, RF-11). Two problems:
   - every difference in the region becomes "a variant of the need", which conflates vendor choice with what varies across markets;
@@ -56,39 +56,39 @@ An independent review under `studies/class-model/briefs/IN-frame-reference-model
 
 ## Check 4. What is left of the old frame
 
-The places that would keep agreement among platforms as the test, or one platform's mechanism as the unit, after the change. All are facts at `c9097585`.
-- **`PLAN.md`:**
+The places that would keep agreement among platforms as the test, or one platform's mechanism as the unit, after the change. All are facts at [`c9097585`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/c9097585a8a43fe95b8ba742b445a07de6d8769e).
+- **[`PLAN.md`](../../PLAN.md):**
   - L11 and the narrowing test: "what the class establishes";
-  - L19, "The class first": unlike `CLAUDE.md` L45, it is not marked as under change;
+  - L19, "The class first": unlike [`CLAUDE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/95e31e2362604f25ef5060ef5de9e8aaff29248c/CLAUDE.md?plain=1#L45) L45, it is not marked as under change;
   - the safe shore: item 0, "how many establish it as their own"; item 1, "the variants the five references show"; item 2;
   - L37 and L200;
   - section 6, step 2: "Absence counts only from a complete list" (mechanism as the unit);
   - section 6, step 3: "Mill's methods of agreement and difference … Salla and Zid agree with each other and differ from Shopify and BigCommerce";
   - section 6, step 6 (L384): "which of the five hold each option".
-- **`DR-domain-design.md`, section 3:**
+- **[`DR-domain-design.md`](briefs/DR-domain-design.md#3-what-a-row-holds), section 3:**
   - one cell per platform for one item;
   - alignment as "both platforms";
   - `meanings` over two or more holders;
   - `varies` ("presence differs") and `absent`, both unmarked: only `established` carries "under change".
 
   **Section 15:** "That an app could do it is not enough", and holders realized by extension are not counted.
-- **`DR-domain.md`:** L58 to L60 (absence), L66, and L84 to L93 (basis, meanings, established). Only L88 is marked.
-- **`method/domain_merge.py`:**
+- **[`DR-domain.md`](briefs/DR-domain.md):** L58 to L60 (absence), L66, and L84 to L93 (basis, meanings, established). Only L88 is marked.
+- **[`method/domain_merge.py`](../../method/domain_merge.py):**
   - `compute_status`: the `varies` and `absent` branches as well as `established`;
   - `establishing_group` (`>= 2`);
   - `counted_holders` (`NOT_COUNTED_REALIZED`, roles);
-  - `roles.tsv`, and `EXCEPTIONS` (woopayments).
-- **`architecture/plan.md`:**
+  - [`roles.tsv`](domain/roles.tsv), and `EXCEPTIONS` (woopayments).
+- **[`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md):**
   - L83: "how many establish it";
   - L99: "one more vote … witness by role";
   - L269, L273 and L274;
   - decisions that rest on an `established` status or on a count (L12, L164, L228, L233, L281, L294: "four platforms … DRR-PAY-8, established").
-- **`architecture/fitness-test.md`** L622 to L623, E3 and E4 ("two or more platforms"), and **`fitness-recomputed.md`** L13 to L14.
-- **`founder-decisions.tsv`** (file lines; in `decisions-in-force.tsv` these are rows 35, 41 and 49, all `in force`):
+- **[`architecture/fitness-test.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/architecture/fitness-test.md)** L622 to L623, E3 and E4 ("two or more platforms"), and **[`fitness-recomputed.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/architecture/fitness-recomputed.md)** L13 to L14.
+- **[`founder-decisions.tsv`](../../founder-decisions.tsv)** (file lines; in [`decisions-in-force.tsv`](../../decisions-in-force.tsv) these are rows 35, 41 and 49, all `in force`):
   - L36 (12 December), the one row the proposal names;
   - L42 (14 December: the merge counts a holder only within its role);
   - L50 (14 December: "The baseline (frame), re-based on the class"), whose frame it replaces. Neither L42 nor L50 is named.
-- `reports/GM.md`: my patterns found nothing there. I didn't read it whole.
+- [`reports/GM.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/reports/GM.md): my patterns found nothing there. I didn't read it whole.
 
 ## Check 5. A better-established frame
 
@@ -99,7 +99,7 @@ The places that would keep agreement among platforms as the test, or one platfor
 Three more established practices complete it:
 - **FORM's layers** (Kang et al. 1998, *Annals of Software Engineering* 5): capability features kept apart from implementation-technique features, linked by the relation "implemented by";
 - **goal refinement by WHY and HOW questions** (van Lamsweerde 2001, RE'01), for climbing from a mechanism to its need;
-- **scoping** (Schmid 2002, already in `PLAN.md`), for what is common to Sharrwah.
+- **scoping** (Schmid 2002, already in [`PLAN.md`](../../PLAN.md)), for what is common to Sharrwah.
 
 What this would change:
 1. Each need gets a fit class against Shopify: fits as it stands; fits by configuration; fits by an extension Shopify names for it; buildable on its boundary resources only; partial fit (a misfit, with its type); or gap.
@@ -115,7 +115,7 @@ What this would change:
 - *Fix:* define common, optional and alternative (FODA's terms) as the scope of Sharrwah's product line, decided by scoping (Schmid 2002), with presence across exemplars recorded as evidence and never computed into the class. Correct the terms and the citation.
 
 **RF-2 (blocking): Exemplars' differences are made into variants of Sharrwah's need.**
-- *Evidence:* proposal 2.3 and 2.4 against Pohl et al. (the OVM models the product line's own variability). `PLAN.md` section 6, step 3 already separates a market cause from vendor choice.
+- *Evidence:* proposal 2.3 and 2.4 against Pohl et al. (the OVM models the product line's own variability). [`PLAN.md`](../../PLAN.md#6-the-rules-this-plan-adopts) section 6, step 3 already separates a market cause from vendor choice.
 - *Fix:* a difference becomes a variant only with a market cause (a named rule, or a market's practice). Otherwise it is a design alternative for architecture to weigh. Keep the cause step, restated without agreement (RF-8).
 
 **RF-3 (blocking): One vendor's implementation is named "the reference model", and its sources don't support that.**
@@ -139,7 +139,7 @@ What this would change:
 - *Fix:* restate by asking why of each mechanism (van Lamsweerde 2001). Stop at the first platform-neutral statement that covers every exemplar's item for it. Keep the mechanism linked beneath (FORM). Measure kappa on that defined task.
 
 **RF-8 (blocking): The absence rule, and the agreement-based cause test, remain.**
-- *Evidence:* the 71 `absent` rows, among them DRA-STO-23. `PLAN.md` section 6, steps 2 and 3. The `varies` and `absent` branches in `compute_status`. The search and matching causes (227 found only by the lookup) are not named.
+- *Evidence:* the 71 `absent` rows, among them DRA-STO-23. [`PLAN.md`](../../PLAN.md#6-the-rules-this-plan-adopts) section 6, steps 2 and 3. The `varies` and `absent` branches in `compute_status`. The search and matching causes (227 found only by the lookup) are not named.
 - *Fix:* absence applies to a mechanism, never to a need. Re-read the 71 for the need. Restate the cause step and `varies`. Make the route from Shopify's tree to the lookup part of reading each need.
 
 **RF-9 (blocking): "Meets 585" counts partial meets, and nothing records them.**
@@ -151,8 +151,8 @@ What this would change:
 - *Fix:* a need goes on the product-gap list only after a second reader's search, in the platform's own words as well as the domain's, finds no counterpart.
 
 **RF-11 (blocking): Founder rows are dropped without being named.**
-- *Evidence:* `founder-decisions.tsv` L36, "with what Shopify and Salla share always kept". L42 and L50 are not named either. All three are `in force` in `decisions-in-force.tsv` (rows 35, 41 and 49). L26 and L3 frame Salla and Zid as the region, "with the maturity of the best".
-- *Fix:* list each row the change supersedes or restates, with its `decisions-in-force.tsv` entry (`superseded` by the new row). Say what happens to the clause on what Shopify and Salla share. Show how the frame holds L26 and L3.
+- *Evidence:* [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/95e31e2362604f25ef5060ef5de9e8aaff29248c/founder-decisions.tsv?plain=1#L36) L36, "with what Shopify and Salla share always kept". L42 and L50 are not named either. All three are `in force` in [`decisions-in-force.tsv`](../../decisions-in-force.tsv) (rows 35, 41 and 49). L26 and L3 frame Salla and Zid as the region, "with the maturity of the best".
+- *Fix:* list each row the change supersedes or restates, with its [`decisions-in-force.tsv`](../../decisions-in-force.tsv) entry (`superseded` by the new row). Say what happens to the clause on what Shopify and Salla share. Show how the frame holds L26 and L3.
 
 **RF-12 (minor): Boundary resources are misattributed.**
 - *Evidence:* Flow and custom data are mostly merchant configuration.
@@ -166,9 +166,9 @@ What this would change:
 - *Evidence:* DRS-STO-3 and DRS-ORD-16, with 20 more overlapping.
 - *Fix:* restate it as the 27 rows of the first part, or drop it.
 
-## Re-check (the revision at `6c43b7b1`)
+## Re-check (the revision at [`6c43b7b1`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6c43b7b1388c772762e2242a69ab929219b6703f))
 
-This re-check covers the revised `reports/frame-reference-model.md` at `6c43b7b1`, where the revision came in with `95e31e23`. It takes each of RF-1 to RF-14 in turn, then reads the proposal's section 3 against `founder-decisions.tsv` lines 3, 26, 36, 42 and 50 and `decisions-in-force.tsv` rows 35, 41 and 49 (all three `in force`). 6 tool calls. The line numbers (L) are the revised proposal's unless another file is named.
+This re-check covers the revised [`reports/frame-reference-model.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/6c43b7b1388c772762e2242a69ab929219b6703f/reports/frame-reference-model.md) at [`6c43b7b1`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/6c43b7b1388c772762e2242a69ab929219b6703f), where the revision came in with [`95e31e23`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/95e31e2362604f25ef5060ef5de9e8aaff29248c). It takes each of RF-1 to RF-14 in turn, then reads the proposal's section 3 against [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/246037e447f73676086cdc9f4ae5ed1a140ac682/founder-decisions.tsv?plain=1#L3) lines 3, 26, 36, 42 and 50 and [`decisions-in-force.tsv`](../../decisions-in-force.tsv) rows 35, 41 and 49 (all three `in force`). 6 tool calls. The line numbers (L) are the revised proposal's unless another file is named.
 
 **Verdict.** 9 findings are taken and 5 are taken in part. None is left untaken. The revision brings 5 new blocking defects and 6 minor ones. Two of the blocking defects (RF-16 and RF-19) come from fixes this review proposed, and are mine as much as the revision's.
 
@@ -210,7 +210,7 @@ G0 (line 3: "None taken: let it come from the evidence") is read correctly at L3
 - *Evidence:*
   - L26 makes common, optional or alternative "Sharrwah's scoping decision … as product line scoping decides it (Schmid 2002)". L34 reads the class's extent as "scoped by Sharrwah".
   - Line 26 (the intent) says: "Engineering establishes from the references' evidence what is common"; "Sharrwah rules out nothing the class shows"; "narrowing what the class establishes needs a decision of mine or an engineering reason with evidence".
-  - `STATE.md` L234, quoting the founder's row "Scope and release order", says: "Scope is the whole class". I didn't read that row itself.
+  - [`STATE.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/246037e447f73676086cdc9f4ae5ed1a140ac682/STATE.md?plain=1#L234) L234, quoting the founder's row "Scope and release order", says: "Scope is the whole class". I didn't read that row itself.
   - *A reading, from my knowledge:* Schmid's scoping includes or excludes features by economic benefit.
   - The Schmid citation came from this review's RF-1 fix, and that fix was wrong here.
 - *Fix:*
@@ -223,7 +223,7 @@ G0 (line 3: "None taken: let it come from the evidence") is read correctly at L3
 - *Evidence:* L32 says "The clause … needs no rule: anything Shopify fits is in scope, whatever the others hold." This has four problems:
   - it contradicts L26, where scope is a scoping decision;
   - it answers a guard on what Shopify and Salla share by making Shopify alone the test of scope. That is the risk of Shopify's shape becoming Sharrwah's, at the level of scope, and it is silent on what Salla meets and Shopify doesn't;
-  - row 35 (line 36) also classifies the references "on the founder's four axes", which its note calls "re-viewable … not a requirement, or a statement that sharrwah leave what's specifically shopify, and salla have in common". Superseding the whole row drops the four-axes lens (`domain/references.tsv`) without saying so;
+  - row 35 (line 36) also classifies the references "on the founder's four axes", which its note calls "re-viewable … not a requirement, or a statement that sharrwah leave what's specifically shopify, and salla have in common". Superseding the whole row drops the four-axes lens ([`domain/references.tsv`](domain/references.tsv)) without saying so;
   - row 35 "replaces the architecture plan's ruling that counts the five alike", and L32 doesn't say whether that ruling stays gone.
 - *Fix:*
   - supersede only "witness by role";
@@ -265,17 +265,17 @@ G0 (line 3: "None taken: let it come from the evidence") is read correctly at L3
 
 **RF-24 (minor): the clean path's inventory leaves out the code and data.**
 - *Evidence:*
-  - `reports/agent-path-inventory.tsv` lists no file under `method/` or `studies/class-model/domain/`: none of `domain_merge.py`, `check_domain.py`, `test_domain_check.py`, `roles.tsv` or `references.tsv`.
-  - L38 names `domain_merge.py` and `roles.tsv` in prose, but not the checker or its test, and both enforce `established`.
+  - [`reports/agent-path-inventory.tsv`](../../reports/agent-path-inventory.tsv) lists no file under [`method/`](../../method) or [`studies/class-model/domain/`](domain): none of [`domain_merge.py`](../../method/domain_merge.py), [`check_domain.py`](../../method/check_domain.py), [`test_domain_check.py`](../../method/test_domain_check.py), [`roles.tsv`](domain/roles.tsv) or [`references.tsv`](domain/references.tsv).
+  - L38 names [`domain_merge.py`](../../method/domain_merge.py) and [`roles.tsv`](domain/roles.tsv) in prose, but not the checker or its test, and both enforce `established`.
 - *Fix:* add them to the inventory and to L38.
 
 **RF-25 (minor): L8 states as a fact what was found for most rows, not all.**
 - *Evidence:* L8 says "An absence was shown for a mechanism … and read as the need's" as a fact. This review found it for most of the 71 ("mostly"), and not every row was read.
 - *Fix:* mark it as a reading until L27's re-read of the 71.
 
-## Second re-check (the third version at `246037e4`)
+## Second re-check (the third version at [`246037e4`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/246037e447f73676086cdc9f4ae5ed1a140ac682))
 
-This re-check covers the third `reports/frame-reference-model.md` at `246037e4`, where the revision came in with that commit. It takes the findings still open after the re-check, then reads the proposal against `founder-decisions.tsv` lines 3, 26, 36, 42, 50 and 55. Line 55 is `decisions-in-force.tsv` row 54, "Scope and release order", `in force`. 4 tool calls. L is the third version's line.
+This re-check covers the third [`reports/frame-reference-model.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/246037e447f73676086cdc9f4ae5ed1a140ac682/reports/frame-reference-model.md) at [`246037e4`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/246037e447f73676086cdc9f4ae5ed1a140ac682), where the revision came in with that commit. It takes the findings still open after the re-check, then reads the proposal against [`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/founder-decisions.tsv?plain=1#L3) lines 3, 26, 36, 42, 50 and 55. Line 55 is [`decisions-in-force.tsv`](../../decisions-in-force.tsv) row 54, "Scope and release order", `in force`. 4 tool calls. L is the third version's line.
 
 **The bar** (the coordinator's): a new defect is blocking only if, as written, the frame would let the measured failure return (a need lost, a mechanism counted as a need, agreement or a count deciding scope), or if it contradicts a founder row it claims to keep.
 
@@ -297,7 +297,7 @@ This re-check covers the third `reports/frame-reference-model.md` at `246037e4`,
 | RF-21 | taken | L15. |
 | RF-22 | taken | L16 to L18. |
 | RF-23 | taken | L29. |
-| RF-24 | taken | L41, and `reports/agent-path-inventory.tsv` lines 78 to 82. |
+| RF-24 | taken | L41, and [`reports/agent-path-inventory.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f4a6c5e7e83cc42d21b4da25247603266a3b9f8a/reports/agent-path-inventory.tsv?plain=1#L78-L82) lines 78 to 82. |
 | RF-25 | taken | L8. |
 
 G0 (line 3) and the intent's "Engineering establishes … what is common" (line 26) are read correctly at L27 and L37.
@@ -324,11 +324,11 @@ G0 (line 3) and the intent's "Engineering establishes … what is common" (line 
 **RF-28 (blocking): with the roles gone, nothing keeps a need outside the class out of scope.**
 - *Evidence:*
   - L27 says "Every need any platform meets is in scope". Lines 26 and 55 say scope is "the class's capabilities", the class "that Shopify represents worldwide and Salla and Zid in the region".
-  - `domain/references.tsv` gives WooCommerce's operating model as "software the merchant installs, configures and uninstalls on its own WordPress site, on a hosting environment that must meet WooCommerce's server requirements".
-  - Row 41's `roles.tsv` kept WooCommerce out of "how a platform-operated service runs stores", except where its own service (WooPayments) was the evidence.
+  - [`domain/references.tsv`](domain/references.tsv) gives WooCommerce's operating model as "software the merchant installs, configures and uninstalls on its own WordPress site, on a hosting environment that must meet WooCommerce's server requirements".
+  - Row 41's [`roles.tsv`](domain/roles.tsv) kept WooCommerce out of "how a platform-operated service runs stores", except where its own service (WooPayments) was the evidence.
   - L34 and L35 supersede rows 35 and 41, and leave the axes to the founder.
   - So needs that arise only from running the software oneself (server requirements, installing and uninstalling, updates) would enter scope as the class's needs: a mechanism of another operating model counted as a need, against the founder rows the frame keeps.
-- *Fix:* "Every need the class serves is in scope. A need that arises only from a platform's operating model outside the class (`references.tsv`: WooCommerce's self-hosting) is restated for the need behind it under a platform-operated service. If none remains, it is recorded as outside the class: neither a gap nor a misfit." This rests on the intent (line 26) and on line 55, not on the founder's answer on the axes.
+- *Fix:* "Every need the class serves is in scope. A need that arises only from a platform's operating model outside the class ([`references.tsv`](domain/references.tsv): WooCommerce's self-hosting) is restated for the need behind it under a platform-operated service. If none remains, it is recorded as outside the class: neither a gap nor a misfit." This rests on the intent (line 26) and on line 55, not on the founder's answer on the axes.
 
 ### Minor
 

@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/money.tsv`, part EXT:
+From [`select/money.tsv`](../../select/money.tsv), part EXT:
 - Shopify: `payments-apps-graphql-schema/2026-10:*`, with its named types PaymentSession, CaptureSession, RefundSession and VoidSession (VerificationSession was read, not cited).
 - Salla: `GET /payment/methods`.
 - Zid: 040 (List Payment Methods), 029 (Get Payment Options, cited in DR-EXT-3), 012 (Payment Paid Event) and 001 (Execute Payment Request).
@@ -19,7 +19,7 @@ Neither changes a row.
 
 **Zid's two provider pages (012, 001).** After the tools' fix, their request and response bodies are extracted and keyed (`<op> request.<prop>`, `<op> response:<code>.<prop>`), and the rows now cite those keys: DRF-EXT-2, DRF-EXT-3, DRF-EXT-5 to DRF-EXT-8, DRS-EXT-1 to DRS-EXT-3 and DRR-EXT-7. Three citations keep their key into the page's YAML block (`L6-L312 --in <pointer>` and `L6-L446 --in <pointer>`, at sharrwah-knowledge-map@c141290b), because the extract still holds no row for them:
 - the operations' `Authorization` and `ProviderUrl` parameters (DRA-EXT-1, DRX-EXT-3);
-- the Payment Paid Event's summary in DRX-EXT-2. The operation's extract row is not used there because its description, which carries the page's markup, is not found by `quote_check.py`; the YAML operation's own description is found.
+- the Payment Paid Event's summary in DRX-EXT-2. The operation's extract row is not used there because its description, which carries the page's markup, is not found by [`quote_check.py`](../../../../../method/quote_check.py); the YAML operation's own description is found.
 
 ## cap_ids (a reading)
 
@@ -44,7 +44,7 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
 - **DRF-EXT-1, `declared meaning: salla, zid; role: woocommerce, bigcommerce`, `same` (now computes `established`).** Salla's `Payment.slug` ("A short identifier for a payment option.") and Zid's `payload[].code` ("A unique identifier code for the payment method, which can be used for reference in other parts of the system."). WooCommerce's `id` ("Payment gateway ID.") names a gateway, not a method, so it joins by role, as does BigCommerce's `provider_id`, seen only in an instance. That a payment option and a payment method are the same thing is the reading the review should check.
 - **DRF-EXT-2, `declared meaning: shopify, zid`, `same` (computes `established`).** Shopify's `externalHandle` ("A username or identifier associated with the account that the merchant has used with the partner") and Zid's `merchantId` ("Merchant's ID on the provider side.").
 - **DRX-EXT-2, `declared meaning: shopify, zid`, `same` (computes `established`).** Shopify's resolve, reject and pending mutations, and Zid's Payment Paid Event ("used to notify Zid Payments system of any updates regarding the status of a payment"). Both are the provider reporting the payment's outcome to the platform.
-- **Groups with `declared meaning` on rows whose `meanings` is `differ`** (they stay `varies`): DRF-EXT-4 (`declared meaning: shopify, zid, woocommerce; role: bigcommerce`), DRX-EXT-4 (`declared meaning: shopify, salla, zid; role: woocommerce`), DRR-EXT-3 (`declared meaning: shopify, salla; role: zid`, Zid's operation description not being found by `quote_check.py`) and DRR-EXT-4 (`declared meaning: salla, zid`).
+- **Groups with `declared meaning` on rows whose `meanings` is `differ`** (they stay `varies`): DRF-EXT-4 (`declared meaning: shopify, zid, woocommerce; role: bigcommerce`), DRX-EXT-4 (`declared meaning: shopify, salla, zid; role: woocommerce`), DRR-EXT-3 (`declared meaning: shopify, salla; role: zid`, Zid's operation description not being found by [`quote_check.py`](../../../../../method/quote_check.py)) and DRR-EXT-4 (`declared meaning: salla, zid`).
 - **`role` for every holder, each a reading:** the record row, DRF-EXT-5, DRF-EXT-8, DRS-EXT-1 to DRS-EXT-3, DRX-EXT-3, DRT-EXT-1 and DRA-EXT-2.
   - DRF-EXT-5: Shopify's `PaymentSession.id` is described only as "A globally-unique ID.", so only Zid's description states the meaning.
   - DRF-EXT-8: Zid names ISO 4217; BigCommerce's `currency_code` is seen only in an instance and names no list, so the row cannot be `standard`.
@@ -70,7 +70,7 @@ Bases were re-based per platform after the tools' fix of 13 December. A `declare
 - **DRR-EXT-16**, `role: woocommerce, bigcommerce`, `same`: the providers suggested depend on the store's country. WooCommerce's are seen in its providers answer per country (`WC-E-39d08e06`, YE; `WC-E-4708be16`, OM; `WC-E-6be25837`, SA; 42 statements in all list each country's providers and suggestions); BigCommerce lists providers by region (`BC-S-0151`). It is kept apart from DRR-EXT-6: a suggestion is not a condition.
 - **Shopify alone:** DRR-EXT-11 (payments apps approved by the platform), DRR-EXT-13 (a wind-down of at most six months), DRR-EXT-14 (sales go through the platform's checkout; no alternative payment processing without written authorization), DRT-EXT-3 (a custom payments extension on Shopify Plus only), DRQ-EXT-10 and DRQ-EXT-11 (retries in each direction).
 - **Statements with no `cite_key`, not cited:** BigCommerce's embedded payment provider list and its note that it may change (`BC-S-0142`, `BC-S-0155`); WooCommerce's that third-party services such as Stripe or PayPal may collect payment, that WooPayments is powered by Stripe, and that data passes to them under their own terms (`WC-S-0651`, `WC-S-0475`, `WC-S-0652`, `WC-S-0487`).
-- **Not citable by the check:** WooCommerce's gateway classes `WC_Payment_Gateway`, `WC_Payment_Gateway_CC` and `WC_Payment_Gateway_ECheck` (`WC-S-0434`, `WC-S-0436`, `WC-S-0437`) are cited at their class lines, which no function encloses; `domain_keys.py` resolves a code key only inside a function.
+- **Not citable by the check:** WooCommerce's gateway classes `WC_Payment_Gateway`, `WC_Payment_Gateway_CC` and `WC_Payment_Gateway_ECheck` (`WC-S-0434`, `WC-S-0436`, `WC-S-0437`) are cited at their class lines, which no function encloses; [`domain_keys.py`](../../../../../method/domain_keys.py) resolves a code key only inside a function.
 - **Left to PAY:** WooCommerce's "The fees for each transaction are determined exclusively by Stripe themselves." (`WC-S-0901`), a charge.
 
 ## What the rows let a reader answer
@@ -146,7 +146,7 @@ This record cites 54 extract rows. The rest stay at their keys:
 
 ## What BigCommerce's and WooCommerce's cells reflect
 
-- The added pass read the 345 statements of `select/money-EXT-statements.tsv` selected by rule (b′); its counts across DR-EXT-1 to DR-EXT-3 are in DR-EXT-1's notes.
+- The added pass read the 345 statements of [`select/money-EXT-statements.tsv`](../../select/money-EXT-statements.tsv) selected by rule (b′); its counts across DR-EXT-1 to DR-EXT-3 are in DR-EXT-1's notes.
 - In this record:
   - BigCommerce: 62 statements on providers (`CM-PAY-011`), 51 of them rows of its payment gateway table. 4 of the other 11 filled or added rows (DRX-EXT-1, DRR-EXT-6, DRR-EXT-16, DRR-EXT-17), and 3 rows of the table give DRR-EXT-15 its sections. The table's per-gateway features (manual capture, 3-D Secure, multicurrency, stored methods, recurring payments, multi-storefront) stay at their keys, as in the first run. A PayPal Braintree account application not guaranteeing approval (`BC-S-0156`) is the provider's own review of the merchant, and is left.
   - WooCommerce: 76 statements on providers (`CM-PAY-011`). 8 were used (DRX-EXT-5, DRX-EXT-8, DRR-EXT-12, DRR-EXT-16). The rest are the per-country suggestion rows of the same kind as the three cited, marketplace names, the checkout block's extensibility links, and statements with no `cite_key` (above).
@@ -159,7 +159,7 @@ This record cites 54 extract rows. The rest stay at their keys:
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRF-EXT-1: Shopify `PaymentGateway`, absent from the admin schema (PaymentSettings cited): no store-level list of providers; `PaymentMethods` and `OrderTransaction.gateway` name what a transaction used. Established to varies.
 - DRF-EXT-2: Salla `provider_account` and WooCommerce `merchant_account`, absent (the payment methods operation; the gateways controller). No `src/` REST controller holds one either (WooCommerce's payments settings controller holds `account_connected`, whether an account is connected). Established to varies.
@@ -167,4 +167,4 @@ A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcom
 - Statements read and left: BC-S-0122 (the Payments API's endpoint; DRX-EXT-1 holds it); WooPayments' per-method settings options (16 option rows: one store's values; DRF-EXT-1 and DRF-EXT-4 hold WooCommerce's method identifier and enabled flag).
 - New rows whose status is open: DRR-EXT-46.
 
-Read again in part 10 (`studies/class-model/domain/review/shopify-not-held-run10.tsv`; reading lines in `not-held-reads-part10.tsv`): DRR-EXT-17 and DRX-EXT-8 held as themselves (above; each basis and `meanings` a reading). DRF-EXT-3 and DRR-EXT-46 stay not held. The pointer CustomerPaymentMethodRemoteInput (the remote gateways a customer payment method is imported from) is left at its key: a narrower item than DRR-EXT-17's.
+Read again in part 10 ([`studies/class-model/domain/review/shopify-not-held-run10.tsv`](../../review/shopify-not-held-run10.tsv); reading lines in [`not-held-reads-part10.tsv`](../../review/not-held-reads-part10.tsv)): DRR-EXT-17 and DRX-EXT-8 held as themselves (above; each basis and `meanings` a reading). DRF-EXT-3 and DRR-EXT-46 stay not held. The pointer CustomerPaymentMethodRemoteInput (the remote gateways a customer payment method is imported from) is left at its key: a narrower item than DRR-EXT-17's.

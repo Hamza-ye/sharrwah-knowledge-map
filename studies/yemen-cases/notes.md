@@ -4,16 +4,16 @@
 
 ### What was read
 
-- `conditions.tsv` (2,532 rows, parts A to F), `pass2/wordings.tsv` (870 pass 1 wordings) and the six `pass1/notes-<part>.md`.
-- The quotes in `citations.tsv`, searched for the names that place groupings rest on.
+- [`conditions.tsv`](conditions.tsv) (2,532 rows, parts A to F), [`pass2/wordings.tsv`](pass2/wordings.tsv) (870 pass 1 wordings) and the six `pass1/notes-<part>.md`.
+- The quotes in [`citations.tsv`](citations.tsv), searched for the names that place groupings rest on.
 - **Sources opened: none.** Every identification and grouping below rests on the rows, their quotes and pass 1's notes.
 
 ### Counts
 
-- `groups.tsv`: 561 groups over all 2,532 rows; each row is in exactly one group. The review round raised this to 728, and the second review round to 739 (see their counts, at the end).
+- [`groups.tsv`](groups.tsv): 561 groups over all 2,532 rows; each row is in exactly one group. The review round raised this to 728, and the second review round to 739 (see their counts, at the end).
 - 213 groups join rows from more than one part, bringing together 644 pass 1 wordings (listed below).
 - 84 pass 1 wordings have their rows split between two or more groups, under rule 2 (listed below).
-- `places.tsv`: 346 places: the 283 places pass 1 gives, 61 parties' services, and two authority areas added for step 2b (the European Union's area; the unified Republic's area).
+- [`places.tsv`](places.tsv): 346 places: the 283 places pass 1 gives, 61 parties' services, and two authority areas added for step 2b (the European Union's area; the unified Republic's area).
 - 155 places are grouped with another (148 before chains and translated seats were allowed): 111 areas and 44 authorities. By `why` of each place's own link: 37 rule, 69 variant, 49 source. No service is grouped.
 
 ### How conditions were sized (rule 2)
@@ -440,13 +440,13 @@ Sources that disagree, each with its rows and their citations; the group each si
 ### Problems with the brief
 
 - Fixed: rule 5's chains, which the checker first refused (a grouping only to a place grouped with itself, on one source), and translated seats, which it first counted as a change of seat. Both are now accepted, and the groupings they allow are added above.
-- Rule 4 asks for one service per party, but the rows name parties inconsistently (a brand, a bank, an operator: Cash and Tamkeen; Floosak, Yemen Kuwait Bank and Quality Connect; SabaCash, SabaFon and CAC Islamic Bank). `places.tsv` lists the services under the names the rows use, with the operator in the note; step 2b may need to add others, and step 2c groups them.
+- Rule 4 asks for one service per party, but the rows name parties inconsistently (a brand, a bank, an operator: Cash and Tamkeen; Floosak, Yemen Kuwait Bank and Quality Connect; SabaCash, SabaFon and CAC Islamic Bank). [`places.tsv`](places.tsv) lists the services under the names the rows use, with the operator in the note; step 2b may need to add others, and step 2c groups them.
 
 ## Step 2c: unknowns and notes
 
 ### Places step 2b added
 
-Step 2b added 46 places (59 rows in `pass2/places-1.tsv` to `places-4.tsv`, as ranges added some of the same): 24 products, named `<product> (<party>)'s service`; 16 parties' services; and 6 authorities' areas. The join listed each grouped with itself. With them, `places.tsv` has 392 places, and 158 are grouped with another (113 areas, 45 authorities), against 155 before step 2c.
+Step 2b added 46 places (59 rows in [`pass2/places-1.tsv`](pass2/places-1.tsv) to [`places-4.tsv`](pass2/places-4.tsv), as ranges added some of the same): 24 products, named `<product> (<party>)'s service`; 16 parties' services; and 6 authorities' areas. The join listed each grouped with itself. With them, [`places.tsv`](places.tsv) has 392 places, and 158 are grouped with another (113 areas, 45 authorities), against 155 before step 2c.
 
 **Grouped:**
 - `Sana'a-Based Authority (SBA)'s area` → `the Sana'a authorities' area (سلطات صنعاء)` (variant): the same name reordered and translated, with Based and its abbreviation, as item 091 writes it (the authorities based in Sana'a (SBA), YE-D788). It chains to `Houthis' area`.
@@ -457,19 +457,19 @@ Step 2b added 46 places (59 rows in `pass2/places-1.tsv` to `places-4.tsv`, as r
 **Kept apart:**
 - **Brand and company.** `Kuraimi Islamic Bank's service` (YQ-C397, YQ-C398) stays apart from `Kuraimi Islamic Microfinance Bank's service`: no cited source uses both names. The page these rows come from names its bank بنك الكريمي الإسلامي in its footer and nowhere names it a microfinance bank, and lists 12 branches, against 243 and 210 for the microfinance bank (YQ-D608, YQ-E638). Its brand may be Ki Bank: item 131 calls the Ki Bank app Alkuraimi Islamic Bank's (YQ-D635), which range 2 placed at `Ki Bank (Kuraimi Islamic Microfinance Bank)'s service`. No source joins the two banks, so I couldn't settle which bank Ki Bank belongs to.
 - `National Wallet Company's service` (YQ-E006): its name is close to ONE Cash's operator, the National Electronic Wallet Company, and to MEPS Yemen's National Wallet, but no cited source names it with either.
-- **Products.** The ranges named each product's party as `places.tsv` names it, so no two product places are one. A product stays apart from its party's service, under step 2b's product rule. `e-invoicing (MEPS Yemen)'s service` and `E-billing (MEPS Yemen)'s service` are two products: MEPS Yemen's pages give them as خدمة الفوترة الإلكترونية (item 229) and نظام تحصيل الفواتير (item 228).
+- **Products.** The ranges named each product's party as [`places.tsv`](places.tsv) names it, so no two product places are one. A product stays apart from its party's service, under step 2b's product rule. `e-invoicing (MEPS Yemen)'s service` and `E-billing (MEPS Yemen)'s service` are two products: MEPS Yemen's pages give them as خدمة الفوترة الإلكترونية (item 229) and نظام تحصيل الفواتير (item 228).
 - **Authorities.** `Ministry of Finance's area` (YQ-E197, YQ-E198): item 154 says its circular paid salaries across Houthi-controlled areas (YE-E201), but names no governing body it belongs to. `Ministry of Justice's area` (YQ-E631, YQ-E889) is seatless: item 278 says its circular carries out Council of Ministers decision No. 13 of 2025 (YE-E1317), but that council's place is seatless too, and a seatless body groups only on a source that gives its seat or side. `Governor of Aden's area`, and the Al-Mahra and Hadramawt local authorities' areas: no cited source ties them to a governing body, and item 164 says Al-Mahra's local authority defied the government's orders (YE-E512).
 - **The July 2024 agreement.** `IRG and HC areas` (item 249, YQ-E794) stays apart: no cited source uses it with the name above or with `the areas of the internationally recognized government and the Houthis' areas of influence` (areas of influence is not the same word as controlled). In YG-041 the agreement therefore stands at two places that name both sides, besides YQ-E445 at `place not stated`.
 
 **Sources opened in step 2c:**
-- `evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/061-kibanks.com/text.txt` (line 140): to read the name of the bank whose service points page gives YQ-C397 and YQ-C398. The rows give it only from the footer.
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/228-mepsyemen.com/raw.html` (lines 40-46) and `229-mepsyemen.com/text.txt` (lines 30-37): to read the product names above the texts of YQ-E715 and YQ-E718, which their quotes leave out.
+- [`evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/061-kibanks.com/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/40a11e791f71d076f3ecf7e12bf78c1d63e51847/evidence/yemen/runs/20261010T072550Z-sanaa-operators-search/items/061-kibanks.com/text.txt#L140) (line 140): to read the name of the bank whose service points page gives YQ-C397 and YQ-C398. The rows give it only from the footer.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/228-mepsyemen.com/raw.html`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/40a11e791f71d076f3ecf7e12bf78c1d63e51847/evidence/yemen/runs/20261010T050304Z-cited-sources/items/228-mepsyemen.com/raw.html#L40-L46) (lines 40-46) and [`229-mepsyemen.com/text.txt`](https://229-mepsyemen.com/text.txt) (lines 30-37): to read the product names above the texts of YQ-E715 and YQ-E718, which their quotes leave out.
 
 ### Unknowns
 
 The fix round for the independent review closed YA-40's unknown and removed its row; see the end of these notes.
 
-`unknowns.tsv` has five rows, one for each axis whose `today` has an `unknown` part. Each part is at a place whose only row is `proposed` or `ended`. The same five parts have been in today since the first build (see the counts after each review round).
+[`unknowns.tsv`](unknowns.tsv) has five rows, one for each axis whose `today` has an `unknown` part. Each part is at a place whose only row is `proposed` or `ended`. The same five parts have been in today since the first build (see the counts after each review round).
 
 - **By who could close them:**
   - `founder`, one: YA-40, the anti-usury law at the House of Representatives in Sana'a's area. Saba is the source item 038 gives for the House's vote. saba.ye answered HTTP 403 to the run fetched from outside Yemen, and the founder saved one Saba page (F01) from inside Yemen.
@@ -480,7 +480,7 @@ The fix round for the independent review closed YA-40's unknown and removed its 
   - every case keeps the five parts of today, except YC-187, which puts YA-88's part at YQ-E118's ended state (basis `occurred`);
   - a `proposed` state builds no case, so the other four parts are in all 350 cases.
 
-  So `unknowns.tsv` has no row about a case. Each row's `why_not_held` gives how many cases carry its part.
+  So [`unknowns.tsv`](unknowns.tsv) has no row about a case. Each row's `why_not_held` gives how many cases carry its part.
 - **How they were looked for.** Each row's `read` gives its search, and each file read with whether it could be read. Every search ran over all the readable text the brief allows, 826 files:
   - the item texts of the three web runs, 449: each item folder's `.txt` files except `headers.txt` and `duplicate-of.txt`, and its `raw.json` (cited sources 264, operators 112, Sana'a rules 73). 38 of them come from items the manifests list as blocked or gone, and hold a block or error page;
   - the community clients' files, 338: those under 2 MB that aren't images or lock files;
@@ -498,7 +498,7 @@ The fix round for the independent review closed YA-40's unknown and removed its 
 
 **Sources opened for the unknowns, after the build:**
 - the files in each row's `read`, to look for the state its part needs;
-- the four runs' `README.md`, the three web runs' `manifest.tsv`, and `evidence/yemen/blocked-evidence-founder/README.md` and `manifest.tsv`: to see where each item was fetched from, and which were blocked.
+- the four runs' `README.md`, the three web runs' `manifest.tsv`, and [`evidence/yemen/blocked-evidence-founder/README.md`](../../evidence/yemen/blocked-evidence-founder/README.md) and `manifest.tsv`: to see where each item was fetched from, and which were blocked.
 
 That README also says the founder reports that the remaining addresses on the fetch list could not be opened from inside Yemen either. That is the founder's report, not evidence of what saba.ye does, so YA-40's route rests on the 403s and on F01.
 
@@ -506,7 +506,7 @@ That README also says the founder reports that the remaining addresses on the fe
 
 ### What was read
 
-- `review/returns-1.tsv` and `review/returns-2.tsv` (142 rows on 128 groups), `review/review-notes-1.md` and `review-notes-2.md`, and `review-axes.md`.
+- [`review/returns-1.tsv`](review/returns-1.tsv) and [`review/returns-2.tsv`](review/returns-2.tsv) (142 rows on 128 groups), [`review/review-notes-1.md`](review/review-notes-1.md) and [`review-notes-2.md`](review/review-notes-2.md), and [`review-axes.md`](review-axes.md).
 - The brief's new rulings: rule 2's lists that grow, instruments in force together and parts of one source, and step 2b's line on one state at different detail.
 
 ### How the fixes were made
@@ -516,14 +516,14 @@ That README also says the founder reports that the remaining addresses on the fe
   - **instruments in force together:** each law, regulation, circular or instruction is its own condition, unless one states the other's rule at more detail (YG-080, YG-191, YG-194, YG-202, YG-225, YG-236, YG-371, YG-408, YG-414, YG-415, YG-422, YG-446);
   - **parts of one source:** a party's pages that state different facts on one date are split where each row states one of them (YG-166).
 - **Labels.** Rows that state one thing at different detail take the label of what both state, and the rest goes in `note`. Where a party's pages, or one source's rows, each list their own items, lists that hold together, the rows take one label and each list stays in `note` (for example YG-030, YG-163, YG-212, YG-243, YG-280, YG-331).
-- **Places.** A row's place was changed only where step 2b's place rule allows it: to an authority's area for a rule that authority sets, or to a named party's service. The edits are in `pass2/states-<k>.tsv`, and each row's `group_id` equals its group in `groups.tsv`.
+- **Places.** A row's place was changed only where step 2b's place rule allows it: to an authority's area for a rule that authority sets, or to a named party's service. The edits are in `pass2/states-<k>.tsv`, and each row's `group_id` equals its group in [`groups.tsv`](groups.tsv).
 - **One group per row.** Where a suggested split would put one row in two conditions, because the row names several problems, requirements or facts, the row stays with its main statement and the rest goes in its `note`. Each case is given under its group.
 
 ### Fixes, by group
 
 - **YG-001.** Followed both returns. Averages over a stated period (YQ-D187, YQ-D406 to D417, YQ-D524, YQ-E392, YQ-E447) split to YG-562. The Sana'a rows giving 531 buying, 533 selling (YQ-D068, D185, E080, E870) take the label 'YER 533' of the single figure (YQ-E882, E642, C454, C467), with the pair in note. The 2025 tie at place not stated (YQ-D056, D458, E644) stands: different rates in one year.
 - **YG-006.** Followed both returns. YQ-E757, E784 and E645 ('held steady by strict foreign-exchange controls') take the label 'fixed and enforced' of YQ-D466, D390 and E626, as one controlled rate at different detail. The place 'the old-rial zone' is grouped with Houthi-controlled areas on item 155 (YE-E266, YE-E267), so YQ-E260 joins that part. The February 2026 dispute at the IRG's area (fixed against floating) stands: the sources make it.
-- **YG-007.** Not followed. YQ-E749 (the currency 'improved markedly', per the Aden governor) stays at the IRG's area, the place pass 1 gave it (CBY-Aden's area) as `places.tsv` groups it. Why: see 'Returns not followed' below.
+- **YG-007.** Not followed. YQ-E749 (the currency 'improved markedly', per the Aden governor) stays at the IRG's area, the place pass 1 gave it (CBY-Aden's area) as [`places.tsv`](places.tsv) groups it. Why: see 'Returns not followed' below.
 - **YG-011.** Followed all three returns. Split: whether the supply is curtailed, suspended or tightened (YQ-E266, E290, E307, E275, D526) to YG-563; the mechanism stays. YQ-D436, E251 and E301 share the label 'essential imports financed by the central bank at the official rate'; YQ-E251 and E301 move to Central Bank of Yemen's area with YQ-D436, and YQ-E270 and E773, the Aden central bank's own acts, to the IRG's area. YQ-E345 and E421 take 'currency auctions', with their take-up in note.
 - **YG-013.** Followed. Split by mechanism: letters of credit, SWIFT and auctions stay in YG-013 (YQ-E267, E268, E271); the import committee's mechanism to YG-564 (YQ-E277, E280, E423, E279, E424); the mandate to finance Houthi-aligned companies to YG-565 (YQ-E282); YQ-E291 moves to the banknote condition, YG-024.
 - **YG-014.** Followed. Split: where the currency comes from (YQ-E727, D465, remittances) to YG-566; the channel importers use (money exchangers, the parallel market) stays in YG-014.
@@ -533,7 +533,7 @@ That README also says the founder reports that the remaining addresses on the fe
 - **YG-026.** Followed: issuance (YQ-A005, and Sana'a's coin and note issues A026, D224, E318, C448, D172, E314, E434, E622, E647, E719) moves to YG-027, so YG-026 keeps whether the coins and notes may be used, and the dispute at Central Bank of Yemen's area (YQ-A004 against A005) goes.
 - **YG-027.** Followed: renamed at the act, whether a central bank is issuing new banknotes or coins, with the issuer as the place; joins the issuance rows of YG-024 (YQ-B034, B035, C076) and YG-026. All take one label, 'new notes or coins issued', with the coin or note and the amount in note, so successive issues don't replace one another.
 - **YG-030.** Followed the second fix. One label, 'problems of handling cash', for all six rows, with each page's list in note. The split by problem can't be made: YQ-C177, C266 and C342 each name several problems, and a row goes in one group only. The group becomes a constant.
-- **YG-031.** Not followed. YQ-D066 and D283 stay at the IRG's area and YQ-B159 at Houthis' area, their pass 1 places (the Central Bank in Aden's and the Government of Change and Building's areas) as `places.tsv` groups them. Items 013, 063 and 062, opened for this, name no area for the shortage, so no other area is open either. Why: see 'Returns not followed' below.
+- **YG-031.** Not followed. YQ-D066 and D283 stay at the IRG's area and YQ-B159 at Houthis' area, their pass 1 places (the Central Bank in Aden's and the Government of Change and Building's areas) as [`places.tsv`](places.tsv) groups them. Items 013, 063 and 062, opened for this, name no area for the shortage, so no other area is open either. Why: see 'Returns not followed' below.
 - **YG-040.** Not followed. YQ-E606 stays at Aden, the place pass 1 gave it. Why: see 'Returns not followed' below.
 - **YG-041.** Followed all three returns, and split the rest of the group by the brief's lists that grow. Places: YQ-D537 to the IRG's area, as YQ-E722; YQ-C369 to Houthis' area, as YQ-C368; and YQ-A021, whose source tags the decision 'المركزي اليمني - عدن' (YE-A060), to the IRG's area. Labels: YQ-B002, E822, E443 and E586 take YQ-A045's '6 Sana'a-based banks barred' (one measure, with or without its list, or stated as the licences revoked or suspended), and YQ-C369 takes 'Kuraimi Islamic Microfinance Bank barred'. YG-041 keeps the two central banks' 2024 bans, each a whole list at its own area, and the July 2024 agreement cancelling both. Split: the June 2025 Kuraimi circular (YG-573); the US designations of Yemen Kuwait Bank (YG-574), International Bank of Yemen (YG-575, relabelled 'International Bank of Yemen designated') and two unnamed banks (YG-576, YQ-D460); the licensing rule (YG-577, YQ-A033); the Houthi authorities' 2023 bar on four banks (YG-578, YQ-E274); and banks' practice towards Kuraimi (YG-579, YQ-E641).
 - **YG-042.** Followed the first fix: YQ-B008 and B012 share 'liquidate within 15 days', one decision stated with and without the duty to report the balances, which stays in YQ-B008's note.
@@ -558,8 +558,8 @@ That README also says the founder reports that the remaining addresses on the fe
 - **YG-109.** Followed: YQ-D545 leaves the condition, to YG-613, a condition on the Sa'id al-Jamal network's scheme. It was not joined to the December 2023 designation (now YG-590), since its state is a scheme, not a designation.
 - **YG-110.** Followed: how difficult it is (YQ-D215) splits to YG-614; YG-110 keeps whether and through whom money can be sent.
 - **YG-111.** Followed: moving rial cash (YQ-D334) splits to YG-615; YG-111 keeps moving foreign currency (YQ-E327).
-- **YG-113.** Followed in part: split by direction. YG-113 keeps transfers from government-held to Houthi-held areas; from Sana'a to Aden goes to YG-616 (YQ-D622, the reverse figure in note); direction not stated to YG-617 (YQ-E811). The rows were not moved off the routes: pass 1 gave them those places, step 2b's rule takes a row that is no authority's rule and no party's service to that place as `places.tsv` groups it, and rule 5 joins a route to no area (it is neither a respelling of one nor named for the same area by one source). So within each direction the parts stay by the places pass 1 gave.
-- **YG-114.** Not followed. YQ-D478 stays at Houthis' area: pass 1 placed it at the Houthi group's area, which `places.tsv` groups with Houthis' area. Why: see 'Returns not followed' below.
+- **YG-113.** Followed in part: split by direction. YG-113 keeps transfers from government-held to Houthi-held areas; from Sana'a to Aden goes to YG-616 (YQ-D622, the reverse figure in note); direction not stated to YG-617 (YQ-E811). The rows were not moved off the routes: pass 1 gave them those places, step 2b's rule takes a row that is no authority's rule and no party's service to that place as [`places.tsv`](places.tsv) groups it, and rule 5 joins a route to no area (it is neither a respelling of one nor named for the same area by one source). So within each direction the parts stay by the places pass 1 gave.
+- **YG-114.** Not followed. YQ-D478 stays at Houthis' area: pass 1 placed it at the Houthi group's area, which [`places.tsv`](places.tsv) groups with Houthis' area. Why: see 'Returns not followed' below.
 - **YG-117.** Followed: split by the party bound; remote-area agents' ceiling (YQ-F122) to YG-618, exchange companies and networks stay in YG-117.
 - **YG-120.** Not followed. YQ-A008 stays at 'Saudi Arabia to Yemen (corridor)', the place pass 1 gave it; rule 5 joins the corridor to no area, as it is neither a respelling of one nor named for the same area by one source. Why: see 'Returns not followed' below.
 - **YG-122.** Followed: each area's share of inflows (YQ-E774, labelled 'Most inflows', its access in note) to YG-619; whether banks can pay out (YQ-E782) to YG-620; YG-122 keeps access to formal services, cost and speed (YQ-D529, E775).
@@ -611,7 +611,7 @@ That README also says the founder reports that the remaining addresses on the fe
 - **YG-331.** Followed the first fix: Procorners's nine posts share 'available', the stores each names in note.
 - **YG-342.** Followed the first fix: split by the foreign store, Alibaba (YG-677), SHEIN (YG-678) and Noon (YG-679); YG-342 keeps Procorners's general shipping policy (YQ-C523).
 - **YG-343.** Followed: YQ-C542 takes YQ-C518's label, the same next-day delivery.
-- **YG-346.** Followed: YQ-E536 moves to the EB store's service, added to `places.tsv` as a party's service grouped with itself, since the store's owner states its own practice (YE-E575).
+- **YG-346.** Followed: YQ-E536 moves to the EB store's service, added to [`places.tsv`](places.tsv) as a party's service grouped with itself, since the store's owner states its own practice (YE-E575).
 - **YG-347.** Followed: specialised platforms (YQ-E138, E532) split to YG-680, and YG-347 keeps social media; YQ-E090, which the same source pairs with YQ-E138, is relabelled 'social media'.
 - **YG-371.** Followed: the registration deadline (YQ-F128) splits to YG-681; YG-371 keeps the law's prior licence (YQ-B103).
 - **YG-388.** Followed: whether registration must be completed in person (YQ-F133) splits to YG-682; YG-388 keeps whether a merchant can apply online.
@@ -662,7 +662,7 @@ That README also says the founder reports that the remaining addresses on the fe
 
 ### Returns not followed
 
-- **Place not stated (YG-007, YG-031, YG-040, YG-114).** These returns ask to move a market fact to place not stated. Pass 1 placed each of these rows at an authority's area or at a named area. Step 2b's place rule gives such a row, which is neither an authority's rule nor a party's own service, its pass 1 place as `places.tsv` groups it, and the checker refuses any other area for it. Place not stated is open only to rows that pass 1 placed nowhere, or in Yemen as a whole. So YQ-E749, D066 and D283 stay at the IRG's area, YQ-B159 and D478 at Houthis' area, and YQ-E606 at Aden.
+- **Place not stated (YG-007, YG-031, YG-040, YG-114).** These returns ask to move a market fact to place not stated. Pass 1 placed each of these rows at an authority's area or at a named area. Step 2b's place rule gives such a row, which is neither an authority's rule nor a party's own service, its pass 1 place as [`places.tsv`](places.tsv) groups it, and the checker refuses any other area for it. Place not stated is open only to rows that pass 1 placed nowhere, or in Yemen as a whole. So YQ-E749, D066 and D283 stay at the IRG's area, YQ-B159 and D478 at Houthis' area, and YQ-E606 at Aden.
 - **Routes and the corridor (YG-113, YG-120, YG-123).** Rule 5 joins a route to no area: it is not a respelling of one, and no source names it for the same area. Pass 1 gave the routes as places, so their rows stay at them. YG-113 and YG-123 are split as their returns ask.
 - **Followed in part:** YG-024 (no label per list of parties), YG-046 (lists that grow, in place of either suggested form), YG-106 and YG-107 (UNMONEY's rule and the closure of own networks are one rule from June 2024), YG-147 (YQ-D105 to its own condition), YG-243 and YG-310 (rows naming several requirements or obstacles), YG-446 (importers' registration), YG-502 (market supply), and YG-508 (YQ-E226 to its own condition, not YG-510). The reasons are under each group.
 
@@ -671,13 +671,13 @@ That README also says the founder reports that the remaining addresses on the fe
 - `the old-rial zone` → `Houthi-controlled areas` (source, YE-E266, YE-E267: item 155), under YG-006.
 - `the north` → `the North` (variant), under YG-478. It chains to `Houthi-controlled areas`.
 - `EB store's service` added (service, grouped with itself), under YG-346.
-- `places.tsv` now lists 393 places.
+- [`places.tsv`](places.tsv) now lists 393 places.
 
 ### Sources opened in the review round
 
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/013-alayyam.info/text.txt`, `.../063-cby-ye.com/text.txt` and `evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/062-26sep.net/text.txt` (YG-031): to see whether they name an area for the cash shortage of YQ-D066, D283 and B159. None does; item 013 is datelined Aden.
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/197-alaraby.co.uk/text.txt` (review note 1's question): to read how item 197 names the central bank whose measures YE-E668 reports.
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/192-aa.com.tr/text.txt` (YG-041): to see whether item 192 gives the seat of the central bank that suspended the six banks' licences (YQ-E586). It does not, so the row stays at `Central Bank of Yemen's area`.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/013-alayyam.info/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/013-alayyam.info/text.txt), `.../063-cby-ye.com/text.txt` and [`evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/062-26sep.net/text.txt`](../../evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/062-26sep.net/text.txt) (YG-031): to see whether they name an area for the cash shortage of YQ-D066, D283 and B159. None does; item 013 is datelined Aden.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/197-alaraby.co.uk/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/197-alaraby.co.uk/text.txt) (review note 1's question): to read how item 197 names the central bank whose measures YE-E668 reports.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/192-aa.com.tr/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/192-aa.com.tr/text.txt) (YG-041): to see whether item 192 gives the seat of the central bank that suspended the six banks' licences (YQ-E586). It does not, so the row stays at `Central Bank of Yemen's area`.
 
 ### Problems with the brief
 
@@ -686,7 +686,7 @@ That README also says the founder reports that the remaining addresses on the fe
 
 ### Counts after the round
 
-- `groups.tsv`: 728 groups over all 2,532 rows.
+- [`groups.tsv`](groups.tsv): 728 groups over all 2,532 rows.
 - The build: 241 axes and 487 constants. It is past 20 axes, so the build stops for review.
 - Today has 11 disputed parts:
   - the precision tie at YA-01's place not stated, which stands;
@@ -698,12 +698,12 @@ That README also says the founder reports that the remaining addresses on the fe
 
 ### What was read
 
-- `review/returns-1b.tsv` (22 rows) and `review/returns-2b.tsv` (16 rows): 38 rows on 37 axes. Their axis ids are those of the `axes.tsv` at commit `71ab056`, and so are the ids below, except under "Counts after the round".
-- The "Second review" sections of `review/review-notes-1.md` and `review-notes-2.md`, and `review-axes.md`.
+- [`review/returns-1b.tsv`](review/returns-1b.tsv) (22 rows) and [`review/returns-2b.tsv`](review/returns-2b.tsv) (16 rows): 38 rows on 37 axes. Their axis ids are those of the [`axes.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/71ab056a06b2c7b3795a8c51734a6129c7d6f232/studies/yemen-cases/axes.tsv) at commit [`71ab056`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/71ab056a06b2c7b3795a8c51734a6129c7d6f232), and so are the ids below, except under "Counts after the round".
+- The "Second review" sections of [`review/review-notes-1.md`](review/review-notes-1.md) and [`review-notes-2.md`](review/review-notes-2.md), and [`review-axes.md`](review-axes.md).
 
 ### How the fixes were made
 
-As in the review round: the reviewers' fixes are advice, and each was decided under the brief. New groups take ids from YG-729 to YG-739. Rows were relabelled or placed in `pass2/states-<k>.tsv`, keeping each row's `group_id` equal to its group in `groups.tsv`. Most returns are labels: a figure, list or detail given with and without the rest, now one label of what all the rows state, with the rest in `note`.
+As in the review round: the reviewers' fixes are advice, and each was decided under the brief. New groups take ids from YG-729 to YG-739. Rows were relabelled or placed in `pass2/states-<k>.tsv`, keeping each row's `group_id` equal to its group in [`groups.tsv`](groups.tsv). Most returns are labels: a figure, list or detail given with and without the rest, now one label of what all the rows state, with the rest in `note`.
 
 ### Fixes, by axis and group
 
@@ -764,12 +764,12 @@ As in the review round: the reviewers' fixes are advice, and each was decided un
 
 ### Sources opened in the second review round
 
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/046-bti-project.org/text.txt` (YA-15 YG-024): to see whether item 046 names the authority that banned the new notes (YQ-D220): it does not.
-- `evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/040-moit.gov.ye/raw.html` (line 1200) and the fetch records of items 040 and 051 (YA-159 YG-401): to see which file the archive's entry for decision No. 10 links (YQ-B067's year 2022): the file of decision No. 10 of 1446 on American and Israeli goods, item 051.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/046-bti-project.org/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/046-bti-project.org/text.txt) (YA-15 YG-024): to see whether item 046 names the authority that banned the new notes (YQ-D220): it does not.
+- [`evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/040-moit.gov.ye/raw.html`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/f3ed2df048c06491a76a8f69dbe21462ccc77507/evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/040-moit.gov.ye/raw.html#L1200) (line 1200) and the fetch records of items 040 and 051 (YA-159 YG-401): to see which file the archive's entry for decision No. 10 links (YQ-B067's year 2022): the file of decision No. 10 of 1446 on American and Israeli goods, item 051.
 
 ### Counts after the round
 
-- `groups.tsv`: 739 groups over all 2,532 rows.
+- [`groups.tsv`](groups.tsv): 739 groups over all 2,532 rows.
 - The build: 227 axes and 512 constants. It is past 20 axes, so the build stops for review. The axis ids in this section are the new build's.
 - Today has 10 disputed parts:
   - the precision tie at YA-01's place not stated, which stands;
@@ -789,8 +789,8 @@ As in the review round: the reviewers' fixes are advice, and each was decided un
 
 ### Counts
 
-- `groups.tsv`: 739 groups over all 2,532 rows. `places.tsv`: 393 places, 160 of them grouped with another.
-- The build: 227 axes, 512 constants and 350 cases. The third review let this `axes.tsv` through, at the sha256 that `review-axes.md` names.
+- [`groups.tsv`](groups.tsv): 739 groups over all 2,532 rows. [`places.tsv`](places.tsv): 393 places, 160 of them grouped with another.
+- The build: 227 axes, 512 constants and 350 cases. The third review let this [`axes.tsv`](axes.tsv) through, at the sha256 that [`review-axes.md`](review-axes.md) names.
 - The cases:
   - YC-00, today's case;
   - 288 cases, one per non-today state: 21 `in force`, 267 `occurred`;
@@ -800,7 +800,7 @@ As in the review round: the reviewers' fixes are advice, and each was decided un
 
 ### Disputed parts in today
 
-As built at commit `42c392c`; the fix round for the independent review changes them (see the end of these notes). Each part's states, with their rows and citations. Each axis's `note` records the states, unresolved.
+As built at commit [`42c392c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/42c392cb1d620d4603c30d77c893ed6d047def7a); the fix round for the independent review changes them (see the end of these notes). Each part's states, with their rows and citations. Each axis's `note` records the states, unresolved.
 
 - **YA-01 (YG-001), place not stated.** YER 2,000 (YQ-D056 [YE-D061], 2 August 2025), YER 3,000 (YQ-D458 [YE-D656, YE-D657], 2025) and YER 2,065 (YQ-E644 [YE-E719], 2025). Three sources' rates tie under the precision rule; the review round left the tie (Fixes, YG-001).
 - **YA-05 (YG-006), the internationally recognized government's area.** Fixed and enforced (YQ-D065 [YE-D067], 13 February 2026), against floating (YQ-E756 [YE-E893], YQ-E783 [YE-E923], February 2026). It is in the list under step 2a (Disagreements).
@@ -832,17 +832,17 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 ### The full check
 
-`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`, with no flag, after `unknowns.tsv` and these notes:
+[`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`](../../method/check_yemen_cases.py), with no flag, after [`unknowns.tsv`](unknowns.tsv) and these notes:
 - no errors and no warnings;
-- one review-level note: the 227 axes pass the brief's stop at 20, and were reviewed in `review-axes.md`;
+- one review-level note: the 227 axes pass the brief's stop at 20, and were reviewed in [`review-axes.md`](review-axes.md);
 - all 4,052 quotes are found in the files they cite;
-- `axes.tsv`, `constants.tsv` and `cases.tsv` are what the build gives.
+- [`axes.tsv`](axes.tsv), [`constants.tsv`](constants.tsv) and [`cases.tsv`](cases.tsv) are what the build gives.
 
 ## Fix round for the independent review
 
 ### What was read
 
-- `review-independent.md`: its "What must be fixed before phase D", the findings its items point to (1, 3, 5, 6, 7 and 8), and what it says can follow.
+- [`review-independent.md`](review-independent.md): its "What must be fixed before phase D", the findings its items point to (1, 3, 5, 6, 7 and 8), and what it says can follow.
 - The coordinator's message: fix items 1 to 5 and 7. The coordinator settles items 6 and 8.
 
 ### Fixes, by item
@@ -913,19 +913,19 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
   - place: 'Sana'a parliament's area';
   - date: 5 April 2024, the source's date.
 
-  Pass 1 was rejoined with `method/join_pass1.py`: 2,533 conditions and 4,053 citations.
-- `places.tsv`: 'Sana'a parliament's area' groups with 'House of Representatives in Sana'a's area (مجلس النواب بصنعاء)' as `variant`, translated. This follows the review, which reads 'Sana'a parliament' as the English of مجلس النواب بصنعاء. No held source uses both names, so the grouping rests on that translation.
+  Pass 1 was rejoined with [`method/join_pass1.py`](../../method/join_pass1.py): 2,533 conditions and 4,053 citations.
+- [`places.tsv`](places.tsv): 'Sana'a parliament's area' groups with 'House of Representatives in Sana'a's area (مجلس النواب بصنعاء)' as `variant`, translated. This follows the review, which reads 'Sana'a parliament' as the English of مجلس النواب بصنعاء. No held source uses both names, so the grouping rests on that translation.
 - YQ-D636 is in YG-075, labelled 'banned by law', `held`. Today at the House's area is now 'banned by law' (5 April 2024), no longer unknown.
-- `unknowns.tsv`: YA-40's row is removed, so the founder needn't be asked for it.
+- [`unknowns.tsv`](unknowns.tsv): YA-40's row is removed, so the founder needn't be asked for it.
 
 **Pass 1 changes in this round:**
-- new held_at and date_basis for YQ-E790, E791 and E793 (`pass1/conditions-E.tsv`), and for YQ-D634 (`pass1/conditions-D.tsv`);
+- new held_at and date_basis for YQ-E790, E791 and E793 ([`pass1/conditions-E.tsv`](pass1/conditions-E.tsv)), and for YQ-D634 ([`pass1/conditions-D.tsv`](pass1/conditions-D.tsv));
 - YQ-D636 and YE-D1000 are new.
 
 ### Unknowns after the round
 
 - Four rows, all `agent`: YA-77, YA-88, YA-99 and YA-169. Their axis ids are unchanged.
-- Each row's `why_not_held` no longer counts cases, since the build now stops for review and writes none. The counts under step 2c are those of the build at commit `42c392c`.
+- Each row's `why_not_held` no longer counts cases, since the build now stops for review and writes none. The counts under step 2c are those of the build at commit [`42c392c`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/42c392cb1d620d4603c30d77c893ed6d047def7a).
 
 ### Disagreements after the round
 
@@ -947,31 +947,31 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 ### Sources opened in this round
 
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/249-theigc.org/text.txt`, lines 1298-1331: to date YQ-E790, E791 and E793 by the source's own sequence.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/249-theigc.org/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/249-theigc.org/text.txt#L1298-L1331), lines 1298-1331: to date YQ-E790, E791 and E793 by the source's own sequence.
 - To check the sixty-day window the review cites for YQ-B003 and D054:
-  - `evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/012-althawrah.ye/text.txt`, lines 30-36;
-  - `evidence/yemen/derived/blocked-evidence-founder/F12/text.txt`, lines 62-64;
-  - `evidence/yemen/runs/20261010T050304Z-cited-sources/items/022-almushahid.net/text.txt`, lines 33-37;
+  - [`evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/012-althawrah.ye/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T061420Z-sanaa-rules-search/items/012-althawrah.ye/text.txt#L30-L36), lines 30-36;
+  - [`evidence/yemen/derived/blocked-evidence-founder/F12/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/derived/blocked-evidence-founder/F12/text.txt#L62-L64), lines 62-64;
+  - [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/022-almushahid.net/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/022-almushahid.net/text.txt#L33-L37), lines 33-37;
   - the cited-sources manifest's rows for items 11, 12 and 22.
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/236-paypal.com/text.txt`: to label YQ-E728 by what PayPal's page shows.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/236-paypal.com/text.txt`](../../evidence/yemen/runs/20261010T050304Z-cited-sources/items/236-paypal.com/text.txt): to label YQ-E728 by what PayPal's page shows.
 - To find a date for YQ-D634:
-  - `evidence/yemen/runs/20261010T050304Z-cited-sources/items/129-matjari.online/text.txt` (lines 1-30 and 90-100) and its `raw.html`'s metadata;
+  - [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/129-matjari.online/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/129-matjari.online/text.txt#L1-L30) (lines 1-30 and 90-100) and its `raw.html`'s metadata;
   - the cited-sources manifest's rows for items 129, 188, 189 and 236.
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/188-wise.com/text.txt`, lines 105-130: to read what Wise's guide states of Wise (YQ-E580).
-- `evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt` at commit `9d0de52`, lines 7224-7230: to copy YE-D1000 verbatim.
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/188-wise.com/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/900c24a4977768063fd2e2360b0a9bd2ea8d56fb/evidence/yemen/runs/20261010T050304Z-cited-sources/items/188-wise.com/text.txt#L105-L130), lines 105-130: to read what Wise's guide states of Wise (YQ-E580).
+- [`evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/9d0de523f1852ebf7716f0da01b6b619edc5e8fc/evidence/yemen/runs/20261010T050304Z-cited-sources/items/073-documents1.worldbank.org/text.txt) at commit [`9d0de52`](https://github.com/Hamza-ye/sharrwah-knowledge-map/commit/9d0de523f1852ebf7716f0da01b6b619edc5e8fc), lines 7224-7230: to copy YE-D1000 verbatim.
 - A search of the 826 readable files (see Unknowns, under step 2c) for 'البرلمان' and 'parliament' with 'House of Representatives': to see whether a source uses both names. None does.
 
 ### Counts after the round
 
-- `conditions.tsv` 2,533 rows; `citations.tsv` 4,053; `groups.tsv` 741 groups; `places.tsv` 394 places.
-- The build: 228 axes and 513 constants. It stops for review, since `axes.tsv` changed (sha256 `ef7e2d6c70aae0e46218cc95c1dd9e14c15a8beec43428f7fe1e69d1f4837f06`), and it writes no cases.
+- [`conditions.tsv`](conditions.tsv) 2,533 rows; [`citations.tsv`](citations.tsv) 4,053; [`groups.tsv`](groups.tsv) 741 groups; [`places.tsv`](places.tsv) 394 places.
+- The build: 228 axes and 513 constants. It stops for review, since [`axes.tsv`](axes.tsv) changed (sha256 `ef7e2d6c70aae0e46218cc95c1dd9e14c15a8beec43428f7fe1e69d1f4837f06`), and it writes no cases.
 - The axes changed: YA-03, YA-05, YA-15, YA-25, YA-40, YA-59, YA-60, YA-62 and YA-64, and the new YA-228. No axis id moved.
 - Today has 4 disputed parts and 4 unknown parts.
 
 ### The full check
 
-`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`, with no flag:
-- one error: today's case is missing. The build writes no cases until a review names this `axes.tsv`'s sha256;
+[`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`](../../method/check_yemen_cases.py), with no flag:
+- one error: today's case is missing. The build writes no cases until a review names this [`axes.tsv`](axes.tsv)'s sha256;
 - one review-level note: the 228 axes pass the stop at 20;
 - all 4,053 quotes are found in the files they cite;
 - `--groups` and `--states states.tsv` report no issues.
@@ -1002,7 +1002,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 ### What was read
 
-- The section "Check of S-01's axes" at the end of `review-independent.md`: its four must-fix items and its two minor labels.
+- The section "Check of S-01's axes" at the end of [`review-independent.md`](review-independent.md): its four must-fix items and its two minor labels.
 - The coordinator's message, which asks for those six fixes.
 
 ### Fixes
@@ -1018,7 +1018,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 **3. YA-62, Zid Pay (must fix 3).** YQ-E897 moved from 'Zid Pay's service' to 'Zid Pay Kuwait (Zid)'s service', under step 2b's product rule:
 - its source is the terms for Zid Pay in Kuwait ('Terms and Conditions for Zed Pay – Kuwait', YE-E1332; 'as outlined by Zid Pay or the State of Kuwait or the merchant's country of activity', YE-E1333);
-- the new place is added in `pass2/places-2.tsv` and joined into `places.tsv`;
+- the new place is added in [`pass2/places-2.tsv`](pass2/places-2.tsv) and joined into [`places.tsv`](places.tsv);
 - its label, 'Unavailable', is unchanged. It now speaks for Zid Pay under its Kuwait terms, not for all of Zid Pay's service.
 
 **4. YA-130, YG-302, Wagbat (must fix 4).** YQ-C486 is relabelled 'cash on delivery or the Rasidi service', as its quote gives both: 'الدفع نقدًا عند الاستلام أو عبر خدمة رصيدي' (YE-C520).
@@ -1031,21 +1031,21 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 ### Not done here
 
-`studies/subjects/S-01/bears-on.tsv` is phase D's, outside this study's folder:
+[`studies/subjects/S-01/bears-on.tsv`](../subjects/S-01/bears-on.tsv) is phase D's, outside this study's folder:
 - the review asks for YG-742 to be added there for the PayPal value propositions;
 - its basis needs redoing against the new labels.
 
 ### Counts after the fixes
 
-- `groups.tsv`: 742 groups over all 2,533 rows. `places.tsv`: 395 places.
-- The build: 228 axes and 514 constants. It stops for review, since `axes.tsv` changed (sha256 `5e2efc31910483b7732065d96bf88306d0194cdee34014746185532c346581f4`), and it writes no cases.
+- [`groups.tsv`](groups.tsv): 742 groups over all 2,533 rows. [`places.tsv`](places.tsv): 395 places.
+- The build: 228 axes and 514 constants. It stops for review, since [`axes.tsv`](axes.tsv) changed (sha256 `5e2efc31910483b7732065d96bf88306d0194cdee34014746185532c346581f4`), and it writes no cases.
 - Axes changed: YA-62, YA-126, YA-128 and YA-130. Constants changed: YK-23, and the new YK-514. No axis or constant id moved.
 - Today still has 4 disputed parts and 4 unknown parts, as before these fixes.
 
 ### The full check
 
-`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`, with no flag:
-- one error: today's case is missing, as the build writes no cases until a review names this `axes.tsv`'s sha256;
+[`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`](../../method/check_yemen_cases.py), with no flag:
+- one error: today's case is missing, as the build writes no cases until a review names this [`axes.tsv`](axes.tsv)'s sha256;
 - one review-level note: the 228 axes pass the stop at 20;
 - all 4,053 quotes are found;
 - `--groups` and `--states states.tsv` report no issues.
@@ -1054,7 +1054,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 
 ### What was read
 
-- The section "Check of the S-01 entry's axes" at the end of `review-independent.md`: its two must-fix items and its three should-fix labels.
+- The section "Check of the S-01 entry's axes" at the end of [`review-independent.md`](review-independent.md): its two must-fix items and its three should-fix labels.
 - The coordinator's message, which asks for those fixes, or a reason in these notes where another fix is better.
 
 ### Must fix
@@ -1069,7 +1069,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 - **YQ-E151 is `ended`.** Its source gives banks only as 'the legal framework prior to 2014', and goes on that by 2016 the central bank was split and CBY-Sana'a moved to a nonbank-led model (YE-E156, YE-E157). YQ-D089 at the same place was already `ended`.
 - **Today:**
   - the government's area reads 'banks and licensed non-bank institutions' (February 2026). Item 154's 'banks only' there (YQ-E153, March 2022) is now a past state;
-  - YA-102's part at `place not stated` is now unknown. Both of that place's rows ended, and every later rule in the evidence is given by area. `unknowns.tsv` has a row about it (`agent`), and like YA-88's part, it comes from rows with no place.
+  - YA-102's part at `place not stated` is now unknown. Both of that place's rows ended, and every later rule in the evidence is given by area. [`unknowns.tsv`](unknowns.tsv) has a row about it (`agent`), and like YA-88's part, it comes from rows with no place.
 - **Left in YG-222:**
   - YQ-E152 (item 154: CBY-Sana'a 'has increasingly taken steps' to a nonbank-led model) and YQ-B056 (the bank and fintech wallets in Sana'a's area). Their sources speak of the central bank's steps, and of who provides e-money.
   - the stale 'banks only @ Central Bank of Yemen's area' (2014), which is finding 2's, still open.
@@ -1079,7 +1079,7 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 - With one label, YG-227 is now a constant, YK-515.
 - **Disagreement:** the report's 700 million (YQ-D119 [YE-D117]) against the instrument's 750 million (YQ-F080 [YE-F135]).
 
-**Ids.** The build numbers axes and constants by their order in `groups.tsv`. So YG-743 is listed where YG-227 was, and YG-227 at the end:
+**Ids.** The build numbers axes and constants by their order in [`groups.tsv`](groups.tsv). So YG-743 is listed where YG-227 was, and YG-227 at the end:
 - **YA-105** now names 'Which model e-money services follow';
 - **the licence requirement** is the new constant YK-515;
 - **no other axis or constant id moves.** Listed in id order, 123 axes and 392 constants would have moved.
@@ -1103,22 +1103,22 @@ The list's group ids are step 2a's. The review rounds changed some of its entrie
 - The review's minor items, which the message doesn't list, are open:
   - YA-68: make YQ-C039 `proposed`, as YQ-C040 and C041 are for the same paragraph;
   - YA-103: YQ-B058's place, 'Council of Ministers' area', which names no seat.
-- What the review says of the S-01 entry's wording on wallet licences (`review.md` finding 18) is for the entry, outside this study.
+- What the review says of the S-01 entry's wording on wallet licences ([`review.md`](../subjects/S-01/review.md) finding 18) is for the entry, outside this study.
 
 ### Counts after the fixes
 
-- `groups.tsv`: 743 groups over all 2,533 rows. `places.tsv`: 395 places.
-- The build: 228 axes and 515 constants. It stops for review, since `axes.tsv` changed (sha256 `5d6bbb08e9a06cade3330fc223c0d7c02c2e1c07cfd7ab4cfb6f0b31babe6709`), and it writes no cases.
+- [`groups.tsv`](groups.tsv): 743 groups over all 2,533 rows. [`places.tsv`](places.tsv): 395 places.
+- The build: 228 axes and 515 constants. It stops for review, since [`axes.tsv`](axes.tsv) changed (sha256 `5d6bbb08e9a06cade3330fc223c0d7c02c2e1c07cfd7ab4cfb6f0b31babe6709`), and it writes no cases.
 - Axes changed:
   - YA-44, YA-102, YA-106 and YA-129;
   - YA-105, which now names a new condition.
 - Constants: the new YK-515.
-- Today has 4 disputed parts (YA-01, YA-20, YA-71, YA-227) and 5 unknown parts (YA-77, YA-88, YA-99, YA-102, YA-169). `unknowns.tsv` has a row for each unknown part.
+- Today has 4 disputed parts (YA-01, YA-20, YA-71, YA-227) and 5 unknown parts (YA-77, YA-88, YA-99, YA-102, YA-169). [`unknowns.tsv`](unknowns.tsv) has a row for each unknown part.
 
 ### The full check
 
-`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`, with no flag:
-- one error: today's case is missing, as the build writes no cases until a review names this `axes.tsv`'s sha256;
+[`python3 -I method/check_yemen_cases.py studies/yemen-cases <out>`](../../method/check_yemen_cases.py), with no flag:
+- one error: today's case is missing, as the build writes no cases until a review names this [`axes.tsv`](axes.tsv)'s sha256;
 - one review-level note: the 228 axes pass the stop at 20;
 - all 4,053 quotes are found;
 - `--groups` and `--states states.tsv` report no issues.

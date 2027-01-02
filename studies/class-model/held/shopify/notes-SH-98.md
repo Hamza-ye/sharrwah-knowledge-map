@@ -1,8 +1,8 @@
 # SH-98: Shopify's `shop-request-details` (last 8) and `shopify-cli-commands` (first 122) (notes)
 
-**The batch:** platform `shopify`, batch `SH-98`, effort `high`, 130 entries in 220 lines, at observed-sh `3cae5171c`.
+**The batch:** platform `shopify`, batch `SH-98`, effort `high`, 130 entries in 220 lines, at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4).
 - `shop-request-details` (entries 1 to 8): the last fields of the admin's `RequestDetails` answer about the shop, each standing for every store whose answers state the same value. SH-97 placed the first 41.
-- `shopify-cli-commands` (entries 9 to 130): the oclif manifests of Shopify CLI 4.8.3 (run `20260930T093750Z-npm-shopify-cli-tarball`) and 5.0.0 (run `20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`), each command and topic once, in its latest version's words (`selection.tsv`, row 54). My 122 are:
+- `shopify-cli-commands` (entries 9 to 130): the oclif manifests of Shopify CLI 4.8.3 (run [`20260930T093750Z-npm-shopify-cli-tarball`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20260930T093750Z-npm-shopify-cli-tarball)) and 5.0.0 (run [`20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/raw/runs/20261031T003934Z-npm-dev-mcp-1.18.0-cli-5.0.0)), each command and topic once, in its latest version's words ([`selection.tsv`](../selection.tsv), row 54). My 122 are:
   - 3 commands that only 4.8.3 holds (entries 9 to 11);
   - 8 commands both versions hold in the same words: `plugins`, its six subcommands and `commands` (12 to 19);
   - the 16 topics of 4.8.3, which 5.0.0 keeps in the same words (20 to 35);
@@ -14,8 +14,8 @@
 
 **What I read:**
 - the brief, the evidence map, B-extent's "Cells and evidence" and "Conventions from the dry run", and the rulings;
-- observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, `REGISTER.tsv` rows 58 and 131, and `index/ledger-summary.tsv` (no `index/ledger/` file enumerates these two structures);
-- `selection.tsv` rows 53 and 54, `show --meta`, both CLI `meta.json` files, SH-97's notes and placements, and `index/instruments.json` lines 81 to 86;
+- observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), [`REGISTER.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/REGISTER.tsv) rows 58 and 131, and [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv) (no [`index/ledger/`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger) file enumerates these two structures);
+- [`selection.tsv`](../selection.tsv) rows 53 and 54, `show --meta`, both CLI `meta.json` files, SH-97's notes and placements, and [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json#L81-L86) lines 81 to 86;
 - the Editions digest: its rules 17, 41, 51 and 53, and E71, E85, E151 to E153 and R49.3 to R49.5;
 - the CLI's source: `package/oclif.manifest.json` and `package/package.json` of each version, which I took out of the npm tarballs in the WARC records `meta.json` names into my scratch folder. Their sha256 match `meta.json`'s `member_sha256` and `package_json_sha256`;
 - the earlier lines that cite the CLI or its things: SH-11, SH-23, SH-41, SH-49, SH-51, SH-53, SH-56, SH-57, SH-59, SH-61, SH-65 and SH-67.
@@ -24,7 +24,7 @@
 
 I took S97.6 to S97.16 and SH-97's coordinator's check: a true flag or entitlement, or a value that grants it, is `core`; false or null is `shows`; the stores are the scope and the key is the term (for a plan's name or displayName, the value, as SH-97's lines have it).
 - **The four `trialPeriod` entries** (SH-E-fd725044, SH-E-44c6ce1e, SH-E-c2fa155d, SH-E-0c588538) take CM-PLN-001 `core`, each store its scope and the dates in `reading`, as SH-97 placed 2jiwxs-gr's (SH-E-e0033d91). Their scopes differ, so they aren't grouped. Each period is three days long, as SH-97 found for every held trial store.
-- **ctcbwa-r1 and fake-demo-sharrwah are one store.** `index/instruments.json` (lines 81 to 86) gives ctcbwa-r1 as the myshopify handle of the admin handle fake-demo-sharrwah. Their shared trial period is that store's. I kept both labels in the scope, as SH-97 did.
+- **ctcbwa-r1 and fake-demo-sharrwah are one store.** [`index/instruments.json`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/instruments.json#L81-L86) (lines 81 to 86) gives ctcbwa-r1 as the myshopify handle of the admin handle fake-demo-sharrwah. Their shared trial period is that store's. I kept both labels in the scope, as SH-97 did.
 - **Advanced, basic and Basic App Development** take CM-PLN-001 `core`. Basic App Development also takes CM-DVT-004 `core`, a reading (S97.11), as SH-97's lines 47, 68 and 77 do.
 - **`catalogStatusOverrideChangesetsEnabled` false** (SH-E-f48a815d) takes CM-B2B-003 `shows`, a reading of the key: a catalog's status overrides, in changesets. It is false on ibx5bt-xy, zyd38b-ze, demo-fake-dev-store and fake-demo-sharrwah's first answers, and true on every other store. The concern map left its true value unplaced (SH-I-2588: 'no route's eligibility in the admin router names it').
 
@@ -160,7 +160,7 @@ I took S97.6 to S97.16 and SH-97's coordinator's check: a true flag or entitleme
   - A flag's item keeps its name, type, char, env, default, options and, for some, a summary.
   - The manifest also holds, for 5.0.0, the JSON schemas of each command's `--json` output, which state nothing of a capability.
   - The source governs. A line that rests on a later paragraph or on a flag cites the manifest, by its line where it matters, and quotes it exactly. Its term is empty, or one of the item's own words, since the checker tests terms against the item. These are lines 46, 52, 56, 57, 123 and 175, which have no term, and the scopes of R98.11.
-  - The extractor (`capture/structure_cli.py`, by `meta.json`) could keep the whole description and the flags' descriptions. That is for its owner.
+  - The extractor ([`capture/structure_cli.py`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/capture/structure_cli.py), by `meta.json`) could keep the whole description and the flags' descriptions. That is for its owner.
 - **`shop-request-details`:** nothing beyond SH-97's.
 
 ## What the sources state that no entry holds (for the second stage)
@@ -189,7 +189,7 @@ From 4.8.3's manifest (`raw/runs/20260930T093750Z-npm-shopify-cli-tarball/fetch.
 - **The checker can't read the CLI's source,** which is inside a tarball in a WARC record. So a quote from the manifest is a `NOTE`, and the manifest's words can't be terms. A `meta.json` key naming the member (`member`) could let the checker open it.
 - **No rule covered a command's `hidden` key** or a version a later complete list replaces. R98.4 and R98.5 are mine, for the coordinator.
 - **The checker's `NOTE` on a new thing whose entry has leads** names the line before the `new` line (line 51 for line 52, and the like).
-- **No rule of the brief read differently from B-extent.md here.**
+- **No rule of the brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) here.**
 
 ## The coordinator's check
 
@@ -197,4 +197,4 @@ Measured: 25.0 million tokens over 103 requests, about 192,000 an entry. The che
 - **Kept:** S97's rules for the last store flags; R98.1 to R98.11, which SH-99 keeps for the rest of the CLI; both `CHANGES` lines (CM-DVT-004 `core` by the commands' own words; CM-DVT-006 `core` as the marked reading SH-11 and SH-56 made of Hydrogen's environments); and `new:App versions` on its place of its own, the Dev Dashboard's Versions (SH-23).
 - **The quotes the checker finds nowhere held** (lines 52, 174 and 198): they are the CLI manifest's own words, `package/oclif.manifest.json` inside the held tarball, whose sha256 matches the structure's `meta.json`. The checker can't search inside the tarball, so they stand.
 - **R98.7 and SH-61:** Functions commands are CM-APP-005 `extension-point` here and `core;extension-point` in SH-61's card. Both stand: the CLI builds what apps provide, and SH-61's card names the platform's runtime too. No cell changes.
-- **The items' cut of the source** (each command's first paragraph only, and no flag descriptions) goes to `amendment-notes.md` for the omission review.
+- **The items' cut of the source** (each command's first paragraph only, and no flag descriptions) goes to [`amendment-notes.md`](amendment-notes.md) for the omission review.

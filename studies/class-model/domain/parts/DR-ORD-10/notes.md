@@ -2,13 +2,13 @@
 
 ## Identifiers used
 
-From `select/ord.tsv`, part ORD-B, for this record:
-- Shopify `FulfillmentService` (1 hop), `DeliveryCarrierService`; the list `tracking-carriers/capture-plus@return-form` (not cited: 204 carrier names a return's tracking can name, one store's form).
-- Salla `GET /shipping/companies/`, `GET /shipping/companies/{company_id}`; the structure answer `shipping-carriers/real-merchant@en`.
+From [`select/ord.tsv`](../../select/ord.tsv), part ORD-B, for this record:
+- Shopify `FulfillmentService` (1 hop), `DeliveryCarrierService`; the list [`tracking-carriers/capture-plus@return-form`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/tracking-carriers/capture-plus@return-form) (not cited: 204 carrier names a return's tracking can name, one store's form).
+- Salla `GET /shipping/companies/`, `GET /shipping/companies/{company_id}`; the structure answer [`shipping-carriers/real-merchant@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/shipping-carriers/real-merchant@en).
 - Zid the answer `GET hermod.zid.sa/v1/managers/store/shipping/store-couriers`.
 - WooCommerce `WC_REST_Shipping_Methods_Controller`.
 - BigCommerce `rest/integrations/shipping-provider.md`.
-- Statements of `select/ord-ORD-B-statements.tsv` on CM-SHP-004, CM-SHP-011, CM-SHP-012, CM-SHP-015.
+- Statements of [`select/ord-ORD-B-statements.tsv`](../../select/ord-ORD-B-statements.tsv) on CM-SHP-004, CM-SHP-011, CM-SHP-012, CM-SHP-015.
 
 ## cap_ids (a reading)
 
@@ -55,9 +55,9 @@ CM-SHP-004 (rates from a third party: DRX-ORD-506, DRT-ORD-518), CM-SHP-011 (ful
 ## Records proposed
 
 - **The fulfilment service** (Shopify `FulfillmentService`) apart from the carrier: held here in the same grouping; a record of its own would keep warehouses that store the merchant's goods apart from carriers.
-- **Salla's branch as a fulfilment centre** (`POST /branches Branch.fulfillment_center` in `extract/skeleton/salla.tsv`): the branch is DR-INV's; named here only.
+- **Salla's branch as a fulfilment centre** (`POST /branches Branch.fulfillment_center` in [`extract/skeleton/salla.tsv`](../../extract/skeleton/salla.tsv)): the branch is DR-INV's; named here only.
 
-## Corrections after review (`review/ord.tsv`, `review/ord-corrections.tsv`)
+## Corrections after review ([`review/ord.tsv`](../../review/ord.tsv), [`review/ord-corrections.tsv`](../../review/ord-corrections.tsv))
 
 - DR-ORD-10 and DRX-ORD-506 (now established): BigCommerce's, and WooCommerce's, own descriptions put them in the `declared meaning` group. DRF-ORD-569: Salla's phrase is its description (`declared meaning: salla; role: zid`, now open), and its name no longer says the carrier collects.
 - DRR-ORD-517 and DRT-ORD-519: Zid's cells (a dashboard route and a plan policy key) are taken out; they were joined to Salla's by their names. Both rows are Salla's alone.
@@ -66,7 +66,7 @@ CM-SHP-004 (rates from a third party: DRX-ORD-506, DRT-ORD-518), CM-SHP-011 (ful
 
 ## Shopify's not-held cells read again (part 5 of the not-held reading)
 
-Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run5.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part5.tsv`. Every basis and `meanings` below is a reading, for the review.
+Each row's outcome, steps and note are in [`studies/class-model/domain/review/shopify-not-held-run5.tsv`](../../review/shopify-not-held-run5.tsv); where each row left `not held` was looked for, in [`studies/class-model/domain/review/not-held-reads-part5.tsv`](../../review/not-held-reads-part5.tsv). Every basis and `meanings` below is a reading, for the review.
 
 - **Held as itself:** DRR-ORD-522 (rates negotiated on the merchant's connected carrier account), DRR-ORD-525 (carrier-calculated rates marked up or discounted), DRR-ORD-527 (labels from several carriers, charged to the card on the Shopify account: `declared meaning: zid, shopify`), DRT-ORD-525 (a delivery customization reorders delivery options at checkout). `role` unless named; all `differ`.
 - **Absent from WebhookSubscriptionTopic:** DRE-ORD-548, DRE-ORD-549, DRE-ORD-550 (carrier services have mutations, no topics).
@@ -75,7 +75,7 @@ Each row's outcome, steps and note are in `studies/class-model/domain/review/sho
 
 ## Shopify's not-held cells read again (part 13 of the not-held reading)
 
-Each row's outcome, steps and note are in `studies/class-model/domain/review/shopify-not-held-run13.tsv`; where each row left `not held` was looked for, in `studies/class-model/domain/review/not-held-reads-part13.tsv`. Every basis and `meanings` below is a reading, for the review.
+Each row's outcome, steps and note are in [`studies/class-model/domain/review/shopify-not-held-run13.tsv`](../../review/shopify-not-held-run13.tsv); where each row left `not held` was looked for, in [`studies/class-model/domain/review/not-held-reads-part13.tsv`](../../review/not-held-reads-part13.tsv). Every basis and `meanings` below is a reading, for the review.
 
 - **Held as itself:** DRA-ORD-511 (on a draft order that requires shipping, the merchant chooses a preset rate, a custom rate, local delivery or pickup: `role: shopify, zid`), DRR-ORD-517 (preferred carriers and services display first when labels are bought, assigning no order: `role: shopify, salla`), DRR-ORD-520 (DeliveryCarrierService serves identical rate requests from Shopify's cache: `declared meaning: shopify, bigcommerce`, `same`), DRR-ORD-523 (a monthly fee adds third-party carrier-calculated shipping on the Grow plan, not a fee per shipment: `role: shopify, zid`). All `differ` unless named.
 - **Held in another row:** DRF-ORD-569 (DRT-EXT-2, the payment method customization, which hides payment methods by delivery address or delivery method), DRF-ORD-573 (DRR-ORD-527, the carriers Shopify supports for labels), DRT-ORD-528 (DRT-ORD-525, the delivery customization).

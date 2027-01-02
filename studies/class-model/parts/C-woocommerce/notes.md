@@ -10,7 +10,7 @@ Read: the brief; `seed --domain C`; `model --domain C --areas CHK,ORD` (23 capab
 - **WC-C-072** (Cart and checkout) lands in the parent CM-CHK-001 by Q1's M-021: WooCommerce keeps cart and checkout together, as Salla does; Shopify splits them. Its cart endpoints are cited in the child CM-CHK-002.
 - **WC-C-087** (Block extensibility and Store API extensions) lands in CM-CHK-004 by M-022, strained: it is coarser than one capability. Its statements go to CM-CHK-004 (slots, filters, events), CM-CHK-006 (Store API extensions changing the cart: a reading on role against Shopify's Cart Transform), CM-CHK-009 (additional checkout fields) and CM-PAY-019 (filtering payment methods).
 - **WC-C-070** (Orders and order statuses) lands in the parent CM-ORD-001 by M-023. Its statuses, actions, notes and its deletion and restore topics go to the children CM-ORD-002, -003, -004, -012 and -013.
-- **WC-C-033** (HPOS) lands in CM-ORD-001, strained, joined by the term orders. It is order storage, not order management, and it has no place of its own in the statements held: only a released feature and an option. So by the dry run's test it is not a capability. Domain A's CM-TRU-014 cites its reason statement (WC-S-0629) under WC-C-032's key, as where the store's data lives, and scope.tsv names G under `also`. The reviewer may want to move it to A or G, or split it.
+- **WC-C-033** (HPOS) lands in CM-ORD-001, strained, joined by the term orders. It is order storage, not order management, and it has no place of its own in the statements held: only a released feature and an option. So by the dry run's test it is not a capability. Domain A's CM-TRU-014 cites its reason statement (WC-S-0629) under WC-C-032's key, as where the store's data lives, and [scope.tsv](../../scope.tsv) names G under `also`. The reviewer may want to move it to A or G, or split it.
 - **WC-C-047** (Address autocomplete) is `moved:D`. Domain D's CM-CUS-009 (Map and location services for addresses) already cites all of its statements in WooCommerce's cell. `caps` found address autocomplete nowhere in C.
 
 ### Joins on role (readings)
@@ -225,7 +225,7 @@ None beyond batch 2's. A's WC-C-018 cites WC-S-0552 and WC-S-0554 (CM-TRU-018), 
 - **U-026:** WC-C-015 against SH-C-074, joined:CM-PAY-014; against SA-C-079, joined:CM-CHK-008. nested:CM-PAY-014 would hold too, since WooPay lands in the child. The anchor ruled SH-C-074 against SA-C-079 nested:CM-PAY-014.
 - **U-027:** WC-C-020 against SH-C-065, SH-C-066, SH-C-067, SA-C-114 and SA-C-177: joined:CM-PAY-004 (five rows). The joins rest on agreements' names; the licensed entity isn't held on WooCommerce's side or Salla's.
 - **U-071:** WC-C-048 against SH-C-064, joined:CM-PAY-004 (M-037); against SA-C-235, apart (domain G's CM-OPS-001; no C cell cites it).
-- **U-074:** WC-C-014 against SA-C-095, joined:CM-PAY-021 (C's cells cite WC-S-0868 and SA-S-5040); against SH-C-143, apart (scope.tsv gives it E, not naming C). **For the coordinator:** E-woocommerce ruled both pairs joined:CM-POS-002 from E's cells. For SA-C-095 both domains join it. For SH-C-143 the domains differ, C apart and E joined: the merge's difference, by the coordinator's note after batch 2.
+- **U-074:** WC-C-014 against SA-C-095, joined:CM-PAY-021 (C's cells cite WC-S-0868 and SA-S-5040); against SH-C-143, apart ([scope.tsv](../../scope.tsv) gives it E, not naming C). **For the coordinator:** E-woocommerce ruled both pairs joined:CM-POS-002 from E's cells. For SA-C-095 both domains join it. For SH-C-143 the domains differ, C apart and E joined: the merge's difference, by the coordinator's note after batch 2.
 
 ### Earlier batches' cells whose readings are now out of date
 
@@ -256,7 +256,7 @@ The coordinator updates them. Each still says batch 3 will add the rest:
 ### Uncited statements of the batch's concerns
 
 - Duplicates of a cited statement under another placement of the same concern: WC-C-013/decides/WC-S-0862, WC-C-014/boundary/WC-S-0868, WC-C-015/boundary/WC-S-0849, WC-C-042/boundary/WC-S-0554, WC-C-048/boundary/WC-S-0504, WC-C-098/decides and /boundary/WC-S-0943, WC-C-115/reason/WC-S-0864.
-- Left to domain A, which scope.tsv names under WC-C-042's also: WC-S-0552 (the payment fields in the partner's PCI DSS-validated environment, A's CM-TRU-018 under WC-C-018), WC-S-0480 (data shared with the payment processing third party) and WC-S-0501 (the Stripe account information Automattic receives), for A's data protection capabilities, such as CM-TRU-013 or CM-TRU-015.
+- Left to domain A, which [scope.tsv](../../scope.tsv) names under WC-C-042's also: WC-S-0552 (the payment fields in the partner's PCI DSS-validated environment, A's CM-TRU-018 under WC-C-018), WC-S-0480 (data shared with the payment processing third party) and WC-S-0501 (the Stripe account information Automattic receives), for A's data protection capabilities, such as CM-TRU-013 or CM-TRU-015.
 - Left to domain E: WC-C-014/responsible/WC-S-0481 (CM-POS-002).
 - Inventory entries, covered by statements: WC-I-0600, WC-I-0601, WC-I-0602, WC-I-0608, WC-I-0543, WC-I-0596, WC-I-0630, WC-I-0631, WC-I-0642, WC-I-0360, WC-I-0364, WC-I-0438.
 
@@ -385,13 +385,13 @@ None. CM-TAX-004's name could add WooCommerce's category Sales tax and duties. C
 
 ### The coordinator, after batch 4
 
-- **WC-S-5310,** the JCT invoices for WooPayments' fees, held only under WC-C-021, is now cited in domain A's CM-PLN-007 (A-woocommerce), beside WC-S-5309, and scope.tsv names A under WC-C-021's `also`.
+- **WC-S-5310,** the JCT invoices for WooPayments' fees, held only under WC-C-021, is now cited in domain A's CM-PLN-007 (A-woocommerce), beside WC-S-5309, and [scope.tsv](../../scope.tsv) names A under WC-C-021's `also`.
 - **The anchor's `single` landings whose Q1 match has another side in this part** (SH-C-099 with M-039, SH-C-102 with M-041) are rewritten as `match:` with the anchor's other such rows, once its last batch has run.
 - **The checker's two problems** are batch 5's: U-032, once SA-C-146 has landed, and the anchor's SHP cells, which its batches 11 and 12 write.
 
 ## Batch 5: SHP and RET (WC-C-060, WC-C-061, WC-C-075, WC-C-092, WC-C-071, WC-C-091), and the whole part's check
 
-Read: the brief; `seed --domain C`; `model --domain C --areas SHP,RET` (the anchor's CM-SHP-001 to -022 and CM-RET-001 to -003, each with a Shopify and a Salla cell); WooCommerce's domain C concerns with `--where` and those naming C under `also`; the six concerns' statements, gaps and matches, and WC-C-058's (for its product customs data); `candidates --domain C --platform woocommerce --areas SHP,RET`; the searches named in each cell's `searched` and reading. Context read in the release (not cited): the section fulfillment-providers in `class-wc-settings-shipping.php`, shown only when the feature fulfillments is on, and its providers' classes under `src/Admin/Features/Fulfillments/Providers/`.
+Read: the brief; `seed --domain C`; `model --domain C --areas SHP,RET` (the anchor's CM-SHP-001 to -022 and CM-RET-001 to -003, each with a Shopify and a Salla cell); WooCommerce's domain C concerns with `--where` and those naming C under `also`; the six concerns' statements, gaps and matches, and WC-C-058's (for its product customs data); `candidates --domain C --platform woocommerce --areas SHP,RET`; the searches named in each cell's `searched` and reading. Context read in the release (not cited): the section fulfillment-providers in `class-wc-settings-shipping.php`, shown only when the feature fulfillments is on, and its providers' classes under [`src/Admin/Features/Fulfillments/Providers/`](https://github.com/woocommerce/woocommerce/tree/11.2.1/plugins/woocommerce/src/Admin/Features/Fulfillments/Providers).
 
 ### How it was cut
 
@@ -449,7 +449,7 @@ Read: the brief; `seed --domain C`; `model --domain C --areas SHP,RET` (the anch
 - **U-032:** WC-C-058 against SA-C-146, `joined:CM-SHP-020`, on role.
 - **U-072** (WC-C-061, six rows): against SH-C-115 `joined:CM-SHP-004`; SH-C-119 `joined:CM-SHP-011`; SH-C-120 `nested:CM-SHP-012` (Shopify's Fulfillment Network in CM-SHP-012, WooCommerce's category in its parent CM-SHP-011); SA-C-139 and SA-C-141 `joined:CM-SHP-015`; SA-C-145 `joined:CM-SHP-001`.
 - **U-073** (WC-C-092, four rows): against SH-C-118 `joined:CM-SHP-009` (Q1's M-048); SH-C-126 `joined:CM-SHP-015`, by the cells: WooCommerce's Shipping providers (WC-S-0020) and Shopify's Tracking carriers (SH-I-2095, shows there, core in CM-SHP-017), which is what U-073 asks; SA-C-144 and SA-C-145 `joined:CM-SHP-009`.
-- **U-016** (WC-C-061, four rows), all `apart`: SH-C-141 (E), SH-C-185 (B) and SA-C-098 (D) by scope.tsv, none naming C; SA-C-124 because no capability of C cites both. The dropshipping side of the join is B's CM-CAT-010, which cites WC-S-0713 with Shopify's and Salla's dropshipping categories.
+- **U-016** (WC-C-061, four rows), all `apart`: SH-C-141 (E), SH-C-185 (B) and SA-C-098 (D) by [scope.tsv](../../scope.tsv), none naming C; SA-C-124 because no capability of C cites both. The dropshipping side of the join is B's CM-CAT-010, which cites WC-S-0713 with Shopify's and Salla's dropshipping categories.
 - **U-080:** WC-C-091 against SH-C-175 (A, naming C), `apart`: no cell cites Shopify's help section EU right of withdrawal compliance (SH-I-2129). The back-fill writes Shopify's CM-RET-004 cell; if it cites SH-I-2129, the ruling becomes `joined:CM-RET-004`.
 
 ### The checker's flags, answered

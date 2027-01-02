@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-From `select/money.tsv`, part EXT: `admin-graphql-schema/2026-10:WebhookSubscriptionTopic` (Shopify); `topics all` for Shopify, Salla, Zid and WooCommerce; the Shopify deliveries `order_transactions/create` (the others, `orders/paid`, `orders/create`, `tender_transactions/create` and `refunds/create`, were read but not cited); `zid topics all` (the webhooks page, 070). Salla's deliveries `order.updated` and `order.status.updated` were read; they carry the order's fields (OMM's), so no row cites them. BigCommerce: no event identifier is in the selection.
+From [`select/money.tsv`](../../select/money.tsv), part EXT: `admin-graphql-schema/2026-10:WebhookSubscriptionTopic` (Shopify); `topics all` for Shopify, Salla, Zid and WooCommerce; the Shopify deliveries `order_transactions/create` (the others, `orders/paid`, `orders/create`, `tender_transactions/create` and `refunds/create`, were read but not cited); `zid topics all` (the webhooks page, 070). Salla's deliveries `order.updated` and `order.status.updated` were read; they carry the order's fields (OMM's), so no row cites them. BigCommerce: no event identifier is in the selection.
 
 Statements cited: SA-C-192/reason/SA-S-5092; ZD-C-022/boundary/ZD-S-0074; ZD-I-0079; ZD-I-0081.
 
@@ -14,7 +14,7 @@ CM-API-008 (webhooks), CM-API-009 (webhooks set up in the admin), CM-API-010 (co
 
 ## Root types (a reading)
 
-Shopify `WebhookSubscriptionTopic` (the Admin API's enum); Salla the Partners portal's event list (`portal-webhook-events/partner@en`); Zid the webhooks page of docs.zid.sa (070); WooCommerce `WC_Webhook::get_default_topic_hooks`. The record row DR-EXT-1 names one money topic of each list beside Shopify's enum.
+Shopify `WebhookSubscriptionTopic` (the Admin API's enum); Salla the Partners portal's event list ([`portal-webhook-events/partner@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/portal-webhook-events/partner@en)); Zid the webhooks page of docs.zid.sa (070); WooCommerce `WC_Webhook::get_default_topic_hooks`. The record row DR-EXT-1 names one money topic of each list beside Shopify's enum.
 
 WooCommerce's topic-to-hook map is not a complete list of its topics: `wc_is_webhook_valid_topic` accepts any `action.woocommerce_*` or `action.wc_*` hook as a topic, and the release fires hooks the map does not name, such as `woocommerce_payment_complete`. Since the review its topics are `stated on a page` (DR-EXT-1, DRE-EXT-1, DRE-EXT-6), and no WooCommerce cell is absent from it.
 
@@ -65,7 +65,7 @@ Of the part's 5,591 extract rows (`domain_extract.py --show money --part-name EX
 
 ## What BigCommerce's and WooCommerce's cells reflect
 
-- The first run read no BigCommerce statement and 1 of WooCommerce's on EXT's capabilities. The added pass read the 345 statements of `select/money-EXT-statements.tsv` selected by rule (b′): BigCommerce 105, WooCommerce 150, Shopify 90. They serve DR-EXT-1, DR-EXT-2 and DR-EXT-3 together:
+- The first run read no BigCommerce statement and 1 of WooCommerce's on EXT's capabilities. The added pass read the 345 statements of [`select/money-EXT-statements.tsv`](../../select/money-EXT-statements.tsv) selected by rule (b′): BigCommerce 105, WooCommerce 150, Shopify 90. They serve DR-EXT-1, DR-EXT-2 and DR-EXT-3 together:
   - BigCommerce, 105: 2 filled a cell, 9 added rows, 94 left.
   - WooCommerce, 150: 2 filled a cell, 10 added rows, 138 left.
   - Shopify, 90: 3 filled a cell, 19 added rows, 68 left.
@@ -79,15 +79,15 @@ None for this record. Shopify's disputes (DRE-EXT-7) report a record that belong
 
 ## Sweep, 14 December
 
-A sweep of three kinds of gap (`review/sweep-a.tsv` lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies `check_domain.py`'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
+A sweep of three kinds of gap ([`review/sweep-a.tsv`](../../review/sweep-a.tsv) lists each input, its outcome and why): cells `not held` where a complete list could decide, statements newly cited after a tool fix, and leftovers. It also applies [`check_domain.py`](../../../../../method/check_domain.py)'s new rule that a description which only restates its item's name is no description: such a holder moves from `declared meaning` to `role`.
 
 - DRE-EXT-11: Zid `subscription.charge`, absent from its merchant event list (webhooks page, L26 cited): the list holds no subscription or recurring-payment event; its app subscription events (025) are the app's own billing. Status: established to varies.
 
-## Corrections after the whole review (`review/whole.tsv`, `review/whole-corrections.tsv`)
+## Corrections after the whole review ([`review/whole.tsv`](../../review/whole.tsv), [`review/whole-corrections.tsv`](../../review/whole-corrections.tsv))
 
 - **DRE-EXT-2:** BigCommerce's `store/order/statusUpdated` is described as firing "only if the order status has changed", any status. It now sits in DR-ORD-1's DRE-ORD-2 (the order's status changes), where its description joins Zid's `order.status.update`. The merge lets a key be written once in events, so DRE-EXT-2 no longer cites it and leaves BigCommerce `not held`; a payment change at BigCommerce arrives as one value of the order's status (DRS-ORD-1). DRE-EXT-2 keeps Shopify and Zid declared, Salla and WooCommerce by role, `differ`.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-LOY-001`: held by DRE-EXT-12 (Q3 rows SEL-02).

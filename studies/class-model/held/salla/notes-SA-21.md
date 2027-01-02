@@ -18,18 +18,18 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 
 ## What I read
 
-- The brief and what it names: observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`; the register rows of both structures; `index/ledger-summary.tsv`; both structures' `meta.json` and selection rows; the rulings, their last section included.
+- The brief and what it names: observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/structures/README.md); the register rows of both structures; [`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/ledger-summary.tsv); both structures' `meta.json` and selection rows; the rulings, their last section included.
 - SA-20's placements and notes, with its coordinator's check, first.
 - The sources:
-  - `dashboard-nav/prod/source.json` (each section's own fields and its children's permissions) and `prod@segment-home/source.json`;
-  - every segment answer of my batch, `dashboard-nav-segments/prod/<segment>.json`: each item's Arabic label, `feature`, `permission`, `tags`, `action` and `segment`, which items.jsonl leaves out;
-  - `index/run-notes.tsv` for the three segment runs.
+  - [`dashboard-nav/prod/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav/prod/source.json) (each section's own fields and its children's permissions) and [`prod@segment-home/source.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav/prod@segment-home/source.json);
+  - every segment answer of my batch, `dashboard-nav-segments/prod/<segment>.json`: each item's Arabic label, `feature`, `permission`, `tags`, `action` and `segment`, which [items.jsonl](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav/prod@segment-home/items.jsonl) leaves out;
+  - [`index/run-notes.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/index/run-notes.tsv) for the three segment runs.
 - Salla's earlier placements of the same addresses: the routes (SA-7 to SA-12), the nav (SA-20) and the gates (SA-32 to SA-34), joined to their entries' text.
 - **To clarify only**, each cited in its reading:
-  - the features list, `structures/salla/dashboard-features/demo@en/items.jsonl`, for each page item's feature;
-  - `derived/map-steps.tsv` and the sweep steps it names, for the five segments whose page no item names, and for /channel and /marketing, which open the dashboard's 404 page;
-  - `20261008T141131Z-sweep-merchant-en/actions.jsonl` step 79 (apps/installed/e-777373355);
-  - `20261008T133523Z-sweep-demo-store-en/steps/063.text.txt` (Salla Chat).
+  - the features list, [`structures/salla/dashboard-features/demo@en/items.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-features/demo@en/items.jsonl), for each page item's feature;
+  - [`derived/map-steps.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/derived/map-steps.tsv) and the sweep steps it names, for the five segments whose page no item names, and for /channel and /marketing, which open the dashboard's 404 page;
+  - [`20261008T141131Z-sweep-merchant-en/actions.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T141131Z-sweep-merchant-en/actions.jsonl) step 79 (apps/installed/e-777373355);
+  - [`20261008T133523Z-sweep-demo-store-en/steps/063.text.txt`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en/steps/063.text.txt) (Salla Chat).
 - The model: the cells of every capability a line names; `caps --terms` for wallet and verification, the dashboard and its navigation, product sorting, and the partners' messages (below).
 
 ## Rules my lines follow
@@ -54,7 +54,7 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 1. **An entry is the sub-navigation the dashboard shows at the address its segment names: a container** (rule 3). Its answer names no title. The `segment` its items carry (orders for every orders/* answer) is an identifier like a path's prefix, which the brief says isn't the entry's words.
 2. **So it goes on the capability whose page its own path opens** (rule 3's second choice). Where the address is one SA-7 to SA-12, SA-20 or SA-32 placed, I kept to that capability, and to two lines where they gave two (marketing/campaign/retargeting, marketing/carts, products/options).
    - The page is usually one of its own items, whose Arabic label the reading gives.
-   - Where it isn't, the reading cites what shows the page: `derived/map-steps.tsv` and its sweep step (customers/settings, marketing/loyalty/points, payments/wallet/store-wallet, products/options/categories), a sweep's action (apps/installed/e-777373355), or the line that placed it (marketing/quick_checkout, marketing/seo/seo-setting).
+   - Where it isn't, the reading cites what shows the page: [`derived/map-steps.tsv`](https://github.com/Hamza-ye/observed-sa/blob/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96/derived/map-steps.tsv) and its sweep step (customers/settings, marketing/loyalty/points, payments/wallet/store-wallet, products/options/categories), a sweep's action (apps/installed/e-777373355), or the line that placed it (marketing/quick_checkout, marketing/seo/seo-setting).
 3. **An address that opens no page** (channel and marketing open the dashboard's 404 page, under their sub-navigation) is a section's address: it goes on the capability the section's title names, as entries 3 and 4. I gave channel only CM-SFR-001: its six items are all the online store's.
 4. **The answers that have no page and no section** (main, mega) go to `new:nav`, `core` (M-13's last choice, below).
 5. **`supports`:** `core`, as Salla's own admin place, except where the page's own feature is held as not released, or the page says it isn't offered, which makes it `shows` (SA-20's rule 2). In my batch only channel/chat is `shows`: salla_chat is released, but the page says 'Salla Chat is no longer available for new subscriptions.', as SA-8 and SA-32 placed it. SA-22 and SA-23 hold the answers of pages whose features aren't released (customers/register-form, customers/join-requests, feedback/blogs, products/importer, products/metal-pricing, channel/mobile/reports).
@@ -104,7 +104,7 @@ Entry numbers below are the batch's order (`held_entries.py show --platform sall
 
 ## What a source states that no entry holds (for the second stage, and for SA-17 to SA-19)
 
-- **The mega menu's nested children** (`dashboard-nav-segments/prod/mega.json`) name places the segment answers list nowhere at top level:
+- **The mega menu's nested children** ([`dashboard-nav-segments/prod/mega.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-nav-segments/prod/mega.json)) name places the segment answers list nowhere at top level:
   - under Help Desk: Reviews & questions (/feedback), Self-service system (/tickets), Quality gateway (shipping/tickets), Salla Chat and Complaints (/manage/complaints);
   - under Customers: Staff (url #), Staff members (/users), Roles & permissions (/users/roles) and Employees targets (/users/targets, feature app_pos);
   - under Tools: Developer Tools (/manage/webhooks, CM-API-009's term Developer tools) and Referral program (/marketing/referrals, feature affiliate-referral);

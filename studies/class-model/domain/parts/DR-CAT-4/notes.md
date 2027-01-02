@@ -2,7 +2,7 @@
 
 ## Identifiers used
 
-Shopify `Collection`, `CollectionRuleSet`, `CollectionSortOrder`, `CollectionSource`, `TaxonomyCategory` (hops 1), the topics `collections/create|update|delete`; Salla `GET /categories/{category}` (`Category`), `GET /categories/{id}/products`, the topics of `partner@en` and `demo@en`; Zid `059-docs.zid.sa` (`POST /v1/managers/store/categories/nesting`), the answer `GET hermod.zid.sa/v1/managers/store/categories`, the webhooks page; WooCommerce `WC_REST_Product_Categories_Controller`; BigCommerce the pages `categories.md` and `category-trees.md` (headings only). The taxonomy list `product-taxonomy/v2026-10` is held in the extract (706 rows) and left at its keys.
+Shopify `Collection`, `CollectionRuleSet`, `CollectionSortOrder`, `CollectionSource`, `TaxonomyCategory` (hops 1), the topics `collections/create|update|delete`; Salla `GET /categories/{category}` (`Category`), `GET /categories/{id}/products`, the topics of `partner@en` and `demo@en`; Zid `059-docs.zid.sa` (`POST /v1/managers/store/categories/nesting`), the answer `GET hermod.zid.sa/v1/managers/store/categories`, the webhooks page; WooCommerce `WC_REST_Product_Categories_Controller`; BigCommerce the pages `categories.md` and `category-trees.md` (headings only). The taxonomy list [`product-taxonomy/v2026-10`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/shopify/product-taxonomy/v2026-10) is held in the extract (706 rows) and left at its keys.
 
 ## cap_ids (a reading)
 
@@ -41,28 +41,28 @@ None.
 
 ## Corrections after review
 
-From the independent review (`review/cat.tsv`); each finding's outcome is in `review/cat-corrections.tsv`.
+From the independent review ([`review/cat.tsv`](../../review/cat.tsv)); each finding's outcome is in [`review/cat-corrections.tsv`](../../review/cat-corrections.tsv).
 
 - **DRE-CAT-19.** BigCommerce's `store/category/updated` (088 L254), in `role`.
 - **DRE-CAT-20.** Shopify by its schema's `WebhookSubscriptionTopic.COLLECTIONS_DELETE` ("Occurs whenever a collection is deleted."), in the declared meaning group with Zid. Its command-line list entry (`app-webhook-trigger@2026-10 collections/delete`, lines 1595-1613) stays at its key. The review cited the dev-access line /126, which is `collections/update` (DRE-CAT-19's). The delete line is /125, and the schema holds the same words. BigCommerce's `store/category/deleted` (088 L255) is in `role`.
-- **DRR-CAT-25** is no longer a join. Shopify's line gates one mutation, so the row states that alone. Zid's line ("هذه الميزة غير متاحة في الباقة المجانية") is the note under the category page's search-engine fields (heading "تحسين محركات البحث", 101-help.zid.sa L114 to L129). It is now its own row, DRR-CAT-37. Zid's categories themselves are on Starter (`products.product_categories`: `other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/store-plan-policies/items.jsonl /384`). The policy `seo_enhancements.categories` is on Growth (same file, /418). It is not joined to DRR-CAT-37: nothing held states that Growth is the plan the help page's "free plan" note excludes.
-- **DRF-CAT-41, Zid.** Zid's arrangement of a category's products is held only as a dashboard route (`other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/dashboard-route-manifest/items.jsonl /188`, `catalog/categories/:id/arrange`) and a plan policy (`products.products_arrangment`, Rise, `store-plan-policies/items.jsonl /386`). A record's fields come from its API reference, so it is named here, not written as a cell.
+- **DRR-CAT-25** is no longer a join. Shopify's line gates one mutation, so the row states that alone. Zid's line ("هذه الميزة غير متاحة في الباقة المجانية") is the note under the category page's search-engine fields (heading "تحسين محركات البحث", 101-help.zid.sa L114 to L129). It is now its own row, DRR-CAT-37. Zid's categories themselves are on Starter (`products.product_categories`: [`other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/store-plan-policies/items.jsonl /384`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/items.jsonl)). The policy `seo_enhancements.categories` is on Growth (same file, /418). It is not joined to DRR-CAT-37: nothing held states that Growth is the plan the help page's "free plan" note excludes.
+- **DRF-CAT-41, Zid.** Zid's arrangement of a category's products is held only as a dashboard route ([`other-product-class@0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4:zid/structures/dashboard-route-manifest/items.jsonl /188`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/dashboard-route-manifest/items.jsonl), `catalog/categories/:id/arrange`) and a plan policy (`products.products_arrangment`, Rise, [`store-plan-policies/items.jsonl /386`](https://github.com/Hamza-ye/other-product-class/blob/0d79b794ff33b310ba34ca6c14acc8a2b9f0a3e4/zid/structures/store-plan-policies/items.jsonl)). A record's fields come from its API reference, so it is named here, not written as a cell.
 - **The answer** on who may change a category's membership is corrected above.
 
 ## Sweep, 14 December
 
-A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of `review/sweep-b.tsv`.
+A sweep for three kinds of gap (absences a complete list shows, statements newly cited, the corrections' leftovers); each input and its outcome is a row of [`review/sweep-b.tsv`](../../review/sweep-b.tsv).
 
 - **Absent from a complete list:** DRF-CAT-37, Shopify (`Collection` has no parent; the standard taxonomy's parent is DRF-CAT-43). The row now varies.
 - **The record:** BigCommerce's cell adds its category trees as the counterparts of the deprecated categories endpoints (009 L11).
 
 ## Corrections after review: a statement passed on (custom data, discounts and the sales channel)
 
-One statement was passed to this record; its outcome is a row of `review/cnt-mkt-chn-corrections.tsv`.
+One statement was passed to this record; its outcome is a row of [`review/cnt-mkt-chn-corrections.tsv`](../../review/cnt-mkt-chn-corrections.tsv).
 
 - **BC-S-0027** (`BC-C-003/where/BC-S-0027`, 009 L11), read whole: "Our Catalog category trees and their categories endpoints are the more modern and performant counterparts to the categories (deprecated) endpoints." The record's BigCommerce cell already held its words, two phrases cited (the sweep of 14 December). The one thing it states that no item cited was that the categories endpoints are deprecated: "categories (deprecated)", verbatim on L11, is now cited beside them. The rest of L11 (the trees' multi-storefront design, batch requests, the advice to use the trees' endpoints) is not the statement's, and stays at its key.
 
 
-## Capabilities added after Q3's rescoring (`studies/class-model/q3/domain-rescore.md`)
+## Capabilities added after Q3's rescoring ([`studies/class-model/q3/domain-rescore.md`](../../../q3/domain-rescore.md))
 
 - `CM-CNT-007`: held by DRR-CAT-37 (Q3 rows CNT-03).

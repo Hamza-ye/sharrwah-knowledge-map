@@ -1,0 +1,9 @@
+#!/bin/sh
+# The founder is a commit's only author; Claude is its committer, who signs it, and is named nowhere else: no
+# co-author line, no session link (founder-decisions.tsv, rows 61 and 63; PLAN.md, section 9).
+if grep -v '^#' "$1" | grep -iE '^(co-authored-by:.*(claude|anthropic)|claude-session:)|generated (with|by) .*claude' >&2; then
+  echo "commit-msg: take the line above out: no commit message names Claude" >&2; exit 1
+fi
+if git var GIT_AUTHOR_IDENT | grep -iqE 'claude|anthropic'; then
+  echo "commit-msg: the author is Claude: set GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL as CLAUDE.md says" >&2; exit 1
+fi

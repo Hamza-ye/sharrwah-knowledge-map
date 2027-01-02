@@ -1,14 +1,14 @@
 # SH-46: notes
 
-Shopify's `merchant-changelog`, its oldest 86 posts, from 4 April 2019 back to 3 August 2018 (`changelog.shopify.com@posts`, observed-sh at `3cae5171c`). Effort `high`.
+Shopify's `merchant-changelog`, its oldest 86 posts, from 4 April 2019 back to 3 August 2018 (`changelog.shopify.com@posts`, observed-sh at [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4)). Effort `high`.
 
 ## What I read
 
-- The brief; the rules digest (`held/rules/merchant-changelog.md`) whole, section 6 included; the rulings' last section (`review-H-rulings.md`, "After the batches under version 3").
-- observed-sh's guides: `README.md`, `docs/READING.md`, `structures/README.md`, `docs/GAPS.md` (no line on the changelog), the register's `shopify/merchant-changelog` row (`index/ledger-summary.tsv` has no changelog row); the evidence map's introduction, coverage and faults; B-extent's "Cells and evidence" and "Conventions from the dry run"; the structure's `show --meta` and `selection.tsv` row.
+- The brief; the rules digest ([`held/rules/merchant-changelog.md`](../rules/merchant-changelog.md)) whole, section 6 included; the rulings' last section ([`review-H-rulings.md`](../review-H-rulings.md), "After the batches under version 3").
+- observed-sh's guides: [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/READING.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/README.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/docs/GAPS.md) (no line on the changelog), the register's [`shopify/merchant-changelog`](https://github.com/Hamza-ye/observed-sh/tree/3cae5171c5e61668ed801f65a2a4746844e909a4/structures/shopify/merchant-changelog) row ([`index/ledger-summary.tsv`](https://github.com/Hamza-ye/observed-sh/blob/3cae5171c5e61668ed801f65a2a4746844e909a4/index/ledger-summary.tsv) has no changelog row); the evidence map's introduction, coverage and faults; B-extent's "Cells and evidence" and "Conventions from the dry run"; the structure's `show --meta` and [`selection.tsv`](../selection.tsv) row.
 - No earlier batch's notes: the digest, and one grep of the earlier placements per chunk by its posts' distinctive words, gave every precedent I used. `earlier` found no key in any of the 86 entries, as for SH-44.
 - No post's page: each entry's own text settled its capability, support and scope, so no archive record is cited, and I found no item that disagrees with its source.
-- No rule of the brief read differently from B-extent.md in these entries.
+- No rule of the brief read differently from [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md) in these entries.
 - **The digest changed on disk during the batch** (SH-45's rules C45.1 to C45.10, and the table's rows for the Google app and the Buy Button channel, after the rulings' "Corrections after SH-45"). I read its section 6, its table and those corrections again. My lines already kept C45.1, C45.2, C45.3, C45.5, C45.7 and C45.9. Two lines had rested on the table's earlier `extension-point` row for the Google channel, which the corrections overturn; I rewrote them by rule 13 (C46.3 below): SH-E-d7c259a2 (Pinterest) and SH-E-20ac6905 (Instagram).
 
 ## Counts

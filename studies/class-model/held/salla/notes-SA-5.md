@@ -1,9 +1,9 @@
 # Notes: SA-5, Salla's `com-specialplan`, entries 1 to 130 (30 October 2026)
 
 **What I read** (effort `high`):
-- the brief and what it names: observed-sa's `README.md`, `docs/READING.md`, `docs/GAPS.md`, `structures/README.md`, the register's rows for `com-specialplan` and `com-plans`, `selection.tsv`'s rows, the evidence map, B-extent's "Cells and evidence" and conventions, the coordinator's rulings;
+- the brief and what it names: observed-sa's [`README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/docs/GAPS.md), [`structures/README.md`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/README.md), the register's rows for `com-specialplan` and `com-plans`, [`selection.tsv`](../selection.tsv)'s rows, the evidence map, B-extent's "Cells and evidence" and conventions, the coordinator's rulings;
 - the four labels' `meta.json` and `text.txt`. ar-sa and ar-ae are the same text (`diff` is empty), so the readings cite ar-ae, the entries' locator;
-- the page itself, the archive record its `meta.json` names: ar-ae at `raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@131106` (sha256 `c5b87bda…`, as `meta.json` states), printed with `warc_text.py`. Its links, its comparison table's marks and its FAQ's state were read there;
+- the page itself, the archive record its `meta.json` names: ar-ae at `raw/runs/20261008T133928Z-com-plans/fetch.warc.gz@131106` (sha256 `c5b87bda…`, as `meta.json` states), printed with [`warc_text.py`](../../../../method/warc_text.py). Its links, its comparison table's marks and its FAQ's state were read there;
 - SA-1's, SA-7's and SA-2's placements and notes, for the lines of salla.com and the plans that are the same things.
 
 ## The batch
@@ -47,7 +47,7 @@
    - **مدعوم في and its two markets** are CM-ACC-008 `shows`, as the cell already reads the footer's markets (SA-I-1206, SA-I-1207);
    - **the rights line** is CM-ACC-002 `shows`, as the cell already holds it (SA-S-0011, SA-S-0020).
 9. **The sectors** (105 to 114) take the line of their heading's new thing, القطاعات, `shows`: each is a kind of the heading's thing, a business sector, and links to a page of salla.com about it. المنتجات الرقمية also takes CM-SEL-002 `shows`. Its link goes to this page, not to a sector page.
-10. **The FAQ's questions** (59 to 75) are `shows` on the capability each names. Every question is `Closed` in the held page and its answer isn't in the HTML, so none states what Salla does. No run holds this page with its questions opened (`index/run-notes.tsv` names only the fetch `20261008T133928Z-com-plans`).
+10. **The FAQ's questions** (59 to 75) are `shows` on the capability each names. Every question is `Closed` in the held page and its answer isn't in the HTML, so none states what Salla does. No run holds this page with its questions opened ([`index/run-notes.tsv`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/index/run-notes.tsv) names only the fetch [`20261008T133928Z-com-plans`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133928Z-com-plans)).
 
 ## New things
 
@@ -100,13 +100,13 @@ The six new things are the site's own groupings and pages. None has an admin pla
 
 ## What the sources state that no entry holds (for the second stage)
 
-- **The comparison table's column Other.** The page's HTML shows a second logo (`framerusercontent.com/images/O2VFS3zl06rDLSTWifCfhj2maog.png`, `…@131106`) with no text. Its values name 'منصة مزيد'. This page's statement about another platform is no evidence of that platform's fees (rule 4 above), but the image may say whose column it is.
+- **The comparison table's column Other.** The page's HTML shows a second logo ([`framerusercontent.com/images/O2VFS3zl06rDLSTWifCfhj2maog.png`](https://framerusercontent.com/images/O2VFS3zl06rDLSTWifCfhj2maog.png), `…@131106`) with no text. Its values name 'منصة مزيد'. This page's statement about another platform is no evidence of that platform's fees (rule 4 above), but the image may say whose column it is.
 - **The FAQ's answers** (nine questions, `Closed` in `…@131106`). Not held. They would bear on:
   - CM-SHP-003, which holds nothing on Salla but this question;
   - CM-SHP-015 (heavy freight carriers);
   - CM-ACC-006 or a new thing (minimum order);
   - CM-CAT-001, CM-CAT-003, CM-SUP-001 and CM-SFR-001.
-- **The KPI values** are filled by a script (`framerusercontent.com/sites/2ocTt1g4Tn7yih7svjc1R7/AnimatedNumberCounter_Prod.BmHS6QTb.mjs`, named in the record). Neither the script nor its values are held. The stability rate would be a quality of CM-OPS-001.
+- **The KPI values** are filled by a script ([`framerusercontent.com/sites/2ocTt1g4Tn7yih7svjc1R7/AnimatedNumberCounter_Prod.BmHS6QTb.mjs`](https://framerusercontent.com/sites/2ocTt1g4Tn7yih7svjc1R7/AnimatedNumberCounter_Prod.BmHS6QTb.mjs), named in the record). Neither the script nor its values are held. The stability rate would be a quality of CM-OPS-001.
 - **Framer's layer names** carry text the page doesn't show, such as 'ماهي المدة لتجهيز التطبيق؟' on every FAQ question, 'النظام المتكامل لدعم متجرك من أقوي الخبراء في التجارة الإلكترونية' and 'أسعار حصرية لتجار سلة مقابل خدمات شحن وحلول لوجستية متكاملة!' on the closing banner. They are the designer's names, left over from other pages, and nothing a reader sees. I placed nothing on them.
 - **The footer's app links** to Google Play (`com.emoney.sallacp`) and Apple's App Store (an app whose address names it سلة تجارة إلكترونية سهلة, id1148458340), with no text: a lead for Salla's mobile apps, which observed-sa's GAPS lists as not held.
 
@@ -118,7 +118,7 @@ The six new things are the site's own groupings and pages. None has an admin pla
 
 ## The coordinator's check (30 October 2026, after the batch)
 
-- **The public site's headings and the sectors are `out`,** by the ruling after SA-2 and SA-5 (`review-H-rulings.md`):
+- **The public site's headings and the sectors are `out`,** by the ruling after SA-2 and SA-5 ([`review-H-rulings.md`](../review-H-rulings.md)):
   - الحلول and Solutions;
   - القطاعات and Sectors, and the ten sector links, المنتجات الرقمية's CM-SEL-002 line with them;
   - عن سلة;

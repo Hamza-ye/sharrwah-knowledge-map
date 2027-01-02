@@ -1,14 +1,14 @@
 # Brief: S-01, auditing one platform's claims of absence (pilot, step 1, phase A3)
 
-This is `PLAN.md` Stage 2, the pilot. It runs after phase A2 and before B's second pass. You are one agent with one task, for one platform. The message that started you names the platform. You made none of the claims you audit.
+This is [`PLAN.md`](../../../../PLAN.md) Stage 2, the pilot. It runs after phase A2 and before B's second pass. You are one agent with one task, for one platform. The message that started you names the platform. You made none of the claims you audit.
 
 **Why.** A claim that something isn't there, such as a gap or an absence, is the easiest kind to get wrong. Held articles have already been found that state what earlier agents recorded as missing.
 
 **Read only:**
 - this brief;
-- `briefs/A-one-platform.md`, whose inputs and rules you follow for anything you record. Its cap of 150 statements counts only the statements you add;
+- [`briefs/A-one-platform.md`](A-one-platform.md), whose inputs and rules you follow for anything you record. Its cap of 150 statements counts only the statements you add;
 - your platform's files in `studies/subjects/S-01/<platform>/`;
-- `studies/subjects/S-01/variation-points.tsv`;
+- [`studies/subjects/S-01/variation-points.tsv`](../variation-points.tsv);
 - the held and live sources you are pointed to below.
 
 ## The task
@@ -18,7 +18,7 @@ Audit every claim of absence your platform's files make:
 - every absence in `absences.tsv`.
 
 For each claim:
-1. **Search the held corpora.** Run `python3 -I method/corpus_search.py <platform> <terms>`:
+1. **Search the held corpora.** Run [`python3 -I method/corpus_search.py <platform> <terms>`](../../../../method/corpus_search.py):
    - with your platform's own words for what is claimed missing, in every language it uses, taken from `terms.tsv` and its statements;
    - again with each country, plan, arrangement or partner its statements name.
 

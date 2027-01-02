@@ -1,14 +1,14 @@
-# DR-CFG-3, the feature and its gate (part CFG, run sheet `DR-run-cfg.md`)
+# DR-CFG-3, the feature and its gate (part CFG, run sheet [`DR-run-cfg.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/DR-run-cfg.md))
 
 ## Identifiers used
 
-From `select/cfg.tsv`, part CFG, the rows whose `named_in` begins with DR-CFG-3:
+From [`select/cfg.tsv`](../../select/cfg.tsv), part CFG, the rows whose `named_in` begins with DR-CFG-3:
 - Shopify `admin-graphql-schema/2026-10:ShopFeatures` (with `Shop.features`).
 - Salla the answer `GET api.salla.dev/admin/v2/user/features`.
 - Zid the answer `GET hermod.zid.sa/v1/managers/store/feature-flags` (its flag `must_use_markets_pricing` is DR-MKS's: DRT-MKS-21).
 - WooCommerce the answer `GET public-api.wordpress.com/rest/v1.1/sites/258291858/features` (the WordPress.com site's features).
 - Also read for this record: BigCommerce's `controlpanel/config` experiments and its settings list's Early access section; WooCommerce's `woocommerce_feature_*_enabled` options; Zid's plan policies (`zid/store-plan-policies`, selected for DR-CFG-2).
-- Statements of `select/cfg-CFG-statements.tsv` on CM-EVO-001, CM-ACC-008 and CM-ACC-010.
+- Statements of [`select/cfg-CFG-statements.tsv`](../../select/cfg-CFG-statements.tsv) on CM-EVO-001, CM-ACC-008 and CM-ACC-010.
 
 ## cap_ids (a reading)
 
@@ -39,7 +39,7 @@ CM-EVO-001 (features turned on or off: DR-CFG-3, DRF-CFG-8, DRF-CFG-9, DRF-CFG-1
 - **To a country:** only Salla's features carry countries (DRF-CFG-10; Shopify's pricing page states only that some features vary by country). At the platform's level, Shopify, Salla and Zid state the countries they serve or refuse (DRR-CFG-11, disputed for Zid). Markets gated by country are DR-MKS's (DRT-MKS-1, DRT-MKS-9).
 - **To a flag:** each platform holds, per feature, whether it is on (DRF-CFG-8): a boolean on Shopify, Salla, Zid and BigCommerce, an option `yes` or `no` on WooCommerce. A Salla setting names the feature it depends on (DRF-CFG-2: `products.show_sku` → `product-show-sku`, `products.default_weight` → `product-default-weight` and seven other products settings; null on the orders settings), and that feature carries its plans (DRF-CFG-9); a Salla feature may belong to an app (DRF-CFG-11).
 - **The states the records give a feature:** on or off (DRF-CFG-8); not released (Salla), experimental (WooCommerce) or in a feature preview (Shopify), which differ (DRS-CFG-5); on by default (WooCommerce's `enabled_by_default`, Salla's `defaultValue`, left at their keys); for Shopify, eligible or not, with a reason (`BundlesFeature.ineligibilityReason`, left at its key). Moves between them: not stated.
-- **Who turns a feature on or off:** WooCommerce states admin users do (its FeaturesController's docblock, WC-S-5433, read and not cited because a class docblock has no function the check can read it in); BigCommerce's Early access and Salla's settings are the merchant's settings (DRT-CFG-5), without a stated permission. For the markets feature, Salla's dashboard tells the merchant "Contact your account manager to enable this feature." (`structures/salla/dashboard-translations/en/settings.json` `/markets#feature.tooltip` at observed-sa `b0bd0b16`; a reading: the platform turns it on). Shopify: none of its 18 statements on CM-EVO-001 was selected (`select/cfg-CFG-misses.tsv`), so its cells say what its extract rows hold, and none states who. Zid: not stated; no Zid statement on CM-EVO-001 is in the selection, and no Zid permission names a feature. On Shopify, testing new features before launch is a Plus feature (DRT-CFG-5's plan gate).
+- **Who turns a feature on or off:** WooCommerce states admin users do (its FeaturesController's docblock, WC-S-5433, read and not cited because a class docblock has no function the check can read it in); BigCommerce's Early access and Salla's settings are the merchant's settings (DRT-CFG-5), without a stated permission. For the markets feature, Salla's dashboard tells the merchant "Contact your account manager to enable this feature." ([`structures/salla/dashboard-translations/en/settings.json`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/dashboard-translations/en/settings.json) `/markets#feature.tooltip` at observed-sa [`b0bd0b16`](https://github.com/Hamza-ye/observed-sa/commit/b0bd0b16355f5a7de0358db4895f3e77c2e1fc96); a reading: the platform turns it on). Shopify: none of its 18 statements on CM-EVO-001 was selected ([`select/cfg-CFG-misses.tsv`](../../select/cfg-CFG-misses.tsv)), so its cells say what its extract rows hold, and none states who. Zid: not stated; no Zid statement on CM-EVO-001 is in the selection, and no Zid permission names a feature. On Shopify, testing new features before launch is a Plus feature (DRT-CFG-5's plan gate).
 - Open rows: DR-CFG-3, DRF-CFG-8, DRF-CFG-11, DRR-CFG-12, DRX-CFG-2.
 
 ## Where "not stated" is written
@@ -61,7 +61,7 @@ None.
 
 ## Corrections after review
 
-From `review/mks-cfg.tsv`; each is listed in `review/mks-cfg-corrections.tsv`.
+From [`review/mks-cfg.tsv`](../../review/mks-cfg.tsv); each is listed in [`review/mks-cfg-corrections.tsv`](../../review/mks-cfg-corrections.tsv).
 
 - **DRS-CFG-5:** `meanings` is `differ`, and the row is varies, no longer inferred. The label "not yet released (experimental)" joined the two by name. It now reads "not released (Salla) or experimental (WooCommerce)".
 - **DRR-CFG-11:** `conflict` is kept, since Zid's own pages disagree. Each page's date is added to Zid's cell. ZD-S-0741 (Zid's list of other countries' sites) is cited beside them. BigCommerce's BC-S-0437 is cited by role.

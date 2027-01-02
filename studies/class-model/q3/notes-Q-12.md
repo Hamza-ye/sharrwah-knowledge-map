@@ -71,7 +71,7 @@ I didn't count these as holding the thing, so this miss is not held. A stricter 
   S-02's moved rows serve as the basis for subjects that haven't run: S02-M2 for S-04, S02-M3 for S-05, S02-M4 for S-07 and S02-M6 for S-09.
 - **Engineering's part, as the words of each row read.**
   - PAY-29 says "must", so it asks Sharrwah's design: `engineering:build` for the identifiers and `engineering:detail` for the reports.
-  - PAY-33 asks what contract a provider must implement. That is the extension point of `architecture/plan.md`, section 3, so `engineering:build`.
+  - PAY-33 asks what contract a provider must implement. That is the extension point of [`architecture/plan.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/3c157cb664e51c053ad9c4a31f30f0e22cc93cc2/architecture/plan.md), section 3, so `engineering:build`.
   - PAY-36 asks how a simulator is built, so `engineering:detail`.
   - PAY-21, 23, 28, 30 and 31 name neither Sharrwah nor "should", so the model answers them alone. Some of their parts could be read as asking a policy: PAY-21's override, and PAY-28's recording without rewriting orders.
 - **"Cash handed to an agent" (PAY-28) and Yemen's vouchers and agents (PAY-37).** No statement names cash handed to an agent. I read it as one more method paid outside the online flow, `CM-PAY-016`'s (a reading), not as a miss. Zid lists سداد among its payment methods (`ZD-S-0618`, at `CM-PAY-016@zid` and `CM-PAY-017@zid`).

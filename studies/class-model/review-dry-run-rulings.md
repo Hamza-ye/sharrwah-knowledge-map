@@ -1,6 +1,6 @@
 # The dry run's reviews: the coordinator's check and rulings (30 October 2026)
 
-**What this file is:** the coordinator's check of the two reviews of the dry run (`review-dry-run-cells.md`, `review-dry-run-structure.md`), and its rulings on their findings and proposed conventions. Each ruling is engineering's method ruling, listed for the founder's veto at the next report.
+**What this file is:** the coordinator's check of the two reviews of the dry run ([`review-dry-run-cells.md`](review-dry-run-cells.md), [`review-dry-run-structure.md`](review-dry-run-structure.md)), and its rulings on their findings and proposed conventions. Each ruling is engineering's method ruling, listed for the founder's veto at the next report.
 
 ## The check
 
@@ -22,7 +22,7 @@
 | C7 | Taken where cheap: the staff permission is cited where it decides a placement (S7) |
 | S1 | Taken. A landed concern whose statements are cited in another tree is marked `strained`, and its reading names where else it is cited |
 | S2 | Taken as a convention. `parent` means the platforms' own grouping puts the child under the parent, as a statement shows. Where the platforms' groupings differ, follow the one they share. Failing that, follow the anchor platforms' admin grouping, with the other in the note. Transfers and purchase orders are re-parented by it |
-| S3 | Taken, by changing the briefs as the review proposes. Where the other side's concern is in another domain and names this one under `also`, a capability here may cite it, and the ruling is `joined`, with the basis naming that concern's domain. Otherwise it is `apart`, with the basis "scope.tsv gives <concern> domain <X>". U-016 and U-082 stay `joined` |
+| S3 | Taken, by changing the briefs as the review proposes. Where the other side's concern is in another domain and names this one under `also`, a capability here may cite it, and the ruling is `joined`, with the basis naming that concern's domain. Otherwise it is `apart`, with the basis "[scope.tsv](scope.tsv) gives <concern> domain <X>". U-016 and U-082 stay `joined` |
 | S4 | Taken. One ruling row per pair of concerns, holding only that pair's keys, as the review writes them out |
 | S5 | Taken. A ruling's keys come from the candidate's own concerns; the checker refuses others |
 | S6 | Taken. SH-C-187 names B, and WC-C-064 names E, under `also` |

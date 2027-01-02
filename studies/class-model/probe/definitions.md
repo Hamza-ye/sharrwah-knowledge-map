@@ -11,7 +11,7 @@
 A cell's **strongest placement** is the first it holds of core, own-service, extension-point, outside and shows. A platform counts as establishing a capability when that placement is core or own-service.
 
 **For each item, in this order:**
-1. Read the item: the capability, the platform, and the sources. Open each source at the cited line and its neighbours, not the whole file. For a page cited by its web address only, find its held copy through the evidence repositories' guides (`README.md`, `docs/READING.md`, `index/`) or `python3 -I method/corpus_search.py PLATFORM TERM ... --brief --max 3`, and read it there. If you can't find it, say so.
+1. Read the item: the capability, the platform, and the sources. Open each source at the cited line and its neighbours, not the whole file. For a page cited by its web address only, find its held copy through the evidence repositories' guides ([`README.md`](README.md), `docs/READING.md`, `index/`) or [`python3 -I method/corpus_search.py PLATFORM TERM ... --brief --max 3`](../../../method/corpus_search.py), and read it there. If you can't find it, say so.
 2. Write your own reading **before** you open the item's row in your claims file: is the source about this capability, where does it put it, and under what condition.
 3. Then open the claims file's row, compare, and give one verdict:
    - **stands:** the sources, read in place, support the claim;

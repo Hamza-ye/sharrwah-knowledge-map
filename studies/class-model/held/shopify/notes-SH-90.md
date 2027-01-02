@@ -1,7 +1,7 @@
 # Notes on SH-90 (shopify, effort high)
 
-75 entries of `plan-page-admin`, read at observed-sh `3cae5171c` (the clone is at `07c5d8131`, which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-90`).
-- **1 to 61:** the rest of the admin's plan page at `settings/subscribe/select-plan` as the trial stores fake-demo-sharrwah and ibx5bt-xy rendered it on 30 September (runs `20260930T002940Z-sweep-trial` and `20260930T045741Z-sweep-trial2`, step 100): the comparison table from the row Create email campaigns (fake-demo-sharrwah's `items.jsonl`, line 193) to its last row, Plus Certified apps (line 393), then the page's five footnotes (lines 401 to 405).
+75 entries of `plan-page-admin`, read at observed-sh [`3cae5171c`](https://github.com/Hamza-ye/observed-sh/commit/3cae5171c5e61668ed801f65a2a4746844e909a4) (the clone is at [`07c5d8131`](https://github.com/Hamza-ye/observed-sh/commit/07c5d8131098a94617ac59ef82c47bf845e565fc), which changes no structure the pass reads). Entry numbers below are the batch's order (`held_entries.py show --platform shopify --batch SH-90`).
+- **1 to 61:** the rest of the admin's plan page at `settings/subscribe/select-plan` as the trial stores fake-demo-sharrwah and ibx5bt-xy rendered it on 30 September (runs [`20260930T002940Z-sweep-trial`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T002940Z-sweep-trial) and [`20260930T045741Z-sweep-trial2`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T045741Z-sweep-trial2), step 100): the comparison table from the row Create email campaigns (fake-demo-sharrwah's `items.jsonl`, line 193) to its last row, Plus Certified apps (line 393), then the page's five footnotes (lines 401 to 405).
 - **62 to 75:** the first fourteen items of ibx5bt-xy's admin frame (its `items.jsonl`, lines 1 to 14): the skip link, the top bar's logo, search, alerts count and store name, the logo's link, and the main navigation from Home to Content. SH-91 holds the rest of the frame.
 
 **Placed:** 75 entries in 81 lines.
@@ -10,7 +10,7 @@
 - **Other columns:** 22 lines carry qualities and 5 fillers. No line takes a store (R89.1).
 
 **Sources read:**
-- the brief and what it names: the evidence map; observed-sh's `README.md`, `docs/READING.md`, `docs/GAPS.md` and `structures/README.md`; `REGISTER.tsv`'s rows for `plan-page-admin` and `plan-comparison-admin`; `index/ledger/admin-route.tsv`'s rows for `select-plan`; `selection.tsv`'s row; `show --meta`; B-extent.md's "Cells and evidence" and "Conventions from the dry run"; the rulings' last section;
+- the brief and what it names: the evidence map; observed-sh's [`README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/README.md), [`docs/READING.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/READING.md), [`docs/GAPS.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/docs/GAPS.md) and [`structures/README.md`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/structures/README.md); `REGISTER.tsv`'s rows for `plan-page-admin` and `plan-comparison-admin`; [`index/ledger/admin-route.tsv`](https://github.com/Hamza-ye/observed-sh/blob/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/index/ledger/admin-route.tsv)'s rows for `select-plan`; [`selection.tsv`](../selection.tsv)'s row; `show --meta`; [B-extent.md](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/1dad73be7f1442eb061bcce401185df6757d5d99/studies/class-model/briefs/B-extent.md)'s "Cells and evidence" and "Conventions from the dry run"; the rulings' last section;
 - SH-89's notes, with R89.1 to R89.9 and its coordinator's check, and SH-88's R88.1 to R88.6 with its check;
 - the twins' lines, by number: SH-88's 62 to 97, SH-89's 2 to 23 and 118 to 145, SH-94's 33 to 38, SH-72's 25, SH-71's footnote line on SH-E-389f0e29, and SH-2's lines 61, 62 and 74 to 82 (`admin-main-nav`);
 - `cells` for every capability placed on (35), the names of the leads' other capabilities, and `land_points.py cell CM-PAY-027 shopify` for its Melio rows;
@@ -24,7 +24,7 @@ R88.1 to R88.6 and R89.1 to R89.9 are kept, as the coordinator's checks after SH
 - **Scope (R89.1):** the plans the row's cells fill, by the page's names. Both stores state every entry of 1 to 61: `rows.py` finds the same rows and cells, in the same order, on both pages.
 - **Twins (R89.2):** each row takes the line SH-88 or SH-89 gave the feature of the same summary.
   - The trial stores' two answers are identical, and every row of this range has a feature in them with the page's words, marks included (`cmp.py`).
-  - The US store's answer (`20261027T175456Z-journey-signup-located-us`, `7bd0c74d….json`) states every one of these features in the same words, with the same values. So no reading names a difference.
+  - The US store's answer ([`20261027T175456Z-journey-signup-located-us`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261027T175456Z-journey-signup-located-us), `7bd0c74d….json`) states every one of these features in the same words, with the same values. So no reading names a difference.
   - The US answer's features the page doesn't render (Shop Campaigns, Optimize ads with Shopify Audiences, the sections Shipping and Tax) are SH-88's and SH-89's.
 - **Cells (R89.5):** a value is a quality where its twin has it as one: Limited and Full, Limited and Full data access, Standard, Up to 2x and Up to 10x on select APIs, 1 and 25, the earnings rates, Up to 3% cashback and Up to 9. No cell of this range is a level that the twins keep in their readings.
 - **Marks (R89.6):** SH-89's 'enabled', 'disabled' and '—' stand for this range's cells too. Each Just for Plus row names the dash on Basic, Grow and Advanced in its reading.
@@ -75,7 +75,7 @@ None.
   - Which data Basic's custom apps can't reach isn't stated. The answers' description of `customization_custom_apps` is empty, and the row's tooltip isn't in the page's source (R89.4).
   - If it is buyers' personal data, CM-API-004 (protected customer data) would take a line.
   - The tooltip's words would settle it.
-- **59 against 40 and 41, the earnings rates:** the footnote and the cells state different rates on the same page. The footnote's link is held (`help.shopify.com/en/manual/finance/shopify-balance/rewards/earning-rewards`: `20261016T213535Z-help-en-ar-html-md` and `20260930T003703Z-help-en-md`). Reading it could settle which rate applies when; I didn't read it (the brief: no further than the entry's sources).
+- **59 against 40 and 41, the earnings rates:** the footnote and the cells state different rates on the same page. The footnote's link is held ([`help.shopify.com/en/manual/finance/shopify-balance/rewards/earning-rewards`](https://help.shopify.com/en/manual/finance/shopify-balance/rewards/earning-rewards): [`20261016T213535Z-help-en-ar-html-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20261016T213535Z-help-en-ar-html-md) and [`20260930T003703Z-help-en-md`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T003703Z-help-en-md)). Reading it could settle which rate applies when; I didn't read it (the brief: no further than the entry's sources).
 - **64, 'Search', `out`.** R89.9 and the coordinator's message place the frame's search `out`. The ruling after SH-37 keeps the admin's search as a new thing, `new:Admin search`, which the changelog's and Editions' posts take (25 lines). The button states nothing more than its label, so it gives that new thing no evidence. The reading names `new:Admin search`, in case the coordinator would rather place the button there, `shows`.
 - **66, the alerts count, `out`.** SH-2's line 62 places `admin-main-nav`'s button, 'Alerts Feed - 1 unseen alerts', on CM-NTF-002 as a container. This entry is the count alone, so it is the store's own data under R89.9.
 
@@ -87,7 +87,7 @@ None.
   - '1' is the inside of a button whose label, 'Alerts Feed - 1 unseen alerts', only the source holds (its `aria-label`).
 
   The source governs. Each reading names the element.
-- **`entries.tsv` names a repeated text's first line only.** Free and '1% up to $99/mo' (4 cells each), Limited, Full data access, 1, '2.52% earnings rate' and Up to 3% cashback (3 or 4), and Standard (2) each stand for several cells. `places.py` found each place on both stores, and the lines take every plan each one stands for.
+- **[`entries.tsv`](entries.tsv) names a repeated text's first line only.** Free and '1% up to $99/mo' (4 cells each), Limited, Full data access, 1, '2.52% earnings rate' and Up to 3% cashback (3 or 4), and Standard (2) each stand for several cells. `places.py` found each place on both stores, and the lines take every plan each one stands for.
 - **The footnotes' list numbers cross their marks** (R90.2), as SH-89 found.
 
 ## What a source states that no entry holds (for the second stage)
@@ -95,14 +95,14 @@ None.
 - **The rows' descriptions,** which the page shows only as tooltips. They are in both trial stores' answers, in the same words as the US store's, which SH-88 placed. They give no new lead. Examples are Translate your storefront's two automated translations, High volume checkout's 40K checkouts per minute, and Build headless storefronts' Hydrogen and Oxygen.
 - **The footnotes' links are all held:**
   - the Balance Reward Terms, at help.shopify.com, in the runs above;
-  - Shopify Credit's Issuing Bank Terms and Program Terms, in `20260930T050139Z-shopify-com-pages` and in this repository's `evidence/product-class/runs/20261011T075149Z-q1-shopify-sources-2/`.
+  - Shopify Credit's Issuing Bank Terms and Program Terms, in [`20260930T050139Z-shopify-com-pages`](https://github.com/Hamza-ye/observed-sh/tree/b22c71ed1065dea228b12ab9a43aa02d9eabaae6/raw/runs/20260930T050139Z-shopify-com-pages) and in this repository's [`evidence/product-class/runs/20261011T075149Z-q1-shopify-sources-2/`](../../../../evidence/product-class/runs/20261011T075149Z-q1-shopify-sources-2).
 
   The first is a lead for CM-PAY-023's rates (above).
 
 ## Problems with the brief or the scripts
 
 - **SH-89's notes had no coordinator's check when this batch began.** The check was added during the run, and I read it: it keeps R89.1 to R89.9 and the open choices.
-- **`method/held_plan_frame.py` places SH-91's frame, not this batch's 14 frame entries.** I placed those by hand under R89.9, without reading the script's code, as the brief asks. Their readings may word the same rule differently from SH-91's lines.
+- **[`method/held_plan_frame.py`](../../../../method/held_plan_frame.py) places SH-91's frame, not this batch's 14 frame entries.** I placed those by hand under R89.9, without reading the script's code, as the brief asks. Their readings may word the same rule differently from SH-91's lines.
 - **`earlier` prints no twin across structures,** as SH-89 found. The rows were matched with SH-88's and SH-89's lines by summary, and the footnotes by their words (`findtext.py`).
 - **No B-extent conflict** was found, beyond the two the brief states itself: qualities wider than B-extent's list, and the rulings.
 

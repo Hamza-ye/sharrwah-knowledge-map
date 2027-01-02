@@ -1,19 +1,19 @@
 # S-02, what a market is: the frame
 
-**What this file is:** the coordinator's frame for S-02, written before any of its agents run (`PLAN.md`, Stage 4, and section 6, steps 0 and 1). It sets out:
+**What this file is:** the coordinator's frame for S-02, written before any of its agents run ([`PLAN.md`](../../../PLAN.md), Stage 4, and section 6, steps 0 and 1). It sets out:
 - the subject;
 - its root decisions, named from the platforms' own top-level statements;
 - the concerns it starts from;
 - where it meets other subjects;
 - how it runs, and its budget.
 
-The coordinator's readings are marked as readings. Every quote below is a line of the concern map, which was checked word for word against its source (`studies/concern-map/README.md`), or a held file at a commit.
+The coordinator's readings are marked as readings. Every quote below is a line of the concern map, which was checked word for word against its source ([`studies/concern-map/README.md`](../../concern-map/README.md)), or a held file at a commit.
 
 ## The subject
 
 - **The question:** "What fills 'a market' in Sharrwah: which settings bind per market (among them address formats), and who sets each?" ([`subjects.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dadf943395603154a03a8ac341048807a7f9caa8/studies/subjects/subjects.tsv?plain=1#L3))
 - **Why it is expensive to change:** "data model: every per-market binding (S-01's holding arrangement among them) hangs on it" ([the same row](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dadf943395603154a03a8ac341048807a7f9caa8/studies/subjects/subjects.tsv?plain=1#L3)).
-- **The founder's mark at G2:** evidence, as for all ten subjects (`founder-decisions.tsv`).
+- **The founder's mark at G2:** evidence, as for all ten subjects ([`founder-decisions.tsv`](../../../founder-decisions.tsv)).
 - **Step 0, what kind of subject it is:** product. It asks what Sharrwah's data model holds. *Reading:* which countries Sharrwah serves, and when, is the founder's business question, and the company's own country is S-03's. Neither is decided here. This subject decides where such answers are held, and what hangs on them.
 - **A decision already rests on it.** The founder decided on 26 October that "Who holds sellers' money is a market's setting, with C everywhere at launch (E1)" ([`founder-decisions.tsv`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dadf943395603154a03a8ac341048807a7f9caa8/founder-decisions.tsv?plain=1#L19), the S-01 follow-on on building ahead). That setting needs a market to be held on.
 
@@ -59,19 +59,19 @@ Each is a question of the form "who or what fills X" ([`PLAN.md`, section 6, ste
 
 ## The concerns it starts from
 
-From the concern map, the index subjects draw from, and from the pilot, as Stage 4's "From what is recorded" asks ([`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dadf943395603154a03a8ac341048807a7f9caa8/PLAN.md?plain=1#L171)). `method/seed_subject.py` copies their statements into each platform's `recorded.tsv`; `concerns.tsv` in this folder lists them, with the root decisions each bears on.
+From the concern map, the index subjects draw from, and from the pilot, as Stage 4's "From what is recorded" asks ([`PLAN.md`](https://github.com/Hamza-ye/sharrwah-knowledge-map/blob/dadf943395603154a03a8ac341048807a7f9caa8/PLAN.md?plain=1#L171)). [`method/seed_subject.py`](../../../method/seed_subject.py) copies their statements into each platform's `recorded.tsv`; [`concerns.tsv`](concerns.tsv) in this folder lists them, with the root decisions each bears on.
 
 | Platform | Concerns | How it is read |
 | --- | --- | --- |
 | Shopify | SH-C-106 Markets; SH-C-113 backup region; SH-C-006 merchant location at sign-up; SH-C-110 Managed Markets; SH-C-111 international domains and geolocation; SH-C-037 catalogs; SH-C-032 languages; SH-C-033 domains; SH-C-002 contracting party by billing address | In full: the held Help Center's Markets and international sections, the Admin API's market and business-entity types, and the admin's markets pages |
 | Salla | SA-C-165 Markets; SA-C-167 countries served, which also holds SA-C-006's statement on the store's country; SA-C-166 countries, cities and districts; SA-C-065 customer addresses; SA-C-007 domains; SA-C-008 languages; SA-C-230 legal entities per country | In full: the held help articles on markets and on stores outside Saudi Arabia, the dashboard's features and navigation, and the API's store scopes |
 | Zid | ZD-C-032 countries served; ZD-C-033 store country, operating countries and cities; ZD-C-034 markets; ZD-C-050 languages and currencies; ZD-C-030 contracting entity | From what is recorded; further only where a cause or a gap needs it |
-| WooCommerce | WC-C-030 selling and shipping locations; WC-C-004, only its lines saying the list is per country; WC-C-010 WooPayments by country; WC-C-099 countries and continents; WC-C-053 more than one currency; WC-C-108 international extensions; WC-C-046 geolocation; WC-C-023 contracting entity | From what is recorded; the release's address formats (`includes/class-wc-countries.php`) are read, since the subject's question names them |
+| WooCommerce | WC-C-030 selling and shipping locations; WC-C-004, only its lines saying the list is per country; WC-C-010 WooPayments by country; WC-C-099 countries and continents; WC-C-053 more than one currency; WC-C-108 international extensions; WC-C-046 geolocation; WC-C-023 contracting entity | From what is recorded; the release's address formats ([`includes/class-wc-countries.php`](https://github.com/woocommerce/woocommerce/blob/11.2.1/plugins/woocommerce/includes/class-wc-countries.php)) are read, since the subject's question names them |
 | BigCommerce | BC-C-038 channels; BC-C-039 Multi-Storefront; BC-C-047 store profile and settings; BC-C-048 locales; BC-C-074 currencies; BC-C-075 geography; BC-C-079 contracting entity | From what is recorded; further only where a cause or a gap needs it |
 
-The draft row cited SA-C-165, SA-C-167, ZD-C-033, SH-C-110, WC-C-010, WC-C-004 and SA-C-065. All are kept. What the frame adds is the core markets concerns the row missed (`STATE.md`), and the concerns that show what binds to a store's country.
+The draft row cited SA-C-165, SA-C-167, ZD-C-033, SH-C-110, WC-C-010, WC-C-004 and SA-C-065. All are kept. What the frame adds is the core markets concerns the row missed ([`STATE.md`](../../../STATE.md)), and the concerns that show what binds to a store's country.
 
-**Why Shopify and Salla are read in full:** their held evidence is the deepest, and the plan reads them first and in full (`PLAN.md`, Stage 4). The other three come from what the concern map recorded, as the founder asked on 24 October.
+**Why Shopify and Salla are read in full:** their held evidence is the deepest, and the plan reads them first and in full ([`PLAN.md`](../../../PLAN.md), Stage 4). The other three come from what the concern map recorded, as the founder asked on 24 October.
 
 ## Where it meets other subjects
 
@@ -83,20 +83,20 @@ The draft row cited SA-C-165, SA-C-167, ZD-C-033, SH-C-110, WC-C-010, WC-C-004 a
 
 ## How it runs
 
-The pilot's five steps, under Stage 4's changes (`PLAN.md`, Stage 4, and section 6):
+The pilot's five steps, under Stage 4's changes ([`PLAN.md`](../../../PLAN.md), Stage 4, and section 6):
 
 | Step | What | Who | Writes |
 | --- | --- | --- | --- |
-| 1A | What each platform states, under the bullets of `bullets.tsv` | one agent per platform, blind to the others | `<platform>/statements.tsv`, `terms.tsv`, `absences.tsv`, `gaps.tsv`, `citations.tsv`, `notes.md` |
-| | Capture and kinds | the coordinator | captures, then `kinds.tsv` by the checker |
-| 1B | Variation points per root decision, and variants | in parts, each a fresh agent, one after another for the same root decision (`b/parts.tsv`) | `b/<root decision>/`, joined by `method/merge_slices.py` into `variation-points.tsv`, `variants.tsv` and `notes-b.md` |
+| 1A | What each platform states, under the bullets of [`bullets.tsv`](bullets.tsv) | one agent per platform, blind to the others | `<platform>/statements.tsv`, `terms.tsv`, `absences.tsv`, `gaps.tsv`, `citations.tsv`, `notes.md` |
+| | Capture and kinds | the coordinator | captures, then [`kinds.tsv`](kinds.tsv) by the checker |
+| 1B | Variation points per root decision, and variants | in parts, each a fresh agent, one after another for the same root decision ([`b/parts.tsv`](b/parts.tsv)) | `b/<root decision>/`, joined by [`method/merge_slices.py`](../../../method/merge_slices.py) into [`variation-points.tsv`](variation-points.tsv), [`variants.tsv`](variants.tsv) and [`notes-b.md`](notes-b.md) |
 | 1A2, 1A3 | Closing the gaps a root decision needs; and auditing every claim of absence, which can run beside phase B | one agent per platform, or per part of one | `<platform>/a2.tsv`, `absence-audit.tsv` |
-| 1C | Cause, coexistence and what follows, per root decision | per root decision, in parts where it is large | `c/<root decision>/`, joined into `analysis.tsv` and `notes-c.md` |
-| 4 | The register, drafted first: each founder question asked once, with its options and an engineering recommendation (`briefs/D-register.md`) | one agent; the coordinator checks it | `register.tsv`, `decisions.md` |
-| 2 | The Yemen row for each decision of the register (section 6, step 6; `briefs/E-yemen-row.md`) | one agent, each fact checked against its quote; the coordinator checks it | `yemen-row.tsv` |
-| 3 | The scenario walk per root decision (section 6, step 7; `briefs/F-scenario-walk.md`) | one agent; the coordinator checks it | `scenario-walk.tsv` |
-| 5 | Independent review (`briefs/G-review.md`) | one agent that produced none of it | `review.md` |
-| 6 | The quote check, and the report for G3 with the cost against the budget | the coordinator | `reports/S-02.md` |
+| 1C | Cause, coexistence and what follows, per root decision | per root decision, in parts where it is large | `c/<root decision>/`, joined into [`analysis.tsv`](../S-01/analysis.tsv) and [`notes-c.md`](notes-c.md) |
+| 4 | The register, drafted first: each founder question asked once, with its options and an engineering recommendation ([`briefs/D-register.md`](briefs/D-register.md)) | one agent; the coordinator checks it | [`register.tsv`](register.tsv), [`decisions.md`](decisions.md) |
+| 2 | The Yemen row for each decision of the register (section 6, step 6; [`briefs/E-yemen-row.md`](briefs/E-yemen-row.md)) | one agent, each fact checked against its quote; the coordinator checks it | [`yemen-row.tsv`](yemen-row.tsv) |
+| 3 | The scenario walk per root decision (section 6, step 7; [`briefs/F-scenario-walk.md`](briefs/F-scenario-walk.md)) | one agent; the coordinator checks it | [`scenario-walk.tsv`](scenario-walk.tsv) |
+| 5 | Independent review ([`briefs/G-review.md`](briefs/G-review.md)) | one agent that produced none of it | [`review.md`](review.md) |
+| 6 | The quote check, and the report for G3 with the cost against the budget | the coordinator | [`reports/S-02.md`](../../../reports/S-02.md) |
 
 *Changed on 29 October 2026 (the coordinator's, a fix to the method):* the register comes first, so that the Yemen row and the scenario walk test a handful of decisions, not 142 founder items. Agents draft steps 2 to 4 from briefs, and the coordinator checks each, since the coordinating session's context has grown large enough that its own steps cost several times an agent's.
 
@@ -104,11 +104,11 @@ The pilot's five steps, under Stage 4's changes (`PLAN.md`, Stage 4, and section
 - no more than two agents run at once;
 - an agent writes each finding to its files as soon as it is checked;
 - an agent that stops is resumed, never started again from nothing; where its context has grown large, a fresh agent continues from its files and notes, so nothing is read twice;
-- each agent's cost is measured after its first steps with `method/count_tokens.py`.
+- each agent's cost is measured after its first steps with [`method/count_tokens.py`](../../../method/count_tokens.py).
 
 ## Budget
 
-**700 million agent tokens,** counted by `method/count_tokens.py` (the founder, 27 October: `founder-decisions.tsv`). The first budget, 200 million, was passed by a quarter in phase A, whose two agents read with contexts of up to 780 thousand tokens ([`method-report.md`](method-report.md), section 2). The budget never costs evidence about the references: past a quarter over it, the cost is reported to the founder and the work goes on (`PLAN.md`, section 8).
+**700 million agent tokens,** counted by [`method/count_tokens.py`](../../../method/count_tokens.py) (the founder, 27 October: [`founder-decisions.tsv`](../../../founder-decisions.tsv)). The first budget, 200 million, was passed by a quarter in phase A, whose two agents read with contexts of up to 780 thousand tokens ([`method-report.md`](method-report.md), section 2). The budget never costs evidence about the references: past a quarter over it, the cost is reported to the founder and the work goes on ([`PLAN.md`](../../../PLAN.md#8-when-work-stops-and-comes-to-the-founder), section 8).
 
 | Step | Millions |
 | --- | --- |
@@ -125,10 +125,10 @@ The pilot's five steps, under Stage 4's changes (`PLAN.md`, Stage 4, and section
 | WooPayments with an account, measured: read (A2-WC-R2 4.7), placed (RD1-S10 2.4), compared again (C-R4 1.5), and D2's wording (1.9) | 10.5 |
 | **All of S-02's agents, measured at 11:15 UTC on 29 October** | **1,638** |
 
-**Past the budget plus a quarter.** S-02 passed 875 million during gap-closing's fifth and sixth parts, on 27 October, so its cost and projection came to the founder (`PLAN.md`, section 8), at 1,220 to 1,470 million. Measured again at 10:30 UTC, it was projected at 1,300 to 1,550 million; at 14:25 UTC, with gap-closing done, at 1,350 to 1,530 million, most likely about 1,440. The work goes on.
+**Past the budget plus a quarter.** S-02 passed 875 million during gap-closing's fifth and sixth parts, on 27 October, so its cost and projection came to the founder ([`PLAN.md`](../../../PLAN.md#8-when-work-stops-and-comes-to-the-founder), section 8), at 1,220 to 1,470 million. Measured again at 10:30 UTC, it was projected at 1,300 to 1,550 million; at 14:25 UTC, with gap-closing done, at 1,350 to 1,530 million, most likely about 1,440. The work goes on.
 - **Where it went over:** phase A cost 504 million, against the 325 to 375 million this table first set for it ([`method-report.md`](method-report.md), section 4). Phase B's first pass cost 146 million, within its share. Gap-closing cost 337 million, above the 200 to 290 million first set for it. It added 1,165 statements for 121 rows, and Shopify's first part ran past its stop: 53.5 million for four rows ([`method-report.md`](method-report.md), section 9). The second pass is now set at 100 to 160 million, against 45 to 80 at first, for the 1,642 statement-bullet pairs its work lists give to place, most of them added by gap-closing and the absence audit.
 - **Re-planned to cost less, with no evidence cut:**
-  - the second pass reads only what its work list names (`method/second_pass_list.py`): the statements A2 and A3 added, the statements `b/second-pass.md` lists, and the rows it revisits, each printed by id, not each root decision's whole slice;
+  - the second pass reads only what its work list names ([`method/second_pass_list.py`](../../../method/second_pass_list.py)): the statements A2 and A3 added, the statements [`b/second-pass.md`](b/second-pass.md) lists, and the rows it revisits, each printed by id, not each root decision's whole slice;
   - the coordinator captures pages and checks quotes once for every two parts, not after each, which lowers its own cost;
   - each gap-closing part counts its tool calls and stops at about 100, and a fresh agent continues from its files, since every request of a long run reads its whole context again.
 - **A higher plan:** at about 20:40 UTC on 27 October, two of phase C's parts stopped at the plan's usage limit (Max x5), with "resets 9:20pm (UTC)". Their work was saved as they went, so nothing was lost. The founder moved to Max x20, and both parts were resumed from where they stopped, not started again (the pilot's lesson: resuming costs little, restarting loses what was spent).

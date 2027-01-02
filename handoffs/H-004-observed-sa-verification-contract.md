@@ -9,9 +9,9 @@
 **Stop before** submitting documents or accepting the contract.
 
 **Already held:**
-- the help articles on verifying stores in the UAE and Kuwait (`help-articles/ar/texts.jsonl` lines 754, 755, 872, 873, 927 and 929), which name the contract without its parties;
-- the verification schema of a Saudi store (`structures/salla/kyc-schema/demo@en`), which names no contract;
-- the verification page of a Saudi store (runs `20261008T141131Z-sweep-merchant-en` step 78, `20261008T133523Z-sweep-demo-store-en` step 76).
+- the help articles on verifying stores in the UAE and Kuwait ([`help-articles/ar/texts.jsonl`](https://github.com/Hamza-ye/observed-sa/blob/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/help-articles/ar/texts.jsonl#L754) lines 754, 755, 872, 873, 927 and 929), which name the contract without its parties;
+- the verification schema of a Saudi store ([`structures/salla/kyc-schema/demo@en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/structures/salla/kyc-schema/demo@en)), which names no contract;
+- the verification page of a Saudi store (runs [`20261008T141131Z-sweep-merchant-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T141131Z-sweep-merchant-en) step 78, [`20261008T133523Z-sweep-demo-store-en`](https://github.com/Hamza-ye/observed-sa/tree/ef100c5dc6274cbbdd3628d140e7c83de50257e6/raw/runs/20261008T133523Z-sweep-demo-store-en) step 76).
 
 **Why:** S-02, root decision 1: what Salla binds to the store's country; here, who the other party to the payment services contract is (gap S02-SA-G02). It bears on S-03, the contracting company, too.
 
