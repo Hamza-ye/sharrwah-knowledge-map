@@ -12,7 +12,7 @@
 | Two readers agree on where Shopify meets a need: kappa at least 0.61 | 0.83 on 46 needs, 95% interval 0.68 to 0.97; 41 of 46 the same | passes |
 | At most one need in four still refused for its wording after corrections | None. At the first review, 4 of 46 | passes |
 | A newcomer answers five of six questions from the documents alone | Three at the first test. Five at the second, on corrected pages | passes, at the second try |
-| The cost stays within its limit | It passed 115 and then 155 million tokens, and the founder raised the limit, to 155 and to 175; it ended at about 171. The pages' second round was given 8 million, paused at 7.7, was raised to 11, and ended at about 10.3 | within the limits only as raised, three times |
+| The cost stays within its limit | It passed 115 and then 155 million tokens, and the founder raised the limit, to 155 and to 175; it ended at about 171. The pages' second round was given 8 million, paused at 7.7, was raised to 11 and then to 15, and ended at about 13 | within the limits only as raised, four times |
 
 ## The newcomer's first test
 
@@ -64,7 +64,7 @@ Each is in [studies/class-model/findings.tsv](../studies/class-model/findings.ts
 | The newcomer | 0.5 |
 | Four readers outside the pilot (what a compaction loses, a restart from the records, the links) | 18.6 |
 
-The first reader's later 52 rows took 206 thousand tokens a row, the first ten 610. At 206, the 1,960 rows of the migration take about 0.4 billion for one reader, and 0.7 with a second on every row, before review and corrections. *Assumption:* the rate holds on other records. Review and corrections here cost more than the reading, partly because they were also finding the design's own faults, so no rate is taken from them.
+The first reader's later 52 rows took 206 thousand tokens a row, the first ten 610. At 206, the 1,960 rows of the migration take about 0.4 billion for one reader, and 0.7 with a second on every row, before review and corrections. *Assumption:* the rate holds on other records. Review and corrections here cost more than the reading, partly because they were also finding the design's own faults, so no rate is taken from them. The pages' second round is not in the table: about 13 million, of which the long session's own steps took more than half, at about 0.28 each.
 
 ## What it doesn't show
 
