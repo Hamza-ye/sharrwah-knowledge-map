@@ -1,6 +1,6 @@
-# The pilot: what it showed (29 December 2026)
+# The pilot: what it showed (29 December 2026, and 2 January 2027 for the pages)
 
-**Outcome: Recycle, for the pages a reader uses.** The way of recording needs holds on real rows. The generated pages failed the newcomer's test: three of six answers right, where [studies/class-model/briefs/PL-pilot.md](../studies/class-model/briefs/PL-pilot.md#6-ready-and-finished), section 6, asks for five. That form is corrected and tested once more before the migration; the rest stands. The pilot is a test and changed nothing in the model.
+**Outcome: Go, at the second try for the pages a reader uses.** The way of recording needs holds on real rows. The generated pages failed the newcomer's first test (three of six answers right, five asked: Recycle), were corrected, and passed the second with another reader: five of the same six, by the same criteria, and three of three new questions that nobody who corrected the pages had seen. The pilot is a test and changed nothing in the model.
 
 **What it carried:** DR-INV-1, the stock of an item at a place (36 rows), and 25 rows drawn from other records: 46 needs in all.
 
@@ -11,10 +11,10 @@
 | Every check of the design passes | All 15, the scripts' part and the reader's. Two of them (the capability pages, the decision) were still refused after the first corrections and passed after the next | passes, after a second round of corrections |
 | Two readers agree on where Shopify meets a need: kappa at least 0.61 | 0.83 on 46 needs, 95% interval 0.68 to 0.97; 41 of 46 the same | passes |
 | At most one need in four still refused for its wording after corrections | None. At the first review, 4 of 46 | passes |
-| A newcomer answers five of six questions from the documents alone | Three | **fails** |
-| The cost stays within its limit | It passed 115 and then 155 million tokens. It stopped each time, and the founder raised the limit, to 155 and to 175. It ended at about 171 | passed its limit twice |
+| A newcomer answers five of six questions from the documents alone | Three at the first test. Five at the second, on corrected pages | passes, at the second try |
+| The cost stays within its limit | It passed 115 and then 155 million tokens, and the founder raised the limit, to 155 and to 175; it ended at about 171. The pages' second round was given 8 million, paused at 7.7, was raised to 11, and ended at about 10.3 | within the limits only as raised, three times |
 
-## The newcomer's test
+## The newcomer's first test
 
 Judged by [studies/class-model/pilot-cold-read.md](../studies/class-model/pilot-cold-read.md#2-how-each-is-judged), section 2, written before the run. Right: 1 (what a merchant can do), 3 (what points at what), 5 (low stock). Wrong, each with its cause:
 
@@ -23,6 +23,14 @@ Judged by [studies/class-model/pilot-cold-read.md](../studies/class-model/pilot-
 - **6, what to check again if a source is wrong:** the path is right, but no page gives an order or says where to stop. The script computes it, and no page shows it. *The documents lack it.*
 
 It also stumbled on words and signs that nothing explains: the layers' names, the ids' prefixes, "not yet reviewed" without saying which.
+
+## The second test (2 January 2027)
+
+**What was corrected:** a source that shows an absence says so; three pages were added, what Shopify meets, what to check again where a source is wrong, and a key. An inspector wrote three more questions of the kinds that had failed, on other facts, and kept them from everyone who worked on the pages.
+
+- **The six:** 1, 2, 3, 5 and 6 right. 4 is wrong again by its criterion, which wants a word on at least five of six named things. The answer names the one need met in part, who meets it, and how Shopify was searched, which is all that the question asks; the criterion was not changed for that.
+- **The three unseen:** all right.
+- **What the second reader still had to work out alone:** the page of what to check again speaks only of the fit at Shopify, though a wrong source can be another platform's; it counts what lies beyond two steps without naming it; and it misses a need whose reason, or whose fit on another platform, names the row (F-23). The needs' page is still mostly empty headings, and words such as "R2" and "the lookup" have no explanation.
 
 ## What Shopify meets
 
@@ -36,7 +44,7 @@ It also stumbled on words and signs that nothing explains: the layers' names, th
 
 Each is in [studies/class-model/findings.tsv](../studies/class-model/findings.tsv) or [studies/class-model/pilot-reports.tsv](../studies/class-model/pilot-reports.tsv).
 
-1. **The pages** (F-19 to F-21): say when a source shows an absence; list the needs by how well each is met, with the searches; give, for each row, what to check again and in what order; a key to words and ids.
+1. **The pages,** what the second reader still stumbled on (F-23). What the first one did (F-19 to F-21) is corrected.
 2. **One reader isn't enough where something looks missing** (F-17): two of seven partial fits were full.
 3. **A verdict falls when any word changes** (F-18): most of them fell without cause.
 4. **The ranking of decisions measures partly how a row was typed** (F-15).
