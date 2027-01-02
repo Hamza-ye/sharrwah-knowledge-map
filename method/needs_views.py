@@ -713,7 +713,7 @@ def check_again(p):
           "- In brackets after an id is why that item rests on the row.",
           "- A path, `A > B`, reads: B rests on A.",
           f"- The steps end at {STEPS}. Where more lies further, the entry counts it, and this command lists it: "
-          "`python3 -I method/needs_model.py impact <id> --dir <the folder that holds views/>`.",
+          "`impact <id> --dir <the folder that holds views/>`.",
           *[f"- It says whether [{d.id}](../design/{d.id}.md) is reached{v.mark(d.id)}: “{md(title(d))}”." for d in p.decisions],
           *([] if p.decisions else ["- No decision is recorded yet, so none is named."]))
     below, serving = N.children(p), {x["parent"] for x in p.links if x["rule"] == "serves"}
@@ -770,7 +770,7 @@ def again_entry(v, rid, below):
         v.add("- Nothing rests on it")
     further = sum(k > STEPS for k in step.values())
     if further:
-        v.add(f"- Further than step {STEPS}: {further} more item{'s' if further > 1 else ''}, listed by `needs_model.py impact {rid}`")
+        v.add(f"- Further than step {STEPS}: {further} more item{'s' if further > 1 else ''}, listed by `impact {rid}`")
     for d in p.decisions:
         name = f"[{d.id}](../design/{d.id}.md){v.mark(d.id)}"
         v.add(f"- {name} is reached: {' > '.join(paths[d.id])}" if d.id in paths else f"- {name} is not reached")
